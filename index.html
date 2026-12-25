@@ -986,6 +986,53 @@ html, body { touch-action: manipulation; }
 #codexModal, #smithModal, #stashModal, #jewelModal, #sageModal, #statModal, #profModal, #salonModal { z-index: 66; }
 #itemModal, #previewModal, #confirmModal, #inputModal, #rateModal { z-index: 82 !important; }
 </style>
+<style id="v1037">
+/* ══ v1.0.3.7 UI: HUD 정리(작은 칩·미니맵 제거) · 콤보/전투 알림 여백 · 모달 고정 ✕ · 퀘스트/난이도/무한 균열/거대 레이드 카드 ══ */
+.radar-wrap { display: none !important; }
+.core-chips { display: none !important; }
+.app .tracker { top: 42px !important; }
+.app .mq-banner { top: 100px !important; right: 8px !important; width: 252px !important; }
+.app .combo-box { top: 158px !important; right: 12px !important; }
+.combo-box .combo-num { font-size: 17px !important; }
+.combo-box .combo-lbl { font-size: 7.5px !important; }
+.combat-note { top: 78px !important; left: calc(50% + 18px) !important; max-width: min(31vw, 292px) !important; z-index: 31; }
+.app.drawer-open .combat-note { opacity: 0; }
+.mq-banner.guide { border-color: #3fa58a !important; box-shadow: 0 0 10px rgba(63,165,138,.30) !important; }
+.mq-banner.guide .mq-badge { color: #9ff5c8; }
+/* sticky top-right ✕ close inside every modal */
+.char-modal .modal-head { position: sticky !important; top: -9px; z-index: 7; background: linear-gradient(180deg, #1b1d29 0%, #151824 100%); margin: -3px -4px 6px; padding: 3px 4px 4px 4px; border-bottom: 1px solid #3a2f1c; }
+.modal-x { font-size: 13px !important; font-weight: 900 !important; min-width: 30px; min-height: 26px; color: #ffe6d6 !important; border: 1px solid #e0955a !important; background: linear-gradient(180deg, #7a2a1a, #3a120c) !important; box-shadow: 0 1px 0 #000; }
+.modal-x-float { position: sticky; top: -4px; float: right; margin: -4px -6px 0 0; z-index: 8; }
+/* difficulty row */
+.diff-row .diff-btn { flex: 1 1 0; }
+.diff-row .diff-btn.locked { opacity: .55; }
+/* infinite rift floor jump row */
+.rift-jump { display: flex; align-items: center; gap: 4px; margin: 4px 0 2px; }
+.rift-jump input { width: 58px; height: 24px; background: #0b0d15; color: #f4ecd6; border: 1px solid #6b5a32; border-radius: 5px; font-size: 11px; padding: 0 4px; font-family: inherit; }
+.rift-jump .mult-lbl { font-size: 9px; color: #b8ac8e; }
+/* giant raid card */
+.raid-card { display: flex; gap: 8px; align-items: stretch; border: 1px solid #6b3fa0; border-radius: 1px; background: linear-gradient(135deg, rgba(46,16,74,.9), rgba(12,10,20,.92)); padding: 6px; margin: 3px 0 4px; box-shadow: inset 0 0 22px rgba(168,85,247,.18), 0 0 12px rgba(168,85,247,.25); }
+.raid-art-wrap { position: relative; flex: 0 0 118px; height: 118px; border: 1px solid #8b5cf6; background: radial-gradient(circle at 50% 42%, #3b1d6e 0%, #120a1e 72%, #06060c 100%); overflow: hidden; display: flex; align-items: center; justify-content: center; }
+.raid-art-glow { position: absolute; inset: 0; background: radial-gradient(circle at 50% 55%, rgba(192,132,252,.42), transparent 62%); animation: raidPulse 1.4s ease-in-out infinite alternate; }
+@keyframes raidPulse { from { opacity: .55; } to { opacity: 1; } }
+.raid-boss-art { position: relative; width: 116px; height: 116px; object-fit: contain; filter: drop-shadow(0 0 8px #a855f7) drop-shadow(0 0 3px #f0abfc); image-rendering: auto; }
+.raid-tag { position: absolute; left: 2px; top: 2px; font-size: 7px; font-weight: 900; letter-spacing: .5px; color: #fde68a; background: rgba(8,6,14,.78); border: 1px solid #8b5cf6; padding: 1px 4px; }
+.raid-meta { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.raid-name { font-size: 12px; font-weight: 900; color: #f3e8ff; text-shadow: 0 0 8px rgba(192,132,252,.6); }
+.raid-name b { color: #d8b4fe; }
+.raid-sub { font-size: 9px; color: #c4b5d8; line-height: 1.4; }
+.raid-rewards { display: flex; flex-wrap: wrap; gap: 2px 3px; margin-top: 2px; }
+.raid-rewards .rw-chip { font-size: 8px; padding: 1px 4px; border: 1px solid #7c4dcc; border-radius: 3px; background: rgba(30,14,52,.75); color: #e9d5ff; }
+/* test panel rows */
+.test-panel { width: 300px; max-height: 62vh; overflow-y: auto; }
+.test-row { display: flex; align-items: center; gap: 3px; padding: 2px 4px; flex-wrap: wrap; }
+.test-lbl { font-size: 8px; font-weight: 800; color: #fdba74; }
+.test-sel { height: 22px; background: #1a1208; color: #ffe8d0; border: 1px solid #7a4a20; border-radius: 4px; font-family: inherit; font-size: 9px; padding: 0 2px; max-width: 112px; }
+/* quest tab guide steps */
+.guide-step.cur { border-left: 3px solid #3fa58a; background: rgba(63,165,138,.08); }
+.guide-step.done { opacity: .72; }
+.skill-ci { font-size: 9.5px; line-height: 1.45; }
+</style>
 </head>
 <body>
 <div class="app">
@@ -1084,6 +1131,7 @@ html, body { touch-action: manipulation; }
       <button data-tab="content"><span class="n-ico">🌀</span>컨텐츠</button>
       <button data-tab="gacha"><span class="n-ico">🎰</span>소환</button>
       <button data-tab="skin"><span class="n-ico">👗</span>스킨</button>
+      <button data-tab="quest"><span class="n-ico">📜</span>퀘스트</button>
     </nav>
   </div>
 </div>
@@ -1165,7 +1213,7 @@ html, body { touch-action: manipulation; }
 
 <div class="char-modal" id="optModal">
   <div class="char-card">
-    <div class="modal-head"><span class="modal-title">⚙️ 옵션</span><button class="modal-x" id="optCloseBtn">닫기</button></div>
+    <div class="modal-head"><span class="modal-title">⚙️ 설정</span><button class="modal-x" id="optCloseBtn">✕</button></div>
     <div id="optBody"></div>
   </div>
 </div>
@@ -1384,6 +1432,7 @@ html, body { touch-action: manipulation; }
     if (S.inTown) return TOWN_LIGHTING;
     if (isNM()) return NM_LIGHTING;
     if (isWB()) return WB_LIGHTING;
+    if (isRaid()) return NM_LIGHTING;
     if (isPvp()) return PVP_LIGHTING;
     return REGION_LIGHTING[Math.max(0, Math.min(REGION_LIGHTING.length - 1, (S.stage || 1) - 1))];
   }
@@ -2188,6 +2237,10 @@ html, body { touch-action: manipulation; }
       pullsBy: { skill: 0, ally: 0, relic: 0, skin: 0, look: 0 },
       inTown: true, wEnh: 0,
       dqKill: 0, dqEnh: 0, dqBoss: 0, dqPull: 0, dqClaimed: {}, dailyDate: '',
+      // v1.0.3.7: 난이도 3단계 · 무한 균열 자유 층 선택 · 거대 보스 레이드 · 가이드 퀘스트 · XP · 테스트 토글
+      difficulty: 'normal', diffUnlocked: { easy: true, normal: false, hard: false },
+      riftSelFloor: 1, riftMaxFloor: 1, raidClears: 0, xp: 0,
+      guide: { step: 0 }, godMode: false, testNoCd: false,
       charCreated: false, gender: 'male', hairStyle: 1, hairCol: '#2a3040', eyeCol: '#5b8fb9',
       hideHelm: false, showBaseOnly: false, hideSkinLook: false,
       // Modular paper-doll wardrobe: per-slot appearance + per-slot dye (0=원본)
@@ -2249,7 +2302,7 @@ html, body { touch-action: manipulation; }
   //  + 16 new skill/hit-impact VFX · remote live rates · cloud/AdMob hooks
   // ═══════════════════════════════════════════════════════════════════════════
   const GAME_VERSION = { code: 10, name: '1.0.3', save: 201 };
-  const BUNDLE_VERSION = '1.0.3.6'; // v1.0.3.6 OTA web bundle (몬스터 사망모션 · 무기별 고유 콤보/사거리 · 동료 SD 리마스터 · 드랍 통합 RPG 네이밍 · 스킨 탭 분리 · 전수 UI QA · 자동 등반 · 보스 도전 버그 수정)
+  const BUNDLE_VERSION = '1.0.3.7'; // v1.0.3.7 OTA web bundle (공격/걷기 갑옷·투구·망토 유지 · 손 추적 무기/방패 · 등급별 무기 비주얼 · HUD 정리 · 메뉴 정리 · 랜덤 롤 드랍 · 난이도/무한 균열/거대 레이드 · 보스 전조 · 오프라인 보상 · 가이드 퀘스트 · TEST 패널)
   // Remote live-rate multipliers (overwritten by Supabase remote_config 'live_rates'; default 1× = offline-safe)
   const REMOTE_LIVE = { dropMult: 1, goldMult: 1, expMult: 1, eventLabel: '' };
 
@@ -2286,18 +2339,40 @@ html, body { touch-action: manipulation; }
   function beltClampZ(z) { const m = beltSpan(); return z < 0 ? 0 : (z > m ? m : z); }
   function beltYof(z) { return beltYTop() + z; }
   function beltZof(y) { return beltClampZ((y || 0) - beltYTop()); }
-  // Display level for the portrait bar (derived from rank + chapter progress).
+  // Display level for the portrait bar (derived from rank + chapter progress + v1.0.3.7 경험치).
   function heroLevelVal() {
     let idx = 0;
     try { if (typeof getRankInfo === 'function') idx = (getRankInfo((typeof C !== 'undefined' && C ? C.power : 0) || 0).idx || 0); } catch (_) {}
-    return 1 + idx * 10 + Math.min(9, Math.max(0, ((typeof S !== 'undefined' && S ? S.stage : 1) || 1) - 1));
+    const xpLv = Math.floor(((typeof S !== 'undefined' && S && S.xp) || 0) / 1200);
+    return 1 + idx * 10 + Math.min(9, Math.max(0, ((typeof S !== 'undefined' && S ? S.stage : 1) || 1) - 1)) + xpLv;
   }
+  // ── v1.0.3.7: 캠페인 난이도 3단계 · 무한 균열 기준 · 거대 보스 레이드 · 3분 가이드 퀘스트 ───────
+  const DIFFICULTIES = [
+    { id: 'easy',   name: '쉬움',   icon: '🟢', col: '#86efac', hp: 0.72, atk: 0.80, gold: 0.85, drop: 0.85, gem: 0.8, tele: 1.8, desc: '적 체력 -28% · 예고 반응 1.8초' },
+    { id: 'normal', name: '보통',   icon: '🟡', col: '#facc15', hp: 1.00, atk: 1.00, gold: 1.00, drop: 1.00, gem: 1.0, tele: 1.5, desc: '기본 난이도 · 예고 반응 1.5초' },
+    { id: 'hard',   name: '어려움', icon: '🔴', col: '#f87171', hp: 1.38, atk: 1.30, gold: 1.50, drop: 1.35, gem: 1.4, tele: 1.2, desc: '적 체력 +38% · 보상 +50% · 예고 반응 1.2초' },
+  ];
+  function diffDef(id) { return DIFFICULTIES.find(d => d.id === id) || DIFFICULTIES[1]; }
+  function diffUnlocked(id) {
+    if (id === 'easy') return true;
+    if (id === 'normal') return !!(S.diffUnlocked && S.diffUnlocked.normal);
+    return !!(S.diffUnlocked && S.diffUnlocked.hard);
+  }
+  function riftTeleWindow(floor) { return Math.max(0.75, 1.2 - (Math.max(1, floor || 1) - 1) * 0.03); }
+  const RIFT_FLOOR_MAX = 999;
+  const RAID_BOSS = { kind: 'abyss_fiend_lord', name: '심연의 거신왕 · 아비소스', title: '거대 보스 레이드', hpMult: 1.9, atkMult: 1.35, r: 46 };
+  const GUIDE_STEPS = [
+    { id: 'g1', title: '몬스터 20마리 처치', target: 20, reward: { gold: 600, gems: 50 }, prog: () => S.kills || 0 },
+    { id: 'g2', title: '보스 도전 · 처치', target: 1, reward: { dust: 6, gems: 60 }, prog: () => S.bossKills || 0 },
+    { id: 'g3', title: '사냥 드랍 장비 1개 장착', target: 1, reward: { gold: 900, gems: 60 }, prog: () => Object.values(S.eqDrops || {}).filter(Boolean).length },
+    { id: 'g4', title: '소환 1회', target: 1, reward: { gems: 100 }, prog: () => S.pulls || 0 },
+  ];
   const CHAPTER_BG = ['forest', 'forest', 'citadel', 'citadel', 'frost', 'frost', 'volcano', 'abyss'];
   const CHAPTER_THEME = [0, 1, 7, 6, 2, 4, 3, 8]; // ch1 이끼 … ch8 심연 (NM/WB → 공허, PVP → 황금)
 
   function currentBgKey() {
     if (S.inTown) return 'town';
-    if (isNM() || isWB()) return 'abyss';
+    if (isNM() || isWB() || isRaid()) return 'abyss';
     if (isPvp()) return 'citadel';
     const st = Math.max(1, Math.min(8, S.stage || 1));
     return CHAPTER_BG[st - 1];
@@ -2457,14 +2532,14 @@ html, body { touch-action: manipulation; }
       stats: { hpPct: 6, defPct: 6, dmgRedPct: 1.2, atkPct: 2.5, aspdPct: -0.8, moveSpdPct: -0.8 } },
   ];
   const GEAR_GRADES = [
-    { id: 'C', label: '일반', col: '#94a3b8', tier: 0, mult: 1.0, tint: 0.00, aura: 0.00 },
-    { id: 'R', label: '레어', col: '#60a5fa', tier: 0, mult: 1.6, tint: 0.16, aura: 0.22 },
-    { id: 'E', label: '에픽', col: '#c084fc', tier: 1, mult: 2.5, tint: 0.20, aura: 0.34 },
-    { id: 'L', label: '전설', col: '#fbbf24', tier: 1, mult: 3.9, tint: 0.22, aura: 0.46 },
-    { id: 'M', label: '신화', col: '#f43f5e', tier: 2, mult: 6.0, tint: 0.24, aura: 0.58 },
-    { id: 'I', label: '불멸', col: '#2dd4bf', tier: 2, mult: 9.2, tint: 0.24, aura: 0.66 },
-    { id: 'T', label: '초월', col: '#dbe4ff', tier: 3, mult: 14.0, tint: 0.28, aura: 0.78 },
-    { id: 'G', label: '태초', col: '#ffe08a', tier: 3, mult: 21.0, tint: 0.30, aura: 0.92 },
+    { id: 'C', label: '일반', col: '#94a3b8', tier: 0, mult: 1.0, tint: 0.00, aura: 0.00 , gi: 0 },
+    { id: 'R', label: '레어', col: '#60a5fa', tier: 0, mult: 1.6, tint: 0.16, aura: 0.22 , gi: 1 },
+    { id: 'E', label: '에픽', col: '#c084fc', tier: 1, mult: 2.5, tint: 0.20, aura: 0.34 , gi: 2 },
+    { id: 'L', label: '전설', col: '#fbbf24', tier: 1, mult: 3.9, tint: 0.22, aura: 0.46 , gi: 3 },
+    { id: 'M', label: '신화', col: '#f43f5e', tier: 2, mult: 6.0, tint: 0.24, aura: 0.58 , gi: 4 },
+    { id: 'I', label: '불멸', col: '#2dd4bf', tier: 2, mult: 9.2, tint: 0.24, aura: 0.66 , gi: 5 },
+    { id: 'T', label: '초월', col: '#dbe4ff', tier: 3, mult: 14.0, tint: 0.28, aura: 0.78 , gi: 6 },
+    { id: 'G', label: '태초', col: '#ffe08a', tier: 3, mult: 21.0, tint: 0.30, aura: 0.92 , gi: 7 },
   ];
   const GEAR_TIER_NAMES = ['하급 (C~R)', '중급 (E~L)', '상급 (M~I)', '신화급 (T~G)'];
   const GEAR_ITEM_NAMES = {
@@ -2538,6 +2613,20 @@ html, body { touch-action: manipulation; }
   const SD2_LAYER_OFF = {
     m: { idle: [0, 0], walkpose: [0, 0], atkpose: [0, 0], hit: [5, 0], jump: [0, 0], fall: [-8, 0], walk_0: [3, 0], walk_1: [1, 0], walk_2: [0, 0], walk_3: [1, 0] },
     f: { idle: [0, 0], walkpose: [0, 0], atkpose: [0, 0], hit: [1, 0], jump: [4, 0], fall: [-8, 0], walk_0: [4, 0], walk_1: [1, 0], walk_2: [6, 0], walk_3: [1, 0] },
+  };
+  // ── v1.0.3.7: 걷기 프레임은 'walkpose' 자세의 장비 레이어를 머리 중심 앵커로 정렬해 입힌다(유휴 자세 소매 겹침 0) ──
+  //   SD2_WALK_ANCHOR = walkpose 기준 머리(머리카락 덩어리) 중심 → 각 walk_i 프레임 머리 중심으로의 이동량 (frame px)
+  const SD2_WALK_ANCHOR = {
+    m: { walk_0: [4, -5], walk_1: [1, -9], walk_2: [0, -4], walk_3: [1, -7] },
+    f: { walk_0: [4, -2], walk_1: [2, -8], walk_2: [5, 1], walk_3: [2, -7] },
+  };
+  //   걷기 자세(walkpose)에서 주먹(무기/방패를 쥔 손)의 프레임 좌표 — 걷기 중 무기·방패가 손을 따라간다
+  const SD2_HAND_WALK = { m: { main: [57, 151], off: [146, 150] }, f: { main: [56, 148], off: [146, 148] } };
+  //   공격 프레임(무기별 3프레임) 위에 유휴 자세 장비(갑옷·투구·망토)를 얹을 때의 앵커 이동량 (frame px)
+  //   (프레임별 머리 중심 정렬 · 몸통 픽셀 마스크로 클리핑 → 뜬 소매·팔 겹침 없음)
+  const SD2_ATK_ANCHOR = {
+    m: { atk_sword_0: [3, 12], atk_sword_1: [65, 26], atk_sword_2: [62, 24], atk_great_0: [-1, 24], atk_great_1: [65, 38], atk_great_2: [64, 36], atk_axe_0: [-9, 19], atk_axe_1: [65, 22], atk_axe_2: [62, 24], atk_spear_0: [41, 2], atk_spear_1: [36, 1], atk_spear_2: [30, -1], atk_bow_0: [73, 4], atk_bow_1: [101, 21], atk_bow_2: [48, 18], atk_staff_0: [57, 44], atk_staff_1: [-26, 51], atk_staff_2: [22, 49], atk_dagger_0: [18, -1], atk_dagger_1: [0, -1], atk_dagger_2: [15, 0] },
+    f: { atk_sword_0: [-10, 16], atk_sword_1: [64, 30], atk_sword_2: [56, 31], atk_great_0: [-19, 41], atk_great_1: [64, 55], atk_great_2: [62, 57], atk_axe_0: [-18, 27], atk_axe_1: [64, 25], atk_axe_2: [56, 35], atk_spear_0: [16, 2], atk_spear_1: [6, -3], atk_spear_2: [1, 7], atk_bow_0: [37, 8], atk_bow_1: [40, 23], atk_bow_2: [81, 23], atk_staff_0: [34, 43], atk_staff_1: [-37, 50], atk_staff_2: [-10, 42], atk_dagger_0: [7, 2], atk_dagger_1: [0, -3], atk_dagger_2: [-10, 0] },
   };
   const SD2_MOB_IDS = ["abyss_fiend_lord", "abyssal_fiend", "angel_lancer", "anglerfish", "anubis_guardian", "bat", "boar", "cave_spider", "celestial_paladin", "crab_king", "cursed_doll", "death_reaper", "demon_king", "dust_genie", "flame_wraith_knight", "frost_bat", "frost_wolf", "gargoyle", "ghost", "ghoul", "goblin", "goblin_chief", "gold_scarab", "golem", "griffin", "harpy", "hellhound", "holy_dragon", "ice_elem", "ice_golem", "imp", "infernal_hound", "king_slime", "kobold", "kraken", "lantern_wisp", "lava_golem", "lich_priest", "magma_golem", "magma_lizard", "man_eater_flower", "mermaid_lancer", "mimic", "mummy", "mushroom_slime", "necro", "orc", "orc_warlord", "pharaoh_lich", "phoenix", "sage_owl", "sand_cobra", "sand_scorpion", "sea_dragon", "shark_pirate", "skel", "skel_knight", "skeleton_archer", "slime", "sphinx", "stone_beetle", "storm_cloud", "thunder_jelly", "toad", "treant", "treant_elder", "unicorn", "urchin_golem", "vamp_lord", "vampire_count", "wboss", "wolf", "wraith_knight", "yeti", "yeti_king"]; // 75 active monsters/bosses (rosters · elites · bosses · wboss)
   function sd2HeroPath(g, name) { return `v2/hero/sd2/${g}_${name}.png`; }
@@ -3055,6 +3144,8 @@ html, body { touch-action: manipulation; }
         case 'enhDestroy': tone('sawtooth', 320, 40, 0.5, 0.16); tone('square', 110, 30, 0.45, 0.12, 0.04); haptic(120); break;
         case 'tap': tone('triangle', 660, 520, 0.04, 0.035); break;
         case 'quest': [659, 880, 1175, 1568].forEach((f, i) => tone('triangle', f, f, 0.12, 0.11, i * 0.07)); haptic(30); break;
+        case 'chimeR': tone('sine', 1046.5, 1046.5, 0.16, 0.075); tone('sine', 1568, 1568, 0.30, 0.07, 0.09); break;
+        case 'chimeE': tone('sine', 1174.7, 1174.7, 0.16, 0.08); tone('sine', 1760, 1760, 0.34, 0.075, 0.09); tone('triangle', 2349.3, 2349.3, 0.4, 0.045, 0.2); break;
       }
     } catch (_) {}
   }
@@ -3178,6 +3269,14 @@ html, body { touch-action: manipulation; }
   function isNM() { return S.dungeonMode === 'nightmare'; }
   function isPvp() { return S.dungeonMode === 'pvp'; }
   function isWB() { return S.dungeonMode === 'worldboss'; }
+  function isRaid() { return S.dungeonMode === 'raid'; }
+  // v1.0.3.7: 난이도 해금 — 쉬움에서 첫 보스 처치 → 보통, 보통에서 첫 보스 처치 → 어려움
+  function grantDiffUnlock() {
+    S.diffUnlocked = S.diffUnlocked || { easy: true };
+    if (isNM() || S.dungeonMode !== 'normal') return;
+    if (S.difficulty === 'easy' && !S.diffUnlocked.normal) { S.diffUnlocked.normal = true; toast('🟡 난이도 [보통] 해금! 스테이지 탭에서 선택하세요'); }
+    if (S.difficulty === 'normal' && !S.diffUnlocked.hard) { S.diffUnlocked.hard = true; toast('🔴 난이도 [어려움] 해금! 스테이지 탭에서 선택하세요'); }
+  }
   function nmMods(tier = S.nmTier) {
     const t = Math.max(1, tier || 1);
     const mods = nmActiveMods(t);
@@ -3199,7 +3298,8 @@ html, body { touch-action: manipulation; }
     const baseStage = DUNGEONS.length;
     return {
       tier: t, mods, mobMult: 1 + mobMult, dropPct, goldMult, legendBonus,
-      hpMult: Math.pow(1.30, t - 1), atkMult: Math.pow(1.11, t - 1) * 1.05,
+      // v1.0.3.7: 무한 균열 1층 = 어려움 8-5 기준선(체력 ×1.38 · 공격 ×1.30) → 층마다 체력 ×1.30 · 공격 ×1.11 누적
+      hpMult: 1.38 * Math.pow(1.30, t - 1), atkMult: 1.30 * Math.pow(1.11, t - 1),
       baseStage, dustMult, doubleBoss, fireFloor, mythBonus, enemyAspd,
       bracket: nmBracket(t), timeLimit: NM_TIME_LIMIT,
       affix: mods.map(m => m.name).join(' · '), affixObj: mods[0],
@@ -3467,9 +3567,13 @@ html, body { touch-action: manipulation; }
     const cnt = RAR_AFFIX_CNT[finalRar] || 1;
     const pool = [...AFFIX_POOL].sort(() => Math.random() - 0.5).slice(0, Math.min(cnt, AFFIX_POOL.length));
     const rarMult = RAR_MULT[finalRar] || 0.85;
+    // v1.0.3.7: 드랍 랜덤 롤 — 기준값의 ±15%(0.85×~1.15×) 안에서 실제 값 결정, 상세 팝업에 실제 롤과 (최소~최대) 범위 표시
     const affixes = pool.map(a => {
-      const val = Math.max(1, Math.round((a.min + Math.random() * (a.max - a.min) * rarMult) * tierScale));
-      return { k: a.k, label: a.label, unit: a.unit, val };
+      const baseVal = Math.max(1, (a.min + Math.random() * (a.max - a.min) * rarMult) * tierScale);
+      const rollK = 0.85 + Math.random() * 0.30;
+      const val = Math.max(1, Math.round(baseVal * rollK));
+      const min = Math.max(1, Math.round(baseVal * 0.85)), max = Math.max(min, Math.round(baseVal * 1.15));
+      return { k: a.k, label: a.label, unit: a.unit, val, min, max, roll: Math.round(rollK * 100) };
     });
     let setId = opts.setId || null;
     if (!setId) {
@@ -3842,12 +3946,14 @@ html, body { touch-action: manipulation; }
     beams.push({ x, y, col: r.beam, rar, life, maxLife: life });
     if (rar === 'G') playSfx('fanfareG'); else if (rar === 'T') playSfx('fanfareT');
     else if (rar === 'I') playSfx('fanfareI'); else if (rar === 'L' || rar === 'M') playSfx('legend');
+    else if (rar === 'R') playSfx('chimeR'); else if (rar === 'E') playSfx('chimeE');   // v1.0.3.7: 레어 이상 상승음
   }
 
   // Gradual monster density curve: region 1 calm (12) → region 8 (54); Nightmare 78~125.
   function maxMobsForStage() {
     if (isPvp()) return 0;
     if (isWB()) return 16;
+    if (isRaid()) return 14;
     if (surgeActive > 0) return 120;
     if (S.bossMode) return 14 + Math.min(8, S.stage || 1) * 3;
     if (isNM()) { const mm = nmMods().mobMult || 1; return Math.min(140, Math.round((78 + (S.nmTier - 1) * 6) * mm)); }
@@ -3880,8 +3986,10 @@ html, body { touch-action: manipulation; }
   }
   function enemyScaleInfo() {
     if (isNM()) { const nm = nmMods(); return { st: nm.baseStage, hpMult: nm.hpMult, atkMult: nm.atkMult, nm }; }
+    if (isRaid()) { return { st: DUNGEONS.length, hpMult: RAID_BOSS.hpMult, atkMult: RAID_BOSS.atkMult, nm: null }; }
     const st = Math.max(1, Math.min(DUNGEONS.length, S.stage || 1));
-    return { st, hpMult: 1, atkMult: 1, nm: null };
+    const df = (typeof diffDef === 'function') ? diffDef(S.difficulty) : { hp: 1, atk: 1 };
+    return { st, hpMult: df.hp, atkMult: df.atk, nm: null, diff: df };
   }
   function makeEnemyBase(kind, isBoss, elite) {
     const sc = enemyScaleInfo();
@@ -4167,7 +4275,8 @@ html, body { touch-action: manipulation; }
     const mod = skillMod(id);
     const lv = lvBase + (mod.lv || 0);
     const cdCut = Math.min(60, (C.cdPct || 0) + ((C.M && C.M.cdPct) || 0) * 0 + (mod.cd || 0));
-    skillCd[id] = sk.cd * (1 - cdCut / 100);
+    skillCd[id] = S.testNoCd ? 0 : sk.cd * (1 - cdCut / 100);   // v1.0.3.7: [TEST 전용] 쿨타임 0
+    
     const syn = isSynergySkill(sk);
     const cls = C.synCls;
     const gcol = sk.col || (syn ? C.synDef.color : '#7dd3fc');
@@ -4490,6 +4599,7 @@ html, body { touch-action: manipulation; }
     e.deadT = e.isBoss ? 0.75 : 0.5;
     e.deadMax = e.deadT;
     S.kills++;
+    S.xp = (S.xp || 0) + 1;   // v1.0.3.7: 처치 경험치 (1,200당 레벨 +1)
     S.dqKill = (S.dqKill || 0) + 1;
     S.bestiary = S.bestiary || {};
     S.bestiary[e.kind] = (S.bestiary[e.kind] || 0) + 1;
@@ -4553,8 +4663,29 @@ html, body { touch-action: manipulation; }
       return;
     }
 
+    // v1.0.3.7: 거대 보스 레이드(아비소스) 토벌 보상
+    if (e.isRaidBoss) {
+      S.raidClears = (S.raidClears || 0) + 1;
+      const raidGold = Math.round(3200 * C.goldMult);
+      S.gold += raidGold; S.gems += 80; S.dust = (S.dust || 0) + 40;
+      S.shards = S.shards || { C: 0, R: 0, E: 0, L: 0, M: 0, I: 0, T: 0, G: 0 };
+      S.shards.T = (S.shards.T || 0) + 2; S.shards.G = (S.shards.G || 0) + 1;
+      try { rollDropItem('T', { forceKeep: true, slot: '무기' }); rollDropItem('L', { forceKeep: true }); rollDropItem('L', { forceKeep: true }); } catch (_) {}
+      S.dungeonMode = 'normal'; S.bossMode = false; S.quota = 0; S.quotaMax = 65;
+      enemies = [];
+      hero.hp = C.maxHp; hero.mp = C.maxMp; hero.shield = 0;
+      addBurst(e.x, e.y, '#a855f7', 42, true);
+      addSprFx('vfx15', e.x, e.y, 150, 0.6, { col: '#a855f7' });
+      playSfx('fanfareT');
+      slowmo = 0.3; bossKillFlash = 0.34;
+      toast(`💀 거대 레이드 [거신왕 아비소스] 토벌! 🪙 +${raidGold.toLocaleString()} · 💎 +80 · 강화석 +40 · T파편 +2 · G파편 +1 · T무기 확정 드랍!`);
+      showStageClear('거대 보스 토벌!');
+      saveState(); renderTab(); updateHUD();
+      return;
+    }
     // Normal mob floor drops: gold + rare gear/shards only (no direct diamond orbs).
-    const g = Math.round((7 + S.stage * 4) * (e.isBoss ? 25 : (e.elite ? 4 : 1)) * C.goldMult * (nm ? nm.goldMult : 1));
+    const _dfc = (!nm && typeof diffDef === 'function') ? diffDef(S.difficulty) : { gold: 1, drop: 1, gem: 1 };
+    const g = Math.round((7 + S.stage * 4) * (e.isBoss ? 25 : (e.elite ? 4 : 1)) * C.goldMult * (nm ? nm.goldMult : 1) * (_dfc.gold || 1));
     const gemBonus = e.isBoss ? 0 : (e.elite && Math.random() < 0.05 ? 2 : 0);
     spawnOrb(e.x, e.y, g, gemBonus);
     if ((C.M.goldChance || 0) > 0 && Math.random() * 100 < C.M.goldChance) spawnOrb(e.x + 6, e.y, g * 2, 0);
@@ -4567,7 +4698,7 @@ html, body { touch-action: manipulation; }
     const isEliteKind = !!(MON_KINDS[e.kind] && MON_KINDS[e.kind].elite);
     const stageIdx = isNM() ? DUNGEONS.length : Math.max(1, Math.min(DUNGEONS.length, S.stage || 1));
     // v1.0.3.6 (#10137): 드랍률 정리 — 일반 1.5% · 정예 25% · 스테이지 보스 100% (live_rates.dropMult 그대로 곱연산)
-    const dropRate = (nm ? 0.03 : 0.015) * C.dropMult * (nm ? (1 + nm.dropPct / 100) : 1);
+    const dropRate = (nm ? 0.03 : 0.015) * C.dropMult * (nm ? (1 + nm.dropPct / 100) : 1) * (_dfc.drop || 1);
     const eliteDropChance = nm ? 0.40 : 0.25;
     if (e.isBoss || isEliteKind || (e.elite && Math.random() < eliteDropChance) || (!e.elite && !isEliteKind && Math.random() < dropRate)) {
       let rar;
@@ -4575,7 +4706,8 @@ html, body { touch-action: manipulation; }
       if (e.isBoss) rar = isNM() ? regionDropRarity(Math.min(8, nm.tier + 2)) : regionBossRarity(stageIdx);
       else if (isEliteKind || e.elite) rar = isNM() ? regionDropRarity(Math.min(8, 2 + nm.tier)) : regionEliteRarity(stageIdx);
       else rar = isNM() ? regionDropRarity(Math.min(8, 2 + nm.tier)) : regionNormalRarity(stageIdx);
-      if (e.elite || isEliteKind || e.isBoss || ['E', 'L', 'M', 'I', 'T', 'G'].includes(rar)) dropLootBeam(e.x, e.y, rar);
+      // v1.0.3.7: Rare(R) 이상이면 빛기둥 + 차임 효과음 (일반 C 자동 획득은 조용히)
+      if (e.elite || isEliteKind || e.isBoss || (typeof RANK_OF !== 'undefined' && (RANK_OF[rar] || 0) >= 1)) dropLootBeam(e.x, e.y, rar);
       const dr = rollDropItem(rar, (e.isBoss || isEliteKind) ? { forceKeep: true } : {});
       if (e.isBoss && !dr.salvaged) combatToast(`🌟 ${RARITY[rar].label} 드랍 (iLv.${dr.item.ilv}): ${dr.item.name}!`);
       if (depth === 0 && (e.elite || rar === 'L' || rar === 'M' || isEliteKind) && !e.isBoss) playSfx('pop');
@@ -4606,6 +4738,7 @@ html, body { touch-action: manipulation; }
       if (enemies.some(o => o.isBoss && !o.dead && o !== e)) { toast('⚔️ 보스 1기 처치! 남은 보스 마무리!'); return; }
       S.dqBoss = (S.dqBoss || 0) + 1;
       S.bossKills = (S.bossKills || 0) + 1;
+      try { if (typeof grantDiffUnlock === 'function') grantDiffUnlock(); } catch (_) {}
       S.talentPts = (S.talentPts || 0) + 1;
       S.bossCleared = S.bossCleared || {};
       // 0.3s slow-motion hit + bright loot-beam burst
@@ -4622,6 +4755,8 @@ html, body { touch-action: manipulation; }
         S.bossCleared[key] = 1;
         S.nmMaxTier = Math.max(S.nmMaxTier || 1, clearedTier + 1);
         S.nmSelTier = Math.min(S.nmMaxTier, clearedTier + 1);
+        S.riftMaxFloor = Math.max(S.riftMaxFloor || 1, clearedTier);          // v1.0.3.7: 최고 돌파 층 기록
+        S.riftSelFloor = Math.min(RIFT_FLOOR_MAX, clearedTier + 1);
         S.bossMode = false; S.bossUnlocked = false; S.quota = 0;
         S.quotaMax = Math.min(140, 64 + S.nmTier * 6);
         S.nmTime = NM_TIME_LIMIT;
@@ -4635,8 +4770,8 @@ html, body { touch-action: manipulation; }
         if (first) S.gems += reward; else S.gold += reward;
         shake = 12;
         const gTxt = Object.entries(gained).map(([k, v]) => `${RARITY[k].label} 파편 +${v}`).join(' · ');
-        toast(`🔥 악몽 T${clearedTier} 돌파! [${br.label}] ${gTxt}${first ? ` · +${reward}💎` : ` · 골드 +${reward.toLocaleString()}`}`);
-        showStageClear(`악몽 T${clearedTier} 돌파! → T${S.nmMaxTier} 개방`);
+        toast(`🌀 무한 균열 ${clearedTier}층 돌파! [${br.label}] ${gTxt}${first ? ` · +${reward}💎` : ` · 골드 +${reward.toLocaleString()}`}`);
+        showStageClear(`무한 균열 ${clearedTier}층 돌파! → ${clearedTier + 1}층`);
         if (clearedTier >= 7 && Math.random() < 0.5) grantNamedWeapon(br.shards[0], false);
       } else {
         // ── Stage system: sub-stage guardian (1-1..1-4) → next sub-stage; chapter boss (r-5) → next chapter ──
@@ -4701,6 +4836,7 @@ html, body { touch-action: manipulation; }
   }
 
   function hurtHero(raw, opts = {}) {
+    if (S.godMode) return;   // v1.0.3.7: [TEST 전용] 무적 ON
     if ((hero.invuln || 0) > 0) { addText(hero.x, hero.y - 36, '무적!', '#c4b5fd', 11); return; }
     if (Math.random() * 100 < (C.evadePct || 0)) { addText(hero.x, hero.y - 36, '회피!', '#67e8f9', 12); return; }
     let dmg = raw * (100 / (100 + C.def));
@@ -5383,6 +5519,55 @@ html, body { touch-action: manipulation; }
     startBossCine(e, '심연 아래 잠든 거신', '고대 심연의 거신', 'slam');
     return e;
   }
+  // ── v1.0.3.7: 보스 전조 — 빨간 장판 + 반응 시간 (쉬움 1.8 · 보통 1.5 · 어려움 1.2초 / 무한 균열은 층마다 완만 감소) ──
+  function bossTeleWindow(e) {
+    if (e && e.isRival) return 0.95;
+    if (isNM()) return riftTeleWindow(S.nmTier);
+    if (isRaid()) return 1.35;
+    return (typeof diffDef === 'function') ? diffDef(S.difficulty).tele : 1.5;
+  }
+  function spawnBossTelegraphs(e, pat) {
+    const W = bossTeleWindow(e);
+    const dmg = Math.round(e.atk * (e.isRaidBoss ? 2.6 : 2.4));
+    const push = (x, y, r, delay) => hazards.push({ x: _clamp(x, 40, WORLD_W - 40), y: _clamp(y, beltYTop() + 6, beltYBot()), r, t: -(delay || 0), maxT: W, warn: true, dmg, pvp: e.isRival, source: e });
+    const big = e.isRaidBoss ? 1.35 : 1;
+    if (e.isRival) {
+      push(hero.x, hero.y, 46, 0);
+      toast('⚔️ 상대 필살기 예고! 빨간 장판을 벗어나세요!');
+      addRingFx(e.x, e.y, 54, '#ef4444', 0.42);
+      return;
+    }
+    if (pat === 0) {
+      push(hero.x, hero.y, (e.isRaidBoss ? 68 : 50) * big, 0);
+      toast('⚠️ 보스 강타 예고! 빨간 장판을 벗어나세요!');
+    } else if (pat === 1) {
+      const dx = hero.x - e.x, dy = hero.y - e.y, dl = Math.hypot(dx, dy) || 1;
+      const n = e.isRaidBoss ? 5 : 3;
+      for (let i = 1; i <= n; i++) push(e.x + dx / dl * (40 + i * 66), e.y + dy / dl * (40 + i * 66) * 0.55, 46 * big, (i - 1) * 0.09);
+      toast('⚠️ 보스 돌진 예고! 옆으로 피하세요!');
+    } else {
+      const n = e.isRaidBoss ? 8 : 6, rad = e.isRaidBoss ? 118 : 84;
+      for (let i = 0; i < n; i++) { const a = i / n * Math.PI * 2; push(e.x + Math.cos(a) * rad, e.y + Math.sin(a) * rad * 0.55, 42 * big, 0.05 * i); }
+      push(e.x, e.y, 40 * big, 0);
+      toast('⚠️ 보스 고리 폭발 예고! 바깥으로 빠지세요!');
+    }
+    addRingFx(e.x, e.y, 60, '#ef4444', 0.42);
+  }
+  function spawnRaidBoss() {
+    const e = makeEnemyBase(RAID_BOSS.kind, true, false);
+    e.kind = RAID_BOSS.kind; e.isBoss = true; e.isRaidBoss = true;
+    e.name = RAID_BOSS.name; e.title = RAID_BOSS.title;
+    e.r = RAID_BOSS.r; e.c1 = '#a855f7';
+    e.maxHp = Math.round(e.maxHp * RAID_BOSS.hpMult); e.hp = e.maxHp;
+    e.atk = Math.round(e.atk * RAID_BOSS.atkMult);
+    e.defense = 0.34; e.spd = 30; e.slamCd = 1.8;
+    e.flyer = false; e.onGround = true; e.platIdx = -1;
+    e.z = beltClampZ(hero.z); e.x = _clamp(hero.x + 230, 120, WORLD_W - 120); e.y = beltYTop() + e.z; e.vy = 0;
+    e.proto = 7; e.theme = 9; e.tier = 2; e.bestKey = bestiaryKey(7, 9, 2);
+    enemies.push(e);
+    startBossCine(e, RAID_BOSS.title, RAID_BOSS.name, 'slam');
+    return e;
+  }
   function spawnRival() {
     const C0 = getComputedStats();
     const e = makeEnemyBase('rival', true, false);
@@ -5416,11 +5601,19 @@ html, body { touch-action: manipulation; }
     enemies = []; orbs = []; beams = []; hazards = []; projectiles = []; effects = []; texts = []; particles = []; ghosts = []; slashes = [];
     endBossCine();
     if (mode === 'nightmare') {
-      const reqTier = Math.max(1, Math.min(S.nmMaxTier || 1, val || S.nmSelTier || 1));
-      S.nmTier = reqTier; S.nmSelTier = reqTier;
-      S.quotaMax = Math.min(140, 64 + S.nmTier * 6);
+      // v1.0.3.7: 무한 균열 — T1/T2 티어 제거 · 1층(= 어려움 8-5 기준선) ~ ∞ 자유 층 선택
+      const reqTier = Math.max(1, Math.min(RIFT_FLOOR_MAX, Math.floor(val || S.riftSelFloor || S.nmSelTier || 1)));
+      S.nmTier = reqTier; S.nmSelTier = reqTier; S.riftSelFloor = reqTier;
+      S.quotaMax = Math.min(140, 64 + Math.min(90, reqTier) * 6);
       S.nmTime = NM_TIME_LIMIT;
       _resetHeroForRun();
+    } else if (mode === 'raid') {
+      _resetHeroForRun();
+      S.quotaMax = 1; S.nmTime = 0;
+      spawnRaidBoss();
+      for (let i = 0; i < 8; i++) spawnEnemy(false);
+      toast('💀 거대 보스 레이드 — 심연의 거신왕 아비소스 강림!');
+      playSfx('boss');
     } else if (mode === 'pvp') {
       _resetHeroForRun();
       S.quotaMax = 1; S.nmTime = 0;
@@ -5453,7 +5646,7 @@ html, body { touch-action: manipulation; }
       const cap = maxMobsForStage();
       for (let i = 0; i < Math.min(cap, 64); i++) spawnEnemy(false);
       const nm = nmMods(S.nmTier);
-      toast(`🔥 악몽 던전 T${S.nmTier} · ⏱ ${NM_TIME_LIMIT}초 타임어택! (${nm.mods.map(m => m.name).join(' / ')})`);
+      toast(`🌀 무한 균열 ${S.nmTier}층 · ⏱ ${NM_TIME_LIMIT}초 타임어택! (${nm.mods.map(m => m.name).join(' / ')})`);
     }
     shake = 7;
     saveState(); renderTab(); updateHUD();
@@ -5461,7 +5654,7 @@ html, body { touch-action: manipulation; }
   }
 
   function enterBoss() {
-    if (isPvp() || isWB()) return;
+    if (isPvp() || isWB() || isRaid()) return;
     // v1.0.3.6 (#10102): 일반 스테이지 보스는 처치 게이지 100% 일 때만 도전 가능 (UI·자동 등반 공통 가드)
     if (!isNM() && !(S.bossUnlocked || (S.quotaMax > 0 && S.quota >= S.quotaMax))) { try { toast('처치 게이지를 먼저 채워 주세요!'); } catch (_) {} return; }
     S.bossMode = true; S.bossUnlocked = false;
@@ -5487,8 +5680,8 @@ html, body { touch-action: manipulation; }
       if (isNM()) {
         const ek = ELITE_KINDS[(S.nmTier - 1) % ELITE_KINDS.length];
         boss.kind = ek;
-        boss.name = `악몽 T${S.nmTier} 군주 · ${MON_KINDS[ek].name}`;
-        boss.title = `균열 T${S.nmTier}의 지배자`;
+        boss.name = `무한 균열 ${S.nmTier}층 군주 · ${MON_KINDS[ek].name}`;
+        boss.title = `균열 ${S.nmTier}층의 지배자`;
         startBossCine(boss, boss.title, boss.name, S.nmTier % 2 ? 'roar' : 'descend');
       } else if (!bossDef.chapter) {
         const mk = MON_KINDS[bossDef.kind] || {};
@@ -5504,7 +5697,7 @@ html, body { touch-action: manipulation; }
       boss.proto = mk2.proto | 0; boss.theme = currentThemeIdx(); boss.tier = 2;
       boss.bestKey = bestiaryKey(boss.proto, boss.theme, 2);
     }
-    toast(isNM() && nm.doubleBoss ? `⚠️ 악몽 던전 T${S.nmTier} 보스 2마리 등장!` : `⚠️ ${isNM() ? `악몽 던전 T${S.nmTier}` : `${stageDef.name} ${stageLabel(S.stage, subNow)}`} 스테이지 보스 등장!`);
+    toast(isNM() && nm.doubleBoss ? `⚠️ 무한 균열 ${S.nmTier}층 보스 2마리 등장!` : `⚠️ ${isNM() ? `무한 균열 ${S.nmTier}층` : `${stageDef.name} ${stageLabel(S.stage, subNow)}`} 스테이지 보스 등장!`);
     updateHUD();
   }
 
@@ -5548,7 +5741,7 @@ html, body { touch-action: manipulation; }
       autoAdvT -= rawDt;
       if (autoAdvT <= 0) {
         autoAdvT = 0;
-        if (S.autoAdvance && !S.inTown && !isNM() && !isPvp() && !isWB()) {
+        if (S.autoAdvance && !S.inTown && !isNM() && !isPvp() && !isWB() && !isRaid()) {
           _autoAdvLast = stageLabel(S.stage, stageSubNow());
           enterDungeon('normal', S.stage);
           toast(`▶ 다음 스테이지 자동 도전! ${currentStageDef().name} ${_autoAdvLast}`);
@@ -5556,7 +5749,7 @@ html, body { touch-action: manipulation; }
       }
     }
     // ── v1.0.3.6 (#10112): 자동 등반 — 자동 등반 ON + 게이지 완료(33/33) → 0.9초 후 자동으로 보스 도전 (중복 소환 가드) ──
-    if (S.autoAdvance && !S.inTown && !isNM() && !isPvp() && !isWB() && !S.bossMode && !cine && autoAdvT <= 0) {
+    if (S.autoAdvance && !S.inTown && !isNM() && !isPvp() && !isWB() && !isRaid() && !S.bossMode && !cine && autoAdvT <= 0) {
       if (S.bossUnlocked || (S.quotaMax > 0 && S.quota >= S.quotaMax)) {
         autoClimbT += rawDt;
         if (autoClimbT >= 0.9) {
@@ -5640,7 +5833,7 @@ html, body { touch-action: manipulation; }
         S.dungeonMode = 'normal'; S.bossMode = false; S.quota = 0; S.nmTime = 0;
         enemies = []; hazards = []; projectiles = []; orbs = [];
         hero.hp = C.maxHp; hero.mp = C.maxMp; hero.shield = 0; hero.stun = 0; hero.deathT = 0;
-        toast(`⏰ 시간 초과! 악몽 T${failedTier} 타임어택 실패`);
+        toast(`⏰ 시간 초과! 무한 균열 ${failedTier}층 타임어택 실패`);
         if (typeof renderTab === 'function') renderTab();
         updateHUD();
         return;
@@ -5960,11 +6153,10 @@ html, body { touch-action: manipulation; }
       if (e.isBoss) {
         e.slamCd = (e.slamCd != null ? e.slamCd : 2.8) - dt;
         if (e.slamCd <= 0 && e.stun <= 0) {
-          e.slamCd = (e.isRival ? 3.0 : 3.8) / (e.aspdMul || 1);
+          const pat = (e.patIdx = ((e.patIdx || 0) + 1) % 3);
+          e.slamCd = (e.isRival ? 3.0 : (e.isRaidBoss ? 2.5 : 3.8)) / (e.aspdMul || 1);
           e.atkT = 0.34;
-          hazards.push({ x: hero.x, y: hero.y, r: e.isRival ? 44 : 50, t: 0, maxT: 1.15, dmg: Math.round(e.atk * 2.4), pvp: e.isRival, source: e });
-          toast(e.isRival ? '⚔️ 상대 필살기 예고! 좌우·상하 이동으로 회피!' : '⚠️ 보스 강타 예고! 좌우·상하 이동으로 회피!');
-          addRingFx(e.x, e.y, 54, '#ef4444', 0.42);
+          spawnBossTelegraphs(e, pat);   // v1.0.3.7: 다중 전조 패턴 (단일 · 직선 돌진 · 고리 폭발)
         }
       }
       if (e.stun > 0) continue;
@@ -6871,12 +7063,12 @@ html, body { touch-action: manipulation; }
       if (!S.showBaseOnly) {
         const dwId = S.eqDrops && S.eqDrops['무기'];
         const dw = (dwId && Array.isArray(S.drops)) ? S.drops.find(x => x && x.id === dwId) : null;
-        if (dw) { const cls = dropWeaponClass(dw); return { armed: true, cls, name: dw.name, src: 'drop', layer: WEAPON_CLASS_LAYER[cls] || 'weapon_sword_shield' }; }
+        if (dw) { const cls = dropWeaponClass(dw); return { armed: true, cls, name: dw.name, src: 'drop', layer: WEAPON_CLASS_LAYER[cls] || 'weapon_sword_shield', grade: dw.r || 'C', id: dw.id }; }
         const w = (typeof WEAPONS !== 'undefined' && WEAPONS.length) ? WEAPONS.find(x => x.id === S.eqW) : null;
-        if (w) { const cls = w.cls || '한손검'; return { armed: true, cls, name: w.name, src: 'equip', layer: WEAPON_CLASS_LAYER[cls] || 'weapon_sword_shield' }; }
+        if (w) { const cls = w.cls || '한손검'; return { armed: true, cls, name: w.name, src: 'equip', layer: WEAPON_CLASS_LAYER[cls] || 'weapon_sword_shield', grade: w.r || 'C', id: w.id }; }
       }
     } catch (_) {}
-    return { armed: false, cls: '', name: '맨손', src: 'none', layer: '' };
+    return { armed: false, cls: '', name: '맨손', src: 'none', layer: '', grade: 'C', id: null };
   }
   // SD2 chibi hand anchors (idle-frame px) + legacy 244×320 weapon layer scale
   const SD2_HAND = { m: { main: [67, 161], off: [138, 160] }, f: { main: [67, 153], off: [143, 153] } };
@@ -6907,9 +7099,18 @@ html, body { touch-action: manipulation; }
     if (!W || !W.armed) return;
     try {
       const layer = W.layer || WEAPON_CLASS_LAYER[W.cls] || 'weapon_sword_shield';
-      const hand = SD2_HAND[g] || SD2_HAND.m;
-      const off = (typeof SD2_LAYER_OFF !== 'undefined' && SD2_LAYER_OFF[g] && SD2_LAYER_OFF[g][frameName]) || [0, 0];
-      const wal = (SD2_WALK_ALIGN[g] && SD2_WALK_ALIGN[g][frameName]) || [0, 0];
+      // v1.0.3.7: 걷기 프레임은 walkpose 손 좌표 + 프레임별 머리 앵커 이동량을 쓴다 — 무기·방패가 손을 따라간다
+      const isWalk = String(frameName || '').indexOf('walk_') === 0;
+      let hand = SD2_HAND[g] || SD2_HAND.m;
+      let hoff;
+      if (isWalk && typeof SD2_HAND_WALK !== 'undefined' && SD2_HAND_WALK[g]) {
+        hand = SD2_HAND_WALK[g];
+        hoff = (typeof SD2_WALK_ANCHOR !== 'undefined' && SD2_WALK_ANCHOR[g] && SD2_WALK_ANCHOR[g][frameName]) || [0, 0];
+      } else {
+        const off = (typeof SD2_LAYER_OFF !== 'undefined' && SD2_LAYER_OFF[g] && SD2_LAYER_OFF[g][frameName]) || [0, 0];
+        const wal = (SD2_WALK_ALIGN[g] && SD2_WALK_ALIGN[g][frameName]) || [0, 0];
+        hoff = [off[0] + wal[0], off[1] + wal[1]];
+      }
       const Sx = SD2_WEAPON_SCALE, W0 = SD2_LEGACY_FRAME[0] * Sx, H0 = SD2_LEGACY_FRAME[1] * Sx;
       // v1.0.3.6: 같은 무기 클래스 내 외형변환(wlook:weaponId) → 그 무기의 색으로 무기 외형을 물들인다
       let tintCol = null;
@@ -6921,21 +7122,91 @@ html, body { touch-action: manipulation; }
       if (layer === 'weapon_sword_shield') parts.push(`${g}_weapon_sword`, `${g}_weapon_shield`);
       else if (layer === 'weapon_daggers') parts.push(`${g}_weapon_daggers_main`, `${g}_weapon_daggers_off`);
       else parts.push(`${g}_${layer}`);
+      const ggr = (typeof gearGrade === 'function') ? gearGrade(W.grade || 'C') : null;
       for (const pvKey of parts) {
         // v1.0.3.6 (#10177): 양손 무기(방패 잠금)면 방패 레이어를 그리지 않는다
         if (/_weapon_shield$/.test(pvKey) && S.wardrobe && S.wardrobe.shield === 'none' && W.cls !== '한손검') continue;
         let im = (typeof _artImg === 'function') ? _artImg('layer_' + pvKey) : null;
         if (!im) continue;
-        if (tintCol && pvKey.indexOf('shield') < 0) im = sd2WeaponTint(im, tintCol);
+        const isShield = pvKey.indexOf('shield') >= 0;
+        if (tintCol && !isShield) im = sd2WeaponTint(im, tintCol);
+        // v1.0.3.7: 등급(C~G)별 무기 비주얼 — 금속/보석 팔레트 시프트 + 고등급(에픽+) 티어 글로우
+        if (!isShield && W.grade && W.grade !== 'C') { const gi2 = sd2GradeWeaponImg(im, W.grade); if (gi2) im = gi2; }
         const pv = (ART_META && ART_META.pivots && ART_META.pivots[pvKey]) || [90, 212];
         const anchor = pv[0] >= SD2_LEGACY_MID_X ? hand.off : hand.main;
-        const hx = anchor[0] + off[0] + wal[0], hy = anchor[1] + off[1] + wal[1];
+        const hx = anchor[0] + hoff[0], hy = anchor[1] + hoff[1];
         const dx = ox + hx - pv[0] * Sx, dy = oy + hy - pv[1] * Sx;
         c.save(); c.imageSmoothingEnabled = true;
+        if (ggr && ggr.gi >= 2 && !S.lowFx) { try { c.shadowColor = ggr.col; c.shadowBlur = 3 + ggr.gi * 2.4; } catch (_) {} }
         c.drawImage(im, dx, dy, W0, H0);
         c.restore();
       }
     } catch (_) {}
+  }
+  // ── v1.0.3.7: 등급별(C~G) 무기 팔레트 틴트 (HSV/금속·보석 색감) ─────────────────────────
+  const _sd2GradeWCache = {};
+  function sd2GradeWeaponImg(im, gradeId) {
+    if (!im) return im;
+    const gi = (typeof gearGrade === 'function') ? gearGrade(gradeId) : null;
+    if (!gi || !gi.gi) return im;
+    const key = (im.src || '') + '|' + gradeId;
+    if (_sd2GradeWCache[key]) return _sd2GradeWCache[key];
+    try {
+      const w = im.naturalWidth || im.width, h = im.naturalHeight || im.height;
+      const cv = _canvasOf(w, h), c = cv.getContext('2d');
+      c.drawImage(im, 0, 0);
+      c.globalCompositeOperation = 'source-atop';
+      c.globalAlpha = Math.min(0.36, (gi.tint || 0) + 0.02 * gi.gi);
+      c.fillStyle = gi.col; c.fillRect(0, 0, w, h);
+      if (gi.gi >= 4) { c.globalAlpha = 0.06 + 0.02 * (gi.gi - 4); c.fillStyle = '#ffffff'; c.fillRect(0, 0, w, h); }
+      c.globalAlpha = 1; c.globalCompositeOperation = 'source-over';
+      _sd2GradeWCache[key] = cv; return cv;
+    } catch (_) { return im; }
+  }
+  // ── v1.0.3.7: 공격 프레임 위에 갑옷·투구·망토 유지 (프레임 몸통 픽셀 마스크로 클리핑) ──
+  function sd2AtkAnchor(g, atkName) {
+    const t = (typeof SD2_ATK_ANCHOR !== 'undefined') && SD2_ATK_ANCHOR[g];
+    return (t && t[atkName]) || [0, 0];
+  }
+  function _sd2Bodyish(r, g, b, a) {
+    if (a < 150) return false;
+    if (r > 215 && g > 185 && b > 150 && r - b < 80) return true;                       // cream tunic
+    if (r > 185 && g > 120 && b > 95 && r - g >= 22 && r - b >= 35) return true;      // skin
+    if (r > 60 && r < 215 && g > 35 && g < 160 && b > 20 && b < 130 && r > g && g > b && r - g >= 12 && g - b >= 5) return true; // hair / pants / boots
+    return false;
+  }
+  // 몸통 마스크 PNG (빌드 시 오프라인 생성 — 런타임 getImageData 는 file:// 에서 캔버스가 오염돼 막히므로 사용하지 않는다)
+  function sd2MaskKey(g, atkName) { return 'sd2_mask_' + g + '_' + atkName; }
+  function sd2MaskPath(g, atkName) { return `v2/hero/sd2_mix/mask_${g}_${atkName}.png`; }
+  const _sd2BodyMaskCache = {};
+  function sd2BodyMask(g, atkName) {
+    const key = g + '|' + atkName;
+    if (_sd2BodyMaskCache[key]) return _sd2BodyMaskCache[key];
+    const mk = sd2MaskKey(g, atkName);
+    if (!artReady(mk)) { artLoad(mk, sd2MaskPath(g, atkName)); return null; }
+    _sd2BodyMaskCache[key] = ART_IMG[mk];
+    return ART_IMG[mk];
+  }
+  const _sd2AtkGearCache = {};
+  function sd2AtkGearInvalidate() { for (const k in _sd2BodyMaskCache) delete _sd2BodyMaskCache[k]; for (const k in _sd2AtkGearCache) delete _sd2AtkGearCache[k]; }
+  function sd2AtkGearLayer(g, part, item, atkName) {
+    if (!item) return null;
+    const src = sd2GearLayerImg(g, part, item, 'idle');
+    if (!src) return null;
+    const mk = sd2BodyMask(g, atkName);
+    if (!mk) return null;
+    const key = [g, part, item.line, item.tier, item.grade, atkName].join('|');
+    if (_sd2AtkGearCache[key]) return _sd2AtkGearCache[key];
+    try {
+      const W2 = mk.naturalWidth || mk.width, H2 = mk.naturalHeight || mk.height;
+      const cv = _canvasOf(W2, H2), c = cv.getContext('2d');
+      const an = sd2AtkAnchor(g, atkName);
+      c.drawImage(src, an[0], an[1]);
+      c.globalCompositeOperation = 'destination-in';
+      c.drawImage(mk, 0, 0, W2, H2);
+      c.globalCompositeOperation = 'source-over';
+      _sd2AtkGearCache[key] = cv; return cv;
+    } catch (_) { return null; }
   }
   const _sd2TintCache = {};
   function sd2HeroImg(g, name) { const k = sd2HeroKey(g, name); return artReady(k) ? ART_IMG[k] : null; }
@@ -6980,10 +7251,12 @@ html, body { touch-action: manipulation; }
     if (!artReady(key)) return null;
     return sd2GearTint(img, item.grade);
   }
-  function sd2GearAura(look) {
+  function sd2GearAura(look, wGrade) {
     let best = null;
     for (const sl of ['helm', 'armor', 'cape']) { const it = look.gear && look.gear[sl]; if (it && (!best || it.gi > best.gi)) best = it; }
-    const gr = best ? gearGrade(best.grade) : null;
+    let gr = best ? gearGrade(best.grade) : null;
+    const wg = wGrade ? gearGrade(wGrade) : null;   // v1.0.3.7: 무기 등급 오라도 합산 — 무기 강화가 겉으로 보인다
+    if (wg && (!gr || wg.gi > gr.gi)) gr = wg;
     return gr ? { col: gr.col, a: gr.aura, gi: gr.gi, grade: gr.id } : { col: '#7dd3fc', a: 0, gi: -1, grade: 'C' };
   }
   let _lastHeroFrame = null; // diagnostics: {g, has, name, ready, state, gear}
@@ -7021,15 +7294,16 @@ html, body { touch-action: manipulation; }
   //   · unarmed → atk_fist_0..2 bare-fist punch (fallback: atkpose + procedural punch lunge, no arc, no blade)
   function heroSd2Frame(M, cls, look) {
     const g = look.g, has = look.has, atk = M.atk;
-    let name, artFrame = false;
+    let name, artFrame = false, fam = null, ph = -1;
     if (M.dead) name = 'die';
     else if (atk) {
-      const ph = atk.name === 'windup' ? 0 : (atk.name === 'strike' ? 1 : 2);
+      ph = atk.name === 'windup' ? 0 : (atk.name === 'strike' ? 1 : 2);
       if (cls) {
-        const fam = cls === '한손검' ? 'sword' : (SD2_ATK_BY_CLASS[cls] || 'great');
-        name = `atk_${fam}_${ph}`;
+        const famName = cls === '한손검' ? 'sword' : (SD2_ATK_BY_CLASS[cls] || 'great');
+        fam = famName;
+        name = `atk_${famName}_${ph}`;
         if (!sd2HeroImg(g, name)) name = SD2_ATK_SINGLE[cls] || 'atk_great';
-        if (sd2HeroImg(g, name)) artFrame = true; else name = 'atkpose';
+        if (sd2HeroImg(g, name)) artFrame = true; else { name = 'atkpose'; fam = null; }
       } else {
         name = `atk_fist_${ph}`;
         if (sd2HeroImg(g, name)) artFrame = true; else name = 'atkpose';   // fallback: procedural punch lunge with no sword
@@ -7042,9 +7316,9 @@ html, body { touch-action: manipulation; }
       name = 'walk_' + wi;
     } else name = 'idle';
     let img = sd2HeroImg(g, name);
-    if (!img) { name = 'idle'; img = sd2HeroImg(g, 'idle'); artFrame = false; }
-    if (!img) for (const n of SD2_HERO_NAMES) { img = sd2HeroImg(g, n); if (img) { name = n; artFrame = false; break; } }
-    return { g, has, name, img, artFrame };
+    if (!img) { name = 'idle'; img = sd2HeroImg(g, 'idle'); artFrame = false; fam = null; }
+    if (!img) for (const n of SD2_HERO_NAMES) { img = sd2HeroImg(g, n); if (img) { name = n; artFrame = false; fam = null; break; } }
+    return { g, has, name, img, artFrame, fam, ph };
   }
   function _sd2SlashArc(a, col, rad, a0, a1) {
     if (a <= 0.02) return;
@@ -7068,11 +7342,14 @@ html, body { touch-action: manipulation; }
     const look = sd2HeroLook();
     const F = heroSd2Frame(M, cls, look);
     const layered = F.has && !F.artFrame;
+    // v1.0.3.7: 공격 프레임에도 장비 유지 · 걷기 프레임은 walkpose 자세 장비 레이어
+    const atkGear = !!(F.artFrame && F.has && F.fam && !M.dead);
+    const isWalkF = F.name.indexOf('walk_') === 0;
     const faceSign = (hero.faceSign || 1) >= 0 ? 1 : -1;
     const s = SD2_HERO_SCALE;
     const img = F.img;
-    const aura = sd2GearAura(look);
-    _lastHeroFrame = { g: F.g, has: F.has, name: F.name, ready: !!img, armed: _W.armed, weapon: _W.cls || '', artFrame: !!F.artFrame, gear: look.gear, state: M.dead ? 'dead' : (atk ? ('atk_' + atk.name) : (hero.hurt > 0 ? 'hit' : (!grounded ? 'air' : (moving ? 'walk' : 'idle')))) };
+    const aura = sd2GearAura(look, _W.grade);
+    _lastHeroFrame = { g: F.g, has: F.has, name: F.name, ready: !!img, armed: _W.armed, weapon: _W.cls || '', weaponGrade: _W.grade || 'C', artFrame: !!F.artFrame, atkGear, isWalk: isWalkF, fam: F.fam || null, ph: F.ph, gearPose: isWalkF ? 'walkpose' : (atkGear ? 'idle(masked)' : 'idle'), gear: look.gear, state: M.dead ? 'dead' : (atk ? ('atk_' + atk.name) : (hero.hurt > 0 ? 'hit' : (!grounded ? 'air' : (moving ? 'walk' : 'idle')))) };
 
     const airLift = grounded ? 0 : Math.min(0.75, Math.abs(hero.vy || 0) / 900);
     const jk = hero.jumpT > 0 ? 1 - hero.jumpT / Math.max(0.01, hero.jumpMax) : -1;
@@ -7193,8 +7470,11 @@ html, body { touch-action: manipulation; }
     // ── v1.0.3.3 modular gear layers (cape behind · armor + helm in front) ──
     // v1.0.3.5 (#9849): walk_0..3 alignment keeps head centre x & sole baseline steady across the 4 frames
     const wal = (M.moving && grounded && !atk && SD2_WALK_ALIGN[F.g] && SD2_WALK_ALIGN[F.g][F.name]) || [0, 0];
-    const lpose = (F.name === 'hit') ? 'hit' : (F.name === 'atkpose' ? 'atkpose' : 'idle');
-    const off = (typeof SD2_LAYER_OFF !== 'undefined' && SD2_LAYER_OFF[F.g] && SD2_LAYER_OFF[F.g][F.name]) || [0, 0];
+    // v1.0.3.7: 걷기 프레임은 'walkpose' 자세 장비 레이어 + 프레임별 머리 앵커로 정렬 (유휴 자세 소매 겹침 0)
+    const lpose = isWalkF ? 'walkpose' : ((F.name === 'hit') ? 'hit' : (F.name === 'atkpose' ? 'atkpose' : 'idle'));
+    const off = isWalkF
+      ? (((typeof SD2_WALK_ANCHOR !== 'undefined') && SD2_WALK_ANCHOR[F.g] && SD2_WALK_ANCHOR[F.g][F.name]) || [0, 0])
+      : ((typeof SD2_LAYER_OFF !== 'undefined' && SD2_LAYER_OFF[F.g] && SD2_LAYER_OFF[F.g][F.name]) || [0, 0]);
     const bx = -fw / 2 + wal[0], by = -fh + SD2_HERO_FEET + wal[1];
     const drawGearPart = (part) => {
       const li = sd2GearLayerImg(F.g, part, look.gear[part], lpose);
@@ -7202,11 +7482,37 @@ html, body { touch-action: manipulation; }
     };
     // v1.0.3.5 (#9901/#9923): layered gear only on base poses — not over 3-frame weapon/fist art frames
     if (layered) drawGearPart('cape');
+    // v1.0.3.7: 공격 프레임에서도 망토가 등 뒤에 남는다 (머리 앵커 정렬)
+    const atkAnch = atkGear ? sd2AtkAnchor(F.g, F.name) : null;
+    if (atkGear && look.gear.cape) {
+      const cl = sd2GearLayerImg(F.g, 'cape', look.gear.cape, 'idle');
+      if (cl) ctx.drawImage(cl, bx + atkAnch[0], by + atkAnch[1]);
+    }
 
     // crescent slash arc around the strike (procedural, for the layered atkpose swing / single-pose class attacks)
     if (slashA > 0.02 && !S.lowFx) _sd2SlashArc(slashA, col, 92, -2.35, 0.65);
     ctx.drawImage(img, bx, by, fw, fh);
     if (layered) { drawGearPart('armor'); drawGearPart('helm'); }
+    // v1.0.3.7: 공격 중에도 갑옷·투구 유지 — 프레임 몸통 픽셀 마스크로 클리핑해 뜬 소매·팔 겹침 없음
+    if (atkGear) {
+      for (const part of ['armor', 'helm']) {
+        const ml = sd2AtkGearLayer(F.g, part, look.gear[part], F.name);
+        if (ml) ctx.drawImage(ml, bx, by);
+      }
+    }
+    // v1.0.3.7: 무기 등급(E+) 공격 티어 글로우 (등급별 무기 비주얼)
+    if (atkGear && !S.lowFx) {
+      const wgi = (typeof gearGrade === 'function') ? gearGrade(_W.grade || 'C') : null;
+      if (wgi && wgi.gi >= 2) {
+        ctx.save(); ctx.globalCompositeOperation = 'lighter';
+        const ga = 0.10 + 0.045 * wgi.gi;
+        const gx = -fw * 0.22, gy = -fh * 0.55, gr2 = 34 + wgi.gi * 5;
+        const rg = ctx.createRadialGradient(gx, gy, 2, gx, gy, gr2);
+        rg.addColorStop(0, hexA(wgi.col, ga * 1.6)); rg.addColorStop(1, hexA(wgi.col, 0));
+        ctx.fillStyle = rg; ctx.beginPath(); ctx.arc(gx, gy, gr2, 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
+      }
+    }
     // v1.0.3.5 (#9901/#9923): equipped weapon in hand — same transform as base & gear (zero separation)
     if (_W.armed && !F.artFrame && !M.dead) drawSd2HeldWeapon(ctx, F.g, _W, F.name, fw, fh, -fw / 2, -fh + SD2_HERO_FEET, look.tmogW);
     // white hit-flash silhouette + red rim
@@ -8238,16 +8544,23 @@ html, body { touch-action: manipulation; }
     ctx.restore();
     // 5) v1.0.3.1: loot light beams are Y-sorted together with the hero & monsters (foot Y = z) below
 
-    // 6) Boss red telegraph AoE circles on the ground
+    // 6) Boss red telegraph AoE circles on the ground (v1.0.3.7: 선명한 빨간 경고 장판 + 수축 링 + '!' 표식)
     for (const hz of hazards) {
-      const p = Math.min(1, hz.t / hz.maxT);
+      if ((hz.t || 0) < 0) continue;   // 지연 발동 장판은 아직 표시 전
+      const p = Math.max(0, Math.min(1, hz.t / hz.maxT));
+      const pulse = 0.5 + 0.5 * Math.sin(hz.t * 16);
       ctx.save();
-      ctx.fillStyle = `rgba(239, 68, 68, ${0.12 + p * 0.26})`;
-      ctx.beginPath(); ctx.ellipse(hz.x, hz.y, hz.r, hz.r * 0.34, 0, 0, Math.PI * 2); ctx.fill();
-      ctx.strokeStyle = '#ef4444'; ctx.lineWidth = 2.6;
-      ctx.beginPath(); ctx.ellipse(hz.x, hz.y, hz.r, hz.r * 0.34, 0, 0, Math.PI * 2); ctx.stroke();
-      ctx.fillStyle = 'rgba(254, 202, 202, 0.32)';
-      ctx.beginPath(); ctx.ellipse(hz.x, hz.y, hz.r * p, hz.r * 0.34 * p, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = `rgba(239, 68, 68, ${0.16 + p * 0.30 + pulse * 0.05})`;
+      ctx.beginPath(); ctx.ellipse(hz.x, hz.y, hz.r, hz.r * 0.36, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = '#ff5252'; ctx.lineWidth = 3.2;
+      ctx.beginPath(); ctx.ellipse(hz.x, hz.y, hz.r, hz.r * 0.36, 0, 0, Math.PI * 2); ctx.stroke();
+      ctx.strokeStyle = 'rgba(255, 220, 220, 0.85)'; ctx.lineWidth = 1.4;
+      ctx.beginPath(); ctx.ellipse(hz.x, hz.y, Math.max(1, hz.r * (1 - p * 0.92)), Math.max(1, hz.r * 0.36 * (1 - p * 0.92)), 0, 0, Math.PI * 2); ctx.stroke();
+      ctx.fillStyle = 'rgba(254, 202, 202, 0.30)';
+      ctx.beginPath(); ctx.ellipse(hz.x, hz.y, hz.r * p, hz.r * 0.36 * p, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.font = 'bold 13px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillStyle = '#7f1d1d'; ctx.fillText('!', hz.x + 1, hz.y - hz.r * 0.36 - 3 + 1);
+      ctx.fillStyle = '#ffe4e4'; ctx.fillText('!', hz.x, hz.y - hz.r * 0.36 - 3);
       ctx.restore();
     }
 
@@ -8538,6 +8851,7 @@ html, body { touch-action: manipulation; }
     let h = MON_H_BASE[proto] || 84;
     if (tier === 1) h *= 1.2; else if (tier === 2) h *= 1.5;
     if (e.kind === 'wboss') h *= 1.35; else if (e.isRival) h = 112;
+    if (e.isRaidBoss) h *= 1.9;   // v1.0.3.7: 거대 보스 레이드 — 압도적 거체
     const isFlyer = !!e.flyer;
     const MM = monsterMotionState(e);
     // v1.0.3.2: pick the SD2 4-pose frame (die › hit › atk › idle) when this kind was generated
@@ -8759,6 +9073,7 @@ html, body { touch-action: manipulation; }
   // ── HUD & skill bar ─────────────────────────────────────────────────────────
   // ── v1.0.3.1: real-time circular radar minimap (dungeon ring · hero gold dot · monster dots · boss red pulse) ──
   function drawMiniMap() {
+    return null;   // v1.0.3.7: 우상단 원형 레이더 미니맵 제거 (HUD 정리)
     const cv = document.getElementById('miniMap'); if (!cv) return null;
     try {
       const c = cv.getContext('2d'); if (!c) return null;
@@ -8816,7 +9131,7 @@ html, body { touch-action: manipulation; }
     try {
       const b = BIOMES[(isNM() ? (DUNGEONS.length - 1) : (S.stage - 1)) % BIOMES.length];
       const nmLeft = Math.max(0, Math.ceil(S.nmTime || 0));
-      const lbl = S.inTown ? '🏘️ 안전 마을' : (isPvp() ? '⚔️ PVP 결투장' : (isWB() ? '👑 월드 보스' : (isNM() ? `🔥 악몽 던전 T${S.nmTier}` : `${b.name} ${S.stage}-${stageSubNow()}`)));
+      const lbl = S.inTown ? '🏘️ 안전 마을' : (isPvp() ? '⚔️ PVP 결투장' : (isWB() ? '👑 월드 보스' : (isRaid() ? '💀 거대 레이드 · 아비소스' : (isNM() ? `🌀 무한 균열 ${S.nmTier}층` : `${b.name} ${S.stage}-${stageSubNow()}`))));
       const sl = document.getElementById('stageLbl'); if (sl) sl.textContent = lbl;
       const trk = document.getElementById('trkProg');
       if (trk) trk.textContent = S.inTown ? '휴식' : (isNM() ? `⏱${nmLeft} · ${S.quota}/${S.quotaMax}` : `${S.quota}/${S.quotaMax}`);
@@ -9208,6 +9523,30 @@ html, body { touch-action: manipulation; }
   function updateMqBanner() {
     try {
       const el = $('mqBanner'); if (!el) return;
+      // v1.0.3.7: 첫 3분 가이드 (몬스터 처치 → 보스 도전 → 장비 장착 → 소환) — 완료 전까지 상단 카드로 표시
+      const _g = S.guide || (S.guide = { step: 0 });
+      if (_g.step < GUIDE_STEPS.length) {
+        const st = GUIDE_STEPS[_g.step];
+        const cur = Math.min(st.target, Math.max(0, st.prog()));
+        const skey = 'guide|' + _g.step + '|' + st.title + '|' + st.target;
+        if (_mqKey !== skey) {
+          _mqKey = skey;
+          el.className = 'mq-banner guide';
+          el.innerHTML = `<div class="mq-badge">🧭 가이드 ${_g.step + 1}/4</div>
+            <div class="mq-body"><div class="mq-title">${st.title} <span class="mq-prog" id="mqProg"></span></div>
+            <div class="mq-track"><div class="mq-fill" id="mqFill" style="width:0%"></div></div></div>
+            <div class="mq-reward">${rewardText(st.reward)}</div>
+            <button class="mq-claim" id="mqClaimBtn">진행중</button>`;
+          const btn = $('mqClaimBtn'); if (btn) btn.onclick = () => claimGuideStep(_g.step);
+        }
+        const done = cur >= st.target;
+        const pr = $('mqProg'); if (pr) pr.textContent = `(${cur}/${st.target})`;
+        const fl = $('mqFill'); if (fl) fl.style.width = `${Math.min(100, st.target ? cur / st.target * 100 : 100)}%`;
+        const btn = $('mqClaimBtn');
+        if (btn) { btn.disabled = !done; btn.textContent = done ? '보상 받기' : '진행중'; }
+        el.classList.toggle('ready', done);
+        return;
+      }
       const q = getMainQuest();
       const skey = q.label + '|' + q.title + '|' + q.target + '|' + rewardText(q.reward);
       if (_mqKey !== skey) {
@@ -9303,22 +9642,59 @@ html, body { touch-action: manipulation; }
     };
     return rows[tab] || rows.basic;
   }
-  function statDetailHtml(tab) {
-    const t = ['basic', 'atk', 'def', 'special'].includes(tab) ? tab : 'basic';
-    const rows = statRowsFor(t);
-    return `<div class="stat-grid2">` + rows.map(r => `<div class="stat-row"><span class="sl">${r[0]}</span><span class="sv ${r[2]}">${r[1]}</span></div>`).join('') + `</div>`;
+  // v1.0.3.7: 상세 스탯 통합 — 기본·공격·방어·특수 4탭을 하나의 스크롤 뷰로 합침 (중복 항목 제거)
+  function statUnifiedRows() {
+    const M = C.M || {};
+    const superChance = (C.superCritPct || 0) + Math.max(0, C.crit - 100);
+    const hyperChance = (C.hyperCritPct || 0) + Math.max(0, C.crit - 200);
+    const finalMult = (1 + C.finalAtkPct / 100) * (1 + C.finalDmgPct / 100);
+    const R = (label, val, cls) => `<div class="stat-row"><span class="sl">${label}</span><span class="sv ${cls || ''}">${val}</span></div>`;
+    return [
+      R('전투력', (C.power || 0).toLocaleString(), 'stat-mult'),
+      R('공격력', C.atk.toLocaleString()),
+      R('최대 체력', C.maxHp.toLocaleString()),
+      R('방어력', C.def.toLocaleString()),
+      R('피해 감소', C.dmgRedPct + '%'),
+      R('체력 재생', C.regen + '/초'),
+      R('공격 속도', C.aspd.toFixed(2) + '/초'),
+      R('치명타 확률', C.crit.toFixed(1) + '%'),
+      R('치명타 피해', '×' + C.critDmg.toFixed(2)),
+      R('극대화 치명타', superChance.toFixed(1) + '% (×1.6+)'),
+      R('초월 치명타', hyperChance.toFixed(1) + '% (×2.5+)'),
+      R('회피', (C.evadePct || 0).toFixed(1) + '%'),
+      R('명중', C.hitPct.toFixed(1) + '%'),
+      R('이동 속도', '+' + (C.moveSpdPct || 0).toFixed(1) + '%'),
+      R('방어 무시', (C.defIgnorePct || 0).toFixed(1) + '%'),
+      R('스킬 피해', '+' + (C.skillDmgPct || 0).toFixed(1) + '%', 'stat-add'),
+      R('일반 공격 피해', '+' + (C.normalPct || 0).toFixed(1) + '%', 'stat-add'),
+      R('최종 공격력', '×' + (1 + C.finalAtkPct / 100).toFixed(2) + ' (+' + (C.finalAtkPct || 0).toFixed(1) + '%)', 'stat-mult'),
+      R('최종 피해', '×' + (1 + C.finalDmgPct / 100).toFixed(2) + ' (+' + (C.finalDmgPct || 0).toFixed(1) + '%)', 'stat-mult'),
+      R('최종 종합 배율', '×' + finalMult.toFixed(3), 'stat-mult'),
+      R('보스 피해', '+' + (C.bossPct || 0).toFixed(1) + '%', 'stat-add'),
+      R('대인 피해', '+' + C.pvpPct.toFixed(1) + '%', 'stat-add'),
+      R('대인 피해 감소', C.pvpRedPct.toFixed(1) + '%'),
+      R('상태이상 저항', C.ccResPct.toFixed(1) + '%'),
+      R('최대 마나', C.maxMp.toLocaleString()),
+      R('마나 재생', C.mpRegen.toFixed(1) + '/초'),
+      R('마나 소모 감소', C.mpCostRedPct.toFixed(1) + '%'),
+      R('쿨타임 감소', C.cdPct.toFixed(1) + '%'),
+      R('골드 획득', '+' + Math.round((C.goldMult - 1) * 100) + '%'),
+      R('드랍률', '+' + Math.round((C.dropMult - 1) * 100) + '%'),
+      R('강화석 획득', '+' + (M.dustGainPct || 0).toFixed(1) + '%'),
+      R('폭발 피해', '×' + (C.popMult || 0).toFixed(2) + ' / ' + Math.round(C.popRange || 0) + 'px'),
+      R('검기 수', (C.waveCount || 0) + '개'),
+      R('검기 강화', '+' + (M.wavePct || 0).toFixed(1) + '%'),
+      R('검기 범위', '+' + (M.waveRange || 0).toFixed(1) + '%'),
+      R('기타 유틸', '폭발 연쇄 ' + (M.popChain || 0) + ' · 냉기 ' + (C.tIce || 0)),
+    ].join('');
+  }
+  function statDetailHtml() {
+    return `<div class="stat-grid2">` + statUnifiedRows() + `</div>`;
   }
   function renderStatModal() {
     const body = $('statModalBody'); if (!body) return;
-    const t = ['basic', 'atk', 'def', 'special'].includes(S.statTab) ? S.statTab : 'basic';
-    S.statTab = t;
-    const row = $('statTabRow');
-    if (row) {
-      row.innerHTML = STAT_TABS.map(([k, lbl]) => `<button class="chip ${t === k ? 'on' : ''}" data-sttab="${k}">${lbl}</button>`).join('');
-      row.querySelectorAll('[data-sttab]').forEach(b => b.onclick = () => { S.statTab = b.dataset.sttab; saveState(); renderStatModal(); });
-    }
-    const lbl = STAT_TABS.find(x => x[0] === t)[1];
-    body.innerHTML = `<div class="section-title" style="margin-top:0"><span>${lbl} 스탯</span><span style="font-size:9px;color:#928d7f">${C.w.cls} · 전투력 ${(C.power || 0).toLocaleString()}</span></div>` + statDetailHtml(t);
+    const row = $('statTabRow'); if (row) row.innerHTML = '';
+    body.innerHTML = `<div class="section-title" style="margin-top:0"><span>📊 상세 스탯 (통합)</span><span style="font-size:9px;color:#928d7f">${C.w.cls} · 전투력 ${(C.power || 0).toLocaleString()}</span></div>` + statDetailHtml();
   }
   function openStatModal() { openModal('statModal'); renderStatModal(); }
 
@@ -9466,42 +9842,30 @@ html, body { touch-action: manipulation; }
     } catch (_) {}
   }
 
-  const STAT_SUBTABS = [['up', '⚔️ 기본 강화'], ['daily', '📋 일퀘/업적'], ['misc', '🧰 기타']];
+  // v1.0.3.7: 성장 탭 = 기본 강화 + 통합 상세 스탯(기본·공격·방어·특수) + 어빌리티 (한 스크롤)
   function renderStatTab(body) {
-    const sub = ['up', 'daily', 'misc'].includes(S.subStat) ? S.subStat : 'up';
-    S.subStat = sub;
     if (![1, 10, 100, 'max'].includes(S.statMult)) S.statMult = 1;
     const mult = S.statMult;
-    const subTabs = `<div class="subtab-row">${STAT_SUBTABS.map(([k, lbl]) => `<button class="chip ${sub === k ? 'on' : ''}" data-substat="${k}">${lbl}</button>`).join('')}</div>`;
+    const keyStats = [
+      ['전투력', C.power.toLocaleString(), 'pwr'],
+      ['공격력', C.atk.toLocaleString(), ''],
+      ['방어력', C.def.toLocaleString() + ' (-' + C.dmgRedPct + '%)', ''],
+      ['최대 HP', C.maxHp.toLocaleString() + ' (+' + C.regen + '/초)', ''],
+      ['최대 MP', C.maxMp.toLocaleString() + ' (+' + C.mpRegen + '/초)', ''],
+      ['치명타 확률', C.crit.toFixed(1) + '%', ''],
+      ['치명타 피해', '×' + C.critDmg.toFixed(2), ''],
+      ['공격 속도', C.aspd.toFixed(2) + '/초', ''],
+    ];
     let html =
       `<div class="section-title"><span>⚔️ 성장</span><span>${C.w.cls} · 전투력 ${C.power.toLocaleString()}</span></div>` +
-      (S.testMode ? `<div class="empty-note" style="color:#fdba74">🛠️ 테스트 모드 ON — 위 [TEST 전용] 패널에서 테스트 도구를 사용할 수 있습니다.</div>` : '') +
-      `<div class="shortcut-row">` +
-        `<button class="btn btn-gem" id="statDetailBtn">📊 상세 스탯</button>` +
-        `<button class="btn btn-gold" id="statSageBtn">🔮 현자</button>` +
-        `<button class="btn btn-fire" id="statSmithBtn">🔥 대장간</button>` +
-      `</div>` + subTabs;
-
-    if (sub === 'up') {
-      // top character card + compact 8-row key stat summary
-      const keyStats = [
-        ['전투력', C.power.toLocaleString(), 'pwr'],
-        ['공격력', C.atk.toLocaleString(), ''],
-        ['방어력', C.def.toLocaleString() + ' (-' + C.dmgRedPct + '%)', ''],
-        ['최대 HP', C.maxHp.toLocaleString() + ' (+' + C.regen + '/초)', ''],
-        ['최대 MP', C.maxMp.toLocaleString() + ' (+' + C.mpRegen + '/초)', ''],
-        ['치명타 확률', C.crit.toFixed(1) + '%', ''],
-        ['치명타 피해', '×' + C.critDmg.toFixed(2), ''],
-        ['공격 속도', C.aspd.toFixed(2) + '/초', ''],
-      ];
-      html += `<div class="growth-card"><div class="gc-portrait"><canvas id="growthCharCanvas" width="132" height="150"></canvas></div><div class="gc-stat-list">` +
-        keyStats.map(r => `<div class="gc-row ${r[2]}"><span class="k">${r[0]}</span><span class="v">${r[1]}</span></div>`).join('') + `</div></div>`;
+      (S.testMode ? `<div class="empty-note" style="color:#fdba74">🛠️ 테스트 모드 ON — [TEST 전용] 패널에서 테스트 도구를 사용할 수 있어요.</div>` : '') +
+      `<div class="growth-card"><div class="gc-portrait"><canvas id="growthCharCanvas" width="132" height="150"></canvas></div><div class="gc-stat-list">` +
+        keyStats.map(r => `<div class="gc-row ${r[2]}"><span class="k">${r[0]}</span><span class="v">${r[1]}</span></div>`).join('') + `</div></div>` +
       // upgrade multiplier toggle: +1 / +10 / +100 / 최대
-      html += `<div class="mult-row"><span class="mult-lbl">강화 배수</span>` +
-        [[1, '+1'], [10, '+10'], [100, '+100'], ['max', '최대']].map(p => `<button class="mult-btn ${String(mult) === String(p[0]) ? 'on' : ''}" data-statmult="${p[0]}">${p[1]}</button>`).join('') + `</div>`;
-      // upgrade rows: hard caps, progress bar Lv.X/CAP, exact next value & total cost for chosen multiplier
-      html += `<div class="section-title" style="margin-top:2px"><span>기본 스탯 강화</span><span>🪙 ${S.gold.toLocaleString()}</span></div>`;
-      html += STAT_UPGRADE_DEFS.map(def => {
+      `<div class="mult-row"><span class="mult-lbl">강화 배수</span>` +
+        [[1, '+1'], [10, '+10'], [100, '+100'], ['max', '최대']].map(p => `<button class="mult-btn ${String(mult) === String(p[0]) ? 'on' : ''}" data-statmult="${p[0]}">${p[1]}</button>`).join('') + `</div>` +
+      `<div class="section-title" style="margin-top:2px"><span>기본 스탯 강화</span><span>🪙 ${S.gold.toLocaleString()}</span></div>` +
+      STAT_UPGRADE_DEFS.map(def => {
         const lv = statClampLv(def.k, S.stats[def.k] || 1);
         const cap = statCap(def.k);
         const plan = statUpgradePlan(def.k, lv, mult, S.gold);
@@ -9521,37 +9885,14 @@ html, body { touch-action: manipulation; }
           <div class="up-next">${nextHtml}</div>
           <div class="up-bottom"><div class="up-bar"><div style="width:${pct.toFixed(1)}%"></div></div>${btn}</div>
         </div>`;
-      }).join('');
-    } else if (sub === 'daily') {
-      html +=
-        `<div class="passive-box" style="margin-top:0"><div class="section-title"><span>🏅 칭호 · 업적</span><span>${ACHIEVEMENTS.filter(a => achDone(a)).length}/${ACHIEVEMENTS.length} 달성</span></div>` +
-          `<div class="sub" style="font-size:10px;color:var(--muted);margin-bottom:6px">달성한 업적의 칭호는 영구 효과를 주며, 1개를 골라 프로필에 표시할 수 있습니다.</div>` +
-          `<button class="btn btn-gold" style="width:100%" id="statProfBtn">👤 프로필 & 업적 열기</button>` +
-        `</div>` +
-        `<div class="passive-box"><div class="section-title"><span>📋 일일 퀘스트</span><span>합계 💎230 / 일</span></div>` +
-          DAILY_QUESTS.map(q => {
-            const cur = Math.min(q.target, S[q.stat] || 0), done = S.dqClaimed && S.dqClaimed[q.id];
-            const ready = cur >= q.target && !done;
-            return `<div class="p-item"><span><b>${q.name}</b> (${cur}/${q.target})</span><button class="btn ${ready ? 'btn-gold' : ''} btn-mini" data-dq="${q.id}" ${!ready ? 'disabled' : ''}>${done ? '완료' : `💎${q.gem}`}</button></div>`;
-          }).join('') +
-        `</div>`;
-    } else {
-      html +=
-        `<div class="passive-box" style="margin-top:0"><div class="section-title"><span>🧰 기타 · 편의 기능</span></div>` +
-          `<div class="card-grid" style="margin-bottom:6px"><button class="btn" id="statSaverBtn">🔋 절전 모드 실행</button><button class="btn" id="statOptBtn">⚙️ 옵션 · 사운드/백업</button></div>` +
-          `<div class="card-grid" style="margin-bottom:6px"><button class="btn" id="statCineBtn">🎬 보스 연출 ${S.cineSkip ? '생략 중' : 'ON'}</button><button class="btn" id="statBgmBtn">🎵 BGM ${S.bgmOn ? 'ON' : 'OFF'}</button></div>` +
-          `<div class="card-grid"><button class="btn" id="statSfxBtn">🔊 효과음 ${S.sfxOn ? 'ON' : 'OFF'}</button><button class="btn" id="statFxBtn">✨ 이펙트 ${S.lowFx ? '저사양' : '고화질'}</button></div>` +
-          `<div class="empty-note" style="padding-bottom:0">세이브 내보내기/불러오기 · 카메라 줌 · 테스트 모드는 [⚙️ 옵션]에 있어요.</div>` +
-        `</div>` +
-        `<div class="passive-box"><div class="section-title"><span>📌 진행 요약</span></div>` +
-          `<div class="stat-row"><span class="sl">도달 스테이지</span><span class="sv">${Math.max(1, S.stage || 1)}-${stageSubNow()} (최고 ${S.maxStage || 1}-${maxSubForRegion(Math.max(1, S.maxStage || 1))})</span></div>` +
-          `<div class="stat-row"><span class="sl">소환</span><span class="sv">총 ${S.pulls || 0}회</span></div>` +
-          `<div class="stat-row"><span class="sl">보관 창고</span><span class="sv">${(S.stash || []).length}/${S.stashMax || STASH_MAX}칸</span></div>` +
-        `</div>`;
-    }
+      }).join('') +
+      // unified detail stats (기본·공격·방어·특수 → 하나의 스크롤 뷰)
+      `<div class="section-title" style="margin-top:10px"><span>📊 상세 스탯 (기본·공격·방어·특수 통합)</span><span>${C.w.cls} · 전투력 ${(C.power || 0).toLocaleString()}</span></div>` +
+      `<div class="passive-box" style="margin-top:0;margin-bottom:8px"><div class="stat-grid2">` + statUnifiedRows() + `</div></div>` +
+      `<div class="section-title" style="margin-top:6px"><span>🔮 어빌리티 · 특성</span><span style="font-size:9px;color:#928d7f">마을 현자에게서도 동일하게 변경</span></div>` +
+      `<div id="statAbilityBox">` + sageInnerHtml() + `</div>`;
     body.innerHTML = html;
 
-    body.querySelectorAll('[data-substat]').forEach(b => b.onclick = () => { S.subStat = b.dataset.substat; playSfx('tap'); saveState(); renderTab(); });
     body.querySelectorAll('[data-statmult]').forEach(b => b.onclick = () => {
       const v = b.dataset.statmult; S.statMult = v === 'max' ? 'max' : Number(v);
       playSfx('tap'); saveState(); renderTab();
@@ -9565,16 +9906,50 @@ html, body { touch-action: manipulation; }
       const def = STAT_UPGRADE_DEFS.find(x => x.k === k);
       toast(`${def ? def.ico + ' ' + def.name : k} Lv.${plan.cur} → Lv.${plan.target} (+${plan.steps})`);
     });
-    const sdb = $('statDetailBtn'); if (sdb) sdb.onclick = openStatModal;
-    const ssb = $('statSageBtn'); if (ssb) ssb.onclick = openSageModal;
-    const smb = $('statSmithBtn'); if (smb) smb.onclick = openSmithModal;
-    const spb = $('statProfBtn'); if (spb) spb.onclick = openProfileModal;
-    const ssv = $('statSaverBtn'); if (ssv) ssv.onclick = () => { openModal('saverModal'); updateHUD(); };
-    const sopt = $('statOptBtn'); if (sopt) sopt.onclick = () => { renderOptionsModal(); openModal('optModal'); };
-    const scn = $('statCineBtn'); if (scn) scn.onclick = () => { S.cineSkip = !S.cineSkip; saveState(); renderTab(); };
-    const sbg = $('statBgmBtn'); if (sbg) sbg.onclick = () => { S.bgmOn = !S.bgmOn; if (S.bgmOn) unlockAudio(); updateBgm(); saveState(); renderTab(); };
-    const ssf = $('statSfxBtn'); if (ssf) ssf.onclick = () => { S.sfxOn = !S.sfxOn; if (S.sfxOn) playSfx('pop'); saveState(); renderTab(); };
-    const sfx2 = $('statFxBtn'); if (sfx2) sfx2.onclick = () => { S.lowFx = !S.lowFx; saveState(); renderTab(); };
+    try { bindSageInner($('statAbilityBox')); } catch (_) {}
+    drawGrowthPreview();
+  }
+
+  // ── 📜 퀘스트 탭 (v1.0.3.7): 3분 가이드 + 일일 퀘스트 + 업적·칭호 ──────────────
+  function renderQuestTab(body) {
+    const g = S.guide || (S.guide = { step: 0 });
+    const gRows = GUIDE_STEPS.map((st, i) => {
+      const cur = Math.min(st.target, Math.max(0, st.prog()));
+      const claimed = i < g.step, active = i === g.step, ready = active && cur >= st.target;
+      return `<div class="p-item guide-step ${claimed ? 'done' : (active ? 'cur' : 'wait')}"><span>${claimed ? '✅' : (i + 1) + '.'} <b>${st.title}</b> (${cur}/${st.target})</span><button class="btn ${ready ? 'btn-gold' : ''} btn-mini" data-guideclaim="${i}" ${!ready ? 'disabled' : ''}>${claimed ? '완료' : rewardText(st.reward)}</button></div>`;
+    }).join('');
+    const dqRows = DAILY_QUESTS.map(q => {
+      const cur = Math.min(q.target, S[q.stat] || 0), done = S.dqClaimed && S.dqClaimed[q.id];
+      const ready = cur >= q.target && !done;
+      return `<div class="p-item"><span><b>${q.name}</b> (${cur}/${q.target})</span><button class="btn ${ready ? 'btn-gold' : ''} btn-mini" data-dq="${q.id}" ${!ready ? 'disabled' : ''}>${done ? '완료' : `💎${q.gem}`}</button></div>`;
+    }).join('');
+    const achDoneN = ACHIEVEMENTS.filter(a => achDone(a)).length;
+    const achRows = ACHIEVEMENTS.map(a => {
+      const p = Math.min(a.target, achProg(a)), done = p >= a.target, claimed = !!((S.achieved || {})[a.id]);
+      const eq = S.eqTitle === a.id;
+      const eff = Object.entries(a.title || {}).filter(([, v]) => v).map(([k, v]) => `${statLabel(k)} +${v}%`).join(' · ');
+      return `<div class="ach-row ${done ? 'done' : ''}">
+        <div class="ach-ico">${done ? a.icon : '🔒'}</div>
+        <div class="ach-meta">
+          <div class="ach-name"><span class="${RARITY[a.r].cls}">[${a.name}]</span> <span class="ach-desc">${a.desc}</span></div>
+          <div class="ach-track"><div class="ach-fill" style="width:${Math.min(100, p / Math.max(1, a.target) * 100)}%"></div></div>
+          <div class="ach-sub">${done ? '달성' : `${p.toLocaleString()} / ${a.target.toLocaleString()}`} · ${a.cat} · 칭호 ${eff} · 보상 ${rewardText(a.reward)}</div>
+        </div>
+        <div class="ach-btns">
+          ${done ? `<button class="btn btn-mini ${eq ? 'btn-ok' : ''}" data-eqtitle="${a.id}">${eq ? '해제' : '칭호'}</button>` : ''}
+          ${done && !claimed ? `<button class="btn btn-mini btn-gold" data-claimach="${a.id}">보상</button>` : (claimed ? `<span style="font-size:8px;color:#34d399">완료</span>` : '')}
+        </div>
+      </div>`;
+    }).join('');
+    body.innerHTML =
+      `<div class="section-title"><span>📜 퀘스트</span><span>가이드 ${Math.min(g.step, GUIDE_STEPS.length)}/${GUIDE_STEPS.length} · 업적 ${achDoneN}/${ACHIEVEMENTS.length}</span></div>` +
+      `<div class="passive-box" style="margin-top:0"><div class="section-title"><span>🧭 첫 3분 가이드</span><span style="font-size:9px;color:#928d7f">몬스터 처치 → 보스 도전 → 장비 장착 → 소환</span></div>${gRows}</div>` +
+      `<div class="passive-box"><div class="section-title"><span>📋 일일 퀘스트</span><span>합계 💎230 / 일</span></div>${dqRows}</div>` +
+      `<div class="passive-box"><div class="section-title"><span>🏅 업적 · 칭호</span><span>${achDoneN}/${ACHIEVEMENTS.length} 달성</span></div>` +
+        `<div class="sub" style="font-size:10px;color:var(--muted);margin-bottom:4px">달성한 업적의 칭호는 영구 효과를 주며, 1개를 골라 프로필에 표시할 수 있습니다.</div>` +
+        `<button class="btn btn-gold" style="width:100%;margin-bottom:5px" id="statProfBtn">👤 프로필 & 업적 열기</button>${achRows}</div>`;
+
+    body.querySelectorAll('[data-guideclaim]').forEach(b => b.onclick = () => { claimGuideStep(Number(b.dataset.guideclaim)); });
     body.querySelectorAll('[data-dq]').forEach(btn => btn.onclick = () => {
       const q = DAILY_QUESTS.find(x => x.id === btn.dataset.dq); if (!q) return;
       S.dqClaimed = S.dqClaimed || {};
@@ -9582,7 +9957,38 @@ html, body { touch-action: manipulation; }
       S.dqClaimed[q.id] = true; S.gems += q.gem; playSfx('legend'); saveState(); renderTab(); updateHUD();
       toast(`📋 퀘스트 보상 +${q.gem}💎!`);
     });
-    if (sub === 'up') drawGrowthPreview();
+    const spb = $('statProfBtn'); if (spb) spb.onclick = openProfileModal;
+    body.querySelectorAll('[data-claimach]').forEach(b => b.onclick = () => {
+      const a = ACHIEVEMENTS.find(x => x.id === b.dataset.claimach); if (!a || !achDone(a)) return;
+      S.achieved = S.achieved || {};
+      if (S.achieved[a.id]) return;
+      S.achieved[a.id] = 1;
+      if (a.reward.gems) S.gems += a.reward.gems;
+      if (a.reward.gold) S.gold += a.reward.gold;
+      if (a.reward.dust) S.dust = (S.dust || 0) + a.reward.dust;
+      playSfx('legend'); saveState(); renderTab(); updateHUD();
+      toast(`🏅 [${a.name}] 업적 보상: ${rewardText(a.reward)}`);
+    });
+    body.querySelectorAll('[data-eqtitle]').forEach(b => b.onclick = () => {
+      const a = ACHIEVEMENTS.find(x => x.id === b.dataset.eqtitle); if (!a || !achDone(a)) return;
+      S.eqTitle = S.eqTitle === a.id ? null : a.id;
+      saveState(); updateProfileCard(); renderTab();
+      toast(S.eqTitle ? `🏅 칭호 장착: [${a.name}]` : '칭호 해제');
+    });
+  }
+  function claimGuideStep(idx) {
+    const g = S.guide || (S.guide = { step: 0 });
+    if (idx !== g.step) return;
+    const st = GUIDE_STEPS[idx]; if (!st) return;
+    if (Math.min(st.target, Math.max(0, st.prog())) < st.target) return;
+    const rw = st.reward || {};
+    if (rw.gems) S.gems += rw.gems;
+    if (rw.gold) S.gold += rw.gold;
+    if (rw.dust) S.dust = (S.dust || 0) + rw.dust;
+    g.step = idx + 1;
+    playSfx('quest'); haptic(30);
+    toast(`🧭 가이드 ${idx + 1}/4 완료! ${rewardText(rw)}${g.step >= GUIDE_STEPS.length ? ' — 가이드 완료! 이제 메인 퀘스트가 표시됩니다' : ''}`);
+    saveState(); _mqKey = ''; updateMqBanner(); renderTab(); updateHUD();
   }
 
   // ── v1.0.5: 3-zone Stage Portal (chapter strip → stage row list → preview hero card) ─────────
@@ -9697,8 +10103,16 @@ html, body { touch-action: manipulation; }
     const gemTxt = bInfo.chapter ? `최초 +${Math.min(70, 30 + (selR - 1) * 6)}` : `최초 +${6 + selR * 2}`;
     const gearTxt = (bInfo.chapter || selR >= 4) ? '🎁 장비 확정' : '🎁 장비 3.2%';
     const autoOn = !!S.autoAdvance;
+    // v1.0.3.7: 캠페인 1-1 ~ 8-5 난이도 3단계 (쉬움 / 보통 / 어려움) — 해금된 난이도만 선택 가능
+    const curDiff = (typeof diffDef === 'function') ? diffDef(S.difficulty) : { id: 'normal', name: '보통', icon: '🟡', col: '#facc15', tele: 1.5, desc: '' };
+    const diffRow = `<div class="mult-row diff-row" style="margin-bottom:3px"><span class="mult-lbl">난이도</span>` + DIFFICULTIES.map(df => {
+      const un = diffUnlocked(df.id);
+      return `<button class="mult-btn diff-btn ${S.difficulty === df.id ? 'on' : ''} ${un ? '' : 'locked'}" data-diff="${df.id}" ${un ? '' : 'disabled'} style="border-color:${un ? df.col : '#3a3d4c'};color:${un ? df.col : '#6b7280'}" title="${df.desc}">${df.icon} ${df.name}${un ? '' : ' 🔒'}</button>`;
+    }).join('') + `</div>` +
+      `<div class="empty-note diff-note" style="padding:0 2px 4px">${curDiff.icon} <b style="color:${curDiff.col}">${curDiff.name}</b> — ${curDiff.desc}${diffUnlocked('hard') ? '' : ' · 🔒 보통: 쉬움에서 보스 처치 / 어려움: 보통에서 보스 처치'}</div>`;
     body.innerHTML =
       `<div class="section-title"><span>🗺️ 스테이지 포탈</span><span>최고 ${maxR}-${maxSubForRegion(maxR)} · 진행 ${S.stage}-${stageSubNow()}</span></div>` +
+      diffRow +
       `<div class="mult-row" style="margin-bottom:5px"><span class="mult-lbl">자동 등반 (보스 자동 도전)</span><button class="inv-tog ${autoOn ? 'on' : ''}" id="stageAutoBtn" style="flex:1;padding:5px 6px;font-size:9px">${autoOn ? '▶ 자동 등반 ON' : '⏸ 자동 등반 OFF'}</button></div>` +
       `<div class="chap-strip">${stripHtml}</div>` +
       `<div class="stage-list">${rowsHtml}</div>` +
@@ -9732,42 +10146,62 @@ html, body { touch-action: manipulation; }
       enterDungeon('normal', Number(b.dataset.enterN));
     });
     const sab = $('stageAutoBtn'); if (sab) sab.onclick = () => toggleAutoAdvance();
+    body.querySelectorAll('[data-diff]').forEach(b => b.onclick = () => {
+      const id = b.dataset.diff;
+      if (!diffUnlocked(id)) return toast('🔒 이전 난이도에서 보스를 처치하면 해금됩니다');
+      S.difficulty = id; playSfx('tap'); saveState(); renderTab(); updateHUD();
+      toast(`난이도 변경: ${diffDef(id).icon} ${diffDef(id).name} — ${diffDef(id).desc}`);
+    });
     drawStagePreview(selR, selS);
   }
 
-  // ── 컨텐츠 tab: [악몽 균열] [월드 보스] [PVP 결투장] — one content at a time ──────
-  const CONTENT_TABS = [['nm', '🔥 악몽 균열'], ['wb', '👑 월드 보스'], ['pvp', '⚔️ PVP 결투장']];
+  // ── 컨텐츠 tab: [무한 균열] [거대 레이드] [월드 보스] [PVP 결투장] — one content at a time ──────
+  const CONTENT_TABS = [['nm', '🌀 무한 균열'], ['raid', '💀 거대 레이드'], ['wb', '👑 월드 보스'], ['pvp', '⚔️ PVP 결투장']];
   function renderContentTab(body) {
-    const sub = ['nm', 'wb', 'pvp'].includes(S.subContent) ? S.subContent : 'nm';
+    const sub = ['nm', 'raid', 'wb', 'pvp'].includes(S.subContent) ? S.subContent : 'nm';
     S.subContent = sub;
     const today = todayKey();
     const pvpDone = S.arenaDate === today;
-    const maxT = Math.max(1, S.nmMaxTier || 1);
-    const selT = Math.max(1, Math.min(maxT, S.nmSelTier || maxT));
-    S.nmSelTier = selT;
+    const selF = Math.max(1, Math.min(RIFT_FLOOR_MAX, Math.floor(S.riftSelFloor || S.nmSelTier || 1)));
+    S.riftSelFloor = selF;
     const tabsBar = `<div class="subtab-row">${CONTENT_TABS.map(([k, lbl]) => `<button class="chip ${sub === k ? 'on' : ''}" data-csub="${k}">${lbl}</button>`).join('')}</div>`;
     let html = tabsBar;
     if (sub === 'nm') {
-      const nm = nmMods(selT);
-      const nmActive = isNM() && S.nmTier === selT;
+      const nm = nmMods(selF);
+      const nmActive = isNM() && S.nmTier === selF;
       const nmLeft = Math.max(0, Math.ceil(S.nmTime || 0));
-      const qMax = Math.min(140, 64 + selT * 6);
-      const tierChips = Array.from({ length: maxT }, (_, i) => i + 1).map(t => `<button class="tier-chip ${t === selT ? 'on' : ''}" data-nmsel="${t}">T${t}</button>`).join('');
+      const qMax = Math.min(140, 64 + Math.min(90, selF) * 6);
       const modRows = nm.mods.map(m => `<div class="mod-line"><span class="mod-risk">⚠️ ${m.risk} <span style="color:#928d7f">(${m.name})</span></span><span class="mod-reward">🎁 ${m.reward}</span></div>`).join('');
+      const chips = [1, 2, 3, 5, 8, 10, 15, 20, 30, 50].map(f => `<button class="tier-chip ${f === selF ? 'on' : ''}" data-rifself="${f}">${f}층</button>`).join('');
       html +=
-        `<div class="section-title"><span>🔥 악몽 던전 (균열)</span><span>최고 돌파 T${maxT} · ⏱ ${NM_TIME_LIMIT}초 타임어택</span></div>` +
+        `<div class="section-title"><span>🌀 무한 균열</span><span>최고 돌파 ${S.riftMaxFloor || 1}층 · ⏱ ${NM_TIME_LIMIT}초 타임어택</span></div>` +
         `<div class="passive-box" style="margin-top:0;margin-bottom:7px">
-          <div class="section-title" style="margin-bottom:4px"><span>티어 선택 (T1 ~ 최고 돌파 T${maxT})</span><span style="font-size:9px;color:#928d7f">${isNM() ? `⏱ ${nmLeft}초` : '직접 선택 가능'}</span></div>
-          <div class="tier-row">${tierChips}</div>
-          <div class="mod-line"><span class="mod-risk">📊 선택: T${selT} — 몬스터 ${Math.min(125, Math.round(78 + (selT - 1) * 6))}마리 · 드랍 Lv.${40 + selT * 10}</span><span class="mod-reward">드랍 +${nm.dropPct}%</span></div>
-          <div class="section-title" style="margin:6px 0 3px"><span>리스크 / 리워드 모디파이어 (${nm.mods.length}개)</span></div>
+          <div class="section-title" style="margin-bottom:4px"><span>층 선택 — 1층 = 어려움 8-5 기준선 · ∞ 자유 선택</span><span style="font-size:9px;color:#928d7f">${isNM() ? `⏱ ${nmLeft}초` : '자유 선택'}</span></div>
+          <div class="tier-row">${chips}</div>
+          <div class="rift-jump"><span class="mult-lbl">층 직접 입력</span><input type="number" id="riftFloorInput" min="1" max="${RIFT_FLOOR_MAX}" value="${selF}" inputmode="numeric"><button class="btn btn-mini btn-gold" id="riftGoBtn">🌀 ${selF}층 입장</button><button class="btn btn-mini" id="riftPlus10">+10층</button></div>
+          <div class="mod-line"><span class="mod-risk">📊 선택: ${selF}층 — 몬스터 ${Math.min(125, 78 + Math.min(60, selF - 1) * 6)}마리 · 체력 ×${nm.hpMult.toFixed(2)} · 공격 ×${nm.atkMult.toFixed(2)} · 예고 ${riftTeleWindow(selF).toFixed(2)}초</span><span class="mod-reward">드랍 +${nm.dropPct}%</span></div>
+          <div class="section-title" style="margin:6px 0 3px"><span>균열 변이 (${nm.mods.length}개)</span></div>
           ${modRows}
-          <div class="mod-line"><span class="mod-risk">🎯 목표: ${NM_TIME_LIMIT}초 안에 처치 게이지(${qMax})를 채우고 보스를 처치 → <b>T${selT + 1}</b> 개방</span><span class="mod-reward">⏰ 시간 초과 시 실패</span></div>
-          <div class="mod-line"><span class="mod-risk">💠 티어 구간 전용 보상 [T${selT}]</span><span class="mod-reward">${nm.bracket.label} (${nm.bracket.shards.map(k => RARITY[k].label).join('·')} 파편 ${nm.bracket.min}~${nm.bracket.max})</span></div>
-          <div class="mod-line"><span class="mod-risk">구간 보상표</span><span class="mod-reward" style="font-size:9px">T1~3 영웅·전설 · T4~6 신화 · T7~8 불멸 · T9~10 초월 · T11+ 태초</span></div>
-          <div class="card-grid" style="margin-top:6px"><button class="btn btn-fire" id="enterNmBtn">${nmActive && !S.bossMode ? 'T' + selT + ' 재입장' : 'T' + selT + ' 입장'}</button><button class="btn btn-gold" id="nmBossBtn" ${!nmActive ? 'disabled' : ''}>${S.bossMode ? '보스 전투 중' : ((S.bossUnlocked || S.quota >= S.quotaMax) ? '☠️ 보스 도전' : `게이지 ${S.quota}/${S.quotaMax}`)}</button></div>
-          ${nmActive && S.bossMode ? `<div class="empty-note" style="padding-top:4px;color:#fca5a5">⏱ 남은 시간 ${nmLeft}초 — 보스를 처치하면 T${selT + 1} 개방!</div>` : ''}
+          <div class="mod-line"><span class="mod-risk">🎯 목표: ${NM_TIME_LIMIT}초 안에 처치 게이지(${qMax})를 채우고 보스를 처치 → ${selF + 1}층 돌파 기록</span><span class="mod-reward">⏰ 시간 초과 시 실패</span></div>
+          <div class="mod-line"><span class="mod-risk">💠 ${selF}층 전용 보상</span><span class="mod-reward">${nm.bracket.label} (${nm.bracket.shards.map(k => RARITY[k].label).join('·')} 파편 ${nm.bracket.min}~${nm.bracket.max})</span></div>
+          <div class="mod-line"><span class="mod-risk">구간 보상표</span><span class="mod-reward" style="font-size:9px">1~3층 영웅·전설 · 4~6층 신화 · 7~8층 불멸 · 9~10층 초월 · 11층+ 태초</span></div>
+          <div class="card-grid" style="margin-top:6px"><button class="btn btn-fire" id="enterNmBtn">${nmActive && !S.bossMode ? selF + '층 재입장' : selF + '층 입장'}</button><button class="btn btn-gold" id="nmBossBtn" ${!nmActive ? 'disabled' : ''}>${S.bossMode ? '보스 전투 중' : ((S.bossUnlocked || S.quota >= S.quotaMax) ? '☠️ 보스 도전' : `게이지 ${S.quota}/${S.quotaMax}`)}</button></div>
+          ${nmActive && S.bossMode ? `<div class="empty-note" style="padding-top:4px;color:#fca5a5">⏱ 남은 시간 ${nmLeft}초 — 보스를 처치하면 ${selF + 1}층 돌파 기록!</div>` : ''}
         </div>`;
+    } else if (sub === 'raid') {
+      const rc = S.raidClears || 0;
+      html +=
+        `<div class="section-title"><span>💀 거대 보스 레이드</span><span>토벌 ${rc}회</span></div>` +
+        `<div class="raid-card">
+          <div class="raid-art-wrap"><div class="raid-art-glow"></div><img class="raid-boss-art" src="v2/mobs/sd2/abyss_fiend_lord_idle.png" alt="" draggable="false"><div class="raid-tag">☠️ ENDGAME RAID</div></div>
+          <div class="raid-meta">
+            <div class="raid-name">심연의 거신왕 · <b>아비소스</b></div>
+            <div class="raid-sub">거대 보스 전용 엔드게임 레이드 — 거체의 압도적 스케일과 3종 전조 패턴(<b>단일 강타 · 직선 돌진 · 고리 폭발</b>)을 피해 토벌하세요!</div>
+            <div class="raid-rewards"><span class="rw-chip">🪙 골드 3,200+</span><span class="rw-chip">💎 80</span><span class="rw-chip">⚒️ 강화석 40</span><span class="rw-chip">💠 초월 파편 +2</span><span class="rw-chip">💠 태초 파편 +1</span><span class="rw-chip">🎁 T 무기 확정</span><span class="rw-chip">🎁 L 장비 2개 확정</span></div>
+            <button class="btn btn-fire" id="raidEnterBtn" style="width:100%;margin-top:6px">💀 거대 보스 아비소스 도전</button>
+          </div>
+        </div>` +
+        `<div class="empty-note">예고 반응 시간 1.35초 · 거대 체력/공격 · 입장 제한 없음 (자유 도전).</div>`;
     } else if (sub === 'wb') {
       const tk = S.wbTickets != null ? S.wbTickets : 2;
       html +=
@@ -9782,10 +10216,17 @@ html, body { touch-action: manipulation; }
     body.innerHTML = html;
 
     body.querySelectorAll('[data-csub]').forEach(b => b.onclick = () => { S.subContent = b.dataset.csub; playSfx('tap'); saveState(); renderTab(); });
-    body.querySelectorAll('[data-nmsel]').forEach(b => b.onclick = () => { S.nmSelTier = Number(b.dataset.nmsel); saveState(); renderTab(); });
-    const en = $('enterNmBtn'); if (en) en.onclick = () => enterDungeon('nightmare', selT);
+    body.querySelectorAll('[data-rifself]').forEach(b => b.onclick = () => { S.riftSelFloor = Number(b.dataset.rifself); saveState(); renderTab(); });
+    const rgo = $('riftGoBtn'); if (rgo) rgo.onclick = () => {
+      const inp = $('riftFloorInput');
+      const v = Math.max(1, Math.min(RIFT_FLOOR_MAX, Math.floor(Number(inp && inp.value) || 1)));
+      S.riftSelFloor = v; saveState(); enterDungeon('nightmare', v);
+    };
+    const rp10 = $('riftPlus10'); if (rp10) rp10.onclick = () => { S.riftSelFloor = Math.min(RIFT_FLOOR_MAX, (S.riftSelFloor || 1) + 10); saveState(); renderTab(); };
+    const en = $('enterNmBtn'); if (en) en.onclick = () => enterDungeon('nightmare', S.riftSelFloor || 1);
     const nb = $('nmBossBtn');
     if (nb) nb.onclick = () => { if (isNM() && (S.bossUnlocked || S.quota >= S.quotaMax || S.bossMode)) enterBoss(); else toast('처치 게이지를 먼저 채워 주세요!'); };
+    const rdb = $('raidEnterBtn'); if (rdb) rdb.onclick = () => enterDungeon('raid', 1);
     const wbb = $('wbBtn');
     if (wbb) wbb.onclick = () => { if ((S.wbTickets != null ? S.wbTickets : 2) <= 0) return toast('입장권이 부족해요!'); enterDungeon('worldboss', 1); };
     const pb = $('pvpBtn'); if (pb) pb.onclick = () => enterDungeon('pvp', 1);
@@ -9903,9 +10344,17 @@ html, body { touch-action: manipulation; }
       toast(moved ? `📤 창고 장비 ${moved}개 가방으로 꺼내기 완료!` : '꺼낼 장비가 없거나 가방이 가득 찼어요!');
     };
   }
+  // v1.0.3.7: 랜덤 롤(±15%) 표시 — 실제 롤 값과 최소~최대 범위를 함께
+  function dropAffixHtml(d) {
+    const parts = (d.affixes || []).map(a => (a.min != null && a.max != null)
+      ? `<span title="랜덤 롤 ±15%">${a.label} +${a.val}${a.unit} <span style="color:#928d7f;font-size:9px">(${a.min}~${a.max})</span></span>`
+      : `${a.label} +${a.val}${a.unit}`);
+    const hasRange = (d.affixes || []).some(a => a.min != null);
+    return parts.join(' · ') + (hasRange ? ' <span style="color:#928d7f;font-size:8.5px">· 랜덤 롤 ±15% (실제 값 (최소~최대))</span>' : '');
+  }
   function openStashDetail(id) {
     const d = (S.stash || []).find(x => x.id === id); if (!d) return;
-    const normalA = (d.affixes || []).map(a => `${a.label} +${a.val}${a.unit}`).join(' · ');
+    const normalA = dropAffixHtml(d);   // v1.0.3.7: 랜덤 롤 ±15% 실제 값 + (최소~최대) 범위
     const skillA = (d.skillAffixes || []).map(a => `<span style="color:#fde68a">✨ ${a.label}${a.val}${a.unit}</span>`).join(' · ');
     const setObj = d.setId ? SETS.find(x => x.id === d.setId) : null;
     openDetail('창고 장비 상세',
@@ -9958,52 +10407,64 @@ html, body { touch-action: manipulation; }
 
   // 🔮 현자: 어빌리티 3줄 리롤(잠금/프리셋) + 빌드 특성 트리
   function openSageModal() { renderSageModal(); openModal('sageModal'); }
-  function renderSageModal() {
-    const body = $('sageBody'); if (!body) return;
+  function sageInnerHtml() {
     const cp = Math.min(S.abilPreset || 0, Math.max(0, (S.abilPresets || []).length - 1));
     const names = S.abilPresetNames || ['세팅 1'];
     const locks = (S.abilities || []).filter(a => a.locked).length;
-    body.innerHTML =
-      `<div class="passive-box" style="margin-top:0"><div class="section-title"><span>🎲 어빌리티 3줄 · 세팅/비교</span><button class="btn btn-gem btn-mini" id="rerollAbilBtn">리롤 💎${50 + locks * 50}</button></div>` +
-        `<div class="chip-row" style="margin-bottom:5px">${names.map((nm, i) => `<button class="chip ${cp === i ? 'on' : ''}" data-apre="${i}">${nm}</button>`).join('')}</div>` +
-        `<div class="fbtn-row"><button class="btn btn-mini" id="saveAbilBtn">💾 저장</button><button class="btn btn-mini btn-ok" id="addAbilBtn">➕ 추가</button><button class="btn btn-mini" id="renAbilBtn">✏️ 이름 변경</button><button class="btn btn-mini btn-danger" id="delAbilBtn">🗑 삭제</button></div>` +
-        abilDiffBar() +
-        (S.abilities || []).map((ab, i) => `<div class="p-item"><span class="${RARITY[ab.r].cls}">${abilLabel(ab)}</span><button class="btn ${ab.locked ? 'btn-ok' : ''} btn-mini" data-lkab="${i}">${ab.locked ? '🔒잠금' : '🔓잠금'}</button></div>`).join('') +
-        `<div class="sub" style="font-size:9px;color:var(--muted);margin-top:4px">등급 확률: C 45% · R 35% · E 16% · L 4% (잠글수록 리롤 비용 💎+50)</div>` +
-      `</div>` +
-      `<div class="passive-box"><div class="section-title"><span>⚡ 빌드 특성 트리</span><span style="color:var(--gold)">남은 ${S.talentPts || 0}P</span></div>` +
-        TALENT_NODES.map(t => { const lv = (S.talents && S.talents[t.id]) || 0; return `<div class="p-item"><span><b>${t.name}</b> ${lv}/${t.max}<br><span style="font-size:9px;color:var(--muted)">${t.desc}</span></span><button class="btn btn-gold btn-mini" data-tal="${t.id}" ${(S.talentPts || 0) < t.cost || lv >= t.max ? 'disabled' : ''}>+1</button></div>`; }).join('') +
-        `<div class="sub" style="font-size:9px;color:var(--muted);margin-top:4px">특성 포인트는 보스 처치마다 +1 (보유 ${S.talentPts || 0}P)</div>` +
-      `</div>`;
-    const re = () => { renderSageModal(); renderTab(); buildSkillBar(); updateHUD(); };
-    body.querySelectorAll('[data-apre]').forEach(btn => btn.onclick = () => { applyAbilPreset(Number(btn.dataset.apre)); renderSageModal(); });
-    const sab = $('saveAbilBtn'); if (sab) sab.onclick = () => { saveAbilPreset(); renderSageModal(); };
-    const aab = $('addAbilBtn'); if (aab) aab.onclick = () => { addAbilPreset(); renderSageModal(); };
-    const rab2 = $('renAbilBtn'); if (rab2) rab2.onclick = () => renameAbilPreset(cp);
-    const dab = $('delAbilBtn'); if (dab) dab.onclick = () => { deleteAbilPreset(cp); renderSageModal(); };
-    body.querySelectorAll('[data-lkab]').forEach(btn => btn.onclick = () => { const i = Number(btn.dataset.lkab); if (S.abilities && S.abilities[i]) { S.abilities[i].locked = !S.abilities[i].locked; saveState(); renderSageModal(); } });
-    const rab = $('rerollAbilBtn');
-    if (rab) rab.onclick = () => {
-      S.abilities = S.abilities || freshAbilityPreset();
-      const lockN = S.abilities.filter(a => a.locked).length;
-      const cost = 50 + lockN * 50;
-      if (lockN >= 3) return toast('잠긴 줄을 1개 이상 풀어 주세요!');
-      if (S.gems < cost) return toast(`💎 ${cost}개 필요!`);
-      S.gems -= cost; let hitL = false;
-      S.abilities = S.abilities.map(a => { if (a.locked) return a; const n = rollAbilityLine(); if (n.r === 'L') hitL = true; return n; });
-      S.abilPresets[S.abilPreset || 0] = S.abilities;
-      recalcStats(); playSfx(hitL ? 'legend' : 'pop'); saveState(); re();
-      toast(hitL ? '🌟 전설 어빌리티 당첨!!' : '🎲 어빌리티 리롤 완료!');
+    return `<div class="passive-box" style="margin-top:0"><div class="section-title"><span>🎲 어빌리티 3줄 · 세팅/비교</span><button class="btn btn-gem btn-mini" data-sageact="reroll">리롤 💎${50 + locks * 50}</button></div>` +
+      `<div class="chip-row" style="margin-bottom:5px">${names.map((nm, i) => `<button class="chip ${cp === i ? 'on' : ''}" data-sageact="pre:${i}">${nm}</button>`).join('')}</div>` +
+      `<div class="fbtn-row"><button class="btn btn-mini" data-sageact="save">💾 저장</button><button class="btn btn-mini btn-ok" data-sageact="add">➕ 추가</button><button class="btn btn-mini" data-sageact="ren">✏️ 이름 변경</button><button class="btn btn-mini btn-danger" data-sageact="del">🗑 삭제</button></div>` +
+      abilDiffBar() +
+      (S.abilities || []).map((ab, i) => `<div class="p-item"><span class="${RARITY[ab.r].cls}">${abilLabel(ab)}</span><button class="btn ${ab.locked ? 'btn-ok' : ''} btn-mini" data-sageact="lk:${i}">${ab.locked ? '🔒잠금' : '🔓잠금'}</button></div>`).join('') +
+      `<div class="sub" style="font-size:9px;color:var(--muted);margin-top:4px">등급 확률: C 45% · R 35% · E 16% · L 4% (잠글수록 리롤 비용 💎+50)</div>` +
+    `</div>` +
+    `<div class="passive-box"><div class="section-title"><span>⚡ 빌드 특성 트리</span><span style="color:var(--gold)">남은 ${S.talentPts || 0}P</span></div>` +
+      TALENT_NODES.map(t => { const lv = (S.talents && S.talents[t.id]) || 0; return `<div class="p-item"><span><b>${t.name}</b> ${lv}/${t.max}<br><span style="font-size:9px;color:var(--muted)">${t.desc}</span></span><button class="btn btn-gold btn-mini" data-sageact="tal:${t.id}" ${(S.talentPts || 0) < t.cost || lv >= t.max ? 'disabled' : ''}>+1</button></div>`; }).join('') +
+      `<div class="sub" style="font-size:9px;color:var(--muted);margin-top:4px">특성 포인트는 보스 처치마다 +1 (보유 ${S.talentPts || 0}P)</div>` +
+    `</div>`;
+  }
+  function bindSageInner(root) {
+    if (!root) return;
+    const cp = Math.min(S.abilPreset || 0, Math.max(0, (S.abilPresets || []).length - 1));
+    const re = () => {
+      recalcStats(); saveState(); buildSkillBar(); updateHUD();
+      try { if (($('sageModal') && $('sageModal').classList.contains('show'))) renderSageModal(); } catch (_) {}
+      try { if (S.tab === 'stat' && S.drawerOpen) renderTab(); } catch (_) {}
     };
-    body.querySelectorAll('[data-tal]').forEach(b => b.onclick = () => {
-      const id = b.dataset.tal, n = TALENT_NODES.find(x => x.id === id);
-      if (!n || (S.talentPts || 0) < n.cost) return;
-      S.talents = S.talents || {};
-      if ((S.talents[id] || 0) >= n.max) return;
-      S.talentPts -= n.cost; S.talents[id] = (S.talents[id] || 0) + 1;
-      recalcStats(); saveState(); re();
-      toast(`⚡ ${n.name} Lv.${S.talents[id]}!`);
+    root.querySelectorAll('[data-sageact]').forEach(btn => btn.onclick = () => {
+      const parts = String(btn.dataset.sageact).split(':'); const act = parts[0], arg = parts[1];
+      if (act === 'pre') { applyAbilPreset(Number(arg)); re(); }
+      else if (act === 'save') { saveAbilPreset(); re(); }
+      else if (act === 'add') { addAbilPreset(); re(); }
+      else if (act === 'ren') renameAbilPreset(cp);
+      else if (act === 'del') { deleteAbilPreset(cp); re(); }
+      else if (act === 'lk') { const i = Number(arg); if (S.abilities && S.abilities[i]) { S.abilities[i].locked = !S.abilities[i].locked; saveState(); re(); } }
+      else if (act === 'reroll') {
+        S.abilities = S.abilities || freshAbilityPreset();
+        const lockN = S.abilities.filter(a => a.locked).length;
+        const cost = 50 + lockN * 50;
+        if (lockN >= 3) return toast('잠긴 줄을 1개 이상 풀어 주세요!');
+        if (S.gems < cost) return toast(`💎 ${cost}개 필요!`);
+        S.gems -= cost; let hitL = false;
+        S.abilities = S.abilities.map(a => { if (a.locked) return a; const n = rollAbilityLine(); if (n.r === 'L') hitL = true; return n; });
+        S.abilPresets[S.abilPreset || 0] = S.abilities;
+        recalcStats(); playSfx(hitL ? 'legend' : 'pop'); saveState(); re();
+        toast(hitL ? '🌟 전설 어빌리티 당첨!!' : '🎲 어빌리티 리롤 완료!');
+      } else if (act === 'tal') {
+        const id = arg, n = TALENT_NODES.find(x => x.id === id);
+        if (!n || (S.talentPts || 0) < n.cost) return;
+        S.talents = S.talents || {};
+        if ((S.talents[id] || 0) >= n.max) return;
+        S.talentPts -= n.cost; S.talents[id] = (S.talents[id] || 0) + 1;
+        recalcStats(); saveState(); re();
+        toast(`⚡ ${n.name} Lv.${S.talents[id]}!`);
+      }
     });
+  }
+  function renderSageModal() {
+    const body = $('sageBody'); if (!body) return;
+    body.innerHTML = sageInnerHtml();
+    bindSageInner(body);
   }
 
   // ── Preview helpers (full pool visibility) ──────────────────────────────────
@@ -10015,6 +10476,7 @@ html, body { touch-action: manipulation; }
       <div class="info-box" style="margin-bottom:8px">
         <div>${sk.desc}</div>
         <div style="margin-top:6px;color:#ffe08a">유형: ${sk.kind} · 쿨타임 ${sk.cd}s · 마나 ${sk.mpCost} · 위력 ${Math.round(sk.mult * 100)}% · 범위 ${sk.range}</div>
+        ${skillCombatLinesHtml(sk)}
         <div>보유: ${lv ? `Lv.${lv + (mod.lv || 0)}` : '미보유 🔒'}</div>
         ${synCls.length ? `<div style="color:#fde047">✨ 시너지 진화: ${synCls.join(', ')}</div>` : ''}
         <div style="color:#928d7f;margin-top:4px">스킬 레벨 1당 위력 +28% (Lv.5 달성 시 진화)</div>
@@ -10032,11 +10494,11 @@ html, body { touch-action: manipulation; }
   }
   function allyPreviewHtml(al) {
     const lv = S.ownAlly[al.id] || 0;
+    const ci = allyCombatInfo(al);
     return `<div class="section-title"><span class="${RARITY[al.r].cls}">${al.ico} ${al.name}</span><span class="${RARITY[al.r].cls}">[${RARITY[al.r].label}]</span></div>
       <div class="info-box">
-        <div>메인 참전 스킬: <b>${al.main}</b></div>
-        <div>보조 패시브: <b>${al.pasText}</b> (${fmtStatText(al.passives)})</div>
-        <div>참전 위력 ${Math.round(al.mult * 100)}% · 범위 ${al.aoe} · 쿨 ${al.cd.toFixed(2)}s</div>
+        <div>⚔️ 메인 참전 스킬: <b>${al.main}</b> — 위력 <b>${Math.round(ci.mult * 100)}%</b> · 범위 <b>${ci.aoe}</b> · 쿨 <b>${ci.cd.toFixed(2)}초</b></div>
+        <div>🎁 보조 패시브: <b>${al.pasText}</b> → ${ci.passive}</div>
         <div>보유: ${lv ? `Lv.${lv}` : '미보유 🔒'}</div>
       </div>`;
   }
@@ -10171,7 +10633,7 @@ html, body { touch-action: manipulation; }
     };
     const curFinal = (1 + C.finalAtkPct / 100) * (1 + C.finalDmgPct / 100);
     const altFinal = (1 + alt.finalAtkPct / 100) * (1 + alt.finalDmgPct / 100);
-    const normalA = (d.affixes || []).map(a => `${a.label} +${a.val}${a.unit}`).join(' · ');
+    const normalA = dropAffixHtml(d);   // v1.0.3.7: 랜덤 롤 ±15% 실제 값 + (최소~최대) 범위
     const skillA = (d.skillAffixes || []).map(a => `<span style="color:#fde68a">✨ ${a.label}${a.val}${a.unit}</span>`).join(' · ');
     const setObj = d.setId ? SETS.find(x => x.id === d.setId) : null;
     const shGain = shardGain(d.r), dustGain = Math.round(salvageGain(d.r) * (1 + (d.ilv || 10) / 100));
@@ -10281,6 +10743,45 @@ html, body { touch-action: manipulation; }
     return target;
   }
 
+  // v1.0.3.7: 스킬 실제 전투 수치 — 타격 수(히트) · 최대 타격 마릿수(대상 수) · 쿨감/레벨 반영 실수치
+  function skillCombatInfo(sk) {
+    const mod = skillMod(sk.id);
+    const syn = isSynergySkill(sk);
+    const cls = C.synCls;
+    let count = sk.count || 1;
+    count += (mod.extra || 0) + (mod.chain || 0);
+    if (syn && cls === '활' && sk.kind === 'fan') count = 7;
+    if (syn && cls === '창' && sk.kind === 'nova') count *= 2;
+    if (syn && cls === '지팡이' && ['chain', 'storm', 'ring'].includes(sk.kind)) count *= 2;
+    if (syn && cls === '단검/쌍검') count += 2;
+    count = Math.min(48, count);
+    let hits = count, targets = '범위 내 적 전원';
+    switch (sk.kind) {
+      case 'single': hits = 1; targets = '단일 1마리'; break;
+      case 'beam': hits = 1; targets = '직선 관통 다수 (최대 8마리)'; break;
+      case 'chain': hits = count; targets = `연쇄 최대 ${count}마리`; break;
+      case 'fan': hits = Math.max(1, count); targets = `최대 ${Math.max(1, count)}마리`; break;
+      case 'storm': hits = count; targets = '화면 전체 랜덤 다수'; break;
+      case 'meteor': hits = Math.max(1, count); targets = '광역 범위 내 다수'; break;
+      case 'pierce': hits = 3; targets = '직선 관통 다수'; break;
+      case 'nova': hits = Math.max(4, count); targets = '경로 주변 다수'; break;
+      case 'heal': hits = 1; targets = '자신'; break;
+      case 'spin': hits = (syn && cls === '대검') ? 2 : 1; targets = '주변 360° 전원'; break;
+      case 'apoc': hits = 1; targets = '범위 내 적 전원'; break;
+      default: hits = 1; targets = '범위 내 적 전원';
+    }
+    const lvBase = S.ownAct[sk.id] || 0;
+    const lv = lvBase + (mod.lv || 0);
+    const cdCut = Math.min(60, (C.cdPct || 0) + (mod.cd || 0));
+    const effCd = sk.cd * (1 - cdCut / 100);
+    const effMult = Math.round(sk.mult * (1 + Math.max(0, lv - 1) * 0.28) * 100);
+    return { hits, targets, effCd, effMult, lv, lvBase, baseCd: sk.cd, mp: mpCostOf(sk), cdCut };
+  }
+  function skillCombatLinesHtml(sk) {
+    const ci = skillCombatInfo(sk);
+    return `<div class="skill-ci" style="margin-top:4px;color:#e2f5ff">🎯 타격 수: <b>${ci.hits}히트</b> · 최대 타격 마릿수: <b>${ci.targets}</b></div>` +
+      `<div class="skill-ci" style="color:#e2f5ff">⏱ 현재 쿨타임: <b>${ci.effCd.toFixed(2)}초</b> <span style="color:#928d7f">(기본 ${ci.baseCd}초 · 쿨감 -${Math.round(ci.cdCut)}%)</span> · 실위력 <b>${ci.effMult}%</b> <span style="color:#928d7f">(Lv.${Math.max(1, ci.lv)})</span> · 마나 ${ci.mp}</div>`;
+  }
   function openSkillDetail(id) {
     const sk = ACTIVE_SKILLS.find(x => x.id === id); if (!sk) return;
     const lv = S.ownAct[id] || 0, eq = (S.eqSkills || []).includes(id), mod = skillMod(id);
@@ -10295,6 +10796,7 @@ html, body { touch-action: manipulation; }
       `<div class="info-box" style="margin-bottom:8px">
         <div>${sk.desc}</div>
         <div style="margin-top:6px;color:#ffe08a">유형: ${sk.kind} · 쿨타임 ${sk.cd}s · 마나 ${mpCostOf(sk)} · 위력 ${Math.round(sk.mult * 100)}% · 범위 ${sk.range}</div>
+        ${skillCombatLinesHtml(sk)}
         <div>보유: ${lv ? `Lv.${lv + (mod.lv || 0)}${syn ? ' · <span style="color:#fde047">✨시너지 진화</span>' : ''}` : '미보유 🔒'}</div>
         ${extra.length ? `<div style="color:#fde68a">✨ 장비 스킬 옵션: ${extra.join(' · ')}</div>` : ''}
         ${synCls.length ? `<div style="color:#fde047">✨ 시너지 무기: ${synCls.join(', ')}</div>` : ''}
@@ -10348,16 +10850,29 @@ html, body { touch-action: manipulation; }
     if (mb) mb.onclick = () => { const t = mergeEntry('relic', id); if (t) openRelicDetail(t.id); };
   }
 
+  // v1.0.3.7: 모든 동료 — 액티브 스킬·패시브 설명을 수치와 함께 빠짐없이 표시
+  function allyPassiveUnit(k) { return k === 'mpRegen' ? '/초' : '%'; }
+  function allyPassiveText(al) {
+    return (al.passives || []).map(p => `${statLabel(p[0])} +${p[1]}${allyPassiveUnit(p[0])}`).join(' · ') || '-';
+  }
+  function allyCombatInfo(al) {
+    const lv = S.ownAlly[al.id] || 0;
+    const effLv = Math.max(1, lv);
+    return { lv, effLv, mult: al.mult * (1 + (effLv - 1) * 0.35), aoe: al.aoe, cd: al.cd, passive: allyPassiveText(al) };
+  }
   function openAllyDetail(id) {
     const al = ALLIES.find(x => x.id === id); if (!al) return;
     const lv = S.ownAlly[id] || 0, isMain = S.mainAlly === id, isSub = (S.subAllies || []).includes(id);
+    const ci = allyCombatInfo(al);
     openDetail('동료 상세',
       `<div class="section-title"><span class="${RARITY[al.r].cls}">${al.ico} ${al.name}</span><span class="${RARITY[al.r].cls}">[${RARITY[al.r].label}]</span></div>` +
       `<div class="info-box" style="margin-bottom:8px">
-        <div>메인 참전 스킬: <b>${al.main}</b></div>
-        <div>보조 패시브: <b>${al.pasText}</b> (${fmtStatText(al.passives)})</div>
-        <div>참전 위력 ${Math.round(al.mult * 100)}% · 범위 ${al.aoe} · 쿨 ${al.cd.toFixed(2)}s</div>
-        <div>보유: ${lv ? `Lv.${lv}` : '미보유 🔒'}</div>
+        <div>⚔️ <b>메인 참전 스킬 — ${al.main}</b></div>
+        <div style="color:#e2f5ff">위력 <b>${Math.round(ci.mult * 100)}%</b> · 범위 <b>${ci.aoe}</b> · 쿨 <b>${ci.cd.toFixed(2)}초</b> · 발동 태그 <b>${al.tag || '참전'}</b></div>
+        <div style="margin-top:4px">🎁 <b>보조 패시브 — ${al.pasText}</b></div>
+        <div style="color:#ffe08a">실효과: ${ci.passive}</div>
+        <div style="color:#928d7f">보조 배치 시 패시브는 7명까지 합산 · 메인 동료 1명이 전투에 참전합니다.</div>
+        <div>보유: ${lv ? `Lv.${lv} (위력 ×${(1 + (lv - 1) * 0.35).toFixed(2)})` : '미보유 🔒 · Lv.1 기준'}</div>
         ${!lv ? `<div class="codex-hint">획득: ${sourceHintFor('ally', al)}</div>` : `<div style="color:#928d7f">중복 ${Math.min(5, lv - 1)}/5 ${lv >= 6 ? '· ♻️등급 합성 가능!' : ''}</div>`}
       </div>` +
       (lv ? `<div class="detail-acts">
@@ -10422,15 +10937,17 @@ html, body { touch-action: manipulation; }
   function renderCodexModal() {
     const body = $('codexBody'); if (!body) return;
     const t = S.codexTab || 'skill';
-    if (!['skill', 'ally', 'relic', 'gear', 'monster'].includes(t)) S.codexTab = 'skill';
-    const tabs = [['skill', '스킬'], ['ally', '동료'], ['relic', '유물'], ['gear', '장비/외형'], ['monster', '몬스터']];
+    if (!['skill', 'ally', 'relic', 'tree', 'gear', 'monster'].includes(t)) S.codexTab = 'skill';
+    const tabs = [['skill', '스킬'], ['ally', '동료'], ['relic', '유물'], ['tree', '🌳 장비 도감'], ['gear', '장비/외형'], ['monster', '몬스터']];
     const counts = codexCounts();
     const cb = collectionBonuses();
-    let html = `<div class="chip-row">${tabs.map(([k, l]) => `<button class="chip ${t === k ? 'on' : ''}" data-cxt="${k}">${l} ${counts[k][0]}/${counts[k][1]}</button>`).join('')}</div>`;
+    let html = `<div class="chip-row">${tabs.map(([k, l]) => `<button class="chip ${t === k ? 'on' : ''}" data-cxt="${k}">${l}${counts[k] ? ` ${counts[k][0]}/${counts[k][1]}` : ''}</button>`).join('')}</div>`;
     html += `<div class="info-box" style="margin-bottom:7px;font-size:9.5px"><b style="color:#f5d47a">📜 영구 수집 보너스</b><br>스킬 도감 → 공격력 +${cb.atkPct.toFixed(1)}% · 동료 도감 → 체력 +${cb.hpPct.toFixed(1)}%<br>유물 도감 → 방어력 +${cb.defPct.toFixed(1)}% · 장비/외형 도감 → 공격력 +${cb.gearAtkPct.toFixed(0)}%<br><span style="color:#928d7f">몬스터 도감의 처치 마일스톤은 몬스터 탭에서 영구 스탯을 부여합니다.</span></div>`;
     const [got, tot] = counts[t] || [0, 1];
-    html += `<div class="section-title"><span>${tabs.find(x => x[0] === t)[1]} 도감 완성도</span><span>${got}/${tot} · ${Math.round(got / Math.max(1, tot) * 100)}%</span></div><div class="codex-prog"><div style="width:${Math.round(got / Math.max(1, tot) * 100)}%"></div></div>`;
-    if (t === 'skill') {
+    if (t !== 'tree') html += `<div class="section-title"><span>${tabs.find(x => x[0] === t)[1]} 도감 완성도</span><span>${got}/${tot} · ${Math.round(got / Math.max(1, tot) * 100)}%</span></div><div class="codex-prog"><div style="width:${Math.round(got / Math.max(1, tot) * 100)}%"></div></div>`;
+    if (t === 'tree') {
+      html += `<div class="empty-note" style="padding:0 2px 4px">🌳 <b>장비 트리</b> — 4계열(천·가죽·경갑·철갑) × 8등급(C~G) = 32종. 셀을 탭해 고르고 부위별로 장착하세요. (장비 탭 바로가기에서 이동됨)</div>` + `<div id="codexGearTree">` + gearTreePanelHtml() + `</div>`;
+    } else if (t === 'skill') {
       html += ACTIVE_SKILLS.map(sk => codexItemRow({ cat: 'skill', id: sk.id, r: sk.r, ico: sk.ico, name: sk.name, owned: (S.ownAct[sk.id] || 0) > 0, ownedText: `Lv.${S.ownAct[sk.id] || 0}`, hint: sourceHintFor('skill', sk) })).join('');
     } else if (t === 'ally') {
       html += ALLIES.map(al => codexItemRow({ cat: 'ally', id: al.id, r: al.r, spr: allySprKey(al), name: al.name, owned: (S.ownAlly[al.id] || 0) > 0, ownedText: `Lv.${S.ownAlly[al.id] || 0}`, hint: sourceHintFor('ally', al) })).join('');
@@ -10461,6 +10978,7 @@ html, body { touch-action: manipulation; }
       }).join('');
     }
     body.innerHTML = html;
+    if (t === 'tree') bindGearTree(body, renderCodexModal);
     body.querySelectorAll('[data-cxt]').forEach(b => b.onclick = () => { S.codexTab = b.dataset.cxt; saveState(); renderCodexModal(); });
     body.querySelectorAll('[data-cxopen]').forEach(el => el.onclick = () => {
       const [c, id] = el.dataset.cxopen.split(':');
@@ -10633,6 +11151,22 @@ html, body { touch-action: manipulation; }
   }
 
   // ── v1.0.3.3: 🌳 모험가 장비 트리 — 4계열 × 8등급 = 32종 (modular diff-layer gear) ──────────────────
+  // v1.0.3.7: 🌳 장비 트리 바인딩 (도감 → 장비 도감 탭에서 사용)
+  function bindGearTree(root, rerender) {
+    if (!root) return;
+    const rr = () => { try { rerender(); } catch (_) {} };
+    root.querySelectorAll('[data-gtcell]').forEach(b => b.onclick = () => { const p = b.dataset.gtcell.split(':'); S.gearSel = { line: p[0], grade: p[1] }; playSfx('tap'); saveState(); rr(); });
+    root.querySelectorAll('[data-gtslot]').forEach(b => b.onclick = () => { const it = gearItem((S.gearEq || {})[b.dataset.gtslot]); if (it) { S.gearSel = { line: it.line, grade: it.grade }; playSfx('tap'); saveState(); rr(); } });
+    root.querySelectorAll('[data-gtequip]').forEach(b => b.onclick = () => {
+      const sl = b.dataset.gtequip; const sel = S.gearSel || { line: 'cloth', grade: 'C' }; const id = `g_${sel.line}_${sel.grade}`; const it = gearItem(id); if (!it) return;
+      S.gearEq = (S.gearEq && typeof S.gearEq === 'object') ? S.gearEq : { helm: null, armor: null, cape: null }; S.gearEq[sl] = id;
+      playSfx('tap'); saveState(); try { recalcStats({ silent: true }); } catch (_) {} try { heroInvalidateSprite(); } catch (_) {}
+      try { if (S.tab === 'gear') drawDollPreview(); } catch (_) {}
+      rr(); updateHUD(); toast(`${GEAR_SLOT_ICON[sl]} ${GEAR_SLOT_LABEL[sl]} 장착: [${gearGrade(sel.grade).id} ${gearGrade(sel.grade).label}] ${it.name}`);
+    });
+    const gtU = root.querySelector('#gtUnequipAll');
+    if (gtU) gtU.onclick = () => { S.gearEq = { helm: null, armor: null, cape: null }; saveState(); try { recalcStats({ silent: true }); } catch (_) {} try { heroInvalidateSprite(); } catch (_) {} rr(); updateHUD(); toast('🧺 장비를 모두 벗었습니다 — 맨몸 모험가'); };
+  }
   function gearTreePanelHtml() {
     const sel = (S.gearSel && typeof S.gearSel === 'object') ? S.gearSel : { line: 'cloth', grade: 'C' };
     const selLn = (typeof gearLine === 'function') ? gearLine(sel.line) : GEAR_LINES[0];
@@ -10714,11 +11248,11 @@ html, body { touch-action: manipulation; }
         <div class="doll-slots">${slotBtn('cape')}${slotBtn('shield')}${slotBtn('acc')}</div>
       </div>`;
 
-    const gsub = ['inv', 'tree', 'relic', 'preset'].includes(S.gearSub) ? S.gearSub : 'inv';
+    // v1.0.3.7: 장비 트리는 📖 도감 → 🌳 장비 도감으로 이동 · 대장간/현자 바로가기 제거 (마을 NPC 전용)
+    const gsub = ['inv', 'relic', 'preset'].includes(S.gearSub) ? S.gearSub : 'inv';
     S.gearSub = gsub;
-    const subDefs = [['inv', '🎒 인벤토리'], ['tree', '🌳 장비 트리'], ['relic', '💎 유물'], ['preset', '⚡ 프리셋']];
-    const subTabsHtml = gv === 'stat' ? `<div class="subtab-row">${subDefs.map(([k, lbl]) => `<button class="chip ${gsub === k ? 'on' : ''}" data-gearsub="${k}">${lbl}</button>`).join('')}</div>` +
-      `<div class="shortcut-row"><button class="btn btn-fire" id="gearSmithBtn">🔥 대장간 (강화 · 제작)</button><button class="btn" id="gearSageBtn">🔮 현자 (어빌리티 · 특성)</button></div>` : '';
+    const subDefs = [['inv', '🎒 인벤토리'], ['relic', '💎 유물'], ['preset', '⚡ 프리셋']];
+    const subTabsHtml = gv === 'stat' ? `<div class="subtab-row">${subDefs.map(([k, lbl]) => `<button class="chip ${gsub === k ? 'on' : ''}" data-gearsub="${k}">${lbl}</button>`).join('')}</div>` : '';
     let html = dollHtml + subTabsHtml;
 
     if (gv === 'stat') {
@@ -10757,7 +11291,7 @@ html, body { touch-action: manipulation; }
           return tileHtml({ act: 'openweapon', id: w.id, r: w.r, spr: w.spr, name: w.name, badge: lv ? `Lv${lv}` : '🔒', locked: !lv, eq: eq ? 'E' : '' });
         }).join('')}</div>` +
         (ownedOnly ? `<div class="empty-note" style="padding-top:0">미보유 무기는 📖 도감에서 확인할 수 있어요.</div>` : '') +
-        `<div class="empty-note" style="padding:4px 2px 2px">👗 <b>스킨 컬렉션</b>(코스메틱 전용)은 하단 <b>[👗 스킨]</b> 탭으로 이동했습니다 — 이 탭은 기능 장비·7무기·장비 트리·드랍 가방 전용입니다.</div>`;
+        `<div class="empty-note" style="padding:4px 2px 2px">👗 <b>스킨 컬렉션</b>(코스메틱 전용)은 하단 <b>[👗 스킨]</b> 탭으로 이동했습니다 — 이 탭은 기능 장비·7무기·드랍 가방 전용입니다 (장비 트리는 📖 도감 → 🌳 장비 도감).</div>`;
       } else if (gsub === 'enh') {
       const setRows = SETS.map(st => {
         const n = (S.drops || []).filter(d => d.setId === st.id && ['무기', '투구', '갑옷', '인장'].some(sl => (S.eqDrops || {})[sl] === d.id)).length;
@@ -10774,8 +11308,6 @@ html, body { touch-action: manipulation; }
           `<div class="igrid c4" style="margin-bottom:0">${['E', 'L', 'M', 'I', 'T', 'G'].map(r => { const cc = WEAPON_CRAFT[r]; const ok = (sh[cc.shard] || 0) >= cc.n; return `<button class="itile r-${r}${ok ? '' : ' locked'}" data-craftw="${r}"><span class="t-ico">⚔️</span><span class="t-name">${RARITY[r].label}</span><span class="t-badge" style="font-size:7px">${cc.shard}파편 ${cc.n}</span></button>`; }).join('')}<button class="itile r-C" data-craftw="R"><span class="t-ico">⚔️</span><span class="t-name">${RARITY.R.label}</span><span class="t-badge" style="font-size:7px">C파편 ${WEAPON_CRAFT.R.n}</span></button></div>` +
         `</div>` +
         `<div class="passive-box"><div class="section-title"><span>🏰 세트 대장간 8종</span><span>강화석 ${S.dust || 0}</span></div>${setRows}</div>` ;
-      } else if (gsub === 'tree') {
-        html += gearTreePanelHtml();
       } else if (gsub === 'relic') {
         const eqRelX = (S.eqRelics || []).filter(id => (S.ownPas[id] || 0) > 0).slice(0, 3);
         const relCardsX = [];
@@ -10819,12 +11351,7 @@ html, body { touch-action: manipulation; }
     // ── Doll interactions
     body.querySelectorAll('[data-gearview]').forEach(b => b.onclick = () => { S.gearView = b.dataset.gearview; saveState(); renderTab(); });
     body.querySelectorAll('[data-gearsub]').forEach(b => b.onclick = () => { S.gearSub = b.dataset.gearsub; playSfx('tap'); saveState(); renderTab(); });
-    // v1.0.3.3: 🌳 장비 트리 셀 선택 · 부위별 장착
-    body.querySelectorAll('[data-gtcell]').forEach(b => b.onclick = () => { const [line, grade] = b.dataset.gtcell.split(':'); S.gearSel = { line, grade }; playSfx('tap'); saveState(); renderTab(); });
-    body.querySelectorAll('[data-gtslot]').forEach(b => b.onclick = () => { const it = gearItem((S.gearEq || {})[b.dataset.gtslot]); if (it) { S.gearSel = { line: it.line, grade: it.grade }; playSfx('tap'); saveState(); renderTab(); } });
-    body.querySelectorAll('[data-gtequip]').forEach(b => b.onclick = () => { const sl = b.dataset.gtequip; const sel = S.gearSel || { line: 'cloth', grade: 'C' }; const id = `g_${sel.line}_${sel.grade}`; const it = gearItem(id); if (!it) return; S.gearEq = (S.gearEq && typeof S.gearEq === 'object') ? S.gearEq : { helm: null, armor: null, cape: null }; S.gearEq[sl] = id; playSfx('tap'); saveState(); try { recalcStats({ silent: true }); } catch (_) {} try { heroInvalidateSprite(); } catch (_) {} renderTab(); updateHUD(); toast(`${GEAR_SLOT_ICON[sl]} ${GEAR_SLOT_LABEL[sl]} 장착: [${gearGrade(sel.grade).id} ${gearGrade(sel.grade).label}] ${it.name}`); });
-    { const gtU = $('gtUnequipAll'); if (gtU) gtU.onclick = () => { S.gearEq = { helm: null, armor: null, cape: null }; saveState(); try { recalcStats({ silent: true }); } catch (_) {} try { heroInvalidateSprite(); } catch (_) {} renderTab(); updateHUD(); toast('🧺 장비를 모두 벗었습니다 — 맨몸 모험가'); }; }
-    { const gsb = $('gearSmithBtn'); if (gsb) gsb.onclick = openSmithModal; const grb = $('gearSageBtn'); if (grb) grb.onclick = openSageModal; }
+    // (v1.0.3.7: 장비 트리는 도감 → 장비 도감에서 binding — bindGearTree 참고)
     body.querySelectorAll('[data-openrelic]').forEach(b => b.onclick = () => openRelicDetail(b.dataset.openrelic));
     body.querySelectorAll('[data-relopen-empty]').forEach(b => b.onclick = () => { S.tab = 'gacha'; S.gachaTab = 'relic'; saveState(); renderTab(); });
     const grg = $('goRelicGachaBtn'); if (grg) grg.onclick = () => { S.tab = 'gacha'; S.gachaTab = 'relic'; saveState(); renderTab(); };
@@ -11278,7 +11805,7 @@ html, body { touch-action: manipulation; }
   }
 
   // ── v1.0.2: collapsible right-side drawer (left half keeps showing live combat) ──
-  const DRAWER_TITLES = { stat: '⚔️ 성장', gear: '🛡️ 장비', skill: '✨ 스킬', dungeon: '🗺️ 스테이지', content: '🌀 컨텐츠', gacha: '🎰 소환', skin: '👗 스킨' };
+  const DRAWER_TITLES = { stat: '⚔️ 성장', gear: '🛡️ 장비', skill: '✨ 스킬', dungeon: '🗺️ 스테이지', content: '🌀 컨텐츠', gacha: '🎰 소환', skin: '👗 스킨', quest: '📜 퀘스트' };
   // ── v1.0.3.6 (#10074): 스킨 탭 — 유료 가챠 코스메틱 외형 전용 (기능 장비/드랍/장비 트리와 완전 분리) ──
   function renderSkinTab(body) {
     const owned = SKINS.filter(sk => (S.ownS[sk.id] || 0) > 0);
@@ -11302,7 +11829,7 @@ html, body { touch-action: manipulation; }
     saveState();
   }
   function openTabDrawer(tab) {
-    if (['stat', 'gear', 'skill', 'dungeon', 'content', 'gacha', 'skin'].includes(tab)) S.tab = tab;
+    if (['stat', 'gear', 'skill', 'dungeon', 'content', 'gacha', 'skin', 'quest'].includes(tab)) S.tab = tab;
     setDrawerOpen(true);
     playSfx('tap');
     renderTab();
@@ -11311,13 +11838,14 @@ html, body { touch-action: manipulation; }
   function renderTab() {
     const body = $('tabBody'); if (!body) return;
     try { const cm = $('charModal'); if (S.showBaseOnly && (!cm || !cm.classList.contains('show'))) S.showBaseOnly = false; } catch (_) {}
-    if (!['stat', 'gear', 'skill', 'dungeon', 'content', 'gacha', 'skin'].includes(S.tab)) S.tab = 'stat';
+    if (!['stat', 'gear', 'skill', 'dungeon', 'content', 'gacha', 'skin', 'quest'].includes(S.tab)) S.tab = 'stat';
     document.querySelectorAll('#nav button').forEach(b => b.classList.toggle('on', b.dataset.tab === S.tab));
     if (S.tab === 'stat') renderStatTab(body);
     else if (S.tab === 'gear') renderGearTab(body);
     else if (S.tab === 'skill') renderSkillTab(body);
     else if (S.tab === 'dungeon') renderDungeonTab(body);
     else if (S.tab === 'content') renderContentTab(body);
+    else if (S.tab === 'quest') renderQuestTab(body);
     else if (S.tab === 'skin') renderSkinTab(body);
     else renderGachaTab(body);
     if (S.tab === 'gear') drawDollPreview();
@@ -11432,13 +11960,21 @@ html, body { touch-action: manipulation; }
       <div class="test-grid">
         <button class="test-btn" id="testSurge">몬스터 웨이브 (120)</button>
         <button class="test-btn" id="testGems">다이아 +5,000</button>
+        <button class="test-btn" id="testGold">골드 +10만</button>
+        <button class="test-btn" id="testDust">강화석 +500</button>
+        <button class="test-btn" id="testLevel">레벨 +10</button>
         <button class="test-btn" id="testUnlock">전체 무기·스킬·유물·동료 해금</button>
         <button class="test-btn" id="testBoss">보스 즉시 소환</button>
         <button class="test-btn" id="testSummonLv1">소환 레벨 +1</button>
         <button class="test-btn" id="testSummonLv10">소환 Lv.10</button>
         <button class="test-btn" id="testWardrobeAll">외형 전체 해금</button>
-        <button class="test-btn" id="testNmTier">악몽 최고 티어 +1</button>
-      </div>`;
+        <button class="test-btn" id="testNmTier">무한 균열 층수 +10</button>
+        <button class="test-btn" id="testGod">무적 OFF</button>
+        <button class="test-btn" id="testNoCd">쿨타임 0 OFF</button>
+      </div>
+      <div class="test-row"><span class="test-lbl">등급 장비 드랍</span><select id="testDropGrade" class="test-sel">${['C', 'R', 'E', 'L', 'M', 'I', 'T', 'G'].map(g => `<option value="${g}">${g} · ${RARITY[g].label}</option>`).join('')}</select><button class="test-btn" id="testDropBtn">즉시 드랍</button></div>
+      <div class="test-row"><span class="test-lbl">스테이지 점프</span><select id="testJumpStage" class="test-sel">${DUNGEONS.map((d, i) => `<option value="${i + 1}">${i + 1}지역 ${d.name}</option>`).join('')}</select><select id="testJumpSub" class="test-sel">${[1, 2, 3, 4, 5].map(s => `<option value="${s}">${s}단계</option>`).join('')}</select><select id="testJumpDiff" class="test-sel">${DIFFICULTIES.map(d => `<option value="${d.id}">${d.icon} ${d.name}</option>`).join('')}</select><button class="test-btn" id="testJumpBtn">이동</button></div>
+      <div class="test-row"><span class="test-lbl">균열 층</span><input type="number" id="testRiftFloor" min="1" max="${RIFT_FLOOR_MAX}" value="1" class="test-sel" style="width:54px"><button class="test-btn" id="testRiftJumpBtn">도전</button><button class="test-btn" id="testResetSave" style="background:#5a1a12;border-color:#e05a4a;color:#ffd7cc">세이브 초기화 (캐릭터 생성 재테스트)</button></div>`;
     const ts = $('testSurge'); if (ts) ts.onclick = () => {
       S.inTown = false; S.dungeonMode = 'normal'; S.bossMode = false;
       surgeActive = 30; enemies = [];
@@ -11448,6 +11984,9 @@ html, body { touch-action: manipulation; }
       toast('🔥 몬스터 웨이브 시작!!');
     };
     const tg = $('testGems'); if (tg) tg.onclick = () => { S.gems += 5000; saveState(); renderTab(); updateHUD(); toast('💎 +5,000'); };
+    const tgold = $('testGold'); if (tgold) tgold.onclick = () => { S.gold += 100000; saveState(); renderTab(); updateHUD(); toast('🪙 골드 +100,000'); };
+    const tdust = $('testDust'); if (tdust) tdust.onclick = () => { S.dust = (S.dust || 0) + 500; saveState(); renderTab(); updateHUD(); toast('⚒️ 강화석 +500'); };
+    const tlv = $('testLevel'); if (tlv) tlv.onclick = () => { S.xp = (S.xp || 0) + 12000; saveState(); renderTab(); updateHUD(); toast(`✨ 레벨 +10 → Lv.${heroLevelVal()}`); };
     const tu = $('testUnlock'); if (tu) tu.onclick = () => {
       for (const w of WEAPONS) S.ownW[w.id] = Math.max(1, S.ownW[w.id] || 0);
       for (const sk of ACTIVE_SKILLS) S.ownAct[sk.id] = Math.max(1, S.ownAct[sk.id] || 0);
@@ -11458,7 +11997,7 @@ html, body { touch-action: manipulation; }
       for (const aa of ARMORS) S.ownA[aa.id] = Math.max(1, S.ownA[aa.id] || 0);
       recalcStats(); saveState(); renderTab(); buildSkillBar(); updateHUD(); toast('🛠️ 전 항목 해금!');
     };
-    const tb = $('testBoss'); if (tb) tb.onclick = () => { if (isPvp() || isWB()) S.dungeonMode = 'normal'; S.inTown = false; enterBoss(); };
+    const tb = $('testBoss'); if (tb) tb.onclick = () => { if (isPvp() || isWB() || isRaid()) S.dungeonMode = 'normal'; S.inTown = false; enterBoss(); };
     const t1 = $('testSummonLv1'); if (t1) t1.onclick = () => {
       for (const b of GACHA_BANNERS) S.summonLv[b] = Math.min(SUMMON_MAX_LV, (S.summonLv[b] || 1) + 1);
       saveState(); renderTab(); updateHUD(); toast('🎰 전 배너 소환 Lv.+1');
@@ -11473,14 +12012,44 @@ html, body { touch-action: manipulation; }
       saveState(); renderTab(); updateHUD(); toast('👗 외형 전체 해금! (모든 부품·염색 팔레트)');
     };
     const tnt = $('testNmTier'); if (tnt) tnt.onclick = () => {
-      S.nmMaxTier = Math.min(20, (S.nmMaxTier || 1) + 1); S.nmSelTier = S.nmMaxTier;
-      saveState(); renderTab(); updateHUD(); toast(`🔥 악몽 최고 돌파 티어 → T${S.nmMaxTier}`);
+      S.riftSelFloor = Math.min(RIFT_FLOOR_MAX, (S.riftSelFloor || 1) + 10);
+      S.nmMaxTier = Math.max(S.nmMaxTier || 1, Math.min(RIFT_FLOOR_MAX, (S.nmMaxTier || 1) + 10));
+      S.nmSelTier = S.riftSelFloor;
+      saveState(); renderTab(); updateHUD(); toast(`🌀 무한 균열 선택 층 → ${S.riftSelFloor}층`);
+    };
+    const tgod = $('testGod'); if (tgod) tgod.onclick = () => { S.godMode = !S.godMode; saveState(); updateTestPanel(); updateHUD(); toast(S.godMode ? '🛡️ 무적 ON' : '무적 OFF'); };
+    const tnocd = $('testNoCd'); if (tnocd) tnocd.onclick = () => { S.testNoCd = !S.testNoCd; saveState(); updateTestPanel(); updateHUD(); toast(S.testNoCd ? '⏱ 쿨타임 0 ON' : '쿨타임 0 OFF'); };
+    const tdrop = $('testDropBtn'); if (tdrop) tdrop.onclick = () => {
+      const sel = $('testDropGrade'); const g = sel ? sel.value : 'C';
+      const dr = rollDropItem(g, { forceKeep: true });
+      saveState(); renderTab(); updateHUD();
+      toast(dr && dr.item ? `🎁 즉시 드랍: [${RARITY[g].label}] ${dr.item.name}` : '드랍 생성됨');
+    };
+    const tjump = $('testJumpBtn'); if (tjump) tjump.onclick = () => {
+      const r = Number(($('testJumpStage') || {}).value) || 1;
+      const sb = Number(($('testJumpSub') || {}).value) || 1;
+      const df = ($('testJumpDiff') || {}).value || 'normal';
+      S.diffUnlocked = Object.assign({ easy: true }, S.diffUnlocked || {}); S.diffUnlocked[df] = true;
+      S.difficulty = df; S.stage = r; S.stageSub = sb;
+      S.maxStage = Math.max(S.maxStage || 1, r); if (r >= (S.maxStage || 1)) S.maxSub = Math.max(S.maxSub || 1, sb);
+      S.dungeonSel = r; S.inTown = false;
+      enterDungeon('normal', r);
+      toast(`🛠️ 점프: ${r}-${sb} · ${diffDef(df).icon} ${diffDef(df).name}`);
+    };
+    const trj = $('testRiftJumpBtn'); if (trj) trj.onclick = () => {
+      const v = Math.max(1, Math.min(RIFT_FLOOR_MAX, Math.floor(Number(($('testRiftFloor') || {}).value) || 1)));
+      S.riftSelFloor = v; S.inTown = false; enterDungeon('nightmare', v);
+    };
+    const trs = $('testResetSave'); if (trs) trs.onclick = () => {
+      confirmModal('세이브 초기화 (캐릭터 생성 재테스트)', '<div style="color:#ffdada">모든 진행을 지우고 첫 실행 캐릭터 생성 화면부터 다시 시작합니다.</div>', resetSaveNow, '초기화');
     };
   }
   function updateTestPanel() {
     const el = $('testPanel'); if (!el) return;
     const on = !!S.testMode;
     if (on !== el.classList.contains('show')) el.classList.toggle('show', on);
+    const gd = $('testGod'); if (gd) { gd.textContent = S.godMode ? '무적 ON' : '무적 OFF'; gd.style.borderColor = S.godMode ? '#4aa984' : ''; }
+    const nc = $('testNoCd'); if (nc) { nc.textContent = S.testNoCd ? '쿨타임 0 ON' : '쿨타임 0 OFF'; nc.style.borderColor = S.testNoCd ? '#4aa984' : ''; }
   }
 
   // ── Character creator modal ─────────────────────────────────────────────────
@@ -11562,18 +12131,33 @@ html, body { touch-action: manipulation; }
 
   // ── Offline reward summary modal ────────────────────────────────────────────
   let _hiddenAt = 0;
-  function showOfflineModal(sec, gold) {
+  function showOfflineModal(sec, gold, xp, dust, shards) {
     const m = Math.floor(sec / 60), h = Math.floor(m / 60), mm = m % 60;
     const ob = $('offlineBody'); if (!ob) return;
-    ob.innerHTML = `<div>자리를 비운 시간 <b style="color:#ffe08a">${h ? h + '시간 ' : ''}${mm}분</b></div><div>🪙 골드 <b style="color:#ffe08a">+${gold.toLocaleString()}</b></div><div style="font-size:10px;color:#928d7f;margin-top:4px">방치 중 획득한 보상이 자동 지급되었습니다.</div>`;
+    const shTxt = shards ? Object.entries(shards).filter(([, v]) => v > 0).map(([k, v]) => `${RARITY[k].label} 파편 +${v}`).join(' · ') : '';
+    ob.innerHTML = `<div style="font-size:12px">지난 <b style="color:#ffe08a">${h ? h + '시간 ' : ''}${mm}분</b> 동안 획득!</div>` +
+      `<div style="margin-top:4px">🪙 골드 <b style="color:#ffe08a">+${(gold || 0).toLocaleString()}</b></div>` +
+      `<div>✨ 경험치 <b style="color:#a5f3fc">+${(xp || 0).toLocaleString()}</b></div>` +
+      `<div>⚒️ 강화석 <b style="color:#fdba74">+${(dust || 0)}</b></div>` +
+      (shTxt ? `<div>💠 재료: ${shTxt}</div>` : '') +
+      `<div style="font-size:10px;color:#928d7f;margin-top:4px">방치 보상은 최대 12시간까지 누적됩니다. [수령]을 눌러 받으세요.</div>`;
     openModal('offlineModal');
   }
   function grantOffline(sec) {
-    const offSec = Math.min(28800, Math.floor(sec));
+    const offSec = Math.min(43200, Math.floor(sec));   // v1.0.3.7: 최대 12시간
     if (offSec < 60) return 0;
     const offGold = Math.round(offSec * (4 + S.stage * 3) * C.goldMult);
-    S.gold += offGold; S.offlineBonusPending = offGold;
-    showOfflineModal(offSec, offGold);
+    const offXp = Math.round(offSec * 1.5);
+    const offDust = Math.max(1, Math.floor(offSec / 900));
+    const offShards = {};
+    if (offSec >= 3600) offShards.C = Math.floor(offSec / 3600);
+    if (offSec >= 7200) offShards.R = Math.floor(offSec / 7200);
+    S.gold += offGold; S.xp = (S.xp || 0) + offXp; S.dust = (S.dust || 0) + offDust;
+    S.shards = S.shards || { C: 0, R: 0, E: 0, L: 0, M: 0, I: 0, T: 0, G: 0 };
+    for (const k of Object.keys(offShards)) S.shards[k] = (S.shards[k] || 0) + offShards[k];
+    S.offlineBonusPending = offGold;
+    showOfflineModal(offSec, offGold, offXp, offDust, offShards);
+    saveState();
     return offGold;
   }
 
@@ -11606,6 +12190,8 @@ html, body { touch-action: manipulation; }
   function onSpriteLoaded(key) {
     // sprite bytes arrived (async) → invalidate cached portrait/doll keys and repaint immediately
     _profAvaKey = '';
+    // v1.0.3.7: 공격 몸통 마스크 PNG 도착 → 공격 장비 오버레이 캐시 비우기
+    try { if (/^sd2_mask_/.test(String(key)) && typeof sd2AtkGearInvalidate === 'function') sd2AtkGearInvalidate(); } catch (_) {}
     // v1.0.3: hero layer art arrived → drop the cached composed hero rig so the next frame re-composes with real pixels
     try { if (typeof heroInvalidateSprite === 'function' && /^(base_[mf]$|layer_[mf]_|cut_[mf]_|win_[mf]_)/.test(String(key))) heroInvalidateSprite(); } catch (_) {}
     try { updateProfileCard(); } catch (_) {}
@@ -11851,6 +12437,59 @@ html, body { touch-action: manipulation; }
   window.addEventListener('pointerup', _endPtr);
   window.addEventListener('pointercancel', _endPtr);
 
+  // ── v1.0.3.7: 모달 UX — 고정 상단 우측 ✕ 닫기 + 바깥(배경) 탭으로 닫기 (첫 캐릭터 생성 모달만 예외) ──
+  (function setupModalUX() {
+    const CLOSE_ACTIONS = {
+      charModal: () => { S.showBaseOnly = false; saveState(); closeModal('charModal'); try { renderTab(); } catch (_) {} },
+      confirmModal: () => { _confirmCb = null; closeModal('confirmModal'); },
+      inputModal: () => { _inputCb = null; closeModal('inputModal'); },
+      saverModal: () => closeModal('saverModal'),
+      offlineModal: () => closeModal('offlineModal'),
+      rateModal: () => closeModal('rateModal'),
+      optModal: () => closeModal('optModal'),
+      statModal: () => closeModal('statModal'),
+      smithModal: () => { closeModal('smithModal'); try { renderTab(); } catch (_) {} },
+      stashModal: () => { closeModal('stashModal'); try { renderTab(); } catch (_) {} },
+      jewelModal: () => { closeModal('jewelModal'); try { renderTab(); } catch (_) {} },
+      sageModal: () => { closeModal('sageModal'); try { renderTab(); } catch (_) {} },
+      previewModal: () => closeModal('previewModal'),
+      itemModal: () => closeModal('itemModal'),
+      codexModal: () => closeModal('codexModal'),
+      cloudModal: () => closeModal('cloudModal'),
+      profModal: () => closeModal('profModal'),
+      salonModal: () => closeModal('salonModal'),
+    };
+    document.querySelectorAll('.char-modal').forEach(m => {
+      const id = m.id;
+      if (!id || id === 'charCreateModal') return;   // 필수 첫 실행 캐릭터 생성 — 배경 탭/✕ 닫기 불가
+      const closer = CLOSE_ACTIONS[id] || (() => closeModal(id));
+      m.addEventListener('click', (ev) => { if (ev.target === m) { try { closer(); } catch (_) {} } });
+      const head = m.querySelector('.modal-head');
+      if (head) {
+        let mx = head.querySelector('.modal-x');
+        if (!mx) {
+          mx = document.createElement('button');
+          mx.className = 'modal-x';
+          mx.setAttribute('type', 'button');
+          head.appendChild(mx);
+          mx.onclick = () => { try { closer(); } catch (_) {} };
+        }
+        mx.classList.add('modal-x-fixed');
+        mx.textContent = '✕';
+        mx.setAttribute('aria-label', '닫기');
+      } else {
+        const card = m.querySelector('.char-card') || m.firstElementChild;
+        if (card) {
+          const mx = document.createElement('button');
+          mx.className = 'modal-x modal-x-fixed modal-x-float';
+          mx.setAttribute('type', 'button'); mx.setAttribute('aria-label', '닫기'); mx.textContent = '✕';
+          mx.onclick = () => { try { closer(); } catch (_) {} };
+          card.insertBefore(mx, card.firstChild);
+        }
+      }
+    });
+  })();
+
   window.handleAndroidBack = function () {
     try { const _ccm = $('charCreateModal'); if (_ccm && _ccm.classList.contains('show')) return true; } catch (_) {} // v1.0.3.5: first-launch creation must be completed
     for (const id of ['profModal', 'rateModal', 'saverModal', 'charModal', 'salonModal', 'optModal', 'confirmModal', 'inputModal', 'previewModal', 'itemModal', 'codexModal', 'cloudModal', 'offlineModal', 'statModal', 'smithModal', 'stashModal', 'jewelModal', 'sageModal']) {
@@ -11874,7 +12513,7 @@ html, body { touch-action: manipulation; }
   }
 
   // Offline idle reward summary modal (first launch & resume from background)
-  const offSec = Math.min(28800, Math.floor((Date.now() - (S.lastSeenAt || Date.now())) / 1000));
+  const offSec = Math.min(43200, Math.floor((Date.now() - (S.lastSeenAt || Date.now())) / 1000));   // v1.0.3.7: 방치 보상 최대 12시간
   if (offSec >= 60) grantOffline(offSec);
   S.lastSeenAt = Date.now();
   setInterval(() => { S.lastSeenAt = Date.now(); saveState(); }, 5000);
@@ -11906,6 +12545,7 @@ html, body { touch-action: manipulation; }
   try { updateProfileCard(); } catch (_) {}
   try { if (typeof syncControlLayout === 'function') syncControlLayout(); } catch (_) {}
   if (!S.charCreated) setTimeout(() => { try { if (typeof openCharCreateModal === 'function' && openCharCreateModal()) return; } catch (_) {} try { openCharModal(); } catch (_) {} }, 180);
+  try { updateTestPanel(); } catch (_) {}
 
   window.__DOT_DEBUG__ = {
     getState: () => S, getStats: () => C, recalc: () => { recalcStats(); return C; },
@@ -12133,18 +12773,21 @@ html, body { touch-action: manipulation; }
   function renderCodexModal() {
     const body = $('codexBody'); if (!body) return;
     const t = S.codexTab || 'skill';
-    if (!['skill', 'ally', 'relic', 'gear', 'monster', 'best'].includes(t)) S.codexTab = 'skill';
-    const tabs = [['skill', '스킬'], ['ally', '동료'], ['relic', '유물'], ['gear', '장비/외형'], ['monster', '몬스터'], ['best', '📖 1920 도감']];
+    if (!['skill', 'ally', 'relic', 'tree', 'gear', 'monster', 'best'].includes(t)) S.codexTab = 'skill';
+    const tabs = [['skill', '스킬'], ['ally', '동료'], ['relic', '유물'], ['tree', '🌳 장비 도감'], ['gear', '장비/외형'], ['monster', '몬스터'], ['best', '📖 1920 도감']];
     const counts = codexCounts();
     const cb = collectionBonuses();
     const bestGot = bestiaryDiscoveredCount(), bestMs = bestiaryMilestoneTotal(), bb = bestiaryBonus();
-    let html = `<div class="chip-row">${tabs.map(([k, l]) => `<button class="chip ${t === k ? 'on' : ''}" data-cxt="${k}">${k === 'best' ? `${l} ${bestGot}/${BESTIARY_TOTAL}` : `${l} ${counts[k][0]}/${counts[k][1]}`}</button>`).join('')}</div>`;
+    let html = `<div class="chip-row">${tabs.map(([k, l]) => `<button class="chip ${t === k ? 'on' : ''}" data-cxt="${k}">${k === 'best' ? `${l} ${bestGot}/${BESTIARY_TOTAL}` : `${l}${counts[k] ? ` ${counts[k][0]}/${counts[k][1]}` : ''}`}</button>`).join('')}</div>`;
     html += `<div class="info-box" style="margin-bottom:7px;font-size:9.5px"><b style="color:#f5d47a">📜 영구 수집 보너스</b><br>스킬 도감 → 공격력 +${cb.atkPct.toFixed(1)}% · 동료 도감 → 체력 +${cb.hpPct.toFixed(1)}%<br>유물 도감 → 방어력 +${cb.defPct.toFixed(1)}% · 장비/외형 도감 → 공격력 +${cb.gearAtkPct.toFixed(0)}%<br><b>1920종 도감</b> → 완료 마일스톤 ${bestMs}개: 공격력 +${bb.atkPct.toFixed(1)}% · 체력 +${bb.hpPct.toFixed(1)}% · 방어력 +${bb.defPct.toFixed(1)}%</div>`;
-    if (t !== 'best') {
+    if (t !== 'best' && t !== 'tree') {
       const [got, tot] = counts[t] || [0, 1];
       html += `<div class="section-title"><span>${tabs.find(x => x[0] === t)[1]} 도감 완성도</span><span>${got}/${tot} · ${Math.round(got / Math.max(1, tot) * 100)}%</span></div><div class="codex-prog"><div style="width:${Math.round(got / Math.max(1, tot) * 100)}%"></div></div>`;
     }
-    if (t === 'skill') {
+    if (t === 'tree') {
+      // v1.0.3.7: 🌳 장비 트리 → 모험가 도감 → 장비 도감 탭으로 이동
+      html += `<div class="empty-note" style="padding:0 2px 4px">🌳 <b>장비 트리</b> — 4계열(천·가죽·경갑·철갑) × 8등급(C~G) = 32종. 셀을 탭해 고르고 부위별로 장착하세요.</div>` + `<div id="codexGearTree">` + gearTreePanelHtml() + `</div>`;
+    } else if (t === 'skill') {
       html += ACTIVE_SKILLS.map(sk => codexItemRow({ cat: 'skill', id: sk.id, r: sk.r, ico: sk.ico, name: sk.name, owned: (S.ownAct[sk.id] || 0) > 0, ownedText: `Lv.${S.ownAct[sk.id] || 0}`, hint: sourceHintFor('skill', sk) })).join('');
     } else if (t === 'ally') {
       html += ALLIES.map(al => codexItemRow({ cat: 'ally', id: al.id, r: al.r, spr: allySprKey(al), name: al.name, owned: (S.ownAlly[al.id] || 0) > 0, ownedText: `Lv.${S.ownAlly[al.id] || 0}`, hint: sourceHintFor('ally', al) })).join('');
@@ -12204,6 +12847,7 @@ html, body { touch-action: manipulation; }
         `<button class="btn btn-mini" data-bfpage="${Math.min(pages - 1, page + 1)}" ${page >= pages - 1 ? 'disabled' : ''} style="padding:4px 8px;font-size:9px">다음 ▶</button></div>`;
     }
     body.innerHTML = html;
+    if (t === 'tree') bindGearTree(body, renderCodexModal);
     body.querySelectorAll('[data-cxt]').forEach(b => b.onclick = () => { S.codexTab = b.dataset.cxt; saveState(); renderCodexModal(); });
     body.querySelectorAll('[data-bftier]').forEach(b => b.onclick = () => { _bestFilter.tier = Number(b.dataset.bftier); _bestFilter.page = 0; renderCodexModal(); });
     body.querySelectorAll('[data-bftheme]').forEach(b => b.onclick = () => { _bestFilter.theme = Number(b.dataset.bftheme); _bestFilter.touchedTheme = true; _bestFilter.page = 0; renderCodexModal(); });
@@ -12699,8 +13343,9 @@ html, body { touch-action: manipulation; }
         else if (ev.key === 'ArrowDown' || ev.key === 's' || ev.key === 'S') setManual('down', false);
       });
     } catch (_) {}
+    // v1.0.3.7: 전투 HUD 정리 — 작은 칩 4종(악몽 균열·7무기 시너지·+6 파괴 강화·1920종 도감) 제거
     const chips = $('coreChips');
-    if (chips) chips.innerHTML = CORE_LOOP_CHIPS.map(c => `<span class="core-chip">${c}</span>`).join('');
+    if (chips) chips.innerHTML = '';
     // mount look shop container inside the character modal
     try {
       const card = $('charModal') && $('charModal').querySelector('.char-card');
@@ -12743,6 +13388,8 @@ html, body { touch-action: manipulation; }
         drawBeltFloor, invalidateBeltFloorCache, getFloorGeom: () => _beltFloorGeom(), logBattle, getBattleLog: () => _battleLogText, heroLevelVal,
         SKEL_PARTS, RIG_JOINTS, skelKey, skelReady, ensureHeroRig, getHeroRig: () => _lastHeroRig,
         SD2_HERO_NAMES, SD2_MOB_IDS, sd2HeroImg, sd2HeroReady, sd2MobImg, sd2MobReady, heroSd2Frame, sd2HeroLook, sd2Tint, getHeroFrame: () => _lastHeroFrame, SD2_HERO_SCALE,
+        // v1.0.3.7: 공격/걷기 장비 정렬 + 등급별 무기 비주얼 hooks
+        SD2_WALK_ANCHOR, SD2_HAND_WALK, SD2_ATK_ANCHOR, sd2AtkAnchor, sd2AtkGearLayer, sd2BodyMask, sd2GradeWeaponImg, getGradeWCache: () => _sd2GradeWCache, getAtkGearCache: () => _sd2AtkGearCache, getAtkAnchorRaw: () => (typeof SD2_ATK_ANCHOR !== 'undefined' ? SD2_ATK_ANCHOR : null),
         // v1.0.3.3: 🌳 모험가 장비 트리 (4계열 × 8등급) + modular diff-layer hooks
         GEAR_LINES, GEAR_GRADES, GEAR_TREE, GEAR_SLOTS, GEAR_SLOT_LABEL, GEAR_SLOT_ICON, GEAR_TIER_NAMES, GEAR_ITEM_NAMES, GEAR_DEFAULT_EQ, SD2_LAYER_OFF, gearItem, gearLine, gearGrade, gearStatText,
         sd2ModImg, sd2ModReady, sd2ModKey, sd2ModPath, sd2GearLayerImg, sd2GearTint, sd2GearAura, gearTreePanelHtml,
@@ -12757,6 +13404,10 @@ html, body { touch-action: manipulation; }
         // v1.0.3.5 steering updates: weapon/gear truth · walk · auto modes
         heroWeaponInfo, dropWeaponClass, dropGearTreeId, syncGearEqFromDrops, SD2_HAND, SD2_WALK_ALIGN, SD2_WEAPON_SCALE, drawSd2HeldWeapon,
         setAutoMode, cycleAutoMode, triggerManualAttack, advanceWalkCycle, WALK_FRAME_FPS,
+        // v1.0.3.7: 난이도 · 무한 균열 · 거대 레이드 · 전조 · 상세/퀘스트 hooks
+        DIFFICULTIES, diffDef, diffUnlocked, grantDiffUnlock, GUIDE_STEPS, RIFT_FLOOR_MAX, RAID_BOSS, riftTeleWindow, bossTeleWindow, spawnBossTelegraphs, spawnRaidBoss,
+        skillCombatInfo, skillCombatLinesHtml, allyCombatInfo, allyPassiveText, statUnifiedRows, renderQuestTab, claimGuideStep, grantOffline, showOfflineModal, dropAffixHtml,
+        getHazards: () => hazards, updateMqBanner, isRaid, renderContentTab, renderDungeonTab, renderStatTab, renderGearTab, renderCodexModal, computeStatsFor, runSageAction: (root) => bindSageInner(root),
       });
     } catch (e) { try { console.error('V2_DEBUG_HOOK_ERR ' + (e && e.stack || e)); } catch (_) {} }
   }
