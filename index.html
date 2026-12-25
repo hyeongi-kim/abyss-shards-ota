@@ -67,8 +67,9 @@
   .hp-frame::before { left: -5px; }
   .hp-frame::after { right: -5px; }
   #heroHpFill { height: 100%; background: linear-gradient(180deg, #f4746a 0%, #c0261c 55%, #7a120e 100%); width: 100%; transition: width .1s; box-shadow: inset 0 1px 0 rgba(255,255,255,0.35); }
-  #heroHpTxt { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 8px; font-weight: 800; color: #fff; text-shadow: 1px 1px 0 #000; }
-  .mp-frame { height: 6px; margin-top: 3px; background: #05070f; border: 1px solid #3b5378; border-radius: 3px; overflow: hidden; box-shadow: inset 0 1px 2px #000; }
+  #heroHpTxt { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 8px; font-weight: 800; color: #fff; text-shadow: 1px 1px 0 #000; white-space: nowrap; }
+  #heroMpTxt { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 7px; font-weight: 800; color: #e8f4ff; text-shadow: 1px 1px 0 #000; white-space: nowrap; pointer-events: none; }
+  .mp-frame { position: relative; height: 6px; margin-top: 3px; background: #05070f; border: 1px solid #3b5378; border-radius: 3px; overflow: hidden; box-shadow: inset 0 1px 2px #000; }
   #heroMpFill { height: 100%; background: linear-gradient(180deg, #8fd0ff 0%, #3b82f6 60%, #1d4ed8 100%); width: 100%; transition: width .12s; }
 
   /* ── Skills bar ── */
@@ -100,7 +101,7 @@
   .mq-track { height: 4px; background: #0a0b10; border-radius: 2px; margin-top: 3px; overflow: hidden; box-shadow: inset 0 1px 1px #000; }
   .mq-fill { height: 100%; background: linear-gradient(90deg, #b8862f, #ffe08a); transition: width .2s; }
   .mq-reward { font-size: 9px; color: var(--gold-hi); white-space: nowrap; font-weight: 800; text-align: right; line-height: 1.2; }
-  .mq-claim { padding: 4px 8px; border-radius: 6px; border: 1px solid #4a4535; background: #1a1c26; color: #7d7a6c; font-family: inherit; font-size: 9px; font-weight: 900; min-height: 28px; white-space: nowrap; flex-shrink: 0; }
+  .mq-claim { padding: 4px 8px; border-radius: 6px; border: 1px solid #4a4535; background: #1a1c26; color: #a7a392; font-family: inherit; font-size: 9px; font-weight: 900; min-height: 28px; white-space: nowrap; flex-shrink: 0; }
   .mq-claim:not(:disabled) { background: linear-gradient(180deg, #ffe08a, #c79a3a); border-color: #fff3c4; color: #1a1408; animation: mqBtnPulse 0.75s infinite alternate; cursor: pointer; }
   @keyframes mqBtnPulse { from { transform: scale(1); } to { transform: scale(1.07); box-shadow: 0 0 12px rgba(255, 220, 120, 0.85); } }
 
@@ -447,7 +448,7 @@
 .inv-bar { display:flex; align-items:center; gap:4px; padding:4px 6px; border-radius:8px; background:linear-gradient(180deg,#1a1e2c,#10121a); border:1px solid #3b4054; margin:0 0 6px; font-size:9px; }
 .inv-bar .inv-cap { font-weight:900; color:#ffe08a; white-space:nowrap; }
 .inv-bar .inv-cap b { color:#f0e4c4; }
-.inv-tog { padding:4px 6px; border-radius:5px; border:1px solid #4a5068; background:#151824; color:#8a8fa3; font-family:inherit; font-size:8.5px; font-weight:900; cursor:pointer; white-space:nowrap; }
+.inv-tog { padding:4px 6px; border-radius:5px; border:1px solid #4a5068; background:#151824; color:#c6cad9; font-family:inherit; font-size:8.5px; font-weight:900; cursor:pointer; white-space:nowrap; }
 .inv-tog.on { background:linear-gradient(180deg,#1f5a48,#0d2e24); border-color:#4aa984; color:#9ff0c6; }
 .inv-sel { flex:1; min-width:0; padding:4px 2px; border-radius:5px; border:1px solid #4a5068; background:#151824; color:#e2dcc8; font-family:inherit; font-size:8.5px; font-weight:800; }
 .inv-btn { padding:5px 7px; border-radius:5px; border:1px solid #e58b4a; background:linear-gradient(180deg,#9a3e1c,#4f1f0e); color:#ffe6d2; font-family:inherit; font-size:8.5px; font-weight:900; cursor:pointer; white-space:nowrap; }
@@ -556,7 +557,7 @@
   .nav button { border-radius: 1px !important; border: 1px solid transparent !important; background: linear-gradient(180deg, #1a1b26, #0d0e16) !important; color: #b8ac8e !important; font-weight: 800; letter-spacing: .2px; }
   .nav button.on { border-color: #b98a2f !important; border-top: 2px solid #ffe08a !important; color: #ffe9b0 !important; background: linear-gradient(180deg, #2a2013, #120f0b) !important; box-shadow: inset 0 0 14px rgba(217,178,90,0.28) !important; }
   .btn, .btn-mini, .btn-gold, .btn-gem, .btn-ok, .btn-fire, .btn-danger { border-radius: 2px !important; letter-spacing: .2px; }
-  .btn-gold { background: linear-gradient(180deg, #e8c26a 0%, #b98a2f 55%, #6e4c12 100%) !important; border-color: #ffe9a8 !important; color: #1a1206 !important; box-shadow: 0 2px 0 #1c1404, inset 0 1px 0 rgba(255,255,255,0.4) !important; }
+  .btn-gold { background: linear-gradient(180deg, #f7da8c 0%, #e3b854 55%, #c99c3c 100%) !important; border: 1px solid #fff0bc !important; border-bottom-color: #8a6420 !important; border-image: none !important; border-style: solid !important; border-width: 1px !important; color: #1a1206 !important; text-shadow: 0 1px 0 rgba(255,255,255,0.35) !important; box-shadow: 0 2px 0 #1c1404, inset 0 1px 0 rgba(255,255,255,0.5) !important; }
   .btn-fire { background: linear-gradient(180deg, #c0392b 0%, #7a1a12 60%, #3a0a08 100%) !important; border-color: #ff8f7a !important; box-shadow: 0 2px 0 #1c0404, inset 0 1px 0 rgba(255,200,180,0.3) !important; }
   .btn-gem { background: linear-gradient(180deg, #6b4fb8 0%, #3d2a78 60%, #1e1440 100%) !important; border-color: #b9a4ff !important; box-shadow: 0 2px 0 #100a24, inset 0 1px 0 rgba(220,200,255,0.3) !important; }
   .chip { border-radius: 1px !important; background: linear-gradient(180deg, #1e1f2b, #101119) !important; border: 1px solid #3d3a32 !important; }
@@ -630,7 +631,7 @@ canvas#game { width: 100%; height: 100%; display: block; }
 .mq-reward { font-size: 8px; }
 .mq-claim { min-height: 24px; padding: 2px 6px; font-size: 8px; }
 .mq-badge { font-size: 8px; padding: 2px 4px; }
-.test-panel { position: absolute; top: 102px; left: 8px; z-index: 16; width: 280px; border: 1px dashed #f97316; border-radius: 6px; background: rgba(24,16,8,0.92); }
+.test-panel { position: absolute; top: 102px; left: 8px; z-index: 32; width: 280px; border: 1px dashed #f97316; border-radius: 6px; background: rgba(24,16,8,0.96); }
 /* ── collapsible right-side drawer (left half keeps live combat) ── */
 .drawer { position: absolute; top: 44px; right: 6px; bottom: 62px; width: 46%; max-width: 430px; min-width: 330px; z-index: 40; display: flex; flex-direction: column; background: linear-gradient(180deg, rgba(17,19,29,0.95) 0%, rgba(8,9,15,0.97) 100%); border: 1px solid #4a3c22; border-left: 3px solid #b98a2f; border-radius: 6px; box-shadow: -10px 0 28px rgba(0,0,0,0.7), inset 0 1px 0 rgba(255,224,138,0.12); backdrop-filter: blur(5px); transform: translateX(calc(100% + 24px)); opacity: 0; visibility: hidden; pointer-events: none; transition: transform .2s ease, opacity .18s ease; }
 .app.drawer-open .drawer { transform: none; opacity: 1; visibility: visible; pointer-events: auto; }
@@ -745,7 +746,7 @@ html, body { touch-action: manipulation; }
 .hp-dock .hp-frame { height: 13px !important; border: 1px solid #6b3a30 !important; border-radius: 4px !important; background: #0a0709 !important; }
 .hp-dock .hp-frame::before, .hp-dock .hp-frame::after { width: 3px !important; top: -1px !important; bottom: -1px !important; }
 .hp-dock #heroHpTxt { font-size: 8px !important; line-height: 11px; }
-.hp-dock .mp-frame { height: 5px !important; margin-top: 2px !important; border-radius: 3px !important; }
+.hp-dock .mp-frame { position: relative; height: 11px !important; margin-top: 2px !important; border-radius: 3px !important; }
 .hud-left .res { display: flex; gap: 4px; padding-left: 3px; }
 .hud-left .pill { min-height: 19px; padding: 1px 8px; font-size: 9.5px; border-radius: 10px; background: linear-gradient(180deg, rgba(30,27,22,0.92), rgba(12,11,10,0.94)); border: 1px solid #6b5a32; }
 /* ── top-right: circular radar minimap + icon strip + 1-line quest/stage tracker ── */
@@ -759,7 +760,7 @@ html, body { touch-action: manipulation; }
 .tracker { position: absolute; top: 88px; right: 8px; width: 210px; z-index: 14; display: flex; flex-direction: column; gap: 2px; padding: 3px 7px 4px; background: linear-gradient(180deg, rgba(9,10,16,0.80), rgba(9,10,16,0.58)); border: 1px solid rgba(138,106,34,0.55); border-radius: 6px; pointer-events: none; }
 .tracker-line { display: flex; align-items: center; gap: 4px; font-size: 9.5px; font-weight: 900; color: #f4e6c2; white-space: nowrap; text-shadow: 0 1px 0 #000; }
 .tracker-line #stageLbl { color: #ffe08a; }
-.trk-sep { color: #8a6a22; }
+.trk-sep { color: #d9b25a; }
 #trkProg { color: #e8d7a6; font-weight: 800; font-size: 9px; }
 #mobCnt { margin-left: auto; font-size: 8px; font-weight: 700; color: #9fb7d8; }
 .tracker .q-track { flex: none; width: 100%; height: 11px; border-radius: 4px; border: 1px solid #3a3324; }
@@ -998,7 +999,7 @@ html, body { touch-action: manipulation; }
 .combat-note { top: 78px !important; left: calc(50% + 18px) !important; max-width: min(31vw, 292px) !important; z-index: 31; }
 .app.drawer-open .combat-note { opacity: 0; }
 .mq-banner.guide { border-color: #3fa58a !important; box-shadow: 0 0 10px rgba(63,165,138,.30) !important; }
-.mq-banner.guide .mq-badge { color: #9ff5c8; }
+.mq-banner.guide .mq-badge { color: #1a1408; }
 /* sticky top-right ✕ close inside every modal */
 .char-modal .modal-head { position: sticky !important; top: -9px; z-index: 7; background: linear-gradient(180deg, #1b1d29 0%, #151824 100%); margin: -3px -4px 6px; padding: 3px 4px 4px 4px; border-bottom: 1px solid #3a2f1c; }
 .modal-x { font-size: 13px !important; font-weight: 900 !important; min-width: 30px; min-height: 26px; color: #ffe6d6 !important; border: 1px solid #e0955a !important; background: linear-gradient(180deg, #7a2a1a, #3a120c) !important; box-shadow: 0 1px 0 #000; }
@@ -1024,7 +1025,7 @@ html, body { touch-action: manipulation; }
 .raid-rewards { display: flex; flex-wrap: wrap; gap: 2px 3px; margin-top: 2px; }
 .raid-rewards .rw-chip { font-size: 8px; padding: 1px 4px; border: 1px solid #7c4dcc; border-radius: 3px; background: rgba(30,14,52,.75); color: #e9d5ff; }
 /* test panel rows */
-.test-panel { width: 300px; max-height: 62vh; overflow-y: auto; }
+.test-panel { width: 300px; max-height: max(110px, calc(100dvh - 244px)); overflow-y: auto; z-index: 32; }
 .test-row { display: flex; align-items: center; gap: 3px; padding: 2px 4px; flex-wrap: wrap; }
 .test-lbl { font-size: 8px; font-weight: 800; color: #fdba74; }
 .test-sel { height: 22px; background: #1a1208; color: #ffe8d0; border: 1px solid #7a4a20; border-radius: 4px; font-family: inherit; font-size: 9px; padding: 0 2px; max-width: 112px; }
@@ -1032,6 +1033,28 @@ html, body { touch-action: manipulation; }
 .guide-step.cur { border-left: 3px solid #3fa58a; background: rgba(63,165,138,.08); }
 .guide-step.done { opacity: .72; }
 .skill-ci { font-size: 9.5px; line-height: 1.45; }
+
+/* ══ v1.0.4 — HP/MP 물약 도크 (전투 HUD) ══ */
+.potion-dock { position: absolute; left: 130px; bottom: 30px; display: flex; align-items: flex-end; gap: 6px; pointer-events: none; z-index: 27; }
+.pot-wrap { position: relative; pointer-events: auto; }
+.pot-btn { position: relative; width: 46px; height: 46px; border-radius: 50%; border: 1.5px solid #6b5a32; border-top-color: #ffe08a; background: radial-gradient(circle at 50% 30%, #262b40 0%, #11131d 62%, #07080e 100%); color: #ffe9b0; font-family: inherit; padding: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 2px 0 #000, inset 0 1px 0 rgba(255,224,138,0.16); overflow: hidden; touch-action: manipulation; }
+.pot-btn.hp { border-color: #a8483c; border-top-color: #ff9b8a; }
+.pot-btn.mp { border-color: #355a94; border-top-color: #8fd0ff; }
+.pot-btn .pot-ico { font-size: 17px; line-height: 1; }
+.pot-btn.hp .pot-ico { filter: drop-shadow(0 0 4px rgba(255,90,70,0.85)); }
+.pot-btn.mp .pot-ico { filter: drop-shadow(0 0 4px rgba(90,160,255,0.9)); }
+.pot-btn .pot-lbl { position: relative; z-index: 2; font-size: 7px; font-weight: 900; color: #f0e0b0; letter-spacing: .2px; line-height: 1.05; text-shadow: 0 1px 0 #000; }
+.pot-btn .pot-cnt { position: absolute; right: 3px; bottom: 2px; z-index: 3; font-size: 8px; font-weight: 900; color: #fff3c4; text-shadow: 0 1px 0 #000, 0 0 2px #000; }
+.pot-btn .pot-cd { position: absolute; left: 0; right: 0; bottom: 0; height: 0%; z-index: 1; background: rgba(6,8,14,0.66); pointer-events: none; }
+.pot-btn .pot-cd-txt { position: absolute; inset: 0; z-index: 2; display: none; align-items: center; justify-content: center; font-size: 12px; font-weight: 900; color: #fff; text-shadow: 0 1px 0 #000; pointer-events: none; }
+.pot-btn.empty { filter: saturate(0.35) brightness(0.75); }
+.pot-btn.empty .pot-ico { opacity: 0.55; }
+.pot-buy { position: absolute; right: -5px; top: -5px; width: 20px; height: 20px; border-radius: 50%; border: 1px solid #ffe08a; background: linear-gradient(180deg, #40351a, #1a1408); color: #ffe9b0; font-family: inherit; font-size: 12px; font-weight: 900; line-height: 1; display: flex; align-items: center; justify-content: center; padding: 0; cursor: pointer; box-shadow: 0 1px 0 #000; z-index: 2; touch-action: manipulation; }
+.pot-buy:active { transform: translateY(1px); }
+.pot-auto { pointer-events: auto; height: 24px; padding: 0 7px; border-radius: 12px; border: 1px solid #4a4433; background: linear-gradient(180deg, #232432, #101019); color: #b8ac8e; font-family: inherit; font-size: 8px; font-weight: 900; cursor: pointer; white-space: nowrap; touch-action: manipulation; }
+.pot-auto.on { color: #9ff5c8; border-color: #4aa984; background: linear-gradient(180deg, #1d4a34, #0b2418); box-shadow: 0 0 8px rgba(74,169,132,.5); }
+.app.drawer-open .potion-dock { opacity: 0; pointer-events: none; }
+.app.drawer-open .pot-btn, .app.drawer-open .pot-buy, .app.drawer-open .pot-auto { pointer-events: none; }
 </style>
 </head>
 <body>
@@ -1073,7 +1096,7 @@ html, body { touch-action: manipulation; }
             <div id="heroHpFill"></div>
             <div id="heroHpTxt">체력 0 / 0</div>
           </div>
-          <div class="mp-frame"><div id="heroMpFill"></div></div>
+          <div class="mp-frame"><div id="heroMpFill"></div><div id="heroMpTxt">MP 0 / 0</div></div>
         </div>
       </div>
       <div class="res">
@@ -1103,7 +1126,7 @@ html, body { touch-action: manipulation; }
     </div>
   </div>
 
-  <div class="core-strip" id="coreStrip"><div class="core-chips" id="coreChips" style="display:flex;gap:4px"></div><span id="bestHud">📖 0/1920 · 영구 보너스 +0</span><span id="verLbl" style="flex-shrink:0;font-size:7px;font-weight:800;color:#b9a26a;padding-left:3px">v1.0.3.1</span></div>
+  <div class="core-strip" id="coreStrip"><div class="core-chips" id="coreChips" style="display:flex;gap:4px"></div><span id="bestHud">📖 0/1920 · 영구 보너스 +0</span><span id="verLbl" style="flex-shrink:0;font-size:7px;font-weight:800;color:#b9a26a;padding-left:3px">v1.0.4</span></div>
   <div class="notice-banner" id="noticeBanner"></div>
   <div class="ota-banner" id="otaBanner" role="status" aria-live="polite"></div>
   <div class="mq-banner" id="mqBanner"></div>
@@ -1122,6 +1145,18 @@ html, body { touch-action: manipulation; }
   <div class="bottom-bar" id="bottomBar">
     <button class="atk-btn" id="atkBtn" aria-label="공격">⚔</button>
     <button class="dash-btn" id="dashBtn" aria-label="대시">⚡</button>
+    <!-- v1.0.4: HP/MP 회복 물약 단축 도크 (수량 · 쿨타임 링 · 자동 토글 · ＋ 보충) -->
+    <div class="potion-dock" id="potionDock" role="group" aria-label="회복 물약">
+      <div class="pot-wrap">
+        <button class="pot-btn hp" id="potHpBtn" aria-label="HP 물약 사용 (체력 45% 회복)" title="HP 물약 — 즉시 체력 45% 회복"><span class="pot-ico">🧪</span><span class="pot-lbl">HP</span><span class="pot-cnt" id="potHpCnt">x0</span><div class="pot-cd" id="potHpCd"></div><span class="pot-cd-txt" id="potHpCdTxt"></span></button>
+        <button class="pot-buy" id="potHpBuy" aria-label="HP 물약 5개 구매" title="HP 물약 5개 구매 (🪙200)">＋</button>
+      </div>
+      <div class="pot-wrap">
+        <button class="pot-btn mp" id="potMpBtn" aria-label="MP 물약 사용 (마나 45% 회복)" title="MP 물약 — 즉시 마나 45% 회복"><span class="pot-ico">💧</span><span class="pot-lbl">MP</span><span class="pot-cnt" id="potMpCnt">x0</span><div class="pot-cd" id="potMpCd"></div><span class="pot-cd-txt" id="potMpCdTxt"></span></button>
+        <button class="pot-buy" id="potMpBuy" aria-label="MP 물약 5개 구매" title="MP 물약 5개 구매 (🪙275)">＋</button>
+      </div>
+      <button class="pot-auto on" id="potAutoBtn" aria-label="자동 물약 토글" title="HP 40% 이하 / MP 30% 이하에서 자동 사용">자동 ON</button>
+    </div>
     <div class="skills-bar" id="skillBar"></div>
     <nav class="nav" id="nav">
       <button data-tab="stat" class="on"><span class="n-ico">⚔️</span>성장</button>
@@ -2268,6 +2303,8 @@ html, body { touch-action: manipulation; }
       freePullUsed: false,
       stats: { atk: 1, hp: 1, def: 1, crit: 1, aspd: 1, mp: 1, regen: 1 },
       statMult: 1, autoAdvance: false,
+      // v1.0.4: HP/MP 회복 물약 (개수 · 자동 사용 토글)
+      potions: { hp: 10, mp: 8 }, autoPotion: true,
       // v1.0.3.5 (#9889): 3-way combat auto mode + per-skill auto
       autoMode: 'full', auto: true, skillAuto: [true, true, true, true, true],
       ownW: { w1: 1 },
@@ -2302,7 +2339,7 @@ html, body { touch-action: manipulation; }
   //  + 16 new skill/hit-impact VFX · remote live rates · cloud/AdMob hooks
   // ═══════════════════════════════════════════════════════════════════════════
   const GAME_VERSION = { code: 10, name: '1.0.3', save: 201 };
-  const BUNDLE_VERSION = '1.0.3.7'; // v1.0.3.7 OTA web bundle (공격/걷기 갑옷·투구·망토 유지 · 손 추적 무기/방패 · 등급별 무기 비주얼 · HUD 정리 · 메뉴 정리 · 랜덤 롤 드랍 · 난이도/무한 균열/거대 레이드 · 보스 전조 · 오프라인 보상 · 가이드 퀘스트 · TEST 패널)
+  const BUNDLE_VERSION = '1.0.4'; // v1.0.3.7 OTA web bundle (공격/걷기 갑옷·투구·망토 유지 · 손 추적 무기/방패 · 등급별 무기 비주얼 · HUD 정리 · 메뉴 정리 · 랜덤 롤 드랍 · 난이도/무한 균열/거대 레이드 · 보스 전조 · 오프라인 보상 · 가이드 퀘스트 · TEST 패널)
   // Remote live-rate multipliers (overwritten by Supabase remote_config 'live_rates'; default 1× = offline-safe)
   const REMOTE_LIVE = { dropMult: 1, goldMult: 1, expMult: 1, eventLabel: '' };
 
@@ -2953,7 +2990,7 @@ html, body { touch-action: manipulation; }
         for (const _bk of ['skill', 'ally', 'relic', 'skin']) if (typeof merged.pullsBy[_bk] !== 'number') merged.pullsBy[_bk] = 0;
         if (!parsed.pullsBy && parsed.pulls) merged.pullsBy.skill = Math.max(merged.pullsBy.skill || 0, parsed.pulls || 0); // legacy total pull count seeds skill banner progress
         if (typeof merged.inTown !== 'boolean') merged.inTown = true;
-        if (!merged.gearSub || !['inv', 'tree', 'relic', 'preset'].includes(merged.gearSub)) merged.gearSub = 'inv';
+        if (!merged.gearSub || !['inv', 'ally', 'tree', 'relic', 'preset'].includes(merged.gearSub)) merged.gearSub = 'inv';
         // v1.0.3.3: 모험가 장비 트리 save migration (old saves get the default cloth C set)
         merged.gearEq = Object.assign({ helm: 'g_cloth_C', armor: 'g_cloth_C', cape: 'g_cloth_C' }, parsed.gearEq || {});
         for (const _gs of ['helm', 'armor', 'cape']) if (merged.gearEq[_gs] && !(typeof gearItem === 'function' && gearItem(merged.gearEq[_gs]))) merged.gearEq[_gs] = 'g_cloth_C';
@@ -3010,6 +3047,10 @@ html, body { touch-action: manipulation; }
         }
         if (![1, 10, 100, 'max'].includes(merged.statMult)) merged.statMult = 1;
         if (typeof merged.autoAdvance !== 'boolean') merged.autoAdvance = false;
+        // v1.0.4: 물약 보유 개수/자동 토글 마이그레이션
+        if (!merged.potions || typeof merged.potions !== 'object') merged.potions = { hp: parsed.potions && parsed.potions.hp != null ? parsed.potions.hp : 10, mp: parsed.potions && parsed.potions.mp != null ? parsed.potions.mp : 8 };
+        for (const _pk of ['hp', 'mp']) { let _pv = Number(merged.potions[_pk]); if (!isFinite(_pv) || _pv < 0) _pv = 0; merged.potions[_pk] = Math.min(99, Math.floor(_pv)); }
+        if (typeof merged.autoPotion !== 'boolean') merged.autoPotion = true;
         if (!Array.isArray(merged.drops)) merged.drops = [];
         if (merged.drops.length > DROP_BAG_MAX) merged.drops = merged.drops.slice(0, DROP_BAG_MAX);
         // v1.0.3.6 (#10128): 처치 목표 곡선 상향 (100 + (stage-1)*20, cap 300) — 기존 세이브도 새 목표로 즉시 정리
@@ -4265,6 +4306,38 @@ html, body { touch-action: manipulation; }
     addText(hero.x, hero.y - 40, `✨ ${C.synCls} 시너지 진화!`, sd.color || '#fde047', 11);
   }
 
+  // ── v1.0.4: 무기 사거리 기반 스킬 유효 범위 — 근접 무기(단검 등)는 스킬도 손이 닿는 거리에서만 적중 ──
+  function weaponAtkReach(cls) {
+    const c = cls || (C && C.synCls) || '';
+    if (c === '활') return 420;
+    if (c === '지팡이') return 360;
+    return MELEE_REACH[c] || 50;
+  }
+  function skillEffRange(sk, baseRange) {
+    const r = (baseRange != null) ? baseRange : ((sk && sk.range) || 100);
+    const cls = (C && C.synCls) || '';
+    if (cls === '활' || cls === '지팡이') return r;          // 원거리 무기는 스킬 고유 범위 그대로
+    return Math.min(r, weaponAtkReach(cls) + 40);          // 단검 50+40=90 · 한손검 96 · 대검 114 · 도끼 106 · 창 166
+  }
+  function _eDistToHero(e) {
+    const dz = ((e.z != null ? e.z : beltZof(e.y)) - hero.z) * BELT.DEPTH_W;
+    return Math.hypot(e.x - hero.x, dz);
+  }
+  // 풀오토 스킬 자동 시전 가드: 유효 사거리 안에 대상이 있어야 발동 (자가 치유·결계는 예외)
+  function skillHasTargetInRange(sk) {
+    if (!sk) return false;
+    if (sk.kind === 'heal' || sk.kind === 'time') return true;
+    const cls = (C && C.synCls) || '';
+    let r = sk.range * (1 + (skillMod(sk.id).range || 0) / 100);
+    const syn = isSynergySkill(sk);
+    if (syn && cls === '대검' && ['spin', 'slam', 'apoc'].includes(sk.kind)) r *= 1.6;
+    if (syn && cls === '지팡이' && ['chain', 'meteor', 'ring', 'storm'].includes(sk.kind)) r *= 1.5;
+    r = skillEffRange(sk, r);
+    const maxD = r + 16;
+    for (const e of enemies) { if (!e.dead && _eDistToHero(e) <= maxD) return true; }
+    return false;
+  }
+
   function castSkill(id) {
     const sk = ACTIVE_SKILLS.find(x => x.id === id);
     const lvBase = S.ownAct[id] || 0;
@@ -4284,6 +4357,7 @@ html, body { touch-action: manipulation; }
     let range = sk.range * (1 + (mod.range || 0) / 100);
     if (syn && cls === '대검' && ['spin', 'slam', 'apoc'].includes(sk.kind)) range *= 1.6;
     if (syn && cls === '지팡이' && ['chain', 'meteor', 'ring', 'storm'].includes(sk.kind)) range *= 1.5;
+    range = skillEffRange(sk, range);   // v1.0.4: 장착 무기 사거리 상한
     let count = sk.count || 1;
     count += (mod.extra || 0) + (mod.chain || 0);
     if (syn && cls === '활' && ['fan'].includes(sk.kind)) count = 7;
@@ -4302,9 +4376,14 @@ html, body { touch-action: manipulation; }
       breakShield: sk.breakShield || 0,
       impact: null,
     };
-    const tgt = nearestEnemy();
-    const tx = tgt ? tgt.x : hero.x + Math.cos(hero.facing) * 70;
-    const ty = tgt ? tgt.y : hero.y + Math.sin(hero.facing) * 70;
+    // v1.0.4: 스킬 대상도 유효 사거리 안의 적만 — 사거리 밖(맵 끝)의 적을 향해 시전·적중하지 않는다
+    const _tgtAll = nearestEnemy();
+    let tgt = null;
+    { const _selfC = ['spin', 'ring', 'nova', 'heal', 'time', 'dash'].includes(sk.kind);
+      if (_tgtAll && (_selfC || _eDistToHero(_tgtAll) <= range + 16)) tgt = _tgtAll; }
+    const _fbD = Math.min(70, Math.max(28, range * 0.5));
+    const tx = tgt ? tgt.x : hero.x + Math.cos(hero.facing) * _fbD;
+    const ty = tgt ? tgt.y : hero.y + Math.sin(hero.facing) * _fbD;
     if (tgt) { hero.facing = tgt.x >= hero.x ? 0 : Math.PI; hero.faceSign = tgt.x >= hero.x ? 1 : -1; }
     hero.castT = (sk.kind === 'heal' || sk.kind === 'time') ? 0.42 : 0.34;
     if (opts.magic || cls === '지팡이') addRingFx(hero.x, hero.y, Math.min(84, 34 + range * 0.18), gcol, 0.34);
@@ -4340,11 +4419,11 @@ html, body { touch-action: manipulation; }
       addFlash(tx, ty - 8, 36, '#ffffff', 0.08);
       if (tgt) damageEnemy(tgt, dmg, true, 16, 0, opts);
       punchCam(Math.atan2(ty - hero.y, tx - hero.x), vfxK === 'heavy' ? 4 : 2.5);
-      hitRadius(tx, ty, Math.min(range, 85), dmg * 0.35, opts, 8);
+      hitRadius(tx, ty, Math.min(range, 85) * (['활', '지팡이'].includes(cls) ? 1 : 0.45), dmg * 0.35, opts, 8);   // v1.0.4: 근접 무기는 여분 폭발 반경 축소
       if (syn && cls === '단검/쌍검') {
         for (let i = 0; i < 3; i++) {
           const t2 = nearestEnemy(tgt ? tgt.x + 6 : tx, ty) || tgt;
-          if (t2) damageEnemy(t2, dmg * 0.42, true, 6, 0, opts);
+          if (t2 && _eDistToHero(t2) <= range + 24) damageEnemy(t2, dmg * 0.42, true, 6, 0, opts);
         }
         addSprFx('syn13', tx, ty, 46, 0.24, { col: gcol });
       }
@@ -4361,7 +4440,7 @@ html, body { touch-action: manipulation; }
           x: hero.x + Math.cos(ang) * 14, y: hero.y + Math.sin(ang) * 12 - 8,
           vx: Math.cos(ang) * (syn && cls === '활' ? 410 : 360), vy: Math.sin(ang) * (syn && cls === '활' ? 410 : 360), ang,
           col: syn && cls === '활' ? '#6ee7b7' : gcol, sz: 12,
-          dmg: dmg * (total >= 7 ? 0.72 : 0.95), pierce: syn && cls === '활' ? 9 : 4, life: 0.8, hitSet: new Set(), style: syn && cls === '활' ? 'arrow' : 'wave', isSkill: true, impact: opts.impact,
+          dmg: dmg * (total >= 7 ? 0.72 : 0.95), pierce: syn && cls === '활' ? 9 : 4, life: Math.max(0.15, Math.min(0.8, range / (syn && cls === '활' ? 410 : 360))), hitSet: new Set(), style: syn && cls === '활' ? 'arrow' : 'wave', isSkill: true, impact: opts.impact,
         });
       }
       shake = Math.max(shake, 4);
@@ -4377,7 +4456,7 @@ html, body { touch-action: manipulation; }
         const ang = hero.facing + (i / total) * Math.PI * 2;
         projectiles.push({
           x: hero.x, y: hero.y - 6, vx: Math.cos(ang) * 390, vy: Math.sin(ang) * 390, ang,
-          col: syn ? C.synDef.color : gcol, sz: 13, dmg, pierce: syn && cls === '창' ? 99 : 12, life: 0.72, hitSet: new Set(), style: 'wave', isSkill: true, impact: opts.impact,
+          col: syn ? C.synDef.color : gcol, sz: 13, dmg, pierce: syn && cls === '창' ? 99 : 12, life: Math.max(0.15, Math.min(0.72, range / 390)), hitSet: new Set(), style: 'wave', isSkill: true, impact: opts.impact,
         });
       }
       if (syn && cls === '단검/쌍검') hitRadius(hero.x, hero.y, range * 0.55, dmg * 0.5, opts, 10);
@@ -4399,7 +4478,7 @@ html, body { touch-action: manipulation; }
       addText(hero.x, hero.y - 36, `+${heal} 체력`, '#6ee7b7', 13);
       if (syn && cls === '한손검') addText(hero.x, hero.y - 52, `🛡 보호막 ×1.5`, '#fde047', 11);
     } else if (sk.kind === 'chain') {
-      const sorted = enemies.filter(e => !e.dead).sort((a, b) => Math.hypot(a.x - hero.x, a.y - hero.y) - Math.hypot(b.x - hero.x, b.y - hero.y)).slice(0, count);
+      const sorted = enemies.filter(e => !e.dead && _eDistToHero(e) <= range + 16).sort((a, b) => _eDistToHero(a) - _eDistToHero(b)).slice(0, count);
       sorted.forEach((e, i) => {
         spawnVfx('lightning', e.x, e.y + 2, 52, { delay: i * 0.045 });
         addFlash(e.x, e.y - 6, 26, '#ffffff', 0.07);
@@ -4409,20 +4488,20 @@ html, body { touch-action: manipulation; }
       shake = 8; hitstop = Math.max(hitstop, 0.03); punchCam(hero.facing, 3.5);
     } else if (sk.kind === 'meteor') {
       const total = Math.max(1, count);
-      const alive = enemies.filter(e => !e.dead);
+      const alive = enemies.filter(e => !e.dead && _eDistToHero(e) <= range + 16);
       for (let i = 0; i < total; i++) {
         let mx, my;
         if (i === 0 && tgt) { mx = tgt.x; my = tgt.y; }
         else if (alive.length) { const e2 = alive[(Math.random() * alive.length) | 0]; mx = e2.x + (Math.random() - 0.5) * 40; my = e2.y + (Math.random() - 0.5) * 30; }
-        else { mx = hero.x + (Math.random() - 0.5) * 170; my = hero.y + (Math.random() - 0.5) * 110; }
+        else { const _mr = Math.min(170, range * 1.4); mx = hero.x + (Math.random() - 0.5) * _mr; my = hero.y + (Math.random() - 0.5) * _mr * 0.65; }
         spawnVfx('fire', mx, my, 86, { delay: i * 0.055 });
         addFlash(mx, my, 50, '#fff7e0', 0.09);
-        hitRadius(mx, my, 82 * (range / 192 < 0.85 ? 0.85 : 1), dmg * (total > 3 ? 0.7 : 0.88), opts, 26);
+        hitRadius(mx, my, Math.min(82, Math.max(24, range * (['활', '지팡이'].includes(cls) ? 0.6 : 0.32))), dmg * (total > 3 ? 0.7 : 0.88), opts, 26);   // v1.0.4: 무기 사거리에 맞춰 폭발 반경도 제한
         addEmbers(mx, my, '#fb923c', 8);
       }
       shake = 10; hitstop = Math.max(hitstop, 0.035); punchCam(hero.facing, 4.5);
     } else if (sk.kind === 'storm') {
-      const alive = enemies.filter(e => !e.dead);
+      const alive = enemies.filter(e => !e.dead && _eDistToHero(e) <= range + 16);
       const total = Math.max(1, count);
       if (alive.length) {
         for (let i = 0; i < total; i++) {
@@ -4435,7 +4514,8 @@ html, body { touch-action: manipulation; }
       shake = 10; hitstop = Math.max(hitstop, 0.035); punchCam(hero.facing, 4);
     } else if (sk.kind === 'beam') {
       const ang = hero.facing;
-      const ex = hero.x + Math.cos(ang) * 260, ey = hero.y + Math.sin(ang) * 260;
+      const _beamLen = Math.max(90, Math.min(270, range + 20));
+      const ex = hero.x + Math.cos(ang) * _beamLen, ey = hero.y + Math.sin(ang) * _beamLen;
       pushFx({ type: 'beam', x1: hero.x, y1: hero.y - 10, x2: ex, y2: ey - 10, col: syn && cls === '창' ? '#67e8f9' : '#fb923c', life: 0.36, maxLife: 0.36 });
       pushFx({ type: 'pool', x: (hero.x + ex) / 2, y: (hero.y + ey) / 2, r: 90, col: gcol, life: 0.5, maxLife: 0.5 });
       spawnVfx(syn && cls === '창' ? 'ice' : 'fire', (hero.x + ex) / 2, (hero.y + ey) / 2, 84, { rot: ang });
@@ -4444,7 +4524,7 @@ html, body { touch-action: manipulation; }
         const dx = e.x - hero.x, dy = e.y - hero.y;
         const along = dx * Math.cos(ang) + dy * Math.sin(ang);
         const perp = Math.abs(-dx * Math.sin(ang) + dy * Math.cos(ang));
-        if (along > 0 && along < 270 && perp < 52 + e.r) damageEnemy(e, dmg, true, 18, 0, opts);
+        if (along > 0 && along < _beamLen + 20 && perp < 52 + e.r) damageEnemy(e, dmg, true, 18, 0, opts);
       });
       shake = 9; hitstop = Math.max(hitstop, 0.035); punchCam(ang, 4.5);
     } else if (sk.kind === 'whirl') {
@@ -4455,13 +4535,14 @@ html, body { touch-action: manipulation; }
       shake = 8; punchCam(Math.atan2(ty - hero.y, tx - hero.x), 3.5);
     } else if (sk.kind === 'pierce') {
       const ang = hero.facing;
+      const _pLife = Math.max(0.12, Math.min(0.56, range / 520));
       const total = syn && cls === '창' ? 2 : 1;
       for (let k = 0; k < total; k++) {
         const a2 = ang + (k - (total - 1) / 2) * 0.14;
         for (let i = 0; i < 3; i++) {
           projectiles.push({
             x: hero.x, y: hero.y - 6, vx: Math.cos(a2) * (480 + i * 40), vy: Math.sin(a2) * (480 + i * 40), ang: a2,
-            col: '#67e8f9', sz: 15, dmg: dmg * 0.8, pierce: 99, life: 0.56, hitSet: new Set(), style: 'spear', isSkill: true, impact: opts.impact,
+            col: '#67e8f9', sz: 15, dmg: dmg * 0.8, pierce: 99, life: _pLife, hitSet: new Set(), style: 'spear', isSkill: true, impact: opts.impact,
           });
         }
       }
@@ -4491,6 +4572,71 @@ html, body { touch-action: manipulation; }
       hitRadius(hero.x, hero.y, range, dmg, opts, 20);
     }
     return true;
+  }
+
+  // ── v1.0.4: HP/MP 회복 물약 ────────────────────────────────────────────────
+  const POTION_CD_SEC = 5;                 // 물약 재사용 대기(초)
+  const POTION_AUTO_HP_PCT = 40;           // HP 40% 이하 → 자동 HP 물약
+  const POTION_AUTO_MP_PCT = 30;           // MP 30% 이하 → 자동 MP 물약
+  const POTION_CAP = 99;
+  const POTION_BUY_N = 5;                  // [＋] 한 번에 5개 보충
+  const POTION_DEFS = {
+    hp: { name: 'HP 물약', pct: 45, price: 40, col: '#ff8a7a', txtCol: '#ffb3a8' },
+    mp: { name: 'MP 물약', pct: 45, price: 55, col: '#6fb6ff', txtCol: '#a8d8ff' },
+  };
+  let potionCd = { hp: 0, mp: 0 };
+  function usePotion(kind, silent) {
+    const def = POTION_DEFS[kind];
+    if (!def) return false;
+    if (hero.deathT > 0 || hero.hp <= 0) return false;
+    if ((potionCd[kind] || 0) > 0) { if (!silent) toast(`⏳ ${def.name} 재사용까지 ${Math.ceil(potionCd[kind])}초`); return false; }
+    if (!S.potions) S.potions = { hp: 0, mp: 0 };
+    const have = S.potions[kind] | 0;
+    if (have <= 0) { if (!silent) toast(`🧪 ${def.name}이(가) 없어요 — [＋] 버튼으로 보충하세요`); return false; }
+    if (kind === 'hp' && hero.hp >= C.maxHp - 0.5) { if (!silent) toast('체력이 이미 가득 찼어요'); return false; }
+    if (kind === 'mp' && (hero.mp || 0) >= C.maxMp - 0.5) { if (!silent) toast('마나가 이미 가득 찼어요'); return false; }
+    S.potions[kind] = have - 1;
+    if (kind === 'hp') {
+      const heal = Math.round(C.maxHp * def.pct / 100);
+      hero.hp = Math.min(C.maxHp, hero.hp + heal);
+      addText(hero.x, hero.y - 46, `🧪 +${heal.toLocaleString()} HP`, def.txtCol, 13, { life: 0.9, vy: -30 });
+    } else {
+      const gain = Math.round(C.maxMp * def.pct / 100);
+      hero.mp = Math.min(C.maxMp, (hero.mp || 0) + gain);
+      addText(hero.x, hero.y - 46, `💧 +${gain.toLocaleString()} MP`, def.txtCol, 13, { life: 0.9, vy: -30 });
+    }
+    potionCd[kind] = POTION_CD_SEC;
+    addRingFx(hero.x, hero.y - 16, 34, def.col, 0.28);
+    addEmbers(hero.x, hero.y - 20, def.col, 6);
+    playSfx('enhOk');
+    saveState();
+    try { updateHUD(); } catch (_) {}
+    return true;
+  }
+  function buyPotions(kind, n) {
+    const def = POTION_DEFS[kind];
+    if (!def) return false;
+    if (!S.potions) S.potions = { hp: 0, mp: 0 };
+    const cnt = Math.max(1, n || POTION_BUY_N);
+    const cur = S.potions[kind] | 0;
+    const room = Math.max(0, POTION_CAP - cur);
+    if (room <= 0) { toast(`🧪 ${def.name}은(는) 최대 ${POTION_CAP}개까지 보유할 수 있어요`); return false; }
+    const buyN = Math.min(cnt, room);
+    const cost = def.price * buyN;
+    if ((S.gold || 0) < cost) { toast(`🪙 골드가 부족해요! (${def.name} ${buyN}개 = 🪙 ${cost.toLocaleString()})`); return false; }
+    S.gold -= cost;
+    S.potions[kind] = cur + buyN;
+    playSfx('pop');
+    saveState();
+    try { updateHUD(); } catch (_) {}
+    toast(`🛒 ${def.name} +${buyN}개 보충 (🪙 -${cost.toLocaleString()})`);
+    return true;
+  }
+  function toggleAutoPotion(force) {
+    S.autoPotion = force == null ? !S.autoPotion : !!force;
+    saveState(); updateHUD();
+    toast(S.autoPotion ? `🧪 자동 물약 ON — HP ${POTION_AUTO_HP_PCT}% 이하 / MP ${POTION_AUTO_MP_PCT}% 이하에서 자동 사용` : '🧪 자동 물약 OFF — 물약 버튼을 직접 눌러 사용하세요');
+    return S.autoPotion;
   }
 
   // damageEnemy: additive buckets (skillDmgPct / normalPct / bossPct / pvpPct) → armor → ×최종 피해 → 3-tier crit.
@@ -4622,6 +4768,15 @@ html, body { touch-action: manipulation; }
     if (e.isBoss && !e.isRival) S.bossKillsBy[e.kind] = (S.bossKillsBy[e.kind] || 0) + 1;
     combo++; comboTimer = 2.4;
     const nm = isNM() ? nmMods() : null;
+    // v1.0.4: 가끔 몬스터가 HP/MP 물약을 떨어뜨린다
+    if (!e.isRival && Math.random() < (e.isBoss ? 0.5 : 0.045)) {
+      const _pk = Math.random() < 0.6 ? 'hp' : 'mp';
+      if (!S.potions) S.potions = { hp: 0, mp: 0 };
+      if ((S.potions[_pk] | 0) < POTION_CAP) {
+        S.potions[_pk] = (S.potions[_pk] | 0) + 1;
+        addText(e.x, e.y - 44, _pk === 'hp' ? '🧪 HP 물약 +1' : '💧 MP 물약 +1', _pk === 'hp' ? '#ffb3a8' : '#a8d8ff', 11, { life: 0.9, vy: -28 });
+      }
+    }
 
     // PVP arena duel victory (only the rival duelist, never arena adds)
     if (e.isRival) {
@@ -5849,6 +6004,14 @@ html, body { touch-action: manipulation; }
     }
     if (hero.hp < C.maxHp) hero.hp = Math.min(C.maxHp, hero.hp + C.regen * dt);
     if ((hero.mp || 0) < C.maxMp) hero.mp = Math.min(C.maxMp, (hero.mp || 0) + C.mpRegen * dt);
+    // v1.0.4: 물약 쿨타임 감쇠 + 자동 물약 (HP 40% 이하 / MP 30% 이하 · 전투 중)
+    if (potionCd.hp > 0) potionCd.hp = Math.max(0, potionCd.hp - dt);
+    if (potionCd.mp > 0) potionCd.mp = Math.max(0, potionCd.mp - dt);
+    if (S.autoPotion && !S.inTown && hero.hp > 0 && enemies.some(e => !e.dead)) {
+      const _po = S.potions || (S.potions = { hp: 0, mp: 0 });
+      if (potionCd.hp <= 0 && (_po.hp | 0) > 0 && hero.hp <= C.maxHp * POTION_AUTO_HP_PCT / 100) usePotion('hp', true);
+      if (potionCd.mp <= 0 && (_po.mp | 0) > 0 && (hero.mp || 0) <= C.maxMp * POTION_AUTO_MP_PCT / 100) usePotion('mp', true);
+    }
 
     spawnTimer -= dt;
     const cap = maxMobsForStage();
@@ -5873,6 +6036,7 @@ html, body { touch-action: manipulation; }
         if ((hero.mp || 0) < mpCostOf(sk)) continue;
         if (sk.kind === 'heal' && hero.hp > C.maxHp * (sk.healPct >= 40 ? 0.62 : 0.85)) continue;
         if (sk.kind === 'time' && !isPvp() && !enemies.some(e => e.isBoss)) continue;
+        if (typeof skillHasTargetInRange === 'function' && !skillHasTargetInRange(sk)) continue;   // v1.0.4: 사거리 밖에는 스킬도 자동 시전 안 함
         if (castSkill(id)) break;
       }
     }
@@ -5947,9 +6111,14 @@ html, body { touch-action: manipulation; }
     hero.atkCd -= dt;
     const autoBasic = (S.autoMode !== 'off');   // v1.0.3.5 (#9889): 수동 모드에서는 평타 자동도 OFF
     const manualReq = (hero.atkBufT || 0) > 0 || hero.forceAtk;
-    const wantSwing = hero.atkCd <= 0 && hero.stun <= 0 && ((autoBasic && enemies.length > 0) || manualReq);
+    // v1.0.4: 자동 평타는 장착 무기 사거리 안에 적이 있을 때만 휘두른다 — 단검으로 맵 끝 허공을 공격하지 않음
+    const _abTgt = autoBasic ? nearestEnemy() : null;
+    const _abRanged = (C.synCls === '활' || C.synCls === '지팡이');
+    const _abReach = _abRanged ? (C.synCls === '활' ? 420 : 340) : (MELEE_REACH[C.synCls] || 50);
+    const _abInReach = !!(_abTgt && (() => { const _dz = ((_abTgt.z != null ? _abTgt.z : beltZof(_abTgt.y)) - hero.z) * BELT.DEPTH_W; return Math.hypot(_abTgt.x - hero.x, _dz) <= _abReach + (_abTgt.r || 12) + 12; })());
+    const wantSwing = hero.atkCd <= 0 && hero.stun <= 0 && ((autoBasic && _abInReach) || manualReq);
     if (wantSwing) {
-      const tgt = nearestEnemy();
+      const tgt = _abTgt || nearestEnemy();
       if (tgt) { hero.faceSign = tgt.x >= hero.x ? 1 : -1; hero.facing = hero.faceSign > 0 ? 0 : Math.PI; }
       hero.forceAtk = false; hero.atkBufT = 0;
       // ══ v1.0.3.6 (#9990/#9995/#10008/#10023/#10028): 무기별 고유 모션·사거리·판정·콤보 박자 ══
@@ -7331,6 +7500,20 @@ html, body { touch-action: manipulation; }
     ctx.beginPath(); ctx.arc(-10, -118, rad - 5, a0 + (a1 - a0) * 0.35, a1); ctx.stroke();
     ctx.restore();
   }
+  // ── v1.0.4: SD2 3프레임 공격 아트의 '원본이 향한 방향' (1=오른쪽, -1=왼쪽) ──
+  //   · 검·대검·도끼(남녀 공통)와 남캐 활은 왼쪽을 향해, 단검·창·지팡이·주먹(남녀 공통)과 여캐 활은 오른쪽을 향해 그려져 있다.
+  //   · 이 보정값으로 몸·투구·갑옷·망토·무기·공격 이펙트가 한 좌표계에서 통째로 좌우 반전된다.
+  const SD2_ATK_NATIVE_FACE = {
+    m: { sword: -1, great: -1, dagger: 1, axe: -1, spear: 1, bow: -1, staff: 1, fist: 1 },
+    f: { sword: -1, great: -1, dagger: 1, axe: -1, spear: 1, bow: 1, staff: 1, fist: 1 },
+  };
+  function heroFrameNativeFace(g, F) {
+    if (!F || !F.artFrame) return -1;                       // idle/walk/hit 등 중립 프레임은 기존 규칙(-faceSign) 유지
+    const m = /^atk_(sword|great|dagger|axe|spear|bow|staff|fist)_[0-2]$/.exec(String(F.name || ''));
+    if (!m) return -1;                                      // 1포즈 레거시 아트(atk_dagger 등)는 왼쪽을 향해 그려져 있다
+    const row = SD2_ATK_NATIVE_FACE[g] || SD2_ATK_NATIVE_FACE.m;
+    return row[m[1]] || -1;
+  }
   function drawHero(x, y) {
     const M = heroMotionState();
     const t = M.t, walk = M.walk || 0, moving = M.moving, grounded = M.grounded, atk = M.atk;
@@ -7346,6 +7529,8 @@ html, body { touch-action: manipulation; }
     const atkGear = !!(F.artFrame && F.has && F.fam && !M.dead);
     const isWalkF = F.name.indexOf('walk_') === 0;
     const faceSign = (hero.faceSign || 1) >= 0 ? 1 : -1;
+    const nativeFace = heroFrameNativeFace(F.g, F);   // v1.0.4: 원본 아트 방향 보정
+    const flipX = faceSign * nativeFace;               // 최종 좌우 스케일 — 몸·장비·무기·이펙트 공통
     const s = SD2_HERO_SCALE;
     const img = F.img;
     const aura = sd2GearAura(look, _W.grade);
@@ -7462,7 +7647,7 @@ html, body { touch-action: manipulation; }
       ctx.restore();
     }
     ctx.translate(tx, ty);
-    ctx.scale(-faceSign * s, s);
+    ctx.scale(flipX * s, s);   // v1.0.4: 몸·투구·갑옷·망토·무기·공격 이펙트를 한 좌표계로 통째 반전
     ctx.rotate(rot);
     ctx.scale(sx, sy);
     ctx.imageSmoothingEnabled = true;
@@ -7506,7 +7691,7 @@ html, body { touch-action: manipulation; }
       if (wgi && wgi.gi >= 2) {
         ctx.save(); ctx.globalCompositeOperation = 'lighter';
         const ga = 0.10 + 0.045 * wgi.gi;
-        const gx = -fw * 0.22, gy = -fh * 0.55, gr2 = 34 + wgi.gi * 5;
+        const gx = nativeFace * fw * 0.22, gy = -fh * 0.55, gr2 = 34 + wgi.gi * 5;
         const rg = ctx.createRadialGradient(gx, gy, 2, gx, gy, gr2);
         rg.addColorStop(0, hexA(wgi.col, ga * 1.6)); rg.addColorStop(1, hexA(wgi.col, 0));
         ctx.fillStyle = rg; ctx.beginPath(); ctx.arc(gx, gy, gr2, 0, Math.PI * 2); ctx.fill();
@@ -7528,14 +7713,14 @@ html, body { touch-action: manipulation; }
     // staff orb glow during cast / staff attack
     if (cls === '지팡이' && (hero.castT > 0 || atk) && !S.lowFx) {
       ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = 0.75;
-      const ox = -fw * 0.28, oy = -fh * 0.62, cg = ctx.createRadialGradient(ox, oy, 1, ox, oy, 24);
+      const ox = nativeFace * fw * 0.28, oy = -fh * 0.62, cg = ctx.createRadialGradient(ox, oy, 1, ox, oy, 24);
       cg.addColorStop(0, '#ffffff'); cg.addColorStop(0.4, hexA(col, 0.8)); cg.addColorStop(1, hexA(col, 0));
       ctx.fillStyle = cg; ctx.beginPath(); ctx.arc(ox, oy, 24, 0, Math.PI * 2); ctx.fill();
       ctx.restore();
     }
     ctx.restore();
 
-    _lastHeroPose = { kind: cls, phase: atk ? atk.name : 'none', k: atk ? atk.k : 0, sd2: true, frame: F.name, has: F.has, g: F.g, tx, ty, rot, sx, sy, flash, slashA, aura: aura.grade };
+    _lastHeroPose = { kind: cls, phase: atk ? atk.name : 'none', k: atk ? atk.k : 0, sd2: true, frame: F.name, has: F.has, g: F.g, tx, ty, rot, sx, sy, flash, slashA, aura: aura.grade, faceSign, nativeFace, flipX };
   }
 
   // ── MONSTER RENDERER: 64 protos × 10 HSL themes × 3 tiers (1,920-entry bestiary, offscreen cached) ──
@@ -9196,11 +9381,13 @@ html, body { touch-action: manipulation; }
         climbBtn.setAttribute('aria-pressed', _on ? 'true' : 'false');
       }
       try { if (typeof updateMqBanner === 'function') updateMqBanner(); } catch (_) {}
-      const hpFill = document.getElementById('heroHpFill'), hpTxt = document.getElementById('heroHpTxt'), mpFill = document.getElementById('heroMpFill');
+      const hpFill = document.getElementById('heroHpFill'), hpTxt = document.getElementById('heroHpTxt'), mpFill = document.getElementById('heroMpFill'), mpTxt = document.getElementById('heroMpTxt');
       const hpPct = Math.max(0, Math.min(100, hero.hp / Math.max(1, C.maxHp) * 100));
       if (hpFill) hpFill.style.width = `${hpPct}%`;
-      if (hpTxt) hpTxt.textContent = `체력 ${Math.max(0, Math.round(hero.hp)).toLocaleString()} / ${C.maxHp.toLocaleString()}${hero.shield > 0 ? ' (+🛡' + hero.shield + ')' : ''}`;
+      if (hpTxt) hpTxt.textContent = `체력 ${Math.max(0, Math.round(hero.hp)).toLocaleString()} / ${C.maxHp.toLocaleString()}${hero.shield > 0 ? ' (+🛡' + hero.shield + ')' : ''}${hero.hp < C.maxHp - 0.5 ? `  +${C.regen}/초` : ''}`;
       if (mpFill) mpFill.style.width = `${Math.max(0, Math.min(100, (hero.mp || 0) / Math.max(1, C.maxMp) * 100))}%`;
+      if (mpTxt) mpTxt.textContent = `MP ${Math.max(0, Math.round(hero.mp || 0)).toLocaleString()} / ${C.maxMp.toLocaleString()}${(hero.mp || 0) < C.maxMp - 0.5 ? `  +${(C.mpRegen || 0).toFixed(1)}/초` : ''}`;
+      try { if (typeof updatePotionHUD === 'function') updatePotionHUD(); } catch (_) {}
       // skill cooldown masks
       for (const sk of ACTIVE_SKILLS) {
         const el = document.getElementById('cd_' + sk.id); if (!el) continue;
@@ -9677,6 +9864,8 @@ html, body { touch-action: manipulation; }
       R('최대 마나', C.maxMp.toLocaleString()),
       R('마나 재생', C.mpRegen.toFixed(1) + '/초'),
       R('마나 소모 감소', C.mpCostRedPct.toFixed(1) + '%'),
+      R('물약 회복', `HP +${POTION_DEFS.hp.pct}% · MP +${POTION_DEFS.mp.pct}% (쿨 ${POTION_CD_SEC}초 · 보유 🧪${(S.potions && S.potions.hp) | 0} 💧${(S.potions && S.potions.mp) | 0})`),
+      R('자동 물약', `${S.autoPotion ? 'ON' : 'OFF'} · HP ${POTION_AUTO_HP_PCT}%↓ / MP ${POTION_AUTO_MP_PCT}%↓`, 'stat-add'),
       R('쿨타임 감소', C.cdPct.toFixed(1) + '%'),
       R('골드 획득', '+' + Math.round((C.goldMult - 1) * 100) + '%'),
       R('드랍률', '+' + Math.round((C.dropMult - 1) * 100) + '%'),
@@ -9797,6 +9986,27 @@ html, body { touch-action: manipulation; }
     try { if (typeof syncControlLayout === 'function') syncControlLayout(); } catch (_) {}
     try { renderTab(); } catch (_) {}
     toast(S.autoAdvance ? '▶ 자동 등반 ON — 게이지 완료 시 보스에 자동 도전하고 처치하면 다음 스테이지로! (사망 시 자동 OFF)' : '⏸ 자동 등반 OFF — [⚔ 보스 도전]을 직접 눌러 도전하세요');
+  }
+  // ── v1.0.4: HP/MP 물약 HUD 동기화 (수량 · 쿨타임 게이지 · 자동 토글) ──
+  function updatePotionHUD() {
+    try {
+      if (!S.potions) S.potions = { hp: 0, mp: 0 };
+      const hpN = Math.max(0, S.potions.hp | 0), mpN = Math.max(0, S.potions.mp | 0);
+      const hc = $('potHpCnt'); if (hc) hc.textContent = 'x' + hpN;
+      const mc = $('potMpCnt'); if (mc) mc.textContent = 'x' + mpN;
+      const hb = $('potHpBtn'), mb = $('potMpBtn');
+      if (hb) hb.classList.toggle('empty', hpN <= 0);
+      if (mb) mb.classList.toggle('empty', mpN <= 0);
+      const hcd = $('potHpCd'), mcd = $('potMpCd');
+      const hr = potionCd.hp || 0, mr = potionCd.mp || 0;
+      if (hcd) hcd.style.height = hr > 0 ? Math.min(100, hr / POTION_CD_SEC * 100).toFixed(0) + '%' : '0%';
+      if (mcd) mcd.style.height = mr > 0 ? Math.min(100, mr / POTION_CD_SEC * 100).toFixed(0) + '%' : '0%';
+      const hct = $('potHpCdTxt'), mct = $('potMpCdTxt');
+      if (hct) { hct.style.display = hr > 0 ? 'flex' : 'none'; hct.textContent = hr > 0 ? Math.ceil(hr) + 's' : ''; }
+      if (mct) { mct.style.display = mr > 0 ? 'flex' : 'none'; mct.textContent = mr > 0 ? Math.ceil(mr) + 's' : ''; }
+      const ab = $('potAutoBtn');
+      if (ab) { ab.classList.toggle('on', !!S.autoPotion); ab.textContent = S.autoPotion ? '자동 ON' : '자동 OFF'; }
+    } catch (_) {}
   }
   // ── v1.0.3.5 (#9889): 3-way combat auto mode (수동 → 평타만 자동 → 풀오토) — HUD 자동 버튼이 순환 ──
   const AUTO_MODE_CYCLE = ['off', 'basic', 'full'];
@@ -10931,7 +11141,7 @@ html, body { touch-action: manipulation; }
       <div class="ci-ico">${o.spr ? imgTag(o.spr, 'spr-sm') : (o.ico || '❔')}</div>
       <div style="flex:1;min-width:0"><div class="${RARITY[o.r] ? RARITY[o.r].cls : ''}" style="font-size:10px;font-weight:800">${o.owned ? '' : '🔒 '}${o.name}${o.note ? ` <span style="font-size:8.5px;color:#928d7f">${o.note}</span>` : ''}</div>
       ${o.owned ? '' : `<div class="codex-hint">${o.hint || ''}</div>`}</div>
-      <span style="font-size:9px;color:${o.owned ? '#34d399' : '#64748b'}">${o.owned ? (o.ownedText || '보유') : '미보유'}</span>
+      <span style="font-size:9px;color:${o.owned ? '#34d399' : '#9aa8bd'}">${o.owned ? (o.ownedText || '보유') : '미보유'}</span>
     </div>`;
   }
   function renderCodexModal() {
@@ -11185,7 +11395,7 @@ html, body { touch-action: manipulation; }
         const isSel = (sel.line === ln.id && sel.grade === gr.id);
         const worn = GEAR_SLOTS.filter(sl => eq[sl] === id).map(sl => GEAR_SLOT_ICON[sl]).join('');
         const pips = '●'.repeat(gr.tier + 1) + '○'.repeat(3 - gr.tier);
-        return `<button class="gt-cell ${isSel ? 'sel' : ''} ${worn ? 'worn' : ''}" data-gtcell="${ln.id}:${gr.id}" style="border-color:${gr.col};background:linear-gradient(180deg,${hexA(gr.col, 0.26)},rgba(10,12,20,0.88))"><span class="gt-g" style="color:${gr.col}">${gr.id}</span><span class="gt-pips" style="color:${hexA(gr.col, 0.8)}">${pips}</span><span class="gt-worn">${worn}</span></button>`;
+        return `<button class="gt-cell ${isSel ? 'sel' : ''} ${worn ? 'worn' : ''}" data-gtcell="${ln.id}:${gr.id}" style="border-color:${gr.col};background:linear-gradient(180deg,${hexA(gr.col, 0.26)},rgba(10,12,20,0.88))"><span class="gt-g" style="color:${gr.col}">${gr.id}</span><span class="gt-pips" style="color:#ffe9b0">${pips}</span><span class="gt-worn">${worn}</span></button>`;
       }).join('');
       rows += `<div class="gt-row"><div class="gt-line" style="color:${ln.col}"><span class="gt-l-ico">${ln.icon}</span><b>${ln.name}</b></div>${cells}</div>`;
     }
@@ -11249,9 +11459,9 @@ html, body { touch-action: manipulation; }
       </div>`;
 
     // v1.0.3.7: 장비 트리는 📖 도감 → 🌳 장비 도감으로 이동 · 대장간/현자 바로가기 제거 (마을 NPC 전용)
-    const gsub = ['inv', 'relic', 'preset'].includes(S.gearSub) ? S.gearSub : 'inv';
+    const gsub = ['inv', 'ally', 'relic', 'preset'].includes(S.gearSub) ? S.gearSub : 'inv';
     S.gearSub = gsub;
-    const subDefs = [['inv', '🎒 인벤토리'], ['relic', '💎 유물'], ['preset', '⚡ 프리셋']];
+    const subDefs = [['inv', '🎒 인벤토리'], ['ally', '🤝 동료'], ['relic', '💎 유물'], ['preset', '⚡ 프리셋']];   // v1.0.4: 동료를 스킬 탭에서 이곳으로
     const subTabsHtml = gv === 'stat' ? `<div class="subtab-row">${subDefs.map(([k, lbl]) => `<button class="chip ${gsub === k ? 'on' : ''}" data-gearsub="${k}">${lbl}</button>`).join('')}</div>` : '';
     let html = dollHtml + subTabsHtml;
 
@@ -11308,6 +11518,8 @@ html, body { touch-action: manipulation; }
           `<div class="igrid c4" style="margin-bottom:0">${['E', 'L', 'M', 'I', 'T', 'G'].map(r => { const cc = WEAPON_CRAFT[r]; const ok = (sh[cc.shard] || 0) >= cc.n; return `<button class="itile r-${r}${ok ? '' : ' locked'}" data-craftw="${r}"><span class="t-ico">⚔️</span><span class="t-name">${RARITY[r].label}</span><span class="t-badge" style="font-size:7px">${cc.shard}파편 ${cc.n}</span></button>`; }).join('')}<button class="itile r-C" data-craftw="R"><span class="t-ico">⚔️</span><span class="t-name">${RARITY.R.label}</span><span class="t-badge" style="font-size:7px">C파편 ${WEAPON_CRAFT.R.n}</span></button></div>` +
         `</div>` +
         `<div class="passive-box"><div class="section-title"><span>🏰 세트 대장간 8종</span><span>강화석 ${S.dust || 0}</span></div>${setRows}</div>` ;
+      } else if (gsub === 'ally') {
+        html += allyPanelHtml(ownedOnly);
       } else if (gsub === 'relic') {
         const eqRelX = (S.eqRelics || []).filter(id => (S.ownPas[id] || 0) > 0).slice(0, 3);
         const relCardsX = [];
@@ -11347,6 +11559,7 @@ html, body { touch-action: manipulation; }
     }
 
     body.innerHTML = html;
+    if (gv === 'stat' && gsub === 'ally') { try { bindAllyPanel(body); } catch (_) {} }
 
     // ── Doll interactions
     body.querySelectorAll('[data-gearview]').forEach(b => b.onclick = () => { S.gearView = b.dataset.gearview; saveState(); renderTab(); });
@@ -11498,47 +11711,11 @@ html, body { touch-action: manipulation; }
   }
 
   // ── 스킬 tab: pinned 5 slots + [액티브 스킬] [동료 배치] [유물 장착] ──────────────
-  const SKILL_SUBTABS = [['active', '✨ 액티브 스킬'], ['ally', '🤝 동료 배치'], ['relic', '💎 유물 장착']];
-  function renderSkillTab(body) {
-    const ownedOnly = S.ownedOnly !== false;
-    const sub = ['active', 'ally', 'relic'].includes(S.subSkill) ? S.subSkill : 'active';
-    S.subSkill = sub;
-    const eqIds = (S.eqSkills || []).filter(id => (S.ownAct[id] || 0) > 0).slice(0, 5);
-    const skSlots = [];
-    for (let i = 0; i < 5; i++) {
-      const id = eqIds[i];
-      const sk = id && ACTIVE_SKILLS.find(x => x.id === id);
-      if (sk) skSlots.push(`<button class="slot-card ${isSynergySkill(sk) ? 'evo' : ''}" data-unequip="${sk.id}"><span class="s-ico">${sk.ico}</span><span class="s-lbl">${sk.short || sk.name.slice(0, 3)}</span><span class="s-lbl" style="color:#928d7f">Lv.${(S.ownAct[sk.id] || 0) + (skillMod(sk.id).lv || 0)}</span></button>`);
-      else skSlots.push(`<button class="slot-card empty"><span class="s-ico">＋</span><span class="s-lbl">미장착</span></button>`);
-    }
-    const ownedSkills = ACTIVE_SKILLS.filter(sk => (S.ownAct[sk.id] || 0) > 0).sort((a, b) => RANK[b.r] - RANK[a.r] || (S.ownAct[b.id] || 0) - (S.ownAct[a.id] || 0));
-    const skillTiles = ACTIVE_SKILLS.filter(sk => !ownedOnly || (S.ownAct[sk.id] || 0) > 0).sort((a, b) => RANK[b.r] - RANK[a.r] || (S.ownAct[b.id] || 0) - (S.ownAct[a.id] || 0));
-    const eqRel = (S.eqRelics || []).filter(id => (S.ownPas[id] || 0) > 0).slice(0, 3);
-    const relSlots = [];
-    for (let i = 0; i < 3; i++) {
-      const id = eqRel[i];
-      const p = id && RELICS.find(x => x.id === id);
-      if (p) relSlots.push(`<button class="slot-card" data-uneqr="${p.id}"><span class="s-ico">${imgTag(relicSprKey(p), 'spr-sm')}</span><span class="s-lbl">${shorten(p.name, 6)}</span></button>`);
-      else relSlots.push(`<button class="slot-card empty"><span class="s-ico">＋</span><span class="s-lbl">미장착</span></button>`);
-    }
-    const ownedRelics = RELICS.filter(p => (S.ownPas[p.id] || 0) > 0).sort((a, b) => RANK[b.r] - RANK[a.r] || (S.ownPas[b.id] || 0) - (S.ownPas[a.id] || 0));
-    const relicTiles = RELICS.filter(p => !ownedOnly || (S.ownPas[p.id] || 0) > 0).sort((a, b) => RANK[b.r] - RANK[a.r] || (S.ownPas[b.id] || 0) - (S.ownPas[a.id] || 0));
-    const ownedAllyCount = ALLIES.filter(a => (S.ownAlly[a.id] || 0) > 0).length;
-
-    let html =
-      `<div class="section-title"><span>✨ 스킬 · 동료 · 유물</span><span>${C.w.cls} 시너지 · 보유 스킬 ${ownedSkills.length}/${ACTIVE_SKILLS.length}</span></div>` +
-      `<div class="col-head"><span>장착 스킬 (${eqIds.length}/5)</span><span style="font-size:9px;color:#928d7f">탭하여 해제</span></div>` +
-      `<div class="slot-row">${skSlots.join('')}</div>` +
-      `<div class="fbtn-row" style="align-items:center;margin:4px 0 6px"><button class="chip ${ownedOnly ? 'on' : ''}" id="ownedOnlyBtn">👁 보유만 보기 ${ownedOnly ? 'ON' : 'OFF'}</button><span style="font-size:9px;color:#928d7f">미보유는 📖 도감에서 확인</span></div>` +
-      `<div class="subtab-row">${SKILL_SUBTABS.map(([k, lbl]) => `<button class="chip ${sub === k ? 'on' : ''}" data-subskill="${k}">${lbl}</button>`).join('')}</div>`;
-
-    if (sub === 'active') {
-      html += `<div class="igrid">${skillTiles.map(sk => {
-        const lv = S.ownAct[sk.id] || 0, eq = eqIds.includes(sk.id), syn = isSynergySkill(sk), mod = skillMod(sk.id);
-        return tileHtml({ act: 'openskill', id: sk.id, r: sk.r, ico: sk.ico, name: sk.name, badge: lv ? `Lv${lv + (mod.lv || 0)}${syn ? '★' : ''}` : '🔒', locked: !lv, eq: eq ? 'E' : '' });
-      }).join('')}</div>` +
-      `<div class="empty-note">5칸 정사각 그리드 · 초록 <b style="color:#8ff0b8">E</b> 배지 = 장착 중 · 어두운 타일 = 미보유(🔒). 타일을 탭하면 장착/해제 · 등급 합성(5→1) 상세 팝업이 열립니다.</div>`;
-    } else if (sub === 'ally') {
+  const SKILL_SUBTABS = [['active', '✨ 액티브 스킬']];   // v1.0.4: 동료/유물 서브탭은 장비 탭으로 이동
+  // v1.0.4: 동료 패널 — 스킬 탭에서 분리해 장비 탭 [🤝 동료] 서브탭으로 이동 (기능·상세 팝업 그대로 유지)
+  function allyPanelHtml(ownedOnly) {
+    let html = '';
+      const ownedAllyCount = ALLIES.filter(a => (S.ownAlly[a.id] || 0) > 0).length;
       // v1.0.5: featured main companion showcase + horizontal sub strip + 4-col portrait grid with dup progress
       const ownedAllies = ALLIES.filter(a => (S.ownAlly[a.id] || 0) > 0);
       const mainAl = ALLIES.find(a => a.id === S.mainAlly && (S.ownAlly[a.id] || 0) > 0);
@@ -11580,30 +11757,9 @@ html, body { touch-action: manipulation; }
         }).join('')}</div>` +
         `<div class="card-grid" style="margin-bottom:7px"><button class="btn btn-gold" id="allyAutoBtn">✨ 자동 장착</button><button class="btn btn-ok" id="allyBatchLvBtn">⬆ 일괄 레벨업</button></div>` +
         `<div class="empty-note">동료는 소환 탭 [동료] 배너에서 획득합니다. 중복 5개(진행 n/5)를 모으면 ♻️ 등급 합성 가능! <b>일괄 레벨업</b>은 배치된 메인+보조 동료 전체를 골드로 +1 레벨 올립니다.</div>`;
-    } else {
-      html += `<div class="col-head"><span>장착 중 (${eqRel.length}/3 = 고유능력 발동)</span><span style="font-size:9px;color:#928d7f">탭하여 해제</span></div>` +
-        `<div class="slot-row r3">${relSlots.join('')}</div>` +
-        `<div class="col-head"><span>유물 도감 · 보유 ${ownedRelics.length}/${RELICS.length}</span><span style="font-size:9px;color:#928d7f">미장착 = 보유 스탯만</span></div>` +
-        `<div class="igrid">${relicTiles.map(p => {
-          const lv = S.ownPas[p.id] || 0, isEq = eqRel.includes(p.id);
-          return tileHtml({ act: 'openrelic', id: p.id, r: p.r, spr: relicSprKey(p), name: p.name, badge: lv ? `Lv${lv}` : '🔒', locked: !lv, eq: isEq ? '⚡' : '' });
-        }).join('')}</div>` +
-        `<div class="empty-note">유물 소환·리롤·특성은 🔮 현자, 유물 장착/합성은 여기와 장비 탭 [유물]에서 할 수 있어요.</div>`;
-    }
-    body.innerHTML = html;
-
-    body.querySelectorAll('[data-subskill]').forEach(b => b.onclick = () => { S.subSkill = b.dataset.subskill; playSfx('tap'); saveState(); renderTab(); });
-    const oob = $('ownedOnlyBtn'); if (oob) oob.onclick = () => { S.ownedOnly = !(S.ownedOnly !== false); saveState(); renderTab(); };
-    body.querySelectorAll('[data-unequip]').forEach(b => b.onclick = () => {
-      S.eqSkills = (S.eqSkills || []).filter(x => x !== b.dataset.unequip);
-      recalcStats(); saveState(); buildSkillBar(); renderTab(); updateHUD();
-    });
-    body.querySelectorAll('[data-uneqr]').forEach(b => b.onclick = () => {
-      S.eqRelics = (S.eqRelics || []).filter(x => x !== b.dataset.uneqr);
-      recalcStats(); saveState(); renderTab(); updateHUD();
-    });
-    body.querySelectorAll('[data-openskill]').forEach(b => b.onclick = () => openSkillDetail(b.dataset.openskill));
-    body.querySelectorAll('[data-openrelic]').forEach(b => b.onclick = () => openRelicDetail(b.dataset.openrelic));
+    return html;
+  }
+  function bindAllyPanel(body) {
     body.querySelectorAll('[data-openally]').forEach(b => b.onclick = () => openAllyDetail(b.dataset.openally));
     body.querySelectorAll('[data-ally-unmain]').forEach(b => b.onclick = () => {
       if (!S.mainAlly) return;
@@ -11638,6 +11794,64 @@ html, body { touch-action: manipulation; }
       playSfx('enhOk'); recalcStats(); saveState(); renderTab(); updateHUD();
       toast(`⬆ 일괄 레벨업! 배치 동료 ${uniq.length}명 Lv.+1 (🪙 -${total.toLocaleString()})`);
     };
+  }
+  function renderSkillTab(body) {
+    const ownedOnly = S.ownedOnly !== false;
+    const sub = 'active';   // v1.0.4: 스킬 탭은 히어로 전투 스킬 전용 (동료·유물은 장비 탭으로 분리)
+    S.subSkill = 'active';
+    const eqIds = (S.eqSkills || []).filter(id => (S.ownAct[id] || 0) > 0).slice(0, 5);
+    const skSlots = [];
+    for (let i = 0; i < 5; i++) {
+      const id = eqIds[i];
+      const sk = id && ACTIVE_SKILLS.find(x => x.id === id);
+      if (sk) skSlots.push(`<button class="slot-card ${isSynergySkill(sk) ? 'evo' : ''}" data-unequip="${sk.id}"><span class="s-ico">${sk.ico}</span><span class="s-lbl">${sk.short || sk.name.slice(0, 3)}</span><span class="s-lbl" style="color:#928d7f">Lv.${(S.ownAct[sk.id] || 0) + (skillMod(sk.id).lv || 0)}</span></button>`);
+      else skSlots.push(`<button class="slot-card empty"><span class="s-ico">＋</span><span class="s-lbl">미장착</span></button>`);
+    }
+    const ownedSkills = ACTIVE_SKILLS.filter(sk => (S.ownAct[sk.id] || 0) > 0).sort((a, b) => RANK[b.r] - RANK[a.r] || (S.ownAct[b.id] || 0) - (S.ownAct[a.id] || 0));
+    const skillTiles = ACTIVE_SKILLS.filter(sk => !ownedOnly || (S.ownAct[sk.id] || 0) > 0).sort((a, b) => RANK[b.r] - RANK[a.r] || (S.ownAct[b.id] || 0) - (S.ownAct[a.id] || 0));
+    const eqRel = (S.eqRelics || []).filter(id => (S.ownPas[id] || 0) > 0).slice(0, 3);
+    const relSlots = [];
+    for (let i = 0; i < 3; i++) {
+      const id = eqRel[i];
+      const p = id && RELICS.find(x => x.id === id);
+      if (p) relSlots.push(`<button class="slot-card" data-uneqr="${p.id}"><span class="s-ico">${imgTag(relicSprKey(p), 'spr-sm')}</span><span class="s-lbl">${shorten(p.name, 6)}</span></button>`);
+      else relSlots.push(`<button class="slot-card empty"><span class="s-ico">＋</span><span class="s-lbl">미장착</span></button>`);
+    }
+    const ownedRelics = RELICS.filter(p => (S.ownPas[p.id] || 0) > 0).sort((a, b) => RANK[b.r] - RANK[a.r] || (S.ownPas[b.id] || 0) - (S.ownPas[a.id] || 0));
+    const relicTiles = RELICS.filter(p => !ownedOnly || (S.ownPas[p.id] || 0) > 0).sort((a, b) => RANK[b.r] - RANK[a.r] || (S.ownPas[b.id] || 0) - (S.ownPas[a.id] || 0));
+    const ownedAllyCount = ALLIES.filter(a => (S.ownAlly[a.id] || 0) > 0).length;
+
+    let html =
+      `<div class="section-title"><span>✨ 스킬</span><span>${C.w.cls} 시너지 · 보유 스킬 ${ownedSkills.length}/${ACTIVE_SKILLS.length}</span></div>` +
+      `<div class="col-head"><span>장착 스킬 (${eqIds.length}/5)</span><span style="font-size:9px;color:#928d7f">탭하여 해제</span></div>` +
+      `<div class="slot-row">${skSlots.join('')}</div>` +
+      `<div class="fbtn-row" style="align-items:center;margin:4px 0 6px"><button class="chip ${ownedOnly ? 'on' : ''}" id="ownedOnlyBtn">👁 보유만 보기 ${ownedOnly ? 'ON' : 'OFF'}</button><span style="font-size:9px;color:#928d7f">미보유는 📖 도감에서 확인</span></div>` +
+      `<div class="empty-note" style="padding:2px 2px 6px">이 탭은 <b>히어로 전투 스킬</b> 전용이에요. 동료는 <b style="color:#ffe08a">장비 → 🤝 동료</b>, 유물은 <b style="color:#ffe08a">장비 → 💎 유물</b>에서 관리합니다.</div>`;
+
+    if (sub === 'active') {
+      html += `<div class="igrid">${skillTiles.map(sk => {
+        const lv = S.ownAct[sk.id] || 0, eq = eqIds.includes(sk.id), syn = isSynergySkill(sk), mod = skillMod(sk.id);
+        return tileHtml({ act: 'openskill', id: sk.id, r: sk.r, ico: sk.ico, name: sk.name, badge: lv ? `Lv${lv + (mod.lv || 0)}${syn ? '★' : ''}` : '🔒', locked: !lv, eq: eq ? 'E' : '' });
+      }).join('')}</div>` +
+      `<div class="empty-note">5칸 정사각 그리드 · 초록 <b style="color:#8ff0b8">E</b> 배지 = 장착 중 · 어두운 타일 = 미보유(🔒). 타일을 탭하면 장착/해제 · 등급 합성(5→1) 상세 팝업이 열립니다.</div>` +
+      `<div class="card-grid" style="margin-top:6px"><button class="btn btn-mini" id="goGearAllyBtn">🤝 동료 관리</button><button class="btn btn-mini" id="goGearRelicBtn">💎 유물 관리</button></div>`;
+    }
+    body.innerHTML = html;
+    { const ga = $('goGearAllyBtn'); if (ga) ga.onclick = () => { S.tab = 'gear'; S.gearView = 'stat'; S.gearSub = 'ally'; playSfx('tap'); saveState(); renderTab(); };
+      const gr = $('goGearRelicBtn'); if (gr) gr.onclick = () => { S.tab = 'gear'; S.gearView = 'stat'; S.gearSub = 'relic'; playSfx('tap'); saveState(); renderTab(); }; }
+
+    body.querySelectorAll('[data-subskill]').forEach(b => b.onclick = () => { S.subSkill = b.dataset.subskill; playSfx('tap'); saveState(); renderTab(); });
+    const oob = $('ownedOnlyBtn'); if (oob) oob.onclick = () => { S.ownedOnly = !(S.ownedOnly !== false); saveState(); renderTab(); };
+    body.querySelectorAll('[data-unequip]').forEach(b => b.onclick = () => {
+      S.eqSkills = (S.eqSkills || []).filter(x => x !== b.dataset.unequip);
+      recalcStats(); saveState(); buildSkillBar(); renderTab(); updateHUD();
+    });
+    body.querySelectorAll('[data-uneqr]').forEach(b => b.onclick = () => {
+      S.eqRelics = (S.eqRelics || []).filter(x => x !== b.dataset.uneqr);
+      recalcStats(); saveState(); renderTab(); updateHUD();
+    });
+    body.querySelectorAll('[data-openskill]').forEach(b => b.onclick = () => openSkillDetail(b.dataset.openskill));
+    body.querySelectorAll('[data-openrelic]').forEach(b => b.onclick = () => openRelicDetail(b.dataset.openrelic));
   }
 
   // ── Gacha tab, summon level, dynamic rate table & 3-stage pity ──────────────
@@ -11873,10 +12087,10 @@ html, body { touch-action: manipulation; }
       `<div class="card-grid" style="margin-bottom:6px"><button class="btn" id="expSaveBtn">📤 내보내기</button><button class="btn" id="impSaveBtn">📥 불러오기</button></div>` +
       `<textarea id="saveBox" rows="2" placeholder="내보낸 백업 코드가 여기에 표시됩니다. 불러오려면 붙여넣고 [불러오기]." style="width:100%;background:#0b0d15;color:#cbd5e1;border:1px solid #4a4f63;border-radius:7px;padding:6px;font-size:9px;margin-bottom:7px"></textarea>` +
       `<div class="opt-row"><span class="opt-label" style="color:#fdba74">🛠️ 테스트 모드</span><div class="opt-seg"><button class="seg-btn ${S.testMode ? 'on' : ''}" data-opt="test:1">ON</button><button class="seg-btn ${!S.testMode ? 'on' : ''}" data-opt="test:0">OFF</button></div></div>` +
-      `<div class="section-title" style="margin-top:8px"><span>⬆ 앱 업데이트 (OTA 번들)</span><span style="font-size:8px;color:#8a94a8">APK 재설치 없이 UI/JS/모션 반영</span></div>` +
-      `<div class="opt-row"><span class="opt-label">번들 상태</span><span id="otaStatLbl" style="font-size:8.5px;color:#9fd8ff;text-align:right;line-height:1.35;max-width:62%">${typeof otaStatusText === 'function' ? otaStatusText() : ''}</span></div>` +
-      `<div class="card-grid" style="margin-bottom:6px"><button class="btn" id="otaCheckBtn">🔄 업데이트 확인</button><button class="btn" id="otaClearBtn">🧹 OTA 캐시 초기화</button></div>` +
-      `<div class="empty-note" style="font-size:8px;padding:0 2px 4px">서버에 새 번들이 공개되면 백그라운드로 받아 SHA-256 검증 후 교체합니다. 캐시가 없거나 검증에 실패하면 항상 앱 내장(APK) 번들로 안전하게 실행됩니다.</div>` +
+      `<div class="section-title" style="margin-top:8px"><span>⬆ 업데이트</span><span style="font-size:8px;color:#8a94a8">새 패치 자동 확인</span></div>` +
+      `<div class="opt-row"><span class="opt-label">현재 버전</span><span id="otaStatLbl" style="font-size:8.5px;color:#9fd8ff;text-align:right;line-height:1.35;max-width:62%">${typeof otaStatusText === 'function' ? otaStatusText() : ''}</span></div>` +
+      `<div class="card-grid" style="margin-bottom:6px"><button class="btn" id="otaCheckBtn">🔄 업데이트 확인</button></div>` +
+      `<div class="empty-note" style="font-size:8px;padding:0 2px 4px">새 패치가 준비되면 앱을 열 때 진행률이 표시되며 최신 버전으로 자동 업데이트됩니다. 인터넷이 없으면 마지막으로 받은 버전으로 그대로 실행됩니다.</div>` +
       `<button class="btn btn-danger" style="width:100%;margin-top:8px" id="resetSaveBtn">🔄 새 게임으로 초기화</button>`;
 
     body.querySelectorAll('[data-opt]').forEach(b => b.onclick = () => {
@@ -11905,18 +12119,13 @@ html, body { touch-action: manipulation; }
     const otaChk = $('otaCheckBtn'); if (otaChk) otaChk.onclick = () => {
       const started = (typeof otaCheckNow === 'function') ? otaCheckNow() : false;
       if (started) {
-        toast('🔄 OTA 번들 업데이트 확인 중…');
+        toast('🔄 업데이트 확인 중…');
         refreshOtaLbl();
         let n = 0; const iv = setInterval(() => { refreshOtaLbl(); if (++n >= 10) clearInterval(iv); }, 700);
         try { window.__otaPoll = iv; } catch (_) {}
       } else {
-        toast('⬆ OTA 업데이트는 안드로이드 앱에서만 사용할 수 있어요');
+        toast('⬆ 업데이트 확인은 안드로이드 앱에서만 사용할 수 있어요');
       }
-    };
-    const otaClr = $('otaClearBtn'); if (otaClr) otaClr.onclick = () => {
-      const had = (typeof otaClearCache === 'function') ? otaClearCache() : false;
-      toast(had ? '🧹 OTA 캐시 초기화 완료 — 내장(APK) 번들로 실행됩니다' : '🧹 초기화할 OTA 캐시가 없어요 (내장 번들로 실행 중)');
-      refreshOtaLbl();
     };
     const exp = $('expSaveBtn'); if (exp) exp.onclick = () => {
       const code = btoa(unescape(encodeURIComponent(JSON.stringify(S))));
@@ -12380,6 +12589,15 @@ html, body { touch-action: manipulation; }
   }
   $('townBtn').onclick = () => switchTownMode(!S.inTown);
   $('bossBtn').onclick = enterBoss;
+  // v1.0.4: 트래커 [자동 등반] 버튼 클릭 연결 — 사망으로 OFF 된 뒤에도 다시 눌러 ON 가능
+  { const _climbTog = $('climbTog'); if (_climbTog) _climbTog.onclick = () => { try { playSfx('tap'); } catch (_) {} toggleAutoAdvance(); }; }
+  // v1.0.4: HP/MP 물약 버튼 (사용 · ＋보충 · 자동 물약 토글)
+  { const ph = $('potHpBtn'); if (ph) ph.onclick = () => { try { playSfx('tap'); } catch (_) {} usePotion('hp'); };
+    const pm = $('potMpBtn'); if (pm) pm.onclick = () => { try { playSfx('tap'); } catch (_) {} usePotion('mp'); };
+    const bh = $('potHpBuy'); if (bh) bh.onclick = (ev) => { try { ev.stopPropagation(); } catch (_) {} buyPotions('hp', POTION_BUY_N); };
+    const bm = $('potMpBuy'); if (bm) bm.onclick = (ev) => { try { ev.stopPropagation(); } catch (_) {} buyPotions('mp', POTION_BUY_N); };
+    const pa = $('potAutoBtn'); if (pa) pa.onclick = () => { try { playSfx('tap'); } catch (_) {} toggleAutoPotion(); };
+    updatePotionHUD(); }
 
   // Drag to move + two-finger pinch zoom on the combat canvas
   const _ptrs = new Map();
@@ -12577,6 +12795,9 @@ html, body { touch-action: manipulation; }
     WEAPON_COMBAT, MELEE_REACH, MELEE_ARC, hurtHero, combatToast, syncShieldLock,
     regionNormalRarity, regionEliteRarity, regionBossRarity, regionWeaponRarity, dropWclsOf, dropLineOf, dropTreeIdOf, migrateDropItemFields, seedUnlockedLooks,
     getAutoClimbT: () => autoClimbT, isTwoHandedCls,
+    // v1.0.4 verification hooks
+    usePotion, buyPotions, toggleAutoPotion, getPotionCd: () => ({ hp: potionCd.hp, mp: potionCd.mp }), skillEffRange, skillHasTargetInRange, weaponAtkReach, updatePotionHUD,
+    POTION_DEFS, POTION_CD_SEC, POTION_AUTO_HP_PCT, POTION_AUTO_MP_PCT, POTION_CAP, POTION_BUY_N,
   };
 
   let last = performance.now(), hudTick = 0;
@@ -13765,18 +13986,18 @@ html, body { touch-action: manipulation; }
     try { return !!b.clearCache(); } catch (_) { return false; }
   }
   function otaStatusText() {
+    // v1.0.4: 사용자에게는 개발 용어(내장/OTA/캐시) 없이 현재 버전과 상태만 보여준다
     const s = otaGetStatus();
-    if (!s || s.available === false) return '이 환경에서는 OTA 미지원 — 내장 번들 실행 중';
+    const cur = 'v' + (BUNDLE_VERSION || (s && (s.effectiveVersion || s.builtinVersion)) || '?');
+    if (!s || s.available === false) return `현재 ${cur} · 최신`;
     const st = s.state || 'idle';
-    let t = `실행 v${s.effectiveVersion || s.builtinVersion || '?'} (내장 v${s.builtinVersion || '?'}`;
-    if (s.appliedVersion) t += ` · OTA v${s.appliedVersion}`;
-    t += ')';
+    let t = `현재 ${cur}`;
     if (st === 'checking') t += ' · 확인 중…';
-    else if (st === 'downloading') t += ' · ' + (s.message || '다운로드 중…');
+    else if (st === 'downloading') t += ' · 새 패치 ' + (s.latestVersion ? 'v' + s.latestVersion : '') + ' 내려받는 중…';
     else if (st === 'applied') t += ' · 새 버전 준비됨 — 앱을 다시 열면 적용';
-    else if (st === 'up-to-date') t += ' · 최신';
-    else if (st === 'cleared') t += ' · 캐시 초기화됨 (내장 버전)';
-    else if (st === 'error') t += ' · 오프라인/오류: ' + (s.message || '');
+    else if (st === 'up-to-date') t += ' · 최신 버전';
+    else if (st === 'error') t += ' · 오프라인';
+    else if (st === 'idle') t += ' · 최신';
     return t;
   }
 
