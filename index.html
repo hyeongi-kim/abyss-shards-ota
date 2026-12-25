@@ -2963,7 +2963,7 @@ html, body { touch-action: manipulation; }
         if (!Array.isArray(merged.skillAuto)) merged.skillAuto = [true, true, true, true, true];
         while (merged.skillAuto.length < 5) merged.skillAuto.push(true);
         merged.skillAuto = merged.skillAuto.slice(0, 5).map(v => v !== false);
-        // v1.0.3.5 (#9941): 수련 기사(s1) 기본 스킨은 자동 장착하지 않는다 (스킨 컬렉션 = 유료 가챠 코스메틱 전용)
+        // v1.0.3.5 (#9941): 기본 스킨(s1)은 자동 장착하지 않는다 (스킨 컬렉션 = 유료 가챠 코스메틱 전용)
         if (merged.eqS === 's1') merged.eqS = null;
         // v1.0.3.5 (#9923): 장착한 사냥 드랍 장비(투구/갑옷/인장)를 GEAR_TREE 외형(gearEq)으로 동기화
         try { if (typeof syncGearEqFromDrops === 'function') syncGearEqFromDrops(merged); } catch (_) {}
