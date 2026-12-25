@@ -865,6 +865,74 @@ html, body { touch-action: manipulation; }
 .gt-d-btns { display: flex; gap: 3px; flex-wrap: wrap; }
 .gt-d-btns .btn { flex: 1 1 auto; font-size: 8.5px; padding: 2px 4px; }
 </style>
+
+<style id="v1035-ui">
+/* ══ v1.0.3.5 UI: live OTA update status banner + clean first-launch character creation ══ */
+.ota-banner { position: absolute; top: 5px; left: 50%; transform: translateX(-50%); z-index: 38; display: none; align-items: center; gap: 7px; max-width: 46vw; padding: 4px 10px; border-radius: 999px; font-size: 10px; font-weight: 800; letter-spacing: .1px; color: #f3e6bf; background: linear-gradient(180deg, rgba(30,26,18,.96) 0%, rgba(12,11,16,.96) 100%); border: 1px solid #7a6330; box-shadow: 0 3px 12px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,224,138,.16); white-space: nowrap; pointer-events: auto; overflow: hidden; }
+.ota-banner.show { display: inline-flex; animation: otaBannerIn .22s ease-out; }
+@keyframes otaBannerIn { from { opacity: 0; transform: translateX(-50%) translateY(-7px); } to { opacity: 1; transform: translateX(-50%) translateY(0); } }
+.ota-banner.checking { border-color: #453f31; color: #c9c1a9; background: rgba(11,11,17,.82); font-weight: 700; box-shadow: 0 2px 8px rgba(0,0,0,.4); }
+.ota-banner.downloading { border-color: #c9a24a; color: #ffe9b0; box-shadow: 0 0 14px rgba(217,178,90,.3), inset 0 1px 0 rgba(255,224,138,.22); }
+.ota-banner.applied { border-color: #ffd76a; color: #fff3c4; background: linear-gradient(180deg, #3b2d13 0%, #1a140a 100%); box-shadow: 0 0 18px rgba(255,210,100,.5), inset 0 1px 0 rgba(255,240,190,.35); font-size: 11px; padding: 5px 12px; }
+.ota-banner.error { border-color: #8a4a3a; color: #ffd7cc; background: rgba(28,14,12,.94); font-weight: 700; }
+.ota-dot { width: 7px; height: 7px; border-radius: 50%; background: #c9a24a; box-shadow: 0 0 6px #c9a24a; animation: otaPulse .9s ease-in-out infinite alternate; flex-shrink: 0; }
+@keyframes otaPulse { from { opacity: .35; } to { opacity: 1; } }
+.ota-shimmer { position: relative; width: 76px; height: 6px; border-radius: 4px; overflow: hidden; background: rgba(255,224,138,.12); border: 1px solid rgba(201,162,74,.5); flex-shrink: 0; }
+.ota-shimmer i { position: absolute; top: 0; bottom: 0; width: 40%; border-radius: 4px; background: linear-gradient(90deg, rgba(255,224,138,0) 0%, #ffe08a 45%, #fff6d0 55%, rgba(255,224,138,0) 100%); animation: otaShimmer 1.1s linear infinite; }
+@keyframes otaShimmer { 0% { left: -42%; } 100% { left: 102%; } }
+.ota-btn { border: 1px solid #ffe08a; border-radius: 999px; background: linear-gradient(180deg, #ffe08a, #d9a94a); color: #241a06; font-family: inherit; font-size: 10px; font-weight: 900; padding: 3px 9px; cursor: pointer; box-shadow: 0 1px 0 #000; flex-shrink: 0; }
+.ota-btn:active { transform: translateY(1px); }
+.ota-btn.ghost { background: transparent; color: #ffe08a; border-color: #8a6a2f; }
+.ota-x { border: none; background: transparent; color: #b8ac8e; font-family: inherit; font-size: 10px; font-weight: 900; cursor: pointer; padding: 0 2px; flex-shrink: 0; }
+
+/* clean first-launch character creation */
+#charCreateModal .cc-card { position: relative; width: 100%; max-width: 620px; display: flex; align-items: stretch; gap: 14px; padding: 12px 14px; background: linear-gradient(180deg, #1b1d29 0%, #101219 100%); border: 1px solid #6b6543; border-top-color: #c9a24a; border-bottom-color: #2a2515; border-radius: 12px; box-shadow: 0 0 0 1px #07080c, 0 12px 34px rgba(0,0,0,.86), inset 0 1px 0 rgba(255,230,160,.12); }
+#charCreateModal .cc-card::before, #charCreateModal .cc-card::after { content: ''; position: absolute; width: 14px; height: 14px; border: 2px solid var(--gold); pointer-events: none; opacity: .8; }
+#charCreateModal .cc-card::before { top: 5px; left: 5px; border-right: none; border-bottom: none; border-radius: 3px 0 0 0; }
+#charCreateModal .cc-card::after { bottom: 5px; right: 5px; border-left: none; border-top: none; border-radius: 0 0 3px 0; }
+.cc-preview-col { flex: 0 0 212px; display: flex; flex-direction: column; align-items: center; gap: 5px; }
+.cc-stage { position: relative; width: 200px; height: 236px; border-radius: 12px; border: 2px solid #4a4f63; border-top-color: #7d6a3c; background: radial-gradient(ellipse at 50% 78%, #2b2447 0%, #12142a 55%, #080a12 100%); box-shadow: inset 0 0 24px #000, 0 4px 14px rgba(0,0,0,.5); overflow: hidden; }
+.cc-stage canvas { display: block; width: 200px; height: 236px; }
+.cc-nametag { max-width: 200px; font-size: 11px; font-weight: 900; color: #ffe9b0; text-shadow: 0 1px 0 #000; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; letter-spacing: .3px; }
+.cc-form-col { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; }
+.cc-title { font-size: 16px; font-weight: 900; color: #ffe08a; letter-spacing: .5px; text-shadow: 0 1px 0 #000; }
+.cc-sub { font-size: 9.5px; color: #928d7f; margin: 1px 0 4px; }
+.cc-label { font-size: 9.5px; font-weight: 800; color: #c9b98a; margin: 4px 0 3px; letter-spacing: .3px; }
+.cc-input { width: 100%; height: 34px; border: 1px solid #6b5a32; border-radius: 7px; background: #0b0d15; color: #f4ecd6; font-family: inherit; font-size: 13px; font-weight: 800; padding: 0 9px; outline: none; box-sizing: border-box; }
+.cc-input:focus { border-color: #ffe08a; box-shadow: 0 0 0 2px rgba(255,224,138,.16); }
+.cc-row { display: flex; gap: 6px; }
+.cc-opt { flex: 1 1 0; height: 32px; border-radius: 7px; border: 1px solid #4a4433; background: linear-gradient(180deg, #22242f, #101119); color: #b8ac8e; font-family: inherit; font-size: 11.5px; font-weight: 900; cursor: pointer; }
+.cc-opt.on { border-color: #ffd76a; color: #fff3c4; background: linear-gradient(180deg, #3a2c12, #1a140a); box-shadow: 0 0 10px rgba(255,210,100,.32), inset 0 1px 0 rgba(255,240,190,.25); }
+.cc-presets { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; }
+.cc-preset { display: flex; align-items: center; gap: 6px; padding: 5px 7px; border-radius: 7px; border: 1px solid #4a4433; background: linear-gradient(180deg, #1c1e29, #0e0f17); color: #cfc6ab; font-family: inherit; cursor: pointer; text-align: left; }
+.cc-preset .cc-p-ico { font-size: 15px; line-height: 1; flex-shrink: 0; }
+.cc-preset .cc-p-meta { display: flex; flex-direction: column; min-width: 0; }
+.cc-preset .cc-p-name { font-size: 10.5px; font-weight: 900; line-height: 1.15; white-space: nowrap; }
+.cc-preset .cc-p-desc { font-size: 8px; color: #8a94a8; line-height: 1.15; white-space: nowrap; }
+.cc-preset.on { border-color: #ffd76a; color: #fff3c4; background: linear-gradient(180deg, #33270f, #161108); box-shadow: 0 0 10px rgba(255,210,100,.28), inset 0 1px 0 rgba(255,240,190,.22); }
+.cc-preset.on .cc-p-desc { color: #e2c98a; }
+.cc-hint { font-size: 7.5px; color: #7e8798; margin-top: 4px; }
+.cc-start { width: 100%; height: 42px; margin-top: 8px; font-size: 14px; font-weight: 900; letter-spacing: .5px; }
+
+/* v1.0.3.5 (#9889): per-skill auto badge + 3-way auto-mode button states */
+.sk-slot { position: relative; overflow: visible !important; }
+.sk-auto { position: absolute; top: -3px; right: -3px; width: 14px; height: 14px; border-radius: 50%; font-size: 8.5px; font-weight: 900; line-height: 12px; text-align: center; background: #1b1e2b; color: #6b7280; border: 1px solid #4a4433; z-index: 2; }
+.sk-auto.on { background: linear-gradient(180deg, #ffe08a, #b9862e); color: #241a06; border-color: #fff3c4; box-shadow: 0 0 6px rgba(255,220,120,.55); }
+.sk-auto.dim { opacity: .38; }
+.sk-slot.sk-manual .sk-lbl { color: #8a94a8; }
+.sk-slot .cd-mask { border-radius: 50%; }
+.auto-btn { font-size: 7.5px !important; line-height: 1.05; }
+.hud-btn.auto-adv.mode-basic { border-color: #c9a24a !important; color: #ffe9b0 !important; }
+.hud-btn.auto-adv.mode-full { border-color: #ffd76a !important; color: #fff3c4 !important; box-shadow: 0 0 8px rgba(255,210,100,.35); }
+
+/* v1.0.3.5 (#9859): core-loop chip strip — 「1920종 도감」 must read completely (tighter type + wider strip) */
+.core-strip { max-width: min(46vw, 368px) !important; gap: 2px !important; padding: 1px 4px !important; }
+.core-strip .core-chips { gap: 2px !important; flex: 0 1 auto; min-width: 0; }
+.core-chip { font-size: 6.4px !important; padding: 0 2.5px !important; letter-spacing: -.1px; flex: 0 0 auto; }
+#bestHud { font-size: 6.4px !important; padding-left: 2px !important; white-space: nowrap; }
+#verLbl { font-size: 6.5px !important; padding-left: 2px !important; }
+@media (max-width: 720px) { .core-strip { max-width: 62vw !important; flex-wrap: wrap; row-gap: 1px; } }
+</style>
 </head>
 <body>
 <div class="app">
@@ -931,6 +999,7 @@ html, body { touch-action: manipulation; }
 
   <div class="core-strip" id="coreStrip"><div class="core-chips" id="coreChips" style="display:flex;gap:4px"></div><span id="bestHud">📖 0/1920 · 영구 보너스 +0</span><span id="verLbl" style="flex-shrink:0;font-size:7px;font-weight:800;color:#b9a26a;padding-left:3px">v1.0.3.1</span></div>
   <div class="notice-banner" id="noticeBanner"></div>
+  <div class="ota-banner" id="otaBanner" role="status" aria-live="polite"></div>
   <div class="mq-banner" id="mqBanner"></div>
   <div class="test-panel" id="testPanel"></div>
 
@@ -1007,6 +1076,30 @@ html, body { touch-action: manipulation; }
     </div>
     <div id="eyeCustomPanel"></div>
     <button class="btn btn-gold" style="width:100%;margin-top:6px" id="charDoneBtn">✅ 이 외형으로 저장</button>
+  </div>
+</div>
+
+<div class="char-modal" id="charCreateModal">
+  <div class="cc-card">
+    <div class="cc-preview-col">
+      <div class="cc-stage"><canvas id="ccPreview" width="200" height="236" aria-label="캐릭터 미리보기"></canvas></div>
+      <div class="cc-nametag"><span id="ccNameTag">모험가</span></div>
+    </div>
+    <div class="cc-form-col">
+      <div class="cc-title">⚔️ 캐릭터 생성</div>
+      <div class="cc-sub">심연의 파편에 오신 걸 환영합니다</div>
+      <div class="cc-label">닉네임</div>
+      <input class="cc-input" id="ccNick" type="text" maxlength="12" value="모험가" placeholder="모험가" autocomplete="off" spellcheck="false">
+      <div class="cc-label">성별</div>
+      <div class="cc-row" id="ccGenderRow">
+        <button class="cc-opt on" id="ccMale" data-ccg="male" type="button">♂ 남</button>
+        <button class="cc-opt" id="ccFemale" data-ccg="female" type="button">♀ 여</button>
+      </div>
+      <div class="cc-label">기본 외형</div>
+      <div class="cc-presets" id="ccPresets"></div>
+      <div class="cc-hint">시작 복장 4종 — 세부 헤어·염색은 마을 🪞 외형/미용실에서 바꿀 수 있어요</div>
+      <button class="btn btn-gold cc-start" id="ccStartBtn" type="button">⚔️ 모험 시작</button>
+    </div>
   </div>
 </div>
 
@@ -2035,9 +2128,11 @@ html, body { touch-action: manipulation; }
       freePullUsed: false,
       stats: { atk: 1, hp: 1, def: 1, crit: 1, aspd: 1, mp: 1, regen: 1 },
       statMult: 1, autoAdvance: false,
+      // v1.0.3.5 (#9889): 3-way combat auto mode + per-skill auto
+      autoMode: 'full', auto: true, skillAuto: [true, true, true, true, true],
       ownW: { w1: 1 },
       ownH: { h1: 1 }, ownA: { a1: 1 }, ownS: { s1: 1 },
-      eqW: 'w1', eqH: 'h1', eqA: 'a1', eqS: 's1',
+      eqW: 'w1', eqH: 'h1', eqA: 'a1', eqS: null, // v1.0.3.5 (#9941): 스킨은 기본 미장착 — 외형은 드랍 장비(gearEq) + 무기(S.eqW)
       ownAlly: { al1: 1 }, mainAlly: 'al1', subAllies: [],
       ownAct: {},
       eqSkills: [],
@@ -2066,7 +2161,7 @@ html, body { touch-action: manipulation; }
   //  + 16 new skill/hit-impact VFX · remote live rates · cloud/AdMob hooks
   // ═══════════════════════════════════════════════════════════════════════════
   const GAME_VERSION = { code: 10, name: '1.0.3', save: 201 };
-  const BUNDLE_VERSION = '1.0.3.4'; // v1.0.3.4 OTA web bundle (기본 카메라 줌아웃 0.68× 몰이사냥 · 여캐 철갑 4티어·경갑 T4 망토 실드로잉 · 7대 무기 3프레임 공격(도끼 포함) · 마을 NPC 6종 SD2 아트)
+  const BUNDLE_VERSION = '1.0.3.5'; // v1.0.3.5 OTA web bundle (실시간 OTA 업데이트 상태 배너 · 첫 시작 클린 캐릭터 생성 창 — 닉네임·남/여·기본 외형 4종)
   // Remote live-rate multipliers (overwritten by Supabase remote_config 'live_rates'; default 1× = offline-safe)
   const REMOTE_LIVE = { dropMult: 1, goldMult: 1, expMult: 1, eventLabel: '' };
 
@@ -2260,7 +2355,7 @@ html, body { touch-action: manipulation; }
   // ── v1.0.3.2: 2-head SD chibi sprite registry ───────────────────────────────────────────────
   // v1.0.3.3: hardcoded knight_* mode is GONE — one single 모험가 hero + modular helm/armor/cape layers.
   // 'walkpose'/'atkpose' are the base 4-pose sheet's Walk / Attack poses (aligned with the modular layers).
-  const SD2_HERO_NAMES = ["idle", "walkpose", "atkpose", "walk_0", "walk_1", "walk_2", "walk_3", "jump", "fall", "hit", "die", "atk_sword_0", "atk_sword_1", "atk_sword_2", "atk_spear", "atk_great", "atk_bow", "atk_staff", "atk_dagger", "atk_great_0", "atk_great_1", "atk_great_2", "atk_axe_0", "atk_axe_1", "atk_axe_2", "atk_spear_0", "atk_spear_1", "atk_spear_2", "atk_bow_0", "atk_bow_1", "atk_bow_2", "atk_staff_0", "atk_staff_1", "atk_staff_2", "atk_dagger_0", "atk_dagger_1", "atk_dagger_2"];
+  const SD2_HERO_NAMES = ["idle", "walkpose", "atkpose", "walk_0", "walk_1", "walk_2", "walk_3", "jump", "fall", "hit", "die", "atk_sword_0", "atk_sword_1", "atk_sword_2", "atk_spear", "atk_great", "atk_bow", "atk_staff", "atk_dagger", "atk_great_0", "atk_great_1", "atk_great_2", "atk_axe_0", "atk_axe_1", "atk_axe_2", "atk_spear_0", "atk_spear_1", "atk_spear_2", "atk_bow_0", "atk_bow_1", "atk_bow_2", "atk_staff_0", "atk_staff_1", "atk_staff_2", "atk_dagger_0", "atk_dagger_1", "atk_dagger_2", "atk_fist_0", "atk_fist_1", "atk_fist_2"];
   // ── v1.0.3.3: 모험가 장비 트리 — 4계열 × 8등급 = 32종 (modular diff-layer gear) ─────────────────────
   // Every item maps to a visual (line silhouette tier + grade palette/aura) worn as separate helm / armor / cape layers.
   const GEAR_LINES = [
@@ -2645,6 +2740,25 @@ html, body { touch-action: manipulation; }
         if (!merged.bossCleared) merged.bossCleared = {};
         if (typeof merged.sfxOn !== 'boolean') merged.sfxOn = merged.soundOn !== false;
         if (typeof merged.nickname !== 'string' || !merged.nickname.trim()) merged.nickname = '모험가';
+        // v1.0.3.5: existing saves that already made progress never get sent back to first-launch character creation
+        if (!merged.charCreated) {
+          const _played = (Number(merged.kills) > 0) || (Number(merged.maxStage) > 1) || (Number(merged.stage) > 1)
+            || (Number(merged.pulls) > 0) || (Number(merged.enhTotal) > 0) || (Number(merged.quota) > 0)
+            || Object.keys(merged.monKills || {}).length > 0 || Object.keys(merged.bestiary || {}).length > 0
+            || Object.keys(merged.bestiary2 || {}).length > 0 || (merged.nickname && merged.nickname !== '모험가');
+          if (_played) merged.charCreated = true;
+        }
+        // v1.0.3.5 (#9889): auto-combat 3-mode (off/basic/full) + per-skill auto array + compat S.auto
+        if (!['off', 'basic', 'full'].includes(merged.autoMode)) merged.autoMode = (merged.autoSkill === false) ? 'basic' : 'full';
+        merged.auto = merged.autoMode !== 'off';
+        merged.autoSkill = merged.autoMode === 'full';
+        if (!Array.isArray(merged.skillAuto)) merged.skillAuto = [true, true, true, true, true];
+        while (merged.skillAuto.length < 5) merged.skillAuto.push(true);
+        merged.skillAuto = merged.skillAuto.slice(0, 5).map(v => v !== false);
+        // v1.0.3.5 (#9941): 수련 기사(s1) 기본 스킨은 자동 장착하지 않는다 (스킨 컬렉션 = 유료 가챠 코스메틱 전용)
+        if (merged.eqS === 's1') merged.eqS = null;
+        // v1.0.3.5 (#9923): 장착한 사냥 드랍 장비(투구/갑옷/인장)를 GEAR_TREE 외형(gearEq)으로 동기화
+        try { if (typeof syncGearEqFromDrops === 'function') syncGearEqFromDrops(merged); } catch (_) {}
         if (!merged.achieved || typeof merged.achieved !== 'object') merged.achieved = {};
         if (merged.eqTitle === undefined) merged.eqTitle = null;
         if (merged.camZoom == null) merged.camZoom = 0.68;
@@ -3171,6 +3285,7 @@ html, body { touch-action: manipulation; }
       id, slot: slotName, name: prefix + slotName, r: finalRar, ilv, setId, affixes, skillAffixes,
       locked: false,
     };
+    if (slotName === '무기') { try { item.wcls = dropWeaponClass({ id, name: item.name, setId }); } catch (_) {} } // v1.0.3.5 (#9901): 표시용 무기 클래스
     const rank = RANK_OF;
     S.shards = S.shards || { C: 0, R: 0, E: 0, L: 0, M: 0, I: 0, T: 0, G: 0 };
     if (!opts.forceKeep && rank[finalRar] < rank[S.autoSalvage]) {
@@ -4874,10 +4989,22 @@ html, body { touch-action: manipulation; }
     for (let i = 0; i < 4; i++) ghosts.push({ x: hero.x - dx * (10 + i * 16), y: hero.y - dz * (10 + i * 16), z: beltClampZ(hero.z - dz * (10 + i * 16)), facing: dx >= 0 ? 0 : Math.PI, faceSign: dx >= 0 ? 1 : -1, col: C.w.glow || '#38bdf8', life: 0.26 - i * 0.04, maxLife: 0.26, ghost: true, alpha: 0.5 - i * 0.09 });
     if (typeof playSfx === 'function') playSfx('pierce');
   }
-  // v1.0.3.1: large circular primary attack button → immediate manual swing
+  // v1.0.3.5 (#9849): continuous walk cycle — walkAnim counts FRAMES (4 frames = one stride), paced by real horizontal speed (~11 fps)
+  const WALK_FRAME_FPS = 11;
+  function advanceWalkCycle(dx, dz, dt) {
+    const sp = Math.hypot(dx || 0, dz || 0) / Math.max(1e-4, dt);
+    const k = Math.max(0.35, Math.min(1.6, sp / Math.max(1, HERO_MOVE_SPD)));
+    hero.walkAnim = (hero.walkAnim || 0) + dt * WALK_FRAME_FPS * k;
+    hero.vx = (dx || 0) / Math.max(1e-4, dt);
+    hero.vz = (dz || 0) / Math.max(1e-4, dt);
+  }
+  // v1.0.3.1: large circular primary attack button → manual swing request
+  // v1.0.3.5 (#9874): manual 공격은 자동 평타와 '똑같은' atkCd 를 공유한다 — 탭은 150ms 입력 버퍼에 쌓여 쿨다운이 끝난 첫 프레임에 발동.
+  //   (빠르게 연타해도 공격 속도 쿨다운을 우회하거나 추가 DPS 를 낼 수 없다.)
   function triggerManualAttack() {
-    hero.forceAtk = true;
     hero.manualT = Math.max(hero.manualT || 0, 0.25);
+    hero.atkBufT = 0.15;
+    hero.forceAtk = true;
     if (typeof playSfx === 'function') playSfx('tap');
     return true;
   }
@@ -5187,9 +5314,10 @@ html, body { touch-action: manipulation; }
       hero.hp = C.maxHp; hero.mp = Math.min(C.maxMp, (hero.mp || 0) + C.mpRegen * dt);
       const inp = beltInputVector();
       if (inp.len > 0.05) {
+        const _tx0 = hero.x, _tz0 = hero.z;
         moveHeroBelt(inp.x, inp.z, 168, dt);
         if (Math.abs(inp.x) > 0.12) { hero.faceSign = inp.x > 0 ? 1 : -1; hero.facing = hero.faceSign > 0 ? 0 : Math.PI; }
-        hero.walkAnim = (hero.walkAnim || 0) + dt * 10;
+        advanceWalkCycle(hero.x - _tx0, hero.z - _tz0, dt);
         hero.stepDustT = (hero.stepDustT || 0) + dt;
         if (hero.stepDustT > 0.2) { hero.stepDustT = 0; addDust(hero.x - hero.faceSign * 12, hero.y, 2, '#d6b98c'); }
       } else { hero.walkAnim = 0; hero.moveX = 0; hero.moveZ = 0; }
@@ -5236,8 +5364,13 @@ html, body { touch-action: manipulation; }
 
     const usableSkills = (S.eqSkills || []).filter(id => (S.ownAct[id] || 0) > 0);
     for (const sk of ACTIVE_SKILLS) if (skillCd[sk.id] > 0) skillCd[sk.id] = Math.max(0, skillCd[sk.id] - dt);
-    if (S.autoSkill && hero.stun <= 0 && enemies.length > 0) {
-      for (const id of usableSkills) {
+    // v1.0.3.5 (#9889): 풀오토에서만 스킬 자동 시전 — 슬롯별 S.skillAuto[si] === false 인 스킬은 수동 전용
+    if (S.autoMode === 'full' && hero.stun <= 0 && enemies.length > 0) {
+      const _eqSlots = (S.eqSkills || []).slice(0, 5);
+      for (let _si = 0; _si < _eqSlots.length; _si++) {
+        const id = _eqSlots[_si];
+        if (!id || !(S.ownAct[id] || 0)) continue;
+        if (Array.isArray(S.skillAuto) && S.skillAuto[_si] === false) continue;   // 수동 전용 슬롯
         if (skillCd[id] > 0) continue;
         const sk = ACTIVE_SKILLS.find(x => x.id === id);
         if (!sk) continue;
@@ -5258,21 +5391,23 @@ html, body { touch-action: manipulation; }
     if (hero.dash > 0 && hero.stun <= 0) {
       // dash burst along the movement/facing vector (X + Z)
       const dst = spd * 4.6 * dt;
+      const _dx0 = hero.x, _dz0 = hero.z;
       hero.x = _clamp(hero.x + (hero.dashVx || 0) * dst, BELT.X_MIN, BELT.X_MAX);
       hero.z = beltClampZ(hero.z + (hero.dashVz || 0) * dst * BELT.Z_SPEED);
       hero.y = beltYTop() + hero.z;
-      hero.walkAnim = (hero.walkAnim || 0) + dt * 4;
+      advanceWalkCycle(hero.x - _dx0, hero.z - _dz0, dt);
       if (hero.dashVx) { hero.faceSign = hero.dashVx > 0 ? 1 : -1; hero.facing = hero.faceSign > 0 ? 0 : Math.PI; }
       hero.stepDustT = (hero.stepDustT || 0) + dt;
       if (hero.stepDustT > 0.19) { hero.stepDustT = 0; addDust(hero.x - hero.faceSign * 12, hero.y, 2, '#cbd5e1'); }
     } else if (manualActive) {
       // 8-direction manual movement: X left/right + Z up(back)/down(front)
+      const _mx0 = hero.x, _mz0 = hero.z;
       moveHeroBelt(inp.x, inp.z, spd, dt);
       if (Math.abs(inp.x) > 0.12) { hero.faceSign = inp.x > 0 ? 1 : -1; hero.facing = hero.faceSign > 0 ? 0 : Math.PI; }
-      hero.walkAnim = (hero.walkAnim || 0) + dt * 10;
+      advanceWalkCycle(hero.x - _mx0, hero.z - _mz0, dt);
       hero.stepDustT = (hero.stepDustT || 0) + dt;
       if (hero.stepDustT > 0.19) { hero.stepDustT = 0; addDust(hero.x - hero.faceSign * 12, hero.y, 2, '#cbd5e1'); }
-    } else if (hero.stun <= 0 && (hero.manualT || 0) <= 0 && enemies.length > 0) {
+    } else if (hero.stun <= 0 && (hero.manualT || 0) <= 0 && enemies.length > 0 && S.autoMode !== 'off') {
       // ── AUTO-HUNT AI: move smoothly in (X, Z) toward the nearest alive monster → attack in reach ──
       const nearE = nearestEnemy();
       let tgt = nearE;
@@ -5288,8 +5423,9 @@ html, body { touch-action: manipulation; }
         if (dist > wantDist + 1) {
           const dl = Math.hypot(dx, dz) || 1;
           const ux = dx / dl, uz = dz / dl;
+          const _ax0 = hero.x, _az0 = hero.z;
           moveHeroBelt(ux, uz, spd * 0.94, dt);
-          hero.walkAnim = (hero.walkAnim || 0) + dt * 10;
+          advanceWalkCycle(hero.x - _ax0, hero.z - _az0, dt);
           hero.stepDustT = (hero.stepDustT || 0) + dt;
           if (hero.stepDustT > 0.19) { hero.stepDustT = 0; addDust(hero.x - hero.faceSign * 12, hero.y, 2, '#cbd5e1'); }
         } else { hero.walkAnim = 0; hero.moveX = 0; hero.moveZ = 0; }
@@ -5309,13 +5445,17 @@ html, body { touch-action: manipulation; }
       updateViewY0(dt);
     }
 
-    // ── Basic attack ──
+    // ── Basic attack ── v1.0.3.5 (#9874): manual tap & auto-attack share the exact SAME atkCd (150ms input buffer)
+    if (hero.atkBufT > 0) hero.atkBufT -= dt;
+    if (hero.forceAtk && (hero.atkBufT || 0) <= 0 && hero.atkCd > 0) hero.forceAtk = false;   // buffered tap expired before cooldown ended
     hero.atkCd -= dt;
-    const wantSwing = ((hero.atkCd <= 0 && enemies.length > 0) || hero.forceAtk) && hero.stun <= 0;
+    const autoBasic = (S.autoMode !== 'off');   // v1.0.3.5 (#9889): 수동 모드에서는 평타 자동도 OFF
+    const manualReq = (hero.atkBufT || 0) > 0 || hero.forceAtk;
+    const wantSwing = hero.atkCd <= 0 && hero.stun <= 0 && ((autoBasic && enemies.length > 0) || manualReq);
     if (wantSwing) {
       const tgt = nearestEnemy();
       if (tgt) { hero.faceSign = tgt.x >= hero.x ? 1 : -1; hero.facing = hero.faceSign > 0 ? 0 : Math.PI; }
-      hero.forceAtk = false;
+      hero.forceAtk = false; hero.atkBufT = 0;
       const speed = C.aspd * (synClsIs('단검/쌍검') ? 1.1 : 1);
       hero.atkCd = 1 / speed;
       hero.swing = hero.swingMax; hero.lunge = 1.0; hero.comboFlip = -hero.comboFlip; hero.swingGain = 0;
@@ -6042,6 +6182,16 @@ html, body { touch-action: manipulation; }
       if (look.has) drawPart('cape');
       c.drawImage(img, px, py, w, h);
       if (look.has) { drawPart('armor'); drawPart('helm'); }
+      // v1.0.3.5 (#9901/#9923): equipped weapon in hand on every portrait / preview / doll canvas
+      if (drawParts) {
+        const _W = heroWeaponInfo();
+        if (_W.armed) {
+          const _k = w / Math.max(1, fw);
+          c.save(); c.translate(px, py); c.scale(_k, _k);
+          drawSd2HeldWeapon(c, g, _W, 'idle', fw, fh, 0, 0);
+          c.restore();
+        }
+      }
       c.restore();
     } catch (_) {}
     return true;
@@ -6191,7 +6341,8 @@ html, body { touch-action: manipulation; }
   // dashed afterimage silhouettes trailing behind the hero (sd2 frame white-tinted to the hero's glow colour)
   function drawGhosts() {
     if (S.lowFx || !ghosts.length) return;
-    const F = heroSd2Frame(heroMotionState(), C.synCls || '한손검', sd2HeroLook());
+    const _gw = heroWeaponInfo();
+    const F = heroSd2Frame(heroMotionState(), _gw.armed ? _gw.cls : '', sd2HeroLook());
     const img = F.img; if (!img) return;
     const fw = img.width || img.naturalWidth, fh = img.height || img.naturalHeight;
     const s = SD2_HERO_SCALE;
@@ -6309,6 +6460,91 @@ html, body { touch-action: manipulation; }
   //   파일명: v2/hero/sd2/{m,f}_atk_{sword|great|axe|spear|bow|staff|dagger}_{0,1,2}.png — 도끼는 더 이상 대검 별칭이 아니다
   const SD2_ATK_BY_CLASS = { '대검': 'great', '도끼': 'axe', '창': 'spear', '활': 'bow', '지팡이': 'staff', '단검/쌍검': 'dagger' };
   const SD2_ATK_SINGLE = { '대검': 'atk_great', '도끼': 'atk_great', '창': 'atk_spear', '활': 'atk_bow', '지팡이': 'atk_staff', '단검/쌍검': 'atk_dagger' }; // 1-pose fallback
+
+  // ── v1.0.3.5 (#9839/#9901/#9923/#9941): hero weapon + dropped-gear single source of truth ───────────────
+  //  · equipped weapon = 사냥 드랍 무기(S.eqDrops['무기']) → S.eqW(실제 장착 무기). 별도 스킨/클래스 토글 없음.
+  //  · armed   → 실제 무기 클래스의 3프레임 공격 아트(atk_sword/great/axe/spear/bow/staff/dagger) + 손에 든 무기
+  //  · unarmed → atk_fist_0..2 주먹 3프레임 (휘두르기 아크·칼날 없음)
+  const DROP_WEAPON_CLASSES = ['한손검', '대검', '창', '도끼', '활', '지팡이', '단검/쌍검'];
+  const DROP_GEAR_LINES = ['cloth', 'leather', 'light', 'plate'];
+  const DROP_GEAR_SLOT = { '투구': 'helm', '갑옷': 'armor', '인장': 'cape' };
+  function _dropHash(str) {
+    let h = 2166136261; const st = String(str || '');
+    for (let i = 0; i < st.length; i++) { h ^= st.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; }
+    return h >>> 0;
+  }
+  function dropWeaponClass(d) {
+    if (!d) return '한손검';
+    if (d.wcls && DROP_WEAPON_CLASSES.includes(d.wcls)) return d.wcls;
+    return DROP_WEAPON_CLASSES[_dropHash(String(d.id || d.name || '') + '|' + String(d.setId || '')) % DROP_WEAPON_CLASSES.length];
+  }
+  function dropGearTreeId(d) {
+    if (!d) return null;
+    const grade = (typeof GEAR_GRADES !== 'undefined' && GEAR_GRADES.some(gr => gr.id === d.r)) ? d.r : 'C';
+    const line = DROP_GEAR_LINES[_dropHash(String(d.id || d.name || '') + '|line') % DROP_GEAR_LINES.length];
+    return `g_${line}_${grade}`;
+  }
+  function syncGearEqFromDrops(st) {
+    const T = st || S;
+    if (!T) return;
+    try {
+      T.gearEq = Object.assign({ helm: 'g_cloth_C', armor: 'g_cloth_C', cape: 'g_cloth_C' }, T.gearEq || {});
+      for (const slot of Object.keys(DROP_GEAR_SLOT)) {
+        const id = T.eqDrops && T.eqDrops[slot];
+        const d = (id && Array.isArray(T.drops)) ? T.drops.find(x => x && x.id === id) : null;
+        if (d) { const gid = dropGearTreeId(d); if (gid && typeof gearItem === 'function' && gearItem(gid)) T.gearEq[DROP_GEAR_SLOT[slot]] = gid; }
+      }
+    } catch (_) {}
+    if (!st) { try { if (typeof heroInvalidateSprite === 'function') heroInvalidateSprite(); } catch (_) {} }
+  }
+  function heroWeaponInfo() {
+    try {
+      if (!S.showBaseOnly) {
+        const dwId = S.eqDrops && S.eqDrops['무기'];
+        const dw = (dwId && Array.isArray(S.drops)) ? S.drops.find(x => x && x.id === dwId) : null;
+        if (dw) { const cls = dropWeaponClass(dw); return { armed: true, cls, name: dw.name, src: 'drop', layer: WEAPON_CLASS_LAYER[cls] || 'weapon_sword_shield' }; }
+        const w = (typeof WEAPONS !== 'undefined' && WEAPONS.length) ? WEAPONS.find(x => x.id === S.eqW) : null;
+        if (w) { const cls = w.cls || '한손검'; return { armed: true, cls, name: w.name, src: 'equip', layer: WEAPON_CLASS_LAYER[cls] || 'weapon_sword_shield' }; }
+      }
+    } catch (_) {}
+    return { armed: false, cls: '', name: '맨손', src: 'none', layer: '' };
+  }
+  // SD2 chibi hand anchors (idle-frame px) + legacy 244×320 weapon layer scale
+  const SD2_HAND = { m: { main: [67, 161], off: [138, 160] }, f: { main: [67, 153], off: [143, 153] } };
+  const SD2_WEAPON_SCALE = 0.73;
+  const SD2_LEGACY_MID_X = 131.5;
+  const SD2_LEGACY_FRAME = [244, 320];
+  // v1.0.3.5 (#9849): walk_0..3 frame alignment (frame px) — steadies head centre x & sole baseline across the 4 frames
+  const SD2_WALK_ALIGN = {
+    m: { walk_0: [-3, 0], walk_1: [0, 1], walk_2: [1, 0], walk_3: [0, 0] },
+    f: { walk_0: [-2, 0], walk_1: [0, 0], walk_2: [-2, 0], walk_3: [0, 0] },
+  };
+  // draw the equipped weapon in the SD2 hero's hand (drawn in the SAME ctx transform as body & gear → zero separation)
+  function drawSd2HeldWeapon(c, g, W, frameName, fw, fh, ox, oy) {
+    if (!W || !W.armed) return;
+    try {
+      const layer = W.layer || WEAPON_CLASS_LAYER[W.cls] || 'weapon_sword_shield';
+      const hand = SD2_HAND[g] || SD2_HAND.m;
+      const off = (typeof SD2_LAYER_OFF !== 'undefined' && SD2_LAYER_OFF[g] && SD2_LAYER_OFF[g][frameName]) || [0, 0];
+      const wal = (SD2_WALK_ALIGN[g] && SD2_WALK_ALIGN[g][frameName]) || [0, 0];
+      const Sx = SD2_WEAPON_SCALE, W0 = SD2_LEGACY_FRAME[0] * Sx, H0 = SD2_LEGACY_FRAME[1] * Sx;
+      const parts = [];
+      if (layer === 'weapon_sword_shield') parts.push(`${g}_weapon_sword`, `${g}_weapon_shield`);
+      else if (layer === 'weapon_daggers') parts.push(`${g}_weapon_daggers_main`, `${g}_weapon_daggers_off`);
+      else parts.push(`${g}_${layer}`);
+      for (const pvKey of parts) {
+        const im = (typeof _artImg === 'function') ? _artImg('layer_' + pvKey) : null;
+        if (!im) continue;
+        const pv = (ART_META && ART_META.pivots && ART_META.pivots[pvKey]) || [90, 212];
+        const anchor = pv[0] >= SD2_LEGACY_MID_X ? hand.off : hand.main;
+        const hx = anchor[0] + off[0] + wal[0], hy = anchor[1] + off[1] + wal[1];
+        const dx = ox + hx - pv[0] * Sx, dy = oy + hy - pv[1] * Sx;
+        c.save(); c.imageSmoothingEnabled = true;
+        c.drawImage(im, dx, dy, W0, H0);
+        c.restore();
+      }
+    } catch (_) {}
+  }
   const _sd2TintCache = {};
   function sd2HeroImg(g, name) { const k = sd2HeroKey(g, name); return artReady(k) ? ART_IMG[k] : null; }
   function sd2HeroReady(g) { return artReady(sd2HeroKey(g, 'idle')); }
@@ -6373,28 +6609,35 @@ html, body { touch-action: manipulation; }
     return { g, gear, has };
   }
   // resolve the SD2 frame name for the live hero state
+  //  v1.0.3.5 (#9839/#9901/#9923): `cls` is the VISUAL equipped weapon class ('' = 맨손/무기 없음)
+  //   · armed   → weapon-class 3-frame attack art regardless of armor (artFrame = true → no modular layers / no slash arc)
+  //   · unarmed → atk_fist_0..2 bare-fist punch (fallback: atkpose + procedural punch lunge, no arc, no blade)
   function heroSd2Frame(M, cls, look) {
     const g = look.g, has = look.has, atk = M.atk;
-    let name;
+    let name, artFrame = false;
     if (M.dead) name = 'die';
     else if (atk) {
-      if (has) name = 'atkpose';                                     // layered modular battle stance (3-phase swing + crescent)
-      else {
+      const ph = atk.name === 'windup' ? 0 : (atk.name === 'strike' ? 1 : 2);
+      if (cls) {
         const fam = cls === '한손검' ? 'sword' : (SD2_ATK_BY_CLASS[cls] || 'great');
-        name = `atk_${fam}_${atk.name === 'windup' ? 0 : (atk.name === 'strike' ? 1 : 2)}`;
-        if (!sd2HeroImg(g, name)) name = SD2_ATK_SINGLE[cls] || 'atk_great'; // art missing → 1-pose class frame
+        name = `atk_${fam}_${ph}`;
+        if (!sd2HeroImg(g, name)) name = SD2_ATK_SINGLE[cls] || 'atk_great';
+        if (sd2HeroImg(g, name)) artFrame = true; else name = 'atkpose';
+      } else {
+        name = `atk_fist_${ph}`;
+        if (sd2HeroImg(g, name)) artFrame = true; else name = 'atkpose';   // fallback: procedural punch lunge with no sword
       }
     }
     else if (hero.hurt > 0) name = 'hit';
     else if (!M.grounded || M.jumpK > 0) name = (hero.vy || 0) < -40 ? 'fall' : 'jump';
     else if (M.moving) {
-      const wi = ((Math.floor((hero.walkAnim || 0) / 1.45) % 4) + 4) % 4;
+      const wi = ((Math.floor(hero.walkAnim || 0) % 4) + 4) % 4;   // #9849: walkAnim is a continuous frame counter
       name = 'walk_' + wi;
     } else name = 'idle';
     let img = sd2HeroImg(g, name);
-    if (!img) { name = 'idle'; img = sd2HeroImg(g, 'idle'); }
-    if (!img) for (const n of SD2_HERO_NAMES) { img = sd2HeroImg(g, n); if (img) { name = n; break; } }
-    return { g, has, name, img };
+    if (!img) { name = 'idle'; img = sd2HeroImg(g, 'idle'); artFrame = false; }
+    if (!img) for (const n of SD2_HERO_NAMES) { img = sd2HeroImg(g, n); if (img) { name = n; artFrame = false; break; } }
+    return { g, has, name, img, artFrame };
   }
   function _sd2SlashArc(a, col, rad, a0, a1) {
     if (a <= 0.02) return;
@@ -6410,16 +6653,19 @@ html, body { touch-action: manipulation; }
   function drawHero(x, y) {
     const M = heroMotionState();
     const t = M.t, walk = M.walk || 0, moving = M.moving, grounded = M.grounded, atk = M.atk;
-    const cls = C.synCls || '한손검';
+    // v1.0.3.5 (#9901/#9923): 표시 무기는 실제 장착 무기에서 결정 (사냥 드랍 무기 → S.eqW). 별도 스킨/클래스 토글 없음
+    const _W = heroWeaponInfo();
+    const cls = _W.armed ? _W.cls : '';
     const col = (C.w && C.w.glow) || '#7dd3fc';
     const L = _curLight || TOWN_LIGHTING;
     const look = sd2HeroLook();
     const F = heroSd2Frame(M, cls, look);
+    const layered = F.has && !F.artFrame;
     const faceSign = (hero.faceSign || 1) >= 0 ? 1 : -1;
     const s = SD2_HERO_SCALE;
     const img = F.img;
     const aura = sd2GearAura(look);
-    _lastHeroFrame = { g: F.g, has: F.has, name: F.name, ready: !!img, gear: look.gear, state: M.dead ? 'dead' : (atk ? ('atk_' + atk.name) : (hero.hurt > 0 ? 'hit' : (!grounded ? 'air' : (moving ? 'walk' : 'idle')))) };
+    _lastHeroFrame = { g: F.g, has: F.has, name: F.name, ready: !!img, armed: _W.armed, weapon: _W.cls || '', artFrame: !!F.artFrame, gear: look.gear, state: M.dead ? 'dead' : (atk ? ('atk_' + atk.name) : (hero.hurt > 0 ? 'hit' : (!grounded ? 'air' : (moving ? 'walk' : 'idle')))) };
 
     const airLift = grounded ? 0 : Math.min(0.75, Math.abs(hero.vy || 0) / 900);
     const jk = hero.jumpT > 0 ? 1 - hero.jumpT / Math.max(0.01, hero.jumpMax) : -1;
@@ -6480,26 +6726,32 @@ html, body { touch-action: manipulation; }
       ty += -Math.abs(br) * 2.4; sy = 1 + br * 0.018; sx = 1 - br * 0.008;
       rot = Math.sin(t * 0.7) * 0.012;
     }
-    // 2) walk stride cycle (4 frames): bobbing bounce + forward lean + gentle sway
+    // 2) walk stride cycle (#9849): walkAnim is a continuous frame counter → 60fps sinusoidal bob / lean / squash-stretch
     if (moving && grounded && !atk) {
-      const bob = Math.abs(Math.sin(walk * 2));
-      ty += -bob * 4.5; sy = 1 + bob * 0.022; sx = 1 - bob * 0.015;
-      rot = 0.055 + Math.sin(walk) * 0.032; tx = Math.sin(walk) * 2.5;
+      const phase = walk * (Math.PI / 2);          // 4 frames = one full stride cycle (2π)
+      const bob = Math.abs(Math.sin(phase));        // highest at passing frames 1·3, lowest at foot-contact 0·2
+      const contact = 1 - bob;
+      ty += -bob * 4.0 + contact * 1.2;
+      sy = 1 + bob * 0.030 - contact * 0.022;
+      sx = 1 - bob * 0.020 + contact * 0.018;
+      rot = 0.052 + Math.sin(phase) * 0.026 + Math.sin(phase * 2) * 0.012;
+      tx = Math.sin(phase) * 2.2;
     }
     // 3) attack: windup pull-back → lunge strike → follow-through settle
     if (atk) {
-      const artFrames = !F.has && F.name.indexOf('atk_') === 0 && F.name !== 'atkpose';   // 3-frame weapon art already contains its own slash VFX
+      const artFrames = !!F.artFrame;                              // 3-frame weapon/fist art already contains its own VFX
+      const noArc = artFrames || !_W.armed;                        // unarmed never draws a slash crescent (punch lunge only)
       if (atk.name === 'windup') {
         const k = atk.k;
         tx = -9 * k; ty += 2 * k; rot = -0.09 - 0.05 * k; sx = 1 - 0.04 * k; sy = 1 - 0.05 * k;
       } else if (atk.name === 'strike') {
         const k = atk.k, e = 1 - (1 - k) * (1 - k);
         tx = -9 + 30 * e; ty += 2 * (1 - e); rot = -0.14 + 0.38 * e; sx = 1.05; sy = 1.03;
-        slashA = artFrames ? 0 : 0.85 * (1 - k * 0.35);
+        slashA = noArc ? 0 : 0.85 * (1 - k * 0.35);
       } else {
         const k = atk.k;
         tx = 21 * (1 - k); rot = 0.24 * (1 - k) - 0.02 * k;
-        slashA = artFrames ? 0 : 0.35 * (1 - k);
+        slashA = noArc ? 0 : 0.35 * (1 - k);
       }
     }
     // 4) hop lift stretch / air tilt / double-jump spin
@@ -6532,18 +6784,24 @@ html, body { touch-action: manipulation; }
     ctx.imageSmoothingEnabled = true;
 
     // ── v1.0.3.3 modular gear layers (cape behind · armor + helm in front) ──
+    // v1.0.3.5 (#9849): walk_0..3 alignment keeps head centre x & sole baseline steady across the 4 frames
+    const wal = (M.moving && grounded && !atk && SD2_WALK_ALIGN[F.g] && SD2_WALK_ALIGN[F.g][F.name]) || [0, 0];
     const lpose = (F.name === 'hit') ? 'hit' : (F.name === 'atkpose' ? 'atkpose' : 'idle');
     const off = (typeof SD2_LAYER_OFF !== 'undefined' && SD2_LAYER_OFF[F.g] && SD2_LAYER_OFF[F.g][F.name]) || [0, 0];
+    const bx = -fw / 2 + wal[0], by = -fh + SD2_HERO_FEET + wal[1];
     const drawGearPart = (part) => {
       const li = sd2GearLayerImg(F.g, part, look.gear[part], lpose);
-      if (li) ctx.drawImage(li, -fw / 2 + off[0], -fh + SD2_HERO_FEET + off[1], fw, fh);
+      if (li) ctx.drawImage(li, bx + off[0], by + off[1], fw, fh);
     };
-    if (F.has) drawGearPart('cape');
+    // v1.0.3.5 (#9901/#9923): layered gear only on base poses — not over 3-frame weapon/fist art frames
+    if (layered) drawGearPart('cape');
 
     // crescent slash arc around the strike (procedural, for the layered atkpose swing / single-pose class attacks)
     if (slashA > 0.02 && !S.lowFx) _sd2SlashArc(slashA, col, 92, -2.35, 0.65);
-    ctx.drawImage(img, -fw / 2, -fh + SD2_HERO_FEET, fw, fh);
-    if (F.has) { drawGearPart('armor'); drawGearPart('helm'); }
+    ctx.drawImage(img, bx, by, fw, fh);
+    if (layered) { drawGearPart('armor'); drawGearPart('helm'); }
+    // v1.0.3.5 (#9901/#9923): equipped weapon in hand — same transform as base & gear (zero separation)
+    if (_W.armed && !F.artFrame && !M.dead) drawSd2HeldWeapon(ctx, F.g, _W, F.name, fw, fh, -fw / 2, -fh + SD2_HERO_FEET);
     // white hit-flash silhouette + red rim
     if (flash > 0.02 && !S.lowFx) {
       const wimg = sd2Tint(img, '#ffffff');
@@ -8043,11 +8301,13 @@ html, body { touch-action: manipulation; }
       px(e.x - bw / 2, by, Math.max(0, bw * frac), 1, 'rgba(255,255,255,0.35)');
       px(e.x - bw / 2 + Math.min(bw - 1, Math.round(bw * frac)), by, 1, bh, 'rgba(255,255,255,0.85)');
     }
-    // tier badge for bestiary identity (elite / lord)
+    // tier badge for bestiary identity (elite / lord) — v1.0.3.5 (#9859): 12px ABOVE the elite name line (no overlap)
     if (tier >= 1) {
+      const namedElite = showBar && mk.elite && mk.name;   // name printed at (ey - topH - 9)
       ctx.font = '900 9px Galmuri11, sans-serif'; ctx.textAlign = 'center';
       ctx.fillStyle = tier === 2 ? '#ffd76a' : '#d8b4fe';
-      ctx.fillText(tier === 2 ? '👑 군주' : '✦ 정예', e.x, ey - topH - (showBar ? 16 : 4));
+      const badgeY = namedElite ? (ey - topH - 21) : (ey - topH - (showBar ? 16 : 4));
+      ctx.fillText(tier === 2 ? '👑 군주' : '✦ 정예', e.x, badgeY);
     }
   }
 
@@ -8118,7 +8378,14 @@ html, body { touch-action: manipulation; }
       const tbtn = document.getElementById('townBtn');
       if (tbtn) { tbtn.textContent = S.inTown ? '🌀 복귀' : '🏘️ 마을'; tbtn.classList.toggle('nm', S.inTown); }
       const aab = document.getElementById('autoAdvBtn');
-      if (aab) { aab.textContent = S.autoAdvance ? '▶ 자동 ON' : '⏸ 자동 OFF'; aab.classList.toggle('on', !!S.autoAdvance); }
+      if (aab) {
+        // v1.0.3.5 (#9889): HUD button shows the 3-way combat auto mode at a glance (수동 / 평타 / 풀오토)
+        const am = (S.autoMode === 'basic') ? 'basic' : (S.autoMode === 'full' ? 'full' : 'off');
+        aab.textContent = am === 'full' ? '▶ 풀오토' : (am === 'basic' ? '⚔ 평타' : '✋ 수동');
+        aab.classList.toggle('on', am !== 'off');
+        aab.classList.toggle('mode-basic', am === 'basic');
+        aab.classList.toggle('mode-full', am === 'full');
+      }
       const plv = document.getElementById('profLv'); if (plv) plv.textContent = `Lv.${heroLevelVal()}`;
       const pwrEl = document.getElementById('pwrLbl'); if (pwrEl) pwrEl.textContent = `전투력 ${C.power.toLocaleString()}`;
       document.getElementById('goldLbl').textContent = S.gold.toLocaleString();
@@ -8180,19 +8447,24 @@ html, body { touch-action: manipulation; }
     if (!bar) return;
     const ids = (S.eqSkills || []).slice(0, 5);
     while (ids.length < 5) ids.push(null);
-    bar.innerHTML = ids.map(id => {
+    // v1.0.3.5 (#9889): per-skill auto badge (A) + 3-way auto mode readout on the small auto button
+    const _sa = Array.isArray(S.skillAuto) ? S.skillAuto : [true, true, true, true, true];
+    const _am = (S.autoMode === 'basic') ? 'basic' : (S.autoMode === 'full' ? 'full' : 'off');
+    bar.innerHTML = ids.map((id, si) => {
       if (!id) return `<button class="sk-slot locked" data-sk=""><span class="ico">🔒</span><span class="sk-lbl">미장착</span></button>`;
       const sk = ACTIVE_SKILLS.find(x => x.id === id);
       if (!sk) return `<button class="sk-slot locked" data-sk=""><span class="ico">🔒</span><span class="sk-lbl">미장착</span></button>`;
       const lv = S.ownAct[sk.id] || 0;
       const lvEff = lv + (skillMod(sk.id).lv || 0);
       const syn = isSynergySkill(sk);
-      return `<button class="sk-slot ${lv ? '' : 'locked'} ${lv >= 5 ? 'evo' : ''} ${syn ? 'syn' : ''}" data-sk="${sk.id}">
+      const autoOn = _sa[si] !== false;
+      return `<button class="sk-slot ${lv ? '' : 'locked'} ${lv >= 5 ? 'evo' : ''} ${syn ? 'syn' : ''} ${autoOn ? '' : 'sk-manual'}" data-sk="${sk.id}">
         <span class="ico">${sk.ico}</span>
         <span class="sk-lbl">${sk.short || sk.name.slice(0, 3)}${lvEff >= 5 ? '★' : ''}</span>
+        <span class="sk-auto ${autoOn ? 'on' : ''} ${_am === 'full' ? '' : 'dim'}" data-skauto="${si}" title="이 스킬 자동 사용 ${autoOn ? 'ON' : 'OFF'} (탭하여 전환)">${autoOn ? 'A' : '·'}</span>
         <div class="cd-mask" id="cd_${sk.id}" style="display:none"></div>
       </button>`;
-    }).join('') + `<button class="auto-btn ${S.autoSkill ? 'on' : ''}" id="autoBtn">자동<br>${S.autoSkill ? 'ON' : 'OFF'}</button>`;
+    }).join('') + `<button class="auto-btn ${_am === 'full' ? 'on' : ''}" id="autoBtn">${_am === 'full' ? '풀오토' : (_am === 'basic' ? '평타' : '수동')}</button>`;
     bar.querySelectorAll('[data-sk]').forEach(btn => {
       btn.onclick = () => {
         const id = btn.dataset.sk;
@@ -8203,7 +8475,16 @@ html, body { touch-action: manipulation; }
         if (!castSkill(id)) toast('⏳ 쿨타임 대기중');
       };
     });
-    const ab = document.getElementById('autoBtn'); if (ab) ab.onclick = () => { S.autoSkill = !S.autoSkill; saveState(); buildSkillBar(); };
+    bar.querySelectorAll('[data-skauto]').forEach(sp => sp.onclick = (ev) => {
+      try { ev.preventDefault(); ev.stopPropagation(); } catch (_) {}
+      const si = Number(sp.dataset.skauto);
+      if (!Array.isArray(S.skillAuto)) S.skillAuto = [true, true, true, true, true];
+      S.skillAuto[si] = S.skillAuto[si] === false;   // toggle ON/OFF
+      saveState(); buildSkillBar();
+      const _sk = ACTIVE_SKILLS.find(x => x.id === ((S.eqSkills || [])[si] || ''));
+      try { toast(S.skillAuto[si] ? `✨ ${_sk ? _sk.name : '스킬'} 자동 사용 ON` : `✋ ${_sk ? _sk.name : '스킬'} 수동 전용 (풀오토에서도 자동 시전 안 함)`); } catch (_) {}
+    });
+    const ab = document.getElementById('autoBtn'); if (ab) ab.onclick = () => { try { cycleAutoMode(); } catch (_) {} };
   }
 
   // legacy stubs (v1.0.5 hero-frame API kept for debug/tests)
@@ -8680,6 +8961,24 @@ html, body { touch-action: manipulation; }
     try { if (typeof syncControlLayout === 'function') syncControlLayout(); } catch (_) {}
     try { renderTab(); } catch (_) {}
     toast(S.autoAdvance ? '▶ 다음 스테이지 자동 도전 ON — 클리어 즉시 다음 스테이지로!' : '⏸ 다음 스테이지 자동 도전 OFF');
+  }
+  // ── v1.0.3.5 (#9889): 3-way combat auto mode (수동 → 평타만 자동 → 풀오토) — HUD 자동 버튼이 순환 ──
+  const AUTO_MODE_CYCLE = ['off', 'basic', 'full'];
+  function setAutoMode(mode, silent) {
+    if (!AUTO_MODE_CYCLE.includes(mode)) mode = 'off';
+    S.autoMode = mode;
+    S.auto = mode !== 'off';          // backward-compat flag (S.auto = S.autoMode !== 'off')
+    S.autoSkill = mode === 'full';
+    saveState(); updateHUD();
+    try { if (typeof buildSkillBar === 'function') buildSkillBar(); } catch (_) {}
+    try { if (typeof syncControlLayout === 'function') syncControlLayout(); } catch (_) {}
+    try { renderTab(); } catch (_) {}
+    if (!silent) toast(mode === 'full' ? '▶ 풀오토 — 이동·평타·스킬 자동 (탭하여 수동)' : (mode === 'basic' ? '⚔ 평타만 자동 — 스킬은 수동으로 (탭하여 풀오토)' : '✋ 수동 — 직접 조작 (탭하여 평타만 자동)'));
+    return mode;
+  }
+  function cycleAutoMode() {
+    const cur = AUTO_MODE_CYCLE.includes(S.autoMode) ? S.autoMode : 'off';
+    return setAutoMode(AUTO_MODE_CYCLE[(AUTO_MODE_CYCLE.indexOf(cur) + 1) % AUTO_MODE_CYCLE.length]);
   }
   const STAT_UPGRADE_DEFS = [
     { k: 'atk', ico: '⚔️', name: '공격력', per: '+7', read: (s) => Math.round(s.atk).toLocaleString() },
@@ -9392,8 +9691,8 @@ html, body { touch-action: manipulation; }
     const shGain = shardGain(d.r), dustGain = Math.round(salvageGain(d.r) * (1 + (d.ilv || 10) / 100));
     const curEnh = S.wEnh || 0, enhCost = 5 + curEnh * 4;
     openDetail('장비 상세',
-      `<div class="section-title"><span class="${RARITY[d.r].cls}">[${RARITY[d.r].label}] ${d.name}</span><span style="color:#928d7f;font-size:9px">${d.slot} · iLv.${d.ilv}${isEq ? ' · 장착중' : ''}${d.locked ? ' · 🔒' : ''}</span></div>` +
-      `<div class="info-box" style="margin-bottom:8px">${normalA}${skillA ? `<br>${skillA}` : ''}${setObj ? `<br><span style="color:#fde68a">세트: ${setObj.name} (2: ${setObj.bonus2} / 4: ${setObj.bonus4})</span>` : ''}</div>` +
+      `<div class="section-title"><span class="${RARITY[d.r].cls}">[${RARITY[d.r].label}] ${d.name}</span><span style="color:#928d7f;font-size:9px">${d.slot}${d.slot === '무기' ? ' · ' + dropWeaponClass(d) : ''} · iLv.${d.ilv}${isEq ? ' · 장착중' : ''}${d.locked ? ' · 🔒' : ''}</span></div>` +
+      `<div class="info-box" style="margin-bottom:8px">${normalA}${skillA ? `<br>${skillA}` : ''}${setObj ? `<br><span style="color:#fde68a">세트: ${setObj.name} (2: ${setObj.bonus2} / 4: ${setObj.bonus4})</span>` : ''}${(DROP_GEAR_SLOT && DROP_GEAR_SLOT[d.slot]) ? (() => { const _gt = gearItem(dropGearTreeId(d)); return _gt ? `<br><span style="color:#9fd8ff">장착 외형: ${GEAR_SLOT_ICON[DROP_GEAR_SLOT[d.slot]]} ${GEAR_SLOT_LABEL[DROP_GEAR_SLOT[d.slot]]} · [${gearGrade(_gt.grade).label}] ${_gt.name}</span>` : ''; })() : ''}</div>` +
       `<div class="section-title" style="margin-bottom:3px"><span>현재 장착 장비와 비교</span><span style="font-size:9px;color:#928d7f">${curEq ? curEq.name : '빈 슬롯'}</span></div>` +
       `<div class="passive-box" style="margin-top:0;margin-bottom:8px">` +
         row('±공격력', C.atk, alt.atk) + row('±방어력', C.def, alt.def) + row('±체력', C.maxHp, alt.maxHp) + rowF('±치명타', C.crit, alt.crit, '%') + rowF('±최종 피해', curFinal, altFinal, '×') +
@@ -9414,8 +9713,13 @@ html, body { touch-action: manipulation; }
     $('itemEquipBtn').onclick = () => {
       S.eqDrops = S.eqDrops || { '무기': null, '투구': null, '갑옷': null, '인장': null };
       S.eqDrops[d.slot] = S.eqDrops[d.slot] === d.id ? null : d.id;
+      // v1.0.3.5 (#9901/#9923): 장착한 드랍 장비(투구/갑옷/인장)의 등급·종류를 GEAR_TREE 외형(gearEq)으로 즉시 동기화
+      try { syncGearEqFromDrops(); } catch (_) {}
+      try { heroInvalidateSprite(); } catch (_) {}
       recalcStats(); saveState(); renderTab(); buildSkillBar(); updateHUD();
-      toast(S.eqDrops[d.slot] ? `🛡️ ${d.slot} 장착: ${d.name}` : `${d.slot} 장착 해제`);
+      const _eqNow = !!S.eqDrops[d.slot];
+      const _wCls = (d.slot === '무기' && _eqNow) ? ` · ${dropWeaponClass(d)} 외형` : '';
+      toast(_eqNow ? `🛡️ ${d.slot} 장착: ${d.name}${_wCls}` : `${d.slot} 장착 해제`);
       openDropDetail(id);
     };
     $('itemLockBtn').onclick = () => { d.locked = !d.locked; saveState(); renderTab(); openDropDetail(id); };
@@ -9929,7 +10233,7 @@ html, body { touch-action: manipulation; }
         `<div class="section-title" style="margin-top:10px"><span>👗 스킨 컬렉션</span><span>${SKINS.filter(s => (S.ownS[s.id] || 0) > 0).length}/${SKINS.length}</span></div>` +
         `<div class="igrid">${SKINS.filter(s => !ownedOnly || (S.ownS[s.id] || 0) > 0).map(sk => {
           const lv = S.ownS[sk.id] || 0, eq = S.eqS === sk.id;
-          return tileHtml({ act: 'openskin', id: sk.id, r: sk.r, spr: sk.spr || 'sg17', name: sk.name, badge: lv ? `Lv${lv}` : '🔒', locked: !lv, eq: eq ? 'E' : '' });
+          return tileHtml({ act: 'openskin', id: sk.id, r: sk.r, spr: (sk.spr && /^sg\d+$/.test(sk.spr)) ? sk.spr : null, ico: '👗', name: sk.name, badge: lv ? `Lv${lv}` : '🔒', locked: !lv, eq: eq ? 'E' : '' });   // v1.0.3.5 (#9941): no stray cape fallback icon
         }).join('')}</div>`;
       } else if (gsub === 'enh') {
       const setRows = SETS.map(st => {
@@ -10581,6 +10885,7 @@ html, body { touch-action: manipulation; }
     saveState(); _mqKey = ''; buildSkillBar(); renderTab(); updateHUD();
     closeModal('optModal'); closeModal('confirmModal');
     toast('🔄 새 게임 시작!');
+    try { if (typeof openCharCreateModal === 'function') setTimeout(openCharCreateModal, 80); } catch (_) {}
   }
 
   // ── Test-only panel (default OFF, hidden in normal play) ────────────────────
@@ -10771,6 +11076,7 @@ html, body { touch-action: manipulation; }
     try { if (S.tab === 'stat' && $('growthCharCanvas')) drawGrowthPreview(); } catch (_) {}
     try { if (S.tab === 'dungeon' && $('stagePreviewCanvas')) drawStagePreview(S._stageSelRegion || S.dungeonSel || 1, S._stageSelSub || 1); } catch (_) {}
     try { const cm = $('charModal'); if (cm && cm.classList.contains('show')) drawCharPreviewCanvas(); } catch (_) {}
+    try { const cc = $('charCreateModal'); if (cc && cc.classList.contains('show') && typeof drawCcPreview === 'function') drawCcPreview(); } catch (_) {}
   }
   function updateProfileCard() {
     try {
@@ -10920,7 +11226,7 @@ html, body { touch-action: manipulation; }
       }
     } catch (_) {}
   }
-  const _aab = $('autoAdvBtn'); if (_aab) _aab.onclick = () => toggleAutoAdvance();
+  const _aab = $('autoAdvBtn'); if (_aab) _aab.onclick = () => cycleAutoMode();   // v1.0.3.5 (#9889): 3-way combat auto mode cycle
   function switchTownMode(flag, silent) {
     S.inTown = !!flag;
     manual.left = manual.right = manual.up = manual.down = manual.jumpHeld = manual.jumpPressed = manual.dashPressed = false;
@@ -11007,6 +11313,7 @@ html, body { touch-action: manipulation; }
   window.addEventListener('pointercancel', _endPtr);
 
   window.handleAndroidBack = function () {
+    try { const _ccm = $('charCreateModal'); if (_ccm && _ccm.classList.contains('show')) return true; } catch (_) {} // v1.0.3.5: first-launch creation must be completed
     for (const id of ['profModal', 'rateModal', 'saverModal', 'charModal', 'salonModal', 'optModal', 'confirmModal', 'inputModal', 'previewModal', 'itemModal', 'codexModal', 'cloudModal', 'offlineModal', 'statModal', 'smithModal', 'stashModal', 'jewelModal', 'sageModal']) {
       const el = $(id);
       if (el && el.classList.contains('show')) {
@@ -11058,7 +11365,7 @@ html, body { touch-action: manipulation; }
   S.drawerOpen = false; try { setDrawerOpen(false); } catch (_) {}
   try { updateProfileCard(); } catch (_) {}
   try { if (typeof syncControlLayout === 'function') syncControlLayout(); } catch (_) {}
-  if (!S.charCreated) setTimeout(openCharModal, 180);
+  if (!S.charCreated) setTimeout(() => { try { if (typeof openCharCreateModal === 'function' && openCharCreateModal()) return; } catch (_) {} try { openCharModal(); } catch (_) {} }, 180);
 
   window.__DOT_DEBUG__ = {
     getState: () => S, getStats: () => C, recalc: () => { recalcStats(); return C; },
@@ -11651,6 +11958,169 @@ html, body { touch-action: manipulation; }
     wrap.classList.toggle('auto-on', !!S.autoAdvance); // v1.0.3.1: gently dimmed/compact when 자동 ON — still draggable anytime
     const db = $('dashBtn'); if (db) db.classList.toggle('town', !!S.inTown);
   }
+
+  // ═══════════════════════════════════════════════════════════════════════════
+  //  v1.0.3.5 — ① 실시간 OTA 업데이트 상태 배너 (#9810)
+  //   · window.NativeOTA.getStatus() 를 2초마다 폴링 (v1.0.3 APK 네이티브 브리지)
+  //   · checking(은은) → downloading(골드 점멸 바, % 없음 — 네이티브가 파일 수를 안 줌)
+  //     → applied(「v{latestVersion} 준비 완료!」 + 「지금 재시작」 = location.reload())
+  //     → error(간단 메시지 + 재시도 + ✕ 닫기)
+  //   · up-to-date / cleared / idle / 브라우저(no NativeOTA)에서는 완전히 숨김
+  // ═══════════════════════════════════════════════════════════════════════════
+  const _otaUI = { timer: null, key: '', dismissed: '', last: null };
+  function _otaErrText(msg) {
+    const m = String(msg || '');
+    if (!m) return '업데이트 오류';
+    if (/manifest-unreachable|HTTP \d+|timeout|Unable to resolve host|Failed to connect/i.test(m)) return '네트워크 연결 없음';
+    if (/manifest-invalid|manifest-missing-version|manifest-missing-index/i.test(m)) return '업데이트 정보 오류';
+    if (/manifest-bad-file-entry/i.test(m)) return '업데이트 파일 오류';
+    if (/sha256-mismatch|staged-index-verify/i.test(m)) return '파일 검증 실패';
+    if (/too-large|too large/i.test(m)) return '다운로드 용량 초과';
+    return m.length > 26 ? m.slice(0, 26) + '…' : m;
+  }
+  function _otaBannerModel(s) {
+    if (!s || s.available === false) return null;
+    const st = s.state || 'idle';
+    const latest = String(s.latestVersion || s.appliedVersion || '');
+    if (st === 'checking') return { cls: 'checking', key: 'checking', html: `<span class="ota-dot"></span><span>업데이트 확인 중…</span>` };
+    if (st === 'downloading') return { cls: 'downloading', key: 'dl:' + latest, html: `<span class="ota-dot"></span><span>새 패치${latest ? ' v' + latest : ''} 다운로드 중…</span><span class="ota-shimmer"><i></i></span>` };
+    if (st === 'applied') {
+      // 페이지가 이미 새 번들로 다시 로드된 뒤라면(재시작 완료) 배너를 숨긴다
+      if (latest && typeof BUNDLE_VERSION !== 'undefined' && BUNDLE_VERSION === latest) return null;
+      return { cls: 'applied', key: 'applied:' + latest, html: `<span>✨</span><span>v${latest || '?'} 준비 완료!</span><button class="ota-btn" id="otaRestartBtn" type="button">지금 재시작</button>` };
+    }
+    if (st === 'error') {
+      const k = 'err:' + (s.message || '') + ':' + (s.lastCheck || 0);
+      if (_otaUI.dismissed === k) return null;
+      return { cls: 'error', key: k, html: `<span>⚠</span><span>${_esc(_otaErrText(s.message))}</span><button class="ota-btn ghost" id="otaRetryBtn" type="button">재시도</button><button class="ota-x" id="otaXBtn" type="button" aria-label="닫기">✕</button>` };
+    }
+    return null; // idle / up-to-date / cleared → 숨김
+  }
+  function _renderOtaBanner() {
+    const el = $('otaBanner'); if (!el) return;
+    if (!(typeof otaAvailable === 'function' && otaAvailable())) { if (el.classList.contains('show')) { el.className = 'ota-banner'; el.innerHTML = ''; } _otaUI.key = ''; return; }
+    const s = (typeof otaGetStatus === 'function') ? otaGetStatus() : null;
+    _otaUI.last = s;
+    const m = _otaBannerModel(s);
+    if (!m) { if (el.classList.contains('show')) { el.className = 'ota-banner'; el.innerHTML = ''; } _otaUI.key = ''; return; }
+    if (el.classList.contains('show') && _otaUI.key === m.key) return; // 같은 상태면 DOM 재생성 안 함
+    _otaUI.key = m.key;
+    el.className = 'ota-banner show ' + m.cls;
+    el.innerHTML = m.html;
+    const rb = $('otaRestartBtn'); if (rb) rb.onclick = () => { try { playSfx('tap'); } catch (_) {} try { location.reload(); } catch (_) {} };
+    const rt = $('otaRetryBtn'); if (rt) rt.onclick = () => { try { playSfx('tap'); } catch (_) {} try { otaCheckNow(); } catch (_) {} _otaUI.key = ''; setTimeout(_renderOtaBanner, 120); };
+    const xb = $('otaXBtn'); if (xb) xb.onclick = () => { _otaUI.dismissed = m.key; el.className = 'ota-banner'; el.innerHTML = ''; _otaUI.key = ''; };
+  }
+  function initOtaBanner() {
+    if (_otaUI.timer) return;
+    try { _renderOtaBanner(); } catch (_) {}
+    _otaUI.timer = setInterval(() => { try { _renderOtaBanner(); } catch (_) {} }, 2000);
+  }
+
+  // ═══════════════════════════════════════════════════════════════════════════
+  //  v1.0.3.5 — ② 첫 시작 클린 캐릭터 생성 창 (#9817)
+  //   · 새 세이브(charCreated !== true)일 때만: 큰 SD2 2등신 미리보기 + 닉네임(12자)
+  //     + 남/여 + 기본 외형 4종(천·가죽·경갑·철갑 C등급 시작 복장) → 「⚔️ 모험 시작」
+  //   · 정밀 외형·헤어숍·염색·형상변환은 기존처럼 마을 🪞 외형/미용실에서만
+  // ═══════════════════════════════════════════════════════════════════════════
+  const CC_PRESETS = [
+    { id: 'cloth', ico: '🪶', name: '천 예복', desc: '마력 · 스킬' },
+    { id: 'leather', ico: '🏹', name: '가죽 조끼', desc: '치명 · 기동' },
+    { id: 'light', ico: '⚔️', name: '경갑', desc: '공속 · 균형' },
+    { id: 'plate', ico: '🛡️', name: '철갑', desc: '체력 · 수호' },
+  ];
+  function _ccPresetLine() {
+    try { const it = gearItem((S.gearEq || {}).armor); return it ? it.line : 'cloth'; } catch (_) { return 'cloth'; }
+  }
+  function renderCcPresets() {
+    const box = $('ccPresets'); if (!box) return;
+    const cur = _ccPresetLine();
+    box.innerHTML = CC_PRESETS.map(p => `<button class="cc-preset ${p.id === cur ? 'on' : ''}" data-ccp="${p.id}" type="button"><span class="cc-p-ico">${p.ico}</span><span class="cc-p-meta"><span class="cc-p-name">${p.name}</span><span class="cc-p-desc">${p.desc}</span></span></button>`).join('');
+    box.querySelectorAll('[data-ccp]').forEach(b => b.onclick = () => { try { playSfx('tap'); } catch (_) {} _ccApplyPreset(b.dataset.ccp); });
+  }
+  function _ccApplyPreset(lineId) {
+    const ln = CC_PRESETS.some(p => p.id === lineId) ? lineId : 'cloth';
+    S.gearEq = { helm: `g_${ln}_C`, armor: `g_${ln}_C`, cape: `g_${ln}_C` };
+    try { for (const g of ['m', 'f']) for (const pt of ['helm', 'armor', 'cape']) sd2ModImg(g, ln, 0, pt, 'idle'); } catch (_) {}
+    renderCcPresets();
+    drawCcPreview();
+  }
+  function drawCcPreview() {
+    const pc = $('ccPreview'); if (!pc) return;
+    try {
+      const c = pc.getContext('2d');
+      const w = pc.width, h = pc.height;
+      c.imageSmoothingEnabled = true;
+      c.clearRect(0, 0, w, h);
+      const bg = c.createRadialGradient(w / 2, h * 0.58, 10, w / 2, h * 0.58, w * 0.72);
+      bg.addColorStop(0, 'rgba(92,74,168,0.5)'); bg.addColorStop(0.55, 'rgba(28,30,64,0.35)'); bg.addColorStop(1, 'rgba(0,0,0,0)');
+      c.fillStyle = bg; c.fillRect(0, 0, w, h);
+      c.save(); c.translate(w / 2, h - 34);
+      c.strokeStyle = 'rgba(255,224,138,0.3)'; c.lineWidth = 1.5; c.beginPath(); c.ellipse(0, 0, 64, 15, 0, 0, Math.PI * 2); c.stroke();
+      c.strokeStyle = 'rgba(160,130,255,0.22)'; c.beginPath(); c.ellipse(0, 0, 52, 11, 0, 0, Math.PI * 2); c.stroke();
+      c.restore();
+      c.fillStyle = 'rgba(0,0,0,0.42)'; c.beginPath(); c.ellipse(w / 2, h - 31, 34, 8, 0, 0, Math.PI * 2); c.fill();
+      c.save(); c.translate(w / 2, h - 28); drawModularCharacter(c, 2.35, true, true); c.restore();
+    } catch (_) {}
+  }
+  function _ccSyncUI() {
+    const gm = $('ccMale'), gf = $('ccFemale');
+    if (gm) gm.classList.toggle('on', S.gender !== 'female');
+    if (gf) gf.classList.toggle('on', S.gender === 'female');
+    const nick = $('ccNick'), tag = $('ccNameTag');
+    if (tag) tag.textContent = (((nick && nick.value) || '').trim().slice(0, 12)) || '모험가';
+  }
+  function _ccOnNickInput() {
+    const nick = $('ccNick');
+    if (nick && nick.value.length > 12) nick.value = nick.value.slice(0, 12);
+    _ccSyncUI();
+  }
+  function renderCcModal() {
+    const nick = $('ccNick');
+    if (nick && !nick.value) nick.value = '모험가';
+    try { for (const g of ['m', 'f']) for (const p of CC_PRESETS) for (const pt of ['helm', 'armor', 'cape']) sd2ModImg(g, p.id, 0, pt, 'idle'); } catch (_) {}
+    renderCcPresets();
+    _ccSyncUI();
+    drawCcPreview();
+  }
+  function openCharCreateModal() {
+    if (S.charCreated) return false;
+    if (S.gender !== 'female') S.gender = 'male';
+    const nick = $('ccNick'); if (nick) nick.value = S.nickname || '모험가';
+    renderCcModal();
+    openModal('charCreateModal');
+    return true;
+  }
+  function startCharCreate() {
+    const nick = $('ccNick');
+    let v = ((nick && nick.value) || '').trim().slice(0, 12);
+    if (!v) v = '모험가';
+    S.nickname = v;
+    S.gender = (S.gender === 'female') ? 'female' : 'male';
+    S.charCreated = true;
+    S.showBaseOnly = false;
+    closeModal('charCreateModal');
+    try { recalcStats({ silent: true }); } catch (_) { try { recalcStats(); } catch (__) {} }
+    try { heroInvalidateSprite(); } catch (_) {}
+    try { switchTownMode(true, true); } catch (_) {}
+    try { renderTab(); updateHUD(); updateProfileCard(); } catch (_) {}
+    try { playSfx('fanfareI'); } catch (_) {}
+    saveState();
+    try { toast('⚔️ 모험 시작! ' + v); } catch (_) {}
+    return true;
+  }
+  function bindCharCreate() {
+    const gm = $('ccMale'), gf = $('ccFemale'), nick = $('ccNick'), st = $('ccStartBtn');
+    if (gm) gm.onclick = () => { S.gender = 'male'; try { playSfx('tap'); } catch (_) {} _ccSyncUI(); drawCcPreview(); };
+    if (gf) gf.onclick = () => { S.gender = 'female'; try { playSfx('tap'); } catch (_) {} _ccSyncUI(); drawCcPreview(); };
+    if (nick) {
+      nick.addEventListener('input', _ccOnNickInput);
+      nick.addEventListener('change', _ccOnNickInput);
+      nick.addEventListener('keydown', (ev) => { if (ev && ev.key === 'Enter') { try { ev.preventDefault(); } catch (_) {} startCharCreate(); } });
+    }
+    if (st) st.onclick = () => startCharCreate();
+  }
+
   function _initV2UI() {
     // v1.0.2: salon modal tab/close wiring
     try {
@@ -11689,6 +12159,8 @@ html, body { touch-action: manipulation; }
       }
     } catch (_) {}
     syncControlLayout();
+    try { bindCharCreate(); initOtaBanner(); } catch (_) {}
+    try { syncGearEqFromDrops(); } catch (_) {}   // v1.0.3.5 (#9923): dropped gear → GEAR_TREE外观 sync
 
     // extend the debug hook with v2 APIs (used by jsdom runtime tests & proof renderer)
     try {
@@ -11726,6 +12198,12 @@ html, body { touch-action: manipulation; }
         _bestFilter, _bestFilteredList, _bestThemeNow, getLookOwn: () => S.lookOwn, getLook: () => S.look,
         addText, addBurst, addFlash, addRingFx, spawnVfx, dropLootBeam, spawnOrb, castSkill, S_ref: () => S,
         isLandscape: true, v102: true, v103: true,
+        // v1.0.3.5: OTA status banner + clean character creation hooks
+        openCharCreateModal, startCharCreate, drawCcPreview, renderCcPresets, _ccApplyPreset, CC_PRESETS,
+        updateOtaBannerNow: () => { try { _renderOtaBanner(); } catch (_) {} return _otaUI.last; }, getOtaUI: () => _otaUI, _otaBannerModel,
+        // v1.0.3.5 steering updates: weapon/gear truth · walk · auto modes
+        heroWeaponInfo, dropWeaponClass, dropGearTreeId, syncGearEqFromDrops, SD2_HAND, SD2_WALK_ALIGN, SD2_WEAPON_SCALE, drawSd2HeldWeapon,
+        setAutoMode, cycleAutoMode, triggerManualAttack, advanceWalkCycle, WALK_FRAME_FPS,
       });
     } catch (e) { try { console.error('V2_DEBUG_HOOK_ERR ' + (e && e.stack || e)); } catch (_) {} }
   }
