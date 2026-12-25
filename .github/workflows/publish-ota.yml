@@ -1,0 +1,41 @@
+name: Publish OTA Manifest to Supabase
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - 'ota/ota_manifest.json'
+  workflow_dispatch:
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Upsert ota_manifest into Supabase remote_config
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+          PROJECT_REF: fauvkjzbcdixelcydemc
+        run: |
+          python3 - <<'PY'
+          import json, os, sys, urllib.request
+          token = os.environ.get("SUPABASE_ACCESS_TOKEN", "").strip()
+          if not token:
+              print("ERROR: SUPABASE_ACCESS_TOKEN secret is not set.", file=sys.stderr)
+              sys.exit(1)
+          mf = json.load(open("ota/ota_manifest.json", encoding="utf-8"))
+          sql_json = json.dumps(mf, ensure_ascii=False, separators=(",", ":")).replace("'", "''")
+          sql = f"INSERT INTO public.remote_config (key, value_json) VALUES ('ota_manifest', '{sql_json}'::jsonb) ON CONFLICT (key) DO UPDATE SET value_json = EXCLUDED.value_json, updated_at = now();"
+          req = urllib.request.Request(
+              f"https://api.supabase.com/v1/projects/{os.environ['PROJECT_REF']}/database/query",
+              data=json.dumps({"query": sql}).encode("utf-8"),
+              headers={
+                  "Authorization": f"Bearer {token}",
+                  "Content-Type": "application/json",
+                  "User-Agent": "abyss-shards-ota-ci/1.0"
+              },
+              method="POST"
+          )
+          with urllib.request.urlopen(req, timeout=30) as resp:
+              print("Supabase status:", resp.status, resp.read().decode("utf-8")[:200])
+          PY
