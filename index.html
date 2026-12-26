@@ -6682,6 +6682,7 @@ html, body { touch-action: manipulation; }
     hero.dash = 0; hero.dashCd = 0; hero.dashCh = (typeof C !== 'undefined' && C && C.dashChargesMax) || 3; hero.dashRechT = 0; hero.dropT = 0; hero.jumpBufT = 0; hero.manualT = 0; hero.faceSign = 1; hero.facing = 0; hero.swing = 0; hero.lunge = 0;
     hero.landT = 0; hero.jumpT = 0; hero.spinT = 0; hero.stepDustT = 0; hero.walkAnim = 0; hero.hurt = 0; hero.onGround = true; hero.jumps = 0; hero.wasGround = true; hero.dashTrailT = 0;
     hero.moveX = 0; hero.moveZ = 0; hero.dashVx = 0; hero.dashVz = 0; hero.forceAtk = false;
+    hero.sig = null; hero.sigPrev = null; hero.atkVar = 0;   // v1.0.9: 스테이지/던전 전환 시 진행 중이던 공격 모션 타임라인 취소
     camX = 0;
     manual.left = manual.right = manual.up = manual.down = manual.jumpHeld = manual.jumpPressed = manual.dashPressed = false;
     if (typeof joy !== 'undefined' && joy) { joy.active = false; joy.x = 0; joy.y = 0; joy.mag = 0; }
