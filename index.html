@@ -1687,6 +1687,86 @@ html, body { touch-action: manipulation; }
     '지팡이': { spd: 0.90, dmg: 1.12, hits: 1, knock: 10, sfx: 'magic', style: 'burst', aoeR: 58 },
   };
 
+  // ── v1.0.9: 7무기 × 3 고유 공격 모션 (모션별 전진/후퇴 이동 · 타수 · 판정 형태 · 1회성 VFX 1:1 바인딩) ──────────
+  //   · shape: 'cone'(부채꼴) · 'line'(직선 관통/돌진) · 'circle'(전방 원형 AoE) · 'sky'(전방 상공 낙하 AoE) · 'self'(360° 회전)
+  //   · proj: 발사체 { n, speed, pierce, aoeR, sz, style:'arrow'|'magic' }
+  //   · move: { dx: 전진(+)/후퇴(-) 거리(px), t: 이동이 끝나는 시점 비율(0..1) }
+  //   · hits[].mult = C.atk 에 대한 배수 (모션 총합 ≈ WEAPON_COMBAT[cls].dmg × hits → 기본 DPS 균형 유지)
+  const SIG_MOTIONS = {
+    '단검/쌍검': [
+      { id: 'dagger_alt', name: '좌우 연타', dur: 0.24, move: { dx: 10, t: 0.5 }, startVfx: 'daggerWind',
+        hits: [ { t: 0.06, mult: 0.40, shape: 'cone', reach: 54, arc: 1.05, knock: 6, vfx: 'slashL' },
+                { t: 0.13, mult: 0.40, shape: 'cone', reach: 54, arc: 1.05, knock: 6, vfx: 'slashR' } ] },
+      { id: 'dagger_x', name: 'X자 교차', dur: 0.28, move: { dx: 16, t: 0.45 },
+        hits: [ { t: 0.10, mult: 0.36, shape: 'cone', reach: 56, arc: 1.15, knock: 6, vfx: 'xcross' },
+                { t: 0.17, mult: 0.44, shape: 'cone', reach: 60, arc: 1.25, knock: 12, vfx: 'xcross2', critBonus: 15 } ] },
+      { id: 'dagger_lunge', name: '전진 찌르기', dur: 0.26, move: { dx: 46, t: 0.5 }, startVfx: 'daggerWind',
+        hits: [ { t: 0.09, mult: 0.36, shape: 'line', len: 78, width: 15, knock: 8, maxHits: 3, vfx: 'thrust' },
+                { t: 0.15, mult: 0.44, shape: 'line', len: 88, width: 17, knock: 14, maxHits: 3, vfx: 'thrust2' } ] },
+    ],
+    '한손검': [
+      { id: 'sword_step', name: '전진 가로 베기', dur: 0.26, move: { dx: 22, t: 0.5 },
+        hits: [ { t: 0.11, mult: 1.00, shape: 'cone', reach: 60, arc: 1.15, knock: 10, vfx: 'slashWide' } ] },
+      { id: 'sword_rise', name: '올려 베기', dur: 0.26, move: { dx: 12, t: 0.45 },
+        hits: [ { t: 0.09, mult: 0.46, shape: 'cone', reach: 58, arc: 0.95, knock: 6, vfx: 'slashUp' },
+                { t: 0.15, mult: 0.54, shape: 'cone', reach: 60, arc: 0.95, knock: 16, vfx: 'slashUp2' } ] },
+      { id: 'sword_bash', name: '방패 밀치기 · 찌르기', dur: 0.28, move: { dx: 26, t: 0.45 },
+        hits: [ { t: 0.10, mult: 0.55, shape: 'cone', reach: 52, arc: 0.9, knock: 34, vfx: 'bash' },
+                { t: 0.17, mult: 0.50, shape: 'line', len: 74, width: 14, knock: 10, maxHits: 2, vfx: 'thrust' } ] },
+    ],
+    '대검': [
+      { id: 'great_sweep', name: '넓은 횡 베기', dur: 0.36, move: { dx: 16, t: 0.5 },
+        hits: [ { t: 0.15, mult: 1.25, shape: 'cone', reach: 86, arc: 2.05, knock: 30, vfx: 'sweepWide' } ] },
+      { id: 'great_leap', name: '점프 내려찍기', dur: 0.40, move: { dx: 40, t: 0.55 },
+        hits: [ { t: 0.22, mult: 1.30, shape: 'circle', off: 36, r: 54, knock: 26, vfx: 'slamDown' } ] },
+      { id: 'great_rake', name: '바닥 긁어 올려치기', dur: 0.36, move: { dx: 14, t: 0.5 },
+        hits: [ { t: 0.12, mult: 0.55, shape: 'line', len: 84, width: 20, knock: 10, maxHits: 4, vfx: 'rake' },
+                { t: 0.20, mult: 0.70, shape: 'cone', reach: 82, arc: 1.05, knock: 24, vfx: 'riseUp' } ] },
+    ],
+    '도끼': [
+      { id: 'axe_chop', name: '수직 찍어내리기', dur: 0.32, move: { dx: 14, t: 0.5 },
+        hits: [ { t: 0.14, mult: 1.18, shape: 'cone', reach: 70, arc: 0.72, knock: 20, vfx: 'chopDown' } ] },
+      { id: 'axe_diag', name: '대각선 쪼개기', dur: 0.32, move: { dx: 20, t: 0.5 },
+        hits: [ { t: 0.14, mult: 1.18, shape: 'cone', reach: 72, arc: 1.25, knock: 18, vfx: 'chopDiag' } ] },
+      { id: 'axe_spin', name: '몸통 회전 강타', dur: 0.38, move: { dx: 18, t: 0.5 },
+        hits: [ { t: 0.16, mult: 0.60, shape: 'self', r: 68, knock: 14, vfx: 'spinHit' },
+                { t: 0.24, mult: 0.58, shape: 'self', r: 74, knock: 26, vfx: 'spinHit2' } ] },
+    ],
+    '창': [
+      { id: 'spear_lance', name: '장거리 직선 찌르기', dur: 0.28, move: { dx: 18, t: 0.45 },
+        hits: [ { t: 0.11, mult: 1.05, shape: 'line', len: 168, width: 13, knock: 14, maxHits: 6, vfx: 'thrustLong' } ] },
+      { id: 'spear_flurry', name: '고속 다단 찌르기', dur: 0.34, move: { dx: 10, t: 0.5 },
+        hits: [ { t: 0.06, mult: 0.24, shape: 'line', len: 150, width: 12, knock: 5, maxHits: 4, vfx: 'thrustFast' },
+                { t: 0.12, mult: 0.24, shape: 'line', len: 150, width: 12, knock: 5, maxHits: 4, vfx: 'thrustFast' },
+                { t: 0.18, mult: 0.24, shape: 'line', len: 150, width: 12, knock: 5, maxHits: 4, vfx: 'thrustFast' },
+                { t: 0.24, mult: 0.24, shape: 'line', len: 156, width: 13, knock: 12, maxHits: 4, vfx: 'thrustFast' } ] },
+      { id: 'spear_sweep', name: '긴 자루 휩쓸기', dur: 0.34, move: { dx: 8, t: 0.5 },
+        hits: [ { t: 0.12, mult: 0.50, shape: 'cone', reach: 130, arc: 1.55, knock: 12, maxHits: 8, vfx: 'sweepLong' },
+                { t: 0.19, mult: 0.55, shape: 'cone', reach: 134, arc: 1.55, knock: 24, maxHits: 8, vfx: 'sweepLong2' } ] },
+    ],
+    '활': [
+      { id: 'bow_quick', name: '단발 속사', dur: 0.22, startVfx: 'bowDraw',
+        hits: [ { t: 0.08, mult: 0.95, proj: { n: 1, speed: 640, pierce: 3, style: 'arrow' }, vfx: 'arrowShot' } ] },
+      { id: 'bow_backstep', name: '뒤로 뛰며 연사', dur: 0.34, move: { dx: -38, t: 0.5 }, startVfx: 'bowDraw',
+        hits: [ { t: 0.06, mult: 0.36, proj: { n: 1, speed: 540, pierce: 2, style: 'arrow' }, vfx: 'arrowVolley' },
+                { t: 0.14, mult: 0.36, proj: { n: 1, speed: 540, pierce: 2, style: 'arrow' }, vfx: 'arrowVolley' },
+                { t: 0.22, mult: 0.36, proj: { n: 1, speed: 540, pierce: 2, style: 'arrow' }, vfx: 'arrowVolley' } ] },
+      { id: 'bow_pierce', name: '힘껏 당겨 관통 사격', dur: 0.36, startVfx: 'bowCharge',
+        hits: [ { t: 0.16, mult: 1.35, proj: { n: 1, speed: 780, pierce: 12, sz: 15, style: 'arrow' }, vfx: 'arrowPierce' } ] },
+    ],
+    '지팡이': [
+      { id: 'staff_bolt', name: '전방 마탄 시전', dur: 0.28, startVfx: 'staffCharge',
+        hits: [ { t: 0.12, mult: 1.12, proj: { n: 1, speed: 430, pierce: 1, aoeR: 44, style: 'magic' }, vfx: 'magicBolt' } ] },
+      { id: 'staff_circle', name: '마법진 전개', dur: 0.42, startVfx: 'runeOpen',
+        hits: [ { t: 0.18, mult: 0.40, shape: 'circle', off: 84, r: 70, knock: 6, vfx: 'runeBurst' },
+                { t: 0.26, mult: 0.40, shape: 'circle', off: 84, r: 70, knock: 6, vfx: 'runeBurst' },
+                { t: 0.34, mult: 0.40, shape: 'circle', off: 84, r: 70, knock: 8, vfx: 'runeBurst' } ] },
+      { id: 'staff_sky', name: '높이 들어 상공 영창', dur: 0.44, startVfx: 'staffRaise',
+        hits: [ { t: 0.22, mult: 0.56, shape: 'sky', off: 70, r: 58, knock: 8, vfx: 'skyFall' },
+                { t: 0.32, mult: 0.60, shape: 'sky', off: 70, r: 64, knock: 18, vfx: 'skyFall2' } ] },
+    ],
+  };
+
   // ── 8-region Fantasy Campaign: distinct biome palettes, monster rosters & unique region bosses ──
   const BIOMES = [
     { name: '달빛 숲', ground: '#14231d', tile: '#1a2d25', edge: '#0d1713', decor: '#274436', torch: '#38bdf8' },
@@ -2423,6 +2503,9 @@ html, body { touch-action: manipulation; }
   // v1.0.3.6: 7무기 타입별 드랍 아이콘 + SD2 리마스터 동료 초상화(idle 프레임)
   for (const _wk of ['sword', 'great', 'axe', 'spear', 'bow', 'staff', 'daggers']) SPRITE_PATHS['wic_' + _wk] = `v2/icons/wic_${_wk}.png`;
   for (const _wid of HIGH_GRADE_WICONS) SPRITE_PATHS['wic_' + _wid] = `v2/icons/wic_${_wid}.png`;
+  // v1.0.9: 드랍 장비 아이콘 전면 교체 — 계열(천·가죽·경갑·철갑)×등급(C~G)×부위(투구·갑옷·망토) 실제 레이어 썸네일 + 무기 클래스×등급 틴트
+  for (const _vl of ['cloth', 'leather', 'light', 'plate']) for (let _vgi = 0; _vgi < 8; _vgi++) for (const _vsl of ['helm', 'armor', 'cape']) SPRITE_PATHS[`gic_${_vl}_${_vgi}_${_vsl}`] = `v2/icons/gic_${_vl}_${_vgi}_${_vsl}.png`;
+  for (const _vf of ['sword', 'great', 'axe', 'spear', 'bow', 'staff', 'daggers']) for (let _vgi = 0; _vgi < 8; _vgi++) SPRITE_PATHS[`wicg_${_vf}_${_vgi}`] = `v2/icons/wicg_${_vf}_${_vgi}.png`;
   for (const _aid of ['al1', 'al2', 'al4', 'al5']) SPRITE_PATHS['asd_' + _aid] = `v2/ally/sd2/${_aid}_0.png`;
   // v1.0.7: 도감 몬스터/정예 아이콘 = 활성 SD2 몬스터 idle 프레임 (구형 v2/mon 제거)
   for (const k of Object.keys(MON_KINDS)) {
@@ -2629,7 +2712,22 @@ html, body { touch-action: manipulation; }
       helm: { cloth: 'v2/hero/sd2_l4f/m_dagger_helm_cloth.png', leather: 'v2/hero/sd2_l4f/m_dagger_helm_leather.png', light: 'v2/hero/sd2_l4f/m_dagger_helm_light.png', plate: 'v2/hero/sd2_l4f/m_dagger_helm_plate.png' },
       armor: { cloth: 'v2/hero/sd2_l4f/m_dagger_armor_cloth.png', leather: 'v2/hero/sd2_l4f/m_dagger_armor_leather.png', light: 'v2/hero/sd2_l4f/m_dagger_armor_light.png', plate: 'v2/hero/sd2_l4f/m_dagger_armor_plate.png' },
       cape: { cloth: 'v2/hero/sd2_l4f/m_dagger_cape_cloth.png', leather: 'v2/hero/sd2_l4f/m_dagger_cape_leather.png', light: 'v2/hero/sd2_l4f/m_dagger_cape_light.png', plate: 'v2/hero/sd2_l4f/m_dagger_cape_plate.png' } },
+    // v1.0.9: 여캐 쌍단검 — 무기 없는 여캐 만니킨 + 모션별 헤어/표정 + 장비 12레이어 + 등급 티어 무기 레이어(C/E/I/T)
+    f_dagger: { Wc: 308, Hc: 261, base: 'v2/hero/sd2_l4f/f_dagger_base.png',
+      helm: { cloth: 'v2/hero/sd2_l4f/f_dagger_helm_cloth.png', leather: 'v2/hero/sd2_l4f/f_dagger_helm_leather.png', light: 'v2/hero/sd2_l4f/f_dagger_helm_light.png', plate: 'v2/hero/sd2_l4f/f_dagger_helm_plate.png' },
+      armor: { cloth: 'v2/hero/sd2_l4f/f_dagger_armor_cloth.png', leather: 'v2/hero/sd2_l4f/f_dagger_armor_leather.png', light: 'v2/hero/sd2_l4f/f_dagger_armor_light.png', plate: 'v2/hero/sd2_l4f/f_dagger_armor_plate.png' },
+      cape: { cloth: 'v2/hero/sd2_l4f/f_dagger_cape_cloth.png', leather: 'v2/hero/sd2_l4f/f_dagger_cape_leather.png', light: 'v2/hero/sd2_l4f/f_dagger_cape_light.png', plate: 'v2/hero/sd2_l4f/f_dagger_cape_plate.png' } },
   };
+  // ── v1.0.9: 대기/걷기(poke) vivid 장비 레이어 — 공격 l4f 와 같은 팔레트의 idle/walkpose/hit 레이어 ────────────
+  //   · sd2_mod(m_{line}_{tier}_{part}_{pose}) 는 저채도·등급틴트 팔레트 → l4f(고채도) 공격과 색감 불일치였다.
+  //   · v2/hero/sd2_vivid/{g}_{line}_{part}_{pose}.png = sd2_base_4pose 에서 같은 l4f 계열 색으로 직접 그린 4포즈 레이어(202×226 / 여캐 211×220)
+  //   · sd2GearLayerImg 가 vivid 레이어를 우선 사용(틴트 없음 = l4f 와 동일 색)하고 없으면 기존 sd2_mod 로 폴백
+  const SD2_VIVID_POSES = ['idle', 'walkpose', 'atkpose', 'hit'];
+  const SD2_VIVID_LINES = ['cloth', 'leather', 'light', 'plate'];
+  const SD2_VIVID_PARTS = ['helm', 'armor', 'cape'];
+  function sd2VividKey(g, line, part, pose) { return 'sd2v_' + g + '_' + line + '_' + part + '_' + pose; }
+  function sd2VividPath(g, line, part, pose) { return `v2/hero/sd2_vivid/${g}_${line}_${part}_${pose}.png`; }
+  function sd2VividLoad(g, line, part, pose) { const k = sd2VividKey(g, line, part, pose); if (ART_IMG[k]) return ART_IMG[k]; return artLoad(k, sd2VividPath(g, line, part, pose)); }
   const SD2_L4F_FAMILY = { '단검/쌍검': 'dagger', '한손검': 'sword', '대검': 'great', '도끼': 'axe', '창': 'spear', '활': 'bow', '지팡이': 'staff' };
   function sd2L4fPath(key, part, lineKey) { const st = SD2_L4F[key]; if (!st) return ''; if (part === 'base') return st.base || ''; return (st[part] && st[part][lineKey]) || ''; }
   function sd2L4fKey(key, part, lineKey) { return 'l4f_' + key + '_' + (part === 'base' ? 'base' : (part + '_' + lineKey)); }
@@ -2646,7 +2744,7 @@ html, body { touch-action: manipulation; }
   function sd2ManKey(kind, style, pose) { return kind === 'man' ? ('man_m_' + pose) : ('man_' + kind + '_' + style + '_' + pose); }
   function sd2ManPath(kind, style, pose) { return kind === 'man' ? `v2/hero/sd2_man/m_man_${pose}.png` : `v2/hero/sd2_man/m_${kind}_${style}_${pose}.png`; }
   function sd2ManLoad(kind, style, pose) { const k = sd2ManKey(kind, style, pose); if (ART_IMG[k]) return ART_IMG[k]; return artLoad(k, sd2ManPath(kind, style, pose)); }
-  const BUNDLE_VERSION = '1.0.8'; // v1.0.8 OTA web bundle (부위별 4f 분리 레이어·동료 1.0×/공격 모션·장비 잠금/비교·보스 첫 클리어 팝업·5~8챕터 최종 보스 고유 패턴) (240스테이지 8×10·1~4챕터 최종 보스 고유 패턴·여캐/확장 통합 4프레임 모션·상세 스탯 가림 해소·OTA 업데이트 모달·데드 에셋 2차 정리)
+  const BUNDLE_VERSION = '1.0.9'; // v1.0.9 OTA web bundle (여캐 쌍단검 만니킨+레이어드 4f 완성 · 대기/걷기 vivid 팔레트 통일 · 초상화=idle 합성 · 7무기×3모션 판정/VFX · 얼굴 입선/헤어 잔픽셀 · 장비 Lv 정수/아이콘 전면 교체)
   // Remote live-rate multipliers (overwritten by Supabase remote_config 'live_rates'; default 1× = offline-safe)
   const REMOTE_LIVE = { dropMult: 1, goldMult: 1, expMult: 1, eventLabel: '' };
 
@@ -3031,11 +3129,16 @@ html, body { touch-action: manipulation; }
     for (const _lk of Object.keys(SD2_L4F)) { const _st = SD2_L4F[_lk]; sd2L4fLoad(_lk, 'base'); for (const _pt of ['helm', 'armor', 'cape']) for (const _g2 of Object.keys(_st[_pt] || {})) sd2L4fLoad(_lk, _pt, _g2); }
     // v1.0.8 (#12264): 히어로 만니킨 몸 + 모션별 헤어/표정 레이어 + 공격 l4f 만니킨/헤어/표정 시트 선로드
     for (const _mp of SD2_MAN_POSES) { sd2ManLoad('man', null, _mp); for (const _hs of SD2_MAN_HAIRS) sd2ManLoad('hair', _hs, _mp); for (const _fs of SD2_MAN_FACES) sd2ManLoad('face', _fs, _mp); }
-    artLoad('l4fman_base_m_dagger', 'v2/hero/sd2_l4f/m_dagger_man.png');
-    for (const _hs2 of SD2_L4F_HAIRS) artLoad('l4fman_hair_m_dagger_' + _hs2, `v2/hero/sd2_l4f/m_dagger_hair_${_hs2}.png`);
-    for (const _fs2 of SD2_L4F_FACES) artLoad('l4fman_face_m_dagger_' + _fs2, `v2/hero/sd2_l4f/m_dagger_face_${_fs2}.png`);
-    // v1.0.8 (#12363): 무기 분리 레이어 — 무기 없는 만니킨 위에 등급 티어별(C/E/I/T) 단검 4프레임 레이어를 얹는다
-    for (const _wt of ['c', 'e', 'i', 't']) artLoad('l4fman_weapon_m_dagger_' + _wt, `v2/hero/sd2_l4f/m_dagger_weapon_${_wt}.png`);
+    // v1.0.9: 남/여 쌍단검 공격 l4f 만니킨·헤어·표정·무기 티어 레이어 선로드 (f_dagger = 여캐 완전 세트)
+    for (const _lk2 of ['m_dagger', 'f_dagger']) {
+      artLoad('l4fman_base_' + _lk2, `v2/hero/sd2_l4f/${_lk2}_man.png`);
+      for (const _hs2 of SD2_L4F_HAIRS) artLoad('l4fman_hair_' + _lk2 + '_' + _hs2, `v2/hero/sd2_l4f/${_lk2}_hair_${_hs2}.png`);
+      for (const _fs2 of SD2_L4F_FACES) artLoad('l4fman_face_' + _lk2 + '_' + _fs2, `v2/hero/sd2_l4f/${_lk2}_face_${_fs2}.png`);
+      // v1.0.8 (#12363): 무기 분리 레이어 — 무기 없는 만니킨 위에 등급 티어별(C/E/I/T) 단검 4프레임 레이어를 얹는다
+      for (const _wt of ['c', 'e', 'i', 't']) artLoad('l4fman_weapon_' + _lk2 + '_' + _wt, `v2/hero/sd2_l4f/${_lk2}_weapon_${_wt}.png`);
+    }
+    // v1.0.9: 대기/걷기 vivid 장비 레이어 — 기본 장비(천 C) 세트만 선로드, 나머지 계열은 장착 시 지연 로드
+    for (const _vg of ['m', 'f']) for (const _vp of SD2_VIVID_POSES) for (const _vt of SD2_VIVID_PARTS) sd2VividLoad(_vg, 'cloth', _vt, _vp);
     for (const tid of Object.keys(TOWN_ART)) artLoad('town_' + tid, townArtPath(tid));
   })();
   // v1.0.6 PERF: 몬스터 SD2 시트 지연 로더 — 스테이지/등장 몬스터만 필요할 때 로드
@@ -3448,6 +3551,8 @@ html, body { touch-action: manipulation; }
         if (typeof merged.autoPotion !== 'boolean') merged.autoPotion = true;
         if (!Array.isArray(merged.drops)) merged.drops = [];
         if (merged.drops.length > DROP_BAG_MAX) merged.drops = merged.drops.slice(0, DROP_BAG_MAX);
+        // v1.0.9: 기존 세이브에 쌓인 소수점 iLv(예: 152.222222222223) → 정수로 정리 (타일 숫자 폭주 수정 후속)
+        for (const _dl of [merged.drops, merged.stash || []]) { if (Array.isArray(_dl)) for (const _di of _dl) { if (_di && typeof _di === 'object' && _di.ilv != null) _di.ilv = Math.max(1, Math.round(Number(_di.ilv) || 10)); } }
         // v1.0.3.6 (#10128): 처치 목표 곡선 상향 (100 + (stage-1)*20, cap 300) — 기존 세이브도 새 목표로 즉시 정리
         if (!merged.bossMode && (merged.dungeonMode || 'normal') === 'normal') {
           const _qm = stageQuotaFor(merged.stage || 1, merged.stageSub || 1);
@@ -4048,7 +4153,7 @@ html, body { touch-action: manipulation; }
     }
     const slots = ['무기', '투구', '갑옷', '인장'];
     const slotName = opts.slot || slots[(Math.random() * slots.length) | 0];
-    const ilv = opts.ilv || (isNM() ? (40 + S.nmTier * 10) : (10 + 10 * ((Math.max(1, S.stage || 1) - 1) + (stageSubNow() - 1) / Math.max(1, STAGES_PER_REGION - 1))));
+    const ilv = Math.max(1, Math.round(opts.ilv || (isNM() ? (40 + S.nmTier * 10) : (10 + 10 * ((Math.max(1, S.stage || 1) - 1) + (stageSubNow() - 1) / Math.max(1, STAGES_PER_REGION - 1))))));   // v1.0.9: 항상 정수 Lv
     const tierScale = 1 + (ilv - 10) * 0.028;
     const cnt = RAR_AFFIX_CNT[finalRar] || 1;
     const pool = [...AFFIX_POOL].sort(() => Math.random() - 0.5).slice(0, Math.min(cnt, AFFIX_POOL.length));
@@ -4363,6 +4468,173 @@ html, body { touch-action: manipulation; }
   }
   function addRingFx(x, y, r, col, life = 0.35) { pushFx({ type: 'ring', x, y, r, col, life, maxLife: life }); pushFx({ type: 'pool', x, y, r: r * 0.95, col, life: life + 0.15, maxLife: life + 0.15 }); }
   function addFlash(x, y, r, col = '#ffffff', life = 0.09) { pushFx({ type: 'flash', x, y, r, col, life, maxLife: life }); }
+
+  // ══ v1.0.9: 7무기 × 3 고유 공격 모션 엔진 (타수·판정 형태·전진/후퇴·1회성 VFX 1:1 바인딩) ═══════════════════════════════
+  let _lastSigInfo = null;   // diagnostics: { cls, id, name, move, hits, log:[{t,shape,vfx,n}], moved, completed }
+  function nextSigMotionIdx(cls, prevId) {
+    const arr = (typeof SIG_MOTIONS !== 'undefined' && SIG_MOTIONS[cls]) || null;
+    if (!arr || !arr.length) return 0;
+    let i = (Math.random() * arr.length) | 0;
+    if (arr.length > 1 && arr[i].id === prevId) i = (i + 1 + ((Math.random() * (arr.length - 1)) | 0)) % arr.length;   // 직전과 다른 모션
+    return i;
+  }
+  function _sigArc(x, y, r, dir, a0, a1, col, life, w) {
+    const A0 = dir > 0 ? a0 : Math.PI - a1, A1 = dir > 0 ? a1 : Math.PI - a0;
+    pushFx({ type: 'arc', x, y, r, a0: A0, a1: A1, col, life, maxLife: life, w: w || 10 });
+  }
+  // 모션 히트박스 판정 — 히트박스에 들어온 적 목록 반환 (shape 별 형태)
+  function _sigHitBox(hit) {
+    const out = [];
+    const fa = hero.facing || 0, fx = Math.cos(fa), fz = Math.sin(fa);
+    for (const e of enemies) {
+      if (!e || e.dead) continue;
+      const ex = e.x - hero.x, ez = ((e.z != null ? e.z : beltZof(e.y)) - hero.z) * BELT.DEPTH_W;
+      const er = e.r || 12;
+      const fwd = ex * fx + ez * fz, lat = -ex * fz + ez * fx;
+      const dist = Math.hypot(ex, ez);
+      let ok = false;
+      if (hit.shape === 'cone') {
+        let da = Math.atan2(ez, ex) - fa;
+        while (da > Math.PI) da -= Math.PI * 2;
+        while (da < -Math.PI) da += Math.PI * 2;
+        const angOk = Math.abs(da) <= (hit.arc || 1.0) + Math.atan2(er * 0.5, Math.max(12, dist));
+        const depthOk = Math.abs(ex) <= hit.reach * 0.6 + er && Math.abs(ez) <= hit.reach + er + 10;   // 벨트 스크롤: 옆 레인 인접 적도 포함
+        ok = dist <= hit.reach + er + 10 && (angOk || depthOk);
+      } else if (hit.shape === 'line') {
+        ok = fwd >= -8 && fwd <= (hit.len || 80) + er && Math.abs(lat) <= (hit.width || 14) + er * 0.8;
+      } else if (hit.shape === 'circle' || hit.shape === 'sky') {
+        const cx = fx * (hit.off || 0), cz = fz * (hit.off || 0);
+        ok = Math.hypot(ex - cx, ez - cz) <= (hit.r || 40) + er;
+      } else if (hit.shape === 'self') {
+        ok = dist <= (hit.r || 50) + er;
+      }
+      if (ok) out.push({ e, fwd: hit.shape === 'line' ? fwd : dist });
+    }
+    out.sort((a, b) => a.fwd - b.fwd);
+    const maxH = hit.maxHits || 12;
+    return out.slice(0, maxH).map(o => o.e);
+  }
+  function _sigSpawnProj(hit, atkBuffMult) {
+    const pr = hit.proj || {};
+    const isBow = pr.style === 'arrow';
+    const tgt = (hero.sig && hero.sig.tgt && !hero.sig.tgt.dead) ? hero.sig.tgt : nearestEnemy();
+    const fa = hero.facing || 0;
+    const aimAng = tgt ? Math.atan2((tgt.y - (isBow ? 24 : (tgt.r || 10) * 0.7)) - (hero.y - 34), tgt.x - hero.x) : (hero.facing === 0 ? 0 : Math.PI);
+    const n = Math.max(1, Math.min(9, pr.n || 1));
+    const sp = pr.speed || (isBow ? 460 : 340);
+    const scol = (C && C.w && C.w.glow) || '#38bdf8';
+    for (let i = 0; i < n; i++) {
+      const ang = aimAng + (n > 1 ? (i - (n - 1) / 2) * (pr.spread || 0.16) : 0);
+      projectiles.push({
+        x: hero.x + Math.cos(ang) * 18, y: hero.y - 34 + Math.sin(ang) * 10,
+        vx: Math.cos(ang) * sp, vy: Math.sin(ang) * sp, ang,
+        col: scol, sz: pr.sz || (isBow ? 11 : 12),
+        dmg: C.atk * atkBuffMult * hit.mult,
+        pierce: pr.pierce || 1, aoeR: pr.aoeR || 0,
+        life: pr.life || (isBow ? 1.0 : 0.90), hitSet: new Set(), style: isBow ? 'arrow' : 'magic', isSkill: false,
+        impact: isBow ? 'slash' : 'fire',
+      });
+    }
+    return n;
+  }
+  function _sigApplyHit(hit, atkBuffMult) {
+    if (hit.proj) { return _sigSpawnProj(hit, atkBuffMult); }
+    const dmgBase = C.atk * atkBuffMult;
+    const list = _sigHitBox(hit);
+    let n = 0;
+    for (const e of list) {
+      damageEnemy(e, dmgBase * hit.mult, false, hit.knock != null ? hit.knock : 10, 0, hit.critBonus ? { critBonus: hit.critBonus } : {});
+      n++;
+    }
+    return n;
+  }
+  // 모션별 1회성 VFX (캐스트/임팩트 중심 1회) — hit. vfx 또는 startVfx
+  function _sigVfx(kind, hit, nHit) {
+    if (!kind) return;
+    const dir = (Math.cos(hero.facing || 0) >= 0) ? 1 : -1;
+    const col = (C && C.w && C.w.glow) || '#38bdf8';
+    const hx = hero.x, hy = hero.y - 28, fy = hero.y - 6;
+    const off = (hit && hit.off) || 0;
+    const cx = hx + dir * off, cy = hero.y - 10;
+    switch (kind) {
+      case 'daggerWind': _sigArc(hx, hy + 6, 44, dir, -0.95, 0.15, '#fbcfe8', 0.12, 8); break;
+      case 'slashL': _sigArc(hx, hy + 6, 52, dir, -1.05, 0.55, '#f9a8d4', 0.16, 12); addFlash(hx + dir * 30, hy, 16, '#fbcfe8', 0.06); break;
+      case 'slashR': _sigArc(hx, hy + 8, 52, dir, -0.55, 1.05, '#f9a8d4', 0.16, 12); addFlash(hx + dir * 30, hy + 4, 16, '#fbcfe8', 0.06); break;
+      case 'xcross': _sigArc(hx, hy + 6, 56, dir, -1.1, 0.85, '#f0abfc', 0.18, 12); _sigArc(hx, hy + 6, 56, dir, -0.85, 1.1, '#f0abfc', 0.18, 12); break;
+      case 'xcross2': _sigArc(hx, hy + 6, 62, dir, -1.15, 0.9, '#f5d0fe', 0.2, 14); _sigArc(hx, hy + 6, 62, dir, -0.9, 1.15, '#f5d0fe', 0.2, 14); addFlash(hx + dir * 34, hy + 4, 26, '#f5d0fe', 0.08); if (nHit > 0) addEmbers(hx + dir * 34, hy + 4, '#f0abfc', 6); break;
+      case 'thrust': pushFx({ type: 'beam', x1: hx + dir * 12, y1: hy + 2, x2: hx + dir * 78, y2: hy + 2, col: '#a5f3fc', life: 0.12, maxLife: 0.12 }); addFlash(hx + dir * 78, hy + 2, 14, '#cffafe', 0.06); break;
+      case 'thrust2': pushFx({ type: 'beam', x1: hx + dir * 12, y1: hy + 2, x2: hx + dir * 92, y2: hy + 2, col: '#67e8f9', life: 0.14, maxLife: 0.14 }); addFlash(hx + dir * 90, hy + 2, 20, '#cffafe', 0.07); break;
+      case 'slashWide': _sigArc(hx, hy + 6, 62, dir, -1.15, 0.95, col, 0.18, 15); addFlash(hx + dir * 34, hy, 18, '#ffffff', 0.06); break;
+      case 'slashUp': _sigArc(hx, hy + 16, 56, dir, -1.25, 0.2, col, 0.16, 12); break;
+      case 'slashUp2': _sigArc(hx, hy + 16, 64, dir, -1.4, 0.35, col, 0.18, 15); addFlash(hx + dir * 30, hy - 8, 20, '#ffffff', 0.07); break;
+      case 'bash': addRingFx(hx + dir * 30, hero.y - 12, 30, '#e2e8f0', 0.2); addFlash(hx + dir * 30, hy, 22, '#ffffff', 0.08); addEmbers(hx + dir * 30, hy, col, 5); if (typeof addDust === 'function') addDust(hx + dir * 26, hero.y, 4, '#cbd5e1'); break;
+      case 'sweepWide': _sigArc(hx, hy + 8, 86, dir, -2.0, 1.8, col, 0.24, 22); addRingFx(hx + dir * 44, hero.y - 14, 50, col, 0.22); addFlash(hx + dir * 50, hy, 28, '#ffffff', 0.08); if (typeof addDust === 'function') addDust(hx + dir * 50, hero.y, 6, '#d6b98c', true); break;
+      case 'slamDown': addRingFx(cx, hero.y, 54, col, 0.26); addFlash(cx, hero.y - 20, 34, '#ffffff', 0.1); addEmbers(cx, hero.y - 12, col, 8); if (typeof addDust === 'function') addDust(cx, hero.y, 9, '#d6b98c', true); pushFx({ type: 'arc', x: cx, y: hero.y - 4, r: 46, a0: 0, a1: Math.PI * 2, col, life: 0.18, maxLife: 0.18, w: 10 }); break;
+      case 'rake': pushFx({ type: 'beam', x1: hx + dir * 10, y1: fy, x2: hx + dir * 88, y2: fy, col: '#ffd28a', life: 0.14, maxLife: 0.14 }); if (typeof addDust === 'function') addDust(hx + dir * 60, hero.y, 5, '#d6b98c'); break;
+      case 'riseUp': _sigArc(hx, hy + 22, 84, dir, -1.3, 0.55, '#ffd28a', 0.2, 18); addFlash(hx + dir * 52, hy - 6, 24, '#ffffff', 0.08); break;
+      case 'chopDown': _sigArc(hx, hy + 6, 70, dir, -1.65, 0.35, col, 0.2, 20); addFlash(hx + dir * 44, hy + 14, 22, '#ffffff', 0.07); if (nHit > 0 && typeof addDust === 'function') addDust(hx + dir * 46, hero.y, 5, '#d6b98c', true); break;
+      case 'chopDiag': _sigArc(hx, hy + 6, 74, dir, -1.25, 0.9, col, 0.2, 18); addFlash(hx + dir * 42, hy + 6, 20, '#ffffff', 0.07); break;
+      case 'spinHit': addRingFx(hx, hero.y - 16, 68, col, 0.22); addFlash(hx, hy, 26, '#ffffff', 0.07); break;
+      case 'spinHit2': addRingFx(hx, hero.y - 16, 76, '#ffffff', 0.24); _sigArc(hx, hy + 6, 70, dir, -1.5, 1.5, col, 0.2, 16); addEmbers(hx, hy, col, 8); break;
+      case 'thrustLong': pushFx({ type: 'beam', x1: hx + dir * 14, y1: hy, x2: hx + dir * 168, y2: hy, col: '#7ff0ff', life: 0.16, maxLife: 0.16 }); addFlash(hx + dir * 160, hy, 26, '#bff7ff', 0.09); break;
+      case 'thrustFast': pushFx({ type: 'beam', x1: hx + dir * 14, y1: hy + ((Math.random() - 0.5) * 10), x2: hx + dir * 150, y2: hy + ((Math.random() - 0.5) * 10), col: '#a5f3fc', life: 0.1, maxLife: 0.1 }); addFlash(hx + dir * 146, hy, 16, '#cffafe', 0.05); break;
+      case 'sweepLong': _sigArc(hx, hy + 8, 130, dir, -1.5, 1.5, col, 0.2, 16); break;
+      case 'sweepLong2': _sigArc(hx, hy + 8, 134, dir, -1.6, 1.6, '#ffffff', 0.22, 14); addFlash(hx + dir * 90, hy, 26, col, 0.08); break;
+      case 'arrowShot': addFlash(hx + dir * 20, hy - 4, 14, col, 0.06); break;
+      case 'arrowVolley': addFlash(hx + dir * 20, hy - 4, 12, col, 0.05); if (typeof addDust === 'function' && hit && hit.idx === 0) addDust(hx, hero.y, 4, '#cbd5e1'); break;
+      case 'arrowPierce': addFlash(hx + dir * 24, hy - 4, 26, '#ffffff', 0.09); pushFx({ type: 'beam', x1: hx + dir * 20, y1: hy - 4, x2: hx + dir * 220, y2: hy - 4, col: '#fef3c7', life: 0.12, maxLife: 0.12 }); break;
+      case 'bowDraw': addFlash(hx + dir * 18, hy - 4, 10, col, 0.06); break;
+      case 'bowCharge': addRingFx(hx, hero.y - 18, 26, col, 0.26); addFlash(hx + dir * 18, hy - 4, 12, '#ffffff', 0.07); break;
+      case 'magicBolt': addFlash(hx + dir * 22, hy - 6, 16, col, 0.08); break;
+      case 'runeBurst': pushFx({ type: 'rune', x: cx, y: cy, r: (hit && hit.r) || 70, col, life: 0.24, maxLife: 0.24 }); addFlash(cx, cy, 26, '#ffffff', 0.08); if (nHit > 0) addEmbers(cx, cy, col, 6); break;
+      case 'runeOpen': pushFx({ type: 'rune', x: cx, y: cy, r: 74, col, life: 0.3, maxLife: 0.3 }); break;
+      case 'skyFall': pushFx({ type: 'pillar', x: cx, y: cy + 8, w: 20, h: 300, col, life: 0.2, maxLife: 0.2 }); addRingFx(cx, cy + 8, (hit && hit.r) || 58, col, 0.24); addFlash(cx, cy, 30, '#ffffff', 0.09); break;
+      case 'skyFall2': pushFx({ type: 'pillar', x: cx, y: cy + 8, w: 26, h: 320, col: '#ffffff', life: 0.24, maxLife: 0.24 }); addRingFx(cx, cy + 8, (hit && hit.r) || 64, '#ffffff', 0.26); addEmbers(cx, cy, col, 8); break;
+      case 'staffCharge': if (typeof spawnVfx === 'function') spawnVfx('arcane', hx + dir * 20, hy - 6, 30, { col, ground: false }); addRingFx(hx, hero.y - 18, 30, col, 0.24); break;
+      case 'staffRaise': pushFx({ type: 'pillar', x: hx, y: hero.y - 4, w: 12, h: 200, col, life: 0.28, maxLife: 0.28 }); addFlash(hx, hy - 18, 22, '#ffffff', 0.1); break;
+      default: break;
+    }
+    if (nHit > 0) {
+      const heavy = /sweep|slam|spin|chop|rise|sky|rune/.test(kind);
+      if (heavy) { shake = Math.max(shake, 3.4); hitstop = Math.max(hitstop, 0.022); }
+      else { shake = Math.max(shake, 1.4); hitstop = Math.max(hitstop, 0.014); }
+      if (typeof playSfx === 'function') playSfx(C.synCls === '대검' || C.synCls === '도끼' ? 'blunt' : (C.synCls === '창' ? 'pierce' : (C.synCls === '활' ? 'bow' : (C.synCls === '지팡이' ? 'magic' : 'slash'))));
+    }
+  }
+  // 모션 타임라인 진행: (1) 전진/후퇴 이동 (2) 지정 시점마다 판정 히트 + 1회성 VFX
+  function updateHeroSig(dt) {
+    const sg = hero.sig; if (!sg) return;
+    if (hero.stun > 0 || hero.deathT > 0) { hero.sig = null; return; }
+    const m = sg.m; sg.t += dt;
+    const mv = m.move;
+    if (mv && mv.dx) {
+      const span = Math.max(0.05, (mv.t || 0.5) * (m.dur || 0.26));
+      const shouldBe = mv.dx * Math.min(1, sg.t / span);
+      const step = shouldBe - (sg.moved || 0);
+      if (Math.abs(step) > 1e-4) {
+        const before = hero.x;
+        hero.x = Math.max(BELT.X_MIN, Math.min(BELT.X_MAX, hero.x + step * Math.cos(hero.facing || 0)));
+        sg.moved = shouldBe;
+        if (Math.abs(hero.x - before) > 0.2 && mv.dx > 0 && typeof addDust === 'function') addDust(hero.x - Math.cos(hero.facing || 0) * 10, hero.y, 1, '#cbd5e1');
+      }
+    }
+    const atkBuffMult = hero.atkBuff ? 1 + hero.atkBuff.pct / 100 : 1;
+    const hits = m.hits || [];
+    while (sg.hitIdx < hits.length && sg.t >= hits[sg.hitIdx].t) {
+      const h = hits[sg.hitIdx];
+      h.idx = sg.hitIdx;
+      const n = _sigApplyHit(h, atkBuffMult);
+      _sigVfx(h.vfx, h, n);
+      sg.log.push({ idx: sg.hitIdx, t: +sg.t.toFixed(3), vfx: h.vfx || '', shape: h.shape || (h.proj ? 'proj' : ''), mult: h.mult, n: n });
+      sg.hitIdx++;
+    }
+    if (sg.t >= (m.dur || 0.26) + 0.10) {
+      _lastSigInfo = { cls: C.synCls, id: m.id, name: m.name, dur: m.dur, move: m.move || null, hits: hits.length, log: sg.log || [], moved: +(sg.moved || 0).toFixed(1), completed: true, endX: +hero.x.toFixed(1) };
+      hero.sig = null;
+    } else if (_lastSigInfo && _lastSigInfo.id === m.id) {
+      _lastSigInfo.log = sg.log || []; _lastSigInfo.moved = +(sg.moved || 0).toFixed(1); _lastSigInfo.completed = false;
+    }
+  }
 
   // ── v1.0.4: Multi-stage animated skill VFX timeline engine ────────────────────────────────
   // Every elemental burst is a 4-phase sequence: telegraph → charge/growth → climax → dissipate/afterglow.
@@ -6797,112 +7069,45 @@ html, body { touch-action: manipulation; }
     const _abRanged = (C.synCls === '활' || C.synCls === '지팡이');
     const _abReach = _abRanged ? (C.synCls === '활' ? 420 : 340) : (MELEE_REACH[C.synCls] || 50);
     const _abInReach = !!(_abTgt && (() => { const _dz = ((_abTgt.z != null ? _abTgt.z : beltZof(_abTgt.y)) - hero.z) * BELT.DEPTH_W; return Math.hypot(_abTgt.x - hero.x, _dz) <= _abReach + (_abTgt.r || 12) + 12; })());
-    const wantSwing = hero.atkCd <= 0 && hero.stun <= 0 && ((autoBasic && _abInReach) || manualReq);
+    const wantSwing = hero.atkCd <= 0 && hero.stun <= 0 && !hero.sig && ((autoBasic && _abInReach) || manualReq);   // v1.0.9: 모션 진행 중에는 다음 공격을 시작하지 않음(타수·이동 판정이 잘리지 않게)
     if (wantSwing) {
       const tgt = _abTgt || nearestEnemy();
       if (tgt) { hero.faceSign = tgt.x >= hero.x ? 1 : -1; hero.facing = hero.faceSign > 0 ? 0 : Math.PI; }
       hero.forceAtk = false; hero.atkBufT = 0;
-      // ══ v1.0.3.6 (#9990/#9995/#10008/#10023/#10028): 무기별 고유 모션·사거리·판정·콤보 박자 ══
-      //   · 기본 공속 배수 = WEAPON_COMBAT[cls].spd × C.aspd (고정 상한 없음 — 공격속도 스탯이 그대로 곱해짐)
-      //   · 타격당 피해 배수로 DPS 균형 (spd×dmg×hits ≈ 1.0) · 창=직선 관통 · 쌍단검=2연 X 연타 · 지팡이=착탄 AoE 폭발
+      // ══ v1.0.9: 7무기 × 3 고유 공격 모션 — 모션마다 전진/후퇴 이동 · 타수 · 판정 형태 · 1회성 VFX 를 1:1 바인딩 ══
+      //   · 공속 = C.aspd × WEAPON_COMBAT[cls].spd · 모션은 직전과 다른 것을 무작위 선택 (고정 순환 콤보 아님)
+      //   · 데미지 판정은 updateHeroSig 가 모션 타임라인의 hits[].t 시점마다 판정 히트박스로 수행
       const _wc = (typeof WEAPON_COMBAT !== 'undefined' && WEAPON_COMBAT[C.synCls]) || { spd: 1, dmg: 1, hits: 1, knock: 10, sfx: 'slash', style: 'balanced' };
       const speed = C.aspd * _wc.spd;
       hero.atkCd = 1 / speed;
-      hero.swingMax = Math.max(0.16, Math.min(0.34, 0.26 / Math.max(0.5, _wc.spd)));
-      hero.swing = hero.swingMax; hero.lunge = 1.0; hero.comboFlip = -hero.comboFlip; hero.swingGain = 0;
+      const _sigList = (typeof SIG_MOTIONS !== 'undefined' && SIG_MOTIONS[C.synCls]) || null;
+      const _m = _sigList && _sigList.length ? _sigList[nextSigMotionIdx(C.synCls, hero.sigPrev)] : null;
       hero.atkVar = nextAtkVariant(C.synCls, hero.atkVar);   // v1.0.5: 매 타격 다른 공격 모션 (무작위 · 직전과 다름)
-      const scol = C.w.glow || '#38bdf8';
-      const isRanged = C.synCls === '활' || C.synCls === '지팡이';
-      const atkBuffMult = hero.atkBuff ? 1 + hero.atkBuff.pct / 100 : 1;
-      const dirX = Math.cos(hero.facing), dirY = Math.sin(hero.facing);
-      if (!isRanged) {
-        const reach = MELEE_REACH[C.synCls] || 52;
-        const arc = MELEE_ARC[C.synCls] || 1.15;
-        if (ghosts.length < 16) ghosts.push({ x: hero.x - dirX * 8, y: hero.y - 4, facing: hero.facing, col: scol, life: 0.18, maxLife: 0.18 });
-        const dmgBase = C.atk * atkBuffMult * _wc.dmg;
-        const knock = _wc.knock != null ? _wc.knock : 10;
-        const hitsN = _wc.hits || 1;
-        const isPierce = _wc.style === 'pierce';
-        const isFlurry = _wc.style === 'flurry';
-        const maxTgt = _wc.maxHits || 12;
-        let hits = 0;
-        for (let hi = 0; hi < hitsN; hi++) {
-          const hitOpts = (isFlurry && _wc.critBonus) ? { critBonus: _wc.critBonus } : {};
-          let passHits = 0;
-          for (const e of enemies) {
-            if (e.dead) continue;
-            const dx = e.x - hero.x, dzs = ((e.z != null ? e.z : beltZof(e.y)) - hero.z) * BELT.DEPTH_W;
-            const dist = Math.hypot(dx, dzs);
-            if (dist > reach + e.r + 10) continue;
-            let da = Math.atan2(dzs, dx) - hero.facing;
-            while (da > Math.PI) da -= Math.PI * 2;
-            while (da < -Math.PI) da += Math.PI * 2;
-            let ok;
-            if (isPierce) {
-              // 창: 길고 좁은 직선 관통 — 정면 라인에 늘어선 몹을 최대 8마리까지 한 번에 꿰뚫는다
-              ok = Math.abs(da) <= arc + Math.atan2(e.r * 0.5, Math.max(12, dist));
-            } else {
-              // belt-scroll arc: forward cone OR an adjacent depth lane directly beside the hero
-              const angOk = Math.abs(da) <= arc;
-              const depthOk = Math.abs(dx) <= reach * 0.6 + e.r && Math.abs(dzs) <= reach + e.r + 10;
-              ok = angOk || depthOk;
-            }
-            if (!ok) continue;
-            damageEnemy(e, dmgBase, false, knock, 0, hitOpts);
-            passHits++; hits++;
-            if (passHits >= maxTgt) break;
-          }
-        }
-        // weapon-class-specific impact VFX + heavy finisher juice (hitstop / directional shake)
-        if (C.synCls === '대검') {
-          addRingFx(hero.x + dirX * reach * 0.6, hero.y - 30, reach * 0.85, scol, 0.26);
-          if (hits > 0) {
-            shake = Math.max(shake, 5.5); hitstop = Math.max(hitstop, 0.03); punchCam(hero.facing, 3.4);
-            addDust(hero.x + dirX * reach * 0.5, hero.y, 6, '#d6b98c', true);
-          }
-        } else if (C.synCls === '도끼') {
-          addRingFx(hero.x + dirX * reach * 0.55, hero.y - 30, reach * 0.68, scol, 0.24);
-          if (hits > 0) {
-            shake = Math.max(shake, 4.8); hitstop = Math.max(hitstop, 0.028); punchCam(hero.facing, 2.8);
-            addDust(hero.x + dirX * reach * 0.5, hero.y, 5, '#d6b98c', true);
-          }
-        } else if (C.synCls === '창') {
-          // 창: 창끝까지 뻗는 청백색 직선 관통 궤적
-          pushFx({ type: 'beam', x1: hero.x + dirX * 14, y1: hero.y - 34, x2: hero.x + dirX * reach, y2: hero.y - 34, col: '#7ff0ff', life: 0.16, maxLife: 0.16 });
-          addFlash(hero.x + dirX * reach * 0.92, hero.y - 34, 26, '#bff7ff', 0.09);
-          if (hits > 0) { addEmbers(hero.x + dirX * reach * 0.8, hero.y - 30, '#67e8f9', 6); hitstop = Math.max(hitstop, 0.022); punchCam(hero.facing, 1.8); }
-        } else if (C.synCls === '단검/쌍검') {
-          if (hits > 0) { addFlash(hero.x + dirX * reach * 0.62, hero.y - 30, 20, '#f9a8d4', 0.07); hitstop = Math.max(hitstop, 0.018); }
-        } else if (hits > 0) { hitstop = Math.max(hitstop, 0.022); }
-        if (hits > 0) { shake = Math.max(shake, (C.synCls === '대검' || C.synCls === '도끼') ? Math.max(shake, 2.2) : 1.6); playSfx(_wc.sfx || 'slash'); }
+      hero.lunge = 1.0; hero.comboFlip = -hero.comboFlip; hero.swingGain = 0;
+      if (_m) {
+        hero.sigPrev = _m.id;
+        hero.swingMax = Math.max(0.16, Math.min(0.46, _m.dur || 0.26));
+        hero.swing = hero.swingMax;
+        hero.sig = { m: _m, t: 0, hitIdx: 0, moved: 0, tgt, log: [] };
+        _lastSigInfo = { cls: C.synCls, id: _m.id, name: _m.name, dur: _m.dur, move: _m.move || null, hits: _m.hits.length, log: [], moved: 0, completed: false, started: true, x0: +hero.x.toFixed(1) };
+        if (_m.startVfx) _sigVfx(_m.startVfx, null, 0);
+        if (ghosts.length < 16) ghosts.push({ x: hero.x - Math.cos(hero.facing) * 8, y: hero.y - 4, facing: hero.facing, col: C.w.glow || '#38bdf8', life: 0.18, maxLife: 0.18 });
       } else {
-        // ── 원거리: 활 = 단일 장거리 관통 화살 · 지팡이 = 단일 마력탄 + 착탄 AoE 폭발 ──
-        const isBow = C.synCls === '활';
-        playSfx(_wc.sfx || (isBow ? 'bow' : 'magic'));
-        if (!isBow) {
-          hero.castT = 0.30;
-          addRingFx(hero.x, hero.y - 20, 36, scol, 0.28);
-          spawnVfx('arcane', hero.x + dirX * 20, hero.y - 34, 30, { col: scol, ground: false });
-        } else {
-          addFlash(hero.x + dirX * 18, hero.y - 34, 16, scol, 0.07);
+        // 폴백(모션 테이블 없음): 기존 방식 — 즉시 1회 타격
+        hero.swingMax = Math.max(0.16, Math.min(0.34, 0.26 / Math.max(0.5, _wc.spd)));
+        hero.swing = hero.swingMax; hero.sig = null;
+        const _fbDirX = Math.cos(hero.facing), _fbDirY = Math.sin(hero.facing);
+        const _fbBase = C.atk * (hero.atkBuff ? 1 + hero.atkBuff.pct / 100 : 1) * (_wc.dmg || 1);
+        for (const e of enemies) {
+          if (e.dead) continue;
+          const dx = e.x - hero.x, dzs = ((e.z != null ? e.z : beltZof(e.y)) - hero.z) * BELT.DEPTH_W;
+          if (Math.hypot(dx, dzs) > (MELEE_REACH[C.synCls] || 52) + e.r + 10) continue;
+          damageEnemy(e, _fbBase, false, _wc.knock != null ? _wc.knock : 10);
         }
-        // v1.0.3.6: 화살은 같은 경로(레인)의 원거리 적까지 관통하도록 레인 높이로 조준 (지팡이 마력탄은 대상 중심으로 조준)
-        const aimAng = tgt ? Math.atan2((tgt.y - (isBow ? 24 : (tgt.r || 10) * 0.7)) - (hero.y - 34), tgt.x - hero.x) : (hero.facing === 0 ? 0 : Math.PI);
-        const pSpd = isBow ? 460 : 340;
-        const waveN = Math.max(1, Math.min(9, C.waveCount || 1));
-        projectiles.push({
-          x: hero.x + Math.cos(aimAng) * 18, y: hero.y - 34 + Math.sin(aimAng) * 10,
-          vx: Math.cos(aimAng) * pSpd, vy: Math.sin(aimAng) * pSpd, ang: aimAng,
-          col: scol, sz: isBow ? Math.min(13, 9 + waveN * 0.5) : Math.min(14, 10 + waveN * 0.5),
-          dmg: C.atk * atkBuffMult * _wc.dmg,
-          pierce: isBow ? (3 + waveN + Math.floor((S.stage || 1) / 2)) : 1,
-          aoeR: isBow ? 0 : (56 + waveN * 2),
-          life: isBow ? 0.95 : 0.90, hitSet: new Set(), style: isBow ? 'arrow' : 'magic', isSkill: false,
-          impact: isBow ? 'slash' : 'fire',
-        });
-        if (ghosts.length < 16) ghosts.push({ x: hero.x - dirX * 8, y: hero.y - 4, facing: hero.facing, col: scol, life: 0.18, maxLife: 0.18 });
+        if (ghosts.length < 16) ghosts.push({ x: hero.x - _fbDirX * 8, y: hero.y - 4, facing: hero.facing, col: C.w.glow || '#38bdf8', life: 0.18, maxLife: 0.18 });
       }
     }
+    if (hero.sig) updateHeroSig(dt);
 
     // ── Main companion strikes ──
     const mainAl = ALLIES.find(al => al.id === S.mainAlly && (S.ownAlly[al.id] || 0) > 0);
@@ -7649,6 +7854,7 @@ html, body { touch-action: manipulation; }
     const px = -w / 2, py = -h + HERO_FEET_PAD * (h / 225);
     try {
       c.save(); c.imageSmoothingEnabled = true;
+      const gearOk = look.g === g && look.has;
       const drawPart = (part) => {
         if (!look.gear[part] || look.g !== g) return;
         const li = sd2GearLayerImg(g, part, look.gear[part], 'idle');
@@ -7662,9 +7868,20 @@ html, body { touch-action: manipulation; }
           c.drawImage(li, px, py, w, h);
         }
       };
-      if (look.has) drawPart('cape');
-      c.drawImage(img, px, py, w, h);
-      if (look.has) { drawPart('armor'); drawPart('helm'); }
+      // v1.0.9: 초상화 = 필드 idle 과 완전히 같은 합성 스텍(cape → 만니킨 몸 → 헤어 → 표정 → 갑옷 → 투구 → 손 무기)
+      //   · 구 sd2_mod(저채도·등급틴트) 초상화 → l4f/vivid 색감과 다른 옛 팔레트 문제 해소
+      const wearHelm = !!(gearOk && look.gear.helm);
+      const ls2 = sd2LookStyles();
+      const manP = (g === 'm' && typeof _sd2ManImg === 'function') ? _sd2ManImg('man', null, 'idle') : null;
+      if (gearOk) drawPart('cape');
+      if (manP) {
+        c.drawImage(manP, px, py, w, h);
+        if (!wearHelm) { const _hrP = _sd2ManImg('hair', ls2.hair, 'idle'); if (_hrP) c.drawImage(_hrP, px, py, w, h); }
+        const _fcP = _sd2ManImg('face', ls2.face, 'idle'); if (_fcP) c.drawImage(_fcP, px, py, w, h);
+      } else {
+        c.drawImage(img, px, py, w, h);
+      }
+      if (gearOk) { drawPart('armor'); drawPart('helm'); }
       // v1.0.3.5 (#9901/#9923): equipped weapon in hand on every portrait / preview / doll canvas
       if (drawParts) {
         const _W = heroWeaponInfo();
@@ -8071,7 +8288,7 @@ html, body { touch-action: manipulation; }
         const isShield = pvKey.indexOf('shield') >= 0;
         if (tintCol && !isShield) im = sd2WeaponTint(im, tintCol);
         // v1.0.3.7: 등급(C~G)별 무기 비주얼 — 금속/보석 팔레트 시프트 + 고등급(에픽+) 티어 글로우
-        if (!isShield && W.grade && W.grade !== 'C') { const gi2 = sd2GradeWeaponImg(im, W.grade); if (gi2) im = gi2; }
+        if (!isShield && W.grade) { const gi2 = sd2WeaponTierImg(im, W.grade); if (gi2) im = gi2; }   // v1.0.9: l4f 무기 티어(C/E/I/T) 색감 정렬
         const pv = (ART_META && ART_META.pivots && ART_META.pivots[pvKey]) || [90, 212];
         const anchor = pv[0] >= SD2_LEGACY_MID_X ? hand.off : hand.main;
         const hx = anchor[0] + hoff[0], hy = anchor[1] + hoff[1];
@@ -8106,6 +8323,32 @@ html, body { touch-action: manipulation; }
       c.globalAlpha = Math.min(0.36, (gi.tint || 0) + 0.02 * gi.gi);
       c.fillStyle = gi.col; c.fillRect(0, 0, w, h);
       if (gi.gi >= 4) { c.globalAlpha = 0.06 + 0.02 * (gi.gi - 4); c.fillStyle = '#ffffff'; c.fillRect(0, 0, w, h); }
+      c.globalAlpha = 1; c.globalCompositeOperation = 'source-over';
+      _sd2GradeWCache[key] = cv; return cv;
+    } catch (_) { return im; }
+  }
+  // ── v1.0.9: 대기/걸기 손 무기도 공걱 l4f 무기 레이어와 같은 C/E/I/T 티어 색감으로 (등급 팔레트 정렬) ──
+  //   · l4f 무기 레이어: c=일반 강철 · e=푸른 강철 · i=크림슨/금 · t=금백 신광
+  //   · 구 sd2GradeWeaponImg(등급별 색)는 같은 등급인데도 l4f 와 다른 색이 나와 대기↔공걱 무기 색감이 붙여졌다.
+  const SD2_WPN_TIER_COL = { c: null, e: '#38bdf8', i: '#f43f5e', t: '#ffe08a' };
+  function sd2WeaponTierImg(im, gradeId) {
+    if (!im) return im;
+    const gi = (typeof gearGrade === 'function') ? gearGrade(gradeId) : null;
+    if (!gi) return im;
+    const tk = gi.gi <= 1 ? 'c' : (gi.gi <= 3 ? 'e' : (gi.gi <= 5 ? 'i' : 't'));
+    const col = SD2_WPN_TIER_COL[tk];
+    if (!col) return im;
+    const key = (im.src || '') + '|tier|' + tk;
+    if (_sd2GradeWCache[key]) return _sd2GradeWCache[key];
+    try {
+      const w = im.naturalWidth || im.width, h = im.naturalHeight || im.height;
+      if (!w || !h) return im;
+      const cv = _canvasOf(w, h), c = cv.getContext('2d');
+      c.drawImage(im, 0, 0);
+      c.globalCompositeOperation = 'source-atop';
+      c.globalAlpha = tk === 'e' ? 0.26 : (tk === 'i' ? 0.30 : 0.34);
+      c.fillStyle = col; c.fillRect(0, 0, w, h);
+      if (tk === 't') { c.globalAlpha = 0.10; c.fillStyle = '#ffffff'; c.fillRect(0, 0, w, h); }
       c.globalAlpha = 1; c.globalCompositeOperation = 'source-over';
       _sd2GradeWCache[key] = cv; return cv;
     } catch (_) { return im; }
@@ -8201,6 +8444,7 @@ html, body { touch-action: manipulation; }
     if (_sd2TintCache[key]) return _sd2TintCache[key];
     try {
       const w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
+      if (!w || !h) return null;   // v1.0.9: 미로드 이미지 → 0 크기 캔버스 캐시 방지 (drawImage InvalidStateError 방지)
       const cv = _canvasOf(w, h), c = cv.getContext('2d');
       c.drawImage(img, 0, 0); c.globalCompositeOperation = 'source-in'; c.fillStyle = col; c.fillRect(0, 0, w, h);
       _sd2TintCache[key] = cv; return cv;
@@ -8219,6 +8463,7 @@ html, body { touch-action: manipulation; }
     if (_sd2GearTintCache[key]) return _sd2GearTintCache[key];
     try {
       const w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
+      if (!w || !h) return img;
       const cv = _canvasOf(w, h), c = cv.getContext('2d');
       c.drawImage(img, 0, 0);
       c.globalCompositeOperation = 'source-atop';
@@ -8230,6 +8475,15 @@ html, body { touch-action: manipulation; }
   }
   function sd2GearLayerImg(g, part, item, pose) {
     if (!item) return null;
+    // v1.0.9: 대기/걷기 vivid 레이어(공격 l4f 와 같은 고채도 팔레트) 우선 — 있으면 그대로 사용(등급 틴트 없음 = l4f 와 동일 색감)
+    try {
+      if (typeof sd2VividKey === 'function' && item.line && typeof SD2_VIVID_LINES !== 'undefined' && SD2_VIVID_LINES.includes(item.line) && SD2_VIVID_POSES.includes(pose)) {
+        const vk = sd2VividKey(g, item.line, part, pose);
+        if (artReady(vk)) return ART_IMG[vk];
+        sd2VividLoad(g, item.line, part, pose);
+        return null;
+      }
+    } catch (_) {}
     const key = sd2ModKey(g, item.line, item.tier, part, pose);
     const img = sd2ModImg(g, item.line, item.tier, part, pose);
     if (!artReady(key)) return null;
@@ -8373,8 +8627,9 @@ html, body { touch-action: manipulation; }
       const hairImg = manImg ? (_artImg('l4fman_hair_' + key + '_' + ls2.hair) || _artImg('l4fman_hair_' + key + '_base') || null) : null;
       const faceImg = manImg ? (_artImg('l4fman_face_' + key + '_' + ls2.face) || _artImg('l4fman_face_' + key + '_base') || null) : null;
       // v1.0.8 (#12363): 무기는 base 에 고정하지 않고 등급 티어(C/E/I/T)별 분리 레이어로 — idle·공격 무기 외형 통일
+      // v1.0.9: m_dagger 뿐 아니라 f_dagger(여캐)도 동일 티어 레이어 적용
       let weaponImg = null;
-      if (manImg && key === 'm_dagger') {
+      if (manImg) {
         let gi3 = 0; try { const wg3 = (typeof heroWeaponInfo === 'function') ? heroWeaponInfo() : null; const g33 = wg3 && typeof gearGrade === 'function' ? gearGrade(wg3.grade || 'C') : null; gi3 = g33 ? (g33.gi || 0) : 0; } catch (_) {}
         const wk3 = gi3 <= 1 ? 'c' : (gi3 <= 3 ? 'e' : (gi3 <= 5 ? 'i' : 't'));
         weaponImg = _artImg('l4fman_weapon_' + key + '_' + wk3);
@@ -8479,6 +8734,7 @@ html, body { touch-action: manipulation; }
   function _sd2ManImg(kind, style, pose) {
     if (!pose) return null;
     if (typeof sd2ManKey !== 'function') return null;
+    if (typeof SD2_MAN_POSES !== 'undefined' && SD2_MAN_POSES.indexOf(pose) < 0) return null;   // v1.0.9: l4f_* 등 sd2_man 에 없는 포즈는 로드 시도 안 함(404 방지)
     let k = sd2ManKey(kind, style, pose);
     if (artReady(k)) return ART_IMG[k];
     try { sd2ManLoad(kind, style, pose); } catch (_) {}
@@ -8512,7 +8768,7 @@ html, body { touch-action: manipulation; }
     const s = SD2_HERO_SCALE;
     const img = F.img;
     const aura = sd2GearAura(look, _W.grade);
-    _lastHeroFrame = { g: F.g, has: F.has, name: F.name, ready: !!img, armed: _W.armed, weapon: _W.cls || '', weaponGrade: _W.grade || 'C', artFrame: !!F.artFrame, atkGear, man: _sd2ManImg('man', null, F.name) ? 1 : 0, look: _ls, wearHelm: _wearHelm, l4f: l4f ? l4f.key : null, l4fLayers: l4f ? { helm: !!l4f.helm, armor: !!l4f.armor, cape: !!l4f.cape, man: !!l4f.man, hair: !!l4f.hair, face: !!l4f.face, weapon: !!l4f.weapon } : null, isWalk: isWalkF, fam: F.fam || null, ph: F.ph, gearPose: isWalkF ? 'walkpose' : (l4f ? 'l4f' : (atkGear ? 'idle(masked)' : 'idle')), gear: look.gear, state: M.dead ? 'dead' : (atk ? ('atk_' + atk.name) : (hero.hurt > 0 ? 'hit' : (!grounded ? 'air' : (moving ? 'walk' : 'idle')))) };
+    _lastHeroFrame = { g: F.g, has: F.has, name: F.name, ready: !!img, armed: _W.armed, weapon: _W.cls || '', weaponGrade: _W.grade || 'C', artFrame: !!F.artFrame, atkGear, man: (F.g === 'm' && _sd2ManImg('man', null, F.name)) ? 1 : 0, look: _ls, wearHelm: _wearHelm, l4f: l4f ? l4f.key : null, l4fLayers: l4f ? { helm: !!l4f.helm, armor: !!l4f.armor, cape: !!l4f.cape, man: !!l4f.man, hair: !!l4f.hair, face: !!l4f.face, weapon: !!l4f.weapon } : null, isWalk: isWalkF, fam: F.fam || null, ph: F.ph, gearPose: isWalkF ? 'walkpose' : (l4f ? 'l4f' : (atkGear ? 'idle(masked)' : 'idle')), gear: look.gear, state: M.dead ? 'dead' : (atk ? ('atk_' + atk.name) : (hero.hurt > 0 ? 'hit' : (!grounded ? 'air' : (moving ? 'walk' : 'idle')))) };
 
     const airLift = grounded ? 0 : Math.min(0.75, Math.abs(hero.vy || 0) / 900);
     const jk = hero.jumpT > 0 ? 1 - hero.jumpT / Math.max(0.01, hero.jumpMax) : -1;
@@ -8560,7 +8816,7 @@ html, body { touch-action: manipulation; }
       ctx.scale(-faceSign * s, s);
       ctx.globalAlpha = Math.max(0.15, 1 - dk * 0.55);
       ctx.translate(0, 2 - 4 * Math.sin(Math.min(1, dk * 2.2) * Math.PI * 0.5));
-      const _manD = _sd2ManImg('man', null, F.name);
+      const _manD = (F.g === 'm') ? _sd2ManImg('man', null, F.name) : null;   // v1.0.9: sd2_man 만니킨 세트는 남캐(m) 전용 — 여캐는 sd2/f_* 아트 유지
       if (_manD) {
         ctx.drawImage(_manD, -fw / 2, -fh + SD2_HERO_FEET, fw, fh);
         if (!_wearHelm) { const _hrD = _sd2ManImg('hair', _ls.hair, F.name); if (_hrD) ctx.drawImage(_hrD, -fw / 2, -fh + SD2_HERO_FEET, fw, fh); }
@@ -8710,7 +8966,7 @@ html, body { touch-action: manipulation; }
       const fi = Math.max(0, Math.min(3, uniFi < 0 ? 0 : uniFi));
       ctx.drawImage(uni.img, fi * uni.Wc, 0, uni.Wc, uni.Hc, -uni.Wc / 2, -uni.Hc + SD2_HERO_FEET, uni.Wc, uni.Hc);
     } else {
-      const _manI = _sd2ManImg('man', null, F.name);
+      const _manI = (F.g === 'm') ? _sd2ManImg('man', null, F.name) : null;   // v1.0.9: 여캐는 남캐 만니킨 대신 sd2/f_* 프레임 사용
       if (_manI) {
         // v1.0.8 (#12264/#12339): 만니킨 몸 → 헤어(모션별 흐름, 투구 없을 때만) → 표정(모션별 표정)
         ctx.drawImage(_manI, bx, by, fw, fh);
@@ -10081,6 +10337,37 @@ html, body { touch-action: manipulation; }
         ctx.beginPath(); ctx.moveTo(fx.x1, fx.y1); ctx.lineTo(fx.x2, fx.y2); ctx.stroke();
         ctx.globalAlpha = a; ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 5 * a;
         ctx.beginPath(); ctx.moveTo(fx.x1, fx.y1); ctx.lineTo(fx.x2, fx.y2); ctx.stroke();
+        ctx.restore();
+      } else if (fx.type === 'arc') {
+        // v1.0.9: 7무기×3모션 1회성 궤적 아크(월드 좌표 · 벨트 원근 타원) — 빠르게 퍼지며 사라지는 빛살
+        ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.lineCap = 'round';
+        const _rr = fx.r * (1.06 - a * 0.16);
+        ctx.globalAlpha = a * 0.8; ctx.strokeStyle = fx.col; ctx.lineWidth = (fx.w || 10) * (0.45 + 0.75 * a);
+        ctx.beginPath(); ctx.ellipse(fx.x, fx.y, _rr, _rr * 0.5, 0, fx.a0, fx.a1); ctx.stroke();
+        ctx.globalAlpha = a; ctx.strokeStyle = '#ffffff'; ctx.lineWidth = Math.max(1.5, (fx.w || 10) * 0.26);
+        const _sp = (fx.a1 - fx.a0);
+        ctx.beginPath(); ctx.ellipse(fx.x, fx.y, _rr * 0.93, _rr * 0.465, 0, fx.a0 + _sp * 0.3, fx.a1 - _sp * 0.02); ctx.stroke();
+        ctx.restore();
+      } else if (fx.type === 'rune') {
+        // v1.0.9: 지팡이 마법진 — 이중 원 + 회전 룬 눈금
+        ctx.save(); ctx.globalCompositeOperation = 'lighter';
+        const prog = 1 - a, rr = fx.r * (0.72 + 0.28 * Math.min(1, prog * 2));
+        ctx.globalAlpha = Math.min(0.95, a * 1.35); ctx.strokeStyle = fx.col; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.ellipse(fx.x, fx.y, rr, rr * 0.46, 0, 0, Math.PI * 2); ctx.stroke();
+        ctx.lineWidth = 1.6; ctx.beginPath(); ctx.ellipse(fx.x, fx.y, rr * 0.62, rr * 0.285, 0, 0, Math.PI * 2); ctx.stroke();
+        for (let k = 0; k < 8; k++) {
+          const an = prog * 1.4 + k * Math.PI / 4;
+          ctx.beginPath(); ctx.moveTo(fx.x + Math.cos(an) * rr * 0.62, fx.y + Math.sin(an) * rr * 0.285);
+          ctx.lineTo(fx.x + Math.cos(an) * rr, fx.y + Math.sin(an) * rr * 0.46); ctx.stroke();
+        }
+        ctx.restore();
+      } else if (fx.type === 'pillar') {
+        // v1.0.9: 상공 영창 낙하 기둥
+        ctx.save(); ctx.globalCompositeOperation = 'lighter';
+        const w0 = (fx.w || 18) * (0.5 + 0.5 * a), hh = fx.h || 260;
+        const _g = ctx.createLinearGradient(fx.x - w0, 0, fx.x + w0, 0);
+        _g.addColorStop(0, hexA(fx.col, 0)); _g.addColorStop(0.5, hexA('#ffffff', 0.85 * a)); _g.addColorStop(1, hexA(fx.col, 0));
+        ctx.fillStyle = _g; ctx.fillRect(fx.x - w0, fx.y - hh, w0 * 2, hh);
         ctx.restore();
       }
       ctx.globalAlpha = 1;
@@ -11756,7 +12043,7 @@ html, body { touch-action: manipulation; }
       S.shards[st.cost.shard] -= st.cost.n; S.dust -= st.cost.dust;
       const dr = craftSetPiece(st.id);
       playSfx('legend'); saveState(); renderSmithModal(); renderTab(); updateHUD();
-      toast(`🏰 ${st.name} 제작: ${dr.item ? dr.item.name : '완료'} (iLv.${dr.item ? dr.item.ilv : '-'})!`);
+      toast(`🏰 ${st.name} 제작: ${dr.item ? dr.item.name : '완료'} (${dr.item ? lvText(dr.item.ilv) : '-'})!`);
     });
     const ce = $('craftEBtn');
     if (ce) ce.onclick = () => {
@@ -11797,10 +12084,10 @@ html, body { touch-action: manipulation; }
       `<div class="section-title" style="margin-top:0"><span>📦 창고 보관함</span><span>${st.length}/${cap}칸 · 사냥 가방 ${bag.length}/${DROP_BAG_MAX}</span></div>` +
       `<div class="empty-note" style="padding-top:0">보관한 장비는 사냥 가방(100칸)이 가득 차도 안전하게 보존됩니다. 타일을 탭하면 꺼내기·잠금을 할 수 있어요.</div>` +
       `<div class="fbtn-row" style="margin-bottom:6px;flex-wrap:wrap"><button class="chip" id="stashStoreLowBtn">📥 잠금 제외 하위 등급 일괄 보관</button><button class="chip" id="stashTakeAllBtn">📤 전체 꺼내기</button></div>` +
-      (st.length ? `<div class="igrid">${st.map(d => tileHtml({ act: 'stashitem', id: d.id, r: d.r, spr: dropIconKey(d), name: d.name, badge: `iLv${d.ilv}`, lock: d.locked })).join('')}</div>`
+      (st.length ? `<div class="igrid">${st.map(d => tileHtml({ act: 'stashitem', id: d.id, r: d.r, spr: dropIconKey(d), name: d.name, badge: lvText(d.ilv), lock: d.locked })).join('')}</div>`
         : `<div class="empty-note">창고가 비어 있어요. 가방 장비 상세의 [📦 창고 보관] 또는 위 [하위 등급 일괄 보관]을 사용하세요.</div>`) +
       `<div class="section-title" style="margin-top:8px"><span>🎒 사냥 가방</span><span>${bag.length}/${DROP_BAG_MAX}</span></div>` +
-      (bag.length ? `<div class="igrid">${bag.slice(0, 20).map(d => tileHtml({ act: 'stashbag', id: d.id, r: d.r, spr: dropIconKey(d), name: d.name, badge: `iLv${d.ilv}`, lock: d.locked })).join('')}</div>` : `<div class="empty-note">가방이 비어 있어요.</div>`) +
+      (bag.length ? `<div class="igrid">${bag.slice(0, 20).map(d => tileHtml({ act: 'stashbag', id: d.id, r: d.r, spr: dropIconKey(d), name: d.name, badge: lvText(d.ilv), lock: d.locked })).join('')}</div>` : `<div class="empty-note">가방이 비어 있어요.</div>`) +
       `<div class="empty-note">가방 타일을 탭하면 상세에서 [📦 창고 보관]이 가능합니다.</div>`;
     body.querySelectorAll('[data-stashitem]').forEach(b => b.onclick = () => openStashDetail(b.dataset.stashitem));
     body.querySelectorAll('[data-stashbag]').forEach(b => b.onclick = () => openDropDetail(b.dataset.stashbag));
@@ -11842,7 +12129,7 @@ html, body { touch-action: manipulation; }
     const skillA = (d.skillAffixes || []).map(a => `<span style="color:#fde68a">✨ ${a.label}${a.val}${a.unit}</span>`).join(' · ');
     const setObj = d.setId ? SETS.find(x => x.id === d.setId) : null;
     openDetail('창고 장비 상세',
-      `<div class="section-title"><span class="${RARITY[d.r].cls}">[${RARITY[d.r].label}] ${d.name}</span><span style="color:#928d7f;font-size:9px">${d.slot} · iLv.${d.ilv}${d.locked ? ' · 🔒' : ''}</span></div>` +
+      `<div class="section-title"><span class="${RARITY[d.r].cls}">[${RARITY[d.r].label}] ${d.name}</span><span style="color:#928d7f;font-size:9px">${d.slot} · ${lvText(d.ilv)}${d.locked ? ' · 🔒' : ''}</span></div>` +
       `<div class="info-box" style="margin-bottom:8px">${normalA}${skillA ? `<br>${skillA}` : ''}${setObj ? `<br><span style="color:#fde68a">세트: ${setObj.name} (2: ${setObj.bonus2} / 4: ${setObj.bonus4})</span>` : ''}</div>` +
       `<div class="detail-acts">
         <button class="btn btn-gold" id="stashTakeBtn" ${(S.drops || []).length >= DROP_BAG_MAX ? 'disabled' : ''}>📤 가방으로 꺼내기</button>
@@ -12032,15 +12319,61 @@ html, body { touch-action: manipulation; }
     for (const sf of (d.skillAffixes || [])) sc += sf.val * 2;
     return sc;
   }
-  // v1.0.3.6 (#10039): 무기는 실제 무기 타입별 아이콘 (도끼=도끼 · 활=활 · 지팡이=지팡이 …), 방어구는 부위별
+  // ── v1.0.9 (스티어링 버그픽스): 레벨 정수 표기 + 장비 아이콘 전면 교체 ──────────────────────────────
+  //   · iLv 계산이 소수(예: 152.2222222222223)로 폭주해 타일에서 숫자가 넘치던 버그 → Math.round() 정수 + 라벨 'Lv'
+  function ilvInt(v) { const n = Math.round(Number(v)); return (isFinite(n) && n > 0) ? n : 10; }
+  function lvText(v) { return 'Lv' + ilvInt(v); }
+  const DROP_W_FAM = { '한손검': 'sword', '대검': 'great', '도끼': 'axe', '창': 'spear', '활': 'bow', '지팡이': 'staff', '단검/쌍검': 'daggers' };
+  // 드랍 아이콘 메타: 아이템 이름에서 계열(천/가죽/경갑/철갑)·등급·부위(또는 무기 클래스)를 직접 판독
+  //   → 옛 아이템(wcls/line 필드 없음)도 이름과 같은 계열·등급·부위의 아이콘을 확실히 받는다 (엉뚱한 부위 아이콘 0)
+  function dropIconMeta(d) {
+    try {
+      if (!d) return null;
+      const nm = String(d.name || ''), slot = d.slot;
+      let gi = _dropGradeIdx(d.r || 'C');
+      if (slot === '무기') {
+        const cands = [];
+        for (const c of DROP_WEAPON_CLASSES) { const arr = DROP_WEAPON_NAMES[c] || []; const k = arr.findIndex(bn => nm.endsWith(bn)); if (k >= 0) cands.push({ cls: c, k }); }
+        const own = (d.wcls && DROP_WEAPON_CLASSES.includes(d.wcls)) ? d.wcls : null;
+        const pick = (own && cands.find(x => x.cls === own)) || cands[0] || null;
+        const cls = pick ? pick.cls : dropWeaponClass(d);
+        if (pick) gi = pick.k;
+        return { kind: 'w', fam: DROP_W_FAM[cls] || 'sword', cls, gi };
+      }
+      const sk = (typeof DROP_GEAR_SLOT !== 'undefined' && DROP_GEAR_SLOT[slot]) || null;
+      if (!sk) return null;
+      const cands = [];
+      for (const ln of DROP_GEAR_LINE_IDS) { const arr = (DROP_ARMOR_NAMES[ln] && DROP_ARMOR_NAMES[ln][sk]) || []; const k = arr.findIndex(bn => nm.endsWith(bn)); if (k >= 0) cands.push({ ln, k }); }
+      let ownLine = null; try { ownLine = dropLineOf(d); } catch (_) {}
+      const pick = (ownLine && cands.find(x => x.ln === ownLine)) || cands[0] || null;
+      let line = pick ? pick.ln : (ownLine || 'cloth');
+      if (!DROP_GEAR_LINE_IDS.includes(line)) line = 'cloth';
+      if (pick) gi = pick.k;
+      return { kind: 'g', line, slotKey: sk, gi };
+    } catch (_) { return null; }
+  }
+  // v1.0.9: 드랍 장비 아이콘 — 방어구는 계열×등급×부위 실제 레이어 썸네일(gic_), 무기는 클래스×등급(wicg_)
+  //   · 구 매핑은 '인장'=ar09(장갑 아이콘) · '투구'=hp01 한 종 · '갑옷'=sg10 한 종 → 망토에 장갑이 뜨고 같은 투구·갑옷이 반복되던 버그
   function dropIconKey(slotOrDrop) {
     const d = (slotOrDrop && typeof slotOrDrop === 'object') ? slotOrDrop : null;
-    const slot = d ? d.slot : slotOrDrop;
-    if (slot === '무기') {
-      const cls = d ? dropWeaponClass(d) : '한손검';
+    if (!d) {
+      const slot = slotOrDrop;
+      if (slot === '무기') return 'wic_sword';
+      const sk = (typeof DROP_GEAR_SLOT !== 'undefined' && DROP_GEAR_SLOT[slot]) || 'armor';
+      return 'gic_cloth_0_' + sk;
+    }
+    const meta = dropIconMeta(d);
+    if (meta) {
+      const gi = Math.max(0, Math.min(7, meta.gi | 0));
+      if (meta.kind === 'w') return 'wicg_' + meta.fam + '_' + gi;
+      return 'gic_' + meta.line + '_' + gi + '_' + meta.slotKey;
+    }
+    if (d.slot === '무기') {
+      const cls = dropWeaponClass(d);
       return (typeof DROP_WEAPON_ICON !== 'undefined' && DROP_WEAPON_ICON[cls]) || 'wic_sword';
     }
-    return { '무기': 'wic_sword', '투구': 'hp01', '갑옷': 'sg10', '인장': 'ar09' }[slot] || 'sg10';
+    const sk2 = (typeof DROP_GEAR_SLOT !== 'undefined' && DROP_GEAR_SLOT[d.slot]) || 'armor';
+    return 'gic_cloth_0_' + sk2;
   }
   function doWeaponEnhance() {
     const cur = S.wEnh || 0;
@@ -12129,7 +12462,7 @@ html, body { touch-action: manipulation; }
     const _dCls = d.slot === '무기' ? dropWeaponClass(d) : '';
     const _dLine = d.slot !== '무기' ? (GEAR_LINES.find(l => l.id === dropLineOf(d)) || GEAR_LINES[0]) : null;
     openDetail('장비 상세',
-      `<div class="section-title"><span class="${RARITY[d.r].cls}"><img class="spr det-ico" src="${sprPath(dropIconKey(d))}" alt="" draggable="false"> [${RARITY[d.r].label}] ${d.name}</span><span style="color:#b8ac8e;font-size:9px">${d.slot}${_dCls ? ' · ' + _dCls : ''}${_dLine ? ' · ' + _dLine.icon + ' ' + _dLine.name + ' 계열' : ''} · iLv.${d.ilv}${isEq ? ' · 장착중' : ''}${d.locked ? ' · <b style="color:#ffd76a">🔒 잠금됨</b>' : ''}</span></div>` +
+      `<div class="section-title"><span class="${RARITY[d.r].cls}"><img class="spr det-ico" src="${sprPath(dropIconKey(d))}" alt="" draggable="false"> [${RARITY[d.r].label}] ${d.name}</span><span style="color:#b8ac8e;font-size:9px">${d.slot}${_dCls ? ' · ' + _dCls : ''}${_dLine ? ' · ' + _dLine.icon + ' ' + _dLine.name + ' 계열' : ''} · ${lvText(d.ilv)}${isEq ? ' · 장착중' : ''}${d.locked ? ' · <b style="color:#ffd76a">🔒 잠금됨</b>' : ''}</span></div>` +
       `<div class="info-box" style="margin-bottom:8px">${normalA}${skillA ? `<br>${skillA}` : ''}${setObj ? `<br><span style="color:#fde68a">세트: ${setObj.name} (2: ${setObj.bonus2} / 4: ${setObj.bonus4})</span>` : ''}${(DROP_GEAR_SLOT && DROP_GEAR_SLOT[d.slot]) ? (() => { const _gt = gearItem(dropGearTreeId(d)); return _gt ? `<br><span style="color:#9fd8ff">장착 외형: ${GEAR_SLOT_ICON[DROP_GEAR_SLOT[d.slot]]} ${GEAR_SLOT_LABEL[DROP_GEAR_SLOT[d.slot]]} · [${gearGrade(_gt.grade).label}] ${_gt.name}</span>` : ''; })() : ''}</div>` +
       `<div class="section-title" style="margin-bottom:3px"><span>현재 장착 장비와 비교</span><span style="font-size:9px;color:#928d7f">${curEq ? curEq.name : '빈 슬롯'}</span></div>` +
       `<div class="passive-box" style="margin-top:0;margin-bottom:8px">` +
@@ -12795,7 +13128,7 @@ html, body { touch-action: manipulation; }
         (curFilter !== '전체' ? `<div class="empty-note" style="padding:0 2px 4px">부위 보기: <b>${curFilter}</b> <button class="chip" id="clearSlotFilterBtn" style="padding:1px 6px;font-size:8px">✕ 해제</button></div>` : '') +
         (sortedDrops.length ? `<div class="igrid">${sortedDrops.map(d => {
           const eq = S.eqDrops && S.eqDrops[d.slot] === d.id;
-          return tileHtml({ act: 'openitem', id: d.id, r: d.r, spr: dropIconKey(d), name: d.name, badge: `iLv${d.ilv}`, lock: d.locked, eq: eq ? 'E' : '' });
+          return tileHtml({ act: 'openitem', id: d.id, r: d.r, spr: dropIconKey(d), name: d.name, badge: lvText(d.ilv), lock: d.locked, eq: eq ? 'E' : '' });
         }).join('')}</div>` : `<div class="empty-note">${totalDrops ? `🔎 보기 필터(${filterDesc}): <b>0 / ${totalDrops}개</b> — 필터에 맞는 장비가 없을 뿐, 보유 장비 ${totalDrops}개는 그대로 있습니다. <button class="inv-reset" id="resetAllFilterBtn2">전체 보기</button>` : '몬스터·보스를 처치해 랜덤 옵션 장비를 획득하세요!'}</div>`) +
         `<div class="empty-note" style="padding-top:0">일괄 분해 기준: ${autoOn ? RARITY[RARITY_ORDER[Math.min(7, autoCut)]].label + ' 이하' : '자동 분해 OFF'} · 타일을 탭하면 상세(비교·장착·강화·잠금·분해)</div>` +
         `<div class="empty-note" style="padding:4px 2px 2px">무기 도감은 📖 도감 → 🌳 장비 도감에서 확인하세요.</div>`;
@@ -12950,7 +13283,7 @@ html, body { touch-action: manipulation; }
       S.shards[st.cost.shard] -= st.cost.n; S.dust -= st.cost.dust;
       const dr = craftSetPiece(st.id);
       playSfx('legend'); saveState(); renderTab();
-      toast(`🏰 ${st.name} 제작: ${dr.item ? dr.item.name : '완료'} (iLv.${dr.item ? dr.item.ilv : '-'})!`);
+      toast(`🏰 ${st.name} 제작: ${dr.item ? dr.item.name : '완료'} (${dr.item ? lvText(dr.item.ilv) : '-'})!`);
     });
     body.querySelectorAll('[data-craftw]').forEach(b => b.onclick = () => {
       const r = b.dataset.craftw, cc = WEAPON_CRAFT[r];
@@ -15219,7 +15552,7 @@ html, body { touch-action: manipulation; }
       const fam = cls ? (cls === '한손검' ? 'sword' : (SD2_ATK_BY_CLASS[cls] || 'great')) : 'fist';
       for (const ph of [0, 1, 2]) keys.push(sd2HeroKey(g, 'atk_' + fam + '_' + ph));
       const look = sd2HeroLook();
-      if (look.has) for (const part of ['cape', 'armor', 'helm']) { const it = look.gear && look.gear[part]; if (it) keys.push(sd2ModKey(g, it.line, it.tier, part, 'idle')); }
+      if (look.has) for (const part of ['cape', 'armor', 'helm']) { const it = look.gear && look.gear[part]; if (it) { if (typeof sd2VividKey === 'function' && typeof SD2_VIVID_LINES !== 'undefined' && SD2_VIVID_LINES.includes(it.line)) { try { sd2VividLoad(g, it.line, part, 'idle'); keys.push(sd2VividKey(g, it.line, part, 'idle')); } catch (_) {} } else keys.push(sd2ModKey(g, it.line, it.tier, part, 'idle')); } }   // v1.0.9: vivid 레이어 우선(없으면 sd2_mod)
       // 현재 스테이지(또는 마을/모드) 몬스터 로스터 — preloadMobArtForStage() 가 요청한 SD2 4포즈 시트
       let ids = [];
       try {
@@ -15453,6 +15786,7 @@ html, body { touch-action: manipulation; }
         heroAttackPhase, heroMotionState, monsterMotionState, drawGhosts, syncControlLayout, vfxSeqState, drawChargeFx,
         effectivePiece, equippedItemForSlot, itemTransmogOf, setItemTransmog, defaultPieceForSlot, wardrobePiece, weaponLayerFor,
         getWeaponDraws: () => _weaponDraws,
+        getSigMotion: () => _lastSigInfo, SIG_MOTIONS, dropIconKey, dropIconMeta, lvText, ilvInt,
         getOffhandDraws: () => _offhandDraws, getCapeRig: () => _lastCapeRig, getHeroRigPose: () => _lastHeroPose, getAtkVar: () => _lastAtkVar, getAllyUnits: () => allyUnits, syncAllyUnits, nextAtkVariant, atkVarFamily, ATK_VARIANTS,
         capeSwayStrips, weaponSwingPose, weaponKindOfLayer, normAng: _normAng, signedAng: _signedAng,
         openTabDrawer, closeTabDrawer, getDrawerOpen: () => !!S.drawerOpen, updateProfileCard, drawPortrait: (cv, big) => drawPortrait(cv, big), getProfAvaDraws: () => _profAvaDraws, getProfAvaKey: () => _profAvaKey,
