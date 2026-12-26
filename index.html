@@ -3423,6 +3423,16 @@ html, body { touch-action: manipulation; }
       helm: { cloth: 'v2/hero/sd2_l4f/f_dagger_helm_cloth.png', leather: 'v2/hero/sd2_l4f/f_dagger_helm_leather.png', light: 'v2/hero/sd2_l4f/f_dagger_helm_light.png', plate: 'v2/hero/sd2_l4f/f_dagger_helm_plate.png' },
       armor: { cloth: 'v2/hero/sd2_l4f/f_dagger_armor_cloth.png', leather: 'v2/hero/sd2_l4f/f_dagger_armor_leather.png', light: 'v2/hero/sd2_l4f/f_dagger_armor_light.png', plate: 'v2/hero/sd2_l4f/f_dagger_armor_plate.png' },
       cape: { cloth: 'v2/hero/sd2_l4f/f_dagger_cape_cloth.png', leather: 'v2/hero/sd2_l4f/f_dagger_cape_leather.png', light: 'v2/hero/sd2_l4f/f_dagger_cape_light.png', plate: 'v2/hero/sd2_l4f/f_dagger_cape_plate.png' } },
+    // v1.0.14: 한손검(sword) — 남·여 풀세트 분리 레이어 (마네킹 + 헤어 + 표정 + 장비 12계열 + 무기 티어 C/E/I/T + 방패)
+    //   · Wc/Hc: 블롭 귀속 슬라이서로 프레임별 실루엣 정규화(발바닥선 Hc-4). 방패는 l4f 외형 전용(한손검 전용·유지).
+    m_sword: { Wc: 382, Hc: 263, base: 'v2/hero/sd2_l4f/m_sword_base.png', shield: 'v2/hero/sd2_l4f/m_sword_shield.png',
+      helm: { cloth: 'v2/hero/sd2_l4f/m_sword_helm_cloth.png', leather: 'v2/hero/sd2_l4f/m_sword_helm_leather.png', light: 'v2/hero/sd2_l4f/m_sword_helm_light.png', plate: 'v2/hero/sd2_l4f/m_sword_helm_plate.png' },
+      armor: { cloth: 'v2/hero/sd2_l4f/m_sword_armor_cloth.png', leather: 'v2/hero/sd2_l4f/m_sword_armor_leather.png', light: 'v2/hero/sd2_l4f/m_sword_armor_light.png', plate: 'v2/hero/sd2_l4f/m_sword_armor_plate.png' },
+      cape: { cloth: 'v2/hero/sd2_l4f/m_sword_cape_cloth.png', leather: 'v2/hero/sd2_l4f/m_sword_cape_leather.png', light: 'v2/hero/sd2_l4f/m_sword_cape_light.png', plate: 'v2/hero/sd2_l4f/m_sword_cape_plate.png' } },
+    f_sword: { Wc: 346, Hc: 264, base: 'v2/hero/sd2_l4f/f_sword_base.png', shield: 'v2/hero/sd2_l4f/f_sword_shield.png',
+      helm: { cloth: 'v2/hero/sd2_l4f/f_sword_helm_cloth.png', leather: 'v2/hero/sd2_l4f/f_sword_helm_leather.png', light: 'v2/hero/sd2_l4f/f_sword_helm_light.png', plate: 'v2/hero/sd2_l4f/f_sword_helm_plate.png' },
+      armor: { cloth: 'v2/hero/sd2_l4f/f_sword_armor_cloth.png', leather: 'v2/hero/sd2_l4f/f_sword_armor_leather.png', light: 'v2/hero/sd2_l4f/f_sword_armor_light.png', plate: 'v2/hero/sd2_l4f/f_sword_armor_plate.png' },
+      cape: { cloth: 'v2/hero/sd2_l4f/f_sword_cape_cloth.png', leather: 'v2/hero/sd2_l4f/f_sword_cape_leather.png', light: 'v2/hero/sd2_l4f/f_sword_cape_light.png', plate: 'v2/hero/sd2_l4f/f_sword_cape_plate.png' } },
   };
   // ── v1.0.9: 대기/걷기(poke) vivid 장비 레이어 — 공격 l4f 와 같은 팔레트의 idle/walkpose/hit 레이어 ────────────
   //   · sd2_mod(m_{line}_{tier}_{part}_{pose}) 는 저채도·등급틴트 팔레트 → l4f(고채도) 공격과 색감 불일치였다.
@@ -3468,7 +3478,7 @@ html, body { touch-action: manipulation; }
   function sd2ManKey(kind, style, pose, g) { if (g === 'f') return kind === 'man' ? ('man_f_' + pose) : ('man_f_' + kind + '_' + style + '_' + pose); return kind === 'man' ? ('man_m_' + pose) : ('man_' + kind + '_' + style + '_' + pose); }
   function sd2ManPath(kind, style, pose, g) { if (g === 'f') return kind === 'man' ? `v2/hero/sd2_man/f_man_${pose}.png` : `v2/hero/sd2_man/f_${kind}_${style}_${pose}.png`; return kind === 'man' ? `v2/hero/sd2_man/m_man_${pose}.png` : `v2/hero/sd2_man/m_${kind}_${style}_${pose}.png`; }
   function sd2ManLoad(kind, style, pose, g) { const k = sd2ManKey(kind, style, pose, g); if (ART_IMG[k]) return ART_IMG[k]; return artLoad(k, sd2ManPath(kind, style, pose, g)); }
-  const BUNDLE_VERSION = '1.0.13'; // v1.0.13 OTA web bundle (여캐 민머리·민얼굴 마네킹 + 분리 헤어 5종·표정 3종 · 여캐 활 바람 트레일/화살 제거 · 전투 시야 추가 줌아웃 0.58× · 몬스터 종별 체급 0.72~1.55× · 메인 동료 자율 AI 사냥·복귀) // v1.0.12 OTA web bundle (손4개 walk 수정·고딕 UI 아트·56px 독립 대시·방패 표기/코디 배지·순차 해금·치명타 3단계·Lv 자유 스탯/각성·강화 +16·난이도/골드 리밸런싱) // v1.0.11 OTA web bundle (무기 적응형 공용 스킬+7무기 도감 미리보기 · 통합 코디 옷장(드랍+스킨+헤어/표정) · 강화 오라(강화 단계×스킨 테마·ON/OFF) · 잔상 수정(대시/고변위 돌진만·최대 2·실제 레이어 실루엣) · 망토 이름 정리)
+  const BUNDLE_VERSION = '1.0.14'; // v1.0.14 OTA web bundle (한손검 남·여 풀세트 분리 레이어 l4f: 마네킹+헤어 5/7종+표정 3종+장비 12계열+무기 티어 C/E/I/T+방패 세로 방어 레이어 · 블롭 귀속 슬라이서로 검끝 잘림 0 · 한손검 4f 공격 모션) // v1.0.13 OTA web bundle (여캐 민머리·민얼굴 마네킹 + 분리 헤어 5종·표정 3종 · 여캐 활 바람 트레일/화살 제거 · 전투 시야 추가 줌아웃 0.58× · 몬스터 종별 체급 0.72~1.55× · 메인 동료 자율 AI 사냥·복귀) // v1.0.12 OTA web bundle (손4개 walk 수정·고딕 UI 아트·56px 독립 대시·방패 표기/코디 배지·순차 해금·치명타 3단계·Lv 자유 스탯/각성·강화 +16·난이도/골드 리밸런싱) // v1.0.11 OTA web bundle (무기 적응형 공용 스킬+7무기 도감 미리보기 · 통합 코디 옷장(드랍+스킨+헤어/표정) · 강화 오라(강화 단계×스킨 테마·ON/OFF) · 잔상 수정(대시/고변위 돌진만·최대 2·실제 레이어 실루엣) · 망토 이름 정리)
   // Remote live-rate multipliers (overwritten by Supabase remote_config 'live_rates'; default 1× = offline-safe)
   const REMOTE_LIVE = { dropMult: 1, goldMult: 1, expMult: 1, eventLabel: '' };
 
@@ -3865,6 +3875,15 @@ html, body { touch-action: manipulation; }
       for (const _fs2 of SD2_L4F_FACES) artLoad('l4fman_face_' + _lk2 + '_' + _fs2, `v2/hero/sd2_l4f/${_lk2}_face_${_fs2}.png`);
       // v1.0.8 (#12363): 무기 분리 레이어 — 무기 없는 만니킨 위에 등급 티어별(C/E/I/T) 단검 4프레임 레이어를 얹는다
       for (const _wt of ['c', 'e', 'i', 't']) artLoad('l4fman_weapon_' + _lk2 + '_' + _wt, `v2/hero/sd2_l4f/${_lk2}_weapon_${_wt}.png`);
+    }
+    // v1.0.14: 남/여 한손검 공격 l4f 만니킨·헤어(여캐 7종)·표정(3종)·무기 티어(C/E/I/T)·방패 레이어 선로드
+    for (const _lk3 of ['m_sword', 'f_sword']) {
+      artLoad('l4fman_base_' + _lk3, `v2/hero/sd2_l4f/${_lk3}_man.png`);
+      const _hs3 = _lk3 === 'f_sword' ? SD2_MAN_HAIRS_F : SD2_L4F_HAIRS;
+      for (const _h3 of _hs3) artLoad('l4fman_hair_' + _lk3 + '_' + _h3, `v2/hero/sd2_l4f/${_lk3}_hair_${_h3}.png`);
+      for (const _f3 of SD2_L4F_FACES) artLoad('l4fman_face_' + _lk3 + '_' + _f3, `v2/hero/sd2_l4f/${_lk3}_face_${_f3}.png`);
+      for (const _wt3 of ['c', 'e', 'i', 't']) artLoad('l4fman_weapon_' + _lk3 + '_' + _wt3, `v2/hero/sd2_l4f/${_lk3}_weapon_${_wt3}.png`);
+      artLoad('l4fman_shield_' + _lk3, `v2/hero/sd2_l4f/${_lk3}_shield.png`);
     }
     // v1.0.9: 대기/걷기 vivid 장비 레이어 — 기본 장비(천 C) 세트만 선로드, 나머지 계열은 장착 시 지연 로드
     for (const _vg of ['m', 'f']) for (const _vp of SD2_VIVID_POSES) for (const _vt of SD2_VIVID_PARTS) sd2VividLoad(_vg, 'cloth', _vt, _vp);
@@ -9293,7 +9312,7 @@ html, body { touch-action: manipulation; }
       const fi = atk.name === 'windup' ? 0 : (atk.name === 'strike' ? (atk.k < 0.45 ? 1 : 2) : 3);
       const sx0 = fi * l4f.Wc;
       const dy0 = -l4f.Hc + SD2_HERO_FEET;
-      for (const lay of [l4f.cape, l4f.man || l4f.base, _wearHelm ? null : l4f.hair, l4f.face, l4f.man ? l4f.weapon : null, l4f.armor, l4f.helm]) {
+      for (const lay of [l4f.cape, l4f.man || l4f.base, _wearHelm ? null : l4f.hair, l4f.face, l4f.man ? l4f.weapon : null, l4f.armor, l4f.helm, (l4f.man && l4f.shield) || null]) {
         if (lay) c2.drawImage(lay, sx0, 0, l4f.Wc, l4f.Hc, -l4f.Wc / 2, dy0, l4f.Wc, l4f.Hc);
       }
     } else {
@@ -10058,14 +10077,16 @@ html, body { touch-action: manipulation; }
       const faceImg = manImg ? (_artImg('l4fman_face_' + key + '_' + ls2.face) || _artImg('l4fman_face_' + key + '_base') || null) : null;
       // v1.0.8 (#12363): 무기는 base 에 고정하지 않고 등급 티어(C/E/I/T)별 분리 레이어로 — idle·공격 무기 외형 통일
       // v1.0.9: m_dagger 뿐 아니라 f_dagger(여캐)도 동일 티어 레이어 적용
-      let weaponImg = null;
+      let weaponImg = null, shieldImg = null;
       if (manImg) {
         let gi3 = 0; try { const wg3 = (typeof heroWeaponInfo === 'function') ? heroWeaponInfo() : null; const g33 = wg3 && typeof gearGrade === 'function' ? gearGrade(wg3.grade || 'C') : null; gi3 = g33 ? (g33.gi || 0) : 0; } catch (_) {}
         const wk3 = gi3 <= 1 ? 'c' : (gi3 <= 3 ? 'e' : (gi3 <= 5 ? 'i' : 't'));
         weaponImg = _artImg('l4fman_weapon_' + key + '_' + wk3);
         if (!weaponImg) manImg = null;   // 무기 레이어 미로드 → 무기 포함된 base 시트로 폴백
+        // v1.0.14: 한손검 전용 방패 분리 레이어(세로 방어 자세·외형 전용) — 무기 계열에 shield 레이어가 있을 때만
+        if (st.shield && manImg) shieldImg = _artImg('l4fman_shield_' + key) || null;
       }
-      return { key, Wc: st.Wc, Hc: st.Hc, base: baseImg, man: manImg, hair: hairImg, face: faceImg, weapon: weaponImg, armor: armorImg, helm: helmImg, cape: capeImg };
+      return { key, Wc: st.Wc, Hc: st.Hc, base: baseImg, man: manImg, hair: hairImg, face: faceImg, weapon: weaponImg, shield: shieldImg, armor: armorImg, helm: helmImg, cape: capeImg };
     } catch (_) { return null; }
   }
   function heroFrameNativeFace(g, F) {
@@ -10202,7 +10223,7 @@ html, body { touch-action: manipulation; }
     const s = SD2_HERO_SCALE;
     const img = F.img;
     const aura = sd2GearAura(look, _W.grade);
-    _lastHeroFrame = { g: F.g, has: F.has, name: F.name, ready: !!img, armed: _W.armed, weapon: _W.cls || '', weaponGrade: _W.grade || 'C', artFrame: !!F.artFrame, atkGear, man: _sd2ManImg('man', null, F.name, F.g) ? 1 : 0, look: _ls, wearHelm: _wearHelm, l4f: l4f ? l4f.key : null, l4fLayers: l4f ? { helm: !!l4f.helm, armor: !!l4f.armor, cape: !!l4f.cape, man: !!l4f.man, hair: !!l4f.hair, face: !!l4f.face, weapon: !!l4f.weapon } : null, isWalk: isWalkF, fam: F.fam || null, ph: F.ph, gearPose: isWalkF ? 'walkpose' : (l4f ? 'l4f' : (atkGear ? 'idle(masked)' : 'idle')), gear: look.gear, state: M.dead ? 'dead' : (atk ? ('atk_' + atk.name) : (hero.hurt > 0 ? 'hit' : (!grounded ? 'air' : (moving ? 'walk' : 'idle')))) };
+    _lastHeroFrame = { g: F.g, has: F.has, name: F.name, ready: !!img, armed: _W.armed, weapon: _W.cls || '', weaponGrade: _W.grade || 'C', artFrame: !!F.artFrame, atkGear, man: _sd2ManImg('man', null, F.name, F.g) ? 1 : 0, look: _ls, wearHelm: _wearHelm, l4f: l4f ? l4f.key : null, l4fLayers: l4f ? { helm: !!l4f.helm, armor: !!l4f.armor, cape: !!l4f.cape, man: !!l4f.man, hair: !!l4f.hair, face: !!l4f.face, weapon: !!l4f.weapon, shield: !!l4f.shield } : null, isWalk: isWalkF, fam: F.fam || null, ph: F.ph, gearPose: isWalkF ? 'walkpose' : (l4f ? 'l4f' : (atkGear ? 'idle(masked)' : 'idle')), gear: look.gear, state: M.dead ? 'dead' : (atk ? ('atk_' + atk.name) : (hero.hurt > 0 ? 'hit' : (!grounded ? 'air' : (moving ? 'walk' : 'idle')))) };
 
     const airLift = grounded ? 0 : Math.min(0.75, Math.abs(hero.vy || 0) / 900);
     const jk = hero.jumpT > 0 ? 1 - hero.jumpT / Math.max(0.01, hero.jumpMax) : -1;
@@ -10396,7 +10417,7 @@ html, body { touch-action: manipulation; }
       const fi = Math.max(0, Math.min(3, l4fFi < 0 ? 0 : l4fFi));
       const sx0 = fi * l4f.Wc;
       const dy0 = -l4f.Hc + SD2_HERO_FEET;
-      for (const lay of [l4f.cape, l4f.man || l4f.base, _wearHelm ? null : l4f.hair, l4f.face, l4f.man ? l4f.weapon : null, l4f.armor, l4f.helm]) {
+      for (const lay of [l4f.cape, l4f.man || l4f.base, _wearHelm ? null : l4f.hair, l4f.face, l4f.man ? l4f.weapon : null, l4f.armor, l4f.helm, (l4f.man && l4f.shield) || null]) {
         if (lay) ctx.drawImage(lay, sx0, 0, l4f.Wc, l4f.Hc, -l4f.Wc / 2, dy0, l4f.Wc, l4f.Hc);
       }
     } else if (uni) {
@@ -10485,7 +10506,7 @@ html, body { touch-action: manipulation; }
     ctx.restore();
 
     _lastAtkVar = atk && atkVar ? { family: atkVarFamily(cls), index: hero.atkVar || 0, id: atkVar.id, label: atkVar.label } : _lastAtkVar;
-    _lastHeroPose = { kind: cls, phase: atk ? atk.name : 'none', k: atk ? atk.k : 0, sd2: true, frame: F.name, has: F.has, g: F.g, tx, ty, rot, sx, sy, flash, slashA, aura: aura.grade, faceSign, nativeFace, flipX, variant: atk && atkVar ? atkVar.id : null, uni: !!uni, uniKey: uni ? uni.key : null, uniFi, uniFrames: uni ? 4 : 0, l4f: l4f ? l4f.key : null, l4fFi, l4fFrames: l4f ? 4 : 0, l4fLayers: l4f ? { cape: !!l4f.cape, base: !!l4f.base, armor: !!l4f.armor, helm: !!l4f.helm } : null };
+    _lastHeroPose = { kind: cls, phase: atk ? atk.name : 'none', k: atk ? atk.k : 0, sd2: true, frame: F.name, has: F.has, g: F.g, tx, ty, rot, sx, sy, flash, slashA, aura: aura.grade, faceSign, nativeFace, flipX, variant: atk && atkVar ? atkVar.id : null, uni: !!uni, uniKey: uni ? uni.key : null, uniFi, uniFrames: uni ? 4 : 0, l4f: l4f ? l4f.key : null, l4fFi, l4fFrames: l4f ? 4 : 0, l4fLayers: l4f ? { cape: !!l4f.cape, base: !!l4f.base, armor: !!l4f.armor, helm: !!l4f.helm, shield: !!l4f.shield, man: !!l4f.man, weapon: !!l4f.weapon, hair: !!l4f.hair, face: !!l4f.face } : null };
   }
 
   // ── MONSTER RENDERER: 64 protos × 10 HSL themes × 3 tiers (1,920-entry bestiary, offscreen cached) ──
@@ -15598,6 +15619,8 @@ html, body { touch-action: manipulation; }
       ['🎨 여캐 마네킹·헤어·표정 (v1.0.13)', '여캐도 남캐와 같은 1번 방식 마네킹입니다 — 민머리·민얼굴 몸 위에 헤어 5종(기본·스파크 실버·로열 울프·셀레스티얼 아이스·슬릭 네이비)과 표정 3종(기본·쿨 에메랄드·크림슨 결의)이 모션별로 따로 얹혀요. 미용실·통합 옷장에서 즉시 바뀝니다.'],
       ['🔭 전투 시야 줌아웃 (v1.0.13)', '기본 카메라가 0.58×로 더 넓어졌어요(약 +17% 시야). ⚙ 설정 → 카메라 줌에서 1.15×~0.5×로 언제든 바꿀 수 있습니다.'],
       ['👾 몬스터 체급 (v1.0.13)', '박쥐·슬라임·임프 같은 소형은 0.72~0.88×, 고블린·해골·오크 같은 표준은 1×, 골렘·오크 군주·드래곤·크라켄 같은 거체는 1.3~1.55×로 종별 체급이 다르게 보입니다(정예·보스 배율은 그 위에).'],
+      ['🗡️ 한손검 분리 레이어 4프레임 (v1.0.14)', '한손검을 들면 공격이 4프레임 분리 레이어로 재생돼요 — 민머리·민얼굴 마네킹 위에 헤어(여캐 7종)·표정 3종·천/가죽/경갑/철갑 장비 12종·등급 티어(C/E/I/T) 검·세로 방어 방패가 각 프레임 각도에 맞춰 따로 그려집니다.'],
+      ['🛡️ 한손검 방패 레이어 (v1.0.14)', '한손검을 들면 세로로 든 방패가 공격 모션 전용 분리 레이어로 함께 그려집니다(외형 전용·양손 무기에서는 자동 잠금). 미용실·통합 옷장에서 바꾼 헤어·표정·장비 계열·무기 등급 색이 공격 중에도 그대로 유지됩니다.'],
     ];
     const tipsGrow = [
       ['📈 기본 스탯 강화', '성장 탭에서 골드로 공격력·체력·방어력·치명타·공격속도·이동속도·마나·재생을 영구 강화. +1/+10/+100/최대 배수로 한 번에 올릴 수 있어요.'],
@@ -17737,6 +17760,8 @@ html, body { touch-action: manipulation; }
         SKEL_PARTS, RIG_JOINTS, skelKey, skelReady, ensureHeroRig, getHeroRig: () => _lastHeroRig,
         SD2_HERO_NAMES, SD2_MOB_IDS, sd2HeroImg, sd2HeroReady, sd2MobImg, sd2MobReady, heroSd2Frame, sd2HeroLook, sd2Tint, getHeroFrame: () => _lastHeroFrame, SD2_HERO_SCALE,
         // v1.0.13 hooks — 여캐 만니킨/헤어/표정 레이어 · 몬스터 종별 체급 · 메인 동료 자율 AI · 줌아웃
+        // v1.0.14 hooks — 한손검 남·여 l4f 풀세트(마네킹·헤어·표정·장비12·무기티어·방패)
+        SD2_L4F, sd2L4fAtkSet, sd2L4fKey, sd2L4fPath, SD2_L4F_FAMILY, SD2_L4F_HAIRS, SD2_L4F_FACES,
         sd2ManImg: (kind, style, pose, g) => _sd2ManImg(kind, style, pose, g), sd2ManKey, sd2ManPath, SD2_MAN_POSES, SD2_MAN_HAIRS, SD2_MAN_HAIRS_F, SD2_MAN_FACES,
         MON_KIND_SCALE, monKindScale, ALLY_AI_SCAN, ALLY_AI_LEASH, ALLY_RANGED_IDS, allyIsRanged, getCamZoom: () => (typeof camZoomNow === 'function' ? camZoomNow() : null),
         // v1.0.3.7: 공격/걷기 장비 정렬 + 등급별 무기 비주얼 hooks
