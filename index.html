@@ -300,7 +300,7 @@
   .itile:active { transform: translateY(1px); }
   .itile .t-ico { font-size: 21px; line-height: 1; text-shadow: 0 1px 0 #000; }
   .itile img.t-spr { width: 62%; height: 62%; max-height: 42px; object-fit: contain; image-rendering: pixelated; }
-  .itile .t-name { font-size: 7.5px; font-weight: 800; line-height: 1.1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+  .itile .t-name { font-size: 8px; font-weight: 800; line-height: 1.05; white-space: normal; word-break: keep-all; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; max-width: 100%; }
   .itile .t-badge { position: absolute; top: 1px; right: 2px; font-size: 8px; font-weight: 900; color: #ffe08a; text-shadow: 0 1px 0 #000; }
   .itile .t-lock { position: absolute; top: 1px; left: 2px; font-size: 9px; }
   .itile .t-eq { position: absolute; bottom: 1px; left: 1px; font-size: 8px; font-weight: 900; color: #5fb878; text-shadow: 0 1px 0 #000; padding: 0 2px; background: rgba(0,0,0,0.5); border-radius: 3px; }
@@ -674,7 +674,7 @@ canvas#game { width: 100%; height: 100%; display: block; }
 .app.drawer-open .mob-cnt { display: none; }
 .combo-box { top: 66px; right: 10px; }
 .combo-num { font-size: 18px; }
-.toast { top: 42%; font-size: 10.5px; z-index: 46; }
+.toast { top: 100px; font-size: 10.5px; z-index: 95; max-width: 66vw; }
 .pwr-toast { top: 34%; z-index: 46; }
 .stage-clear .sc-title { font-size: 24px; }
 /* ── manual controls: tucked in bottom corners, compact translucent, hidden when 자동 ON ── */
@@ -780,7 +780,7 @@ html, body { touch-action: manipulation; }
 .boss-bar { top: 46px; left: 26%; right: 26%; z-index: 18; }
 .app.drawer-open .boss-bar { left: 12px; right: 52%; }
 .combo-box { top: 172px; right: 10px; }
-.toast { top: 42%; font-size: 10px; z-index: 46; }
+.toast { top: 100px; font-size: 10px; z-index: 95; max-width: 66vw; }
 .pwr-toast { top: 32%; z-index: 46; }
 .stage-clear .sc-title { font-size: 24px; }
 /* ── bottom-left: translucent virtual analog joystick + 1-line combat log ── */
@@ -1126,7 +1126,7 @@ html, body { touch-action: manipulation; }
     </div>
   </div>
 
-  <div class="core-strip" id="coreStrip"><div class="core-chips" id="coreChips" style="display:flex;gap:4px"></div><span id="bestHud">📖 0/1920 · 영구 보너스 +0</span><span id="verLbl" style="flex-shrink:0;font-size:7px;font-weight:800;color:#b9a26a;padding-left:3px">v1.0.4</span></div>
+  <div class="core-strip" id="coreStrip"><div class="core-chips" id="coreChips" style="display:flex;gap:4px"></div><span id="bestHud">📖 0/1920 · 영구 보너스 +0</span><span id="verLbl" style="flex-shrink:0;font-size:7px;font-weight:800;color:#b9a26a;padding-left:3px">v1.0.5</span></div>
   <div class="notice-banner" id="noticeBanner"></div>
   <div class="ota-banner" id="otaBanner" role="status" aria-live="polite"></div>
   <div class="mq-banner" id="mqBanner"></div>
@@ -1656,6 +1656,9 @@ html, body { touch-action: manipulation; }
     { id: 'w26', name: '태초의 황금 도끼', r: 'G', cls: '도끼', atk: 2650, waves: 9, col: '#ffe08a', glow: '#ffb74d', spr: 'hw08' },
     { id: 'w27', name: '태초의 홍채 지팡이', r: 'G', cls: '지팡이', atk: 2750, waves: 9, col: '#ffe08a', glow: '#ff6bd6', spr: 'hw09' },
   ];
+  // v1.0.5: 무기 클래스별 실제 실루엣 아이콘 (모든 무기가 같은 한손검 아이콘으로 보이던 버그 수정)
+  function weaponIconKey(w) { return (w && w.id && typeof SPRITE_PATHS !== 'undefined' && SPRITE_PATHS['wic_' + w.id]) ? ('wic_' + w.id) : ((typeof DROP_WEAPON_ICON !== 'undefined' && DROP_WEAPON_ICON[w && w.cls]) || 'wic_sword'); }
+  const HIGH_GRADE_WICONS = ['w6', 'w8', 'w10', 'w12', 'w14', 'w16', 'w22', 'w23', 'w24', 'w25', 'w26', 'w27']; // v1.0.5: L/T/G 명칭 무기 전용 실루엣 아이콘
   const HELMS = [
     { id: 'h1', name: '가죽 두건', r: 'C', hp: 35, col: '#92400e', spr: 'sg14' },
     { id: 'h2', name: '강철 기사 투구', r: 'R', hp: 110, col: '#94a3b8', spr: 'hp01' },
@@ -2148,6 +2151,7 @@ html, body { touch-action: manipulation; }
   for (const lk of Object.keys(_V2_LAYER_MAP)) SPRITE_PATHS['ly_' + lk] = `v2/hero/${_V2_LAYER_MAP[lk]}.png`;
   // v1.0.3.6: 7무기 타입별 드랍 아이콘 + SD2 리마스터 동료 초상화(idle 프레임)
   for (const _wk of ['sword', 'great', 'axe', 'spear', 'bow', 'staff', 'daggers']) SPRITE_PATHS['wic_' + _wk] = `v2/icons/wic_${_wk}.png`;
+  for (const _wid of HIGH_GRADE_WICONS) SPRITE_PATHS['wic_' + _wid] = `v2/icons/wic_${_wid}.png`;
   for (const _aid of ['al1', 'al2', 'al4', 'al5']) SPRITE_PATHS['asd_' + _aid] = `v2/ally/sd2/${_aid}_0.png`;
   // 16 remastered prototype thumbnails for every monster / elite codex entry
   for (const k of Object.keys(MON_KINDS)) {
@@ -2338,8 +2342,8 @@ html, body { touch-action: manipulation; }
   //  1,920-entry Bestiary (64 protos) · 헤어·성형 gacha · dark-fantasy atmospheric rendering
   //  + 16 new skill/hit-impact VFX · remote live rates · cloud/AdMob hooks
   // ═══════════════════════════════════════════════════════════════════════════
-  const GAME_VERSION = { code: 10, name: '1.0.3', save: 201 };
-  const BUNDLE_VERSION = '1.0.4'; // v1.0.3.7 OTA web bundle (공격/걷기 갑옷·투구·망토 유지 · 손 추적 무기/방패 · 등급별 무기 비주얼 · HUD 정리 · 메뉴 정리 · 랜덤 롤 드랍 · 난이도/무한 균열/거대 레이드 · 보스 전조 · 오프라인 보상 · 가이드 퀘스트 · TEST 패널)
+  const GAME_VERSION = { code: 12, name: '1.0.5', save: 201 };
+  const BUNDLE_VERSION = '1.0.5'; // v1.0.5 OTA web bundle (장비 탭 정리·무기 아이콘 · HP/MP 밸런스 · 문구 축약 · 헤일로 클립 수정 · 매 타격 다중 공격모션 · 맵 위 동료 배치 · 누락 에셋 8종 복구)
   // Remote live-rate multipliers (overwritten by Supabase remote_config 'live_rates'; default 1× = offline-safe)
   const REMOTE_LIVE = { dropMult: 1, goldMult: 1, expMult: 1, eventLabel: '' };
 
@@ -2628,7 +2632,11 @@ html, body { touch-action: manipulation; }
   for (const ln of GEAR_LINES) {
     GEAR_GRADES.forEach((gr, gi) => {
       const st = {};
-      for (const [k, v] of Object.entries(ln.stats)) st[k] = Math.round(v * gr.mult * 10) / 10;
+      for (const [k, v] of Object.entries(ln.stats)) {
+        // v1.0.5: 계열의 '약점' 음수 스탯은 등급 배수만큼 곱해지지 않게 완만하게만 증가 (천 G 3부위 체력 -126% → -16.5%)
+        const mult = v < 0 ? Math.min(3, 1 + gi * 0.25) : gr.mult;
+        st[k] = Math.round(v * mult * 10) / 10;
+      }
       GEAR_TREE.push({ id: `g_${ln.id}_${gr.id}`, line: ln.id, grade: gr.id, gi, tier: gr.tier, name: GEAR_ITEM_NAMES[ln.id][gi], stats: st });
     });
   }
@@ -2854,7 +2862,7 @@ html, body { touch-action: manipulation; }
   };
   // Rarity light-beam colours (Rare blue / Epic purple / Legendary gold / Mythic crimson / I-T-G radiant)
   const LOOT_BEAM_COL = { C: null, R: '#3b9ef5', E: '#b464ff', L: '#ffc53d', M: '#ff3d57', I: '#2de0d0', T: '#9fb4ff', G: '#ffe27a' };
-  const CORE_LOOP_CHIPS = ['🔥 악몽 균열', '⚔️ 7무기 시너지', '🔨 +6 파괴 강화', '📖 1920종 도감'];
+  const CORE_LOOP_CHIPS = ['🔥 악몽 균열', '⚔️ 7무기 시너지', '🔨 +6 파괴 강화', '📖 도감'];
 
   // v2.0: replace legacy 3-piece wardrobe lists with the 7-layer modular wardrobe pieces
   Object.assign(WARDROBE_PIECES, WARDROBE_PIECES_V2);
@@ -3490,15 +3498,19 @@ html, body { touch-action: manipulation; }
     const baseAtk = 16 + ((st.atk || 1) - 1) * 7 + w.atk * wMult + dropAtk;
     // Additive bucket (atkPct) then multiplicative 최종 공격력 bucket
     const atk = Math.max(1, Math.round(baseAtk * (1 + atkPct / 100) * (1 + finalAtkPct / 100)));
-    const baseHp = 260 + ((st.hp || 1) - 1) * 65 + h.hp * hMult + a.hp * aMult + dropHp;
-    const maxHp = Math.max(1, Math.round(baseHp * (1 + hpPct / 100)));
+    // v1.0.5: 레벨에 따라 기본 체력이 자연스럽게 성장 (Lv.86 → +1,870) + 장비 계열 페널티로 최대 체력이 바닥나지 않는 안전 하한(50%)
+    const _heroLv = (typeof heroLevelVal === 'function') ? Math.max(1, heroLevelVal() | 0) : 1;
+    const lvHp = (_heroLv - 1) * 22;
+    const baseHp = 260 + lvHp + ((st.hp || 1) - 1) * 65 + h.hp * hMult + a.hp * aMult + dropHp;
+    const hpMultSafe = Math.max(0.5, 1 + hpPct / 100);
+    const maxHp = Math.max(1, Math.round(baseHp * hpMultSafe));
     const defLv = st.def || 1;
-    const def = Math.round((12 + (defLv - 1) * 8 + (h.hp * hMult + a.hp * aMult) * 0.14) * (1 + defPct / 100));
+    const def = Math.max(1, Math.round((12 + (defLv - 1) * 8 + (h.hp * hMult + a.hp * aMult) * 0.14) * Math.max(0.25, 1 + defPct / 100)));
     const dmgRedPct = Math.min(75, Math.round((def / (def + 100)) * 100) + (M.dmgRedPct || 0));
     const regenLv = st.regen || 1;
     const regen = Math.round(maxHp * 0.015 + defLv * 1.5 + (regenLv - 1) * 2);
     const mpLv = st.mp || 1;
-    const maxMp = Math.round((70 + (mpLv - 1) * 14) * (1 + mpPct / 100));
+    const maxMp = Math.round((70 + (mpLv - 1) * 14 + (_heroLv - 1) * 2) * Math.max(1, 1 + mpPct / 100));
     const mpRegen = Math.round((5 + (mpLv - 1) * 0.5 + (M.mpRegen || 0)) * 10) / 10;
     const mpCostRedPct = Math.min(60, M.mpCostRedPct || 0);
     const crit = 12 + ((st.crit || 1) - 1) * 2.5 + (M.crit || 0); // raw chance, may exceed 100% (overflow feeds SUPER/HYPER)
@@ -4137,13 +4149,13 @@ html, body { touch-action: manipulation; }
       const cap = maxMobsForStage();
       for (let i = 0; i < Math.min(cap, 64); i++) spawnEnemy(false);
       const nm = nmMods(S.nmTier);
-      toast(`🔥 악몽 던전 T${S.nmTier} · ⏱ ${NM_TIME_LIMIT}초 타임어택! (${nm.mods.map(m => m.name).join(' / ')})`);
+      toast(`🔥 악몽 T${S.nmTier} · ${NM_TIME_LIMIT}초 타임어택`);
     } else if (mode === 'pvp') {
       S.quotaMax = 1; S.nmTime = 0;
       const hasShield = C.M.pvpShield || 0;
       if (hasShield > 0) hero.shield = Math.round(C.maxHp * hasShield / 100);
       spawnRival();
-      toast(`⚔️ PVP 결투장 · ${S.arenaDate === todayKey() ? '오늘 보상 수령 완료 · 명예 수련' : '오늘 첫 승리 보상 대기 중'}`);
+      toast(`⚔️ 결투장 · ${S.arenaDate === todayKey() ? '오늘 보상 완료' : '첫 승리 보상 대기'}`);
     } else if (mode === 'worldboss') {
       if ((S.wbTickets != null ? S.wbTickets : 2) <= 0) { toast('월드 보스 입장권이 부족해요!'); return; }
       S.wbTickets = (S.wbTickets != null ? S.wbTickets : 2) - 1;
@@ -4162,7 +4174,7 @@ html, body { touch-action: manipulation; }
       const cap = maxMobsForStage();
       const init = Math.min(cap, 8 + S.stage * 3);
       for (let i = 0; i < init; i++) spawnEnemy(false);
-      toast(`⚔️ ${d.name} ${stageLabel(S.stage, S.stageSub)} 스테이지 입장!`);
+      toast(`⚔️ ${d.name} ${stageLabel(S.stage, S.stageSub)} 입장`);
     }
     shake = 7;
     saveState(); renderTab(); updateHUD();
@@ -4757,7 +4769,7 @@ html, body { touch-action: manipulation; }
       for (const _ms of BESTIARY_MILESTONES) {
         if (_bp < _ms && _bp + 1 >= _ms) {
           addText(e.x, e.y - 54, `📖 도감 ${_ms}킬 달성!`, '#ffe08a', 12, { life: 0.9, vy: -38 });
-          toast(`📖 1920종 도감: ${bestiaryEntryName(e.bestKey)} ${_ms}킬 달성 — 영구 스탯 보너스!`);
+          toast(`📖 도감 · ${bestiaryEntryName(e.bestKey)} ${_ms}킬 달성`);
           addFlash(e.x, e.y - 26, 46, '#ffe08a', 0.16);
         }
       }
@@ -4833,7 +4845,7 @@ html, body { touch-action: manipulation; }
       addSprFx('vfx15', e.x, e.y, 150, 0.6, { col: '#a855f7' });
       playSfx('fanfareT');
       slowmo = 0.3; bossKillFlash = 0.34;
-      toast(`💀 거대 레이드 [거신왕 아비소스] 토벌! 🪙 +${raidGold.toLocaleString()} · 💎 +80 · 강화석 +40 · T파편 +2 · G파편 +1 · T무기 확정 드랍!`);
+      toast(`💀 거신왕 토벌! 🪙+${raidGold.toLocaleString()} · 💎+80 · T무기 확정`);
       showStageClear('거대 보스 토벌!');
       saveState(); renderTab(); updateHUD();
       return;
@@ -4864,7 +4876,7 @@ html, body { touch-action: manipulation; }
       // v1.0.3.7: Rare(R) 이상이면 빛기둥 + 차임 효과음 (일반 C 자동 획득은 조용히)
       if (e.elite || isEliteKind || e.isBoss || (typeof RANK_OF !== 'undefined' && (RANK_OF[rar] || 0) >= 1)) dropLootBeam(e.x, e.y, rar);
       const dr = rollDropItem(rar, (e.isBoss || isEliteKind) ? { forceKeep: true } : {});
-      if (e.isBoss && !dr.salvaged) combatToast(`🌟 ${RARITY[rar].label} 드랍 (iLv.${dr.item.ilv}): ${dr.item.name}!`);
+      if (e.isBoss && !dr.salvaged) combatToast(`🌟 [${RARITY[rar].label}] ${dr.item.name}`);
       if (depth === 0 && (e.elite || rar === 'L' || rar === 'M' || isEliteKind) && !e.isBoss) playSfx('pop');
       // Evolved elites/named mini-bosses: guaranteed gear + shard drop
       if (isEliteKind && depth === 0) {
@@ -4872,7 +4884,7 @@ html, body { touch-action: manipulation; }
         const sk = ['I', 'T', 'G'].includes(rar) ? rar : (rar === 'M' ? 'M' : 'L');
         S.shards[sk] = (S.shards[sk] || 0) + 1;
         if (Math.random() < 0.12) grantNamedWeapon(regionWeaponRarity(Math.min(8, stageIdx + (isNM() ? 1 : 0))), true);
-        combatToast(`💠 정예 [${MON_KINDS[e.kind].name}] 처치! ${RARITY[sk].label} 파편 +1 · 장비 확정 드랍`);
+        combatToast(`💠 ${MON_KINDS[e.kind].name} 처치 · ${RARITY[sk].label} 파편+1`);
       }
     }
 
@@ -4970,7 +4982,7 @@ html, body { touch-action: manipulation; }
           if (firstSub) {
             const reward = 6 + clearedRegion * 2;
             S.gems += reward; shake = 10;
-            toast(`🎉 ${def.name} ${clearedRegion}-${clearedSub} 스테이지 클리어! → ${clearedRegion}-${clearedSub + 1} 개방 +${reward}💎`);
+            toast(`🎉 ${def.name} ${clearedRegion}-${clearedSub} 클리어 · +${reward}💎`);
             showStageClear(`${def.name} ${clearedRegion}-${clearedSub} 클리어! → ${clearedRegion}-${clearedSub + 1} 개방`);
           } else {
             const goldR = Math.round(60 * clearedRegion * C.goldMult);
@@ -4986,7 +4998,7 @@ html, body { touch-action: manipulation; }
       saveState(); renderTab();
     } else if (!S.bossMode) {
       S.quota = Math.min(S.quotaMax, S.quota + 1);
-      if (S.quota >= S.quotaMax && !S.bossUnlocked) { S.bossUnlocked = true; combatToast('⚡ 사냥 완료! 보스 도전 가능! — 우측 [⚔ 보스 도전] 또는 [자동 등반]'); }
+      if (S.quota >= S.quotaMax && !S.bossUnlocked) { S.bossUnlocked = true; combatToast('⚡ 사냥 완료 — 보스 도전 가능'); }
     }
   }
 
@@ -5023,10 +5035,10 @@ html, body { touch-action: manipulation; }
       if (_wasAutoAdv) { S.autoAdvance = false; autoClimbT = 0; }
       if (S.bossMode) {
         S.bossMode = false; S.bossUnlocked = (S.quota >= S.quotaMax); enemies = []; projectiles = []; hazards = [];
-        combatToast(_wasAutoAdv ? '💀 사망으로 자동 등반이 중단됐습니다 — 현재 스테이지에서 안전하게 사냥합니다' : '보스 실패! 사냥으로 복귀합니다');
+        combatToast(_wasAutoAdv ? '💀 사망 — 자동 등반 중단' : '보스 실패! 사냥으로 복귀합니다');
         saveState(); try { updateHUD(); } catch (_) {}
       } else if (_wasAutoAdv) {
-        combatToast('💀 사망으로 자동 등반이 중단됐습니다 — 현재 스테이지에서 안전하게 사냥합니다');
+        combatToast('💀 사망 — 자동 등반 중단');
         saveState(); try { updateHUD(); } catch (_) {}
       }
       // collapsed death frame plays for hero.deathT, then respawns with full HP in step()
@@ -5185,6 +5197,7 @@ html, body { touch-action: manipulation; }
       const speed = C.aspd * (synClsIs('단검/쌍검') ? 1.1 : 1);
       hero.atkCd = 1 / speed;
       hero.swing = hero.swingMax; hero.lunge = 1.0; hero.comboFlip = -hero.comboFlip; hero.swingGain = 0;
+      hero.atkVar = nextAtkVariant(C.synCls, hero.atkVar);   // v1.0.5: 매 타격 다른 공격 모션
       const scol = C.w.glow || '#38bdf8';
       const isRanged = C.synCls === '활' || C.synCls === '지팡이';
       const atkBuffMult = hero.atkBuff ? 1 + hero.atkBuff.pct / 100 : 1;
@@ -5423,6 +5436,87 @@ html, body { touch-action: manipulation; }
   // ═══════════════════════════════════════════════════════════════════════════
   function _clamp(v, a, b) { return v < a ? a : (v > b ? b : v); }
   let allyAtkT = 0; // v1.0.3.6: SD2 동료 시트의 atk(1) 프레임 표시 타이머
+
+  // ── v1.0.5: 맵 위 지상 동료 유닛 (메인 + 보조) — 각자 다른 위치에서 걷고 싸운다 · HP/MP 없음(무적 지원군) ──
+  let allyUnits = [];
+  let allyUnitsKey = '';
+  // 편대 슬롯 (dx: 영웅 진행방향 기준 앞/뒤, dz: 벨트 깊이). 0 = 메인 동료
+  const ALLY_SLOTS = [
+    { dx: -70, dz: 18 }, { dx: 82, dz: 20 }, { dx: -112, dz: -6 }, { dx: 118, dz: 4 },
+    { dx: -150, dz: 30 }, { dx: 154, dz: 28 }, { dx: -76, dz: 46 }, { dx: 84, dz: 48 },
+  ];
+  function syncAllyUnits() {
+    const mainAl = ALLIES.find(al => al.id === S.mainAlly && (S.ownAlly[al.id] || 0) > 0);
+    const subIds = (S.subAllies || []).filter(id => (S.ownAlly[id] || 0) > 0 && id !== S.mainAlly).slice(0, 7);
+    const list = [];
+    if (mainAl) list.push({ id: mainAl.id, al: mainAl, isMain: true });
+    for (const id of subIds) { const a = ALLIES.find(x => x.id === id); if (a) list.push({ id: a.id, al: a, isMain: false }); }
+    const key = list.map(x => x.id).join(',');
+    if (key !== allyUnitsKey) {
+      allyUnitsKey = key;
+      const prev = {};
+      for (const u of allyUnits) prev[u.id] = u;
+      allyUnits = list.map((it, i) => {
+        const u = prev[it.id] || { id: it.id, x: hero.x, z: hero.z, faceSign: hero.faceSign || 1, atkT: 0, atkMax: 0.3, cd: 0.5 + i * 0.4, anim: Math.random() * 6, walk: 0, moving: false };
+        u.al = it.al; u.isMain = it.isMain;
+        return u;
+      });
+    } else {
+      for (const u of allyUnits) { const it = list.find(x => x.id === u.id); if (it) { u.al = it.al; u.isMain = it.isMain; } }
+    }
+  }
+  function updateAllyUnits(dt) {
+    syncAllyUnits();
+    if (!allyUnits.length) return;
+    for (const u of allyUnits) {
+      if (u.atkT > 0) u.atkT = Math.max(0, u.atkT - dt);
+      u.anim += dt * 5;
+    }
+    if (S.inTown || hero.deathT > 0) return;
+    const face = (hero.faceSign || 1) >= 0 ? 1 : -1;
+    const alive = enemies.filter(e => !e.dead);
+    const zMax = Math.max(6, beltSpan() - 6);
+    for (let i = 0; i < allyUnits.length; i++) {
+      const u = allyUnits[i];
+      const slot = ALLY_SLOTS[i % ALLY_SLOTS.length];
+      const tx = Math.max(20, Math.min(WORLD_W - 20, hero.x + slot.dx * face));
+      const tz = Math.max(4, Math.min(zMax, hero.z + slot.dz));
+      const dx = tx - u.x, dz = tz - u.z;
+      const dist = Math.hypot(dx, dz);
+      if (dist > 420) { u.x = tx; u.z = tz; }
+      else if (dist > 6) {
+        const k = Math.min(1, (210 * dt) / Math.max(0.001, dist));
+        u.x += dx * k; u.z += dz * k;
+        u.walk = (u.walk || 0) + dt * 8;
+        u.moving = true;
+      } else u.moving = false;
+      u.y = beltYTop() + u.z;
+      if (u.isMain) {
+        // 메인 동료: 기존 전투 블록이 피해를 넣고 allyAtkT 를 켜면 그 박자에 맞춰 공격 자세
+        if (allyAtkT > 0) { u.atkT = Math.max(u.atkT, allyAtkT); u.atkMax = 0.32; }
+        continue;
+      }
+      // 보조 동료: 각자 쿨타임마다 독립적으로 지원 공격
+      u.cd -= dt;
+      let target = null, best = 1e9;
+      for (const e of alive) { const d = Math.hypot(e.x - u.x, e.y - u.y); if (d < best) { best = d; target = e; } }
+      if (target && best > 60 && !u.moving) u.faceSign = target.x >= u.x ? 1 : -1; else u.faceSign = hero.faceSign || 1;
+      if (u.cd <= 0 && target && best <= 360) {
+        const al = u.al;
+        u.cd = Math.max(1.2, (al.cd || 4) * 1.5 + 0.5);
+        u.atkT = u.atkMax = 0.3;
+        u.faceSign = target.x >= u.x ? 1 : -1;
+        const lv = S.ownAlly[al.id] || 1;
+        const mult = (al.mult || 1) * 0.42 * (1 + (lv - 1) * 0.35);
+        const aoe = Math.min(72, al.aoe || 50);
+        addRingFx(target.x, target.y, aoe, al.col || '#7dd3fc', 0.26);
+        const allyFxKey = al.tag === '보스' ? 'vfx11' : (al.tag === '악몽' ? 'vfx05' : (al.tag === 'PVP' ? 'vfx12' : 'vfx03'));
+        addSprFx(allyFxKey, target.x, target.y - 18, Math.min(50, 26 + aoe * 0.22), 0.26, { col: al.col || '#7dd3fc', pool: false, rot: (Math.random() - 0.5) * 0.8 });
+        addEmbers(target.x, target.y, al.col || '#7dd3fc', 5);
+        alive.forEach(e => { if (Math.hypot(e.x - target.x, e.y - target.y) <= aoe + e.r) damageEnemy(e, C.atk * mult * (hero.atkBuff ? 1 + hero.atkBuff.pct / 100 : 1), true, 10); });
+      }
+    }
+  }
 
   // ── v1.0.5 (105) → v2.0 (200) save migration ────────────────────────────────
   function migrateSaveV2(m) {
@@ -5775,7 +5869,7 @@ html, body { touch-action: manipulation; }
       const hasShield = C.M.pvpShield || 0;
       if (hasShield > 0) hero.shield = Math.round(C.maxHp * hasShield / 100);
       spawnRival();
-      toast(`⚔️ PVP 결투장 · ${S.arenaDate === todayKey() ? '오늘 보상 수령 완료 · 명예 수련' : '오늘 첫 승리 보상 대기 중'}`);
+      toast(`⚔️ 결투장 · ${S.arenaDate === todayKey() ? '오늘 보상 완료' : '첫 승리 보상 대기'}`);
     } else if (mode === 'worldboss') {
       if ((S.wbTickets != null ? S.wbTickets : 2) <= 0) { toast('월드 보스 입장권이 부족해요!'); return; }
       S.wbTickets = (S.wbTickets != null ? S.wbTickets : 2) - 1;
@@ -5795,13 +5889,13 @@ html, body { touch-action: manipulation; }
       _resetHeroForRun();
       const init = Math.min(maxMobsForStage(), 16 + S.stage * 3); // v1.0.3.4: start with a packed horde
       for (let i = 0; i < init; i++) spawnEnemy(false);
-      toast(`⚔️ ${d.name} ${stageLabel(S.stage, S.stageSub)} 스테이지 입장!`);
+      toast(`⚔️ ${d.name} ${stageLabel(S.stage, S.stageSub)} 입장`);
     }
     if (mode === 'nightmare') {
       const cap = maxMobsForStage();
       for (let i = 0; i < Math.min(cap, 64); i++) spawnEnemy(false);
       const nm = nmMods(S.nmTier);
-      toast(`🌀 무한 균열 ${S.nmTier}층 · ⏱ ${NM_TIME_LIMIT}초 타임어택! (${nm.mods.map(m => m.name).join(' / ')})`);
+      toast(`🌀 무한 균열 ${S.nmTier}층 · ${NM_TIME_LIMIT}초 타임어택`);
     }
     shake = 7;
     saveState(); renderTab(); updateHUD();
@@ -6129,6 +6223,7 @@ html, body { touch-action: manipulation; }
       hero.atkCd = 1 / speed;
       hero.swingMax = Math.max(0.16, Math.min(0.34, 0.26 / Math.max(0.5, _wc.spd)));
       hero.swing = hero.swingMax; hero.lunge = 1.0; hero.comboFlip = -hero.comboFlip; hero.swingGain = 0;
+      hero.atkVar = nextAtkVariant(C.synCls, hero.atkVar);   // v1.0.5: 매 타격 다른 공격 모션 (무작위 · 직전과 다름)
       const scol = C.w.glow || '#38bdf8';
       const isRanged = C.synCls === '활' || C.synCls === '지팡이';
       const atkBuffMult = hero.atkBuff ? 1 + hero.atkBuff.pct / 100 : 1;
@@ -6277,6 +6372,9 @@ html, body { touch-action: manipulation; }
       }
     }
     projectiles = projectiles.filter(pr => pr.life > 0 && pr.x > camX - 120 && pr.x < camX + VIEW_W + 120 && pr.y > -80 && pr.y < WORLD_H + 80);
+
+    // ── v1.0.5: 지상 동료 유닛 추적/공격 (엔티티 처리 전에 갱신) ──
+    updateAllyUnits(dt);
 
     // ── Enemies: knockback, statuses, belt-scroll (X + Z) chase AI ──
     enemies = enemies.filter(e => !e.dead || (e.deadT || 0) > 0);
@@ -6906,7 +7004,19 @@ html, body { touch-action: manipulation; }
     const px = -w / 2, py = -h + HERO_FEET_PAD * (h / 225);
     try {
       c.save(); c.imageSmoothingEnabled = true;
-      const drawPart = (part) => { if (look.gear[part] && look.g === g) { const li = sd2GearLayerImg(g, part, look.gear[part], 'idle'); if (li) c.drawImage(li, px, py, w, h); } };
+      const drawPart = (part) => {
+        if (!look.gear[part] || look.g !== g) return;
+        const li = sd2GearLayerImg(g, part, look.gear[part], 'idle');
+        if (!li) return;
+        // v1.0.5: 투구 레이어는 헤일로/뿔 여유분(headroom)만큼 위로 더 길다 — 같은 픽셀 밀도로 아래 기준점 유지
+        const lw0 = li.width || li.naturalWidth || 0, lh0 = li.height || li.naturalHeight || 0;
+        if (lw0 > 0 && lh0 > fh && lw0 === fw) {
+          const k = h / fh;
+          c.drawImage(li, px, py - (lh0 - fh) * k, lw0 * k, lh0 * k);
+        } else {
+          c.drawImage(li, px, py, w, h);
+        }
+      };
       if (look.has) drawPart('cape');
       c.drawImage(img, px, py, w, h);
       if (look.has) { drawPart('armor'); drawPart('helm'); }
@@ -7370,7 +7480,12 @@ html, body { touch-action: manipulation; }
       const W2 = mk.naturalWidth || mk.width, H2 = mk.naturalHeight || mk.height;
       const cv = _canvasOf(W2, H2), c = cv.getContext('2d');
       const an = sd2AtkAnchor(g, atkName);
-      c.drawImage(src, an[0], an[1]);
+      // v1.0.5: 헤드룸이 있는(위로 더 긴) 투구 레이어는 위쪽으로 뻗은 만큼만 올려서 원래 좌표 기준을 유지한다
+      const _bi = sd2HeroImg(g, 'idle');
+      const _bw = _bi ? (_bi.naturalWidth || _bi.width) : 0, _bh = _bi ? (_bi.naturalHeight || _bi.height) : 0;
+      const _lw = src.naturalWidth || src.width || 0, _lh = src.naturalHeight || src.height || 0;
+      if (_bh > 0 && _lh > _bh) c.drawImage(src, an[0] + (_bw ? (_bw - _lw) / 2 : 0), an[1] - (_lh - _bh), _lw, _lh);
+      else c.drawImage(src, an[0], an[1]);
       c.globalCompositeOperation = 'destination-in';
       c.drawImage(mk, 0, 0, W2, H2);
       c.globalCompositeOperation = 'source-over';
@@ -7489,12 +7604,12 @@ html, body { touch-action: manipulation; }
     if (!img) for (const n of SD2_HERO_NAMES) { img = sd2HeroImg(g, n); if (img) { name = n; artFrame = false; fam = null; break; } }
     return { g, has, name, img, artFrame, fam, ph };
   }
-  function _sd2SlashArc(a, col, rad, a0, a1) {
+  function _sd2SlashArc(a, col, rad, a0, a1, w) {
     if (a <= 0.02) return;
     ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = a;
     const g1 = ctx.createLinearGradient(-rad, 0, 0, 0);
     g1.addColorStop(0, 'rgba(255,255,255,0)'); g1.addColorStop(0.6, hexA(col, 0.55)); g1.addColorStop(1, hexA(col, 0.95));
-    ctx.strokeStyle = g1; ctx.lineWidth = 15; ctx.lineCap = 'round';
+    ctx.strokeStyle = g1; ctx.lineWidth = w || 15; ctx.lineCap = 'round';
     ctx.beginPath(); ctx.arc(-10, -118, rad, a0, a1); ctx.stroke();
     ctx.strokeStyle = 'rgba(255,255,255,0.9)'; ctx.lineWidth = 4;
     ctx.beginPath(); ctx.arc(-10, -118, rad - 5, a0 + (a1 - a0) * 0.35, a1); ctx.stroke();
@@ -7514,6 +7629,68 @@ html, body { touch-action: manipulation; }
     const row = SD2_ATK_NATIVE_FACE[g] || SD2_ATK_NATIVE_FACE.m;
     return row[m[1]] || -1;
   }
+
+  // ── v1.0.5: 매 타격마다 다른 공격 모션 (고정 콤보 아님 · 매번 무작위로 직전과 다른 변형 선택) ─────────────
+  //   각 변형은 [windup, strike, follow] 페이즈별 추가 회전(rot)·전진(dx)·높낮이(dy)·스쿼시(sx/sy)와
+  //   궤적 아크(arc = [a0, a1, radius, lineWidth]) 또는 찌르기 잔상(streak)을 조합한다.
+  const ATK_VARIANTS = {
+    blade: [
+      { id: 'slice',   label: '가로 베기',   rot: [-0.08, 0.10, 0.03], dx: [-4, 24, 12], dy: [0, 0, 0],   sx: [1.00, 1.05, 1.00], sy: [1.00, 1.03, 1.00], arc: [-1.05, 0.75, 104, 16] },
+      { id: 'rise',    label: '올려 베기',   rot: [0.16, -0.26, -0.08], dx: [-6, 20, 10], dy: [5, -9, -2], sx: [1.00, 1.02, 1.00], sy: [1.03, 1.00, 1.00], arc: [1.30, -0.70, 102, 16] },
+      { id: 'slam',    label: '내려찍기',    rot: [-0.20, 0.34, 0.12], dx: [-4, 28, 14], dy: [-12, 7, 2], sx: [0.97, 1.06, 1.00], sy: [1.05, 0.94, 1.00], arc: [-1.95, 0.80, 110, 22] },
+      { id: 'lunge',   label: '돌진 찌르기', rot: [-0.02, 0.05, 0.00], dx: [-12, 44, 20], dy: [1, 0, 0],  sx: [0.98, 1.10, 1.00], sy: [0.97, 0.94, 1.00], arc: null, streak: true },
+      { id: 'spin',    label: '회전 베기',   rot: [-0.32, 0.55, 0.16], dx: [-4, 26, 12], dy: [0, -4, 0],  sx: [1.00, 1.04, 1.00], sy: [1.00, 1.00, 1.00], arc: [-2.95, 1.30, 98, 17] },
+    ],
+    spear: [
+      { id: 'thrust',  label: '직선 찌르기', rot: [-0.02, 0.04, 0.00], dx: [-10, 40, 18], dy: [0, 0, 0],  sx: [1.00, 1.06, 1.00], sy: [1.00, 0.97, 1.00], arc: null, streak: true },
+      { id: 'tup',     label: '올려 찌르기', rot: [0.10, -0.16, -0.05], dx: [-6, 30, 14], dy: [4, -6, 0], sx: [1.00, 1.03, 1.00], sy: [1.00, 1.00, 1.00], arc: [1.15, -0.55, 108, 13] },
+      { id: 'sweep',   label: '크게 휘두르기', rot: [-0.14, 0.22, 0.08], dx: [-6, 26, 12], dy: [0, 0, 0], sx: [1.00, 1.03, 1.00], sy: [1.00, 1.00, 1.00], arc: [-1.60, 0.90, 112, 18] },
+      { id: 'leap',    label: '도약 찌르기', rot: [-0.06, 0.20, 0.06], dx: [-8, 36, 16], dy: [-14, 8, 2], sx: [0.98, 1.06, 1.00], sy: [1.03, 0.96, 1.00], arc: null, streak: true },
+      { id: 'tspin',   label: '회전 찌르기', rot: [-0.25, 0.40, 0.12], dx: [-4, 32, 14], dy: [0, -2, 0], sx: [1.00, 1.04, 1.00], sy: [1.00, 1.00, 1.00], arc: [-2.40, 0.90, 96, 14] },
+    ],
+    bow: [
+      { id: 'aim',     label: '정조준 사격', rot: [-0.02, 0.03, 0.00], dx: [-4, 8, 4],   dy: [0, 0, 0],   sx: [1.00, 1.02, 1.00], sy: [1.00, 1.00, 1.00], arc: null },
+      { id: 'back',    label: '후퇴 사격',   rot: [-0.08, -0.02, 0.00], dx: [-10, -6, -2], dy: [0, 0, 0], sx: [1.00, 1.00, 1.00], sy: [1.00, 1.00, 1.00], arc: null },
+      { id: 'hop',     label: '도약 사격',   rot: [-0.05, 0.10, 0.03], dx: [-4, 12, 6],  dy: [-10, 2, 0], sx: [1.00, 1.03, 1.00], sy: [1.03, 0.98, 1.00], arc: null },
+      { id: 'low',     label: '낮은 자세 사격', rot: [0.10, 0.18, 0.05], dx: [-4, 10, 4], dy: [6, 3, 0],  sx: [1.04, 1.02, 1.00], sy: [0.96, 0.98, 1.00], arc: null, streak: true },
+      { id: 'bspin',   label: '회전 사격',   rot: [-0.20, 0.25, 0.08], dx: [-6, 14, 6],  dy: [0, -2, 0],  sx: [1.00, 1.03, 1.00], sy: [1.00, 1.00, 1.00], arc: [-2.20, 0.70, 96, 12] },
+    ],
+    staff: [
+      { id: 'cast',    label: '정면 캐스트', rot: [-0.03, 0.05, 0.00], dx: [-4, 14, 6],  dy: [0, 0, 0],   sx: [1.00, 1.03, 1.00], sy: [1.00, 1.00, 1.00], arc: null },
+      { id: 'lift',    label: '쏘아올리기',  rot: [0.14, -0.20, -0.06], dx: [-4, 12, 6], dy: [5, -8, -2], sx: [1.00, 1.02, 1.00], sy: [1.03, 1.00, 1.00], arc: [-1.70, -0.20, 104, 14] },
+      { id: 'plant',   label: '내려 꽂기',   rot: [-0.16, 0.28, 0.10], dx: [-4, 18, 8],  dy: [-10, 6, 2], sx: [0.98, 1.05, 1.00], sy: [1.03, 0.95, 1.00], arc: [-1.20, 0.90, 106, 18] },
+      { id: 'cspin',   label: '회전 캐스트', rot: [-0.28, 0.42, 0.12], dx: [-4, 14, 6],  dy: [0, -3, 0],  sx: [1.00, 1.03, 1.00], sy: [1.00, 1.00, 1.00], arc: [-2.90, 1.20, 98, 15] },
+    ],
+    fist: [
+      { id: 'jab',     label: '잽',         rot: [-0.02, 0.04, 0.00], dx: [-4, 26, 12], dy: [0, 0, 0],  sx: [1.00, 1.04, 1.00], sy: [1.00, 1.00, 1.00], arc: null, streak: true },
+      { id: 'upper',   label: '어퍼컷',     rot: [0.12, -0.22, -0.06], dx: [-4, 20, 10], dy: [6, -8, -2], sx: [1.00, 1.03, 1.00], sy: [1.02, 1.00, 1.00], arc: [1.05, -0.45, 78, 12] },
+      { id: 'dash',    label: '돌진 펀치',  rot: [-0.04, 0.10, 0.02], dx: [-12, 40, 18], dy: [0, 0, 0], sx: [0.98, 1.08, 1.00], sy: [0.97, 0.96, 1.00], arc: null, streak: true },
+      { id: 'smash',   label: '내려 강타',  rot: [-0.16, 0.26, 0.10], dx: [-4, 22, 10], dy: [-10, 6, 2], sx: [0.98, 1.05, 1.00], sy: [1.04, 0.95, 1.00], arc: [-1.50, 0.70, 84, 15] },
+    ],
+  };
+  function atkVarFamily(cls) {
+    if (!cls) return 'fist';
+    if (cls === '한손검' || cls === '대검' || cls === '도끼' || cls === '단검/쌍검') return 'blade';
+    if (cls === '창') return 'spear';
+    if (cls === '활') return 'bow';
+    if (cls === '지팡이') return 'staff';
+    return 'blade';
+  }
+  // 직전 변형과 다른 변형을 무작위로 뽑는다 (고정 순환 콤보 없음)
+  function nextAtkVariant(cls, prev) {
+    const arr = ATK_VARIANTS[atkVarFamily(cls)] || ATK_VARIANTS.blade;
+    const n = arr.length;
+    let i = (Math.random() * n) | 0;
+    if (n > 1 && i === prev) i = (i + 1 + ((Math.random() * (n - 1)) | 0)) % n;
+    return i;
+  }
+  function atkVariantOf(cls, idx) {
+    const arr = ATK_VARIANTS[atkVarFamily(cls)] || ATK_VARIANTS.blade;
+    const n = arr.length;
+    return arr[((((idx | 0) % n) + n) % n)];
+  }
+  let _lastAtkVar = null; // v1.0.5 diagnostics: { family, index, id, label }
+
   function drawHero(x, y) {
     const M = heroMotionState();
     const t = M.t, walk = M.walk || 0, moving = M.moving, grounded = M.grounded, atk = M.atk;
@@ -7607,7 +7784,9 @@ html, body { touch-action: manipulation; }
       tx = Math.sin(phase) * 2.2;
     }
     // 3) attack: windup pull-back → lunge strike → follow-through settle
+    let atkVar = null;
     if (atk) {
+      atkVar = atkVariantOf(cls, hero.atkVar || 0);
       const artFrames = !!F.artFrame;                              // 3-frame weapon/fist art already contains its own VFX
       const noArc = artFrames || !_W.armed;                        // unarmed never draws a slash crescent (punch lunge only)
       if (atk.name === 'windup') {
@@ -7621,6 +7800,16 @@ html, body { touch-action: manipulation; }
         const k = atk.k;
         tx = 21 * (1 - k); rot = 0.24 * (1 - k) - 0.02 * k;
         slashA = noArc ? 0 : 0.35 * (1 - k);
+      }
+      // v1.0.5: 선택된 변형의 추가 모션 (매 타격마다 다름)
+      if (atkVar) {
+        const vph = atk.name === 'windup' ? 0 : (atk.name === 'strike' ? 1 : 2);
+        const vamt = atk.name === 'windup' ? atk.k : (atk.name === 'strike' ? 1 : (1 - atk.k));
+        rot += atkVar.rot[vph] * vamt;
+        tx += atkVar.dx[vph] * vamt;
+        ty += atkVar.dy[vph] * vamt;
+        sx *= 1 + (atkVar.sx[vph] - 1) * vamt;
+        sy *= 1 + (atkVar.sy[vph] - 1) * vamt;
       }
     }
     // 4) hop lift stretch / air tilt / double-jump spin
@@ -7663,7 +7852,11 @@ html, body { touch-action: manipulation; }
     const bx = -fw / 2 + wal[0], by = -fh + SD2_HERO_FEET + wal[1];
     const drawGearPart = (part) => {
       const li = sd2GearLayerImg(F.g, part, look.gear[part], lpose);
-      if (li) ctx.drawImage(li, bx + off[0], by + off[1], fw, fh);
+      if (!li) return;
+      // v1.0.5: 투구 레이어(헤일로·뿔 여유분 포함 시 세로가 더 김)는 아래 기준점 그대로, 위로만 확장해 1:1 픽셀 밀도로 그린다
+      const lw = li.width || li.naturalWidth || fw, lh = li.height || li.naturalHeight || fh;
+      if (lh > fh && Math.abs(lw - fw) <= 2) ctx.drawImage(li, bx + off[0] + (fw - lw) / 2, by + off[1] - (lh - fh), lw, lh);
+      else ctx.drawImage(li, bx + off[0], by + off[1], fw, fh);
     };
     // v1.0.3.5 (#9901/#9923): layered gear only on base poses — not over 3-frame weapon/fist art frames
     if (layered) drawGearPart('cape');
@@ -7698,6 +7891,20 @@ html, body { touch-action: manipulation; }
         ctx.restore();
       }
     }
+    // v1.0.5: 변형별 궤적 아크 · 찌르기 잔상 (매 타격 다른 모양)
+    if (atk && atkVar && (atkVar.arc || atkVar.streak) && !S.lowFx) {
+      const va = atk.name === 'windup' ? atk.k * 0.45 : (atk.name === 'strike' ? 0.92 * (1 - atk.k * 0.3) : Math.max(0, 0.62 * (1 - atk.k)));
+      if (va > 0.02) {
+        if (atkVar.arc) _sd2SlashArc(va, col, atkVar.arc[2], atkVar.arc[0], atkVar.arc[1], atkVar.arc[3]);
+        if (atkVar.streak) {
+          ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = va;
+          const sg = ctx.createLinearGradient(-20, -96, 150, -96);
+          sg.addColorStop(0, hexA(col, 0)); sg.addColorStop(0.55, hexA(col, 0.5)); sg.addColorStop(1, 'rgba(255,255,255,0.92)');
+          ctx.fillStyle = sg; ctx.beginPath(); ctx.moveTo(-20, -108); ctx.lineTo(150, -94); ctx.lineTo(-20, -80); ctx.closePath(); ctx.fill();
+          ctx.restore();
+        }
+      }
+    }
     // v1.0.3.5 (#9901/#9923): equipped weapon in hand — same transform as base & gear (zero separation)
     if (_W.armed && !F.artFrame && !M.dead) drawSd2HeldWeapon(ctx, F.g, _W, F.name, fw, fh, -fw / 2, -fh + SD2_HERO_FEET, look.tmogW);
     // white hit-flash silhouette + red rim
@@ -7720,7 +7927,8 @@ html, body { touch-action: manipulation; }
     }
     ctx.restore();
 
-    _lastHeroPose = { kind: cls, phase: atk ? atk.name : 'none', k: atk ? atk.k : 0, sd2: true, frame: F.name, has: F.has, g: F.g, tx, ty, rot, sx, sy, flash, slashA, aura: aura.grade, faceSign, nativeFace, flipX };
+    _lastAtkVar = atk && atkVar ? { family: atkVarFamily(cls), index: hero.atkVar || 0, id: atkVar.id, label: atkVar.label } : _lastAtkVar;
+    _lastHeroPose = { kind: cls, phase: atk ? atk.name : 'none', k: atk ? atk.k : 0, sd2: true, frame: F.name, has: F.has, g: F.g, tx, ty, rot, sx, sy, flash, slashA, aura: aura.grade, faceSign, nativeFace, flipX, variant: atk && atkVar ? atkVar.id : null };
   }
 
   // ── MONSTER RENDERER: 64 protos × 10 HSL themes × 3 tiers (1,920-entry bestiary, offscreen cached) ──
@@ -8749,9 +8957,7 @@ html, body { touch-action: manipulation; }
       ctx.restore();
     }
 
-    // 7) main companion companion spirit near the hero's shoulder — v1.0.3.6: SD2 4포즈 시트(idle/atk/hit/die) 단일 시트 렌더
-    const mainAlDraw = ALLIES.find(al => al.id === S.mainAlly && (S.ownAlly[al.id] || 0) > 0);
-    if (mainAlDraw) drawAllySpirit(mainAlDraw);
+    // 7) v1.0.5: 동료들은 영웅 어깨 위가 아니라 맵 지상에 각자 서서 걷고 싸운다 (Y-정렬 drawList 에서 그림)
 
     // 7a2) v1.0.2 cast-charge anticipation aura around the hero (before entities → glows behind the hero)
     for (const fx of effects) { if (fx.type === 'charge' && (fx.delay || 0) <= 0) drawChargeFx(fx); }
@@ -8763,6 +8969,7 @@ html, body { touch-action: manipulation; }
     const drawList = [{ y: hero.y, type: 'hero' }];
     for (const e of enemies) drawList.push({ y: e.y + (e.dead ? -2 : 0), type: 'enemy', e });
     for (const bm of beams) drawList.push({ y: bm.y, type: 'beam', bm });
+    for (const u of allyUnits) drawList.push({ y: u.y, type: 'ally', u });
     drawList.sort((a, b) => a.y - b.y);
     if (!S.inTown) {
       _lastDrawOrder = drawList.map(it => ({
@@ -8773,6 +8980,7 @@ html, body { touch-action: manipulation; }
     for (const it of drawList) {
       if (it.type === 'hero') { drawHero(hero.x, hero.y); continue; }
       if (it.type === 'beam') { _drawLootBeam(it.bm); continue; }
+      if (it.type === 'ally') { _drawAllyUnit(it.u); continue; }
       _drawMonsterEntity(it.e, bgKey);
     }
 
@@ -8992,37 +9200,47 @@ html, body { touch-action: manipulation; }
   function sd2MobReady(id) { return artReady(sd2MobKey(id, 'idle')); }
   // ── v1.0.3.6 (#10050/#10069/#10079): SD2 리마스터 동료 — 4포즈(0 idle · 1 atk · 2 hit · 3 die) 단일 시트, 모듈러 레이어 0 ──
   function sd2AllyImg(id, fi) { const k = sd2AllyKey(id, fi); return artReady(k) ? ART_IMG[k] : null; }
-  function drawAllySpirit(al) {
+  // v1.0.5: 지상 동료 유닛 렌더 — HP/MP 바 없음(무적 지원군), 걷기·공격(돌진/베기) 모션, 영웅과 같은 Y-정렬
+  function _drawAllyUnit(u) {
     try {
-      const oang = (hero.anim || 0) * 0.45;
-      const ax = hero.x + Math.cos(oang) * 46, ay = hero.y - 110 + Math.sin(oang) * 12;
+      const al = u && u.al; if (!al) return;
       const col = al.col || '#7dd3fc';
       const L = _curLight || TOWN_LIGHTING;
-      let fi = 0;
-      if (hero.deathT > 0) fi = 3; else if (allyAtkT > 0) fi = 1; else if ((hero.hurt || 0) > 0) fi = 2;
-      const im = al.sd2 ? (sd2AllyImg(al.id, fi) || sd2AllyImg(al.id, 0)) : null;
-      drawContactShadow(ctx, ax, ay + 2, 17, 5.5, L, 0.35, 0.9);
+      const ax = u.x, ay = u.y;
+      const atk = (u.atkT || 0) > 0;
+      const atkP = atk ? 1 - (u.atkT / Math.max(0.01, u.atkMax || 0.3)) : 0;
+      const fi = atk ? 1 : 0;
+      drawContactShadow(ctx, ax, ay + 2, 19, 6.2, L, 0.35, 0.9);
       ctx.save();
       if (!S.lowFx) {
-        ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = 0.22 + 0.08 * Math.sin((hero.anim || 0) * 1.8);
-        const gg = ctx.createRadialGradient(ax, ay - 28, 2, ax, ay - 28, 36);
+        ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = 0.20 + 0.08 * Math.sin((u.anim || 0) * 0.9);
+        const gg = ctx.createRadialGradient(ax, ay - 32, 2, ax, ay - 32, 40);
         gg.addColorStop(0, hexA(col, 0.5)); gg.addColorStop(1, hexA(col, 0));
-        ctx.fillStyle = gg; ctx.beginPath(); ctx.arc(ax, ay - 28, 36, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+        ctx.fillStyle = gg; ctx.beginPath(); ctx.arc(ax, ay - 32, 40, 0, Math.PI * 2); ctx.fill(); ctx.restore();
       }
+      const im = al.sd2 ? (sd2AllyImg(al.id, fi) || sd2AllyImg(al.id, 0)) : null;
+      const face = (u.faceSign || 1) >= 0 ? 1 : -1;
       if (im) {
-        const fh = 62, fw = fh * (im.width || im.naturalWidth) / Math.max(1, (im.height || im.naturalHeight));
-        ctx.translate(ax, ay);
-        ctx.scale((hero.faceSign || 1) >= 0 ? 1 : -1, 1);
-        if (fi === 1) ctx.rotate(-0.08); else if (fi === 2) ctx.rotate(0.06);
-        ctx.drawImage(im, -fw / 2, -fh + 2, fw, fh);
+        const fh = 92, fw = fh * (im.width || im.naturalWidth) / Math.max(1, (im.height || im.naturalHeight));
+        const bob = u.moving ? Math.abs(Math.sin(u.walk || 0)) * 2.6 : Math.sin((u.anim || 0) * 0.7) * 1.2;
+        ctx.translate(ax, ay + 2);
+        ctx.scale(face, 1);
+        if (u.moving) ctx.rotate(0.05 + Math.sin(u.walk || 0) * 0.03);
+        if (atk) { const lunge = Math.sin(Math.min(1, atkP) * Math.PI); ctx.translate(lunge * 16, -lunge * 2); ctx.rotate(-0.12 + 0.26 * Math.min(1, atkP)); }
+        ctx.drawImage(im, -fw / 2, -fh + 1 - bob, fw, fh);
       } else {
         const alKey = allySprKey(al);
-        ctx.globalAlpha = 0.92;
-        if (!drawSprite(ctx, alKey, ax, ay - 12, 30, 30, {})) { px(ax - 5, ay - 20, 10, 10, col); }
+        const bob = u.moving ? Math.abs(Math.sin(u.walk || 0)) * 2.2 : 0;
+        ctx.save(); ctx.translate(ax, ay); ctx.scale(face, 1);
+        if (atk) { const lunge = Math.sin(Math.min(1, atkP) * Math.PI); ctx.translate(lunge * 14, -lunge * 2); }
+        ctx.globalAlpha = 0.95;
+        if (!drawSprite(ctx, alKey, 0, -20 - bob, 40, 40, {})) { ctx.fillStyle = col; ctx.fillRect(-5, -26 - bob, 10, 12); }
+        ctx.restore();
       }
       ctx.restore();
     } catch (_) {}
   }
+  function drawAllySpirit(al) { const u = (typeof allyUnits !== 'undefined' ? allyUnits.find(x => x.al === al || x.id === al.id) : null); if (u) _drawAllyUnit(u); }
   // ── monster entity draw (themed proto sprite + tier aura/pillar + hp bar) ────
   function _drawMonsterEntity(e, bgKey) {
     const mk = MON_KINDS[e.kind] || {};
@@ -10197,7 +10415,7 @@ html, body { touch-action: manipulation; }
     if (rw.dust) S.dust = (S.dust || 0) + rw.dust;
     g.step = idx + 1;
     playSfx('quest'); haptic(30);
-    toast(`🧭 가이드 ${idx + 1}/4 완료! ${rewardText(rw)}${g.step >= GUIDE_STEPS.length ? ' — 가이드 완료! 이제 메인 퀘스트가 표시됩니다' : ''}`);
+    toast(`🧭 가이드 ${idx + 1}/4 완료 · ${rewardText(rw)}`);
     saveState(); _mqKey = ''; updateMqBanner(); renderTab(); updateHUD();
   }
 
@@ -10745,7 +10963,7 @@ html, body { touch-action: manipulation; }
       ${o.lock ? '<span class="t-lock">🔒</span>' : ''}
       ${o.badge ? `<span class="t-badge">${o.badge}</span>` : ''}
       ${o.spr ? imgTag(o.spr, 't-spr') : `<span class="t-ico">${o.ico || '❔'}</span>`}
-      <span class="t-name">${shorten(o.name || '', 6)}</span>
+      <span class="t-name">${o.name || ''}</span>
       ${o.eq ? `<span class="t-eq">${o.eq}</span>` : ''}
     </button>`;
   }
@@ -11165,7 +11383,7 @@ html, body { touch-action: manipulation; }
       html += RELICS.map(p => codexItemRow({ cat: 'relic', id: p.id, r: p.r, spr: relicSprKey(p), name: p.name, owned: (S.ownPas[p.id] || 0) > 0, ownedText: `Lv.${S.ownPas[p.id] || 0}`, hint: sourceHintFor('relic', p) })).join('');
     } else if (t === 'gear') {
       html += `<div class="col-head"><span>⚔️ 무기 (${counts.weapon[0]}/${counts.weapon[1]})</span></div>`;
-      html += WEAPONS.map(w => codexItemRow({ cat: 'weapon', id: w.id, r: w.r, spr: w.spr, name: w.name, note: w.cls, owned: (S.ownW[w.id] || 0) > 0, ownedText: `Lv.${S.ownW[w.id] || 0}`, hint: sourceHintFor('weapon', w) })).join('');
+      html += WEAPONS.map(w => codexItemRow({ cat: 'weapon', id: w.id, r: w.r, spr: weaponIconKey(w), name: w.name, note: w.cls, owned: (S.ownW[w.id] || 0) > 0, ownedText: `Lv.${S.ownW[w.id] || 0}`, hint: sourceHintFor('weapon', w) })).join('');
       html += `<div class="col-head"><span>👗 스킨 (${counts.skins[0]}/${counts.skins[1]})</span></div>`;
       html += SKINS.map(sk => codexItemRow({ cat: 'skin', id: sk.id, r: sk.r, spr: sk.spr || 'sg17', name: sk.name, owned: (S.ownS[sk.id] || 0) > 0, ownedText: `Lv.${S.ownS[sk.id] || 0}`, hint: sourceHintFor('skin', sk) })).join('');
       html += `<div class="col-head"><span>🪖 투구·갑옷 부품 (${counts.gear[0]}/${counts.gear[1]})</span></div>`;
@@ -11495,13 +11713,7 @@ html, body { touch-action: manipulation; }
           return tileHtml({ act: 'openitem', id: d.id, r: d.r, spr: dropIconKey(d), name: d.name, badge: `iLv${d.ilv}`, lock: d.locked, eq: eq ? 'E' : '' });
         }).join('')}</div>` : `<div class="empty-note">${(S.drops || []).length ? '이 필터에 해당하는 장비가 없습니다.' : '몬스터·보스를 처치해 랜덤 옵션 장비를 획득하세요!'}</div>`) +
         `<div class="empty-note" style="padding-top:0">일괄 분해 기준: ${autoOn ? RARITY[RARITY_ORDER[Math.min(7, autoCut)]].label + ' 이하' : '자동 분해 OFF'} · 타일을 탭하면 상세(비교·장착·강화·잠금·분해)</div>` +
-        `<div class="section-title" style="margin-top:12px"><span>🧭 7무기 도감 · ${WEAPONS.length}종</span><span>${WEAPONS.filter(w => (S.ownW[w.id] || 0) > 0).length}/${WEAPONS.length} · 현재 ${C.w.cls}</span></div>` +
-        `<div class="igrid">${WEAPONS.filter(w => !ownedOnly || (S.ownW[w.id] || 0) > 0).map(w => {
-          const lv = S.ownW[w.id] || 0, eq = S.eqW === w.id;
-          return tileHtml({ act: 'openweapon', id: w.id, r: w.r, spr: w.spr, name: w.name, badge: lv ? `Lv${lv}` : '🔒', locked: !lv, eq: eq ? 'E' : '' });
-        }).join('')}</div>` +
-        (ownedOnly ? `<div class="empty-note" style="padding-top:0">미보유 무기는 📖 도감에서 확인할 수 있어요.</div>` : '') +
-        `<div class="empty-note" style="padding:4px 2px 2px">👗 <b>스킨 컬렉션</b>(코스메틱 전용)은 하단 <b>[👗 스킨]</b> 탭으로 이동했습니다 — 이 탭은 기능 장비·7무기·드랍 가방 전용입니다 (장비 트리는 📖 도감 → 🌳 장비 도감).</div>`;
+        `<div class="empty-note" style="padding:4px 2px 2px">무기 도감은 📖 도감 → 🌳 장비 도감에서 확인하세요.</div>`;
       } else if (gsub === 'enh') {
       const setRows = SETS.map(st => {
         const n = (S.drops || []).filter(d => d.setId === st.id && ['무기', '투구', '갑옷', '인장'].some(sl => (S.eqDrops || {})[sl] === d.id)).length;
@@ -11779,7 +11991,7 @@ html, body { touch-action: manipulation; }
       S.mainAlly = owned[0].id;
       S.subAllies = owned.slice(1, 8).map(a => a.id);
       recalcStats(); saveState(); renderTab(); updateHUD();
-      toast(`✨ 자동 장착! 메인 [${owned[0].name}] · 보조 ${S.subAllies.length}/7`);
+      toast(`✨ 자동 배치: ${owned[0].name} · 보조 ${S.subAllies.length}/7`);
     };
     const allyBatch = $('allyBatchLvBtn');
     if (allyBatch) allyBatch.onclick = () => {
@@ -11792,7 +12004,7 @@ html, body { touch-action: manipulation; }
       S.gold -= total;
       for (const id of uniq) S.ownAlly[id] = (S.ownAlly[id] || 1) + 1;
       playSfx('enhOk'); recalcStats(); saveState(); renderTab(); updateHUD();
-      toast(`⬆ 일괄 레벨업! 배치 동료 ${uniq.length}명 Lv.+1 (🪙 -${total.toLocaleString()})`);
+      toast(`⬆ 동료 ${uniq.length}명 Lv.+1 (🪙 -${total.toLocaleString()})`);
     };
   }
   function renderSkillTab(body) {
@@ -12995,12 +13207,12 @@ html, body { touch-action: manipulation; }
     const body = $('codexBody'); if (!body) return;
     const t = S.codexTab || 'skill';
     if (!['skill', 'ally', 'relic', 'tree', 'gear', 'monster', 'best'].includes(t)) S.codexTab = 'skill';
-    const tabs = [['skill', '스킬'], ['ally', '동료'], ['relic', '유물'], ['tree', '🌳 장비 도감'], ['gear', '장비/외형'], ['monster', '몬스터'], ['best', '📖 1920 도감']];
+    const tabs = [['skill', '스킬'], ['ally', '동료'], ['relic', '유물'], ['tree', '🌳 장비 도감'], ['gear', '장비/외형'], ['monster', '몬스터'], ['best', '📖 도감']];
     const counts = codexCounts();
     const cb = collectionBonuses();
     const bestGot = bestiaryDiscoveredCount(), bestMs = bestiaryMilestoneTotal(), bb = bestiaryBonus();
     let html = `<div class="chip-row">${tabs.map(([k, l]) => `<button class="chip ${t === k ? 'on' : ''}" data-cxt="${k}">${k === 'best' ? `${l} ${bestGot}/${BESTIARY_TOTAL}` : `${l}${counts[k] ? ` ${counts[k][0]}/${counts[k][1]}` : ''}`}</button>`).join('')}</div>`;
-    html += `<div class="info-box" style="margin-bottom:7px;font-size:9.5px"><b style="color:#f5d47a">📜 영구 수집 보너스</b><br>스킬 도감 → 공격력 +${cb.atkPct.toFixed(1)}% · 동료 도감 → 체력 +${cb.hpPct.toFixed(1)}%<br>유물 도감 → 방어력 +${cb.defPct.toFixed(1)}% · 장비/외형 도감 → 공격력 +${cb.gearAtkPct.toFixed(0)}%<br><b>1920종 도감</b> → 완료 마일스톤 ${bestMs}개: 공격력 +${bb.atkPct.toFixed(1)}% · 체력 +${bb.hpPct.toFixed(1)}% · 방어력 +${bb.defPct.toFixed(1)}%</div>`;
+    html += `<div class="info-box" style="margin-bottom:7px;font-size:9.5px"><b style="color:#f5d47a">📜 영구 수집 보너스</b><br>스킬 도감 → 공격력 +${cb.atkPct.toFixed(1)}% · 동료 도감 → 체력 +${cb.hpPct.toFixed(1)}%<br>유물 도감 → 방어력 +${cb.defPct.toFixed(1)}% · 장비/외형 도감 → 공격력 +${cb.gearAtkPct.toFixed(0)}%<br><b>도감</b> → 완료 마일스톤 ${bestMs}개: 공격력 +${bb.atkPct.toFixed(1)}% · 체력 +${bb.hpPct.toFixed(1)}% · 방어력 +${bb.defPct.toFixed(1)}%</div>`;
     if (t !== 'best' && t !== 'tree') {
       const [got, tot] = counts[t] || [0, 1];
       html += `<div class="section-title"><span>${tabs.find(x => x[0] === t)[1]} 도감 완성도</span><span>${got}/${tot} · ${Math.round(got / Math.max(1, tot) * 100)}%</span></div><div class="codex-prog"><div style="width:${Math.round(got / Math.max(1, tot) * 100)}%"></div></div>`;
@@ -13008,6 +13220,9 @@ html, body { touch-action: manipulation; }
     if (t === 'tree') {
       // v1.0.3.7: 🌳 장비 트리 → 모험가 도감 → 장비 도감 탭으로 이동
       html += `<div class="empty-note" style="padding:0 2px 4px">🌳 <b>장비 트리</b> — 4계열(천·가죽·경갑·철갑) × 8등급(C~G) = 32종. 셀을 탭해 고르고 부위별로 장착하세요.</div>` + `<div id="codexGearTree">` + gearTreePanelHtml() + `</div>`;
+      // v1.0.5: 7무기 도감은 장비 탭 중복을 빼고 이곳(도감 → 장비 도감)에만 — 무기 클래스별 실제 실루엣 아이콘
+      html += `<div class="section-title" style="margin-top:10px"><span>⚔️ 무기 도감 · ${WEAPONS.length}종</span><span>${WEAPONS.filter(w => (S.ownW[w.id] || 0) > 0).length}/${WEAPONS.length}</span></div>` +
+        `<div class="igrid">${WEAPONS.map(w => { const lv = S.ownW[w.id] || 0, eq = S.eqW === w.id; return tileHtml({ act: 'cxopen', id: 'weapon:' + w.id, r: w.r, spr: weaponIconKey(w), name: w.name, badge: lv ? 'Lv' + lv : '🔒', locked: !lv, eq: eq ? 'E' : '' }); }).join('')}</div>`;
     } else if (t === 'skill') {
       html += ACTIVE_SKILLS.map(sk => codexItemRow({ cat: 'skill', id: sk.id, r: sk.r, ico: sk.ico, name: sk.name, owned: (S.ownAct[sk.id] || 0) > 0, ownedText: `Lv.${S.ownAct[sk.id] || 0}`, hint: sourceHintFor('skill', sk) })).join('');
     } else if (t === 'ally') {
@@ -13016,7 +13231,7 @@ html, body { touch-action: manipulation; }
       html += RELICS.map(p => codexItemRow({ cat: 'relic', id: p.id, r: p.r, spr: relicSprKey(p), name: p.name, owned: (S.ownPas[p.id] || 0) > 0, ownedText: `Lv.${S.ownPas[p.id] || 0}`, hint: sourceHintFor('relic', p) })).join('');
     } else if (t === 'gear') {
       html += `<div class="col-head"><span>⚔️ 무기 (${counts.weapon[0]}/${counts.weapon[1]})</span></div>`;
-      html += WEAPONS.map(w => codexItemRow({ cat: 'weapon', id: w.id, r: w.r, spr: w.spr, name: w.name, note: w.cls, owned: (S.ownW[w.id] || 0) > 0, ownedText: `Lv.${S.ownW[w.id] || 0}`, hint: sourceHintFor('weapon', w) })).join('');
+      html += WEAPONS.map(w => codexItemRow({ cat: 'weapon', id: w.id, r: w.r, spr: weaponIconKey(w), name: w.name, note: w.cls, owned: (S.ownW[w.id] || 0) > 0, ownedText: `Lv.${S.ownW[w.id] || 0}`, hint: sourceHintFor('weapon', w) })).join('');
       html += `<div class="col-head"><span>👗 스킨 (${counts.skins[0]}/${counts.skins[1]})</span></div>`;
       html += SKINS.map(sk => codexItemRow({ cat: 'skin', id: sk.id, r: sk.r, spr: sk.spr || 'sg17', name: sk.name, owned: (S.ownS[sk.id] || 0) > 0, ownedText: `Lv.${S.ownS[sk.id] || 0}`, hint: sourceHintFor('skin', sk) })).join('');
       html += `<div class="col-head"><span>🪖 투구·갑옷 부품 (${counts.gear[0]}/${counts.gear[1]})</span></div>`;
@@ -13048,7 +13263,7 @@ html, body { touch-action: manipulation; }
       const pageList = list.slice(page * BESTIARY_PAGE_SIZE, (page + 1) * BESTIARY_PAGE_SIZE);
       const winStart = Math.max(0, Math.min(pages - 5, page - 2));
       const pageNums = []; for (let i = winStart; i < Math.min(pages, winStart + 5); i++) pageNums.push(i);
-      html += `<div class="section-title"><span>📖 1920종 몬스터 도감</span><span>발견 ${bestGot}/${BESTIARY_TOTAL} · 마일스톤 ${bestMs}/${BESTIARY_TOTAL * 3}</span></div>` +
+      html += `<div class="section-title"><span>📖 몬스터 도감</span><span>발견 ${bestGot}/${BESTIARY_TOTAL} · 마일스톤 ${bestMs}/${BESTIARY_TOTAL * 3}</span></div>` +
         `<div class="codex-prog"><div style="width:${(bestGot / BESTIARY_TOTAL * 100).toFixed(1)}%"></div></div>` +
         `<div class="empty-note" style="padding:4px 2px 5px">64 프로토타입 × 10 원소 테마 × 3 등급(일반·정예·군주) = <b>${BESTIARY_TOTAL}종</b>. 각 항목 10 / 50 / 200킬 달성 시 영구 스탯 보너스(+${BESTIARY_BONUS.atkPct}% 공격력 · +${BESTIARY_BONUS.hpPct}% 체력 · +${BESTIARY_BONUS.defPct}% 방어력)를 지급합니다.</div>` +
         `<div class="chip-row" style="gap:3px"><button class="chip ${_bestFilter.tier === -1 ? 'on' : ''}" data-bftier="-1" style="padding:2px 7px;font-size:8.5px">등급 전체</button>${BESTIARY_TIER_NAMES.map((nm, i) => `<button class="chip ${_bestFilter.tier === i ? 'on' : ''}" data-bftier="${i}" style="padding:2px 7px;font-size:8.5px">${nm}</button>`).join('')}</div>` +
@@ -13211,7 +13426,7 @@ html, body { touch-action: manipulation; }
     return `<div class="section-title"><span>🪄 헤어숍 · 성형 (${gLabel} 전용 풀)</span><button class="btn btn-mini btn-gold" id="lookGoGacha">🎰 뽑기</button></div>` +
       `<button class="piece-btn ${!curH && !curF ? 'on' : ''}" data-lookitem="look_base"><span>순정 헤어·얼굴</span><small>기본 갈색 머리와 순정 얼굴</small></button>` +
       items.map(card).join('') +
-      `<div class="empty-note" style="padding:3px 0 0">획득한 룩만 착용 가능 · 프리미엄 L 룩은 남/여 성별 전용입니다. 1920종 도감과 함께 수집하는 외형 룩.</div>`;
+      `<div class="empty-note" style="padding:3px 0 0">획득한 룩만 착용 가능 · 프리미엄 L 룩은 남/여 성별 전용입니다.</div>`;
   }
   function _wireLookShop() {
     const box = $('lookShop'); if (!box) return;
@@ -13589,7 +13804,7 @@ html, body { touch-action: manipulation; }
         heroAttackPhase, heroMotionState, monsterMotionState, drawGhosts, syncControlLayout, vfxSeqState, drawChargeFx,
         effectivePiece, equippedItemForSlot, itemTransmogOf, setItemTransmog, defaultPieceForSlot, wardrobePiece, weaponLayerFor,
         getWeaponDraws: () => _weaponDraws,
-        getOffhandDraws: () => _offhandDraws, getCapeRig: () => _lastCapeRig, getHeroRigPose: () => _lastHeroPose,
+        getOffhandDraws: () => _offhandDraws, getCapeRig: () => _lastCapeRig, getHeroRigPose: () => _lastHeroPose, getAtkVar: () => _lastAtkVar, getAllyUnits: () => allyUnits, syncAllyUnits, nextAtkVariant, atkVarFamily, ATK_VARIANTS,
         capeSwayStrips, weaponSwingPose, weaponKindOfLayer, normAng: _normAng, signedAng: _signedAng,
         openTabDrawer, closeTabDrawer, getDrawerOpen: () => !!S.drawerOpen, updateProfileCard, drawPortrait: (cv, big) => drawPortrait(cv, big), getProfAvaDraws: () => _profAvaDraws, getProfAvaKey: () => _profAvaKey,
         switchTownMode, goToTownAndOpenSalon, openSalonModal, renderSalonModal, drawSalonPreview,
