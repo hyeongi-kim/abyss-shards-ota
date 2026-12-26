@@ -7826,6 +7826,10 @@ html, body { touch-action: manipulation; }
   //  · Idle breathing · Walk 4f stride · Jump/Fall · Attack · Hit recoil · Die · one single 모험가 (no knight class)
   const SD2_HERO_SCALE = 0.80;               // world px per frame px
   const SD2_HERO_FEET = 3;                   // frame px from bottom edge to the sole baseline
+  // v1.0.7 (#11933): 맵 위 지상 동료는 '메인 1명'만 표시하고, 그 실루엣 높이를 영웅과 동일(1.0×)하게 맞춘다.
+  //   알파 실루엣 실측(2026-12-26): 영웅 m_idle 215px/226 · f_idle 210px/220 · 동료 al1 133/137 · al2 132/137 · al4 132/137 · al5 133/145
+  const SD2_HERO_VIS = { m: { h: 226, top: 8, bot: 222 }, f: { h: 220, top: 7, bot: 216 } };
+  const SD2_ALLY_VIS = { al1: { h: 137, top: 2, bot: 134 }, al2: { h: 137, top: 3, bot: 134 }, al4: { h: 137, top: 3, bot: 134 }, al5: { h: 145, top: 10, bot: 142 } };
   // v1.0.3.4: ALL 7 weapon classes own a real 3-frame attack sequence (windup → impact+VFX → follow-through)
   //   파일명: v2/hero/sd2/{m,f}_atk_{sword|great|axe|spear|bow|staff|dagger}_{0,1,2}.png — 도끼는 더 이상 대검 별칭이 아니다
   const SD2_ATK_BY_CLASS = { '대검': 'great', '도끼': 'axe', '창': 'spear', '활': 'bow', '지팡이': 'staff', '단검/쌍검': 'dagger' };
@@ -9727,7 +9731,7 @@ html, body { touch-action: manipulation; }
     const drawList = [{ y: hero.y, type: 'hero' }];
     for (const e of enemies) drawList.push({ y: e.y + (e.dead ? -2 : 0), type: 'enemy', e });
     for (const bm of beams) drawList.push({ y: bm.y, type: 'beam', bm });
-    for (const u of allyUnits) drawList.push({ y: u.y, type: 'ally', u });
+    for (const u of allyUnits) { if (!u.isMain) continue; drawList.push({ y: u.y, type: 'ally', u }); }   // v1.0.7 (#11933): 지상 동료 스프라이트는 메인 1명만 (보조는 스탯·지원 공격 효과만 유지)
     drawList.sort((a, b) => a.y - b.y);
     if (!S.inTown) {
       _lastDrawOrder = drawList.map(it => ({
@@ -9967,43 +9971,55 @@ html, body { touch-action: manipulation; }
   function _drawAllyUnit(u) {
     try {
       const al = u && u.al; if (!al) return;
+      if (u && u.isMain === false) return;   // v1.0.7 (#11933): 지상 동료 스프라이트는 메인만
       const col = al.col || '#7dd3fc';
       const L = _curLight || TOWN_LIGHTING;
       const ax = u.x, ay = u.y;
       const atk = (u.atkT || 0) > 0;
       const atkP = atk ? 1 - (u.atkT / Math.max(0.01, u.atkMax || 0.3)) : 0;
       const fi = atk ? 1 : 0;
-      drawContactShadow(ctx, ax, ay + 2, 19, 6.2, L, 0.35, 0.9);
+      // v1.0.7 (#11933): 메인 동료 크기 = 영웅과 동일한 실루엣 높이(1.0×) + 같은 발바닥 기준선
+      const hg = (typeof S !== 'undefined' && S.gender === 'female') ? 'f' : 'm';
+      const HV = SD2_HERO_VIS[hg] || SD2_HERO_VIS.m;
+      const heroVisW = (HV.bot - HV.top) * SD2_HERO_SCALE;                  // 영웅 실루엣 높이(월드 px)
+      const heroSole = (SD2_HERO_FEET - (HV.h - HV.bot)) * SD2_HERO_SCALE;  // 영웅 발바닥 기준선(앵커 y 기준 오프셋)
+      drawContactShadow(ctx, ax, ay + 2, Math.max(19, heroVisW * 0.11), Math.max(6.2, heroVisW * 0.034), L, 0.35, 0.9);
       ctx.save();
       if (!S.lowFx) {
         ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = 0.20 + 0.08 * Math.sin((u.anim || 0) * 0.9);
-        const gg = ctx.createRadialGradient(ax, ay - 32, 2, ax, ay - 32, 40);
+        const gy = ay - heroVisW * 0.5, gr = heroVisW * 0.34;
+        const gg = ctx.createRadialGradient(ax, gy, 2, ax, gy, gr);
         gg.addColorStop(0, hexA(col, 0.5)); gg.addColorStop(1, hexA(col, 0));
-        ctx.fillStyle = gg; ctx.beginPath(); ctx.arc(ax, ay - 32, 40, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+        ctx.fillStyle = gg; ctx.beginPath(); ctx.arc(ax, gy, gr, 0, Math.PI * 2); ctx.fill(); ctx.restore();
       }
       const im = al.sd2 ? (sd2AllyImg(al.id, fi) || sd2AllyImg(al.id, 0)) : null;
       const face = (u.faceSign || 1) >= 0 ? 1 : -1;
       if (im) {
-        const fh = 92, fw = fh * (im.width || im.naturalWidth) / Math.max(1, (im.height || im.naturalHeight));
+        const iw = im.width || im.naturalWidth || 1, ih = im.height || im.naturalHeight || 1;
+        const AV = SD2_ALLY_VIS[al.id] || { h: ih, top: Math.round(ih * 0.02), bot: Math.round(ih * 0.98) };
+        const k = heroVisW / Math.max(1, (AV.bot - AV.top));   // 월드 px / 동료 프레임 px → 실루엣 높이 1.0× 영웅
+        const dw = iw * k, dh = ih * k;
         const bob = u.moving ? Math.abs(Math.sin(u.walk || 0)) * 2.6 : Math.sin((u.anim || 0) * 0.7) * 1.2;
-        ctx.translate(ax, ay + 2);
+        const yTop = heroSole - AV.bot * k - bob;
+        ctx.translate(ax, ay);
         ctx.scale(face, 1);
         if (u.moving) ctx.rotate(0.05 + Math.sin(u.walk || 0) * 0.03);
         if (atk) { const lunge = Math.sin(Math.min(1, atkP) * Math.PI); ctx.translate(lunge * 16, -lunge * 2); ctx.rotate(-0.12 + 0.26 * Math.min(1, atkP)); }
-        ctx.drawImage(im, -fw / 2, -fh + 1 - bob, fw, fh);
+        ctx.drawImage(im, -dw / 2, yTop, dw, dh);
       } else {
         const alKey = allySprKey(al);
         const bob = u.moving ? Math.abs(Math.sin(u.walk || 0)) * 2.2 : 0;
+        const ls = Math.max(44, heroVisW * 0.86);
         ctx.save(); ctx.translate(ax, ay); ctx.scale(face, 1);
         if (atk) { const lunge = Math.sin(Math.min(1, atkP) * Math.PI); ctx.translate(lunge * 14, -lunge * 2); }
         ctx.globalAlpha = 0.95;
-        if (!drawSprite(ctx, alKey, 0, -20 - bob, 40, 40, {})) { ctx.fillStyle = col; ctx.fillRect(-5, -26 - bob, 10, 12); }
+        if (!drawSprite(ctx, alKey, 0, heroSole - ls / 2 - bob, ls, ls, {})) { ctx.fillStyle = col; ctx.fillRect(-ls * 0.12, heroSole - ls - bob, ls * 0.24, ls * 0.3); }
         ctx.restore();
       }
       ctx.restore();
     } catch (_) {}
   }
-  function drawAllySpirit(al) { const u = (typeof allyUnits !== 'undefined' ? allyUnits.find(x => x.al === al || x.id === al.id) : null); if (u) _drawAllyUnit(u); }
+  function drawAllySpirit(al) { const u = (typeof allyUnits !== 'undefined' ? allyUnits.find(x => x.al === al || x.id === al.id) : null); if (u && u.isMain) _drawAllyUnit(u); }
   // ── monster entity draw (themed proto sprite + tier aura/pillar + hp bar) ────
   function _drawMonsterEntity(e, bgKey) {
     const mk = MON_KINDS[e.kind] || {};
@@ -15179,7 +15195,7 @@ html, body { touch-action: manipulation; }
         SKEL_PARTS, RIG_JOINTS, skelKey, skelReady, ensureHeroRig, getHeroRig: () => _lastHeroRig,
         SD2_HERO_NAMES, SD2_MOB_IDS, sd2HeroImg, sd2HeroReady, sd2MobImg, sd2MobReady, heroSd2Frame, sd2HeroLook, sd2Tint, getHeroFrame: () => _lastHeroFrame, SD2_HERO_SCALE,
         // v1.0.3.7: 공격/걷기 장비 정렬 + 등급별 무기 비주얼 hooks
-        SD2_WALK_ANCHOR, SD2_HAND_WALK, SD2_ATK_ANCHOR, sd2AtkAnchor, sd2AtkGearLayer, sd2BodyMask, sd2GradeWeaponImg, sd2AtkFrameFacesRight, getGradeWCache: () => _sd2GradeWCache, getAtkGearCache: () => _sd2AtkGearCache, getAtkAnchorRaw: () => (typeof SD2_ATK_ANCHOR !== 'undefined' ? SD2_ATK_ANCHOR : null),
+        SD2_WALK_ANCHOR, SD2_HAND_WALK, SD2_ATK_ANCHOR, sd2AtkAnchor, sd2AtkGearLayer, sd2BodyMask, sd2GradeWeaponImg, sd2AtkFrameFacesRight, getAllyUnits: () => allyUnits, getGradeWCache: () => _sd2GradeWCache, getAtkGearCache: () => _sd2AtkGearCache, getAtkAnchorRaw: () => (typeof SD2_ATK_ANCHOR !== 'undefined' ? SD2_ATK_ANCHOR : null),
         // v1.0.3.3: 🌳 모험가 장비 트리 (4계열 × 8등급) + modular diff-layer hooks
         GEAR_LINES, GEAR_GRADES, GEAR_TREE, GEAR_SLOTS, GEAR_SLOT_LABEL, GEAR_SLOT_ICON, GEAR_TIER_NAMES, GEAR_ITEM_NAMES, GEAR_DEFAULT_EQ, SD2_LAYER_OFF, gearItem, gearLine, gearGrade, gearStatText,
         sd2ModImg, sd2ModReady, sd2ModKey, sd2ModPath, sd2GearLayerImg, sd2GearTint, sd2GearAura, gearTreePanelHtml,
