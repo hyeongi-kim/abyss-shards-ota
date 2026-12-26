@@ -2634,6 +2634,18 @@ html, body { touch-action: manipulation; }
   function sd2L4fPath(key, part, lineKey) { const st = SD2_L4F[key]; if (!st) return ''; if (part === 'base') return st.base || ''; return (st[part] && st[part][lineKey]) || ''; }
   function sd2L4fKey(key, part, lineKey) { return 'l4f_' + key + '_' + (part === 'base' ? 'base' : (part + '_' + lineKey)); }
   function sd2L4fLoad(key, part, lineKey) { const p = sd2L4fPath(key, part, lineKey); if (!p) return null; return artLoad(sd2L4fKey(key, part, lineKey), p); }
+  // ── v1.0.8 (#12264/#12339): 히어로 만니킨화 — 벌거벗은 머리·빈 얼굴 '만니킨 몸' + 모션별 '헤어/표정' 레이어 ─────────────
+  //   · 만니킨 몸(sd2_man/m_man_{pose}.png)은 눈·입·머리카락이 전혀 없다 → 그 위에 헤어 레이어(모션별 흐름) + 표정 레이어(모션별 표정)를 얹는다.
+  //   · 투구/모자(helm) 착용 시: 헤어 레이어를 그리지 않는다 → 어떤 투구에도 머리카락이 밖으로 튀어나오지 않음 (#12311).
+  //   · 합성 순서: [cape] → 만니킨 몸 → 헤어(투구 없을 때) → 표정 → [armor] → [helm]
+  const SD2_MAN_POSES = ['idle', 'walkpose', 'atkpose', 'hit', 'walk_0', 'walk_1', 'walk_2', 'walk_3', 'jump', 'fall', 'die'];
+  const SD2_MAN_HAIRS = ['base', 'silver', 'wolf', 'celestial', 'navy'];
+  const SD2_MAN_FACES = ['base', 'emerald', 'crimson'];
+  const SD2_L4F_HAIRS = ['base', 'silver', 'wolf', 'celestial', 'navy'];
+  const SD2_L4F_FACES = ['base', 'emerald', 'crimson'];
+  function sd2ManKey(kind, style, pose) { return kind === 'man' ? ('man_m_' + pose) : ('man_' + kind + '_' + style + '_' + pose); }
+  function sd2ManPath(kind, style, pose) { return kind === 'man' ? `v2/hero/sd2_man/m_man_${pose}.png` : `v2/hero/sd2_man/m_${kind}_${style}_${pose}.png`; }
+  function sd2ManLoad(kind, style, pose) { const k = sd2ManKey(kind, style, pose); if (ART_IMG[k]) return ART_IMG[k]; return artLoad(k, sd2ManPath(kind, style, pose)); }
   const BUNDLE_VERSION = '1.0.8'; // v1.0.8 OTA web bundle (부위별 4f 분리 레이어·동료 1.0×/공격 모션·장비 잠금/비교·보스 첫 클리어 팝업·5~8챕터 최종 보스 고유 패턴) (240스테이지 8×10·1~4챕터 최종 보스 고유 패턴·여캐/확장 통합 4프레임 모션·상세 스탯 가림 해소·OTA 업데이트 모달·데드 에셋 2차 정리)
   // Remote live-rate multipliers (overwritten by Supabase remote_config 'live_rates'; default 1× = offline-safe)
   const REMOTE_LIVE = { dropMult: 1, goldMult: 1, expMult: 1, eventLabel: '' };
@@ -3017,6 +3029,13 @@ html, body { touch-action: manipulation; }
     for (const skKey of ['seq_spin', 'seq_lightning', 'seq_meteor', 'seq_storm']) artLoad(skKey, `v2/vfx/${skKey}.png`);
     // v1.0.8: 부위별 4프레임 분리 레이어(레이어드 4f) 선로드 — base + 계열별 helm/armor/cape (맨머리 통합 시트 sd2_uni 는 v1.0.8부터 미사용·삭제)
     for (const _lk of Object.keys(SD2_L4F)) { const _st = SD2_L4F[_lk]; sd2L4fLoad(_lk, 'base'); for (const _pt of ['helm', 'armor', 'cape']) for (const _g2 of Object.keys(_st[_pt] || {})) sd2L4fLoad(_lk, _pt, _g2); }
+    // v1.0.8 (#12264): 히어로 만니킨 몸 + 모션별 헤어/표정 레이어 + 공격 l4f 만니킨/헤어/표정 시트 선로드
+    for (const _mp of SD2_MAN_POSES) { sd2ManLoad('man', null, _mp); for (const _hs of SD2_MAN_HAIRS) sd2ManLoad('hair', _hs, _mp); for (const _fs of SD2_MAN_FACES) sd2ManLoad('face', _fs, _mp); }
+    artLoad('l4fman_base_m_dagger', 'v2/hero/sd2_l4f/m_dagger_man.png');
+    for (const _hs2 of SD2_L4F_HAIRS) artLoad('l4fman_hair_m_dagger_' + _hs2, `v2/hero/sd2_l4f/m_dagger_hair_${_hs2}.png`);
+    for (const _fs2 of SD2_L4F_FACES) artLoad('l4fman_face_m_dagger_' + _fs2, `v2/hero/sd2_l4f/m_dagger_face_${_fs2}.png`);
+    // v1.0.8 (#12363): 무기 분리 레이어 — 무기 없는 만니킨 위에 등급 티어별(C/E/I/T) 단검 4프레임 레이어를 얹는다
+    for (const _wt of ['c', 'e', 'i', 't']) artLoad('l4fman_weapon_m_dagger_' + _wt, `v2/hero/sd2_l4f/m_dagger_weapon_${_wt}.png`);
     for (const tid of Object.keys(TOWN_ART)) artLoad('town_' + tid, townArtPath(tid));
   })();
   // v1.0.6 PERF: 몬스터 SD2 시트 지연 로더 — 스테이지/등장 몬스터만 필요할 때 로드
@@ -3061,6 +3080,7 @@ html, body { touch-action: manipulation; }
   const LOOK_ITEMS = [
     { id: 'look_base', name: '순정 헤어·얼굴', r: 'C', gender: 'both', kind: 'base', layer: null, desc: '기본 갈색 머리와 순정 얼굴' },
     { id: 'look_cool_emerald', name: '쿨 에메랄드 눈', r: 'R', gender: 'both', kind: 'face', layer: 'face_cool_emerald', desc: '에메랄드빛 냉정한 눈동자 (성형)' },
+    { id: 'look_crimson_fury', name: '크림슨 결의 눈', r: 'R', gender: 'both', kind: 'face', layer: 'face_crimson', desc: '진홍빛 결의의 눈동자 — 모션별 표정(성형)' },
     { id: 'look_sleek_navy', name: '슬릭 네이비 헤어', r: 'R', gender: 'both', kind: 'hair', layer: 'hair_sleek_navy', desc: '짙은 남색으로 빗어 넘긴 헤어 (헤어숍)' },
     { id: 'look_spiky_silver', name: '스파이크 실버 헤어', r: 'E', gender: 'both', kind: 'hair', layer: 'hair_spiky_silver', desc: '은빛으로 뻗친 스파이크 헤어 (헤어숍)' },
     { id: 'look_royal_wolf', name: '로열 울프', r: 'L', gender: 'm', kind: 'look', layer: 'look_royal_wolf', desc: '황금빛 갈기 + 금안 — 프리미엄 헤어·성형' },
@@ -3072,7 +3092,7 @@ html, body { touch-action: manipulation; }
   const LOOK_RATES = [
     { r: 'L', pct: 1.5, items: ['look_royal_wolf', 'look_celestial_ice', 'look_sakura_ribbon', 'look_moon_tiara'] },
     { r: 'E', pct: 6.5, items: ['look_spiky_silver'] },
-    { r: 'R', pct: 20.0, items: ['look_cool_emerald', 'look_sleek_navy'] },
+    { r: 'R', pct: 20.0, items: ['look_cool_emerald', 'look_crimson_fury', 'look_sleek_navy'] },
     { r: 'C', pct: 72.0, items: ['look_base'] },
   ];
   const LOOK_PITY = 100; // 100뽑 L(전설) 확정
@@ -8347,7 +8367,20 @@ html, body { touch-action: manipulation; }
       const baseK = sd2L4fKey(key, 'base');
       const baseImg = artReady(baseK) ? ART_IMG[baseK] : sd2L4fLoad(key, 'base');
       if (!baseImg) return null;
-      return { key, Wc: st.Wc, Hc: st.Hc, base: baseImg, armor: armorImg, helm: helmImg, cape: capeImg };
+      // v1.0.8 (#12264/#12339): 만니킨 몸 + 헤어/표정 레이어 (없으면 기존 base 시트로 폴백)
+      const ls2 = sd2LookStyles();
+      let manImg = _artImg('l4fman_base_' + key) || null;
+      const hairImg = manImg ? (_artImg('l4fman_hair_' + key + '_' + ls2.hair) || _artImg('l4fman_hair_' + key + '_base') || null) : null;
+      const faceImg = manImg ? (_artImg('l4fman_face_' + key + '_' + ls2.face) || _artImg('l4fman_face_' + key + '_base') || null) : null;
+      // v1.0.8 (#12363): 무기는 base 에 고정하지 않고 등급 티어(C/E/I/T)별 분리 레이어로 — idle·공격 무기 외형 통일
+      let weaponImg = null;
+      if (manImg && key === 'm_dagger') {
+        let gi3 = 0; try { const wg3 = (typeof heroWeaponInfo === 'function') ? heroWeaponInfo() : null; const g33 = wg3 && typeof gearGrade === 'function' ? gearGrade(wg3.grade || 'C') : null; gi3 = g33 ? (g33.gi || 0) : 0; } catch (_) {}
+        const wk3 = gi3 <= 1 ? 'c' : (gi3 <= 3 ? 'e' : (gi3 <= 5 ? 'i' : 't'));
+        weaponImg = _artImg('l4fman_weapon_' + key + '_' + wk3);
+        if (!weaponImg) manImg = null;   // 무기 레이어 미로드 → 무기 포함된 base 시트로 폴백
+      }
+      return { key, Wc: st.Wc, Hc: st.Hc, base: baseImg, man: manImg, hair: hairImg, face: faceImg, weapon: weaponImg, armor: armorImg, helm: helmImg, cape: capeImg };
     } catch (_) { return null; }
   }
   function heroFrameNativeFace(g, F) {
@@ -8422,6 +8455,37 @@ html, body { touch-action: manipulation; }
     return arr[((((idx | 0) % n) + n) % n)];
   }
   let _lastAtkVar = null; // v1.0.5 diagnostics: { family, index, id, label }
+  // ── v1.0.8 (#12264/#12339): 현재 착용 헤어·성형 룩 → 만니킨 레이어 스타일 키 ──
+  //   · hair: base / silver(스파이크 실버) / wolf(로열 울프) / celestial(셀레스티얼 아이스) / navy(슬릭 네이비)
+  //   · face: base / emerald(쿨 에메랄드) / crimson(크림슨 결의)
+  function sd2LookStyles() {
+    let hair = 'base', face = 'base';
+    try {
+      const hIt = (typeof activeLookItem === 'function') ? activeLookItem('hair') : null;
+      const fIt = (typeof activeLookItem === 'function') ? activeLookItem('face') : null;
+      if (hIt && hIt.kind === 'look') {
+        if (hIt.id === 'look_royal_wolf') { hair = 'wolf'; face = 'crimson'; }
+        else if (hIt.id === 'look_celestial_ice') { hair = 'celestial'; face = 'emerald'; }
+      } else {
+        const H = { look_sleek_navy: 'navy', look_spiky_silver: 'silver' };
+        const FC = { look_cool_emerald: 'emerald', look_crimson_fury: 'crimson' };
+        if (hIt && H[hIt.id]) hair = H[hIt.id];
+        if (fIt && FC[fIt.id]) face = FC[fIt.id];
+      }
+    } catch (_) {}
+    return { hair, face };
+  }
+  // 만니킨 레이어 이미지 조회(미로드 시 지연 로드). 스타일 레이어가 없으면 base 로 폴백.
+  function _sd2ManImg(kind, style, pose) {
+    if (!pose) return null;
+    if (typeof sd2ManKey !== 'function') return null;
+    let k = sd2ManKey(kind, style, pose);
+    if (artReady(k)) return ART_IMG[k];
+    try { sd2ManLoad(kind, style, pose); } catch (_) {}
+    if (artReady(k)) return ART_IMG[k];
+    if (style && style !== 'base') { const kb = sd2ManKey(kind, 'base', pose); if (artReady(kb)) return ART_IMG[kb]; }
+    return null;
+  }
 
   function drawHero(x, y) {
     const M = heroMotionState();
@@ -8432,6 +8496,8 @@ html, body { touch-action: manipulation; }
     const col = (C.w && C.w.glow) || '#7dd3fc';
     const L = _curLight || TOWN_LIGHTING;
     const look = sd2HeroLook();
+    const _ls = sd2LookStyles();                     // v1.0.8: 착용 헤어/성형 룩 스타일
+    const _wearHelm = !!(look.gear && look.gear.helm);   // 투구·모자 착용 중이면 헤어 레이어는 그리지 않는다 (#12311 머리카락 튀어나옴 0)
     const F = heroSd2Frame(M, cls, look);
     const layered = F.has && !F.artFrame;
     // v1.0.3.7: 공격 프레임에도 장비 유지 · 걷기 프레임은 walkpose 자세 장비 레이어
@@ -8446,7 +8512,7 @@ html, body { touch-action: manipulation; }
     const s = SD2_HERO_SCALE;
     const img = F.img;
     const aura = sd2GearAura(look, _W.grade);
-    _lastHeroFrame = { g: F.g, has: F.has, name: F.name, ready: !!img, armed: _W.armed, weapon: _W.cls || '', weaponGrade: _W.grade || 'C', artFrame: !!F.artFrame, atkGear, l4f: l4f ? l4f.key : null, l4fLayers: l4f ? { helm: !!l4f.helm, armor: !!l4f.armor, cape: !!l4f.cape } : null, isWalk: isWalkF, fam: F.fam || null, ph: F.ph, gearPose: isWalkF ? 'walkpose' : (l4f ? 'l4f' : (atkGear ? 'idle(masked)' : 'idle')), gear: look.gear, state: M.dead ? 'dead' : (atk ? ('atk_' + atk.name) : (hero.hurt > 0 ? 'hit' : (!grounded ? 'air' : (moving ? 'walk' : 'idle')))) };
+    _lastHeroFrame = { g: F.g, has: F.has, name: F.name, ready: !!img, armed: _W.armed, weapon: _W.cls || '', weaponGrade: _W.grade || 'C', artFrame: !!F.artFrame, atkGear, man: _sd2ManImg('man', null, F.name) ? 1 : 0, look: _ls, wearHelm: _wearHelm, l4f: l4f ? l4f.key : null, l4fLayers: l4f ? { helm: !!l4f.helm, armor: !!l4f.armor, cape: !!l4f.cape, man: !!l4f.man, hair: !!l4f.hair, face: !!l4f.face, weapon: !!l4f.weapon } : null, isWalk: isWalkF, fam: F.fam || null, ph: F.ph, gearPose: isWalkF ? 'walkpose' : (l4f ? 'l4f' : (atkGear ? 'idle(masked)' : 'idle')), gear: look.gear, state: M.dead ? 'dead' : (atk ? ('atk_' + atk.name) : (hero.hurt > 0 ? 'hit' : (!grounded ? 'air' : (moving ? 'walk' : 'idle')))) };
 
     const airLift = grounded ? 0 : Math.min(0.75, Math.abs(hero.vy || 0) / 900);
     const jk = hero.jumpT > 0 ? 1 - hero.jumpT / Math.max(0.01, hero.jumpMax) : -1;
@@ -8494,7 +8560,12 @@ html, body { touch-action: manipulation; }
       ctx.scale(-faceSign * s, s);
       ctx.globalAlpha = Math.max(0.15, 1 - dk * 0.55);
       ctx.translate(0, 2 - 4 * Math.sin(Math.min(1, dk * 2.2) * Math.PI * 0.5));
-      ctx.drawImage(img, -fw / 2, -fh + SD2_HERO_FEET, fw, fh);
+      const _manD = _sd2ManImg('man', null, F.name);
+      if (_manD) {
+        ctx.drawImage(_manD, -fw / 2, -fh + SD2_HERO_FEET, fw, fh);
+        if (!_wearHelm) { const _hrD = _sd2ManImg('hair', _ls.hair, F.name); if (_hrD) ctx.drawImage(_hrD, -fw / 2, -fh + SD2_HERO_FEET, fw, fh); }
+        const _fcD = _sd2ManImg('face', _ls.face, F.name); if (_fcD) ctx.drawImage(_fcD, -fw / 2, -fh + SD2_HERO_FEET, fw, fh);
+      } else ctx.drawImage(img, -fw / 2, -fh + SD2_HERO_FEET, fw, fh);
       ctx.restore();
       _lastHeroPose = { kind: cls, phase: 'dead', k: 0, sd2: true, frame: F.name, has: F.has, g: F.g };
       return;
@@ -8631,7 +8702,7 @@ html, body { touch-action: manipulation; }
       const fi = Math.max(0, Math.min(3, l4fFi < 0 ? 0 : l4fFi));
       const sx0 = fi * l4f.Wc;
       const dy0 = -l4f.Hc + SD2_HERO_FEET;
-      for (const lay of [l4f.cape, l4f.base, l4f.armor, l4f.helm]) {
+      for (const lay of [l4f.cape, l4f.man || l4f.base, _wearHelm ? null : l4f.hair, l4f.face, l4f.man ? l4f.weapon : null, l4f.armor, l4f.helm]) {
         if (lay) ctx.drawImage(lay, sx0, 0, l4f.Wc, l4f.Hc, -l4f.Wc / 2, dy0, l4f.Wc, l4f.Hc);
       }
     } else if (uni) {
@@ -8639,7 +8710,15 @@ html, body { touch-action: manipulation; }
       const fi = Math.max(0, Math.min(3, uniFi < 0 ? 0 : uniFi));
       ctx.drawImage(uni.img, fi * uni.Wc, 0, uni.Wc, uni.Hc, -uni.Wc / 2, -uni.Hc + SD2_HERO_FEET, uni.Wc, uni.Hc);
     } else {
-      ctx.drawImage(img, bx, by, fw, fh);
+      const _manI = _sd2ManImg('man', null, F.name);
+      if (_manI) {
+        // v1.0.8 (#12264/#12339): 만니킨 몸 → 헤어(모션별 흐름, 투구 없을 때만) → 표정(모션별 표정)
+        ctx.drawImage(_manI, bx, by, fw, fh);
+        if (!_wearHelm) { const _hrI = _sd2ManImg('hair', _ls.hair, F.name); if (_hrI) ctx.drawImage(_hrI, bx, by, fw, fh); }
+        const _fcI = _sd2ManImg('face', _ls.face, F.name); if (_fcI) ctx.drawImage(_fcI, bx, by, fw, fh);
+      } else {
+        ctx.drawImage(img, bx, by, fw, fh);
+      }
     }
     if (layered) { drawGearPart('armor'); drawGearPart('helm'); }
     // v1.0.3.7: 공격 중에도 갑옷·투구 유지 — 프레임 몸통 픽셀 마스크로 클리핑해 뜬 소매·팔 겹침 없음
@@ -10422,7 +10501,7 @@ html, body { touch-action: manipulation; }
       const nameY = eliteNameY != null ? eliteNameY : bossNameY;
       const badgeTxt = tier === 2 ? '👑 군주' : '✦ 정예';
       let badgeY;
-      if (nameY != null) badgeY = nameY - 14;
+      if (nameY != null) badgeY = nameY - (tier === 2 ? 20 : 17);   // v1.0.8: 👑 군주 배지가 보스 이름과 닿지 않게 +6px 여유
       else if (showBar) badgeY = ey - topH - 18;
       else badgeY = ey - topH - 14;
       ctx.font = '900 9px Galmuri11, sans-serif'; ctx.textAlign = 'center';
