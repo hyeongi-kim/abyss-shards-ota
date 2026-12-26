@@ -1294,13 +1294,16 @@ html, body { touch-action: manipulation; }
 
   <div class="hud">
     <div class="hud-left">
-      <button class="prof-card" id="profBtn" aria-label="프로필">
-        <canvas class="prof-ava" id="profAva" width="56" height="56"></canvas>
-        <span class="prof-meta">
-          <span class="prof-name"><span class="prof-lv" id="profLv">Lv.1</span><span class="prof-title" id="profTitle"></span><span id="profNick">모험가</span></span>
-          <span class="prof-sub"><span class="rank-badge" id="profRank">입문</span><span class="prof-pwr" id="pwrLbl">전투력 0</span></span>
-        </span>
-      </button>
+      <!-- v1.0.10 dark-gothic HUD: slim framed assembled-idle portrait + HP/MP + buff row + main ally mini bar -->
+      <div class="hud-idrow">
+        <button class="prof-card" id="profBtn" aria-label="프로필">
+          <span class="prof-frame"><canvas class="prof-ava" id="profAva" width="56" height="56"></canvas></span>
+          <span class="prof-meta">
+            <span class="prof-name"><span class="prof-lv" id="profLv">Lv.1</span><span class="prof-title" id="profTitle"></span><span id="profNick">모험가</span></span>
+            <span class="prof-sub"><span class="rank-badge" id="profRank">입문</span><span class="prof-pwr" id="pwrLbl">전투력 0</span></span>
+          </span>
+        </button>
+      </div>
       <div class="hp-dock">
         <div class="hp-stack">
           <div class="hp-frame">
@@ -1310,6 +1313,8 @@ html, body { touch-action: manipulation; }
           <div class="mp-frame"><div id="heroMpFill"></div><div id="heroMpTxt">MP 0 / 0</div></div>
         </div>
       </div>
+      <div class="status-row" id="buffRow" aria-label="상태 아이콘"></div>
+      <div class="ally-mini" id="allyMini" aria-label="메인 동료"></div>
       <div class="res">
         <div class="pill gold">🪙 <span id="goldLbl">0</span></div>
         <div class="pill gem">💎 <span id="gemLbl">0</span></div>
@@ -1403,17 +1408,17 @@ html, body { touch-action: manipulation; }
   <div class="bottom-bar" id="bottomBar">
     <button class="atk-btn" id="atkBtn" aria-label="공격">⚔</button>
     <button class="dash-btn" id="dashBtn" aria-label="대시 (3회 충전)"><span class="dash-ico">⚡</span><span class="dash-pips" id="dashPips"><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="dash-cnt" id="dashCnt">3</span></button>
-    <!-- v1.0.4: HP/MP 회복 물약 단축 도크 (수량 · 쿨타임 링 · 자동 토글 · ＋ 보충) -->
-    <div class="potion-dock" id="potionDock" role="group" aria-label="회복 물약">
-      <div class="pot-wrap">
-        <button class="pot-btn hp" id="potHpBtn" aria-label="HP 물약 사용 (체력 45% 회복)" title="HP 물약 — 즉시 체력 45% 회복"><span class="pot-ico">🧪</span><span class="pot-lbl">HP</span><span class="pot-cnt" id="potHpCnt">x0</span><div class="pot-cd" id="potHpCd"></div><span class="pot-cd-txt" id="potHpCdTxt"></span></button>
-        <button class="pot-buy" id="potHpBuy" aria-label="HP 물약 5개 구매" title="HP 물약 5개 구매 (🪙200)">＋</button>
+    <!-- v1.0.10: bottom-center slim dark-gothic Estus flasks — 체력/마나 성배 (무제한 · 쿨타임 재적용 · 강화 +0~+10 · 자동 마시기 %) -->
+    <div class="potion-dock estus" id="potionDock" role="group" aria-label="성배 (체력 · 마나)">
+      <div class="fl-wrap">
+        <button class="fl-btn hp" id="potHpBtn" aria-label="체력 성배 — 체력 회복 (쿨타임마다)" title="체력 성배 — 무제한 · 쿨타임마다 체력 회복"><span class="fl-fill" id="potHpFill"></span><span class="fl-ico">✚</span><span class="fl-cd-ring" id="potHpCd"></span><span class="fl-cd-txt" id="potHpCdTxt"></span><span class="fl-lvl" id="potHpLvl">+0</span><span class="fl-pct" id="potHpPct">45%</span></button>
+        <span class="fl-tag on" id="potHpTag">자동 40%</span>
       </div>
-      <div class="pot-wrap">
-        <button class="pot-btn mp" id="potMpBtn" aria-label="MP 물약 사용 (마나 45% 회복)" title="MP 물약 — 즉시 마나 45% 회복"><span class="pot-ico">💧</span><span class="pot-lbl">MP</span><span class="pot-cnt" id="potMpCnt">x0</span><div class="pot-cd" id="potMpCd"></div><span class="pot-cd-txt" id="potMpCdTxt"></span></button>
-        <button class="pot-buy" id="potMpBuy" aria-label="MP 물약 5개 구매" title="MP 물약 5개 구매 (🪙275)">＋</button>
+      <button class="fl-gear" id="flaskSetBtn" aria-label="성배 강화 · 자동 마시기 설정" title="성배 강화 · 자동 마시기 설정">⚙</button>
+      <div class="fl-wrap">
+        <button class="fl-btn mp" id="potMpBtn" aria-label="마나 성배 — 마나 회복 (쿨타임마다)" title="마나 성배 — 무제한 · 쿨타임마다 마나 회복"><span class="fl-fill" id="potMpFill"></span><span class="fl-ico">✦</span><span class="fl-cd-ring" id="potMpCd"></span><span class="fl-cd-txt" id="potMpCdTxt"></span><span class="fl-lvl" id="potMpLvl">+0</span><span class="fl-pct" id="potMpPct">45%</span></button>
+        <span class="fl-tag on" id="potMpTag">자동 30%</span>
       </div>
-      <button class="pot-auto on" id="potAutoBtn" aria-label="자동 물약 토글" title="HP 40% 이하 / MP 30% 이하에서 자동 사용">자동 ON</button>
     </div>
     <div class="skills-bar" id="skillBar"></div>
     <nav class="nav" id="nav">
@@ -1636,6 +1641,364 @@ html, body { touch-action: manipulation; }
     <button class="btn btn-gold" style="width:100%" id="offlineCloseBtn">수령</button>
   </div>
 </div>
+
+<!-- v1.0.10: 성배(에스트) 강화 + 자동 마시기 설정 팝업 -->
+<div class="char-modal" id="flaskModal">
+  <div class="char-card flask-card">
+    <div class="modal-head"><span class="modal-title">⚗ 성배 강화 · 자동 마시기</span><button class="modal-x" id="flaskCloseBtn">닫기</button></div>
+    <div id="flaskBody"></div>
+  </div>
+</div>
+
+<style id="v110-gothic">
+/* ═══════════════════════════════════════════════════════════════════════════
+   v1.0.10 — DARK GOTHIC UI · MOBA ARC SKILLS · ESTUS FLASKS
+   · deep obsidian translucent panels · thin antique bronze (#8b6f47) / dark crimson (#9e2a2b) borders
+   · crisp slim light typography · corner ticks · NO rounded bulky gold cartoon cards · NO minimap · NO combo counter
+   ═══════════════════════════════════════════════════════════════════════════ */
+:root {
+  --g-panel: rgba(15, 13, 17, 0.93);
+  --g-panel2: rgba(22, 18, 24, 0.95);
+  --g-bronze: #8b6f47;
+  --g-bronze-hi: #c9a66b;
+  --g-bronze-lo: #4a3a28;
+  --g-crimson: #9e2a2b;
+  --g-crimson-hi: #d65550;
+  --g-txt: #ece3d2;
+  --g-muted: #9c8f79;
+  --g-gold: #d8b46a;
+}
+
+/* ───────────────────────────── 1) COMBAT HUD — TOP LEFT ───────────────────────────── */
+.hud { height: 100px; padding: 5px 8px 0; }
+.hud-left { position: relative; width: 214px; gap: 2px !important; align-items: flex-start !important; }
+.hud-idrow { display: flex; align-items: center; gap: 6px; }
+.prof-card { display: flex; align-items: center; gap: 6px !important; height: 42px !important; padding: 0 10px 0 0 !important; border-radius: 1px !important; background: linear-gradient(180deg, rgba(21, 17, 22, 0.94) 0%, rgba(8, 7, 10, 0.94) 100%) !important; border: 1px solid var(--g-bronze) !important; border-left: 2px solid var(--g-crimson) !important; border-top-color: var(--g-bronze-hi) !important; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 235, 200, 0.06) !important; }
+.prof-card .prof-meta { border-radius: 0 !important; }
+.prof-frame { position: relative; width: 40px; height: 40px; flex: 0 0 40px; border: 1px solid var(--g-bronze-hi); outline: 1px solid #15100b; outline-offset: 1px; background: radial-gradient(circle at 50% 68%, #2a2030 0%, #0a080c 78%); overflow: hidden; box-shadow: 0 0 10px rgba(0, 0, 0, 0.7), inset 0 0 8px rgba(0, 0, 0, 0.6); }
+.prof-frame::before, .prof-frame::after { content: ''; position: absolute; width: 6px; height: 6px; pointer-events: none; z-index: 2; }
+.prof-frame::before { top: 0; left: 0; border-top: 1.5px solid #f0d9a6; border-left: 1.5px solid #f0d9a6; }
+.prof-frame::after { bottom: 0; right: 0; border-bottom: 1.5px solid #f0d9a6; border-right: 1.5px solid #f0d9a6; }
+.prof-ava { width: 38px !important; height: 38px !important; margin: 0 !important; border-radius: 0 !important; border: none !important; box-shadow: none !important; background: transparent !important; display: block; }
+.prof-name { font-size: 11px !important; font-weight: 900; color: #f0e6d2 !important; letter-spacing: 0.3px; max-width: 132px !important; }
+.prof-lv { color: #e2bd78 !important; font-size: 9px !important; }
+.prof-title { font-size: 8px !important; }
+.prof-sub { font-size: 8px !important; color: var(--g-muted) !important; gap: 4px !important; }
+.prof-pwr { color: #e2bd78 !important; max-width: 108px !important; font-weight: 800; }
+.rank-badge { border-radius: 1px !important; font-size: 7.5px !important; padding: 0 3px !important; background: rgba(158, 42, 43, 0.16) !important; border: 1px solid rgba(158, 42, 43, 0.7) !important; }
+.hp-dock { width: 214px !important; padding: 0 !important; }
+.hp-dock .hp-stack { width: 100%; }
+.hp-dock .hp-frame { height: 13px !important; border: 1px solid rgba(158, 42, 43, 0.85) !important; border-top-color: rgba(220, 96, 90, 0.9) !important; border-radius: 1px !important; background: linear-gradient(180deg, #150708, #070304) !important; box-shadow: 0 0 9px rgba(158, 42, 43, 0.35), inset 0 1px 2px #000 !important; }
+.hp-dock .hp-frame::before, .hp-dock .hp-frame::after { display: none !important; }
+#heroHpFill { background: linear-gradient(180deg, #e2554e 0%, #a11f22 55%, #5a0e12 100%) !important; box-shadow: inset 0 1px 0 rgba(255, 170, 160, 0.35) !important; }
+.hp-dock #heroHpTxt { font-size: 7.5px !important; line-height: 11px !important; letter-spacing: 0.2px; color: #fff3ec !important; }
+.hp-dock .mp-frame { position: relative; height: 9px !important; margin-top: 2px !important; border: 1px solid rgba(70, 108, 190, 0.8) !important; border-radius: 1px !important; background: linear-gradient(180deg, #060a18, #03040a) !important; overflow: hidden; box-shadow: 0 0 8px rgba(60, 110, 220, 0.25) inset !important; }
+#heroMpFill { background: linear-gradient(180deg, #86b8ff 0%, #2c5fd4 58%, #142b72 100%) !important; }
+.hp-dock #heroMpTxt { font-size: 6.5px !important; line-height: 8px !important; color: #e6f0ff !important; opacity: 0.95; }
+
+/* compact buff / status icon row (JS fill: #buffRow) */
+.status-row { display: flex; align-items: center; gap: 3px; width: 214px; height: 18px; margin-top: 1px; overflow: hidden; }
+.st-chip { display: inline-flex; align-items: center; gap: 2px; height: 17px; padding: 0 4px; border: 1px solid rgba(139, 111, 71, 0.6); border-radius: 1px; background: rgba(12, 10, 14, 0.86); color: #c9bca2; font-size: 7px; font-weight: 900; letter-spacing: 0.1px; white-space: nowrap; flex: 0 0 auto; line-height: 1; }
+.st-chip .i { font-size: 9px; line-height: 1; }
+.st-chip.on { border-color: var(--g-crimson); color: #f3ddc8; box-shadow: 0 0 6px rgba(158, 42, 43, 0.45); }
+.st-chip.gold { border-color: rgba(201, 166, 107, 0.75); color: #ecd6a6; }
+.st-chip.blue { border-color: rgba(70, 108, 190, 0.85); color: #bcd6ff; }
+.st-chip.dim { opacity: 0.55; }
+
+/* main ally mini bar (smaller, right under the buff row) */
+.ally-mini { display: flex; align-items: center; gap: 4px; width: 214px; height: 19px; padding: 0 4px 0 2px; border: 1px solid rgba(139, 111, 71, 0.4); border-left: 2px solid var(--g-bronze); border-radius: 1px; background: linear-gradient(90deg, rgba(15, 12, 16, 0.88), rgba(10, 8, 12, 0.62)); overflow: hidden; }
+.ally-mini .am-ico { width: 15px; height: 15px; object-fit: contain; image-rendering: pixelated; flex: 0 0 15px; }
+.ally-mini .am-name { font-size: 7px; font-weight: 900; color: #e4d8bf; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 74px; }
+.ally-mini .am-lv { font-size: 6.5px; font-weight: 900; color: #e2bd78; white-space: nowrap; }
+.ally-mini .am-bar { flex: 1 1 auto; min-width: 18px; height: 4px; background: #0a0709; border: 1px solid rgba(139, 111, 71, 0.45); overflow: hidden; }
+.ally-mini .am-bar i { display: block; height: 100%; width: 100%; background: linear-gradient(90deg, #6a4c26, #d8b46a); }
+.ally-mini.none { opacity: 0.55; }
+
+.hud-left .res { display: flex; gap: 4px; padding-left: 0 !important; }
+.hud-left .pill { min-height: 17px !important; padding: 0 7px !important; font-size: 8.5px !important; border-radius: 1px !important; background: linear-gradient(180deg, rgba(21, 17, 22, 0.94), rgba(8, 7, 10, 0.94)) !important; border: 1px solid rgba(139, 111, 71, 0.6) !important; box-shadow: none !important; }
+.hud-left .pill.gold { color: #ecd6a6 !important; }
+.hud-left .pill.gem { color: #c9c0ff !important; }
+.core-strip { top: 136px !important; left: 8px !important; padding: 1px 5px !important; max-width: 214px !important; background: rgba(10, 8, 12, 0.62) !important; border: 1px solid rgba(139, 111, 71, 0.3) !important; border-radius: 1px !important; }
+#bestHud { color: #b9ab92 !important; }
+#verLbl { color: #c9a66b !important; }
+
+/* ───────────────────────────── 2) COMBAT HUD — TOP RIGHT ───────────────────────────── */
+.hud-right { gap: 4px !important; }
+.radar-wrap { display: none !important; }
+.hud-icons { gap: 3px !important; padding-top: 1px !important; }
+.hud-icons .hud-btn { min-height: 23px !important; padding: 2px 6px !important; font-size: 9px !important; border-radius: 1px !important; background: linear-gradient(180deg, rgba(22, 18, 24, 0.94), rgba(8, 7, 10, 0.94)) !important; border: 1px solid rgba(139, 111, 71, 0.7) !important; border-top-color: rgba(201, 166, 107, 0.8) !important; color: #d9ccb2 !important; box-shadow: 0 1px 5px rgba(0, 0, 0, 0.5) !important; }
+.hud-icons .hud-btn.auto-adv { font-size: 8.5px !important; }
+.hud-icons .hud-btn.auto-adv.on { border-color: var(--g-crimson) !important; color: #ffe9d6 !important; background: linear-gradient(180deg, rgba(112, 28, 28, 0.95), rgba(44, 11, 12, 0.95)) !important; box-shadow: 0 0 8px rgba(158, 42, 43, 0.55) !important; }
+.hud-icons .hud-btn.auto-adv.mode-basic, .hud-icons .hud-btn.auto-adv.mode-full { border-color: var(--g-crimson) !important; color: #ffe9d6 !important; }
+.app .tracker { top: 34px !important; right: 8px !important; width: 204px !important; padding: 4px 7px 5px !important; gap: 3px !important; background: linear-gradient(180deg, rgba(16, 13, 17, 0.9) 0%, rgba(8, 7, 10, 0.82) 100%) !important; border: 1px solid rgba(139, 111, 71, 0.7) !important; border-left: 2px solid var(--g-crimson) !important; border-radius: 1px !important; box-shadow: 0 3px 12px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 235, 200, 0.05) !important; }
+.tracker-line { font-size: 9px !important; color: #e6dac2 !important; }
+.tracker-line #stageLbl { color: #ecd6a6 !important; }
+.trk-sep { color: var(--g-crimson-hi) !important; }
+#trkProg { color: #d9c7a4 !important; }
+#mobCnt { color: #9fb0cc !important; }
+.tracker .q-track { height: 9px !important; border: 1px solid rgba(139, 111, 71, 0.55) !important; border-radius: 1px !important; background: #09070a !important; }
+.tracker .q-fill { background: linear-gradient(90deg, #7a1f22, #c9a66b) !important; }
+.tracker .q-txt { font-size: 6.5px !important; color: #f3ead6 !important; }
+.tracker .boss-btn { border-radius: 1px !important; }
+.tracker .climb-tog { border-radius: 1px !important; background: linear-gradient(180deg, #1b161c, #0b090d) !important; border: 1px solid rgba(139, 111, 71, 0.55) !important; color: #b9aa8e !important; }
+.tracker .climb-tog.on { color: #c8ffe6 !important; border-color: #4aa984 !important; background: linear-gradient(180deg, #17402e, #0a2218) !important; }
+
+/* concise quest line */
+.app .mq-banner { top: 100px !important; right: 8px !important; width: 204px !important; min-height: 0 !important; padding: 3px 5px !important; gap: 4px !important; border: 1px solid rgba(139, 111, 71, 0.55) !important; border-right: 2px solid var(--g-crimson) !important; border-radius: 1px !important; background: linear-gradient(90deg, rgba(14, 11, 15, 0.88), rgba(22, 17, 19, 0.88)) !important; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.45) !important; }
+.mq-badge { border-radius: 1px !important; background: linear-gradient(180deg, #b98f52, #6e4d26) !important; color: #1a1208 !important; font-size: 7px !important; padding: 1px 4px !important; letter-spacing: 0.2px; }
+.mq-banner.repeat .mq-badge { background: linear-gradient(180deg, #9aa4c2, #4e5a78) !important; color: #0b1020 !important; }
+.mq-title { font-size: 8px !important; color: #eadcc0 !important; }
+.mq-prog { color: #e2bd78 !important; }
+.mq-track { height: 3px !important; border-radius: 0 !important; background: #09070a !important; margin-top: 2px !important; }
+.mq-fill { background: linear-gradient(90deg, #7a1f22, #c9a66b) !important; }
+.mq-reward { font-size: 7px !important; color: #d8b46a !important; }
+.mq-claim { border-radius: 1px !important; font-size: 7.5px !important; min-height: 20px !important; padding: 1px 5px !important; border-color: rgba(139, 111, 71, 0.6) !important; background: #141018 !important; color: #a3947c !important; }
+.mq-claim:not(:disabled) { background: linear-gradient(180deg, #c9a66b, #7a4a24) !important; border-color: #f0d9a6 !important; color: #1a1208 !important; }
+.mq-banner.guide { border-color: rgba(201, 166, 107, 0.55) !important; box-shadow: none !important; }
+
+/* #12867: user asked for NO hit/combo counter */
+.combo-box { display: none !important; }
+
+/* ───────────────────────────── 3) BOTTOM NAV — slim gothic tabs w/ bronze-crimson underline ───────────────────────────── */
+.nav { right: 6px !important; bottom: 3px !important; gap: 2px !important; }
+.nav button { position: relative; width: 40px !important; height: 31px !important; border-radius: 1px !important; border: 1px solid rgba(139, 111, 71, 0.32) !important; border-top: 1px solid rgba(139, 111, 71, 0.32) !important; background: linear-gradient(180deg, rgba(19, 16, 20, 0.9), rgba(8, 7, 10, 0.94)) !important; color: #94876f !important; font-size: 7px !important; letter-spacing: -0.2px; gap: 1px !important; box-shadow: none !important; }
+.nav button .n-ico { font-size: 11px !important; line-height: 1 !important; filter: grayscale(0.85) brightness(0.72); opacity: 0.85; }
+.nav button.on { border-color: rgba(139, 111, 71, 0.75) !important; border-top: 1px solid rgba(139, 111, 71, 0.75) !important; color: #f4e6c8 !important; background: linear-gradient(180deg, rgba(40, 26, 22, 0.95), rgba(14, 11, 12, 0.96)) !important; box-shadow: inset 0 0 14px rgba(158, 42, 43, 0.22) !important; }
+.nav button.on .n-ico { filter: none; }
+.nav button.on::after { content: ''; position: absolute; left: 2px; right: 2px; bottom: -1px; height: 2px; background: linear-gradient(90deg, #9e2a2b, #d8b46a 55%, #9e2a2b); box-shadow: 0 0 6px rgba(201, 166, 107, 0.55); }
+
+/* ───────────────────────────── 4) MOBA THUMB ARC — attack bottom-right + skills/dash curving up-left ───────────────────────────── */
+.atk-btn { position: absolute; right: 10px !important; bottom: 40px !important; width: 68px !important; height: 68px !important; border-radius: 50% !important; border: 1.5px solid #c9a66b !important; border-top-color: #f0d9a6 !important; border-bottom-color: #5a3320 !important; background: radial-gradient(circle at 46% 34%, #6a2420 0%, #3a1214 46%, #14070a 100%) !important; color: #ffe9d2 !important; font-size: 26px !important; box-shadow: 0 0 0 2px #100a0a, 0 0 20px rgba(158, 42, 43, 0.55), inset 0 1px 0 rgba(255, 220, 180, 0.25) !important; }
+.atk-btn::before { content: ''; position: absolute; inset: -5px; border-radius: 50%; border: 1px solid rgba(139, 111, 71, 0.45); pointer-events: none; }
+.atk-btn::after { content: '공격'; position: absolute; bottom: 6px; left: 0; right: 0; font-size: 7.5px !important; font-weight: 900; color: #e9c9a8 !important; letter-spacing: 2px; }
+.atk-btn.press, .atk-btn:active { border-color: #f0d9a6 !important; box-shadow: 0 0 0 2px #100a0a, 0 0 24px rgba(214, 85, 80, 0.7), inset 0 2px 0 rgba(255, 224, 138, 0.3) !important; }
+.dash-btn { right: 15px !important; bottom: 185px !important; width: 42px !important; height: 42px !important; border-radius: 50% !important; border: 1.5px solid #9e2a2b !important; border-top-color: #e08a7a !important; background: radial-gradient(circle at 50% 34%, rgba(58, 22, 26, 0.96) 0%, rgba(14, 8, 10, 0.97) 100%) !important; color: #ffd9cc !important; font-size: 14px !important; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 190, 170, 0.2) !important; }
+.dash-btn::before { inset: -3px; background: conic-gradient(#d8b46a calc(var(--dashp, 0) * 360deg), transparent 0); }
+.dash-btn .dash-ico { font-size: 13px !important; margin-top: -4px !important; }
+.dash-btn .dash-pips { bottom: 5px !important; }
+.dash-btn .dash-cnt { right: -5px !important; top: -6px !important; min-width: 15px !important; height: 14px !important; line-height: 12px !important; border-radius: 1px !important; background: #170c0c !important; border: 1px solid #c9a66b !important; color: #f0d49a !important; font-size: 8px !important; }
+
+.skills-bar { position: absolute !important; left: 0 !important; right: 0 !important; top: 0 !important; bottom: 0 !important; display: block !important; padding: 0 !important; gap: 0 !important; pointer-events: none; background: transparent !important; border: none !important; }
+.skills-bar .sk-slot { position: absolute !important; width: 38px !important; height: 38px !important; border-radius: 50% !important; border: 1.5px solid rgba(139, 111, 71, 0.9) !important; border-top-color: #d8b46a !important; background: radial-gradient(circle at 50% 32%, #2b2030 0%, #130e17 62%, #060508 100%) !important; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.7), inset 0 0 8px rgba(0, 0, 0, 0.55) !important; overflow: hidden !important; pointer-events: auto; padding: 0 !important; }
+.skills-bar .sk-slot:nth-child(1) { right: 148px !important; bottom: 57px !important; }
+.skills-bar .sk-slot:nth-child(2) { right: 141px !important; bottom: 95px !important; }
+.skills-bar .sk-slot:nth-child(3) { right: 123px !important; bottom: 130px !important; }
+.skills-bar .sk-slot:nth-child(4) { right: 96px !important; bottom: 157px !important; }
+.skills-bar .sk-slot:nth-child(5) { right: 61px !important; bottom: 175px !important; }
+.skills-bar .sk-slot .ico { font-size: 15px !important; line-height: 1; filter: drop-shadow(0 0 3px rgba(216, 180, 106, 0.3)); }
+.skills-bar .sk-slot .sk-lbl { font-size: 6.5px !important; color: #e2d5bc !important; line-height: 1.05; }
+.skills-bar .sk-slot.syn { border-color: #c9a66b !important; box-shadow: 0 0 10px rgba(201, 166, 107, 0.45), 0 2px 6px rgba(0, 0, 0, 0.7) !important; }
+.skills-bar .sk-slot.evo { border-color: #b2352f !important; box-shadow: 0 0 10px rgba(178, 53, 47, 0.5), 0 2px 6px rgba(0, 0, 0, 0.7) !important; }
+.skills-bar .sk-slot.locked { opacity: 0.55; border-style: dashed !important; border-color: rgba(139, 111, 71, 0.4) !important; }
+.skills-bar .sk-slot.sk-manual .sk-lbl { color: #8a94a8 !important; }
+.skills-bar .sk-slot .cd-mask { border-radius: 50%; }
+.sk-auto { top: -2px !important; right: -2px !important; width: 13px !important; height: 13px !important; font-size: 7.5px !important; line-height: 11px !important; border-radius: 50%; background: #141018; color: #8a7c66; border: 1px solid #5a4730; }
+.sk-auto.on { background: linear-gradient(180deg, #c9a66b, #8a5f2a) !important; color: #1a1208 !important; border-color: #f0d9a6 !important; box-shadow: 0 0 6px rgba(201, 166, 107, 0.6) !important; }
+.skills-bar .auto-btn { position: absolute !important; right: 82px !important; bottom: 114px !important; width: 28px !important; height: 28px !important; border-radius: 50% !important; border: 1px solid rgba(139, 111, 71, 0.7) !important; background: linear-gradient(180deg, #201920, #0b090d) !important; color: #b9aa8e !important; font-size: 6.5px !important; pointer-events: auto; padding: 0 !important; }
+.skills-bar .auto-btn.on { background: linear-gradient(180deg, #5a1818, #240a0c) !important; border-color: var(--g-crimson) !important; color: #ffe6d6 !important; box-shadow: 0 0 8px rgba(158, 42, 43, 0.55) !important; }
+
+/* battle log: trimmed so the bottom-center flask dock never overlaps */
+.battle-log { width: 37% !important; max-width: 312px !important; background: rgba(9, 7, 11, 0.66) !important; border: 1px solid rgba(139, 111, 71, 0.35) !important; border-radius: 1px !important; color: #cfc2a8 !important; }
+.battle-log::before { color: #c9a66b !important; }
+
+/* joystick: dark gothic ring */
+.joy-base { background: radial-gradient(circle at 50% 42%, rgba(48, 38, 40, 0.42) 0%, rgba(16, 13, 15, 0.58) 58%, rgba(5, 4, 7, 0.66) 100%) !important; border: 1.5px solid rgba(139, 111, 71, 0.6) !important; }
+.joy-base::before { border-color: rgba(158, 42, 43, 0.35) !important; }
+.joy-base.active { border-color: #d8b46a !important; box-shadow: 0 0 14px rgba(201, 166, 107, 0.45), inset 0 2px 10px rgba(0, 0, 0, 0.5) !important; }
+.joy-knob { background: radial-gradient(circle at 46% 36%, #f0d9a6 0%, #a37a3e 38%, #4a2e14 78%, #1a0f07 100%) !important; border: 1.5px solid #e2bd78 !important; }
+
+/* ───────────────────────────── 5) BOTTOM-CENTER ESTUS FLASK DOCK ───────────────────────────── */
+.potion-dock.estus { left: calc(50% - 14px) !important; bottom: 3px !important; transform: translateX(-50%) !important; display: flex !important; align-items: flex-end; gap: 4px; padding: 4px 5px 2px; background: linear-gradient(180deg, rgba(17, 14, 18, 0.94) 0%, rgba(7, 6, 9, 0.96) 100%); border: 1px solid rgba(139, 111, 71, 0.75); border-top-color: rgba(201, 166, 107, 0.85); border-radius: 2px; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 235, 200, 0.07); pointer-events: auto; z-index: 27; }
+.potion-dock.estus::before { content: ''; position: absolute; top: 2px; left: 2px; width: 7px; height: 7px; border-top: 1px solid #c9a66b; border-left: 1px solid #c9a66b; pointer-events: none; }
+.potion-dock.estus::after { content: ''; position: absolute; bottom: 2px; right: 2px; width: 7px; height: 7px; border-bottom: 1px solid #c9a66b; border-right: 1px solid #c9a66b; pointer-events: none; }
+.fl-wrap { display: flex; flex-direction: column; align-items: center; gap: 1px; pointer-events: auto; }
+.fl-btn { position: relative; width: 44px; height: 44px; border-radius: 50%; padding: 0; cursor: pointer; overflow: visible; font-family: inherit; background: radial-gradient(circle at 50% 30%, #241a20 0%, #0c0a0e 72%); border: 1.5px solid #8b6f47; border-top-color: #e0c48a; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.7); touch-action: manipulation; }
+.fl-btn.hp { border-color: #9e2a2b; border-top-color: #e58a7a; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.7), 0 0 10px rgba(158, 42, 43, 0.45); }
+.fl-btn.mp { border-color: #2f56a8; border-top-color: #86b6ff; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.7), 0 0 10px rgba(47, 86, 168, 0.4); }
+.fl-fill { position: absolute; left: 2px; right: 2px; bottom: 2px; height: 0%; border-radius: 0 0 19px 19px; opacity: 0.62; pointer-events: none; transition: height 0.15s; }
+.fl-btn.hp .fl-fill { background: linear-gradient(180deg, #c8393a, #5a0f12); }
+.fl-btn.mp .fl-fill { background: linear-gradient(180deg, #3f7ae0, #15327a); }
+.fl-ico { position: relative; z-index: 2; font-size: 18px; line-height: 1; color: #f6e6ce; text-shadow: 0 0 6px rgba(255, 180, 150, 0.55), 0 1px 0 #000; }
+.fl-btn.mp .fl-ico { color: #d6e6ff; text-shadow: 0 0 6px rgba(120, 170, 255, 0.6), 0 1px 0 #000; }
+.fl-lvl { position: absolute; top: -5px; right: -4px; z-index: 4; padding: 0 3px; height: 13px; line-height: 12px; font-size: 7.5px; font-weight: 900; color: #1a1208; background: linear-gradient(180deg, #ecd29a, #a97c40); border: 1px solid #f3e3c8; border-radius: 2px; box-shadow: 0 1px 2px #000; pointer-events: none; }
+.fl-pct { position: absolute; bottom: -1px; left: 0; right: 0; z-index: 3; font-size: 6.5px; font-weight: 900; color: #fff; text-shadow: 0 1px 0 #000, 0 0 3px #000; text-align: center; pointer-events: none; }
+.fl-cd-ring { position: absolute; inset: -3px; border-radius: 50%; background: conic-gradient(rgba(6, 4, 8, 0.82) calc(var(--cdp, 0) * 360deg), transparent 0); -webkit-mask: radial-gradient(circle, transparent 58%, #000 61%); mask: radial-gradient(circle, transparent 58%, #000 61%); pointer-events: none; z-index: 3; }
+.fl-cd-txt { position: absolute; inset: 0; display: none; align-items: center; justify-content: center; z-index: 5; font-size: 12px; font-weight: 900; color: #fff; text-shadow: 0 1px 0 #000, 0 0 4px #000; pointer-events: none; }
+.fl-btn.cooling .fl-cd-txt { display: flex; }
+.fl-btn.cooling .fl-ico { opacity: 0.35; }
+.fl-tag { font-size: 6.5px; font-weight: 900; letter-spacing: 0.1px; padding: 0 3px; line-height: 10px; height: 10px; color: #7d7262; border: 1px solid rgba(139, 111, 71, 0.35); border-radius: 1px; background: rgba(8, 7, 10, 0.85); white-space: nowrap; }
+.fl-tag.on { color: #f6dcb8; border-color: rgba(158, 42, 43, 0.85); background: rgba(64, 17, 17, 0.85); }
+.fl-gear { width: 22px; height: 22px; margin-bottom: 12px; border-radius: 1px; border: 1px solid rgba(139, 111, 71, 0.7); background: linear-gradient(180deg, #1c161c, #0b090c); color: #d8b46a; font-size: 12px; line-height: 1; cursor: pointer; padding: 0; touch-action: manipulation; }
+.fl-gear:active { transform: translateY(1px); }
+.app.drawer-open .potion-dock { opacity: 0; pointer-events: none; }
+.app.drawer-open .potion-dock .fl-btn, .app.drawer-open .potion-dock .fl-gear { pointer-events: none; }
+
+/* ───────────────────────────── 6) GOTHIC DRAWER · MODALS · BUTTONS · TILES ───────────────────────────── */
+.drawer { background: linear-gradient(180deg, rgba(18, 15, 19, 0.965) 0%, rgba(8, 7, 10, 0.975) 100%) !important; border: 1px solid rgba(139, 111, 71, 0.85) !important; border-left: 2px solid #9e2a2b !important; border-radius: 2px !important; box-shadow: -14px 0 36px rgba(0, 0, 0, 0.8), inset 0 0 0 1px rgba(255, 235, 200, 0.03), inset 0 0 44px rgba(0, 0, 0, 0.5) !important; }
+.drawer::before { content: ''; position: absolute; top: 3px; left: 3px; width: 11px; height: 11px; border-top: 1px solid #c9a66b; border-left: 1px solid #c9a66b; pointer-events: none; z-index: 2; }
+.drawer::after { content: ''; position: absolute; bottom: 3px; right: 3px; width: 11px; height: 11px; border-bottom: 1px solid #c9a66b; border-right: 1px solid #c9a66b; pointer-events: none; z-index: 2; }
+.drawer-head { background: linear-gradient(180deg, #1b161c, #0c0a0e) !important; border-bottom: 1px solid rgba(139, 111, 71, 0.55) !important; padding: 3px 6px 3px 10px !important; }
+.drawer-title { color: #ecdfc4 !important; font-size: 11px !important; letter-spacing: 1.5px !important; font-weight: 900; text-shadow: 0 1px 0 #000; }
+.drawer-x { border-radius: 1px !important; border: 1px solid #b0413c !important; background: linear-gradient(180deg, #5a1818, #2a0b0c) !important; color: #ffd9c8 !important; }
+.drawer .body { padding: 6px 7px 16px !important; font-size: 9px; background: transparent; }
+.drawer .section-title { color: #d9c7a4 !important; font-size: 9.5px !important; letter-spacing: 0.6px; border-bottom: 1px solid rgba(139, 111, 71, 0.25); padding-bottom: 2px; margin: 6px 0 5px; }
+.drawer .section-title > span:first-child { border-left: 2px solid var(--g-crimson) !important; padding-left: 5px !important; }
+
+.char-modal { background: rgba(4, 3, 6, 0.86) !important; }
+.char-card { background: linear-gradient(180deg, #17131a 0%, #0a080c 100%) !important; border: 1px solid rgba(139, 111, 71, 0.85) !important; border-top: 2px solid var(--g-crimson) !important; border-radius: 2px !important; box-shadow: 0 14px 44px rgba(0, 0, 0, 0.85), inset 0 0 0 1px rgba(255, 235, 200, 0.03), inset 0 0 50px rgba(0, 0, 0, 0.5) !important; }
+.char-card::before, .char-card::after { border-color: var(--g-bronze-hi) !important; width: 12px !important; height: 12px !important; border-width: 1.5px !important; }
+.modal-title { color: #ecdfc4 !important; letter-spacing: 1px; font-size: 12px !important; }
+.char-modal .modal-head { background: linear-gradient(180deg, #1c171d 0%, #0d0a0f 100%) !important; border-bottom: 1px solid rgba(139, 111, 71, 0.45) !important; }
+.modal-x { border-radius: 1px !important; border: 1px solid #b0413c !important; background: linear-gradient(180deg, #5a1818, #2a0b0c) !important; color: #ffd9c8 !important; }
+.char-modal .info-box { background: linear-gradient(180deg, rgba(22, 18, 24, 0.95), rgba(11, 9, 13, 0.95)) !important; border: 1px solid rgba(139, 111, 71, 0.45) !important; border-radius: 2px !important; color: #d9cfbb !important; }
+
+.btn { border-radius: 2px !important; border: 1px solid rgba(139, 111, 71, 0.8) !important; border-top-color: rgba(201, 166, 107, 0.9) !important; border-bottom-color: #241a10 !important; background: linear-gradient(180deg, #241d23 0%, #100d12 100%) !important; color: #e9dfcc !important; box-shadow: 0 1px 0 rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 235, 200, 0.06) !important; }
+.btn-gold { background: linear-gradient(180deg, #7a1f22 0%, #4a1214 60%, #260a0c 100%) !important; border-color: #c98a5a !important; border-top-color: #f0c090 !important; color: #ffe9d2 !important; }
+.btn-ok { background: linear-gradient(180deg, #1f5a44 0%, #0d2a20 100%) !important; border-color: #4aa984 !important; color: #c8ffe6 !important; }
+.btn-fire { background: linear-gradient(180deg, #8a2a1a 0%, #451209 100%) !important; border-color: #e58b4a !important; color: #ffe6d2 !important; }
+.btn-danger { background: linear-gradient(180deg, #7a1f22 0%, #3a0c0e 100%) !important; border-color: #c05353 !important; color: #ffd6d0 !important; }
+.btn-gem { background: linear-gradient(180deg, #3a2e66 0%, #1a1633 100%) !important; border-color: #8a7ad0 !important; color: #e9e3ff !important; }
+.btn-equip { background: linear-gradient(180deg, #7a1f22 0%, #3a0c0e 100%) !important; border-color: #e0a070 !important; color: #ffe9d2 !important; }
+.chip { border-radius: 2px !important; background: linear-gradient(180deg, #1c171d, #0d0b0f) !important; border: 1px solid rgba(139, 111, 71, 0.55) !important; color: #b9ab92 !important; }
+.chip.on { border-color: var(--g-bronze-hi) !important; color: #f3e3c2 !important; background: linear-gradient(180deg, #33201c, #17100e) !important; box-shadow: inset 0 -2px 0 var(--g-crimson), inset 0 0 8px rgba(158, 42, 43, 0.25) !important; }
+.passive-box, .row-card, .slot-card, .p-item { border-radius: 2px !important; background: linear-gradient(180deg, rgba(22, 18, 24, 0.95), rgba(11, 9, 13, 0.95)) !important; border: 1px solid rgba(139, 111, 71, 0.45) !important; color: #d9cfbb; }
+.row-card { border-top-color: rgba(158, 42, 43, 0.6) !important; }
+.slot-card { background: linear-gradient(180deg, #1e1820, #0d0a0f) !important; border-color: rgba(139, 111, 71, 0.5) !important; }
+.slot-card.evo { border-color: #9e2a2b !important; box-shadow: inset 0 0 8px rgba(158, 42, 43, 0.35) !important; }
+.slot-card.main { border-color: var(--g-bronze-hi) !important; }
+.slot-card.empty { border-style: dashed !important; color: #6b6153 !important; }
+.inv-bar { background: rgba(10, 8, 12, 0.75) !important; border: 1px solid rgba(139, 111, 71, 0.35) !important; border-radius: 2px !important; }
+.inv-tog, .inv-btn, .inv-reset { border-radius: 1px !important; border: 1px solid rgba(139, 111, 71, 0.6) !important; background: linear-gradient(180deg, #1c171d, #0d0b0f) !important; color: #d9ccb2 !important; }
+.inv-tog.on { color: #c8ffe6 !important; border-color: #4aa984 !important; background: linear-gradient(180deg, #17402e, #0a2218) !important; }
+.inv-sel { background: #0d0a0f !important; color: #e6dcc8 !important; border: 1px solid rgba(139, 111, 71, 0.55) !important; border-radius: 1px !important; }
+.empty-note { color: #9c8f79 !important; }
+
+.itile { border-radius: 1px !important; background: linear-gradient(180deg, #1d171d 0%, #0c0a0e 100%) !important; border: 1px solid #4a3a28 !important; box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.6) !important; color: #e6dcc8; }
+.itile.r-C { border-color: #5a5248 !important; }
+.itile.r-R { border-color: #46618f !important; box-shadow: inset 0 0 8px rgba(70, 97, 143, 0.35) !important; }
+.itile.r-E { border-color: #6f5596 !important; box-shadow: inset 0 0 9px rgba(111, 85, 150, 0.38) !important; }
+.itile.r-L { border-color: #b08a4a !important; box-shadow: inset 0 0 10px rgba(176, 138, 74, 0.4) !important; }
+.itile.r-M { border-color: #a83a44 !important; box-shadow: inset 0 0 10px rgba(168, 58, 68, 0.45) !important; }
+.itile.r-I { border-color: #2e8f86 !important; box-shadow: inset 0 0 11px rgba(46, 143, 134, 0.42) !important; }
+.itile.r-T { border-color: #7f6fc0 !important; box-shadow: inset 0 0 12px rgba(127, 111, 192, 0.45) !important; }
+.itile.r-G { border-color: #c9a66b !important; box-shadow: inset 0 0 12px rgba(201, 166, 107, 0.5) !important; }
+.itile .t-badge { color: #ecd6a6 !important; font-size: 7.5px !important; }
+.itile .t-name { color: #e4dac6 !important; }
+.itile.eq { outline: 1px solid #c9a66b !important; outline-offset: -2px !important; box-shadow: 0 0 8px rgba(201, 166, 107, 0.4) !important; }
+.itile.locked::after { background: rgba(4, 3, 6, 0.5) !important; }
+
+/* ───────────────────────────── 7) GEAR TAB — dark-gothic SPLIT (left: stats + equipped slots / right: inventory) ───────────────────────────── */
+.gothic-split { display: grid; grid-template-columns: 124px minmax(0, 1fr); gap: 6px; align-items: start; }
+.gs-left { position: sticky; top: 0; z-index: 2; display: flex; flex-direction: column; gap: 4px; padding: 5px 5px 6px; background: linear-gradient(180deg, rgba(24, 19, 24, 0.96), rgba(11, 9, 13, 0.96)); border: 1px solid rgba(139, 111, 71, 0.55); border-top: 2px solid var(--g-crimson); box-shadow: 0 3px 10px rgba(0, 0, 0, 0.5); }
+.gs-top { display: flex; align-items: center; gap: 4px; }
+.gs-stage { width: 38px; height: 38px; flex: 0 0 38px; border: 1px solid rgba(139, 111, 71, 0.6); background: radial-gradient(circle at 50% 74%, #2a2030 0%, #0a080c 78%); overflow: hidden; }
+.gs-stage canvas { width: 100%; height: 100%; display: block; image-rendering: pixelated; }
+.gs-id { min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.gs-lv { font-size: 7.5px; color: #e2bd78; font-weight: 900; }
+.gs-nick { font-size: 9px; font-weight: 900; color: #f0e6d2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 64px; }
+.gs-cls { font-size: 6.5px; color: #9c8f79; white-space: nowrap; }
+.gs-power { display: flex; align-items: center; justify-content: space-between; gap: 3px; padding: 2px 4px; font-size: 7px; font-weight: 900; color: #f3d9a8; background: rgba(158, 42, 43, 0.16); border: 1px solid rgba(158, 42, 43, 0.55); white-space: nowrap; }
+.gs-power b { color: #fff0d0; font-size: 8px; }
+.gs-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 1px 4px; padding: 2px 3px; background: rgba(8, 7, 10, 0.7); border: 1px solid rgba(139, 111, 71, 0.3); }
+.gs-stats div { display: flex; justify-content: space-between; align-items: center; gap: 2px; font-size: 6.5px; color: #9c8f79; white-space: nowrap; overflow: hidden; line-height: 1.3; }
+.gs-stats b { color: #e6dcc8; font-weight: 800; font-size: 7px; }
+.gs-slots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3px; }
+.gs-slots .dslot { width: 100% !important; height: 38px !important; aspect-ratio: auto !important; min-height: 0 !important; border-radius: 1px !important; border-width: 1.5px !important; background: radial-gradient(circle at 50% 40%, #221a22, #0a080c 82%) !important; }
+.gs-slots .dslot .ds-ico { width: 88%; height: 72%; }
+.gs-slots .dslot .ds-ico img { max-height: 24px !important; }
+.gs-slots .dslot .ds-lbl { font-size: 6px !important; color: #b9ab92 !important; bottom: 0 !important; letter-spacing: 0 !important; }
+.gs-slots .dslot .ds-badge { font-size: 7px !important; top: 0 !important; right: 1px !important; color: #f0d49a !important; background: rgba(8, 6, 9, 0.78) !important; padding: 0 2px !important; border-radius: 1px !important; line-height: 11px !important; }
+.gs-slots .dslot.empty { opacity: 0.55; }
+.gs-slots .dslot .ds-lock2h { bottom: 8px !important; font-size: 5px !important; }
+.gs-actions { display: flex; flex-direction: column; gap: 3px; }
+.gs-actions .btn { min-height: 20px !important; padding: 1px 4px !important; font-size: 7.5px !important; }
+.gear-toggle { display: flex; gap: 2px; }
+.gear-toggle .seg-btn { flex: 1 1 0; padding: 3px 2px !important; font-size: 7px !important; border-radius: 1px !important; background: #15111a !important; color: #a3947c !important; border: 1px solid rgba(139, 111, 71, 0.4) !important; }
+.gear-toggle .seg-btn.on { background: linear-gradient(180deg, #3a1c1c, #1a0d0e) !important; border-color: var(--g-bronze-hi) !important; color: #f3e3c2 !important; box-shadow: inset 0 -2px 0 var(--g-crimson) !important; }
+.gs-right { min-width: 0; display: flex; flex-direction: column; }
+.gs-right .subtab-row { margin-bottom: 4px !important; }
+.gs-right .subtab-row .chip { padding: 3px 4px !important; font-size: 8px !important; flex: 1 1 auto; text-align: center; }
+.cat-tabs { display: flex; gap: 2px; margin-bottom: 4px; }
+.cat-tabs .cat-tab { flex: 1 1 0; min-width: 0; padding: 4px 2px; font-family: inherit; font-size: 8px; font-weight: 900; letter-spacing: -0.2px; white-space: nowrap; color: #a3947c; background: rgba(12, 10, 14, 0.9); border: 1px solid rgba(139, 111, 71, 0.45); border-radius: 1px; cursor: pointer; }
+.cat-tabs .cat-tab.on { color: #f6e7c8; border-color: var(--g-bronze-hi); background: linear-gradient(180deg, #33201c, #150e0d); box-shadow: inset 0 -2px 0 var(--g-crimson); }
+.gs-right .igrid { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: 4px !important; }
+.gs-right .inv-bar { padding: 3px 4px !important; margin-bottom: 4px !important; }
+.gs-right .inv-bar .inv-row { gap: 3px !important; }
+.gs-right .inv-bar .inv-lbl { font-size: 7px !important; }
+.gs-right .inv-sel { max-width: 92px; font-size: 8px; height: 20px; }
+.gs-right .inv-tog, .gs-right .inv-btn, .gs-right .inv-reset { font-size: 7.5px !important; padding: 2px 5px !important; }
+.gs-right .empty-note { font-size: 8px !important; }
+
+/* ───────────────────────────── 8) SKILL TAB — connected node tree + selected detail panel ───────────────────────────── */
+.sk-eq-row { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 3px; margin-bottom: 5px; }
+.sk-eq { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0; height: 40px; border: 1px solid rgba(139, 111, 71, 0.6); background: linear-gradient(180deg, #1c1620, #0b090d); color: #e9dfcc; font-family: inherit; cursor: pointer; border-radius: 1px; padding: 0; }
+.sk-eq .ico { font-size: 14px; line-height: 1; }
+.sk-eq .lbl { font-size: 6.5px; font-weight: 800; color: #cfc1a8; line-height: 1.1; }
+.sk-eq .eqx { position: absolute; top: 1px; right: 2px; font-size: 6.5px; color: #8ff0b8; font-weight: 900; }
+.sk-eq.evo { border-color: #a53a34; box-shadow: inset 0 0 8px rgba(165, 58, 52, 0.35); }
+.sk-eq.syn { border-color: var(--g-bronze-hi); box-shadow: inset 0 0 8px rgba(201, 166, 107, 0.3); }
+.sk-eq.empty { border-style: dashed; color: #6b6153; opacity: 0.7; }
+.sk-tree-panel { position: relative; padding: 6px 4px 4px; background: radial-gradient(ellipse at 50% 0%, rgba(64, 36, 28, 0.28) 0%, rgba(12, 10, 14, 0.9) 62%); border: 1px solid rgba(139, 111, 71, 0.5); overflow: hidden; }
+.sk-tree-panel::before { content: ''; position: absolute; inset: 0; background-image: linear-gradient(rgba(139, 111, 71, 0.055) 1px, transparent 1px), linear-gradient(90deg, rgba(139, 111, 71, 0.055) 1px, transparent 1px); background-size: 14px 14px; pointer-events: none; }
+.sk-tree-lines { position: absolute; left: 0; top: 0; pointer-events: none; z-index: 0; }
+.sk-tier { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 3px; margin-bottom: 9px; }
+.sk-tier-label { font-size: 6px; font-weight: 900; letter-spacing: 1px; color: #9b8b72; padding: 0 4px; background: rgba(10, 8, 12, 0.92); border: 1px solid rgba(139, 111, 71, 0.35); line-height: 10px; }
+.sk-tier-row { display: flex; justify-content: center; align-items: center; gap: 6px; flex-wrap: nowrap; }
+.sk-node { position: relative; width: 44px; height: 44px; flex: 0 0 44px; border-radius: 50%; border: 1.5px solid rgba(139, 111, 71, 0.85); background: radial-gradient(circle at 50% 32%, #2a1e26 0%, #120d15 62%, #060509 100%); color: #e9dfcc; font-family: inherit; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0; padding: 0; cursor: pointer; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.65), inset 0 0 8px rgba(0, 0, 0, 0.55); }
+.sk-node .ico { font-size: 15px; line-height: 1; }
+.sk-node .lbl { font-size: 5.5px; font-weight: 900; color: #cdbfa6; line-height: 1; white-space: nowrap; }
+.sk-node .lv { position: absolute; bottom: -6px; left: 50%; transform: translateX(-50%); font-size: 5.5px; font-weight: 900; color: #e8cfa0; background: #120d15; border: 1px solid rgba(139, 111, 71, 0.5); line-height: 8px; padding: 0 3px; white-space: nowrap; }
+.sk-node.r-R { border-color: #5a6f9c; }
+.sk-node.r-E { border-color: #7a5aa8; }
+.sk-node.r-L { border-color: #b08a4a; }
+.sk-node.r-M { border-color: #b03a42; box-shadow: 0 0 8px rgba(176, 58, 66, 0.45); }
+.sk-node.r-I { border-color: #2e8f86; }
+.sk-node.r-T { border-color: #7f6fc0; }
+.sk-node.r-G { border-color: #c9a66b; box-shadow: 0 0 10px rgba(201, 166, 107, 0.5); }
+.sk-node.locked { opacity: 0.42; border-style: dashed; filter: saturate(0.5); }
+.sk-node.eq { border-color: #f0d9a6 !important; box-shadow: 0 0 0 2px #9e2a2b, 0 0 10px rgba(201, 166, 107, 0.55) !important; }
+.sk-node.syn::after { content: '★'; position: absolute; top: -5px; right: -4px; font-size: 8px; color: #f2d38f; text-shadow: 0 0 4px rgba(240, 200, 120, 0.8); }
+.sk-node.sel { outline: 1px solid #f0d9a6; outline-offset: 2px; }
+.sk-detail { position: sticky; bottom: -15px; margin-top: 5px; padding: 5px 6px 6px; background: linear-gradient(180deg, rgba(26, 19, 23, 0.985), rgba(9, 8, 11, 0.99)); border: 1px solid rgba(139, 111, 71, 0.7); border-top: 2px solid var(--g-crimson); box-shadow: 0 -8px 18px rgba(0, 0, 0, 0.65); z-index: 5; }
+.skd-head { display: flex; align-items: center; gap: 4px; }
+.skd-ico { font-size: 15px; line-height: 1; }
+.skd-name { font-size: 10px; font-weight: 900; color: #f3e3c2; white-space: nowrap; }
+.skd-rar { font-size: 7.5px; font-weight: 800; }
+.skd-lv { margin-left: auto; font-size: 8px; font-weight: 900; color: #e8cfa0; white-space: nowrap; }
+.skd-acts { display: flex; gap: 3px; margin-left: 4px; }
+.skd-acts .btn { min-height: 20px !important; padding: 1px 6px !important; font-size: 7.5px !important; }
+.skd-desc { font-size: 8px; color: #cfc3ae; line-height: 1.35; margin: 2px 0 3px; }
+.skd-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2px 3px; }
+.skd-grid span { font-size: 7px; color: #9c8f79; display: flex; justify-content: space-between; gap: 2px; padding: 1px 3px; background: rgba(8, 7, 10, 0.65); border: 1px solid rgba(139, 111, 71, 0.25); white-space: nowrap; overflow: hidden; }
+.skd-grid b { color: #ebe0c8; font-weight: 800; }
+.skd-syn { font-size: 7px; color: #f2d38f; margin-top: 2px; }
+
+/* ───────────────────────────── 9) ESTUS FLASK MODAL (upgrade + auto-drink %) ───────────────────────────── */
+.flask-card { max-width: 430px !important; width: 96% !important; }
+.flk-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.flk-col { padding: 6px 7px 7px; background: linear-gradient(180deg, rgba(24, 18, 22, 0.96), rgba(11, 9, 13, 0.96)); border: 1px solid rgba(139, 111, 71, 0.55); }
+.flk-col.hp { border-top: 2px solid #9e2a2b; }
+.flk-col.mp { border-top: 2px solid #2f56a8; }
+.flk-title { display: flex; align-items: center; gap: 4px; font-size: 10px; font-weight: 900; color: #f1e4cc; margin-bottom: 3px; }
+.flk-title .flk-dot { width: 9px; height: 9px; border-radius: 50%; flex: 0 0 9px; }
+.flk-col.hp .flk-dot { background: radial-gradient(circle at 40% 35%, #ffb0a0, #9e2a2b); box-shadow: 0 0 6px rgba(158, 42, 43, 0.7); }
+.flk-col.mp .flk-dot { background: radial-gradient(circle at 40% 35%, #a9ccff, #2f56a8); box-shadow: 0 0 6px rgba(47, 86, 168, 0.7); }
+.flk-lv { margin-left: auto; font-size: 9px; font-weight: 900; color: #e8cfa0; }
+.flk-row { display: flex; justify-content: space-between; align-items: center; gap: 4px; font-size: 8.5px; color: #b3a58d; padding: 2px 0; border-bottom: 1px dashed rgba(139, 111, 71, 0.2); }
+.flk-row b { color: #f0e6d2; }
+.flk-row .up { color: #8ff0b8; font-weight: 900; }
+.flk-row .dn { color: #e6a08a; font-weight: 900; }
+.flk-up { width: 100%; margin-top: 4px; min-height: 26px !important; font-size: 9.5px !important; }
+.flk-auto { display: flex; align-items: center; gap: 4px; margin-top: 5px; }
+.flk-atlbl { font-size: 8px; font-weight: 900; color: #b3a58d; white-space: nowrap; }
+.flk-tog { min-height: 22px; padding: 2px 8px; border-radius: 1px; border: 1px solid rgba(139, 111, 71, 0.6); background: #15111a; color: #9c8f79; font-family: inherit; font-size: 8.5px; font-weight: 900; cursor: pointer; }
+.flk-tog.on { color: #c8ffe6; border-color: #4aa984; background: linear-gradient(180deg, #1d4a34, #0b2418); }
+.flk-th { display: flex; align-items: center; gap: 3px; margin-top: 4px; }
+.flk-th input[type=range] { flex: 1 1 auto; min-width: 0; accent-color: #c9a66b; height: 20px; }
+.flk-th b { font-size: 9px; color: #f2d38f; min-width: 28px; text-align: right; }
+.flk-note { font-size: 8px; color: #9c8f79; line-height: 1.4; margin-top: 6px; }
+.flk-note b { color: #e2bd78; }
+</style>
 
 <script>
 (() => {
@@ -2665,8 +3028,12 @@ html, body { touch-action: manipulation; }
       freePullUsed: false,
       stats: { atk: 1, hp: 1, def: 1, crit: 1, aspd: 1, mp: 1, regen: 1 },
       statMult: 1, autoAdvance: false,
-      // v1.0.4: HP/MP 회복 물약 (개수 · 자동 사용 토글)
+      // v1.0.4: HP/MP 회복 물약 (개수 · 자동 사용 토글) — v1.0.10부터 성배(무제한·쿨타임)로 대체, 구세이브 호환용으로만 유지
       potions: { hp: 10, mp: 8 }, autoPotion: true,
+      // v1.0.10: 다크소울 에스트식 성배 — 무제한 · 쿨타임 재적용 · 강화 +0~+10(회복%↑·쿨↓) · 자동 마시기 ON/OFF + 기준 %
+      flasks: { hp: { lv: 0 }, mp: { lv: 0 } },
+      flaskAuto: { hp: { on: true, th: 40 }, mp: { on: true, th: 30 } },
+      skillSel: null,
       // v1.0.3.5 (#9889): 3-way combat auto mode + per-skill auto
       autoMode: 'full', auto: true, skillAuto: [true, true, true, true, true],
       ownW: { w1: 1 },
@@ -2744,7 +3111,7 @@ html, body { touch-action: manipulation; }
   function sd2ManKey(kind, style, pose) { return kind === 'man' ? ('man_m_' + pose) : ('man_' + kind + '_' + style + '_' + pose); }
   function sd2ManPath(kind, style, pose) { return kind === 'man' ? `v2/hero/sd2_man/m_man_${pose}.png` : `v2/hero/sd2_man/m_${kind}_${style}_${pose}.png`; }
   function sd2ManLoad(kind, style, pose) { const k = sd2ManKey(kind, style, pose); if (ART_IMG[k]) return ART_IMG[k]; return artLoad(k, sd2ManPath(kind, style, pose)); }
-  const BUNDLE_VERSION = '1.0.9'; // v1.0.9 OTA web bundle (여캐 쌍단검 만니킨+레이어드 4f 완성 · 대기/걷기 vivid 팔레트 통일 · 초상화=idle 합성 · 7무기×3모션 판정/VFX · 얼굴 입선/헤어 잔픽셀 · 장비 Lv 정수/아이콘 전면 교체)
+  const BUNDLE_VERSION = '1.0.10'; // v1.0.10 OTA web bundle (다크고딕 UI 전면 개편 · MOBA 부채꼴 스킬/대시 아크 · 성배(무제한·쿨타임·강화+0~+10·자동%) · 히트콤보 제거 · 장비 분할 뷰 · 연결형 스킬트리)
   // Remote live-rate multipliers (overwritten by Supabase remote_config 'live_rates'; default 1× = offline-safe)
   const REMOTE_LIVE = { dropMult: 1, goldMult: 1, expMult: 1, eventLabel: '' };
 
@@ -3549,6 +3916,24 @@ html, body { touch-action: manipulation; }
         if (!merged.potions || typeof merged.potions !== 'object') merged.potions = { hp: parsed.potions && parsed.potions.hp != null ? parsed.potions.hp : 10, mp: parsed.potions && parsed.potions.mp != null ? parsed.potions.mp : 8 };
         for (const _pk of ['hp', 'mp']) { let _pv = Number(merged.potions[_pk]); if (!isFinite(_pv) || _pv < 0) _pv = 0; merged.potions[_pk] = Math.min(99, Math.floor(_pv)); }
         if (typeof merged.autoPotion !== 'boolean') merged.autoPotion = true;
+        // v1.0.10: 성배(에스트) 필드 안전 마이그레이션 — lastSeenAt/drops/ilv 등 기존 세이브 그대로, 성배만 기본값 보정
+        try {
+          if (!merged.flasks || typeof merged.flasks !== 'object') merged.flasks = { hp: { lv: 0 }, mp: { lv: 0 } };
+          for (const _fk of ['hp', 'mp']) {
+            if (!merged.flasks[_fk] || typeof merged.flasks[_fk] !== 'object') merged.flasks[_fk] = { lv: 0 };
+            const _flv = Math.floor(Number(merged.flasks[_fk].lv) || 0);
+            merged.flasks[_fk].lv = Math.max(0, Math.min(10, isFinite(_flv) ? _flv : 0));
+          }
+          if (!merged.flaskAuto || typeof merged.flaskAuto !== 'object') merged.flaskAuto = {};
+          for (const _fk of ['hp', 'mp']) {
+            const _def = (_fk === 'hp') ? 40 : 30;
+            const _a = (merged.flaskAuto[_fk] && typeof merged.flaskAuto[_fk] === 'object') ? merged.flaskAuto[_fk] : {};
+            const _on = (typeof _a.on === 'boolean') ? _a.on : (typeof merged.autoPotion === 'boolean' ? merged.autoPotion : true);
+            let _th = Number(_a.th); if (!isFinite(_th)) _th = _def;
+            merged.flaskAuto[_fk] = { on: _on, th: Math.max(20, Math.min(80, Math.round(_th / 5) * 5)) };
+          }
+          if (!('skillSel' in merged)) merged.skillSel = null;
+        } catch (_) {}
         if (!Array.isArray(merged.drops)) merged.drops = [];
         if (merged.drops.length > DROP_BAG_MAX) merged.drops = merged.drops.slice(0, DROP_BAG_MAX);
         // v1.0.9: 기존 세이브에 쌓인 소수점 iLv(예: 152.222222222223) → 정수로 정리 (타일 숫자 폭주 수정 후속)
@@ -5337,69 +5722,122 @@ html, body { touch-action: manipulation; }
     return true;
   }
 
-  // ── v1.0.4: HP/MP 회복 물약 ────────────────────────────────────────────────
-  const POTION_CD_SEC = 5;                 // 물약 재사용 대기(초)
-  const POTION_AUTO_HP_PCT = 40;           // HP 40% 이하 → 자동 HP 물약
-  const POTION_AUTO_MP_PCT = 30;           // MP 30% 이하 → 자동 MP 물약
+  // ── v1.0.10: 다크소울 에스트식 성배 (무제한 · 쿨타임 재적용 · 강화 +0~+10) ────────────────
+  //   · #12856 "소모품이 아니고 물약은 무제한. 쿨타임 재적용이라고."
+  //   · 수량(소모품)/x99 없음 — 마실 때마다 쿨타임만 다시 적용. 강화(골드)로 회복 %↑ · 쿨타임↓ (+0 → +10)
+  //   · 자동 마시기: 체력/마나 각각 ON/OFF + 기준 %(20~80%)
+  const FLASK_MAX_LV = 10;
+  const FLASK_AUTO_MIN = 20, FLASK_AUTO_MAX = 80, FLASK_AUTO_STEP = 5;
+  const FLASK_DEFS = {
+    hp: { name: '체력 성배', basePct: 45, perPct: 3.5, baseCd: 6.0, perCd: 0.25, minCd: 3.5, col: '#c8393a', txtCol: '#ffb3a8', autoDefault: 40 },
+    mp: { name: '마나 성배', basePct: 45, perPct: 3.5, baseCd: 7.0, perCd: 0.30, minCd: 4.0, col: '#3f7ae0', txtCol: '#a8d8ff', autoDefault: 30 },
+  };
+  // legacy exports (kept so old debug hooks / UI code don't break)
+  const POTION_CD_SEC = FLASK_DEFS.hp.baseCd;
+  const POTION_AUTO_HP_PCT = FLASK_DEFS.hp.autoDefault;
+  const POTION_AUTO_MP_PCT = FLASK_DEFS.mp.autoDefault;
   const POTION_CAP = 99;
-  const POTION_BUY_N = 5;                  // [＋] 한 번에 5개 보충
+  const POTION_BUY_N = 5;
   const POTION_DEFS = {
-    hp: { name: 'HP 물약', pct: 45, price: 40, col: '#ff8a7a', txtCol: '#ffb3a8' },
-    mp: { name: 'MP 물약', pct: 45, price: 55, col: '#6fb6ff', txtCol: '#a8d8ff' },
+    hp: { name: '체력 성배', pct: 45, price: 0, col: '#c8393a', txtCol: '#ffb3a8' },
+    mp: { name: '마나 성배', pct: 45, price: 0, col: '#3f7ae0', txtCol: '#a8d8ff' },
   };
   let potionCd = { hp: 0, mp: 0 };
-  function usePotion(kind, silent) {
-    const def = POTION_DEFS[kind];
-    if (!def) return false;
+  function ensureFlaskState() {
+    if (!S.flasks || typeof S.flasks !== 'object') S.flasks = { hp: { lv: 0 }, mp: { lv: 0 } };
+    for (const k of ['hp', 'mp']) {
+      if (!S.flasks[k] || typeof S.flasks[k] !== 'object') S.flasks[k] = { lv: 0 };
+      let lv = Math.floor(Number(S.flasks[k].lv) || 0);
+      S.flasks[k].lv = Math.max(0, Math.min(FLASK_MAX_LV, isFinite(lv) ? lv : 0));
+    }
+    if (!S.flaskAuto || typeof S.flaskAuto !== 'object') S.flaskAuto = {};
+    for (const k of ['hp', 'mp']) {
+      const d = FLASK_DEFS[k];
+      const a = (S.flaskAuto[k] && typeof S.flaskAuto[k] === 'object') ? S.flaskAuto[k] : {};
+      const on = (typeof a.on === 'boolean') ? a.on : (typeof S.autoPotion === 'boolean' ? S.autoPotion : true);
+      let th = Number(a.th); if (!isFinite(th)) th = d.autoDefault;
+      S.flaskAuto[k] = { on: on, th: Math.max(FLASK_AUTO_MIN, Math.min(FLASK_AUTO_MAX, Math.round(th / FLASK_AUTO_STEP) * FLASK_AUTO_STEP)) };
+    }
+    return S.flasks;
+  }
+  function flaskLv(kind) { ensureFlaskState(); return S.flasks[kind].lv | 0; }
+  function flaskInfo(kind) {
+    ensureFlaskState();
+    const d = FLASK_DEFS[kind] || FLASK_DEFS.hp; const kk = FLASK_DEFS[kind] ? kind : 'hp';
+    const lv = S.flasks[kk].lv | 0;
+    const pctOf = (n) => Math.round((d.basePct + d.perPct * n) * 10) / 10;
+    const cdOf = (n) => Math.max(d.minCd, Math.round((d.baseCd - d.perCd * n) * 100) / 100);
+    const pct = pctOf(lv), cd = cdOf(lv);
+    const next = lv < FLASK_MAX_LV ? { lv: lv + 1, pct: pctOf(lv + 1), cd: cdOf(lv + 1) } : null;
+    const cost = next ? Math.round(200 * Math.pow(1.6, lv) / 5) * 5 : 0;
+    return { kind: kk, name: d.name, lv, maxLv: FLASK_MAX_LV, pct, cd, next, cost, auto: S.flaskAuto[kk] };
+  }
+  function upgradeFlask(kind) {
+    const info = flaskInfo(kind);
+    if (!info.next) { toast(`⚗ ${info.name}는 이미 +${FLASK_MAX_LV} 최대 강화!`); return false; }
+    if ((S.gold || 0) < info.cost) { toast(`🪙 골드가 부족해요! (${info.name} +${info.next.lv} = 🪙 ${info.cost.toLocaleString()})`); return false; }
+    S.gold = Math.max(0, (S.gold || 0) - info.cost);
+    S.flasks[info.kind].lv = info.next.lv;
+    try { playSfx('enhOk'); } catch (_) {}
+    saveState();
+    try { updateHUD(); } catch (_) {}
+    toast(`⚗ ${info.name} +${info.next.lv} 강화! 회복 ${info.pct}% → ${info.next.pct}% · 쿨타임 ${info.cd}초 → ${info.next.cd}초`);
+    return true;
+  }
+  function setFlaskAuto(kind, patch) {
+    ensureFlaskState();
+    if (!FLASK_DEFS[kind]) return false;
+    const a = S.flaskAuto[kind];
+    if (patch && typeof patch === 'object') {
+      if (typeof patch.on === 'boolean') a.on = patch.on;
+      if (patch.th != null) {
+        const th = Number(patch.th);
+        if (isFinite(th)) a.th = Math.max(FLASK_AUTO_MIN, Math.min(FLASK_AUTO_MAX, Math.round(th / FLASK_AUTO_STEP) * FLASK_AUTO_STEP));
+      }
+      S.autoPotion = !!(S.flaskAuto.hp.on || S.flaskAuto.mp.on);
+      saveState();
+      try { updateHUD(); } catch (_) {}
+    }
+    return a;
+  }
+  function useFlask(kind, silent) {
+    const d = FLASK_DEFS[kind]; if (!d) return false;
     if (hero.deathT > 0 || hero.hp <= 0) return false;
-    if ((potionCd[kind] || 0) > 0) { if (!silent) toast(`⏳ ${def.name} 재사용까지 ${Math.ceil(potionCd[kind])}초`); return false; }
-    if (!S.potions) S.potions = { hp: 0, mp: 0 };
-    const have = S.potions[kind] | 0;
-    if (have <= 0) { if (!silent) toast(`🧪 ${def.name}이(가) 없어요 — [＋] 버튼으로 보충하세요`); return false; }
+    const info = flaskInfo(kind);
+    if ((potionCd[kind] || 0) > 0) { if (!silent) toast(`⏳ ${d.name} 재사용까지 ${Math.ceil(potionCd[kind])}초`); return false; }
     if (kind === 'hp' && hero.hp >= C.maxHp - 0.5) { if (!silent) toast('체력이 이미 가득 찼어요'); return false; }
     if (kind === 'mp' && (hero.mp || 0) >= C.maxMp - 0.5) { if (!silent) toast('마나가 이미 가득 찼어요'); return false; }
-    S.potions[kind] = have - 1;
     if (kind === 'hp') {
-      const heal = Math.round(C.maxHp * def.pct / 100);
+      const heal = Math.round(C.maxHp * info.pct / 100);
       hero.hp = Math.min(C.maxHp, hero.hp + heal);
-      addText(hero.x, hero.y - 46, `🧪 +${heal.toLocaleString()} HP`, def.txtCol, 13, { life: 0.9, vy: -30 });
+      addText(hero.x, hero.y - 46, `✚ +${heal.toLocaleString()} HP`, d.txtCol, 13, { life: 0.9, vy: -30 });
     } else {
-      const gain = Math.round(C.maxMp * def.pct / 100);
+      const gain = Math.round(C.maxMp * info.pct / 100);
       hero.mp = Math.min(C.maxMp, (hero.mp || 0) + gain);
-      addText(hero.x, hero.y - 46, `💧 +${gain.toLocaleString()} MP`, def.txtCol, 13, { life: 0.9, vy: -30 });
+      addText(hero.x, hero.y - 46, `✦ +${gain.toLocaleString()} MP`, d.txtCol, 13, { life: 0.9, vy: -30 });
     }
-    potionCd[kind] = POTION_CD_SEC;
-    addRingFx(hero.x, hero.y - 16, 34, def.col, 0.28);
-    addEmbers(hero.x, hero.y - 20, def.col, 6);
+    potionCd[kind] = info.cd;   // 쿨타임 재적용 (무제한)
+    addRingFx(hero.x, hero.y - 16, 34, d.col, 0.28);
+    addEmbers(hero.x, hero.y - 20, d.col, 6);
     playSfx('enhOk');
     saveState();
     try { updateHUD(); } catch (_) {}
     return true;
   }
-  function buyPotions(kind, n) {
-    const def = POTION_DEFS[kind];
-    if (!def) return false;
-    if (!S.potions) S.potions = { hp: 0, mp: 0 };
-    const cnt = Math.max(1, n || POTION_BUY_N);
-    const cur = S.potions[kind] | 0;
-    const room = Math.max(0, POTION_CAP - cur);
-    if (room <= 0) { toast(`🧪 ${def.name}은(는) 최대 ${POTION_CAP}개까지 보유할 수 있어요`); return false; }
-    const buyN = Math.min(cnt, room);
-    const cost = def.price * buyN;
-    if ((S.gold || 0) < cost) { toast(`🪙 골드가 부족해요! (${def.name} ${buyN}개 = 🪙 ${cost.toLocaleString()})`); return false; }
-    S.gold = Math.max(0, (S.gold || 0) - cost);   // v1.0.6: 골드 하한 0
-    S.potions[kind] = cur + buyN;
-    playSfx('pop');
-    saveState();
-    try { updateHUD(); } catch (_) {}
-    toast(`🛒 ${def.name} +${buyN}개 보충 (🪙 -${cost.toLocaleString()})`);
-    return true;
+  // legacy alias — old hooks call usePotion('hp'|'mp')
+  function usePotion(kind, silent) { return useFlask(kind, silent); }
+  function buyPotions(kind) {
+    const d = FLASK_DEFS[kind] || FLASK_DEFS.hp;
+    toast(`⚗ ${d.name}는 무제한이에요 — 쿨타임마다 다시 마실 수 있습니다 (⚙ 강화 · 자동 설정)`);
+    return false;
   }
   function toggleAutoPotion(force) {
-    S.autoPotion = force == null ? !S.autoPotion : !!force;
-    saveState(); updateHUD();
-    toast(S.autoPotion ? `🧪 자동 물약 ON — HP ${POTION_AUTO_HP_PCT}% 이하 / MP ${POTION_AUTO_MP_PCT}% 이하에서 자동 사용` : '🧪 자동 물약 OFF — 물약 버튼을 직접 눌러 사용하세요');
-    return S.autoPotion;
+    ensureFlaskState();
+    const on = force == null ? !(S.flaskAuto.hp.on || S.flaskAuto.mp.on) : !!force;
+    S.flaskAuto.hp.on = on; S.flaskAuto.mp.on = on; S.autoPotion = on;
+    saveState(); try { updateHUD(); } catch (_) {}
+    toast(on ? '⚗ 자동 성배 ON — 설정한 체력/마나 % 이하에서 자동으로 마십니다' : '⚗ 자동 성배 OFF — 성배를 직접 눌러 마시세요');
+    return on;
   }
 
   // damageEnemy: additive buckets (skillDmgPct / normalPct / bossPct / pvpPct) → armor → ×최종 피해 → 3-tier crit.
@@ -5528,7 +5966,7 @@ html, body { touch-action: manipulation; }
     combo++; comboTimer = 2.4;
     const nm = isNM() ? nmMods() : null;
     // v1.0.4: 가끔 몬스터가 HP/MP 물약을 떨어뜨린다
-    if (!e.isRival && Math.random() < (e.isBoss ? 0.5 : 0.045)) {
+    if (false && !e.isRival && Math.random() < (e.isBoss ? 0.5 : 0.045)) {   // v1.0.10: 성배는 무제한 — 물약 드랍 제거
       const _pk = Math.random() < 0.6 ? 'hp' : 'mp';
       if (!S.potions) S.potions = { hp: 0, mp: 0 };
       if ((S.potions[_pk] | 0) < POTION_CAP) {
@@ -6683,6 +7121,7 @@ html, body { touch-action: manipulation; }
     hero.landT = 0; hero.jumpT = 0; hero.spinT = 0; hero.stepDustT = 0; hero.walkAnim = 0; hero.hurt = 0; hero.onGround = true; hero.jumps = 0; hero.wasGround = true; hero.dashTrailT = 0;
     hero.moveX = 0; hero.moveZ = 0; hero.dashVx = 0; hero.dashVz = 0; hero.forceAtk = false;
     hero.sig = null; hero.sigPrev = null; hero.atkVar = 0;   // v1.0.9: 스테이지/던전 전환 시 진행 중이던 공격 모션 타임라인 취소
+    potionCd.hp = 0; potionCd.mp = 0;   // v1.0.10: 성배 — 마을/스테이지 진입·리셋 시 쿨타임 초기화 (무제한이라 충전 개념 없음)
     camX = 0;
     manual.left = manual.right = manual.up = manual.down = manual.jumpHeld = manual.jumpPressed = manual.dashPressed = false;
     if (typeof joy !== 'undefined' && joy) { joy.active = false; joy.x = 0; joy.y = 0; joy.mag = 0; }
@@ -6889,7 +7328,7 @@ html, body { touch-action: manipulation; }
       else hero.dashRechT = 0; }
     if (hero.deathT > 0) {
       hero.deathT -= rawDt;
-      if (hero.deathT <= 0) { hero.deathT = 0; hero.hp = C.maxHp; hero.shield = 0; }
+      if (hero.deathT <= 0) { hero.deathT = 0; hero.hp = C.maxHp; hero.shield = 0; potionCd.hp = 0; potionCd.mp = 0; }   // v1.0.10: 부활 시 성배 쿨타임 초기화
       return;
     }
     if (hero.castT > 0) hero.castT = Math.max(0, hero.castT - dt);
@@ -6961,10 +7400,12 @@ html, body { touch-action: manipulation; }
     // v1.0.4: 물약 쿨타임 감쇠 + 자동 물약 (HP 40% 이하 / MP 30% 이하 · 전투 중)
     if (potionCd.hp > 0) potionCd.hp = Math.max(0, potionCd.hp - dt);
     if (potionCd.mp > 0) potionCd.mp = Math.max(0, potionCd.mp - dt);
-    if (S.autoPotion && !S.inTown && hero.hp > 0 && enemies.some(e => !e.dead)) {
-      const _po = S.potions || (S.potions = { hp: 0, mp: 0 });
-      if (potionCd.hp <= 0 && (_po.hp | 0) > 0 && hero.hp <= C.maxHp * POTION_AUTO_HP_PCT / 100) usePotion('hp', true);
-      if (potionCd.mp <= 0 && (_po.mp | 0) > 0 && (hero.mp || 0) <= C.maxMp * POTION_AUTO_MP_PCT / 100) usePotion('mp', true);
+    // v1.0.10: 성배 자동 마시기 — 체력/마나 각각 ON/OFF + 기준 %(20~80%) · 무제한(쿨타임만 게이트)
+    if (!S.inTown && hero.hp > 0 && enemies.some(e => !e.dead)) {
+      ensureFlaskState();
+      const _fa = S.flaskAuto;
+      if (_fa.hp.on && potionCd.hp <= 0 && hero.hp <= C.maxHp * _fa.hp.th / 100) useFlask('hp', true);
+      if (_fa.mp.on && potionCd.mp <= 0 && (hero.mp || 0) <= C.maxMp * _fa.mp.th / 100) useFlask('mp', true);
     }
 
     spawnTimer -= dt;
@@ -8851,7 +9292,9 @@ html, body { touch-action: manipulation; }
     if (atk) {
       atkVar = atkVariantOf(cls, hero.atkVar || 0);
       const artFrames = !!F.artFrame;                              // 3-frame weapon/fist art already contains its own VFX
-      const noArc = artFrames || !_W.armed;                        // unarmed never draws a slash crescent (punch lunge only)
+      // v1.0.10 (#12867-followup): 원거리 무기(활·지팡이)는 절대 근접 초승달 검기 아크를 그리지 않는다 (화살/마탄 궤적만)
+      const rangedCls = (cls === '활' || cls === '지팡이');
+      const noArc = artFrames || !_W.armed || rangedCls;          // unarmed / ranged never draw a melee slash crescent
       // v1.0.6: 공격 모션의 기울기·스쿼시·바운스 50~65% 완화 (단단하고 선명하게)
       if (l4f) {
         // v1.0.8 레이어드 4f: 자세 자체가 프레임별로 다르므로 회전·스쿼시 없이 전진 돌진만 — 4프레임(준비→돌진→X자 강타→복귀)을 그대로 재생
@@ -9002,7 +9445,7 @@ html, body { touch-action: manipulation; }
     if (atk && atkVar && !uni && !l4f && (atkVar.arc || atkVar.streak || atkVar.magic) && !S.lowFx) {
       const va = atk.name === 'windup' ? atk.k * 0.45 : (atk.name === 'strike' ? 0.92 * (1 - atk.k * 0.3) : Math.max(0, 0.62 * (1 - atk.k)));
       if (va > 0.02) {
-        if (atkVar.arc) _sd2SlashArc(va, col, atkVar.arc[2], atkVar.arc[0], atkVar.arc[1], atkVar.arc[3]);
+        if (atkVar.arc && cls !== '활' && cls !== '지팡이') _sd2SlashArc(va, col, atkVar.arc[2], atkVar.arc[0], atkVar.arc[1], atkVar.arc[3]);
         if (atkVar.streak) {
           ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = va;
           const sg = ctx.createLinearGradient(-20, -96, 150, -96);
@@ -10856,6 +11299,32 @@ html, body { touch-action: manipulation; }
     } catch (_) { return null; }
   }
 
+  // ── v1.0.10 dark-gothic HUD: compact buff/status icon row + main ally mini bar ──
+  let _buffSig = '', _allySig = '';
+  function updateBuffRow() {
+    const el = document.getElementById('buffRow'); if (!el) return;
+    const am = (S.autoMode === 'full') ? ['▶', '풀오토', 'on'] : ((S.autoMode === 'basic') ? ['⚔', '평타', 'gold'] : ['✋', '수동', 'dim']);
+    const chips = [];
+    chips.push(`<span class="st-chip ${am[2]}" title="자동 전투 모드"><span class="i">${am[0]}</span>${am[1]}</span>`);
+    const _dmax = Math.max(1, (typeof C !== 'undefined' && C && C.dashChargesMax) || 3);
+    const _dch = hero.dashCh == null ? _dmax : Math.max(0, Math.min(_dmax, hero.dashCh | 0));
+    chips.push(`<span class="st-chip ${_dch > 0 ? 'blue' : 'dim'}" title="대시 충전"><span class="i">⚡</span>${_dch}/${_dmax}</span>`);
+    if (hero.shield > 0) chips.push(`<span class="st-chip gold" title="보호막"><span class="i">🛡</span>${Math.round(hero.shield).toLocaleString()}</span>`);
+    if (hero.invuln > 0) chips.push(`<span class="st-chip gold" title="무적"><span class="i">✦</span>무적</span>`);
+    const _now = Date.now();
+    if (S.buff2xUntil && S.buff2xUntil > _now) chips.push(`<span class="st-chip on" title="2배 버프"><span class="i">🔥</span>2×${Math.max(1, Math.ceil((S.buff2xUntil - _now) / 60000))}분</span>`);
+    if (S.godMode) chips.push(`<span class="st-chip gold" title="테스트 무적"><span class="i">🛡</span>TEST</span>`);
+    const html = chips.join('');
+    if (html !== _buffSig) { _buffSig = html; el.innerHTML = html; }
+  }
+  function updateAllyMini() {
+    const el = document.getElementById('allyMini'); if (!el) return;
+    const mainAl = (typeof ALLIES !== 'undefined') ? ALLIES.find(a => a.id === S.mainAlly && (S.ownAlly[a.id] || 0) > 0) : null;
+    const html = mainAl
+      ? `<img class="am-ico" src="${sprPath(allySprKey(mainAl))}" alt="" draggable="false"><span class="am-name">${mainAl.name}</span><span class="am-lv">Lv.${S.ownAlly[mainAl.id] | 0}</span><span class="am-bar"><i></i></span>`
+      : `<span class="am-name">메인 동료 없음</span><span class="am-bar"><i style="width:0%"></i></span>`;
+    if (html !== _allySig) { _allySig = html; el.innerHTML = html; el.classList.toggle('none', !mainAl); }
+  }
   function updateHUD() {
     try {
       const b = BIOMES[(isNM() ? (DUNGEONS.length - 1) : (S.stage - 1)) % BIOMES.length];
@@ -10943,6 +11412,7 @@ html, body { touch-action: manipulation; }
       if (hpTxt) hpTxt.textContent = `체력 ${Math.max(0, Math.round(hero.hp)).toLocaleString()} / ${C.maxHp.toLocaleString()}${hero.shield > 0 ? ' (+🛡' + hero.shield + ')' : ''}${hero.hp < C.maxHp - 0.5 ? `  +${C.regen}/초` : ''}`;
       if (mpFill) mpFill.style.width = `${Math.max(0, Math.min(100, (hero.mp || 0) / Math.max(1, C.maxMp) * 100))}%`;
       if (mpTxt) mpTxt.textContent = `MP ${Math.max(0, Math.round(hero.mp || 0)).toLocaleString()} / ${C.maxMp.toLocaleString()}${(hero.mp || 0) < C.maxMp - 0.5 ? `  +${(C.mpRegen || 0).toFixed(1)}/초` : ''}`;
+      try { updateBuffRow(); updateAllyMini(); } catch (_) {}
       try { if (typeof updatePotionHUD === 'function') updatePotionHUD(); } catch (_) {}
       // skill cooldown masks
       for (const sk of ACTIVE_SKILLS) {
@@ -11422,8 +11892,9 @@ html, body { touch-action: manipulation; }
       R('최대 마나', C.maxMp.toLocaleString()),
       R('마나 재생', C.mpRegen.toFixed(1) + '/초'),
       R('마나 소모 감소', C.mpCostRedPct.toFixed(1) + '%'),
-      R('물약 회복', `HP +${POTION_DEFS.hp.pct}% · MP +${POTION_DEFS.mp.pct}% (쿨 ${POTION_CD_SEC}초 · 보유 🧪${(S.potions && S.potions.hp) | 0} 💧${(S.potions && S.potions.mp) | 0})`),
-      R('자동 물약', `${S.autoPotion ? 'ON' : 'OFF'} · HP ${POTION_AUTO_HP_PCT}%↓ / MP ${POTION_AUTO_MP_PCT}%↓`, 'stat-add'),
+      R('체력 성배', (() => { const f = flaskInfo('hp'); return `+${f.lv} · 체력 +${f.pct}% · 쿨타임 ${f.cd.toFixed(1)}초 (무제한 · 쿨타임 재적용)`; })()),
+      R('마나 성배', (() => { const f = flaskInfo('mp'); return `+${f.lv} · 마나 +${f.pct}% · 쿨타임 ${f.cd.toFixed(1)}초 (무제한 · 쿨타임 재적용)`; })()),
+      R('자동 성배', (() => { const a = S.flaskAuto || {}; const h = a.hp || { on: true, th: 40 }, m = a.mp || { on: true, th: 30 }; return `체력 ${h.on ? 'ON ' + h.th + '%↓' : 'OFF'} / 마나 ${m.on ? 'ON ' + m.th + '%↓' : 'OFF'}`; })(), 'stat-add'),
       R('쿨타임 감소', C.cdPct.toFixed(1) + '%'),
       R('골드 획득', '+' + Math.round((C.goldMult - 1) * 100) + '%'),
       R('드랍률', '+' + Math.round((C.dropMult - 1) * 100) + '%'),
@@ -11545,27 +12016,76 @@ html, body { touch-action: manipulation; }
     try { renderTab(); } catch (_) {}
     toast(S.autoAdvance ? '▶ 자동 등반 ON — 게이지 완료 시 보스에 자동 도전하고 처치하면 다음 스테이지로! (사망 시 자동 OFF)' : '⏸ 자동 등반 OFF — [⚔ 보스 도전]을 직접 눌러 도전하세요');
   }
-  // ── v1.0.4: HP/MP 물약 HUD 동기화 (수량 · 쿨타임 게이지 · 자동 토글) ──
+  // ── v1.0.10: 성배(에스트) HUD 동기화 — 무제한(수량 없음) · 쿨타임 스윕 링/카운트 · 액체 높이(체력/마나%) · +N 강화 · 자동 % 태그 ──
   function updatePotionHUD() {
     try {
-      if (!S.potions) S.potions = { hp: 0, mp: 0 };
-      const hpN = Math.max(0, S.potions.hp | 0), mpN = Math.max(0, S.potions.mp | 0);
-      const hc = $('potHpCnt'); if (hc) hc.textContent = 'x' + hpN;
-      const mc = $('potMpCnt'); if (mc) mc.textContent = 'x' + mpN;
-      const hb = $('potHpBtn'), mb = $('potMpBtn');
-      if (hb) hb.classList.toggle('empty', hpN <= 0);
-      if (mb) mb.classList.toggle('empty', mpN <= 0);
-      const hcd = $('potHpCd'), mcd = $('potMpCd');
-      const hr = potionCd.hp || 0, mr = potionCd.mp || 0;
-      if (hcd) hcd.style.height = hr > 0 ? Math.min(100, hr / POTION_CD_SEC * 100).toFixed(0) + '%' : '0%';
-      if (mcd) mcd.style.height = mr > 0 ? Math.min(100, mr / POTION_CD_SEC * 100).toFixed(0) + '%' : '0%';
-      const hct = $('potHpCdTxt'), mct = $('potMpCdTxt');
-      if (hct) { hct.style.display = hr > 0 ? 'flex' : 'none'; hct.textContent = hr > 0 ? Math.ceil(hr) + 's' : ''; }
-      if (mct) { mct.style.display = mr > 0 ? 'flex' : 'none'; mct.textContent = mr > 0 ? Math.ceil(mr) + 's' : ''; }
-      const ab = $('potAutoBtn');
-      if (ab) { ab.classList.toggle('on', !!S.autoPotion); ab.textContent = S.autoPotion ? '자동 ON' : '자동 OFF'; }
+      const hpR = Math.max(0, Math.min(1, (hero.hp || 0) / Math.max(1, C.maxHp)));
+      const mpR = Math.max(0, Math.min(1, (hero.mp || 0) / Math.max(1, C.maxMp)));
+      for (const kind of ['hp', 'mp']) {
+        const K = (kind === 'hp') ? 'Hp' : 'Mp';
+        const info = flaskInfo(kind);
+        const cdT = (potionCd && potionCd[kind]) || 0;
+        const cdp = cdT > 0 ? Math.min(1, cdT / Math.max(0.1, info.cd)) : 0;
+        const btn = $('pot' + K + 'Btn');
+        if (btn) {
+          btn.classList.toggle('cooling', cdT > 0);
+          btn.style.setProperty('--cdp', cdp.toFixed(3));
+          btn.setAttribute('aria-label', `${info.name} +${info.lv} — ${kind === 'hp' ? '체력' : '마나'} ${info.pct}% 회복 · 쿨타임 ${info.cd.toFixed(1)}초 (무제한)`);
+        }
+        const txt = $('pot' + K + 'CdTxt'); if (txt) txt.textContent = cdT > 0 ? String(Math.ceil(cdT)) : '';
+        const lvl = $('pot' + K + 'Lvl'); if (lvl) lvl.textContent = '+' + info.lv;
+        const pct = $('pot' + K + 'Pct'); if (pct) pct.textContent = Math.round(info.pct) + '%';
+        const fill = $('pot' + K + 'Fill'); if (fill) fill.style.height = Math.round((kind === 'hp' ? hpR : mpR) * 100) + '%';
+        const tag = $('pot' + K + 'Tag');
+        if (tag) { tag.classList.toggle('on', !!info.auto.on); tag.textContent = info.auto.on ? `자동 ${info.auto.th}%` : '수동'; }
+      }
     } catch (_) {}
   }
+  // ── v1.0.10: 성배 강화(+0~+10 · 골드) + 자동 마시기 ON/OFF · 기준 %(20~80%) 팝업 ──
+  function renderFlaskModal() {
+    const body = $('flaskBody'); if (!body) return;
+    const col = (kind) => {
+      const info = flaskInfo(kind);
+      const isHp = kind === 'hp';
+      const next = info.next;
+      const canUp = !!(next && (S.gold || 0) >= info.cost);
+      return `<div class="flk-col ${kind}">
+        <div class="flk-title"><span class="flk-dot"></span>${info.name}<span class="flk-lv">+${info.lv} / +${info.maxLv}</span></div>
+        <div class="flk-row"><span>${isHp ? '체력' : '마나'} 회복</span><b>${info.pct}%</b>${next ? `<span class="up">→ ${next.pct}%</span>` : '<span class="up">최대</span>'}</div>
+        <div class="flk-row"><span>쿨타임 (마실 때마다 재적용)</span><b>${info.cd.toFixed(1)}초</b>${next ? `<span class="dn">→ ${next.cd.toFixed(1)}초</span>` : ''}</div>
+        <button class="btn btn-gold flk-up" data-flkup="${kind}" ${canUp ? '' : 'disabled'} aria-disabled="${canUp ? 'false' : 'true'}">${next ? `강화 +${next.lv} · 🪙 ${info.cost.toLocaleString()}` : '최대 강화 완료 (+10)'}</button>
+        <div class="flk-auto"><span class="flk-atlbl">자동 마시기</span><button class="flk-tog ${info.auto.on ? 'on' : ''}" data-flkauto="${kind}" aria-pressed="${info.auto.on ? 'true' : 'false'}">${info.auto.on ? 'ON' : 'OFF'}</button><span class="flk-atlbl">${isHp ? '체력' : '마나'} ${info.auto.th}% 이하</span></div>
+        <div class="flk-th"><span class="flk-atlbl">기준</span><input type="range" min="20" max="80" step="5" value="${info.auto.th}" data-flkth="${kind}" aria-label="${info.name} 자동 기준 %"><b>${info.auto.th}%</b></div>
+      </div>`;
+    };
+    body.innerHTML = `<div class="flk-grid">${col('hp')}${col('mp')}</div>
+      <div class="flk-note">⚗ 성배는 <b>무제한</b> — 마실 때마다 <b>쿨타임이 다시 적용</b>됩니다(수량·소모품 없음). 강화(<b>+0 → +10</b>)는 <b>회복 % 상승 · 쿨타임 단축</b>이며 골드가 부족하면 버튼이 비활성화됩니다.<br>자동 마시기는 체력/마나 각각 따로 ON/OFF하고 기준 <b>%(20~80%)</b>를 정할 수 있어요.</div>
+      <div class="flk-row" style="border:none;margin-top:4px"><span>보유 골드 🪙</span><b>${(S.gold || 0).toLocaleString()}</b></div>`;
+    body.querySelectorAll('[data-flkup]').forEach(b => b.onclick = () => {
+      if (b.disabled) return;
+      const k = b.dataset.flkup;
+      const ok = upgradeFlask(k);
+      renderFlaskModal();
+      if (ok) { try { renderTab(); } catch (_) {} }
+    });
+    body.querySelectorAll('[data-flkauto]').forEach(b => b.onclick = () => {
+      const k = b.dataset.flkauto;
+      try { playSfx('tap'); } catch (_) {}
+      setFlaskAuto(k, { on: !S.flaskAuto[k].on });
+      renderFlaskModal();
+    });
+    body.querySelectorAll('[data-flkth]').forEach(inp => {
+      inp.oninput = () => {
+        const k = inp.dataset.flkth;
+        const b = inp.parentElement.querySelector('b'); if (b) b.textContent = inp.value + '%';
+        const lbl = inp.closest('.flk-col').querySelector('.flk-auto .flk-atlbl:last-child');
+        if (lbl) lbl.textContent = (k === 'hp' ? '체력' : '마나') + ' ' + inp.value + '% 이하';
+        setFlaskAuto(k, { th: Number(inp.value) });
+      };
+    });
+  }
+  function openFlaskModal() { renderFlaskModal(); openModal('flaskModal'); }
+
   // ── v1.0.3.5 (#9889): 3-way combat auto mode (수동 → 평타만 자동 → 풀오토) — HUD 자동 버튼이 순환 ──
   const AUTO_MODE_CYCLE = ['off', 'basic', 'full'];
   function setAutoMode(mode, silent) {
@@ -13048,13 +13568,14 @@ html, body { touch-action: manipulation; }
     const dropW = eqDropFor('무기'), dropH = eqDropFor('투구'), dropA = eqDropFor('갑옷'), dropJ = eqDropFor('인장');
     const helmPc = wardrobePiece('helm', gender), armorPc = wardrobePiece('armor', gender), capePc = wardrobePiece('cape', gender);
     const shieldD = wardrobeShieldDef();
+    // v1.0.10: equipped slot icons use the REAL item art (gic_/wicg_) + rarity border + "+N" enhance badge
     const slotDefs = {
-      weapon: { ico: imgTag(curWeaponKey()), badge: '+' + curEnh, grade: dropW ? dropW.r : (C.w.r || 'C'), on: true, label: '무기', aria: '무기 ' + C.w.name + ' +' + curEnh },
-      helm: { ico: imgTag('sg14'), badge: dropH ? 'E' : '🔒', grade: dropH ? dropH.r : 'C', on: !!dropH, label: '투구', aria: '투구 ' + (dropH ? dropH.name : '없음') + ' · 외형 ' + helmPc.name },
-      armor: { ico: imgTag('sg11'), badge: dropA ? 'E' : '🔒', grade: dropA ? dropA.r : 'C', on: !!dropA, label: '갑옷', aria: '갑옷 ' + (dropA ? dropA.name : '없음') + ' · 외형 ' + armorPc.name },
+      weapon: { ico: imgTag(dropW ? dropIconKey(dropW) : curWeaponKey()), badge: '+' + curEnh, grade: dropW ? dropW.r : (C.w.r || 'C'), on: true, label: '무기', aria: '무기 ' + (dropW ? dropW.name + ' ' + lvText(dropW.ilv) : C.w.name) + ' +' + curEnh },
+      helm: { ico: imgTag(dropH ? dropIconKey(dropH) : 'sg14'), badge: dropH ? 'E' : '🔒', grade: dropH ? dropH.r : 'C', on: !!dropH, label: '투구', aria: '투구 ' + (dropH ? dropH.name + ' ' + lvText(dropH.ilv) : '없음') + ' · 외형 ' + helmPc.name },
+      armor: { ico: imgTag(dropA ? dropIconKey(dropA) : 'sg11'), badge: dropA ? 'E' : '🔒', grade: dropA ? dropA.r : 'C', on: !!dropA, label: '갑옷', aria: '갑옷 ' + (dropA ? dropA.name + ' ' + lvText(dropA.ilv) : '없음') + ' · 외형 ' + armorPc.name },
       cape: { ico: imgTag('sg17'), badge: capePc.layer ? 'E' : '🔒', grade: 'E', on: !!capePc.layer, label: '망토', aria: '망토 ' + capePc.name },
       shield: { ico: imgTag(shieldSpriteKey()), badge: C.synCls === '한손검' ? 'E' : '🔒', grade: 'R', on: C.synCls === '한손검', label: C.synCls === '한손검' ? '방패' : '방패 잠금', aria: (C.synCls === '한손검' ? '방패 ' + shieldD.name : '🔒 양손 무기 착용 중 — 방패/보조 슬롯 잠금') },
-      acc: { ico: imgTag('hp02'), badge: dropJ ? 'E' : '🔒', grade: dropJ ? dropJ.r : 'C', on: !!dropJ, label: '장신구', aria: '장신구 ' + (dropJ ? dropJ.name : '없음') },
+      acc: { ico: imgTag(dropJ ? dropIconKey(dropJ) : 'gic_cloth_0_cape'), badge: dropJ ? 'E' : '🔒', grade: dropJ ? dropJ.r : 'C', on: !!dropJ, label: '장신구', aria: '장신구 ' + (dropJ ? dropJ.name + ' ' + lvText(dropJ.ilv) : '없음') },
     };
     const slotBtn = (k) => {
       const sd = slotDefs[k];
@@ -13062,20 +13583,29 @@ html, body { touch-action: manipulation; }
       const lock2h = (k === 'shield' && C.synCls !== '한손검');
       return `<button class="dslot r-${sd.grade} ${sel ? 'sel' : ''} ${sd.on ? '' : 'empty'} ${lock2h ? 'locked2h' : ''}" data-dslot="${k}" aria-label="${sd.aria}" title="${lock2h ? '🔒 양손 무기 착용 중' : sd.aria}"><span class="ds-ico">${sd.ico}</span><span class="ds-badge">${sd.badge}</span><span class="ds-lbl">${sd.label}</span>${lock2h ? '<span class="ds-lock2h">🔒 양손 무기 착용 중</span>' : ''}</button>`;
     };
-    const dollHtml =
-      `<div class="section-title"><span>🛡️ 장비 · 외형</span><span style="font-size:9px;color:#928d7f">${C.w.cls}</span></div>` +
-      `<div class="doll-wrap">
-        <div class="doll-slots">${slotBtn('weapon')}${slotBtn('helm')}${slotBtn('armor')}</div>
-        <div class="doll-center">
-          <div class="doll-stage"><canvas id="dollCanvas" width="252" height="280"></canvas></div>
-          <div class="pwr-pill">⚔️ 전투력 ${C.power.toLocaleString()}</div>
-          <div class="doll-actions"><button class="btn btn-mini btn-gold" id="equipBestBtn">✨ 자동 장착</button></div>
-          <div class="gear-toggle">
-            <button class="seg-btn ${gv === 'stat' ? 'on' : ''}" data-gearview="stat">성능 장비</button>
-            <button class="seg-btn ${gv === 'look' ? 'on' : ''}" data-gearview="look">외형/염색</button>
-          </div>
+    // v1.0.10 dark-gothic split — LEFT column: compact hero stat summary + hero preview + equipped gear slots (+N · rarity border)
+    const statMini = [
+      ['공격', Math.round(C.atk || 0).toLocaleString()],
+      ['체력', Math.round(C.maxHp || 0).toLocaleString()],
+      ['방어', Math.round(C.def || 0).toLocaleString()],
+      ['치명', Number(C.crit || 0).toFixed(1) + '%'],
+      ['공속', Number(C.aspd || 0).toFixed(2)],
+      ['이속', '+' + Number(C.moveSpdPct || 0).toFixed(0) + '%'],
+    ];
+    const leftHtml =
+      `<div class="gs-top">
+        <div class="gs-stage"><canvas id="dollCanvas" width="252" height="280"></canvas></div>
+        <div class="gs-id"><span class="gs-lv">Lv.${heroLevelVal()}</span><span class="gs-nick">${(S.nickname || '모험가').replace(/</g, '&lt;')}</span><span class="gs-cls">${C.w.cls}</span></div>
+      </div>
+      <div class="gs-power"><span>⚔ 전투력</span><b>${(C.power || 0).toLocaleString()}</b></div>
+      <div class="gs-stats">${statMini.map(([l, v]) => `<div><span>${l}</span><b>${v}</b></div>`).join('')}</div>
+      <div class="gs-slots">${['weapon', 'helm', 'armor', 'cape', 'shield', 'acc'].map(slotBtn).join('')}</div>
+      <div class="gs-actions">
+        <button class="btn btn-gold" id="equipBestBtn">✨ 자동 장착</button>
+        <div class="gear-toggle">
+          <button class="seg-btn ${gv === 'stat' ? 'on' : ''}" data-gearview="stat">성능</button>
+          <button class="seg-btn ${gv === 'look' ? 'on' : ''}" data-gearview="look">외형/염색</button>
         </div>
-        <div class="doll-slots">${slotBtn('cape')}${slotBtn('shield')}${slotBtn('acc')}</div>
       </div>`;
 
     // v1.0.3.7: 장비 트리는 📖 도감 → 🌳 장비 도감으로 이동 · 대장간/현자 바로가기 제거 (마을 NPC 전용)
@@ -13083,16 +13613,20 @@ html, body { touch-action: manipulation; }
     S.gearSub = gsub;
     const subDefs = [['inv', '🎒 인벤토리'], ['ally', '🤝 동료'], ['relic', '💎 유물'], ['preset', '⚡ 프리셋']];   // v1.0.4: 동료를 스킬 탭에서 이곳으로
     const subTabsHtml = gv === 'stat' ? `<div class="subtab-row">${subDefs.map(([k, lbl]) => `<button class="chip ${gsub === k ? 'on' : ''}" data-gearsub="${k}">${lbl}</button>`).join('')}</div>` : '';
-    let html = dollHtml + subTabsHtml;
+    let html = subTabsHtml;   // v1.0.10: right column content (left column = gs-left)
 
     if (gv === 'stat') {
       if (gsub === 'inv') {
       // v1.0.5: dedicated 1-line management bar above the square inventory grid
       const bagMax = typeof DROP_BAG_MAX === 'number' ? DROP_BAG_MAX : 100;
       const gradeFilters = [['전체', '등급 필터 ▼'], ['C', 'C 일반'], ['R', 'R 고급'], ['E', 'E 희귀'], ['L', 'L 영웅'], ['M', 'M 전설'], ['I', 'I 불멸'], ['T', 'T 초월'], ['G', 'G 태초'], ['LOCK', '🔒 잠금만']];
-      const curFilter = ['전체', '무기', '투구', '갑옷', '장신구'].includes(S.eqFilter) ? S.eqFilter : '전체';
+      // v1.0.10: category filter tabs — 전체 / 무기 / 방어구 / 장신구·망토
+      const CAT_DEFS = [['전체', '전체'], ['무기', '무기'], ['방어구', '방어구'], ['장신구·망토', '장신구·망토']];
+      const _legacyCat = { '투구': '방어구', '갑옷': '방어구', '장신구': '장신구·망토' };
+      const curFilter = CAT_DEFS.some(c => c[0] === S.eqFilter) ? S.eqFilter : (_legacyCat[S.eqFilter] || '전체');
+      const _slotInCat = (d, f) => f === '전체' ? true : (f === '무기' ? d.slot === '무기' : (f === '방어구' ? (d.slot === '투구' || d.slot === '갑옷') : d.slot === '인장'));
       const curGrade = gradeFilters.some(g => g[0] === S.eqGrade) ? S.eqGrade : '전체';
-      let dropList = (S.drops || []).filter(d => curFilter === '전체' || d.slot === (curFilter === '장신구' ? '인장' : curFilter));
+      let dropList = (S.drops || []).filter(d => _slotInCat(d, curFilter));
       if (curGrade === 'LOCK') dropList = dropList.filter(d => d.locked);
       else if (curGrade !== '전체') dropList = dropList.filter(d => d.r === curGrade);
       dropList = dropList.slice().sort((a, b) => (S.dropSort === 'power' ? dropScore(b) - dropScore(a) : (RANK[b.r] - RANK[a.r] || b.ilv - a.ilv || dropScore(b) - dropScore(a))));
@@ -13108,7 +13642,8 @@ html, body { touch-action: manipulation; }
       const _gfLbl = (gradeFilters.find(g => g[0] === curGrade) || [curGrade, curGrade])[1];
       const filterDesc = [curFilter !== '전체' ? curFilter : null, curGrade !== '전체' ? _gfLbl : null].filter(Boolean).join(' · ') || '전체';
       html +=
-        `<div class="section-title" style="margin-top:10px"><span>🎒 사냥 드랍 장비${curFilter !== '전체' ? ' · ' + curFilter : ''}</span><span style="font-size:8.5px;color:#9fb0cc">보유 <b>${totalDrops}/${bagMax}</b></span></div>` +
+        `<div class="cat-tabs" role="tablist" aria-label="인벤토리 분류">${CAT_DEFS.map(([k, lbl]) => `<button class="cat-tab ${curFilter === k ? 'on' : ''}" data-catfilter="${k}">${lbl}</button>`).join('')}</div>` +
+        `<div class="section-title" style="margin-top:2px"><span>🎒 사냥 드랍 장비${curFilter !== '전체' ? ' · ' + curFilter : ''}</span><span style="font-size:8px;color:#9fb0cc">보유 <b>${totalDrops}/${bagMax}</b></span></div>` +
         `<div class="inv-bar">
           <div class="inv-row">
             <span class="inv-lbl">👁 보기</span>
@@ -13126,7 +13661,6 @@ html, body { touch-action: manipulation; }
           </div>
         </div>` +
         (filterActive ? `<div class="inv-filter-note"><span>🔎 보기 필터 <b>${filterDesc}</b> · <b>${dropList.length} / ${totalDrops}개</b>${dropList.length === 0 && totalDrops > 0 ? ' — 보유 장비는 그대로 있어요!' : ''}</span><button class="inv-reset" id="resetAllFilterBtn">전체 보기</button></div>` : '') +
-        (curFilter !== '전체' ? `<div class="empty-note" style="padding:0 2px 4px">부위 보기: <b>${curFilter}</b> <button class="chip" id="clearSlotFilterBtn" style="padding:1px 6px;font-size:8px">✕ 해제</button></div>` : '') +
         (sortedDrops.length ? `<div class="igrid">${sortedDrops.map(d => {
           const eq = S.eqDrops && S.eqDrops[d.slot] === d.id;
           return tileHtml({ act: 'openitem', id: d.id, r: d.r, spr: dropIconKey(d), name: d.name, badge: lvText(d.ilv), lock: d.locked, eq: eq ? 'E' : '' });
@@ -13189,7 +13723,8 @@ html, body { touch-action: manipulation; }
       html += `<div class="fbtn-row"><button class="btn btn-mini" id="charOpenBtn2">🪞 머리·눈·성별 커스텀 (헤어숍)</button></div>`;
     }
 
-    body.innerHTML = html;
+    // v1.0.10: dark-gothic split layout — left (stats + equipped slots) / right (inventory · tabs)
+    body.innerHTML = `<div class="gothic-split"><aside class="gs-left">${leftHtml}</aside><section class="gs-right">${html}</section></div>`;
     if (gv === 'stat' && gsub === 'ally') { try { bindAllyPanel(body); } catch (_) {} }
 
     // ── Doll interactions
@@ -13240,6 +13775,7 @@ html, body { touch-action: manipulation; }
     const rpb = $('renPreBtn'); if (rpb) rpb.onclick = () => renameBuildPreset(cp);
     const dpb = $('delPreBtn'); if (dpb) dpb.onclick = () => deleteBuildPreset(cp);
     body.querySelectorAll('[data-filter]').forEach(b => b.onclick = () => { S.eqFilter = b.dataset.filter; saveState(); renderTab(); });
+    body.querySelectorAll('[data-catfilter]').forEach(b => b.onclick = () => { S.eqFilter = b.dataset.catfilter; playSfx('tap'); saveState(); renderTab(); });
     const csf = $('clearSlotFilterBtn'); if (csf) csf.onclick = () => { S.eqFilter = '전체'; saveState(); renderTab(); };
     const resetAllFilter = () => { S.eqFilter = '전체'; S.eqGrade = '전체'; saveState(); renderTab(); };
     const ra1 = $('resetAllFilterBtn'); if (ra1) ra1.onclick = resetAllFilter;
@@ -13463,63 +13999,131 @@ html, body { touch-action: manipulation; }
       toast(`⬆ 동료 ${uniq.length}명 Lv.+1 (🪙 -${total.toLocaleString()})`);
     };
   }
+  function _skillTargetShort(sk, ci) {
+    let t = String(ci.targets || '');
+    t = t.replace('범위 내 적 전원', '광역 전원').replace('직선 관통 다수 (최대 8마리)', '관통 다수').replace('화면 전체 랜덤 다수', '화면 전체')
+      .replace('광역 범위 내 다수', '광역 다수').replace('경로 주변 다수', '경로 주변').replace('직선 관통 다수', '관통 다수')
+      .replace('주변 360° 전원', '주변 360°').replace('연쇄 최대 ', '연쇄 ').replace('최대 ', '').replace('마리', '');
+    return t || '광역 전원';
+  }
+  // v1.0.10: connected node-tree connector lines (SVG paths behind the tier rows)
+  function drawSkillTreeLines(root) {
+    try {
+      const panel = root && root.querySelector ? root.querySelector('.sk-tree-panel') : null; if (!panel) return;
+      const tiers = Array.from(panel.querySelectorAll('.sk-tier'));
+      if (tiers.length < 2) return;
+      const pr = panel.getBoundingClientRect();
+      const W = Math.max(1, Math.round(pr.width)), H = Math.max(1, Math.round(pr.height));
+      const NS = 'http://www.w3.org/2000/svg';
+      const svg = document.createElementNS(NS, 'svg');
+      svg.setAttribute('class', 'sk-tree-lines');
+      svg.setAttribute('width', W); svg.setAttribute('height', H);
+      svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+      const pos = (el) => { const r = el.getBoundingClientRect(); return { x: r.left - pr.left + r.width / 2, yT: r.top - pr.top, yB: r.top - pr.top + r.height, el }; };
+      for (let i = 0; i < tiers.length - 1; i++) {
+        const A = Array.from(tiers[i].querySelectorAll('.sk-node')).map(pos);
+        const B = Array.from(tiers[i + 1].querySelectorAll('.sk-node')).map(pos);
+        if (!A.length || !B.length) continue;
+        for (const nb of B) {
+          let best = A[0], bd = Infinity;
+          for (const na of A) { const d = Math.abs(na.x - nb.x); if (d < bd) { bd = d; best = na; } }
+          const hot = nb.el.classList.contains('eq') || best.el.classList.contains('eq');
+          const midY = (best.yB + nb.yT) / 2;
+          const p = document.createElementNS(NS, 'path');
+          p.setAttribute('d', `M${best.x.toFixed(1)},${best.yB.toFixed(1)} L${best.x.toFixed(1)},${midY.toFixed(1)} L${nb.x.toFixed(1)},${midY.toFixed(1)} L${nb.x.toFixed(1)},${nb.yT.toFixed(1)}`);
+          p.setAttribute('fill', 'none');
+          p.setAttribute('stroke', hot ? 'rgba(201,166,107,0.85)' : 'rgba(158,42,43,0.55)');
+          p.setAttribute('stroke-width', hot ? '1.5' : '1');
+          svg.appendChild(p);
+        }
+      }
+      panel.insertBefore(svg, panel.firstChild);
+    } catch (_) {}
+  }
   function renderSkillTab(body) {
     const ownedOnly = S.ownedOnly !== false;
-    const sub = 'active';   // v1.0.4: 스킬 탭은 히어로 전투 스킬 전용 (동료·유물은 장비 탭으로 분리)
     S.subSkill = 'active';
     const eqIds = (S.eqSkills || []).filter(id => (S.ownAct[id] || 0) > 0).slice(0, 5);
     const skSlots = [];
     for (let i = 0; i < 5; i++) {
       const id = eqIds[i];
       const sk = id && ACTIVE_SKILLS.find(x => x.id === id);
-      if (sk) skSlots.push(`<button class="slot-card ${isSynergySkill(sk) ? 'evo' : ''}" data-unequip="${sk.id}"><span class="s-ico">${sk.ico}</span><span class="s-lbl">${sk.short || sk.name.slice(0, 3)}</span><span class="s-lbl" style="color:#928d7f">Lv.${(S.ownAct[sk.id] || 0) + (skillMod(sk.id).lv || 0)}</span></button>`);
-      else skSlots.push(`<button class="slot-card empty"><span class="s-ico">＋</span><span class="s-lbl">미장착</span></button>`);
+      if (sk) skSlots.push(`<button class="sk-eq ${isSynergySkill(sk) ? 'syn' : ''} ${(S.ownAct[sk.id] || 0) >= 5 ? 'evo' : ''}" data-unequip="${sk.id}" title="${sk.name} — 탭하여 해제"><span class="ico">${sk.ico}</span><span class="lbl">${sk.short || sk.name.slice(0, 3)}</span><span class="eqx">E</span></button>`);
+      else skSlots.push(`<button class="sk-eq empty" type="button"><span class="ico">＋</span><span class="lbl">미장착</span></button>`);
     }
-    const ownedSkills = ACTIVE_SKILLS.filter(sk => (S.ownAct[sk.id] || 0) > 0).sort((a, b) => RANK[b.r] - RANK[a.r] || (S.ownAct[b.id] || 0) - (S.ownAct[a.id] || 0));
-    const skillTiles = ACTIVE_SKILLS.filter(sk => !ownedOnly || (S.ownAct[sk.id] || 0) > 0).sort((a, b) => RANK[b.r] - RANK[a.r] || (S.ownAct[b.id] || 0) - (S.ownAct[a.id] || 0));
-    const eqRel = (S.eqRelics || []).filter(id => (S.ownPas[id] || 0) > 0).slice(0, 3);
-    const relSlots = [];
-    for (let i = 0; i < 3; i++) {
-      const id = eqRel[i];
-      const p = id && RELICS.find(x => x.id === id);
-      if (p) relSlots.push(`<button class="slot-card" data-uneqr="${p.id}"><span class="s-ico">${imgTag(relicSprKey(p), 'spr-sm')}</span><span class="s-lbl">${shorten(p.name, 6)}</span></button>`);
-      else relSlots.push(`<button class="slot-card empty"><span class="s-ico">＋</span><span class="s-lbl">미장착</span></button>`);
-    }
-    const ownedRelics = RELICS.filter(p => (S.ownPas[p.id] || 0) > 0).sort((a, b) => RANK[b.r] - RANK[a.r] || (S.ownPas[b.id] || 0) - (S.ownPas[a.id] || 0));
-    const relicTiles = RELICS.filter(p => !ownedOnly || (S.ownPas[p.id] || 0) > 0).sort((a, b) => RANK[b.r] - RANK[a.r] || (S.ownPas[b.id] || 0) - (S.ownPas[a.id] || 0));
-    const ownedAllyCount = ALLIES.filter(a => (S.ownAlly[a.id] || 0) > 0).length;
-
-    let html =
-      `<div class="section-title"><span>✨ 스킬</span><span>${C.w.cls} 시너지 · 보유 스킬 ${ownedSkills.length}/${ACTIVE_SKILLS.length}</span></div>` +
-      `<div class="col-head"><span>장착 스킬 (${eqIds.length}/5)</span><span style="font-size:9px;color:#928d7f">탭하여 해제</span></div>` +
-      `<div class="slot-row">${skSlots.join('')}</div>` +
-      `<div class="fbtn-row" style="align-items:center;margin:4px 0 6px"><button class="chip ${ownedOnly ? 'on' : ''}" id="ownedOnlyBtn">👁 보유만 보기 ${ownedOnly ? 'ON' : 'OFF'}</button><span style="font-size:9px;color:#928d7f">미보유는 📖 도감에서 확인</span></div>` +
-      `<div class="empty-note" style="padding:2px 2px 6px">이 탭은 <b>히어로 전투 스킬</b> 전용이에요. 동료는 <b style="color:#ffe08a">장비 → 🤝 동료</b>, 유물은 <b style="color:#ffe08a">장비 → 💎 유물</b>에서 관리합니다.</div>`;
-
-    if (sub === 'active') {
-      html += `<div class="igrid">${skillTiles.map(sk => {
+    const ownedSkills = ACTIVE_SKILLS.filter(sk => (S.ownAct[sk.id] || 0) > 0);
+    const selId = (S.skillSel && ACTIVE_SKILLS.some(x => x.id === S.skillSel)) ? S.skillSel : (eqIds[0] || (ownedSkills[0] && ownedSkills[0].id) || ACTIVE_SKILLS[0].id);
+    S.skillSel = selId;
+    const selSk = ACTIVE_SKILLS.find(x => x.id === selId) || ACTIVE_SKILLS[0];
+    const TIER_ORDER = ['C', 'R', 'E', 'L', 'M', 'I', 'T', 'G'];
+    const tiers = TIER_ORDER.map(r => ({ r, skills: ACTIVE_SKILLS.filter(sk => sk.r === r && (!ownedOnly || (S.ownAct[sk.id] || 0) > 0)) })).filter(t => t.skills.length);
+    const treeHtml = `<div class="sk-tree-panel" id="skTreePanel">` + tiers.map((t, ti) => {
+      return `<div class="sk-tier" data-tier="${ti}"><span class="sk-tier-label">${t.r} · ${RARITY[t.r].label}</span><div class="sk-tier-row">${t.skills.map(sk => {
         const lv = S.ownAct[sk.id] || 0, eq = eqIds.includes(sk.id), syn = isSynergySkill(sk), mod = skillMod(sk.id);
-        return tileHtml({ act: 'openskill', id: sk.id, r: sk.r, ico: sk.ico, name: sk.name, badge: lv ? `Lv${lv + (mod.lv || 0)}${syn ? '★' : ''}` : '🔒', locked: !lv, eq: eq ? 'E' : '' });
-      }).join('')}</div>` +
-      `<div class="empty-note">5칸 정사각 그리드 · 초록 <b style="color:#8ff0b8">E</b> 배지 = 장착 중 · 어두운 타일 = 미보유(🔒). 타일을 탭하면 장착/해제 · 등급 합성(5→1) 상세 팝업이 열립니다.</div>` +
-      `<div class="card-grid" style="margin-top:6px"><button class="btn btn-mini" id="goGearAllyBtn">🤝 동료 관리</button><button class="btn btn-mini" id="goGearRelicBtn">💎 유물 관리</button></div>`;
-    }
-    body.innerHTML = html;
-    { const ga = $('goGearAllyBtn'); if (ga) ga.onclick = () => { S.tab = 'gear'; S.gearView = 'stat'; S.gearSub = 'ally'; playSfx('tap'); saveState(); renderTab(); };
-      const gr = $('goGearRelicBtn'); if (gr) gr.onclick = () => { S.tab = 'gear'; S.gearView = 'stat'; S.gearSub = 'relic'; playSfx('tap'); saveState(); renderTab(); }; }
+        const lvEff = lv + (mod.lv || 0);
+        return `<button class="sk-node r-${sk.r} ${lv ? 'owned' : 'locked'} ${eq ? 'eq' : ''} ${syn ? 'syn' : ''} ${sk.id === selId ? 'sel' : ''}" data-sknode="${sk.id}" title="${sk.name} (${sk.kind}) — ${lv ? 'Lv.' + lvEff : '미보유 🔒'}"><span class="ico">${sk.ico}</span><span class="lbl">${sk.short || sk.name.slice(0, 3)}</span><span class="lv">${lv ? 'Lv' + lvEff : '🔒'}</span></button>`;
+      }).join('')}</div></div>`;
+    }).join('') + `</div>`;
 
-    body.querySelectorAll('[data-subskill]').forEach(b => b.onclick = () => { S.subSkill = b.dataset.subskill; playSfx('tap'); saveState(); renderTab(); });
-    const oob = $('ownedOnlyBtn'); if (oob) oob.onclick = () => { S.ownedOnly = !(S.ownedOnly !== false); saveState(); renderTab(); };
+    // selected skill detail panel — description · range · hits · cooldown · MP · current scaling values
+    const ci = skillCombatInfo(selSk);
+    const selLv = S.ownAct[selSk.id] || 0;
+    const selMod = skillMod(selSk.id);
+    const selEq = eqIds.includes(selSk.id);
+    const selSyn = isSynergySkill(selSk);
+    const extra = [];
+    if (selMod.lv) extra.push(`스킬Lv +${selMod.lv}`); if (selMod.extra) extra.push(`추가타격 +${selMod.extra}`);
+    if (selMod.ignore) extra.push(`방어무시 +${selMod.ignore}%`); if (selMod.chain) extra.push(`연쇄 +${selMod.chain}`);
+    if (selMod.crit) extra.push(`치명 +${selMod.crit}%`); if (selMod.range) extra.push(`범위 +${selMod.range}%`);
+    const baseMult = Math.round(selSk.mult * 100);
+    const detailHtml = `<div class="sk-detail" id="skDetailPanel">
+      <div class="skd-head">
+        <span class="skd-ico">${selSk.ico}</span>
+        <span class="skd-name ${RARITY[selSk.r].cls}">${selSk.name}</span>
+        <span class="skd-rar ${RARITY[selSk.r].cls}">[${RARITY[selSk.r].label}]${selSyn ? ' ★시너지' : ''}</span>
+        <span class="skd-lv">${selLv ? 'Lv.' + ci.lv : '미보유 🔒'}</span>
+        <span class="skd-acts">
+          ${selLv ? `<button class="btn ${selEq ? 'btn-ok' : 'btn-gold'}" id="skdEquipBtn">${selEq ? '해제' : '장착'}</button>` : ''}
+          <button class="btn" id="skdDetailBtn">상세</button>
+        </span>
+      </div>
+      <div class="skd-desc">${selSk.desc}</div>
+      <div class="skd-grid">
+        <span>사거리 <b>${selSk.range}</b></span>
+        <span>타격 <b>${ci.hits}히트</b></span>
+        <span>대상 <b>${_skillTargetShort(selSk, ci)}</b></span>
+        <span>쿨타임 <b>${ci.effCd.toFixed(2)}초</b></span>
+        <span>마나 <b>${ci.mp}</b></span>
+        <span>회복/위력 <b>${selSk.kind === 'heal' ? (selSk.healPct || 20) + '%' : ci.effMult + '%'}</b></span>
+      </div>
+      <div class="skd-syn">📈 위력 계수 ${baseMult}% → <b>${ci.effMult}%</b> (Lv.${Math.max(1, ci.lv)} · 레벨당 +28%)${extra.length ? ' · ✦ ' + extra.join(' · ') : ''}</div>
+    </div>`;
+
+    body.innerHTML =
+      `<div class="section-title"><span>✨ 스킬 트리</span><span>${C.w.cls} 시너지 · 보유 ${ownedSkills.length}/${ACTIVE_SKILLS.length}</span></div>` +
+      `<div class="sk-eq-row">${skSlots.join('')}</div>` +
+      `<div class="fbtn-row" style="align-items:center;margin:0 0 4px"><button class="chip ${ownedOnly ? 'on' : ''}" id="ownedOnlyBtn">👁 보유만 ${ownedOnly ? 'ON' : 'OFF'}</button><span style="font-size:7.5px;color:#9c8f79;margin-left:4px">노드 탭 → 상세 · 금테 = 장착 · ★ = 시너지</span></div>` +
+      treeHtml + detailHtml;
+
     body.querySelectorAll('[data-unequip]').forEach(b => b.onclick = () => {
       S.eqSkills = (S.eqSkills || []).filter(x => x !== b.dataset.unequip);
       recalcStats(); saveState(); buildSkillBar(); renderTab(); updateHUD();
     });
-    body.querySelectorAll('[data-uneqr]').forEach(b => b.onclick = () => {
-      S.eqRelics = (S.eqRelics || []).filter(x => x !== b.dataset.uneqr);
-      recalcStats(); saveState(); renderTab(); updateHUD();
-    });
-    body.querySelectorAll('[data-openskill]').forEach(b => b.onclick = () => openSkillDetail(b.dataset.openskill));
-    body.querySelectorAll('[data-openrelic]').forEach(b => b.onclick = () => openRelicDetail(b.dataset.openrelic));
+    body.querySelectorAll('[data-sknode]').forEach(b => b.onclick = () => { S.skillSel = b.dataset.sknode; try { playSfx('tap'); } catch (_) {} renderTab(); });
+    const oob = $('ownedOnlyBtn'); if (oob) oob.onclick = () => { S.ownedOnly = !(S.ownedOnly !== false); saveState(); renderTab(); };
+    const seb = $('skdEquipBtn');
+    if (seb) seb.onclick = () => {
+      const id = S.skillSel;
+      S.eqSkills = (S.eqSkills || []).filter(x => (S.ownAct[x] || 0) > 0);
+      if (S.eqSkills.includes(id)) S.eqSkills = S.eqSkills.filter(x => x !== id);
+      else if (S.eqSkills.length >= 5) return toast('액티브 스킬은 최대 5칸까지 장착 가능!');
+      else S.eqSkills.push(id);
+      recalcStats(); saveState(); buildSkillBar(); renderTab(); updateHUD();
+      const sk = ACTIVE_SKILLS.find(x => x.id === id);
+      toast(S.eqSkills.includes(id) ? `⚡ ${sk ? sk.name : '스킬'} 장착!` : '스킬 장착 해제');
+    };
+    const sdb = $('skdDetailBtn'); if (sdb) sdb.onclick = () => openSkillDetail(S.skillSel);
+    drawSkillTreeLines(body);
   }
 
   // ── Gacha tab, summon level, dynamic rate table & 3-stage pity ──────────────
@@ -14573,6 +15177,7 @@ html, body { touch-action: manipulation; }
     S.inTown = !!flag;
     manual.left = manual.right = manual.up = manual.down = manual.jumpHeld = manual.jumpPressed = manual.dashPressed = false;
     if (S.inTown) {
+      potionCd.hp = 0; potionCd.mp = 0;   // v1.0.10: 마을 입장 시 성배 쿨타임 초기화
       hero.x = 568; hero.z = beltSpan() * 0.55; hero.y = beltYTop() + hero.z; hero.vy = 0; hero.onGround = true; hero.platIdx = -1; hero.jumps = 0; hero.moveX = 0; hero.moveZ = 0; hero.walkAnim = 0; hero._posInit = true;
       if (typeof joy !== 'undefined' && joy) { joy.active = false; joy.x = 0; joy.y = 0; joy.mag = 0; }
       drag.active = false; drag.dx = 0; drag.dy = 0;
@@ -14601,12 +15206,11 @@ html, body { touch-action: manipulation; }
   $('bossBtn').onclick = enterBoss;
   // v1.0.4: 트래커 [자동 등반] 버튼 클릭 연결 — 사망으로 OFF 된 뒤에도 다시 눌러 ON 가능
   { const _climbTog = $('climbTog'); if (_climbTog) _climbTog.onclick = () => { try { playSfx('tap'); } catch (_) {} toggleAutoAdvance(); }; }
-  // v1.0.4: HP/MP 물약 버튼 (사용 · ＋보충 · 자동 물약 토글)
-  { const ph = $('potHpBtn'); if (ph) ph.onclick = () => { try { playSfx('tap'); } catch (_) {} usePotion('hp'); };
-    const pm = $('potMpBtn'); if (pm) pm.onclick = () => { try { playSfx('tap'); } catch (_) {} usePotion('mp'); };
-    const bh = $('potHpBuy'); if (bh) bh.onclick = (ev) => { try { ev.stopPropagation(); } catch (_) {} buyPotions('hp', POTION_BUY_N); };
-    const bm = $('potMpBuy'); if (bm) bm.onclick = (ev) => { try { ev.stopPropagation(); } catch (_) {} buyPotions('mp', POTION_BUY_N); };
-    const pa = $('potAutoBtn'); if (pa) pa.onclick = () => { try { playSfx('tap'); } catch (_) {} toggleAutoPotion(); };
+  // v1.0.10: 성배 버튼 (무제한 · 쿨타임 재적용) + ⚙ 강화/자동 설정 팝업
+  { const ph = $('potHpBtn'); if (ph) ph.onclick = () => { try { playSfx('tap'); } catch (_) {} useFlask('hp'); };
+    const pm = $('potMpBtn'); if (pm) pm.onclick = () => { try { playSfx('tap'); } catch (_) {} useFlask('mp'); };
+    const fg = $('flaskSetBtn'); if (fg) fg.onclick = () => { try { playSfx('tap'); } catch (_) {} openFlaskModal(); };
+    const fc = $('flaskCloseBtn'); if (fc) fc.onclick = () => closeModal('flaskModal');
     updatePotionHUD(); }
 
   // Drag to move + two-finger pinch zoom on the combat canvas
@@ -14686,6 +15290,7 @@ html, body { touch-action: manipulation; }
       cloudModal: () => closeModal('cloudModal'),
       profModal: () => closeModal('profModal'),
       salonModal: () => closeModal('salonModal'),
+      flaskModal: () => closeModal('flaskModal'),
     };
     document.querySelectorAll('.char-modal').forEach(m => {
       const id = m.id;
@@ -14720,7 +15325,7 @@ html, body { touch-action: manipulation; }
 
   window.handleAndroidBack = function () {
     try { const _ccm = $('charCreateModal'); if (_ccm && _ccm.classList.contains('show')) return true; } catch (_) {} // v1.0.3.5: first-launch creation must be completed
-    for (const id of ['profModal', 'rateModal', 'saverModal', 'charModal', 'salonModal', 'optModal', 'confirmModal', 'inputModal', 'previewModal', 'itemModal', 'codexModal', 'cloudModal', 'offlineModal', 'statModal', 'smithModal', 'stashModal', 'jewelModal', 'sageModal']) {
+    for (const id of ['profModal', 'rateModal', 'saverModal', 'charModal', 'salonModal', 'flaskModal', 'optModal', 'confirmModal', 'inputModal', 'previewModal', 'itemModal', 'codexModal', 'cloudModal', 'offlineModal', 'statModal', 'smithModal', 'stashModal', 'jewelModal', 'sageModal']) {
       const el = $(id);
       if (el && el.classList.contains('show')) {
         el.classList.remove('show');
@@ -14813,6 +15418,8 @@ html, body { touch-action: manipulation; }
     // v1.0.4 verification hooks
     usePotion, buyPotions, toggleAutoPotion, getPotionCd: () => ({ hp: potionCd.hp, mp: potionCd.mp }), skillEffRange, skillHasTargetInRange, weaponAtkReach, updatePotionHUD,
     POTION_DEFS, POTION_CD_SEC, POTION_AUTO_HP_PCT, POTION_AUTO_MP_PCT, POTION_CAP, POTION_BUY_N,
+    // v1.0.10 verification hooks — estus flasks (unlimited · cooldown) / dark gothic UI / arc skills
+    useFlask, flaskInfo, upgradeFlask, setFlaskAuto, openFlaskModal, renderFlaskModal, FLASK_DEFS, FLASK_MAX_LV, FLASK_AUTO_MIN, FLASK_AUTO_MAX,
   };
 
   let last = performance.now(), hudTick = 0;
