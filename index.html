@@ -3445,13 +3445,14 @@ html, body { touch-action: manipulation; }
       armor: { cloth: 'v2/hero/sd2_l4f/f_great_armor_cloth.png', leather: 'v2/hero/sd2_l4f/f_great_armor_leather.png', light: 'v2/hero/sd2_l4f/f_great_armor_light.png', plate: 'v2/hero/sd2_l4f/f_great_armor_plate.png' },
       cape: { cloth: 'v2/hero/sd2_l4f/f_great_cape_cloth.png', leather: 'v2/hero/sd2_l4f/f_great_cape_leather.png', light: 'v2/hero/sd2_l4f/f_great_cape_light.png', plate: 'v2/hero/sd2_l4f/f_great_cape_plate.png' } },
     // v1.0.16: 도끼(axe) — 남·여 풀세트 분리 레이어 (마네킹 + 헤어 + 표정 + 장비 12계열 + 무기 티어 C/E/I/T · 양손·방패 없음)
-    //   · 4f: 어깨 뒤로 크게 젖혀 준비 → 수평·대각 강타 휘두르기 → 바닥 부수기/찍기 피니시 → 복귀. Wc/Hc: fg 합집합 기준으로 도끼날 끝 잘림 0(남 460×273 / 여 424×283).
+    //   · 4f: 어깨 뒤로 크게 젖혀 준비 → 수평·대각 강타 휘두르기 → 바닥 부수기/찍기 피니시 → 복귀. Wc/Hc: fg 합집합 기준으로 도끼날 끝 잘림 0(남 460×287 / 여 424×300).
+    //   · foot(발바닥선 아래 여유 행): 3f 바닥 찍기에서 도끼 날끝이 지면 아래로 내려가므로 남 18 / 여 21 — 렌더러는 발바닥선을 SD2_HERO_FEET-4 로 고정하고 아래 여유만 그린다.
     //   · shield 레이어 없음(양손 무기 = 방패 슬롯 잠금). 렌더러는 st.shield 가 있을 때만 방패를 합성한다.
-    m_axe: { Wc: 460, Hc: 273, base: 'v2/hero/sd2_l4f/m_axe_base.png',
+    m_axe: { Wc: 460, Hc: 287, foot: 18, base: 'v2/hero/sd2_l4f/m_axe_base.png',
       helm: { cloth: 'v2/hero/sd2_l4f/m_axe_helm_cloth.png', leather: 'v2/hero/sd2_l4f/m_axe_helm_leather.png', light: 'v2/hero/sd2_l4f/m_axe_helm_light.png', plate: 'v2/hero/sd2_l4f/m_axe_helm_plate.png' },
       armor: { cloth: 'v2/hero/sd2_l4f/m_axe_armor_cloth.png', leather: 'v2/hero/sd2_l4f/m_axe_armor_leather.png', light: 'v2/hero/sd2_l4f/m_axe_armor_light.png', plate: 'v2/hero/sd2_l4f/m_axe_armor_plate.png' },
       cape: { cloth: 'v2/hero/sd2_l4f/m_axe_cape_cloth.png', leather: 'v2/hero/sd2_l4f/m_axe_cape_leather.png', light: 'v2/hero/sd2_l4f/m_axe_cape_light.png', plate: 'v2/hero/sd2_l4f/m_axe_cape_plate.png' } },
-    f_axe: { Wc: 424, Hc: 283, base: 'v2/hero/sd2_l4f/f_axe_base.png',
+    f_axe: { Wc: 424, Hc: 300, foot: 21, base: 'v2/hero/sd2_l4f/f_axe_base.png',
       helm: { cloth: 'v2/hero/sd2_l4f/f_axe_helm_cloth.png', leather: 'v2/hero/sd2_l4f/f_axe_helm_leather.png', light: 'v2/hero/sd2_l4f/f_axe_helm_light.png', plate: 'v2/hero/sd2_l4f/f_axe_helm_plate.png' },
       armor: { cloth: 'v2/hero/sd2_l4f/f_axe_armor_cloth.png', leather: 'v2/hero/sd2_l4f/f_axe_armor_leather.png', light: 'v2/hero/sd2_l4f/f_axe_armor_light.png', plate: 'v2/hero/sd2_l4f/f_axe_armor_plate.png' },
       cape: { cloth: 'v2/hero/sd2_l4f/f_axe_cape_cloth.png', leather: 'v2/hero/sd2_l4f/f_axe_cape_leather.png', light: 'v2/hero/sd2_l4f/f_axe_cape_light.png', plate: 'v2/hero/sd2_l4f/f_axe_cape_plate.png' } },
@@ -9349,7 +9350,8 @@ html, body { touch-action: manipulation; }
     if (l4f) {
       const fi = atk.name === 'windup' ? 0 : (atk.name === 'strike' ? (atk.k < 0.45 ? 1 : 2) : 3);
       const sx0 = fi * l4f.Wc;
-      const dy0 = -l4f.Hc + SD2_HERO_FEET;
+      // v1.0.16: l4f.foot = 발바닥선 아래 여유 행(기본 4). 발바닥선 화면 위치(SD2_HERO_FEET-4)는 그대로 두고 아래 여유만 더 그린다(도끼 3f 바닥 찍기 날끝 잘림 0).
+      const dy0 = -l4f.Hc + SD2_HERO_FEET + ((l4f.foot || 4) - 4);
       for (const lay of [l4f.cape, l4f.man || l4f.base, _wearHelm ? null : l4f.hair, l4f.face, l4f.man ? l4f.weapon : null, l4f.armor, l4f.helm, (l4f.man && l4f.shield) || null]) {
         if (lay) c2.drawImage(lay, sx0, 0, l4f.Wc, l4f.Hc, -l4f.Wc / 2, dy0, l4f.Wc, l4f.Hc);
       }
@@ -10454,7 +10456,8 @@ html, body { touch-action: manipulation; }
       // v1.0.8: 부위별 4프레임 분리 레이어 합성 — cape(뒤) → base(몸+무기) → armor → helm  (전 레이어 같은 캔버스 → 픽셀 1:1 정렬)
       const fi = Math.max(0, Math.min(3, l4fFi < 0 ? 0 : l4fFi));
       const sx0 = fi * l4f.Wc;
-      const dy0 = -l4f.Hc + SD2_HERO_FEET;
+      // v1.0.16: l4f.foot = 발바닥선 아래 여유 행(기본 4) — 발바닥선 위치 고정, 아래 여유만 확장
+      const dy0 = -l4f.Hc + SD2_HERO_FEET + ((l4f.foot || 4) - 4);
       for (const lay of [l4f.cape, l4f.man || l4f.base, _wearHelm ? null : l4f.hair, l4f.face, l4f.man ? l4f.weapon : null, l4f.armor, l4f.helm, (l4f.man && l4f.shield) || null]) {
         if (lay) ctx.drawImage(lay, sx0, 0, l4f.Wc, l4f.Hc, -l4f.Wc / 2, dy0, l4f.Wc, l4f.Hc);
       }
