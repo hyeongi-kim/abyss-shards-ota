@@ -3469,6 +3469,19 @@ html, body { touch-action: manipulation; }
       helm: { cloth: 'v2/hero/sd2_l4f/f_spear_helm_cloth.png', leather: 'v2/hero/sd2_l4f/f_spear_helm_leather.png', light: 'v2/hero/sd2_l4f/f_spear_helm_light.png', plate: 'v2/hero/sd2_l4f/f_spear_helm_plate.png' },
       armor: { cloth: 'v2/hero/sd2_l4f/f_spear_armor_cloth.png', leather: 'v2/hero/sd2_l4f/f_spear_armor_leather.png', light: 'v2/hero/sd2_l4f/f_spear_armor_light.png', plate: 'v2/hero/sd2_l4f/f_spear_armor_plate.png' },
       cape: { cloth: 'v2/hero/sd2_l4f/f_spear_cape_cloth.png', leather: 'v2/hero/sd2_l4f/f_spear_cape_leather.png', light: 'v2/hero/sd2_l4f/f_spear_cape_light.png', plate: 'v2/hero/sd2_l4f/f_spear_cape_plate.png' } },
+    // v1.0.18: 활(bow) — 남·여 풀세트 분리 레이어 (마네킹 + 헤어 + 표정 + 장비 12계열 + 무기 티어 C/E/I/T · 양손·방패 없음 · 순수 활+시위만)
+    //   · 4f: 활을 들어 올려 겨누기 → 시위를 귀 뒤까지 만작(화살 없음! 빈 시위만 당김) → 발사 직후 시위 튕김·반동 → 활 내리며 복귀. Wc/Hc: fg 합집합 기준(남 248×255 / 여 266×264).
+    //   · foot(발바닥선 아래 여유 행): 남 4 / 여 11 — 렌더러는 발바닥선을 SD2_HERO_FEET-4 로 고정하고 아래 여유만 그린다.
+    //   · shield 레이어 없음(양손 무기 = 방패 슬롯 잠금). 렌더러는 st.shield 가 있을 때만 방패를 합성한다.
+    //   · 화살·검기 아크·궤적·발사 섬광·글로우 베이크 0 — 투사체(화살)와 발사 섬광은 코드의 별도 레이어에서 발사된다. 활시위 안쪽 빈 배경 포켓은 전부 투명 처리.
+    m_bow: { Wc: 248, Hc: 255, foot: 4, base: 'v2/hero/sd2_l4f/m_bow_base.png',
+      helm: { cloth: 'v2/hero/sd2_l4f/m_bow_helm_cloth.png', leather: 'v2/hero/sd2_l4f/m_bow_helm_leather.png', light: 'v2/hero/sd2_l4f/m_bow_helm_light.png', plate: 'v2/hero/sd2_l4f/m_bow_helm_plate.png' },
+      armor: { cloth: 'v2/hero/sd2_l4f/m_bow_armor_cloth.png', leather: 'v2/hero/sd2_l4f/m_bow_armor_leather.png', light: 'v2/hero/sd2_l4f/m_bow_armor_light.png', plate: 'v2/hero/sd2_l4f/m_bow_armor_plate.png' },
+      cape: { cloth: 'v2/hero/sd2_l4f/m_bow_cape_cloth.png', leather: 'v2/hero/sd2_l4f/m_bow_cape_leather.png', light: 'v2/hero/sd2_l4f/m_bow_cape_light.png', plate: 'v2/hero/sd2_l4f/m_bow_cape_plate.png' } },
+    f_bow: { Wc: 266, Hc: 264, foot: 11, base: 'v2/hero/sd2_l4f/f_bow_base.png',
+      helm: { cloth: 'v2/hero/sd2_l4f/f_bow_helm_cloth.png', leather: 'v2/hero/sd2_l4f/f_bow_helm_leather.png', light: 'v2/hero/sd2_l4f/f_bow_helm_light.png', plate: 'v2/hero/sd2_l4f/f_bow_helm_plate.png' },
+      armor: { cloth: 'v2/hero/sd2_l4f/f_bow_armor_cloth.png', leather: 'v2/hero/sd2_l4f/f_bow_armor_leather.png', light: 'v2/hero/sd2_l4f/f_bow_armor_light.png', plate: 'v2/hero/sd2_l4f/f_bow_armor_plate.png' },
+      cape: { cloth: 'v2/hero/sd2_l4f/f_bow_cape_cloth.png', leather: 'v2/hero/sd2_l4f/f_bow_cape_leather.png', light: 'v2/hero/sd2_l4f/f_bow_cape_light.png', plate: 'v2/hero/sd2_l4f/f_bow_cape_plate.png' } },
   };
   // ── v1.0.9: 대기/걷기(poke) vivid 장비 레이어 — 공격 l4f 와 같은 팔레트의 idle/walkpose/hit 레이어 ────────────
   //   · sd2_mod(m_{line}_{tier}_{part}_{pose}) 는 저채도·등급틴트 팔레트 → l4f(고채도) 공격과 색감 불일치였다.
@@ -3514,7 +3527,7 @@ html, body { touch-action: manipulation; }
   function sd2ManKey(kind, style, pose, g) { if (g === 'f') return kind === 'man' ? ('man_f_' + pose) : ('man_f_' + kind + '_' + style + '_' + pose); return kind === 'man' ? ('man_m_' + pose) : ('man_' + kind + '_' + style + '_' + pose); }
   function sd2ManPath(kind, style, pose, g) { if (g === 'f') return kind === 'man' ? `v2/hero/sd2_man/f_man_${pose}.png` : `v2/hero/sd2_man/f_${kind}_${style}_${pose}.png`; return kind === 'man' ? `v2/hero/sd2_man/m_man_${pose}.png` : `v2/hero/sd2_man/m_${kind}_${style}_${pose}.png`; }
   function sd2ManLoad(kind, style, pose, g) { const k = sd2ManKey(kind, style, pose, g); if (ART_IMG[k]) return ART_IMG[k]; return artLoad(k, sd2ManPath(kind, style, pose, g)); }
-  const BUNDLE_VERSION = '1.0.17'; // v1.0.17 OTA web bundle (창 남·여 풀세트 분리 레이어 l4f 54장: 마네킹+헤어 5/7종+표정 3종+장비 12계열+무기 티어 C/E/I/T · 양손·방패 없음 · 4f 허리 뒤 당겨 조준→전방 수평 직선 찌르기→최대 사거리 관통 홀드→창 당겨 복귀 · 만니킨 근접 귀속 슬라이서 · 닫힌 흰 포켓 0) // v1.0.16 OTA web bundle (도끼 남·여 풀세트 분리 레이어 l4f 54장: 마네킹+헤어 5/7종+표정 3종+장비 12계열+무기 티어 C/E/I/T · 양손·방패 없음 · 4f 어깨 뒤 젖혀 준비→수평·대각 강타→바닥 찍기→복귀 · 닫힌 흰 포켓 0) // v1.0.15 OTA web bundle (대검 남·여 풀세트 분리 레이어 l4f 54장: 마네킹+헤어 5/7종+표정 3종+장비 12계열+무기 티어 C/E/I/T · 양손·방패 없음 · 4f 하늘 준비→대각 내려베기→지면 충격→복귀 · fg 합집합 캔버스로 검끝 잘림 0) // v1.0.14 OTA web bundle (한손검 남·여 풀세트 분리 레이어 l4f: 마네킹+헤어 5/7종+표정 3종+장비 12계열+무기 티어 C/E/I/T+방패 세로 방어 레이어 · 블롭 귀속 슬라이서로 검끝 잘림 0 · 한손검 4f 공격 모션) // v1.0.13 OTA web bundle (여캐 민머리·민얼굴 마네킹 + 분리 헤어 5종·표정 3종 · 여캐 활 바람 트레일/화살 제거 · 전투 시야 추가 줌아웃 0.58× · 몬스터 종별 체급 0.72~1.55× · 메인 동료 자율 AI 사냥·복귀) // v1.0.12 OTA web bundle (손4개 walk 수정·고딕 UI 아트·56px 독립 대시·방패 표기/코디 배지·순차 해금·치명타 3단계·Lv 자유 스탯/각성·강화 +16·난이도/골드 리밸런싱) // v1.0.11 OTA web bundle (무기 적응형 공용 스킬+7무기 도감 미리보기 · 통합 코디 옷장(드랍+스킨+헤어/표정) · 강화 오라(강화 단계×스킨 테마·ON/OFF) · 잔상 수정(대시/고변위 돌진만·최대 2·실제 레이어 실루엣) · 망토 이름 정리)
+  const BUNDLE_VERSION = '1.0.18'; // v1.0.18 OTA web bundle (활 남·여 풀세트 분리 레이어 l4f 54장: 마네킹+헤어 5/7종+표정 3종+장비 12계열+무기 티어 C/E/I/T · 양손·방패 없음 · 순수 활+시위만(화살·검기·궤적·섬광·글로우 베이크 0) · 4f 활 들어 겨누기→귀 뒤까지 빈 시위 만작→시위 튕김·반동→활 내려 복귀 · 활시위 안쪽 흰 포켓 제거) // v1.0.17 OTA web bundle (창 남·여 풀세트 분리 레이어 l4f 54장: 마네킹+헤어 5/7종+표정 3종+장비 12계열+무기 티어 C/E/I/T · 양손·방패 없음 · 4f 허리 뒤 당겨 조준→전방 수평 직선 찌르기→최대 사거리 관통 홀드→창 당겨 복귀 · 만니킨 근접 귀속 슬라이서 · 닫힌 흰 포켓 0) // v1.0.16 OTA web bundle (도끼 남·여 풀세트 분리 레이어 l4f 54장: 마네킹+헤어 5/7종+표정 3종+장비 12계열+무기 티어 C/E/I/T · 양손·방패 없음 · 4f 어깨 뒤 젖혀 준비→수평·대각 강타→바닥 찍기→복귀 · 닫힌 흰 포켓 0) // v1.0.15 OTA web bundle (대검 남·여 풀세트 분리 레이어 l4f 54장: 마네킹+헤어 5/7종+표정 3종+장비 12계열+무기 티어 C/E/I/T · 양손·방패 없음 · 4f 하늘 준비→대각 내려베기→지면 충격→복귀 · fg 합집합 캔버스로 검끝 잘림 0) // v1.0.14 OTA web bundle (한손검 남·여 풀세트 분리 레이어 l4f: 마네킹+헤어 5/7종+표정 3종+장비 12계열+무기 티어 C/E/I/T+방패 세로 방어 레이어 · 블롭 귀속 슬라이서로 검끝 잘림 0 · 한손검 4f 공격 모션) // v1.0.13 OTA web bundle (여캐 민머리·민얼굴 마네킹 + 분리 헤어 5종·표정 3종 · 여캐 활 바람 트레일/화살 제거 · 전투 시야 추가 줌아웃 0.58× · 몬스터 종별 체급 0.72~1.55× · 메인 동료 자율 AI 사냥·복귀) // v1.0.12 OTA web bundle (손4개 walk 수정·고딕 UI 아트·56px 독립 대시·방패 표기/코디 배지·순차 해금·치명타 3단계·Lv 자유 스탯/각성·강화 +16·난이도/골드 리밸런싱) // v1.0.11 OTA web bundle (무기 적응형 공용 스킬+7무기 도감 미리보기 · 통합 코디 옷장(드랍+스킨+헤어/표정) · 강화 오라(강화 단계×스킨 테마·ON/OFF) · 잔상 수정(대시/고변위 돌진만·최대 2·실제 레이어 실루엣) · 망토 이름 정리)
   // Remote live-rate multipliers (overwritten by Supabase remote_config 'live_rates'; default 1× = offline-safe)
   const REMOTE_LIVE = { dropMult: 1, goldMult: 1, expMult: 1, eventLabel: '' };
 
@@ -3944,6 +3957,14 @@ html, body { touch-action: manipulation; }
       for (const _h6 of _hs6) artLoad('l4fman_hair_' + _lk6 + '_' + _h6, `v2/hero/sd2_l4f/${_lk6}_hair_${_h6}.png`);
       for (const _f6 of SD2_L4F_FACES) artLoad('l4fman_face_' + _lk6 + '_' + _f6, `v2/hero/sd2_l4f/${_lk6}_face_${_f6}.png`);
       for (const _wt6 of ['c', 'e', 'i', 't']) artLoad('l4fman_weapon_' + _lk6 + '_' + _wt6, `v2/hero/sd2_l4f/${_lk6}_weapon_${_wt6}.png`);
+    }
+    // v1.0.18: 남/여 활 공격 l4f 만니킨·헤어(여캐 7종)·표정(3종)·무기 티어(C/E/I/T) 레이어 선로드 (방패 없음 · 양손 · 순수 활+시위)
+    for (const _lk7 of ['m_bow', 'f_bow']) {
+      artLoad('l4fman_base_' + _lk7, `v2/hero/sd2_l4f/${_lk7}_man.png`);
+      const _hs7 = _lk7 === 'f_bow' ? SD2_MAN_HAIRS_F : SD2_L4F_HAIRS;
+      for (const _h7 of _hs7) artLoad('l4fman_hair_' + _lk7 + '_' + _h7, `v2/hero/sd2_l4f/${_lk7}_hair_${_h7}.png`);
+      for (const _f7 of SD2_L4F_FACES) artLoad('l4fman_face_' + _lk7 + '_' + _f7, `v2/hero/sd2_l4f/${_lk7}_face_${_f7}.png`);
+      for (const _wt7 of ['c', 'e', 'i', 't']) artLoad('l4fman_weapon_' + _lk7 + '_' + _wt7, `v2/hero/sd2_l4f/${_lk7}_weapon_${_wt7}.png`);
     }
     // v1.0.9: 대기/걷기 vivid 장비 레이어 — 기본 장비(천 C) 세트만 선로드, 나머지 계열은 장착 시 지연 로드
     for (const _vg of ['m', 'f']) for (const _vp of SD2_VIVID_POSES) for (const _vt of SD2_VIVID_PARTS) sd2VividLoad(_vg, 'cloth', _vt, _vp);
@@ -15689,6 +15710,8 @@ html, body { touch-action: manipulation; }
       ['🛡️ 도끼도 양손 무기 — 방패 잠금 (v1.0.16)', '도끼는 양손 무기라 방패 슬롯이 자동으로 잠기고, 공격 프레임에도 방패 레이어가 그려지지 않습니다. 대검보다 묵직한 도끼 전용 스윙(어깨 뒤 젖히기·수평 강타·바닥 찍기)으로 재생됩니다.'],
       ['🔱 창 분리 레이어 4프레임 (v1.0.17)', '창을 들면 공격이 4프레임 분리 레이어로 재생돼요 — 민머리·민얼굴 마네킹 위에 헤어(남 5종·여 7종)·표정 3종·천/가죽/경갑/철갑 장비 12종·등급 티어(C/E/I/T) 창이 각 프레임 각도에 맞춰 따로 그려집니다. 4프레임은 허리 뒤로 창을 당겨 조준 준비 → 길고 빠른 전방 수평 직선 찌르기 → 최대 사거리 관통 홀드 → 창을 당겨 복귀 순서예요.'],
       ['🛡️ 창도 양손 무기 — 방패 잠금 (v1.0.17)', '창은 양손 무기라 방패 슬롯이 자동으로 잠기고, 공격 프레임에도 방패 레이어가 그려지지 않습니다. 창은 직선으로 길게 뻗는 전용 찌르기 모션(당겨 조준·전방 수평 찌르기·최대 사거리 관통·복귀)으로 재생됩니다.'],
+      ['🏹 활 분리 레이어 4프레임 (v1.0.18)', '활을 들면 공격이 4프레임 분리 레이어로 재생돼요 — 민머리·민얼굴 마네킹 위에 헤어(남 5종·여 7종)·표정 3종·천/가죽/경갑/철갑 장비 12종·등급 티어(C/E/I/T) 활이 각 프레임 각도에 맞춰 따로 그려집니다. 4프레임은 활을 들어 올려 겨누기 → 시위를 귀 뒤까지 만작(빈 시위만 당김) → 발사 직후 시위 튕김·반동 → 활 내리며 복귀 순서예요. 활 그림에는 화살·검기·궤적을 넣지 않으며 화살과 발사 섬광은 별도 투사체 레이어로 날아갑니다.'],
+      ['🛡️ 활도 양손 무기 — 방패 잠금 (v1.0.18)', '활은 양손 무기라 방패 슬롯이 자동으로 잠기고, 공격 프레임에도 방패 레이어가 그려지지 않습니다. 활은 한 손으로 활을 들고 다른 손으로 시위를 당기는 전용 사격 모션(겨누기·만작·튕김 반동·내리기)으로 재생되며, 근접 검기 아크는 그리지 않습니다.'],
     ];
     const tipsGrow = [
       ['📈 기본 스탯 강화', '성장 탭에서 골드로 공격력·체력·방어력·치명타·공격속도·이동속도·마나·재생을 영구 강화. +1/+10/+100/최대 배수로 한 번에 올릴 수 있어요.'],
