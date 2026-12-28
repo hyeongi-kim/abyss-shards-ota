@@ -3425,22 +3425,22 @@ html, body { touch-action: manipulation; }
       cape: { cloth: 'v2/hero/sd2_l4f/f_dagger_cape_cloth.png', leather: 'v2/hero/sd2_l4f/f_dagger_cape_leather.png', light: 'v2/hero/sd2_l4f/f_dagger_cape_light.png', plate: 'v2/hero/sd2_l4f/f_dagger_cape_plate.png' } },
     // v1.0.14: 한손검(sword) — 남·여 풀세트 분리 레이어 (마네킹 + 헤어 + 표정 + 장비 12계열 + 무기 티어 C/E/I/T + 방패)
     //   · Wc/Hc: 블롭 귀속 슬라이서로 프레임별 실루엣 정규화(발바닥선 Hc-4). 방패는 l4f 외형 전용(한손검 전용·유지).
-    m_sword: { Wc: 382, Hc: 263, base: 'v2/hero/sd2_l4f/m_sword_base.png', shield: 'v2/hero/sd2_l4f/m_sword_shield.png',
+    m_sword: { Wc: 390, Hc: 263, base: 'v2/hero/sd2_l4f/m_sword_base.png', shield: 'v2/hero/sd2_l4f/m_sword_shield.png',
       helm: { cloth: 'v2/hero/sd2_l4f/m_sword_helm_cloth.png', leather: 'v2/hero/sd2_l4f/m_sword_helm_leather.png', light: 'v2/hero/sd2_l4f/m_sword_helm_light.png', plate: 'v2/hero/sd2_l4f/m_sword_helm_plate.png' },
       armor: { cloth: 'v2/hero/sd2_l4f/m_sword_armor_cloth.png', leather: 'v2/hero/sd2_l4f/m_sword_armor_leather.png', light: 'v2/hero/sd2_l4f/m_sword_armor_light.png', plate: 'v2/hero/sd2_l4f/m_sword_armor_plate.png' },
       cape: { cloth: 'v2/hero/sd2_l4f/m_sword_cape_cloth.png', leather: 'v2/hero/sd2_l4f/m_sword_cape_leather.png', light: 'v2/hero/sd2_l4f/m_sword_cape_light.png', plate: 'v2/hero/sd2_l4f/m_sword_cape_plate.png' } },
-    f_sword: { Wc: 346, Hc: 264, base: 'v2/hero/sd2_l4f/f_sword_base.png', shield: 'v2/hero/sd2_l4f/f_sword_shield.png',
+    f_sword: { Wc: 346, Hc: 265, foot: 6, base: 'v2/hero/sd2_l4f/f_sword_base.png', shield: 'v2/hero/sd2_l4f/f_sword_shield.png',
       helm: { cloth: 'v2/hero/sd2_l4f/f_sword_helm_cloth.png', leather: 'v2/hero/sd2_l4f/f_sword_helm_leather.png', light: 'v2/hero/sd2_l4f/f_sword_helm_light.png', plate: 'v2/hero/sd2_l4f/f_sword_helm_plate.png' },
       armor: { cloth: 'v2/hero/sd2_l4f/f_sword_armor_cloth.png', leather: 'v2/hero/sd2_l4f/f_sword_armor_leather.png', light: 'v2/hero/sd2_l4f/f_sword_armor_light.png', plate: 'v2/hero/sd2_l4f/f_sword_armor_plate.png' },
       cape: { cloth: 'v2/hero/sd2_l4f/f_sword_cape_cloth.png', leather: 'v2/hero/sd2_l4f/f_sword_cape_leather.png', light: 'v2/hero/sd2_l4f/f_sword_cape_light.png', plate: 'v2/hero/sd2_l4f/f_sword_cape_plate.png' } },
     // v1.0.15: 대검(great) — 남·여 풀세트 분리 레이어 (마네킹 + 헤어 + 표정 + 장비 12계열 + 무기 티어 C/E/I/T · 양손·방패 없음)
     //   · 4f: 하늘로 크게 들어올린 준비 → 무거운 대각 내려베기 → 지면 충격 후려침 → 복귀. Wc/Hc: fg 합집합 기준으로 검끝 잘림 0(남 454×290 / 여 558×304).
     //   · shield 레이어 없음(양손 무기 = 방패 슬롯 잠금). 렌더러는 st.shield 가 있을 때만 방패를 합성한다.
-    m_great: { Wc: 454, Hc: 290, base: 'v2/hero/sd2_l4f/m_great_base.png',
+    m_great: { Wc: 454, Hc: 297, foot: 11, base: 'v2/hero/sd2_l4f/m_great_base.png',
       helm: { cloth: 'v2/hero/sd2_l4f/m_great_helm_cloth.png', leather: 'v2/hero/sd2_l4f/m_great_helm_leather.png', light: 'v2/hero/sd2_l4f/m_great_helm_light.png', plate: 'v2/hero/sd2_l4f/m_great_helm_plate.png' },
       armor: { cloth: 'v2/hero/sd2_l4f/m_great_armor_cloth.png', leather: 'v2/hero/sd2_l4f/m_great_armor_leather.png', light: 'v2/hero/sd2_l4f/m_great_armor_light.png', plate: 'v2/hero/sd2_l4f/m_great_armor_plate.png' },
       cape: { cloth: 'v2/hero/sd2_l4f/m_great_cape_cloth.png', leather: 'v2/hero/sd2_l4f/m_great_cape_leather.png', light: 'v2/hero/sd2_l4f/m_great_cape_light.png', plate: 'v2/hero/sd2_l4f/m_great_cape_plate.png' } },
-    f_great: { Wc: 558, Hc: 304, base: 'v2/hero/sd2_l4f/f_great_base.png',
+    f_great: { Wc: 558, Hc: 322, foot: 22, base: 'v2/hero/sd2_l4f/f_great_base.png',
       helm: { cloth: 'v2/hero/sd2_l4f/f_great_helm_cloth.png', leather: 'v2/hero/sd2_l4f/f_great_helm_leather.png', light: 'v2/hero/sd2_l4f/f_great_helm_light.png', plate: 'v2/hero/sd2_l4f/f_great_helm_plate.png' },
       armor: { cloth: 'v2/hero/sd2_l4f/f_great_armor_cloth.png', leather: 'v2/hero/sd2_l4f/f_great_armor_leather.png', light: 'v2/hero/sd2_l4f/f_great_armor_light.png', plate: 'v2/hero/sd2_l4f/f_great_armor_plate.png' },
       cape: { cloth: 'v2/hero/sd2_l4f/f_great_cape_cloth.png', leather: 'v2/hero/sd2_l4f/f_great_cape_leather.png', light: 'v2/hero/sd2_l4f/f_great_cape_light.png', plate: 'v2/hero/sd2_l4f/f_great_cape_plate.png' } },
@@ -3448,7 +3448,7 @@ html, body { touch-action: manipulation; }
     //   · 4f: 어깨 뒤로 크게 젖혀 준비 → 수평·대각 강타 휘두르기 → 바닥 부수기/찍기 피니시 → 복귀. Wc/Hc: fg 합집합 기준으로 도끼날 끝 잘림 0(남 460×287 / 여 424×300).
     //   · foot(발바닥선 아래 여유 행): 3f 바닥 찍기에서 도끼 날끝이 지면 아래로 내려가므로 남 18 / 여 21 — 렌더러는 발바닥선을 SD2_HERO_FEET-4 로 고정하고 아래 여유만 그린다.
     //   · shield 레이어 없음(양손 무기 = 방패 슬롯 잠금). 렌더러는 st.shield 가 있을 때만 방패를 합성한다.
-    m_axe: { Wc: 460, Hc: 287, foot: 18, base: 'v2/hero/sd2_l4f/m_axe_base.png',
+    m_axe: { Wc: 460, Hc: 286, foot: 18, base: 'v2/hero/sd2_l4f/m_axe_base.png',
       helm: { cloth: 'v2/hero/sd2_l4f/m_axe_helm_cloth.png', leather: 'v2/hero/sd2_l4f/m_axe_helm_leather.png', light: 'v2/hero/sd2_l4f/m_axe_helm_light.png', plate: 'v2/hero/sd2_l4f/m_axe_helm_plate.png' },
       armor: { cloth: 'v2/hero/sd2_l4f/m_axe_armor_cloth.png', leather: 'v2/hero/sd2_l4f/m_axe_armor_leather.png', light: 'v2/hero/sd2_l4f/m_axe_armor_light.png', plate: 'v2/hero/sd2_l4f/m_axe_armor_plate.png' },
       cape: { cloth: 'v2/hero/sd2_l4f/m_axe_cape_cloth.png', leather: 'v2/hero/sd2_l4f/m_axe_cape_leather.png', light: 'v2/hero/sd2_l4f/m_axe_cape_light.png', plate: 'v2/hero/sd2_l4f/m_axe_cape_plate.png' } },
@@ -3478,7 +3478,7 @@ html, body { touch-action: manipulation; }
       helm: { cloth: 'v2/hero/sd2_l4f/m_bow_helm_cloth.png', leather: 'v2/hero/sd2_l4f/m_bow_helm_leather.png', light: 'v2/hero/sd2_l4f/m_bow_helm_light.png', plate: 'v2/hero/sd2_l4f/m_bow_helm_plate.png' },
       armor: { cloth: 'v2/hero/sd2_l4f/m_bow_armor_cloth.png', leather: 'v2/hero/sd2_l4f/m_bow_armor_leather.png', light: 'v2/hero/sd2_l4f/m_bow_armor_light.png', plate: 'v2/hero/sd2_l4f/m_bow_armor_plate.png' },
       cape: { cloth: 'v2/hero/sd2_l4f/m_bow_cape_cloth.png', leather: 'v2/hero/sd2_l4f/m_bow_cape_leather.png', light: 'v2/hero/sd2_l4f/m_bow_cape_light.png', plate: 'v2/hero/sd2_l4f/m_bow_cape_plate.png' } },
-    f_bow: { Wc: 266, Hc: 264, foot: 11, base: 'v2/hero/sd2_l4f/f_bow_base.png',
+    f_bow: { Wc: 264, Hc: 264, foot: 11, base: 'v2/hero/sd2_l4f/f_bow_base.png',
       helm: { cloth: 'v2/hero/sd2_l4f/f_bow_helm_cloth.png', leather: 'v2/hero/sd2_l4f/f_bow_helm_leather.png', light: 'v2/hero/sd2_l4f/f_bow_helm_light.png', plate: 'v2/hero/sd2_l4f/f_bow_helm_plate.png' },
       armor: { cloth: 'v2/hero/sd2_l4f/f_bow_armor_cloth.png', leather: 'v2/hero/sd2_l4f/f_bow_armor_leather.png', light: 'v2/hero/sd2_l4f/f_bow_armor_light.png', plate: 'v2/hero/sd2_l4f/f_bow_armor_plate.png' },
       cape: { cloth: 'v2/hero/sd2_l4f/f_bow_cape_cloth.png', leather: 'v2/hero/sd2_l4f/f_bow_cape_leather.png', light: 'v2/hero/sd2_l4f/f_bow_cape_light.png', plate: 'v2/hero/sd2_l4f/f_bow_cape_plate.png' } },
@@ -3527,7 +3527,7 @@ html, body { touch-action: manipulation; }
   function sd2ManKey(kind, style, pose, g) { if (g === 'f') return kind === 'man' ? ('man_f_' + pose) : ('man_f_' + kind + '_' + style + '_' + pose); return kind === 'man' ? ('man_m_' + pose) : ('man_' + kind + '_' + style + '_' + pose); }
   function sd2ManPath(kind, style, pose, g) { if (g === 'f') return kind === 'man' ? `v2/hero/sd2_man/f_man_${pose}.png` : `v2/hero/sd2_man/f_${kind}_${style}_${pose}.png`; return kind === 'man' ? `v2/hero/sd2_man/m_man_${pose}.png` : `v2/hero/sd2_man/m_${kind}_${style}_${pose}.png`; }
   function sd2ManLoad(kind, style, pose, g) { const k = sd2ManKey(kind, style, pose, g); if (ART_IMG[k]) return ART_IMG[k]; return artLoad(k, sd2ManPath(kind, style, pose, g)); }
-  const BUNDLE_VERSION = '1.0.18'; // v1.0.18 OTA web bundle (활 남·여 풀세트 분리 레이어 l4f 54장: 마네킹+헤어 5/7종+표정 3종+장비 12계열+무기 티어 C/E/I/T · 양손·방패 없음 · 순수 활+시위만(화살·검기·궤적·섬광·글로우 베이크 0) · 4f 활 들어 겨누기→귀 뒤까지 빈 시위 만작→시위 튕김·반동→활 내려 복귀 · 활시위 안쪽 흰 포켓 제거) // v1.0.17 OTA web bundle (창 남·여 풀세트 분리 레이어 l4f 54장: 마네킹+헤어 5/7종+표정 3종+장비 12계열+무기 티어 C/E/I/T · 양손·방패 없음 · 4f 허리 뒤 당겨 조준→전방 수평 직선 찌르기→최대 사거리 관통 홀드→창 당겨 복귀 · 만니킨 근접 귀속 슬라이서 · 닫힌 흰 포켓 0) // v1.0.16 OTA web bundle (도끼 남·여 풀세트 분리 레이어 l4f 54장: 마네킹+헤어 5/7종+표정 3종+장비 12계열+무기 티어 C/E/I/T · 양손·방패 없음 · 4f 어깨 뒤 젖혀 준비→수평·대각 강타→바닥 찍기→복귀 · 닫힌 흰 포켓 0) // v1.0.15 OTA web bundle (대검 남·여 풀세트 분리 레이어 l4f 54장: 마네킹+헤어 5/7종+표정 3종+장비 12계열+무기 티어 C/E/I/T · 양손·방패 없음 · 4f 하늘 준비→대각 내려베기→지면 충격→복귀 · fg 합집합 캔버스로 검끝 잘림 0) // v1.0.14 OTA web bundle (한손검 남·여 풀세트 분리 레이어 l4f: 마네킹+헤어 5/7종+표정 3종+장비 12계열+무기 티어 C/E/I/T+방패 세로 방어 레이어 · 블롭 귀속 슬라이서로 검끝 잘림 0 · 한손검 4f 공격 모션) // v1.0.13 OTA web bundle (여캐 민머리·민얼굴 마네킹 + 분리 헤어 5종·표정 3종 · 여캐 활 바람 트레일/화살 제거 · 전투 시야 추가 줌아웃 0.58× · 몬스터 종별 체급 0.72~1.55× · 메인 동료 자율 AI 사냥·복귀) // v1.0.12 OTA web bundle (손4개 walk 수정·고딕 UI 아트·56px 독립 대시·방패 표기/코디 배지·순차 해금·치명타 3단계·Lv 자유 스탯/각성·강화 +16·난이도/골드 리밸런싱) // v1.0.11 OTA web bundle (무기 적응형 공용 스킬+7무기 도감 미리보기 · 통합 코디 옷장(드랍+스킨+헤어/표정) · 강화 오라(강화 단계×스킨 테마·ON/OFF) · 잔상 수정(대시/고변위 돌진만·최대 2·실제 레이어 실루엣) · 망토 이름 정리)
+  const BUNDLE_VERSION = '1.0.18.1'; // v1.0.18.1 OTA web bundle (누끼·투구 분리·포켓 청소 재추출: 한손검·대검·도끼·창·활 l4f 272장 + 03-render/02-core 무기계열 폴백 가드·창·활 초승달 검기 아크 0) // v1.0.18 OTA web bundle (활 남·여 풀세트 분리 레이어 l4f 54장: 마네킹+헤어 5/7종+표정 3종+장비 12계열+무기 티어 C/E/I/T · 양손·방패 없음 · 순수 활+시위만(화살·검기·궤적·섬광·글로우 베이크 0) · 4f 활 들어 겨누기→귀 뒤까지 빈 시위 만작→시위 튕김·반동→활 내려 복귀 · 활시위 안쪽 흰 포켓 제거) // v1.0.17 OTA web bundle (창 남·여 풀세트 분리 레이어 l4f 54장: 마네킹+헤어 5/7종+표정 3종+장비 12계열+무기 티어 C/E/I/T · 양손·방패 없음 · 4f 허리 뒤 당겨 조준→전방 수평 직선 찌르기→최대 사거리 관통 홀드→창 당겨 복귀 · 만니킨 근접 귀속 슬라이서 · 닫힌 흰 포켓 0) // v1.0.16 OTA web bundle (도끼 남·여 풀세트 분리 레이어 l4f 54장: 마네킹+헤어 5/7종+표정 3종+장비 12계열+무기 티어 C/E/I/T · 양손·방패 없음 · 4f 어깨 뒤 젖혀 준비→수평·대각 강타→바닥 찍기→복귀 · 닫힌 흰 포켓 0) // v1.0.15 OTA web bundle (대검 남·여 풀세트 분리 레이어 l4f 54장: 마네킹+헤어 5/7종+표정 3종+장비 12계열+무기 티어 C/E/I/T · 양손·방패 없음 · 4f 하늘 준비→대각 내려베기→지면 충격→복귀 · fg 합집합 캔버스로 검끝 잘림 0) // v1.0.14 OTA web bundle (한손검 남·여 풀세트 분리 레이어 l4f: 마네킹+헤어 5/7종+표정 3종+장비 12계열+무기 티어 C/E/I/T+방패 세로 방어 레이어 · 블롭 귀속 슬라이서로 검끝 잘림 0 · 한손검 4f 공격 모션) // v1.0.13 OTA web bundle (여캐 민머리·민얼굴 마네킹 + 분리 헤어 5종·표정 3종 · 여캐 활 바람 트레일/화살 제거 · 전투 시야 추가 줌아웃 0.58× · 몬스터 종별 체급 0.72~1.55× · 메인 동료 자율 AI 사냥·복귀) // v1.0.12 OTA web bundle (손4개 walk 수정·고딕 UI 아트·56px 독립 대시·방패 표기/코디 배지·순차 해금·치명타 3단계·Lv 자유 스탯/각성·강화 +16·난이도/골드 리밸런싱) // v1.0.11 OTA web bundle (무기 적응형 공용 스킬+7무기 도감 미리보기 · 통합 코디 옷장(드랍+스킨+헤어/표정) · 강화 오라(강화 단계×스킨 테마·ON/OFF) · 잔상 수정(대시/고변위 돌진만·최대 2·실제 레이어 실루엣) · 망토 이름 정리)
   // Remote live-rate multipliers (overwritten by Supabase remote_config 'live_rates'; default 1× = offline-safe)
   const REMOTE_LIVE = { dropMult: 1, goldMult: 1, expMult: 1, eventLabel: '' };
 
@@ -5546,8 +5546,9 @@ html, body { touch-action: manipulation; }
       case 'spinHit2': addRingFx(hx, hero.y - 16, 76, '#ffffff', 0.24); _sigArc(hx, hy + 6, 70, dir, -1.5, 1.5, col, 0.2, 16); addEmbers(hx, hy, col, 8); break;
       case 'thrustLong': pushFx({ type: 'beam', x1: hx + dir * 14, y1: hy, x2: hx + dir * 168, y2: hy, col: '#7ff0ff', life: 0.16, maxLife: 0.16 }); addFlash(hx + dir * 160, hy, 26, '#bff7ff', 0.09); break;
       case 'thrustFast': pushFx({ type: 'beam', x1: hx + dir * 14, y1: hy + ((Math.random() - 0.5) * 10), x2: hx + dir * 150, y2: hy + ((Math.random() - 0.5) * 10), col: '#a5f3fc', life: 0.1, maxLife: 0.1 }); addFlash(hx + dir * 146, hy, 16, '#cffafe', 0.05); break;
-      case 'sweepLong': _sigArc(hx, hy + 8, 130, dir, -1.5, 1.5, col, 0.2, 16); break;
-      case 'sweepLong2': _sigArc(hx, hy + 8, 134, dir, -1.6, 1.6, '#ffffff', 0.22, 14); addFlash(hx + dir * 90, hy, 26, col, 0.08); break;
+      // v1.0.18.1: 창 휩쓸기 — 초승달 곡선 검기(_sigArc) 대신 일자 수평 베기 빔(직선 잔상)만
+      case 'sweepLong': pushFx({ type: 'beam', x1: hx + dir * 12, y1: hy + 8, x2: hx + dir * 128, y2: hy + 8, col, life: 0.14, maxLife: 0.14 }); addFlash(hx + dir * 60, hy + 8, 16, col, 0.05); break;
+      case 'sweepLong2': pushFx({ type: 'beam', x1: hx + dir * 12, y1: hy + 4, x2: hx + dir * 134, y2: hy + 4, col: '#ffffff', life: 0.16, maxLife: 0.16 }); addFlash(hx + dir * 90, hy, 26, col, 0.08); break;
       case 'arrowShot': addFlash(hx + dir * 20, hy - 4, 14, col, 0.06); break;
       case 'arrowVolley': addFlash(hx + dir * 20, hy - 4, 12, col, 0.05); if (typeof addDust === 'function' && hit && hit.idx === 0) addDust(hx, hero.y, 4, '#cbd5e1'); break;
       case 'arrowPierce': addFlash(hx + dir * 24, hy - 4, 26, '#ffffff', 0.09); pushFx({ type: 'beam', x1: hx + dir * 20, y1: hy - 4, x2: hx + dir * 220, y2: hy - 4, col: '#fef3c7', life: 0.12, maxLife: 0.12 }); break;
@@ -6136,8 +6137,19 @@ html, body { touch-action: manipulation; }
     const seqKey = skillSeqVfxKey(sk);
     // v1.0.11: 무기 클래스별 VFX 시각 — 같은 스킬도 무기에 맞춰 색·형태가 변한다
     const _vaCol = (va.shape === 'radial' || va.shape === 'proj') ? (cls === '활' ? '#86efac' : (cls === '지팡이' ? '#c084fc' : gcol)) : gcol;
-    spawnVfx(vfxK, selfCentered ? hero.x : tx, selfCentered ? hero.y : ty, vfxR0, { col: elemental ? null : _vaCol, rot: selfCentered ? 0 : hero.facing, seqKey });
-    pushFx({ type: 'seq', kind: 'v2skill', spriteIdx: skillVfxIdx, x: selfCentered ? hero.x : tx, y: selfCentered ? hero.y - 8 : ty - 10, r: Math.min(112, Math.max(54, vfxR0 * 0.92)), col: _vaCol, life: 0.44, maxLife: 0.44, delay: 0.02, rot: selfCentered ? 0 : hero.facing, seed: Math.floor(Math.random() * 9973) });
+    // v1.0.18.1: 창·활은 초승달 곡선 검기 VFX(v3/v8/v12 슬래시 웨이브 스프라이트)를 절대 그리지 않는다
+    const _noCrescent = (cls === '창' || cls === '활');
+    const _crescentK = (vfxK === 'slash' || vfxK === 'heavy');
+    if (_noCrescent && _crescentK) {
+      // 바닥 글로우만 남기고, 창은 시전 방향 일자 빔으로 대체(곡선 아크 0)
+      pushFx({ type: 'pool', x: selfCentered ? hero.x : tx, y: (selfCentered ? hero.y : ty) + 2, r: Math.max(28, vfxR0 * 1.08), col: _vaCol, life: 0.42, maxLife: 0.42 });
+      if (cls === '창') pushFx({ type: 'beam', x1: hero.x + _faceSgn * 14, y1: hero.y - 26, x2: hero.x + _faceSgn * (range * 0.9 + 30), y2: hero.y - 26, col: _vaCol, life: 0.16, maxLife: 0.16 });
+    } else {
+      spawnVfx(vfxK, selfCentered ? hero.x : tx, selfCentered ? hero.y : ty, vfxR0, { col: elemental ? null : _vaCol, rot: selfCentered ? 0 : hero.facing, seqKey });
+    }
+    if (!(_noCrescent && (skillVfxIdx === SKILL_VFX_SPRITES.wind_slash || skillVfxIdx === SKILL_VFX_SPRITES.dragon))) {
+      pushFx({ type: 'seq', kind: 'v2skill', spriteIdx: skillVfxIdx, x: selfCentered ? hero.x : tx, y: selfCentered ? hero.y - 8 : ty - 10, r: Math.min(112, Math.max(54, vfxR0 * 0.92)), col: _vaCol, life: 0.44, maxLife: 0.44, delay: 0.02, rot: selfCentered ? 0 : hero.facing, seed: Math.floor(Math.random() * 9973) });
+    }
     // v1.0.2: cast-charge anticipation aura around the hero (expanding energy ring + glow pulse during windup)
     pushFx({ type: 'charge', x: hero.x, y: hero.y - 18, r: Math.min(84, 42 + range * 0.16), col: gcol, life: 0.32, maxLife: 0.32, seed: Math.floor(Math.random() * 9973) });
     if (syn) triggerSynergyFx(sk, tx, ty, range, gcol);
@@ -10068,14 +10080,20 @@ html, body { touch-action: manipulation; }
     else if (atk) {
       ph = atk.name === 'windup' ? 0 : (atk.name === 'strike' ? 1 : 2);
       if (cls) {
-        const famName = cls === '한손검' ? 'sword' : (SD2_ATK_BY_CLASS[cls] || 'great');
+        // v1.0.18.1: 무기 계열 판정 단일 소스(SD2_L4F_FAMILY) — 모르는 클래스를 대검('great')으로 추정하지 않는다
+        const famName = (typeof SD2_L4F_FAMILY !== 'undefined' && SD2_L4F_FAMILY[cls]) ? SD2_L4F_FAMILY[cls] : (cls === '한손검' ? 'sword' : (SD2_ATK_BY_CLASS[cls] || null));
         fam = famName;
         // v1.0.8: 부위별 4프레임 분리 레이어(레이어드 4f) 세트가 착용 장비에 맞으면 그 4프레임 몸 시트를 사용
-        const l4fSet = sd2L4fAtkSet(g, famName, look.gear);
+        const l4fSet = famName ? sd2L4fAtkSet(g, famName, look.gear) : null;
         if (l4fSet) return { g, has, name: 'l4f_' + famName, img: l4fSet.base, artFrame: true, fam: famName, ph, l4f: l4fSet };
-        name = `atk_${famName}_${ph}`;
-        if (!sd2HeroImg(g, name)) name = SD2_ATK_SINGLE[cls] || 'atk_great_1';
-        if (sd2HeroImg(g, name)) artFrame = true; else { name = 'atkpose'; fam = null; }
+        // v1.0.18.1: l4fSet 이 null 이어도 폴백은 반드시 같은 무기 계열(famName) 안에서만 —
+        //   다른 계열(대검/한손검 등) 공격 모션·이미지로 넘어가는 구형 폴백 경로 차단. 같은 계열 3f 아트도 없으면 atkpose(맨끝 fam=null).
+        if (famName) {
+          let fbName = `atk_${famName}_${ph}`;
+          if (!sd2HeroImg(g, fbName)) fbName = `atk_${famName}_1`;
+          if (fbName.indexOf(`atk_${famName}_`) === 0 && sd2HeroImg(g, fbName)) { name = fbName; artFrame = true; }
+          else { name = 'atkpose'; fam = null; }
+        } else { name = 'atkpose'; fam = null; }
       } else {
         name = `atk_fist_${ph}`;
         if (sd2HeroImg(g, name)) artFrame = true; else name = 'atkpose';   // fallback: procedural punch lunge with no sword
@@ -10390,8 +10408,9 @@ html, body { touch-action: manipulation; }
       atkVar = atkVariantOf(cls, hero.atkVar || 0);
       const artFrames = !!F.artFrame;                              // 3-frame weapon/fist art already contains its own VFX
       // v1.0.10 (#12867-followup): 원거리 무기(활·지팡이)는 절대 근접 초승달 검기 아크를 그리지 않는다 (화살/마탄 궤적만)
-      const rangedCls = (cls === '활' || cls === '지팡이');
-      const noArc = artFrames || !_W.armed || rangedCls;          // unarmed / ranged never draw a melee slash crescent
+      // v1.0.18.1: 창(spear)도 초승달 곡선 검기 아크를 그리지 않는다 (v1.0.17 3f 파란 아크 제거)
+      const rangedCls = (cls === '활' || cls === '지팡이' || cls === '창');
+      const noArc = artFrames || !_W.armed || rangedCls;          // unarmed / ranged / spear never draw a melee slash crescent
       // v1.0.6: 공격 모션의 기울기·스쿼시·바운스 50~65% 완화 (단단하고 선명하게)
       if (l4f) {
         // v1.0.8 레이어드 4f: 자세 자체가 프레임별로 다르므로 회전·스쿼시 없이 전진 돌진만 — 4프레임(준비→돌진→X자 강타→복귀)을 그대로 재생
@@ -10543,7 +10562,7 @@ html, body { touch-action: manipulation; }
     if (atk && atkVar && !uni && !l4f && (atkVar.arc || atkVar.streak || atkVar.magic) && !S.lowFx) {
       const va = atk.name === 'windup' ? atk.k * 0.45 : (atk.name === 'strike' ? 0.92 * (1 - atk.k * 0.3) : Math.max(0, 0.62 * (1 - atk.k)));
       if (va > 0.02) {
-        if (atkVar.arc && cls !== '활' && cls !== '지팡이') _sd2SlashArc(va, col, atkVar.arc[2], atkVar.arc[0], atkVar.arc[1], atkVar.arc[3]);
+        if (atkVar.arc && cls !== '활' && cls !== '지팡이' && cls !== '창') _sd2SlashArc(va, col, atkVar.arc[2], atkVar.arc[0], atkVar.arc[1], atkVar.arc[3]);
         if (atkVar.streak) {
           ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = va;
           const sg = ctx.createLinearGradient(-20, -96, 150, -96);
@@ -17579,7 +17598,7 @@ html, body { touch-action: manipulation; }
       for (const n of ['idle', 'walk_0', 'walk_1', 'walk_2', 'walk_3', 'hit', 'atkpose']) keys.push(sd2HeroKey(g, n));
       const _W = heroWeaponInfo();
       const cls = _W.armed ? _W.cls : '';
-      const fam = cls ? (cls === '한손검' ? 'sword' : (SD2_ATK_BY_CLASS[cls] || 'great')) : 'fist';
+      const fam = cls ? ((typeof SD2_L4F_FAMILY !== 'undefined' && SD2_L4F_FAMILY[cls]) ? SD2_L4F_FAMILY[cls] : (cls === '한손검' ? 'sword' : (SD2_ATK_BY_CLASS[cls] || 'sword'))) : 'fist';
       for (const ph of [0, 1, 2]) keys.push(sd2HeroKey(g, 'atk_' + fam + '_' + ph));
       const look = sd2HeroLook();
       if (look.has) for (const part of ['cape', 'armor', 'helm']) { const it = look.gear && look.gear[part]; if (it) { if (typeof sd2VividKey === 'function' && typeof SD2_VIVID_LINES !== 'undefined' && SD2_VIVID_LINES.includes(it.line)) { try { sd2VividLoad(g, it.line, part, 'idle'); keys.push(sd2VividKey(g, it.line, part, 'idle')); } catch (_) {} } else keys.push(sd2ModKey(g, it.line, it.tier, part, 'idle')); } }   // v1.0.9: vivid 레이어 우선(없으면 sd2_mod)
