@@ -533,5 +533,14 @@
         "bbox_fill_ratio": 0.3032
       }
     }
+  ],
+  "notes_limitations": [
+    "Design ladder applied via --edit on the previous tier base from art/equip-tiers-bow-staff: gi1<-c (stitched leather wrap, bronze rivets/bands), gi3<-e (beveled edges, double guard, wing ornament, small gem), gi5<-i (multi-layer rune engravings, sharp pronged tips, gold/crimson gem accents), gi7<-t (apex silhouette: light-cracked crystal shard clusters, multiple gems, abyssal crack patterns).",
+    "bg_hex: gi5 (bow_gi5, staff_gi5) uses #00FF00 because gold/crimson and pink crystal clash with magenta; all other 6 items use #FF00FF.",
+    "All bows are stringless (bowstring kept as a separate layer per art principle); tip = top limb tip (tipA), tip_b = bottom limb tip (tipB). Staves: tip = crystal apex, tip_b = ferrule bottom.",
+    "Post-processing (extract_gi.py): soft alpha + background unmix + despill to 1.5 past neutral + speckle removal (<24px) + enclosed-hole closure by edge-extend inpaint. bow_gi7 had a 59px enclosed gap between crystal shards closed by edge-extend; all other items needed none. bow_gi1 used neutral_safe alpha.",
+    "Resolution/framing variance follows each base: bow_gi1/gi7 768x1024, bow_gi3/gi5 864x1152, staff_gi1 756x1344, staff_gi3/gi5 336x756, staff_gi7 213x1236. Scale to common height at import; bbox/origin_norm are normalized so anchors stay valid at any scale.",
+    "raw files are unmodified generator outputs; png files are the chroma-extracted, despilled RGBA results.",
+    "base main (fe79c3b) was not modified; this branch art/equip-gi-bow-staff is branched directly from fe79c3b."
   ]
 }
