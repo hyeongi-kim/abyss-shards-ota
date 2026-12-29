@@ -1,7 +1,7 @@
 # 장비·티어 전체 인벤토리 — `v2/hero/`
 
 > **기준**: `hyeongi-kim/abyss-shards-ota` `main` 커밋 `fe79c3b` (2026-12-28 12:31 KST, 라이브 `v1.0.18.1`) — **읽기 전용 조회, `main` 무수정**
-> **조회 시각**: 2026-12-30 03:30~03:50 KST
+> **조회 시각**: 2026-12-30 03:30~03:38 KST
 > **방법**: GitHub Git Trees API(recursive, `truncated=false`)로 `v2/hero/` 전체 blob 목록·바이트 크기 수집 → 1,062장 전부의 PNG IHDR 해상도 실측 → 코드·슬롯 사실은 `fe79c3b:index.html`(라이브 번들, 1,442,006 B, manifest `v1.0.18.1`)의 `SD2_L4F`·`SD2_L4F_FAMILY`·`sd2L4fAtkSet`·`drawSd2HeldWeapon`·렌더 합성 순서를 grep으로 확인. 추측 항목은 "추정"으로 표시했다.
 
 ---
@@ -303,4 +303,4 @@ curl -sL 'https://raw.githubusercontent.com/hyeongi-kim/abyss-shards-ota/fe79c3b
 
 ---
 
-*작성: 2026-12-30 03:50 KST · 기준 커밋 `fe79c3b` (main 무수정) · 브랜치 `docs/equip-inventory`*
+*작성: 2026-12-30 03:38 KST · 기준 커밋 `fe79c3b` (main 무수정) · 브랜치 `docs/equip-inventory`*
