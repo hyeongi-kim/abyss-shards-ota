@@ -34,59 +34,59 @@
       "bg_hex": "#FF00FF",
       "raw_path": "incoming/equip-tiers/weapons-bow-staff/raw/bow_t_raw.png",
       "png_path": "incoming/equip-tiers/weapons-bow-staff/png/bow_t.png",
-      "raw_sha256": "399460edda9bce9e2e02a26a4accb3143401dbbce64a784d75f232c528f4a146",
-      "sha256": "764c3629f26a0da640d0ac26b1af57dd6e17740f5b4242bf91f4664da9ef926c",
+      "raw_sha256": "bb2362e9a05fcc01cd5afd144f9244d7b6cf53a96c034cf153637b44a1b99097",
+      "sha256": "a8e3a44057a0b9c53f6ae4b2d9dbc4cf1dc82dae8c1ae56948236be19f415a21",
       "size": [
-        444,
-        592
+        768,
+        1024
       ],
       "bbox": [
-        173,
-        26,
-        275,
-        565
+        267,
+        41,
+        445,
+        982
       ],
       "bbox_size": [
-        103,
-        540
+        179,
+        942
       ],
       "grip": [
-        242.5,
-        295.5
+        401.2,
+        511.5
       ],
       "origin_norm": [
-        0.5463,
-        0.4992
+        0.5223,
+        0.4995
       ],
       "tip": [
-        187.3,
-        30.4
+        364.6,
+        48.6
       ],
       "tip_norm": [
-        0.4219,
-        0.0513
+        0.4747,
+        0.0475
       ],
       "tip_b": [
-        187.2,
-        560.7
+        293.5,
+        975.0
       ],
       "tip_b_norm": [
-        0.4217,
-        0.9471
+        0.3822,
+        0.9521
       ],
       "qa": {
         "residual_chroma_px": 0,
         "residual_keyness_max": 0.0,
         "components": 1,
         "component_sizes": [
-          11471
+          35007
         ],
         "interior_holes": 0,
         "interior_hole_px": 0,
-        "edge_keyness_mean": -56.48,
+        "edge_keyness_mean": -44.17,
         "edge_keyness_max": 0.0,
-        "opaque_px": 14574,
-        "bbox_fill_ratio": 0.262
+        "opaque_px": 39923,
+        "bbox_fill_ratio": 0.2368
       }
     },
     {
@@ -220,59 +220,59 @@
       "bg_hex": "#FF00FF",
       "raw_path": "incoming/equip-tiers/weapons-bow-staff/raw/bow_c_raw.png",
       "png_path": "incoming/equip-tiers/weapons-bow-staff/png/bow_c.png",
-      "raw_sha256": "d3a2c2855649e7644cb0bbecc5ef849181d4121434e65eed9b880de4e3cf81ef",
-      "sha256": "4d3dfc318cff2947c3343d457ae8d6e0cdefa222bf0f5759d4d7d96b688f9151",
+      "raw_sha256": "cd2bf23451ca16f5eda130362b98e0addfdbe08e71d0d4142844c1d2c602196a",
+      "sha256": "047980fcbafe01cddff47c4a7ec7410b2f0e75148dbe9055ea0b568f584bac67",
       "size": [
-        444,
-        592
+        768,
+        1024
       ],
       "bbox": [
-        176,
-        23,
-        267,
-        567
+        315,
+        39,
+        453,
+        984
       ],
       "bbox_size": [
-        92,
-        545
+        139,
+        946
       ],
       "grip": [
-        245.5,
-        295.0
+        417.1,
+        511.5
       ],
       "origin_norm": [
-        0.553,
-        0.4983
+        0.5431,
+        0.4995
       ],
       "tip": [
-        195.4,
-        27.5
+        346.5,
+        46.4
       ],
       "tip_norm": [
-        0.44,
-        0.0465
+        0.4511,
+        0.0454
       ],
       "tip_b": [
-        194.6,
-        562.7
+        345.5,
+        976.8
       ],
       "tip_b_norm": [
-        0.4384,
-        0.9506
+        0.4499,
+        0.9539
       ],
       "qa": {
         "residual_chroma_px": 0,
         "residual_keyness_max": 0.0,
         "components": 1,
         "component_sizes": [
-          12301
+          34878
         ],
         "interior_holes": 0,
         "interior_hole_px": 0,
-        "edge_keyness_mean": -50.41,
+        "edge_keyness_mean": -42.47,
         "edge_keyness_max": 0.0,
-        "opaque_px": 15470,
-        "bbox_fill_ratio": 0.3085
+        "opaque_px": 40218,
+        "bbox_fill_ratio": 0.3059
       }
     },
     {
@@ -525,11 +525,12 @@
     }
   ],
   "notes_limitations": [
-    "Tier identity: t=pale wood/gold (bow: tan wood; staff: pale gold crystal bud), i=red-rust/pink (bow: red-rust gold-trim; staff: pink crystal + dark red-brown wood), e=silver/pale steel (bow: silver-white; staff: ice-blue crystal on silver), c=dark wood + cyan crystal (bow: dark brown; staff: forked wood + cyan crystal).",
+    "Tier identity: t=pale wood/gold (bow: light tan wood + brown leather grip + gold tip trim; staff: pale gold crystal bud), i=red-rust/pink (bow: red-rust wood + gold trim; staff: pink crystal + dark red-brown twisted wood), e=silver/pale steel (bow: silver-white; staff: ice-blue crystal on silver), c=dark wood + cyan crystal (bow: dark brown wood; staff: forked wood cradle + cyan ice crystal).",
     "bg_hex: tier i (bow_i, staff_i) uses #00FF00 because red-rust/pink parts clash with magenta; all other items use #FF00FF.",
-    "Standard reference (0-bow_clean.png / 1-staff_clean.png from @kimhyeongi309, 2026-12-30 03:28 KST) was applied: stringless bow (all 4 bows regenerated, v2), staff_i/e/c generated with staff_clean as --edit style reference. staff_t was generated just before the reference arrived and judged consistent (same outline/shading/vertical format) - not regenerated within deadline.",
-    "Bows are delivered stringless (bowstring layer separated per art principle) so the alpha mask is a single component with 0 interior holes; add string as a separate layer in rigging.",
-    "Resolution/framing variance: bow_t and bow_c are 444x592 (bow height ~540px); bow_i and bow_e are 864x1152 (bow height ~1040px). staff_t/i/e are 336x756; staff_c is 756x1344. Scale to common height at import (bbox/origin_norm are normalized so anchors stay valid).",
-    "raw files are the unmodified generator outputs; png files are the chroma-extracted, despilled RGBA results."
+    "Standard reference (0-bow_clean.png / 1-staff_clean.png from @kimhyeongi309, received 2026-12-30 03:28 KST) applied: all 4 bows regenerated stringless with bow_clean as --edit style standard (v3 for bow_t/bow_c at 768x1024 guide); staff_i/e/c generated with staff_clean as --edit style standard; staff_t was generated just before the reference arrived and judged consistent (same outline/shading/vertical format), not regenerated within deadline.",
+    "Bows are delivered stringless (bowstring kept as separate layer per art principle: 활시위 분리), so the alpha mask is a single component with 0 interior holes. Suggested string color for rigging: t=cream, i=teal, e=white, c=cyan (taken from the repo bow sheets).",
+    "Resolution/framing variance: bow_t 768x1024, bow_c 768x1024 (weapon height ~880px); bow_i 864x1152, bow_e 864x1152 (~1040px); staff_t/i/e 336x756; staff_c 756x1344. Scale to common height at import; bbox/origin_norm are normalized so anchors stay valid at any scale.",
+    "raw files are the unmodified generator outputs; png files are the chroma-extracted, despilled RGBA results (extract.py: soft alpha + bg unmix + despill to 1.5 past neutral + speckle removal).",
+    "Repo note: v2/hero/sd2_l4f/ has no m_staff_weapon_*.png on main; staff tier designs were taken from branch art/incoming-l4f-staff-m (incoming/assets/l4f_ck/m_staff/l4f_m_staff_weapon_{t,i,e,c}.png)."
   ]
 }
