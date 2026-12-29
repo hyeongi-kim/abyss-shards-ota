@@ -1,0 +1,535 @@
+{
+  "title": "Equip tier weapons - bow & staff standalone chroma assets",
+  "branch": "art/equip-tiers-bow-staff",
+  "base_commit": "fe79c3b",
+  "created_at": "2026-12-30 (KST)",
+  "target_dir": "incoming/equip-tiers/weapons-bow-staff",
+  "reference_sources": {
+    "repo_bow_sheets": [
+      "v2/hero/sd2_l4f/m_bow_weapon_t.png",
+      "v2/hero/sd2_l4f/m_bow_weapon_i.png",
+      "v2/hero/sd2_l4f/m_bow_weapon_e.png",
+      "v2/hero/sd2_l4f/m_bow_weapon_c.png"
+    ],
+    "repo_staff_note": "v2/hero/sd2_l4f/ has no m_staff_weapon_*.png; staff tier design taken from branch art/incoming-l4f-staff-m: incoming/assets/l4f_ck/m_staff/l4f_m_staff_weapon_{t,i,e,c}.png (also f_staff on art/incoming-v119)",
+    "partner_style_refs": [
+      "memory/clones/db62540b-kimhyeongi309/pickle/2026-12-30-0328/received/0-bow_clean.png (stringless bow style/outline/size standard, gold-trimmed leather grip)",
+      "memory/clones/db62540b-kimhyeongi309/pickle/2026-12-30-0328/received/1-staff_clean.png (vertical staff style/outline/size standard, blue faceted gem + gold hook ornament, pointed ferrule)"
+    ]
+  },
+  "conventions": {
+    "bg_hex_default": "#FF00FF",
+    "bg_hex_exception": "#00FF00 for tier i (pink/red crystal or red-rust wood clashes with magenta)",
+    "keyness_definition": "magenta bg: min(R,B)-G ; green bg: G-max(R,B). background=+255, clean foreground<=0. Lower/negative = cleaner edge.",
+    "coords": "pixel coordinates from top-left of the PNG; *_norm = px / image size (0..1)",
+    "origin": "grip point (hand hold): bow = vertical middle of bbox at limb centre; staff = vertical middle of bbox on shaft axis. origin_norm = grip / image size.",
+    "tip": "bow: top limb tip (tipA); staff: crystal/gem apex. tip_b additionally given for bow bottom tip (tipB) and staff ferrule bottom.",
+    "qa_targets": "residual_chroma_px = 0, interior_holes = 0, components = 1, edge_keyness negative"
+  },
+  "items": [
+    {
+      "id": "bow_t",
+      "weapon": "bow",
+      "tier": "t",
+      "bg_hex": "#FF00FF",
+      "raw_path": "incoming/equip-tiers/weapons-bow-staff/raw/bow_t_raw.png",
+      "png_path": "incoming/equip-tiers/weapons-bow-staff/png/bow_t.png",
+      "raw_sha256": "399460edda9bce9e2e02a26a4accb3143401dbbce64a784d75f232c528f4a146",
+      "sha256": "764c3629f26a0da640d0ac26b1af57dd6e17740f5b4242bf91f4664da9ef926c",
+      "size": [
+        444,
+        592
+      ],
+      "bbox": [
+        173,
+        26,
+        275,
+        565
+      ],
+      "bbox_size": [
+        103,
+        540
+      ],
+      "grip": [
+        242.5,
+        295.5
+      ],
+      "origin_norm": [
+        0.5463,
+        0.4992
+      ],
+      "tip": [
+        187.3,
+        30.4
+      ],
+      "tip_norm": [
+        0.4219,
+        0.0513
+      ],
+      "tip_b": [
+        187.2,
+        560.7
+      ],
+      "tip_b_norm": [
+        0.4217,
+        0.9471
+      ],
+      "qa": {
+        "residual_chroma_px": 0,
+        "residual_keyness_max": 0.0,
+        "components": 1,
+        "component_sizes": [
+          11471
+        ],
+        "interior_holes": 0,
+        "interior_hole_px": 0,
+        "edge_keyness_mean": -56.48,
+        "edge_keyness_max": 0.0,
+        "opaque_px": 14574,
+        "bbox_fill_ratio": 0.262
+      }
+    },
+    {
+      "id": "bow_i",
+      "weapon": "bow",
+      "tier": "i",
+      "bg_hex": "#00FF00",
+      "raw_path": "incoming/equip-tiers/weapons-bow-staff/raw/bow_i_raw.png",
+      "png_path": "incoming/equip-tiers/weapons-bow-staff/png/bow_i.png",
+      "raw_sha256": "4421a4196393c50bec2de4c9a907056abca1e8c7aba252bd75af983188f5e3c3",
+      "sha256": "165c813cded42828dca37540eb488cc8f5980ff32950a2115fcf06885a270c1b",
+      "size": [
+        864,
+        1152
+      ],
+      "bbox": [
+        324,
+        56,
+        540,
+        1096
+      ],
+      "bbox_size": [
+        217,
+        1041
+      ],
+      "grip": [
+        477.0,
+        576.0
+      ],
+      "origin_norm": [
+        0.5521,
+        0.5
+      ],
+      "tip": [
+        354.8,
+        63.6
+      ],
+      "tip_norm": [
+        0.4107,
+        0.0552
+      ],
+      "tip_b": [
+        354.8,
+        1088.1
+      ],
+      "tip_b_norm": [
+        0.4107,
+        0.9445
+      ],
+      "qa": {
+        "residual_chroma_px": 0,
+        "residual_keyness_max": 0.0,
+        "components": 1,
+        "component_sizes": [
+          46710
+        ],
+        "interior_holes": 0,
+        "interior_hole_px": 0,
+        "edge_keyness_mean": -72.7,
+        "edge_keyness_max": 0.0,
+        "opaque_px": 50959,
+        "bbox_fill_ratio": 0.2256
+      }
+    },
+    {
+      "id": "bow_e",
+      "weapon": "bow",
+      "tier": "e",
+      "bg_hex": "#FF00FF",
+      "raw_path": "incoming/equip-tiers/weapons-bow-staff/raw/bow_e_raw.png",
+      "png_path": "incoming/equip-tiers/weapons-bow-staff/png/bow_e.png",
+      "raw_sha256": "1ae6eabaaa371b9d376ec715149bcea11ae1efa84673f2094e4fc24f0426ae61",
+      "sha256": "c09ad7004b32078ac96af9bfc4b66149091407131646961d26b09c5f3c3777bf",
+      "size": [
+        864,
+        1152
+      ],
+      "bbox": [
+        322,
+        67,
+        541,
+        1084
+      ],
+      "bbox_size": [
+        220,
+        1018
+      ],
+      "grip": [
+        487.0,
+        575.5
+      ],
+      "origin_norm": [
+        0.5636,
+        0.4996
+      ],
+      "tip": [
+        345.3,
+        74.5
+      ],
+      "tip_norm": [
+        0.3996,
+        0.0647
+      ],
+      "tip_b": [
+        349.1,
+        1076.5
+      ],
+      "tip_b_norm": [
+        0.4041,
+        0.9345
+      ],
+      "qa": {
+        "residual_chroma_px": 0,
+        "residual_keyness_max": 0.0,
+        "components": 1,
+        "component_sizes": [
+          40016
+        ],
+        "interior_holes": 0,
+        "interior_hole_px": 0,
+        "edge_keyness_mean": -39.31,
+        "edge_keyness_max": 0.0,
+        "opaque_px": 44474,
+        "bbox_fill_ratio": 0.1986
+      }
+    },
+    {
+      "id": "bow_c",
+      "weapon": "bow",
+      "tier": "c",
+      "bg_hex": "#FF00FF",
+      "raw_path": "incoming/equip-tiers/weapons-bow-staff/raw/bow_c_raw.png",
+      "png_path": "incoming/equip-tiers/weapons-bow-staff/png/bow_c.png",
+      "raw_sha256": "d3a2c2855649e7644cb0bbecc5ef849181d4121434e65eed9b880de4e3cf81ef",
+      "sha256": "4d3dfc318cff2947c3343d457ae8d6e0cdefa222bf0f5759d4d7d96b688f9151",
+      "size": [
+        444,
+        592
+      ],
+      "bbox": [
+        176,
+        23,
+        267,
+        567
+      ],
+      "bbox_size": [
+        92,
+        545
+      ],
+      "grip": [
+        245.5,
+        295.0
+      ],
+      "origin_norm": [
+        0.553,
+        0.4983
+      ],
+      "tip": [
+        195.4,
+        27.5
+      ],
+      "tip_norm": [
+        0.44,
+        0.0465
+      ],
+      "tip_b": [
+        194.6,
+        562.7
+      ],
+      "tip_b_norm": [
+        0.4384,
+        0.9506
+      ],
+      "qa": {
+        "residual_chroma_px": 0,
+        "residual_keyness_max": 0.0,
+        "components": 1,
+        "component_sizes": [
+          12301
+        ],
+        "interior_holes": 0,
+        "interior_hole_px": 0,
+        "edge_keyness_mean": -50.41,
+        "edge_keyness_max": 0.0,
+        "opaque_px": 15470,
+        "bbox_fill_ratio": 0.3085
+      }
+    },
+    {
+      "id": "staff_t",
+      "weapon": "staff",
+      "tier": "t",
+      "bg_hex": "#FF00FF",
+      "raw_path": "incoming/equip-tiers/weapons-bow-staff/raw/staff_t_raw.png",
+      "png_path": "incoming/equip-tiers/weapons-bow-staff/png/staff_t.png",
+      "raw_sha256": "96f590ca2e395b16440e9ae1117b5a9e3e3f17173c20a51de542f5a3c69d44b3",
+      "sha256": "d366cc6fe5934f0f17a8cf5a3ef6bae73d1ad272e92c912ab3def47b4e304b4f",
+      "size": [
+        336,
+        756
+      ],
+      "bbox": [
+        127,
+        89,
+        208,
+        668
+      ],
+      "bbox_size": [
+        82,
+        580
+      ],
+      "grip": [
+        167.5,
+        378.5
+      ],
+      "origin_norm": [
+        0.4985,
+        0.5007
+      ],
+      "tip": [
+        168.0,
+        93.7
+      ],
+      "tip_norm": [
+        0.5,
+        0.124
+      ],
+      "tip_b": [
+        167.5,
+        663.3
+      ],
+      "tip_b_norm": [
+        0.4985,
+        0.8774
+      ],
+      "qa": {
+        "residual_chroma_px": 0,
+        "residual_keyness_max": 0.0,
+        "components": 1,
+        "component_sizes": [
+          15297
+        ],
+        "interior_holes": 0,
+        "interior_hole_px": 0,
+        "edge_keyness_mean": -64.44,
+        "edge_keyness_max": 0.0,
+        "opaque_px": 19039,
+        "bbox_fill_ratio": 0.4003
+      }
+    },
+    {
+      "id": "staff_i",
+      "weapon": "staff",
+      "tier": "i",
+      "bg_hex": "#00FF00",
+      "raw_path": "incoming/equip-tiers/weapons-bow-staff/raw/staff_i_raw.png",
+      "png_path": "incoming/equip-tiers/weapons-bow-staff/png/staff_i.png",
+      "raw_sha256": "27358a9211993735f6e7cf29646a7ddcf08526c05612f27dd98592c09367170e",
+      "sha256": "50fc1b16f5008dfaf805f18b8d5754d9f4394f7b9ed70cfc66cebf915ef7b229",
+      "size": [
+        336,
+        756
+      ],
+      "bbox": [
+        97,
+        40,
+        238,
+        718
+      ],
+      "bbox_size": [
+        142,
+        679
+      ],
+      "grip": [
+        167.5,
+        379.0
+      ],
+      "origin_norm": [
+        0.4985,
+        0.5013
+      ],
+      "tip": [
+        167.6,
+        45.7
+      ],
+      "tip_norm": [
+        0.4989,
+        0.0604
+      ],
+      "tip_b": [
+        167.3,
+        712.4
+      ],
+      "tip_b_norm": [
+        0.4981,
+        0.9423
+      ],
+      "qa": {
+        "residual_chroma_px": 0,
+        "residual_keyness_max": 0.0,
+        "components": 1,
+        "component_sizes": [
+          26364
+        ],
+        "interior_holes": 0,
+        "interior_hole_px": 0,
+        "edge_keyness_mean": -78.68,
+        "edge_keyness_max": 0.0,
+        "opaque_px": 30855,
+        "bbox_fill_ratio": 0.32
+      }
+    },
+    {
+      "id": "staff_e",
+      "weapon": "staff",
+      "tier": "e",
+      "bg_hex": "#FF00FF",
+      "raw_path": "incoming/equip-tiers/weapons-bow-staff/raw/staff_e_raw.png",
+      "png_path": "incoming/equip-tiers/weapons-bow-staff/png/staff_e.png",
+      "raw_sha256": "b8431ea93113feb6e44e911342fbc5e801a8951054aa39211133adf2da122836",
+      "sha256": "e830f477979d070d1fcae0c5ec1b904f54566ba1b84384cd01304f65e413336d",
+      "size": [
+        336,
+        756
+      ],
+      "bbox": [
+        123,
+        31,
+        212,
+        729
+      ],
+      "bbox_size": [
+        90,
+        699
+      ],
+      "grip": [
+        167.4,
+        380.0
+      ],
+      "origin_norm": [
+        0.4982,
+        0.5026
+      ],
+      "tip": [
+        166.8,
+        36.8
+      ],
+      "tip_norm": [
+        0.4963,
+        0.0487
+      ],
+      "tip_b": [
+        167.3,
+        723.4
+      ],
+      "tip_b_norm": [
+        0.4979,
+        0.9568
+      ],
+      "qa": {
+        "residual_chroma_px": 0,
+        "residual_keyness_max": 0.0,
+        "components": 1,
+        "component_sizes": [
+          21313
+        ],
+        "interior_holes": 0,
+        "interior_hole_px": 0,
+        "edge_keyness_mean": -47.96,
+        "edge_keyness_max": 0.0,
+        "opaque_px": 25481,
+        "bbox_fill_ratio": 0.405
+      }
+    },
+    {
+      "id": "staff_c",
+      "weapon": "staff",
+      "tier": "c",
+      "bg_hex": "#FF00FF",
+      "raw_path": "incoming/equip-tiers/weapons-bow-staff/raw/staff_c_raw.png",
+      "png_path": "incoming/equip-tiers/weapons-bow-staff/png/staff_c.png",
+      "raw_sha256": "7da2aa1e99ce3ad8f581c5eb39a6712aae99b02c6d85271bb7e80c3975dc892b",
+      "sha256": "8b311348b3bd9ffb41585fb801dc01c892134a6de545a0bea338c547cf72beb8",
+      "size": [
+        756,
+        1344
+      ],
+      "bbox": [
+        303,
+        56,
+        452,
+        1287
+      ],
+      "bbox_size": [
+        150,
+        1232
+      ],
+      "grip": [
+        375.0,
+        671.5
+      ],
+      "origin_norm": [
+        0.4961,
+        0.4996
+      ],
+      "tip": [
+        379.5,
+        65.4
+      ],
+      "tip_norm": [
+        0.502,
+        0.0487
+      ],
+      "tip_b": [
+        378.1,
+        1277.8
+      ],
+      "tip_b_norm": [
+        0.5001,
+        0.9508
+      ],
+      "qa": {
+        "residual_chroma_px": 0,
+        "residual_keyness_max": 0.0,
+        "components": 1,
+        "component_sizes": [
+          68886
+        ],
+        "interior_holes": 0,
+        "interior_hole_px": 0,
+        "edge_keyness_mean": -36.14,
+        "edge_keyness_max": 0.0,
+        "opaque_px": 73536,
+        "bbox_fill_ratio": 0.3979
+      }
+    }
+  ],
+  "notes_limitations": [
+    "Tier identity: t=pale wood/gold (bow: tan wood; staff: pale gold crystal bud), i=red-rust/pink (bow: red-rust gold-trim; staff: pink crystal + dark red-brown wood), e=silver/pale steel (bow: silver-white; staff: ice-blue crystal on silver), c=dark wood + cyan crystal (bow: dark brown; staff: forked wood + cyan crystal).",
+    "bg_hex: tier i (bow_i, staff_i) uses #00FF00 because red-rust/pink parts clash with magenta; all other items use #FF00FF.",
+    "Standard reference (0-bow_clean.png / 1-staff_clean.png from @kimhyeongi309, 2026-12-30 03:28 KST) was applied: stringless bow (all 4 bows regenerated, v2), staff_i/e/c generated with staff_clean as --edit style reference. staff_t was generated just before the reference arrived and judged consistent (same outline/shading/vertical format) - not regenerated within deadline.",
+    "Bows are delivered stringless (bowstring layer separated per art principle) so the alpha mask is a single component with 0 interior holes; add string as a separate layer in rigging.",
+    "Resolution/framing variance: bow_t and bow_c are 444x592 (bow height ~540px); bow_i and bow_e are 864x1152 (bow height ~1040px). staff_t/i/e are 336x756; staff_c is 756x1344. Scale to common height at import (bbox/origin_norm are normalized so anchors stay valid).",
+    "raw files are the unmodified generator outputs; png files are the chroma-extracted, despilled RGBA results."
+  ]
+}
