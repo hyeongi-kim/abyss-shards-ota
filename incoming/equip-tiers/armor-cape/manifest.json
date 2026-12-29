@@ -3,7 +3,7 @@
   "repo": "hyeongi-kim/abyss-shards-ota",
   "base_main": "fe79c3b41399a4d13b37e3900c0128be9dcd898f",
   "branch": "art/equip-tiers-armor-cape",
-  "produced_at": "2026-12-30T03:35:00+09:00",
+  "produced_at": "2026-12-30T03:42:00+09:00",
   "reference_files": {
     "armor": {
       "cloth": "v2/hero/sd2_l4f/m_sword_armor_cloth.png",
@@ -409,44 +409,44 @@
       "png_path": "incoming/equip-tiers/armor-cape/png/cape_top_slim_cloth.png",
       "bg_hex": "#FF00FF",
       "raw_size": [
-        598,
-        439
+        1152,
+        864
       ],
       "size": [
-        524,
-        371
+        1006,
+        726
       ],
       "bbox": [
-        37,
-        34,
-        561,
-        405
+        73,
+        69,
+        1079,
+        795
       ],
       "anchor": [
-        262.0,
-        185.5
+        503.0,
+        363.0
       ],
       "origin_norm": [
         0.5,
         0.5
       ],
-      "raw_sha256": "d007f83c22cf7b50bb421082a21fa966362e4017ffdb14817cf454520d02cae4",
-      "sha256": "4347570b7e38b5527e6c1eb2aba15e9c8427b6530a408a77386e1d59d63e19a8",
+      "raw_sha256": "7c9e068a1da85fb23a26597e5dda9c5bf873530e2d056746614c8c7bcc00ff58",
+      "sha256": "031855f907bf0f5ed703a0db1115362c61404194a6ecec3a95825223df296c53",
       "qa": {
         "residual_chroma_px": 0,
         "residual_chroma_px_strict": 0,
         "interior_holes": 0,
         "neck_opening_holes": [
-          21971
+          83324
         ],
         "pinholes_filled": 0,
         "components": 1,
         "components_before_prune": 1,
         "pruned_px": 0,
-        "edge_keyness_mean": -26.04,
+        "edge_keyness_mean": -28.94,
         "edge_keyness_max": 0,
         "edge_negative": true,
-        "coverage_pct": 44.8
+        "coverage_pct": 44.02
       }
     },
     {
@@ -457,44 +457,44 @@
       "png_path": "incoming/equip-tiers/armor-cape/png/cape_top_slim_leather.png",
       "bg_hex": "#FF00FF",
       "raw_size": [
-        598,
-        439
+        1152,
+        864
       ],
       "size": [
-        524,
-        370
+        1004,
+        723
       ],
       "bbox": [
-        37,
-        34,
-        561,
-        404
+        74,
+        70,
+        1078,
+        793
       ],
       "anchor": [
-        262.0,
-        185.0
+        502.0,
+        361.5
       ],
       "origin_norm": [
         0.5,
         0.5
       ],
-      "raw_sha256": "9c4286cce5cfd2e2b956fdb5f62766a79194fd84a824862b598bb7fe5adbbb77",
-      "sha256": "85c9fe4070d58f8fb34ff6737bb866575549ae94e9184f7a1c57711f273fe449",
+      "raw_sha256": "6d2ba00097ec1839621086fa048e37ae04792672bc90d3c4dafbc92eff91b8a8",
+      "sha256": "9b939604295de241056064c5d613b98a0f3ac2ae2901ef68679fdb9d539ceeab",
       "qa": {
         "residual_chroma_px": 0,
         "residual_chroma_px_strict": 0,
         "interior_holes": 0,
         "neck_opening_holes": [
-          21899
+          83538
         ],
         "pinholes_filled": 0,
         "components": 1,
         "components_before_prune": 1,
         "pruned_px": 0,
-        "edge_keyness_mean": -15.61,
+        "edge_keyness_mean": -10.4,
         "edge_keyness_max": 0,
         "edge_negative": true,
-        "coverage_pct": 44.84
+        "coverage_pct": 43.81
       }
     },
     {
@@ -598,5 +598,19 @@
     "raw_dir": "incoming/equip-tiers/armor-cape/raw/",
     "png_dir": "incoming/equip-tiers/armor-cape/png/",
     "manifest": "incoming/equip-tiers/armor-cape/manifest.json"
+  },
+  "reroll_note": {
+    "requested": "cape_top_slim_cloth, cape_top_slim_leather 고해상도 재롤 (폭 850~1050px 통일)",
+    "reason": "이전 생성본이 raw 598x439(추출 폭 524px)로 다른 티어(light 908px, plate 1005px) 대비 작음",
+    "method": "3-cape_top_slim.png 원본을 --edit[1](형태·각도·비례), ref_clean/cape_<tier>.png를 --edit[2](색감·재질)로 재생성 후 기존 extract.py(#FF00FF 크로마키)로 추출·디스필·QA",
+    "raw_size": [
+      1152,
+      864
+    ],
+    "tiers": {
+      "cloth": "하늘색 천 + 금 테두리 + 금 브로치",
+      "leather": "진홍 레더 + 금 헴 + 금 브로치"
+    },
+    "date": "2026-12-30"
   }
 }
