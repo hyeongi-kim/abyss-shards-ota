@@ -1,0 +1,602 @@
+{
+  "task": "equip-tiers armor & cape 4-tier chroma-key parts",
+  "repo": "hyeongi-kim/abyss-shards-ota",
+  "base_main": "fe79c3b41399a4d13b37e3900c0128be9dcd898f",
+  "branch": "art/equip-tiers-armor-cape",
+  "produced_at": "2026-12-30T03:35:00+09:00",
+  "reference_files": {
+    "armor": {
+      "cloth": "v2/hero/sd2_l4f/m_sword_armor_cloth.png",
+      "leather": "v2/hero/sd2_l4f/m_sword_armor_leather.png",
+      "light": "v2/hero/sd2_l4f/m_sword_armor_light.png",
+      "plate": "v2/hero/sd2_l4f/m_sword_armor_plate.png"
+    },
+    "cape": {
+      "cloth": "v2/hero/sd2_l4f/m_sword_cape_cloth.png",
+      "leather": "v2/hero/sd2_l4f/m_sword_cape_leather.png",
+      "light": "v2/hero/sd2_l4f/m_sword_cape_light.png",
+      "plate": "v2/hero/sd2_l4f/m_sword_cape_plate.png"
+    },
+    "note": "m_walk_* 파일은 저장소에 없어 브리프 지정 대체 경로인 m_sword_* 를 레퍼런스로 사용"
+  },
+  "steering_reference": {
+    "source": "@kimhyeongi309 -> memory/clones/db62540b-kimhyeongi309/pickle/2026-12-30-0328/received/",
+    "torso_spec": "2-torso_34.png (183x230, 3/4 view torso: open neckline with V-slit, viewer-left armhole, waist belt with knotted ribbon) -> used as --edit[1] for armor_* 4종",
+    "cape_top_slim_spec": "3-cape_top_slim.png (slim shoulder-open neck-ring collar with gold trim and round gold brooch) -> used as --edit[1] for cape_top_slim_* 4종",
+    "tier_ref": "ref_clean/<part>_<tier>.png (frame 0 crop of v2/hero/sd2_l4f/m_sword_{armor,cape}_<tier>.png) -> used as --edit[2] for colors/material",
+    "cape_back": "1차 생성본 유지 (대칭 뒷망토, 별도 규격 레퍼런스 없음)"
+  },
+  "style": {
+    "outline": "dark brown RGB(63,21,18), ~6-7px @1024",
+    "lighting": "top-left key light, cel shading",
+    "scale_note": "raw 1024px(일부 1152x864) 생성 후 크로마키 추출; 인게임 스프라이트(약 100px) 대비 고해상도 원본"
+  },
+  "count": 12,
+  "items": [
+    {
+      "id": "armor_cloth",
+      "part": "armor",
+      "tier": "cloth",
+      "raw_path": "incoming/equip-tiers/armor-cape/raw/armor_cloth.png",
+      "png_path": "incoming/equip-tiers/armor-cape/png/armor_cloth.png",
+      "bg_hex": "#FF00FF",
+      "raw_size": [
+        864,
+        1152
+      ],
+      "size": [
+        790,
+        1002
+      ],
+      "bbox": [
+        41,
+        135,
+        831,
+        1137
+      ],
+      "anchor": [
+        395.0,
+        501.0
+      ],
+      "origin_norm": [
+        0.5,
+        0.5
+      ],
+      "raw_sha256": "8a6b59b83106681fcbf20667861528bf394a61f39768edc2301008fecc883395",
+      "sha256": "0b20256e34c7159492715e4b980f6c1810d494061dbd110528500bf5088a8124",
+      "qa": {
+        "residual_chroma_px": 0,
+        "residual_chroma_px_strict": 0,
+        "interior_holes": 0,
+        "neck_opening_holes": [],
+        "pinholes_filled": 0,
+        "components": 1,
+        "components_before_prune": 1,
+        "pruned_px": 0,
+        "edge_keyness_mean": -15.32,
+        "edge_keyness_max": 0,
+        "edge_negative": true,
+        "coverage_pct": 64.34
+      }
+    },
+    {
+      "id": "armor_leather",
+      "part": "armor",
+      "tier": "leather",
+      "raw_path": "incoming/equip-tiers/armor-cape/raw/armor_leather.png",
+      "png_path": "incoming/equip-tiers/armor-cape/png/armor_leather.png",
+      "bg_hex": "#FF00FF",
+      "raw_size": [
+        864,
+        1152
+      ],
+      "size": [
+        803,
+        1013
+      ],
+      "bbox": [
+        32,
+        121,
+        835,
+        1134
+      ],
+      "anchor": [
+        401.5,
+        506.5
+      ],
+      "origin_norm": [
+        0.5,
+        0.5
+      ],
+      "raw_sha256": "c694a733cd0881b87c3cad6953f8ff0b2d161dd2688d6c3a3a5e2fb63cd59283",
+      "sha256": "4aa45a63aa5e9f31ead61040a4d1349462f6f741cb956e67333791e5623786c5",
+      "qa": {
+        "residual_chroma_px": 0,
+        "residual_chroma_px_strict": 0,
+        "interior_holes": 0,
+        "neck_opening_holes": [],
+        "pinholes_filled": 0,
+        "components": 1,
+        "components_before_prune": 1,
+        "pruned_px": 0,
+        "edge_keyness_mean": -35.33,
+        "edge_keyness_max": 0,
+        "edge_negative": true,
+        "coverage_pct": 66.48
+      }
+    },
+    {
+      "id": "armor_light",
+      "part": "armor",
+      "tier": "light",
+      "raw_path": "incoming/equip-tiers/armor-cape/raw/armor_light.png",
+      "png_path": "incoming/equip-tiers/armor-cape/png/armor_light.png",
+      "bg_hex": "#FF00FF",
+      "raw_size": [
+        864,
+        1152
+      ],
+      "size": [
+        676,
+        906
+      ],
+      "bbox": [
+        97,
+        149,
+        773,
+        1055
+      ],
+      "anchor": [
+        338.0,
+        453.0
+      ],
+      "origin_norm": [
+        0.5,
+        0.5
+      ],
+      "raw_sha256": "525d4e5bb24a9b298e2b76b514ade964d7f6441fba9cf1441b14e6302774c4d9",
+      "sha256": "a4228e1afa91e36bb8335d3c5cd625a9723c3fddf2d94aa5c6daba4d5caea165",
+      "qa": {
+        "residual_chroma_px": 0,
+        "residual_chroma_px_strict": 0,
+        "interior_holes": 0,
+        "neck_opening_holes": [],
+        "pinholes_filled": 0,
+        "components": 1,
+        "components_before_prune": 1,
+        "pruned_px": 0,
+        "edge_keyness_mean": -34.83,
+        "edge_keyness_max": 0,
+        "edge_negative": true,
+        "coverage_pct": 49.98
+      }
+    },
+    {
+      "id": "armor_plate",
+      "part": "armor",
+      "tier": "plate",
+      "raw_path": "incoming/equip-tiers/armor-cape/raw/armor_plate.png",
+      "png_path": "incoming/equip-tiers/armor-cape/png/armor_plate.png",
+      "bg_hex": "#FF00FF",
+      "raw_size": [
+        864,
+        1152
+      ],
+      "size": [
+        788,
+        1040
+      ],
+      "bbox": [
+        39,
+        89,
+        827,
+        1129
+      ],
+      "anchor": [
+        394.0,
+        520.0
+      ],
+      "origin_norm": [
+        0.5,
+        0.5
+      ],
+      "raw_sha256": "044d73f1cdd763acd7f228aec7c8f5ee0820fbbf5bb679907dd3a61c2afce77c",
+      "sha256": "06abb41a075810893d3cb28d35c07ff4ae5dc7c301f88f8f3c83b9c576197d80",
+      "qa": {
+        "residual_chroma_px": 0,
+        "residual_chroma_px_strict": 0,
+        "interior_holes": 0,
+        "neck_opening_holes": [],
+        "pinholes_filled": 0,
+        "components": 1,
+        "components_before_prune": 1,
+        "pruned_px": 0,
+        "edge_keyness_mean": -34.8,
+        "edge_keyness_max": 0,
+        "edge_negative": true,
+        "coverage_pct": 65.19
+      }
+    },
+    {
+      "id": "cape_back_cloth",
+      "part": "cape_back",
+      "tier": "cloth",
+      "raw_path": "incoming/equip-tiers/armor-cape/raw/cape_back_cloth.png",
+      "png_path": "incoming/equip-tiers/armor-cape/png/cape_back_cloth.png",
+      "bg_hex": "#FF00FF",
+      "raw_size": [
+        1024,
+        1024
+      ],
+      "size": [
+        864,
+        676
+      ],
+      "bbox": [
+        80,
+        174,
+        944,
+        850
+      ],
+      "anchor": [
+        432.0,
+        0.0
+      ],
+      "origin_norm": [
+        0.5,
+        0.0
+      ],
+      "raw_sha256": "2cd88fbb5cd697891effd475c7192b91f04880c39eb2a8d7ec3a9f73c290c630",
+      "sha256": "e1cb61b18a187eb81b482feb29821f6cbba7e10fd896e621bbf6e0d63989d0a6",
+      "qa": {
+        "residual_chroma_px": 0,
+        "residual_chroma_px_strict": 0,
+        "interior_holes": 0,
+        "neck_opening_holes": [],
+        "pinholes_filled": 0,
+        "components": 1,
+        "components_before_prune": 1,
+        "pruned_px": 0,
+        "edge_keyness_mean": -28.39,
+        "edge_keyness_max": 0,
+        "edge_negative": true,
+        "coverage_pct": 35.41
+      }
+    },
+    {
+      "id": "cape_back_leather",
+      "part": "cape_back",
+      "tier": "leather",
+      "raw_path": "incoming/equip-tiers/armor-cape/raw/cape_back_leather.png",
+      "png_path": "incoming/equip-tiers/armor-cape/png/cape_back_leather.png",
+      "bg_hex": "#FF00FF",
+      "raw_size": [
+        1024,
+        1024
+      ],
+      "size": [
+        905,
+        596
+      ],
+      "bbox": [
+        60,
+        214,
+        965,
+        810
+      ],
+      "anchor": [
+        452.5,
+        0.0
+      ],
+      "origin_norm": [
+        0.5,
+        0.0
+      ],
+      "raw_sha256": "33dba9e630fcb28023bd31f977a3ed65aa81d48e6fa2a7455638132b8d502ba3",
+      "sha256": "2075d3fde55cd0022300a824c3c141a0d860abc0362780a95ea175945e03ebfc",
+      "qa": {
+        "residual_chroma_px": 0,
+        "residual_chroma_px_strict": 0,
+        "interior_holes": 0,
+        "neck_opening_holes": [],
+        "pinholes_filled": 0,
+        "components": 1,
+        "components_before_prune": 1,
+        "pruned_px": 0,
+        "edge_keyness_mean": -15.25,
+        "edge_keyness_max": 0,
+        "edge_negative": true,
+        "coverage_pct": 29.84
+      }
+    },
+    {
+      "id": "cape_back_light",
+      "part": "cape_back",
+      "tier": "light",
+      "raw_path": "incoming/equip-tiers/armor-cape/raw/cape_back_light.png",
+      "png_path": "incoming/equip-tiers/armor-cape/png/cape_back_light.png",
+      "bg_hex": "#FF00FF",
+      "raw_size": [
+        1024,
+        1024
+      ],
+      "size": [
+        903,
+        718
+      ],
+      "bbox": [
+        60,
+        155,
+        963,
+        873
+      ],
+      "anchor": [
+        451.5,
+        0.0
+      ],
+      "origin_norm": [
+        0.5,
+        0.0
+      ],
+      "raw_sha256": "6211dd9a70f547233cace5361305b0e60f7723d1000de7df3ee4e9c8cea38305",
+      "sha256": "44f4916362c9e021e3a34817e2c5360b6fd7bea050981a245bb87123c7002b97",
+      "qa": {
+        "residual_chroma_px": 0,
+        "residual_chroma_px_strict": 0,
+        "interior_holes": 0,
+        "neck_opening_holes": [],
+        "pinholes_filled": 0,
+        "components": 1,
+        "components_before_prune": 1,
+        "pruned_px": 0,
+        "edge_keyness_mean": -24.73,
+        "edge_keyness_max": 0,
+        "edge_negative": true,
+        "coverage_pct": 39.9
+      }
+    },
+    {
+      "id": "cape_back_plate",
+      "part": "cape_back",
+      "tier": "plate",
+      "raw_path": "incoming/equip-tiers/armor-cape/raw/cape_back_plate.png",
+      "png_path": "incoming/equip-tiers/armor-cape/png/cape_back_plate.png",
+      "bg_hex": "#FF00FF",
+      "raw_size": [
+        1024,
+        1024
+      ],
+      "size": [
+        914,
+        576
+      ],
+      "bbox": [
+        55,
+        231,
+        969,
+        807
+      ],
+      "anchor": [
+        457.0,
+        0.0
+      ],
+      "origin_norm": [
+        0.5,
+        0.0
+      ],
+      "raw_sha256": "850ff8abace034ad29d17138c140a56a69a5f7cea267e76edca8e85dde470cc0",
+      "sha256": "b3aed1ae3d2645e18cf588c5fb2e645b63cc54e5228d500662b62c60f0bdb0d0",
+      "qa": {
+        "residual_chroma_px": 0,
+        "residual_chroma_px_strict": 0,
+        "interior_holes": 0,
+        "neck_opening_holes": [],
+        "pinholes_filled": 0,
+        "components": 1,
+        "components_before_prune": 1,
+        "pruned_px": 0,
+        "edge_keyness_mean": -29.39,
+        "edge_keyness_max": 0,
+        "edge_negative": true,
+        "coverage_pct": 30.25
+      }
+    },
+    {
+      "id": "cape_top_slim_cloth",
+      "part": "cape_top_slim",
+      "tier": "cloth",
+      "raw_path": "incoming/equip-tiers/armor-cape/raw/cape_top_slim_cloth.png",
+      "png_path": "incoming/equip-tiers/armor-cape/png/cape_top_slim_cloth.png",
+      "bg_hex": "#FF00FF",
+      "raw_size": [
+        598,
+        439
+      ],
+      "size": [
+        524,
+        371
+      ],
+      "bbox": [
+        37,
+        34,
+        561,
+        405
+      ],
+      "anchor": [
+        262.0,
+        185.5
+      ],
+      "origin_norm": [
+        0.5,
+        0.5
+      ],
+      "raw_sha256": "d007f83c22cf7b50bb421082a21fa966362e4017ffdb14817cf454520d02cae4",
+      "sha256": "4347570b7e38b5527e6c1eb2aba15e9c8427b6530a408a77386e1d59d63e19a8",
+      "qa": {
+        "residual_chroma_px": 0,
+        "residual_chroma_px_strict": 0,
+        "interior_holes": 0,
+        "neck_opening_holes": [
+          21971
+        ],
+        "pinholes_filled": 0,
+        "components": 1,
+        "components_before_prune": 1,
+        "pruned_px": 0,
+        "edge_keyness_mean": -26.04,
+        "edge_keyness_max": 0,
+        "edge_negative": true,
+        "coverage_pct": 44.8
+      }
+    },
+    {
+      "id": "cape_top_slim_leather",
+      "part": "cape_top_slim",
+      "tier": "leather",
+      "raw_path": "incoming/equip-tiers/armor-cape/raw/cape_top_slim_leather.png",
+      "png_path": "incoming/equip-tiers/armor-cape/png/cape_top_slim_leather.png",
+      "bg_hex": "#FF00FF",
+      "raw_size": [
+        598,
+        439
+      ],
+      "size": [
+        524,
+        370
+      ],
+      "bbox": [
+        37,
+        34,
+        561,
+        404
+      ],
+      "anchor": [
+        262.0,
+        185.0
+      ],
+      "origin_norm": [
+        0.5,
+        0.5
+      ],
+      "raw_sha256": "9c4286cce5cfd2e2b956fdb5f62766a79194fd84a824862b598bb7fe5adbbb77",
+      "sha256": "85c9fe4070d58f8fb34ff6737bb866575549ae94e9184f7a1c57711f273fe449",
+      "qa": {
+        "residual_chroma_px": 0,
+        "residual_chroma_px_strict": 0,
+        "interior_holes": 0,
+        "neck_opening_holes": [
+          21899
+        ],
+        "pinholes_filled": 0,
+        "components": 1,
+        "components_before_prune": 1,
+        "pruned_px": 0,
+        "edge_keyness_mean": -15.61,
+        "edge_keyness_max": 0,
+        "edge_negative": true,
+        "coverage_pct": 44.84
+      }
+    },
+    {
+      "id": "cape_top_slim_light",
+      "part": "cape_top_slim",
+      "tier": "light",
+      "raw_path": "incoming/equip-tiers/armor-cape/raw/cape_top_slim_light.png",
+      "png_path": "incoming/equip-tiers/armor-cape/png/cape_top_slim_light.png",
+      "bg_hex": "#FF00FF",
+      "raw_size": [
+        1344,
+        756
+      ],
+      "size": [
+        908,
+        634
+      ],
+      "bbox": [
+        221,
+        61,
+        1129,
+        695
+      ],
+      "anchor": [
+        454.0,
+        317.0
+      ],
+      "origin_norm": [
+        0.5,
+        0.5
+      ],
+      "raw_sha256": "c3ac64153bd95156985e4e2ae5659ae924b498b7f3cbf2058cc7efbebe5f63bb",
+      "sha256": "2ca75e1ddf8305eb3aeed5f23c869b19342875fe77ff9dc82a8953cea5138a92",
+      "qa": {
+        "residual_chroma_px": 0,
+        "residual_chroma_px_strict": 0,
+        "interior_holes": 0,
+        "neck_opening_holes": [
+          66111
+        ],
+        "pinholes_filled": 0,
+        "components": 1,
+        "components_before_prune": 1,
+        "pruned_px": 0,
+        "edge_keyness_mean": -24.41,
+        "edge_keyness_max": 0,
+        "edge_negative": true,
+        "coverage_pct": 34.01
+      }
+    },
+    {
+      "id": "cape_top_slim_plate",
+      "part": "cape_top_slim",
+      "tier": "plate",
+      "raw_path": "incoming/equip-tiers/armor-cape/raw/cape_top_slim_plate.png",
+      "png_path": "incoming/equip-tiers/armor-cape/png/cape_top_slim_plate.png",
+      "bg_hex": "#FF00FF",
+      "raw_size": [
+        1152,
+        864
+      ],
+      "size": [
+        1005,
+        710
+      ],
+      "bbox": [
+        73,
+        85,
+        1078,
+        795
+      ],
+      "anchor": [
+        502.5,
+        355.0
+      ],
+      "origin_norm": [
+        0.5,
+        0.5
+      ],
+      "raw_sha256": "bfda1e6ba28e86a70238a6dfe5788c6b01f8ee9da9d1bbb6a63f89554db2fe57",
+      "sha256": "4929f06bb50fc52ed2bdf876e45ab37c883a058f29df2ecebbf30e9ee191de74",
+      "qa": {
+        "residual_chroma_px": 0,
+        "residual_chroma_px_strict": 0,
+        "interior_holes": 0,
+        "neck_opening_holes": [
+          81333
+        ],
+        "pinholes_filled": 0,
+        "components": 1,
+        "components_before_prune": 1,
+        "pruned_px": 0,
+        "edge_keyness_mean": -28.98,
+        "edge_keyness_max": 0,
+        "edge_negative": true,
+        "coverage_pct": 43.21
+      }
+    }
+  ],
+  "paths": {
+    "raw_dir": "incoming/equip-tiers/armor-cape/raw/",
+    "png_dir": "incoming/equip-tiers/armor-cape/png/",
+    "manifest": "incoming/equip-tiers/armor-cape/manifest.json"
+  }
+}
