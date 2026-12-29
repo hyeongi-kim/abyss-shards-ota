@@ -1,0 +1,537 @@
+{
+  "title": "Equip GI-tier weapons - bow & staff (gi1,3,5,7) standalone chroma assets",
+  "branch": "art/equip-gi-bow-staff",
+  "base_commit": "fe79c3b",
+  "created_at": "2026-12-30 (KST)",
+  "target_dir": "incoming/equip-gi/weapons-bow-staff",
+  "bases": {
+    "bow": {
+      "gi1": "bow_c",
+      "gi3": "bow_e",
+      "gi5": "bow_i",
+      "gi7": "bow_t"
+    },
+    "staff": {
+      "gi1": "staff_c",
+      "gi3": "staff_e",
+      "gi5": "staff_i",
+      "gi7": "staff_t"
+    },
+    "base_dir": "incoming/equip-tiers/weapons-bow-staff/png/ (branch art/equip-tiers-bow-staff, base main fe79c3b)"
+  },
+  "conventions": {
+    "bg_hex_default": "#FF00FF",
+    "bg_hex_exception": "#00FF00 for gi5 (gold/crimson and pink crystal clash with magenta)",
+    "keyness_definition": "magenta bg: min(R,B)-G ; green bg: G-max(R,B). background=+255, clean foreground<=0. Lower/negative = cleaner edge.",
+    "coords": "pixel coordinates from top-left of the PNG; *_norm = px / image size (0..1)",
+    "origin": "grip point (hand hold): bow = vertical middle of bbox at limb centre; staff = vertical middle of bbox on shaft axis. origin_norm = grip / image size.",
+    "tip": "bow: top limb tip (tipA), tip_b = bottom limb tip (tipB); staff: tip = crystal/gem apex, tip_b = ferrule bottom. Bows are stringless (string kept as separate layer).",
+    "qa_targets": "residual_chroma_px = 0, interior_holes = 0, components = 1, edge_keyness negative"
+  },
+  "items": [
+    {
+      "id": "bow_gi1",
+      "weapon": "bow",
+      "tier": "gi1",
+      "bg_hex": "#FF00FF",
+      "raw_path": "incoming/equip-gi/weapons-bow-staff/raw/bow_gi1_raw.png",
+      "png_path": "incoming/equip-gi/weapons-bow-staff/png/bow_gi1.png",
+      "raw_sha256": "39d2ed8c1613462e973e5db825ea198633da6eefea29c68d760f1ab6cf655a77",
+      "sha256": "2c78f65d6cc974ebbedf5bef2c5a22c524a2aa4287d016ba8fd38e5326eb7ed5",
+      "size": [
+        768,
+        1024
+      ],
+      "bbox": [
+        290,
+        40,
+        481,
+        989
+      ],
+      "bbox_size": [
+        192,
+        950
+      ],
+      "grip": [
+        433.4,
+        514.5
+      ],
+      "origin_norm": [
+        0.5644,
+        0.5024
+      ],
+      "tip": [
+        315.8,
+        47.3
+      ],
+      "tip_norm": [
+        0.4112,
+        0.0462
+      ],
+      "tip_b": [
+        314.7,
+        981.7
+      ],
+      "tip_b_norm": [
+        0.4098,
+        0.9587
+      ],
+      "qa": {
+        "residual_chroma_px": 0,
+        "residual_keyness_max": 0.0,
+        "components": 1,
+        "component_sizes": [
+          37568
+        ],
+        "interior_holes": 0,
+        "interior_hole_px": 0,
+        "filled_gap_px": 0,
+        "edge_keyness_mean": -42.96,
+        "edge_keyness_max": 0.0,
+        "opaque_px": 42976,
+        "bbox_fill_ratio": 0.2356
+      }
+    },
+    {
+      "id": "bow_gi3",
+      "weapon": "bow",
+      "tier": "gi3",
+      "bg_hex": "#FF00FF",
+      "raw_path": "incoming/equip-gi/weapons-bow-staff/raw/bow_gi3_raw.png",
+      "png_path": "incoming/equip-gi/weapons-bow-staff/png/bow_gi3.png",
+      "raw_sha256": "9d2c2ab42885f58afea3654dc0a3ac46f51677877499c0634065409eb015942c",
+      "sha256": "c5ca8200b79d99ff501ff42c38c0e2c18104eefdced9568c1093f88878e67e4c",
+      "size": [
+        864,
+        1152
+      ],
+      "bbox": [
+        321,
+        67,
+        541,
+        1084
+      ],
+      "bbox_size": [
+        221,
+        1018
+      ],
+      "grip": [
+        490.7,
+        575.5
+      ],
+      "origin_norm": [
+        0.5679,
+        0.4996
+      ],
+      "tip": [
+        345.3,
+        74.8
+      ],
+      "tip_norm": [
+        0.3997,
+        0.0649
+      ],
+      "tip_b": [
+        348.9,
+        1076.4
+      ],
+      "tip_b_norm": [
+        0.4038,
+        0.9343
+      ],
+      "qa": {
+        "residual_chroma_px": 0,
+        "residual_keyness_max": 0.0,
+        "components": 1,
+        "component_sizes": [
+          45974
+        ],
+        "interior_holes": 0,
+        "interior_hole_px": 0,
+        "filled_gap_px": 0,
+        "edge_keyness_mean": -47.4,
+        "edge_keyness_max": 0.0,
+        "opaque_px": 52650,
+        "bbox_fill_ratio": 0.234
+      }
+    },
+    {
+      "id": "bow_gi5",
+      "weapon": "bow",
+      "tier": "gi5",
+      "bg_hex": "#00FF00",
+      "raw_path": "incoming/equip-gi/weapons-bow-staff/raw/bow_gi5_raw.png",
+      "png_path": "incoming/equip-gi/weapons-bow-staff/png/bow_gi5.png",
+      "raw_sha256": "f952f4eb180eb4f5e9251b025868a4f5949eaf5b556a36a7f41d050bfdb43f43",
+      "sha256": "d3c97f9d6b64cec6a1474f264ad2cb5c9cefc7ec4d6cd46e87a3d74280bfcaba",
+      "size": [
+        864,
+        1152
+      ],
+      "bbox": [
+        317,
+        45,
+        545,
+        1106
+      ],
+      "bbox_size": [
+        229,
+        1062
+      ],
+      "grip": [
+        476.9,
+        575.5
+      ],
+      "origin_norm": [
+        0.552,
+        0.4996
+      ],
+      "tip": [
+        360.5,
+        53.1
+      ],
+      "tip_norm": [
+        0.4172,
+        0.0461
+      ],
+      "tip_b": [
+        360.5,
+        1098.1
+      ],
+      "tip_b_norm": [
+        0.4173,
+        0.9532
+      ],
+      "qa": {
+        "residual_chroma_px": 0,
+        "residual_keyness_max": 0.0,
+        "components": 1,
+        "component_sizes": [
+          52689
+        ],
+        "interior_holes": 0,
+        "interior_hole_px": 0,
+        "filled_gap_px": 0,
+        "edge_keyness_mean": -78.19,
+        "edge_keyness_max": 0.0,
+        "opaque_px": 59541,
+        "bbox_fill_ratio": 0.2448
+      }
+    },
+    {
+      "id": "bow_gi7",
+      "weapon": "bow",
+      "tier": "gi7",
+      "bg_hex": "#FF00FF",
+      "raw_path": "incoming/equip-gi/weapons-bow-staff/raw/bow_gi7_raw.png",
+      "png_path": "incoming/equip-gi/weapons-bow-staff/png/bow_gi7.png",
+      "raw_sha256": "a4ecd7d9f6c465bc6f2acaf1302ecd0143ba97320fe27542d078486c6b7c6f8b",
+      "sha256": "8eabbca88b47e02628232bb2a5075dde8de75b6382ef5668e8b9aeae94b47271",
+      "size": [
+        768,
+        1024
+      ],
+      "bbox": [
+        221,
+        36,
+        457,
+        985
+      ],
+      "bbox_size": [
+        237,
+        950
+      ],
+      "grip": [
+        401.2,
+        510.5
+      ],
+      "origin_norm": [
+        0.5224,
+        0.4985
+      ],
+      "tip": [
+        339.3,
+        45.4
+      ],
+      "tip_norm": [
+        0.4417,
+        0.0443
+      ],
+      "tip_b": [
+        273.2,
+        976.5
+      ],
+      "tip_b_norm": [
+        0.3557,
+        0.9536
+      ],
+      "qa": {
+        "residual_chroma_px": 0,
+        "residual_keyness_max": 0.0,
+        "components": 1,
+        "component_sizes": [
+          49329
+        ],
+        "interior_holes": 0,
+        "interior_hole_px": 0,
+        "filled_gap_px": 59,
+        "edge_keyness_mean": -45.91,
+        "edge_keyness_max": 0.0,
+        "opaque_px": 57047,
+        "bbox_fill_ratio": 0.2534
+      }
+    },
+    {
+      "id": "staff_gi1",
+      "weapon": "staff",
+      "tier": "gi1",
+      "bg_hex": "#FF00FF",
+      "raw_path": "incoming/equip-gi/weapons-bow-staff/raw/staff_gi1_raw.png",
+      "png_path": "incoming/equip-gi/weapons-bow-staff/png/staff_gi1.png",
+      "raw_sha256": "ec0dd0837464934029a4a710a708cc5db546c40caad90c16e0634a403ec3088e",
+      "sha256": "8cc3f781e19760d42bfd5da48662fa6e298e48a672720dc6d5e6728803175e3b",
+      "size": [
+        756,
+        1344
+      ],
+      "bbox": [
+        303,
+        56,
+        452,
+        1287
+      ],
+      "bbox_size": [
+        150,
+        1232
+      ],
+      "grip": [
+        375.4,
+        671.5
+      ],
+      "origin_norm": [
+        0.4966,
+        0.4996
+      ],
+      "tip": [
+        379.5,
+        65.5
+      ],
+      "tip_norm": [
+        0.502,
+        0.0487
+      ],
+      "tip_b": [
+        377.9,
+        1277.7
+      ],
+      "tip_b_norm": [
+        0.4999,
+        0.9507
+      ],
+      "qa": {
+        "residual_chroma_px": 0,
+        "residual_keyness_max": 0.0,
+        "components": 1,
+        "component_sizes": [
+          69329
+        ],
+        "interior_holes": 0,
+        "interior_hole_px": 0,
+        "filled_gap_px": 0,
+        "edge_keyness_mean": -41.93,
+        "edge_keyness_max": 0.0,
+        "opaque_px": 75670,
+        "bbox_fill_ratio": 0.4095
+      }
+    },
+    {
+      "id": "staff_gi3",
+      "weapon": "staff",
+      "tier": "gi3",
+      "bg_hex": "#FF00FF",
+      "raw_path": "incoming/equip-gi/weapons-bow-staff/raw/staff_gi3_raw.png",
+      "png_path": "incoming/equip-gi/weapons-bow-staff/png/staff_gi3.png",
+      "raw_sha256": "da7b10dea170b22248154674ab8fe9a53eb44b72a59e095842c18b69b52eab5a",
+      "sha256": "6346238dd71fd9dbe5bb99ed20fbbcf7c1ff364dfdfc15352420b4472e1c1a63",
+      "size": [
+        336,
+        756
+      ],
+      "bbox": [
+        103,
+        32,
+        232,
+        729
+      ],
+      "bbox_size": [
+        130,
+        698
+      ],
+      "grip": [
+        167.1,
+        380.5
+      ],
+      "origin_norm": [
+        0.4974,
+        0.5033
+      ],
+      "tip": [
+        166.6,
+        37.6
+      ],
+      "tip_norm": [
+        0.4958,
+        0.0497
+      ],
+      "tip_b": [
+        167.5,
+        723.3
+      ],
+      "tip_b_norm": [
+        0.4984,
+        0.9567
+      ],
+      "qa": {
+        "residual_chroma_px": 0,
+        "residual_keyness_max": -5.0,
+        "components": 1,
+        "component_sizes": [
+          24141
+        ],
+        "interior_holes": 0,
+        "interior_hole_px": 0,
+        "filled_gap_px": 0,
+        "edge_keyness_mean": -53.88,
+        "edge_keyness_max": -5.0,
+        "opaque_px": 28569,
+        "bbox_fill_ratio": 0.3148
+      }
+    },
+    {
+      "id": "staff_gi5",
+      "weapon": "staff",
+      "tier": "gi5",
+      "bg_hex": "#00FF00",
+      "raw_path": "incoming/equip-gi/weapons-bow-staff/raw/staff_gi5_raw.png",
+      "png_path": "incoming/equip-gi/weapons-bow-staff/png/staff_gi5.png",
+      "raw_sha256": "503a8d3f8d2161c09b85502a730e7af48a4095c647b54a91cd46c38885424252",
+      "sha256": "07ce2b75b5020f060c44aed675d0636d1c1098674a5787dc4e59ac76a2a036fd",
+      "size": [
+        336,
+        756
+      ],
+      "bbox": [
+        94,
+        41,
+        241,
+        717
+      ],
+      "bbox_size": [
+        148,
+        677
+      ],
+      "grip": [
+        167.6,
+        379.0
+      ],
+      "origin_norm": [
+        0.4988,
+        0.5013
+      ],
+      "tip": [
+        167.5,
+        46.5
+      ],
+      "tip_norm": [
+        0.4985,
+        0.0615
+      ],
+      "tip_b": [
+        167.4,
+        711.2
+      ],
+      "tip_b_norm": [
+        0.4983,
+        0.9408
+      ],
+      "qa": {
+        "residual_chroma_px": 0,
+        "residual_keyness_max": 0.0,
+        "components": 1,
+        "component_sizes": [
+          27418
+        ],
+        "interior_holes": 0,
+        "interior_hole_px": 0,
+        "filled_gap_px": 0,
+        "edge_keyness_mean": -87.29,
+        "edge_keyness_max": 0.0,
+        "opaque_px": 32076,
+        "bbox_fill_ratio": 0.3201
+      }
+    },
+    {
+      "id": "staff_gi7",
+      "weapon": "staff",
+      "tier": "gi7",
+      "bg_hex": "#FF00FF",
+      "raw_path": "incoming/equip-gi/weapons-bow-staff/raw/staff_gi7_raw.png",
+      "png_path": "incoming/equip-gi/weapons-bow-staff/png/staff_gi7.png",
+      "raw_sha256": "627d0d74f50d0081889ab1df4a9ebc288e3d4f7daa1d3611d4c1517196910e4c",
+      "sha256": "2954ea4c1a4e3b8e9c95b01df970ae502b31d471efba0d35a435a65ab17a20f6",
+      "size": [
+        213,
+        1236
+      ],
+      "bbox": [
+        7,
+        15,
+        205,
+        1222
+      ],
+      "bbox_size": [
+        199,
+        1208
+      ],
+      "grip": [
+        105.8,
+        618.5
+      ],
+      "origin_norm": [
+        0.4968,
+        0.5004
+      ],
+      "tip": [
+        106.2,
+        25.3
+      ],
+      "tip_norm": [
+        0.4986,
+        0.0205
+      ],
+      "tip_b": [
+        106.3,
+        1212.3
+      ],
+      "tip_b_norm": [
+        0.4989,
+        0.9808
+      ],
+      "qa": {
+        "residual_chroma_px": 0,
+        "residual_keyness_max": 0.0,
+        "components": 1,
+        "component_sizes": [
+          63573
+        ],
+        "interior_holes": 0,
+        "interior_hole_px": 0,
+        "filled_gap_px": 0,
+        "edge_keyness_mean": -48.75,
+        "edge_keyness_max": 0.0,
+        "opaque_px": 72878,
+        "bbox_fill_ratio": 0.3032
+      }
+    }
+  ]
+}
