@@ -496,7 +496,7 @@ drawVfx: st.scratches 각 줄을 3패스 (외곽 글로우 3.4×·중간 1.6×·
   - `FLURRY`(단검) t=.16/.34/.56: 칼날이 **가슴 높이 수평 앞**·충격점 y ≈ −306/−313/−277(이전 −96…−188) · 큰 호가 어깨 위를 넘어 앞으로. `CROSS_DAGGER` t=.21/.27: 양 칼날이 가슴 앞 X자(충격점 (411,−255)·(306,−359)).
   - `FLURRY`·`CROSS_DAGGER` **양손 클로**: claw_keys 로 팔 전체 스윙(0.06·0.25·0.43 / 0.06·0.11 어깨 크게 열어 뒤위 windup → 어깨 위 앞 mid → 팔 쭉 뻗어 가슴 높이 rake), 손목 펄럭임 없음. VFX 는 검 리본 대신 발톱 3줄 곡선 할퀴기 자국 + 클로 끝 기준 불꽃. `SLASH_1H`+클로(강제 표시)도 3줄 자국으로 교체 확인. 비클로(단검·검·창 등) 리본 VFX 회귀 없음.
   - `SWEEP_SPEAR` t=.13/.20/.245/.28/.34/.51: windup 창이 어깨 턱으로 크게 넘어가고(궤적 폭 ≈190°, tip −840→+38), 대검 수준의 큰 호·긴 follow-through. B손은 모든 키에서 자루에 실제로 닿음(IK 거리 ≤124).
-  - 비주얼 검수 이미지(워크스페이스): `.work-fistlock/out/compare_before_after.png`, `compare_zoom_before_after.png`, `montage_v644_after.png`, `montage_v644_zoom.png`, `it4_flurry_dagger.png`, `it3_flurry_claw.png`, `it3_cross_claw.png`, `it3_sweep_spear.png`, `viewer_stage_grid.png`, `fistlock_report.json`.
+  - 비주얼 검수 이미지(워크스페이스): `.work-fistlock/out/compare_before_after.png`, `compare_zoom_before_after.png`, `montage_v644_after.png`, `montage_v644_zoom.png`, `it4_flurry_dagger.png`, `it5_cross_dagger.png`, `it5_flurry_claw.png`, `it5_cross_claw.png`, `it4_slash1h_claw.png`, `it3_sweep_spear.png`, `viewer_stage_grid.png`, `fistlock_report.json`.
 
 ---
 
