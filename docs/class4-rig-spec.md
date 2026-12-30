@@ -1,12 +1,14 @@
 # 4직업 확장 — 신규 무기 4종 샘플 & HERO_RIG 피팅 명세
 
 > 브랜치: `feat/class4-rig-samples` (base `main` = `ef9351f`, v1.0.19.1 — **`main` 무수정**)
-> 작성: 2026-12-30 (KST) · 대상 엔진: `HERO_RIG` **v6.4.4-class4** (v6.4.3-class4 + 2026-12-30 주먹↔무기 각도 1:1 고정 패치)
+> 작성: 2026-12-30 (KST) · 대상 엔진: `HERO_RIG` **v6.4.5-class4** (v6.4.4-class4 + 2026-12-30 비클로 블레이드 슬래시 궤적 깨끗한 초승달 원호 `)` 패치)
 > 이 문서는 v1.0.20 통합용 **정확한 SLOT 수치·앵커·레이어 순서·모션 매핑·포즈 수정값·`@kimhyeongi309` 생산 인계**를 담는다.
 
 > **v6.4.3-class4 (2026-12-30) 한 줄 요약** — ① 망토(`cape_back`·`cape_top_slim`·`drawCape`) **전면 폐기** ⇒ 신규 제작 160장 → **100장** ② 창(`spear`) **가로 슬림 `sx 0.42`** ③ **모든 손 180° 정방향 그립**(검지·엄지가 무기 끝을 향함, SHOOT 활 손은 보정값 유지·시위 손은 활 손과 같은 정면 그립) ④ **클로는 주먹 숨기고 손목 관절에 건틀릿 고정** ⑤ **어깨 앵커를 셔츠 어깨선 위로 상향** ⑥ `WALK_2H`·`DASH_1H`(방패돌격)·`DASH_2H`·`SLASH_1H`·`THRUST_1H`·`THRUST_2H`·`THRUST_SPEAR` 포즈 수정 ⑦ 2H 전용 모션에서 보조무기·마도서·방패 숨김 ⑧ 보조무기(보조단검·클로) 장착 시 보조손 가드 자세.
 
 > **v6.4.4-class4 (2026-12-30) 한 줄 요약** — ① **주먹↔무기 각도 1:1 고정**: 손 각도를 전완(`forearm.ang + 180`)이 아니라 **쥔 무기 축**(`F.sword.ang` / `F.swordB.ang`)에 종속시켰다(`fistAngles()`). 주무기·보조단검·양손 공유 자루 오프셋 **0°**(= v6.4.3 승인 정방향 그립과 동일한 각도), 활만 **−90°**(= `SLOT.bow.rot`). v6.4.3에서 `wristF`/`wristB` 가 무기를 돌릴 때 무기만 주먹 안에서 따로 돌던 버그(최대 175.3° 드리프트) 해소 ⇒ 검증 드리프트 **0.000°**. ② **`FLURRY`·`CROSS_DAGGER` 타격대 상향**: 아래(다리 부근)로 휘던 궤적을 어깨 위로 넘겨 **가슴/상체 앞 높이**에서 베도록 팔·손목 재설계(타이밍·프리즈·이징 유지). ③ **클로 전용 야수식 할퀴기 포즈**(`claw_keys`): 클로 장착 시 `FLURRY`·`CROSS_DAGGER` 는 어깨를 크게 열어 뒤위로 감았다가 팔 전체(어깨+팔꿈치)를 앞으로 쭉 뻗어 가슴 높이에서 할퀸다(손목 펄럭임 없음, `wristF/B = 0`). ④ **클로 전용 VFX**: 클로일 때 검 리본을 **발톱 3줄 나란한 날카로운 곡선 할퀴기 자국**으로 교체(`slash`·`flurry` kind). ⑤ **`SWEEP_SPEAR` 대형화**: `SLASH_2H` 급의 큰 뒤틀림 windup·큰 호·긴 follow-through로 확대. ⑥ 빈손(`WALK_2H`)·방패·마도서·클로·활 시위 손은 기존 규칙 유지, `DIE` 의 `wpn_drop` 은 전완 그립으로 블렌드 복귀.
+
+> **v6.4.5-class4 (2026-12-30) 한 줄 요약** — 비클로 블레이드(`SLASH_1H`·`SLASH_2H`·`SWEEP_SPEAR`·`FLURRY`·`CROSS_DAGGER`) 슬래시 VFX 를 칼끝·그립 원시 표본 폴리라인(팔꿈치 굽힘·런지·몸통 기울기로 물결 `~~` 치고 꺾이던 리본)에서 **충격 자세 가슴 중심(+앞쪽 오프셋) 고정 피벗의 수학적으로 깨끗한 초승달 원호 `)`** 로 교체(`arcInto()`): `startAngle→endAngle` 단조 스윕(실제 휘두름 방향·현재 `t` 진행도 일치), 반지름 `R` 일정, 두께 `0px(꼬리) → 최대(앞날 80%) → 0px(끝)`, 각도 분할 ≥32. 색·가산 4겹(글로우→청색→코어→흰 심선)·불꽃·플래시·셰이크는 그대로. **클로 3줄 할퀴기 자국(`clawScratchInto`)·찌르기(`thrust`) 리본은 무변**(pixel diff 0).
 
 ---
 
@@ -22,7 +24,7 @@
 | `incoming/class4-samples/class4_rig_fit_preview.png` | **v6.4.3-class4 반영** 4직업 착용 합성 프리뷰 1장 (1800×1874) |
 | `incoming/class4-samples/manifest.json` | 파일 해시·QA·피벗·SLOT 기계 판독용 |
 | `docs/class4-rig-spec.md` | 이 문서 |
-| (워크스페이스, 저장소 밖) `mini-apps/hero-rig-viewer/` | 전 모션 검수 뷰어 미니앱 `리깅 전 모션 검수 뷰어` (v6.4.4-class4, 망토 토글 제거, `손F/B 회전` 표시 — 손 각도는 실제 고정값) |
+| (워크스페이스, 저장소 밖) `mini-apps/hero-rig-viewer/` | 전 모션 검수 뷰어 미니앱 `리깅 전 모션 검수 뷰어` (v6.4.5-class4, 망토 토글 제거, `손F/B 회전` 표시 — 손 각도는 실제 고정값, 슬래시 궤적 초승달 원호 `)`) |
 
 **범위**: 샘플 **4장(gi0 1장씩)만**. 본생산은 **무기 4종 × 10등급 = 40장 + 도적·궁수·마법사 갑옷 30장 + 투구 30장 = 합 100장**을 `@kimhyeongi309` 담당 (12-30 망토 전면 폐기로 160장 → **100장** 축소).
 `index.html`·`ota/`·버전 번호는 이 브랜치에서 **수정하지 않았다** (main 불변, v1.0.20 통합 시 6절 패치 적용).
@@ -308,9 +310,9 @@ function applyEquipPose(anim, pose) {
 
 ---
 
-## 6. `index.html` 반영용 패치 포인트 (v1.0.20 통합용 · v6.4.4 기준)
+## 6. `index.html` 반영용 패치 포인트 (v1.0.20 통합용 · v6.4.5 기준)
 
-`<script id="hero-rig-engine">` 안에서 바뀌는 곳이다. (검수 뷰어·프리뷰는 이 패치를 적용한 엔진 사본 `v6.4.4-class4` 로 렌더했다.)
+`<script id="hero-rig-engine">` 안에서 바뀌는 곳이다. (검수 뷰어·프리뷰는 이 패치를 적용한 엔진 사본 `v6.4.5-class4` 로 렌더했다.)
 
 ### 6.1 엔진 코드
 
@@ -396,7 +398,29 @@ const CLAW_SCRATCH_OFF = 17;   // 발톱 3개 좌우 간격(클로 로컬 x, rig
 //   reveal = (min(ta,t1)−t0)/(t1−t0) 진행 노출, fade = ribbonLife 후 감소
 drawVfx: st.scratches 각 줄을 3패스 (외곽 글로우 3.4×·중간 1.6×·심 0.62×), 두께 ∝ sin(πu)^0.65 (양끝이 뾰족한 날카로운 자국)
 ```
-⇒ 다른 무기(단검·검·대검·창·지팡이·활)의 리본 VFX 는 완전히 그대로다.
+⇒ 비클로 무기(단검·검·대검·창·지팡이·활)의 슬래시 궤적은 v6.4.5의 초승달 원호 `arcInto` 로 교체된다 — 아래 (14).
+
+**(14) v6.4.5 — 비클로 블레이드 슬래시 VFX: 깨끗한 초승달 원호 `)`** — `arcInto()` 추가, `drawVfx` 에 `st.arcs` 렌더 블록 추가, 엔진 라벨 `version: '6.4.5-class4'`(뷰어 헤더 부제도 동일). `vfxState` 의 `out` 에 `arcs: []` 추가.
+- **적용 범위**: `kind === 'slash'` 의 비클로 분기(`SLASH_1H`, `SLASH_2H`, `SWEEP_SPEAR`) 와 `kind === 'flurry'` 의 비클로 분기(`FLURRY`, `CROSS_DAGGER`) → `ribbonInto(...)` 대신 `arcInto(out, anim, t0, t1, ta, life, side, tipL, ribbonW)`. **클로(`clawF`/`clawB`)는 기존 `clawScratchInto` 3줄 할퀴기 자국 그대로**, **`kind === 'thrust'`(`THRUST_1H/2H/THRUST_SPEAR`)는 기존 `ribbonInto` 그대로**. `ribbonInto` 함수는 삭제하지 않는다.
+- **왜 물결(`~~`)이 났나**: 기존 리본은 `swing0..swing1` 의 매 `t` 마다 실제 칼끝(`grip + rot(tipL, sword.ang)`)·그립을 월드 좌표로 표본해 폴리라인을 만들었다 → 팔꿈치 굽힘·`rootX/Y` 런지·몸통 기울기·손목 회전이 곡선에 그대로 반영돼 안/바깥 경계가 물결치고 꺾이고 부풀었다(SWEEP_SPEAR 의 `^` 첨점, FLURRY B 의 S자 꼬임, CROSS_DAGGER 의 물결).
+- **`arcInto` 계산 (정확값)**:
+  - 상수: `ARC_OFF_X = 15`(피벗 앞쪽 오프셋), `ARC_OFF_Y = 30`(양 어깨 중점 → 흉곽 중심), `ARC_MIN_STEPS = 32`, `ARC_PEAK_V = 0.80`.
+  - **고정 피벗 C** = 충격 자세(`vf.flashT` 가 있으면 그 시각, 없으면 `swing1` — flurry 는 `swing1`)의 `Fi.shF`/`Fi.shB` 중점 + `(15, 30)` ⇒ `cx = (shF.x + shB.x)/2 + 15`, `cy = (shF.y + shB.y)/2 + 30`.
+  - **스윕 창 표본**: `t0..t1` 을 `M = 32` 등분, 각 시각의 `swordFrame(anim, tv)` → `tip = grip + rot(tipL, sword.ang)` (side `'B'` 는 `gripB / swordB.ang`, `tipL` 은 `offTip`) → 피벗 기준 각도 `deg(atan2(tip.y - cy, tip.x - cx))` 를 언랩하고 `r = |tip - C|` 기록.
+  - **단조 스윕**: `net = angs[M] - angs[0]`, `dir = sign(net)`. `i0` = 스윕 반대 방향의 첫 극점(`dir > 0` 이면 최소각, `dir < 0` 이면 최대각) ⇒ windup·되감기 구간을 제거한 **실제 휘두름 시작** `tStart = ts[i0]`, `a0 = angs[i0]`, `a1 = angs[M]`, `sweep = a1 - a0`. `|sweep| < 8°` 면 미표시. (검증 스윕 폭: `SLASH_1H` +134° · `SLASH_2H` +207~215° · `SWEEP_SPEAR` +177~187° · `FLURRY` F1 +134° / B +103° / F3 +78°(t≈0.466 되감기 극점부터) · `CROSS_DAGGER` F +40~45° / B +115~122°.)
+  - **현재 `t` 진행도**: `ta ≥ t1` 이면 `u = 1`; `ta ≤ tStart` 면 미표시; 그 사이는 표본 시각 `ts[i]` 구간을 선형 보간한 언랩 각도로 `u = clamp((ang - a0)/sweep, 0.02, 1)` ⇒ `i0` 이후 각도가 시간에 대해 단조라 프리즈(`freeze`)·되감기까지 자동 반영되고 진행도에 물결이 없다. (>180° 스윕에서도 안전하도록 재래핑하지 않고 언랩 표본을 보간한다.)
+  - **반지름**: `R = r[M]` (스윕 종점 = 충격 순간 칼끝 반지름) — 무기(검·대검·창·단검)와 무관하게 상수 반지름.
+  - **초승달 두께 프로파일** `crescentProfile(v)` (`v`: 0=꼬리 → 1=앞날 끝): `v < 0.80` 이면 `sin(π/2 · v/0.80)^1.25` (0→1), `v ≥ 0.80` 이면 `cos(π/2 · (v-0.80)/0.20)^0.85` (1→0). 최대 두께 `T = min(120, max(24, 0.14·R)) · ribbonW` (world px) ⇒ 꼬리 0px, 앞날 80% 지점 최대, 끝점 0px 로 닫힌다.
+  - **각도 분할**: `n = max(32, ceil(|sweep|/4.5))` (≥32, 4.5° 이하 간격) — 순수 원호 `ang = a0 + sweep·u·v` 위의 점만 찍으므로 꺾임·물결이 원리적으로 없다.
+  - **그리기 (`drawVfx`)**: 호 위의 점 `(cx + cos(ang)·(R + w·go), cy + sin(ang)·(R - w·gi))` 를 화면 좌표(`C0X + S·x`)로 계산, 가산 합성 4겹(기존 리본과 같은 색·알파·강도):
+    | 겹 | 안쪽 `R - w·gi` | 바깥 `R + w·go` | 색 | 알파 |
+    |---|---|---|---|---|
+    | 바깥 글로우 | `gi = 2.00` | `go = 0.55` | `[34,92,235]` | `0.13 · it` |
+    | 청색 몸통 | `gi = 1.45` | `go = 0.28` | `[72,165,255]` | `0.22 · it` |
+    | 코어 | `gi = 1.00` | `go = 0.02` | `mixc([120,210,255],[255,240,190], v³)` | `0.62 · it^1.25` |
+    | 흰 심선 | `gi = 0.30` | `go = -0.04` | `[255,252,240]` | `0.72 · it^1.8` |
+    (`w = crescentProfile(v)·T`, `it = (0.35 + 0.65·v)·fade`; `fade = age ≤ 0.02 ? 1 : max(0, 1 - (age-0.02)/(ribbonLife+0.06))`, `age = ta - swing1` — 기존과 동일한 잔상 수명.)
+  - **유지 항목**: `sparksInto`(불꽃)·`flash`/`flashes`·`shake`·`impact` 계산과 `clawScratchInto`·`ribbonInto`(thrust) 는 손대지 않았다.
 
 ### 6.2 애니메이션(포즈) 데이터 수정값 (DATA.anims)
 
@@ -497,6 +521,14 @@ drawVfx: st.scratches 각 줄을 3패스 (외곽 글로우 3.4×·중간 1.6×·
   - `FLURRY`·`CROSS_DAGGER` **양손 클로**: claw_keys 로 팔 전체 스윙(0.06·0.25·0.43 / 0.06·0.11 어깨 크게 열어 뒤위 windup → 어깨 위 앞 mid → 팔 쭉 뻗어 가슴 높이 rake), 손목 펄럭임 없음. VFX 는 검 리본 대신 발톱 3줄 곡선 할퀴기 자국 + 클로 끝 기준 불꽃. `SLASH_1H`+클로(강제 표시)도 3줄 자국으로 교체 확인. 비클로(단검·검·창 등) 리본 VFX 회귀 없음.
   - `SWEEP_SPEAR` t=.13/.20/.245/.28/.34/.51: windup 창이 어깨 턱으로 크게 넘어가고(궤적 폭 ≈190°, tip −840→+38), 대검 수준의 큰 호·긴 follow-through. B손은 모든 키에서 자루에 실제로 닿음(IK 거리 ≤124).
   - 비주얼 검수 이미지(워크스페이스): `.work-fistlock/out/compare_before_after.png`, `compare_zoom_before_after.png`, `montage_v644_after.png`, `montage_v644_zoom.png`, `it4_flurry_dagger.png`, `it5_cross_dagger.png`, `it5_flurry_claw.png`, `it5_cross_claw.png`, `it4_slash1h_claw.png`, `it3_sweep_spear.png`, `viewer_stage_grid.png`, `fistlock_report.json`.
+
+### 7.4 v6.4.5-class4 검수(슬래시 궤적 깨끗한 초승달 원호 `)` — 비클로 블레이드)
+- **전 17개 애니 × 10개 로드아웃 = 170쌍 스윕**(headless Chromium, 미니앱 뷰어 390×844): UI 클릭 170회 `#errMsg` 0 · API `drawAt` 850회(VFX 포함) 예외 0 · 비유한 각도/좌표 0 · 콘솔/페이지 오류 0 · 4xx 에셋 0 · 390×844·360×800 가로넘침 0 · 버튼 최소 44px(41개 전부) 충족 · 엔진 라벨/뷰어 부제 `v6.4.5-class4`.
+- **뷰어 스테이지 내부 확인샷 13장**(`.work-arc/out/viewer/*.png`, 시트 `.work-arc/out/viewer_sheet.png`): `SLASH_1H` 한손검 t=.175/.24 · `SLASH_2H` 대검 t=.19/.24(zoom 0.7×) · `SWEEP_SPEAR` 창 t=.245/.28(zoom 0.7×) · `FLURRY` 단검+보조단검 t=.13/.16/.34 · `CROSS_DAGGER` 단검+보조단검 t=.19/.21 · `CROSS_DAGGER` 클로 t=.17/.21 → 비클로 전부 **분할면·꺾임·물결 없는 매끄러운 초승달 `)`**(꼬리 0px → 앞날 80% 최대 두께 → 끝 뾰족, 일정 반지름), 충격 불꽃·플래시가 앞날 끝에 정합.
+- **하네스 몽타주(전 호 비절단)**: `.work-arc/out/after_slash1h.png`(t=.105/.14/.175/.21/.24/.28) · `after_slash2h.png`(t=.15/.17/.19/.21/.24/.28) · `after_sweep.png`(t=.14/.19/.245/.28/.32/.38) · `after_flurry.png` · `after_flurry_dense.png`(14프레임) · `after_cross.png`(비클로 4 + 클로 3) · `after_slash1h_seq.png` · `after_cross_seq.png`(프레임별 진행) · `after_matrix1.png`(5모션 × 8로드아웃 18컷) · `zoom_slash1h_crop.png`/`crop2.png`(확대 — 분할면·이음매 없음) · `after_dirflip.png`(좌우 반전 정상 미러).
+- **비포/애프터**: `before_slash1h.png`, `before_slash2h.png`, `before_sweep.png`(상단 `^` 첨점·우측 부풀음), `before_flurry.png`(S자 꼬임), `before_cross.png`(물결·겹침) → 애프터에서 전부 소멸.
+- **클로·찌르기 무변 픽셀 diff 0**: `CROSS_DAGGER` 클로 t=.17/.21/.24 · `FLURRY` 클로 t=.16/.34 · `SLASH_1H` 클로 t=.24 · `THRUST_SPEAR` t=.30 · `THRUST_1H` t=.25 를 v6.4.4↔v6.4.5 로 같은 조건 렌더해 비교 — 변경 픽셀 **0**(bbox null, max 0).
+- 보고서: `.work-arc/out/verify_arc_report.json`, `.work-arc/out/viewer_shots.json`.
 
 ---
 
