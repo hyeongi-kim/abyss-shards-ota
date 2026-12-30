@@ -1,10 +1,12 @@
 # 4직업 확장 — 신규 무기 4종 샘플 & HERO_RIG 피팅 명세
 
 > 브랜치: `feat/class4-rig-samples` (base `main` = `ef9351f`, v1.0.19.1 — **`main` 무수정**)
-> 작성: 2026-12-30 (KST) · 대상 엔진: `HERO_RIG` **v6.4.3-class4** (v6.4.2-class4 + 2026-12-30 리깅·시각 피드백 일괄 반영)
+> 작성: 2026-12-30 (KST) · 대상 엔진: `HERO_RIG` **v6.4.4-class4** (v6.4.3-class4 + 2026-12-30 주먹↔무기 각도 1:1 고정 패치)
 > 이 문서는 v1.0.20 통합용 **정확한 SLOT 수치·앵커·레이어 순서·모션 매핑·포즈 수정값·`@kimhyeongi309` 생산 인계**를 담는다.
 
 > **v6.4.3-class4 (2026-12-30) 한 줄 요약** — ① 망토(`cape_back`·`cape_top_slim`·`drawCape`) **전면 폐기** ⇒ 신규 제작 160장 → **100장** ② 창(`spear`) **가로 슬림 `sx 0.42`** ③ **모든 손 180° 정방향 그립**(검지·엄지가 무기 끝을 향함, SHOOT 활 손은 보정값 유지·시위 손은 활 손과 같은 정면 그립) ④ **클로는 주먹 숨기고 손목 관절에 건틀릿 고정** ⑤ **어깨 앵커를 셔츠 어깨선 위로 상향** ⑥ `WALK_2H`·`DASH_1H`(방패돌격)·`DASH_2H`·`SLASH_1H`·`THRUST_1H`·`THRUST_2H`·`THRUST_SPEAR` 포즈 수정 ⑦ 2H 전용 모션에서 보조무기·마도서·방패 숨김 ⑧ 보조무기(보조단검·클로) 장착 시 보조손 가드 자세.
+
+> **v6.4.4-class4 (2026-12-30) 한 줄 요약** — ① **주먹↔무기 각도 1:1 고정**: 손 각도를 전완(`forearm.ang + 180`)이 아니라 **쥔 무기 축**(`F.sword.ang` / `F.swordB.ang`)에 종속시켰다(`fistAngles()`). 주무기·보조단검·양손 공유 자루 오프셋 **0°**(= v6.4.3 승인 정방향 그립과 동일한 각도), 활만 **−90°**(= `SLOT.bow.rot`). v6.4.3에서 `wristF`/`wristB` 가 무기를 돌릴 때 무기만 주먹 안에서 따로 돌던 버그(최대 175.3° 드리프트) 해소 ⇒ 검증 드리프트 **0.000°**. ② **`FLURRY`·`CROSS_DAGGER` 타격대 상향**: 아래(다리 부근)로 휘던 궤적을 어깨 위로 넘겨 **가슴/상체 앞 높이**에서 베도록 팔·손목 재설계(타이밍·프리즈·이징 유지). ③ **클로 전용 야수식 할퀴기 포즈**(`claw_keys`): 클로 장착 시 `FLURRY`·`CROSS_DAGGER` 는 어깨를 크게 열어 뒤위로 감았다가 팔 전체(어깨+팔꿈치)를 앞으로 쭉 뻗어 가슴 높이에서 할퀸다(손목 펄럭임 없음, `wristF/B = 0`). ④ **클로 전용 VFX**: 클로일 때 검 리본을 **발톱 3줄 나란한 날카로운 곡선 할퀴기 자국**으로 교체(`slash`·`flurry` kind). ⑤ **`SWEEP_SPEAR` 대형화**: `SLASH_2H` 급의 큰 뒤틀림 windup·큰 호·긴 follow-through로 확대. ⑥ 빈손(`WALK_2H`)·방패·마도서·클로·활 시위 손은 기존 규칙 유지, `DIE` 의 `wpn_drop` 은 전완 그립으로 블렌드 복귀.
 
 ---
 
@@ -20,7 +22,7 @@
 | `incoming/class4-samples/class4_rig_fit_preview.png` | **v6.4.3-class4 반영** 4직업 착용 합성 프리뷰 1장 (1800×1874) |
 | `incoming/class4-samples/manifest.json` | 파일 해시·QA·피벗·SLOT 기계 판독용 |
 | `docs/class4-rig-spec.md` | 이 문서 |
-| (워크스페이스, 저장소 밖) `mini-apps/hero-rig-viewer/` | 전 모션 검수 뷰어 미니앱 `리깅 전 모션 검수 뷰어` (v6.4.3-class4, 망토 토글 제거, `손F/B 회전` 표시) |
+| (워크스페이스, 저장소 밖) `mini-apps/hero-rig-viewer/` | 전 모션 검수 뷰어 미니앱 `리깅 전 모션 검수 뷰어` (v6.4.4-class4, 망토 토글 제거, `손F/B 회전` 표시 — 손 각도는 실제 고정값) |
 
 **범위**: 샘플 **4장(gi0 1장씩)만**. 본생산은 **무기 4종 × 10등급 = 40장 + 도적·궁수·마법사 갑옷 30장 + 투구 30장 = 합 100장**을 `@kimhyeongi309` 담당 (12-30 망토 전면 폐기로 160장 → **100장** 축소).
 `index.html`·`ota/`·버전 번호는 이 브랜치에서 **수정하지 않았다** (main 불변, v1.0.20 통합 시 6절 패치 적용).
@@ -124,7 +126,7 @@ spear:         { eq: 'spear',    H: 817, fx: 0.50000, fy: 0.52898, rot:   0, gi:
 
 ---
 
-## 4. 앵커 본 · 드로우 레이어 순서 · 손 그립 규칙 (v6.4.3-class4)
+## 4. 앵커 본 · 드로우 레이어 순서 · 손 그립 규칙 (v6.4.4-class4)
 
 ### 4.1 어깨 앵커 (전 모션 공통 상향, 12-30 피드백 `"어깨라인은 왜 탈골된 거 마냥"` · `"아래로 축 처져 있고"`)
 `RIG.torso` (torso.png 183×230, origin `[91.5, 213.4]`) 의 어깨 앵커를 **아래로 축 처진 위치 → 셔츠 어깨선 안쪽·위**로 올려 붙인다:
@@ -136,24 +138,47 @@ spear:         { eq: 'spear',    H: 817, fx: 0.50000, fy: 0.52898, rot:   0, gi:
 
 ⇒ 위로 `B −16.5px / F −11.9px`, 안쪽으로 `B +6.1px / F −4.5px`. 모든 모션의 `upper_arm` 원점(어깨 관절)이 이 값을 쓰므로 17모션 전부에 일괄 적용된다. (`fk()` 의 `shB`/`shF` · `upper_arm`·`forearm`·`hand`·무기·방패·클로 체인이 함께 이동한다.)
 
-### 4.2 손 그립 180° 정방향 규칙 (전 무기·전 모션, 12-30 피드백 `"무기 쥔 손 역수 수정"` · `"다른 무기들도 지금 전부 다 방향을 180도 돌려야 할 것 같은데"` · `"활은 활시위 당기는 손도 활처럼 앞을 바라보게 그립을 수정"`)
+### 4.2 손 그립 180° 정방향 규칙 + 주먹↔무기 각도 1:1 고정 (전 무기·전 모션, 12-30 피드백 `"무기 쥔 손 역수 수정"` · `"다른 무기들도 지금 전부 다 방향을 180도 돌려야 할 것 같은데"` · `"활은 활시위 당기는 손도 활처럼 앞을 바라보게 그립을 수정"`)
 - 손 스프라이트(`hand_palm`·`hand_fingers`·`hand_palm_b`·`hand_fingers_b`)는 **손가락 4개가 세로로 쌓이고 엄지·검지가 위(−y)** 인 주먹이다.
 - 기존 렌더는 손을 전완 각도 `aFF/aFB` 그대로 그려서 **엄지·검지(위)가 팔꿈치 쪽, 새끼(아래)가 무기 끝 쪽** → 검·단검·창·대검이 **새끼 쪽에서 나오는 역수 그립**으로 보였다.
-- **규칙(v6.4.3)**: 모든 손 파트를 **그립 앵커(손목점 `F.gripF`/`F.gripB`) 중심으로 180° 돌려** 그린다. `drawCharacter` 의 `PH`:
+- **규칙(v6.4.3)**: 모든 손 파트를 **그립 앵커(손목점 `F.gripF`/`F.gripB`) 중심으로 180° 돌려** 그린다(`HAND_FLIP = 180`). ⇒ 검지·엄지 쪽이 **무기 끝/손끝 방향**을 향하고, 빈손은 주먹이 아래로 향한다(`WALK_2H` 빈손 `"주먹이 아래를 향하게"`).
+- **규칙(v6.4.4 — 주먹↔무기 각도 1:1 고정)**: v6.4.3 까지는 손 각도가 전완(`F.forearm_F.ang + 180` / `F.forearm_B.ang + 180`)에 고정돼 있어, `wristF`/`wristB` 가 무기를 돌리는 모든 모션(`SLASH_1H`·`SLASH_2H`·`THRUST_*`·`SWEEP_SPEAR`·`FLURRY`·`CROSS_DAGGER`·`CAST`·`IDLE`·`WALK_*`·`DASH_*`·`HIT`·`DIE`)에서 **무기만 주먹 안에서 따로 돌았다**(최대 드리프트 175.3°). 이제 손 각도는 **쥔 무기 축**을 따라간다 — `fistAngles(pose, F, equip)` 하나를 `drawCharacter`·`poseInfo` 가 공용한다:
   ```js
   const HAND_FLIP = 180;
-  const PH = (name, side) => {                     // side = 'F' | 'B'
-    const d = (side === 'F' ? (pose.handF_rot || 0) : (pose.handB_rot || 0));
-    const m = RIG[name]; if (!m) return;
-    const gr = m.grip;                             // hand_palm [27.98,37.9] ... hand_fingers_b [19.33,23.39]
-    if (side === 'F') drawRigRaw(imgsByName(m.file), gr, F.gripF, F.forearm_F.ang + d + HAND_FLIP);
-    else               drawRigRaw(imgsByName(m.file), gr, F.gripB, F.forearm_B.ang + d + HAND_FLIP);
-  };
+  const SWORD_HAND_OFFSET = 0;    // F손 ↔ 주무기(F.sword.ang)
+  const OFF_HAND_OFFSET   = 0;    // B손 ↔ 보조무기(F.swordB.ang) · 양손 공유 자루(F.sword.ang)
+  const BOW_HAND_OFFSET   = -90;  // F손 ↔ 활 그림 축(SLOT.bow.rot = -90)
+
+  function fistAngles(pose, F, equip) {
+    const HF = pose.handF_rot || 0, HB = pose.handB_rot || 0;
+    const wp = equip.weapon, off = equip.off;
+    const twoHand = !!equip.two_hand;
+    const weaponBack = (!!equip.weapon_back || (pose.wpn_back || 0) > 0.5);
+    const drop = min(max(pose.wpn_drop || 0, 0), 1);            // DIE 무기 놓침 진행도
+    const fArm = F.forearm_F.ang + HF + HAND_FLIP;
+    const bArm = F.forearm_B.ang + HB + HAND_FLIP;
+    // F손: 주무기(검·대검·창·지팡이·완드·단검) / 활. 클로는 주먹 없음. 등에 멘 무기(WALK_2H)는 빈손 → 전완 그립.
+    const fHasWeapon = !!wp && wp !== 'claw' && !(weaponBack && !twoHand);
+    const fLocked = F.sword.ang + (wp === 'bow' ? BOW_HAND_OFFSET : SWORD_HAND_OFFSET);
+    const handF = fHasWeapon ? fLocked + (fArm - fLocked) * drop : fArm;
+    // B손: 양손 그립(two_hand 모션 또는 bik>0.5 로 자루에 IK 한 DASH_2H) → 주무기 축.
+    //      보조무기(dagger_o) → 보조무기 축. 방패·마도서·빈손·활 시위 손은 전완 그립(handB_rot 포함).
+    let handB = bArm;
+    const bOnMain = !!wp && wp !== 'claw' && RIG[wp] && (twoHand || (pose.bik || 0) > 0.5) && !(weaponBack && !twoHand);
+    if (bOnMain) handB = F.sword.ang + OFF_HAND_OFFSET;
+    else if (off && off !== 'grimoire' && RIG[off] && off !== 'claw' && off !== 'claw_off') handB = F.swordB.ang + OFF_HAND_OFFSET;
+    return { handF: handF, handB: handB };
+  }
+  // drawCharacter: const FA = fistAngles(pose, F, equip);
+  //   PH(name,'F') → drawRigRaw(imgsByName(m.file), gr, F.gripF, FA.handF)
+  //   PH(name,'B') → drawRigRaw(imgsByName(m.file), gr, F.gripB, FA.handB)
   ```
-  ⇒ 검지·엄지 쪽이 **무기 끝/손끝 방향**을 향하고, 빈손은 주먹이 아래로 향한다(`WALK_2H` 빈손 `"주먹이 아래를 향하게"`).
+  - **오프셋 근거**: 손 스프라이트는 손가락 4개가 세로로 쌓이고 위(−y)가 검지·엄지인 정방향 그립이다. 무기 자산의 축(+y 자루 ~ −y 끝)과 손 축이 같아 **오프셋 0°** — `wristF=0` 프레임의 v6.4.3 승인 각도(`forearm.ang + 180` ≡ `F.sword.ang`)와 **정확히 같은 각도**라 승인된 손 방향이 그대로 보존된다. 활만 `SLOT.bow.rot = −90°` 로 그려지므로 주먹도 **−90°**(v6.4.3 SHOOT 손 각도와 동일).
+  - **비고정 유지(의도)**: `WALK_2H`(무기를 등에 멤, `weaponBack && !twoHand` 빈손) · 방패 · 마도서(`grimoire` 는 `F.shield.ang`) · 활 시위 당기는 손(B, `handB_rot` 이 활 축 −90° 에 고정) · 클로(주먹 생략) · `DIE` 의 `wpn_drop`(drop 진행도만큼 전완 그립으로 블렌드 복귀 — 무기가 손을 떠나면 주먹이 무기를 따라 돌지 않음).
+  - **검증(v6.4.4)**: 10모션 × 10로드아웃 × 61샘플에서 `ang.handF − ang.weapon`(무기 0° / 활 −90°), `ang.handB − ang.weapon`(양손·DASH_2H), `ang.handB − ang.off`(보조단검) 모두 **최대 드리프트 0.000°** (v6.4.3: 175.3° / 보조단검 167.3° / 양손 B 124.1°).
 - **SHOOT 예외(활)** — `handF_rot`/`handB_rot` 는 그립 중심 추가 회전(deg)이다.
-  - 활 든 손(F): 기존 `handF_rot = 90 − wristF` 가 세로 활 그립(주먹 세움)을 만들었으므로, 180° 보정을 상쇄하도록 **모든 키의 `handF_rot` 에서 −180** 을 뺀 값으로 교체(예: `153.4→-26.59`, `113.4→-66.56`). 결과 회전은 기존과 동일.
-  - 시위 당기는 손(B): **`handB_rot` 를 키별로 추가**해 활 손과 같은 정면 그립이 되게 한다. `handB_rot = (aSword − 90) − aFB − 180` (키 값: `-63.00, -51.15, -43.26, -88.99, -88.99, -88.96, -91.17, -64.00, -63.00` — t=0.00 … 0.92 순).
+  - 활 든 손(F): v6.4.4 `fistAngles` 가 `F.sword.ang + BOW_HAND_OFFSET(−90°)` = 활 그림 축으로 고정한다. SHOOT 키의 `handF_rot`(`−26.59 … −66.56`)는 `90 − wristF − 180` 이라 이 값과 정확히 같은 각도를 주며, 데이터는 그대로 둔다.
+  - 시위 당기는 손(B): **`handB_rot` 를 키별로 추가**해 활 손과 같은 정면 그립이 되게 한다. `handB_rot = (aSword − 90) − aFB − 180` (키 값: `-63.00, -51.15, -43.26, -88.99, -88.99, -88.96, -91.17, -64.00, -63.00` — t=0.00 … 0.92 순) → `aFB + handB_rot + 180 = F.sword.ang − 90` 항상 일정.
   - 다른 모션은 `handF_rot`/`handB_rot` 없음(0).
 
 ### 4.3 클로(claw) — 주먹 숨김 · 손목 관절 고정 건틀릿 (12-30 피드백 `"클로는 무기처럼 쥐는 게 아니라 손에 고정하는 장갑 같은 건데 … 주먹 없애고 손관절에 고정시켜야지"`)
@@ -283,9 +308,9 @@ function applyEquipPose(anim, pose) {
 
 ---
 
-## 6. `index.html` 반영용 패치 포인트 (v1.0.20 통합용 · v6.4.3 기준)
+## 6. `index.html` 반영용 패치 포인트 (v1.0.20 통합용 · v6.4.4 기준)
 
-`<script id="hero-rig-engine">` 안에서 바뀌는 곳이다. (검수 뷰어·프리뷰는 이 패치를 적용한 엔진 사본 `v6.4.3-class4` 로 렌더했다.)
+`<script id="hero-rig-engine">` 안에서 바뀌는 곳이다. (검수 뷰어·프리뷰는 이 패치를 적용한 엔진 사본 `v6.4.4-class4` 로 렌더했다.)
 
 ### 6.1 엔진 코드
 
@@ -342,7 +367,36 @@ if (!twoHand) {
 
 **(9) `applyEquipPose(anim, pose)`** — 5.4절 함수 추가 + `evalAnim` 의 keys 분기에서 `evalKeys` 직후 호출. `swordFrame()` 의 `anim.cape` 블록 삭제.
 
-**(10) `poseInfo` (검수용)** — `ang.handF/handB`(= forearm.ang + hand?F/B_rot + 180), `pt.shF/shB/elbF/elbB` 추가. 클로면 `ang.weapon/off` 는 `forearm_F/B.ang + 180`.
+**(10) `poseInfo` (검수용)** — `ang.handF/handB` 는 v6.4.4부터 **실제로 그려지는 고정 각도**(`fistAngles(rp.pose, F, eq).handF/handB`)를 그대로 보고한다(이전: forearm.ang + hand?F/B_rot + 180). 표시용 `ang.weapon/off/handF/handB` 는 `0..360°` 로 정규화(`wrap360`, 예: CROSS_DAGGER B `431.9°→71.9°`). `pt.shF/shB/elbF/elbB` 추가. 클로면 `ang.weapon/off` 는 `forearm_F/B.ang + 180`.
+
+**(11) v6.4.4 — `fistAngles()` 주먹↔무기 각도 1:1 고정** — 4.2절 코드 그대로. `drawCharacter` 의 `PH` 는 `const FA = fistAngles(pose, F, equip);` 를 써서 `drawRigRaw(..., F.gripF, FA.handF)` / `(..., F.gripB, FA.handB)`. 상수 `SWORD_HAND_OFFSET = 0`, `OFF_HAND_OFFSET = 0`, `BOW_HAND_OFFSET = -90` (=`SLOT.bow.rot`).
+
+**(12) v6.4.4 — `claw_keys` 분기(클로 전용 포즈)** — `evalKeys` 를 배열 인자형으로 리팩터하고, `evalAnim`·`swordFrame` 이 공통으로 쓰는 `poseAtTa` 를 둔다:
+```js
+function evalKeys(anim, ta) { return evalKeysArr(anim.keys, ta); }
+function evalKeysArr(keys, ta) { /* 기존 evalKeys 본문 그대로: keys[0][0] … */ }
+function isClawEquip() { return !state.unarmed && (state.weapon === 'claw' || state.off === 'claw_off' || state.off === 'claw'); }
+function poseAtTa(anim, ta) {
+  if (anim.claw_keys && isClawEquip()) return evalKeysArr(anim.claw_keys, ta);
+  return evalKeys(anim, ta);
+}
+// evalAnim(keys 분기): const pose = poseAtTa(anim, ta); applyEquipPose(anim, pose);
+// swordFrame(anim, ta): return fk(poseAtTa(anim, ta));   ← 클로 VFX 샘플도 claw_keys 를 따라간다
+```
+⇒ `FLURRY`·`CROSS_DAGGER` 에 `claw_keys` (같은 타임키·같은 프리즈·같은 이징, 몸통/다리 키는 `keys` 와 동일, 팔·손목만 클로 전용)를 추가한다. 클로가 아니면 기존 `keys` 그대로(다른 무기·공격 모션 무변).
+
+**(13) v6.4.4 — 클로 VFX: 3줄 할퀴기 자국** — `vfxState` 의 `out` 에 `scratches: []` 추가, `kind === 'slash'` 와 `kind === 'flurry'` 에서 클로 쪽 손(`clawF = weapon==='claw'`, `clawB = off==='claw_off'||off==='claw'`)이면 리본(`ribbonInto`) 대신 `clawScratchInto(out, anim, t0, t1, N, ta, life, side, ribbonW)` 로 3줄 자국을 만들고, 충격점(flash/sparks)도 검 길이(`SWORD_TIP.claw` 580)가 아니라 **클로 실제 길이 `CLAW_LEN = 186` + 전완 직결 축(`forearm.ang+180`)** 으로 계산한다(flurry: `grip + 0.80·tip`, slash: `0.86·tip`).
+```js
+const CLAW_LEN = 186;          // 손목 피벗 → 발톱 끝 (SLOT.claw H 290 × fy 0.6439)
+const CLAW_SCRATCH_OFF = 17;   // 발톱 3개 좌우 간격(클로 로컬 x, rig px)
+// clawScratchInto: 발톱 끝 궤적의 시·종점 A(t0)·B(t1)·중간 Mp (forearm_F/B.ang+180 축, 길이 CLAW_LEN)
+//   u = normalize(B−A), 길이 Ls = clamp(0.72·|B−A|, 150, 250), E = B + 6u, S = E − Ls·u
+//   곡률: 중점의 현 이탈 dev 로 볼록 방향 결정, control C = mid(S,E) + perp·(±Ls·0.14 + 0.30·dev)
+//   3줄: 수직 오프셋 [−17, 0, +17], 길이비 [0.86, 1.0, 0.86] 의 2차 베지어(16분점)
+//   reveal = (min(ta,t1)−t0)/(t1−t0) 진행 노출, fade = ribbonLife 후 감소
+drawVfx: st.scratches 각 줄을 3패스 (외곽 글로우 3.4×·중간 1.6×·심 0.62×), 두께 ∝ sin(πu)^0.65 (양끝이 뾰족한 날카로운 자국)
+```
+⇒ 다른 무기(단검·검·대검·창·지팡이·활)의 리본 VFX 는 완전히 그대로다.
 
 ### 6.2 애니메이션(포즈) 데이터 수정값 (DATA.anims)
 
@@ -357,6 +411,43 @@ if (!twoHand) {
 | `THRUST_2H` | 0.18 / 0.24 / 0.30 / 0.42 | 양팔 쭉 뻗어 대검을 앞으로 길게: 0.18 `rootX 12·torso 12·head −6` / 0.24 `rootX 34·torso 34·head −22·armF_upper 117.56·armF_fore 49.16·wristF −38.71·bik 1·bik_x 0·bik_y 64·bik_flip 1` / 0.30 같은 값에 `rootX 35` / 0.42 `rootX 12·torso 12·head −6` (그립 x≈275 → 이전 179보다 +96 앞, 수평 aSword 90°) |
 | `THRUST_SPEAR` | 0.24 / 0.30 | 양팔 쭉 뻗어 창 수평 찌르기: `rootX 32 / 33`, `torso 22`, `head −13`, `armF_upper 111`, `armF_fore 3`, `wristF 2`, `bik 1 · bik_x 0 · bik_y 110 / 112 · bik_flip 1` (`wpn_slide −18 / −22` 유지) |
 | `SLASH_2H` | — | 키 수정 없음(손 180°·어깨 상향만 적용) — 와이드 아크·팔/어깨/손목 정렬 유지 |
+| `FLURRY` **(v6.4.4)** | 0.06 / 0.11 / 0.16·0.18 (F) · 0.25 / 0.30 / 0.34·0.36 (B) · 0.43 / 0.48 / 0.52·0.54 (F) · 0.64 (F) | **타격대를 가슴/상체 앞으로 상향**(타이밍·프리즈·몸통·다리 키 그대로). 칼각을 위로 넘겨 `aW −40°→25°→90°` (F 1·3차) / `aOff −40°→25°→90°` (B 2차) — 오른다. windup 은 손을 어깨 뒤위(`dxy (0,30)` / B `(−30,5)`), mid 는 어깨 위 앞(`(55,−15)` / `(45,−15)`), impact 는 어깨 앞 가슴 높이(`(95,12)` / `(105,30)` / `(95,10)`), 회복 `(65,10) aW 95°`. ⇒ 충격점(80% 지점) `F 0.16 (380,−306) · B 0.34 (342,−313) · F 0.52 (429,−277)` (이전 `(−111)…(−188)` 대로 다리·무릎 높이). |
+| `CROSS_DAGGER` **(v6.4.4)** | 0.16 / 0.21·0.27 / 0.37 / 0.53 / 0.68 / 0.82 | **교차점을 가슴 앞으로 상향**. F: `aW 4°→55°(0.16)→104°(0.21·0.27)→114→100→78→60(0.82)`, B: `aOff 307°→370°(0.16)→432°(0.21·0.27)→440→415→400→390(0.82≡가드 30°)` — B는 +360° 감김으로 연속(중간 회전 없음). 위치(어깨 기준 dxy) F `(75,−25)→(110,5)→(108,10)→(65,30)→(60,35)`, B `(45,15)→(90,45)→(78,40)→(75,45)→(55,40)`. ⇒ 충격점(80%) `F (411,−255)` · `B (306,−359)` — 가슴 앞 X자. |
+| `SWEEP_SPEAR` **(v6.4.4)** | 전체 (0.13/0.20/0.245/0.28/0.34/0.45/0.62/0.74) | **`SLASH_2H` 급 대형 휘두름**. 몸통: `pelvis/torso/head` `−12/−6/+8`(0.13 windup) → `6/28/−13`(0.28) → `7/32/−15`(0.45), `rootX −20→34→38`. F손 칼각 `aW −70°(뒤 위로 크게 감기) → −12° → 65° → 115°(0.28·0.34 impact) → 122°(0.45) → 92° → 76° → 68°`, grip(어깨 기준 dxy) `(−15,−45)→(15,−35)→(55,−25)→(35,50)→(38,55)→(45,8)→(48,−5)`. `wpn_slide −40/−60/−50/−36/−30/−44`, `bik_y` 는 B손이 **실제로 자루에 닿도록**(IK 도달거리 ≤124) 자동 산출 `66/106/170/166/162/164/162`. ⇒ tip 궤적 windup `(−487,−540)` → 0.20 `(−32,−840)` → 0.245 `(605,−534)` → impact `(605,−39)` (궤적 폭 ≈ 190°). |
+
+### 6.3 v6.4.4 `claw_keys` 데이터 (클로 전용 야수식 할퀴기 포즈 — `FLURRY`·`CROSS_DAGGER`)
+- 형식: `[t, ease, pose]` — `keys` 와 **같은 타임키·같은 이즈·같은 프리즈**(`freeze` 는 anim 에 그대로). 몸통/다리 키는 `keys` 와 동일(단 `CROSS_DAGGER` 는 아래 몸통값으로 약간 더 비틂), `armF_upper/armF_fore/armB_upper/armB_fore` 만 교체, **`wristF = 0` · `wristB = 0`**(클로는 전완 직결——손목 펄럭임 없음).
+- 표기: 세계 각도 `aUF/aFF`(F) · `aUB/aFB`(B) — `armF_upper = angT − aUF`, `armF_fore = aUF − aFF`(B 동), `angT = pelvis + torso`. 클로 각도 = `aFF + 180` (90°=앞 수평, 0°=위).
+- **FLURRY `claw_keys`** — 가드: F `(35,−88)` claw 92° · B `(45,−75)` claw 105° (둘 다 손톱 앞 가슴 높이).
+
+| t | F (aUF,aFF) | B (aUB,aFB) | 결과(발톱 끝) |
+|---|---|---|---|
+| 0.00 · 0.76 | (35,−88) 가드 | (45,−75) 가드 | F (284,−279) · B (170,−231) |
+| 0.06 | **(165,130)** windup — 팔 뒤위로 크게 열기 claw 310° | 가드 | F (−210,−565) |
+| 0.11 | **(−155,−120)** mid — 머리 위 앞 claw 60° | 가드 | F (313,−514) |
+| 0.16 · 0.18 | **(−65,−84)** impact — 팔 쭉 뻗어 앞 가슴 claw 96° | 가드 | F tip (411,−267) · grip (225,−286) |
+| 0.25 | 가드 | **(170,135)** windup claw 315° | B (−259,−577) |
+| 0.30 | 가드 | **(−155,−120)** mid claw 60° | B (253,−526) |
+| 0.34 · 0.36 | 가드 | **(−65,−84)** impact claw 96° | B tip (352,−292) |
+| 0.43 | (165,130) windup | 가드 | F (−165,−555) |
+| 0.48 | (−155,−120) mid | 가드 | F (352,−497) |
+| 0.52 · 0.54 | (−65,−84) impact | 가드 | F tip (459,−236) |
+| 0.64 | **(−15,−78)** 회복 claw 102° | 가드 | F (356,−212) |
+
+- **CROSS_DAGGER `claw_keys`** — 몸통 오버라이드(`rootX, pelvis, torso, head`): 0.06 `(−14,−6,−7,6)` · 0.11 `(−20,−10,−6,8)` · 0.16 `(8,2,8,−2)` · 0.21·0.27 `(24,6,22,−9)` · 0.37 `(28,7,26,−10)` · 0.53 `(12,2,12,−4)` · 0.68 `(4,0.5,7,−2.5)` · 0.82 `(0,0,6,−2)`.
+
+| t | F (aUF,aFF) | B (aUB,aFB) | 결과 |
+|---|---|---|---|
+| 0.00 · 0.82 | (35,−88) 가드 claw 92° | (45,−75) 가드 claw 105° | F (284,−278) · B (170,−230) |
+| 0.06 | **(115,85)** claw 265° | **(125,95)** claw 275° | 양팔 크게 열기 시작 (F −329,−337 · B −418,−365) |
+| 0.11 | **(165,130)** windup claw 310° | **(170,135)** windup claw 315° | F (−244,−561) · B (−317,−547) |
+| 0.16 | **(−155,−120)** mid claw 60° | **(−155,−120)** mid claw 60° | F (321,−508) · B (224,−520) |
+| 0.21 · 0.27 | **(−65,−78)** impact claw 102° | **(−75,−95)** impact claw 85° | F tip (436,−222) · B tip (355,−351) — 가슴 앞 X 교차 |
+| 0.37 | (−72,−70) follow claw 110° | (−70,−88) claw 92° | F (442,−182) · B (372,−310) |
+| 0.53 | (−20,−80) 회복 claw 100° | (−10,−85) claw 95° | F (363,−223) · B (260,−262) |
+| 0.68 | (20,−85) claw 95° | (30,−80) claw 100° | F (304,−258) · B (194,−247) |
+
+- VFX 윈도우는 기존 그대로(`FLURRY swings [[0.055,0.16,'F'],[0.25,0.34,'B'],[0.425,0.52,'F']]`, `CROSS_DAGGER swings [[0.165,0.21,'F'],[0.15,0.21,'B']]`) — 클로는 이 윈도의 발톱 끝 궤적으로 3줄 자국을 만든다.
 
 ---
 
@@ -370,7 +461,7 @@ if (!twoHand) {
 | grimoire | 0 | 0.0 | 1 | 10/10/10/10 | 433,519 | 0 |
 | quiver | 0 | 0.0 | 1 | 10/10/10/10 | 177,529 | 5곳 17,990px = 실제 음각(끈 고리 등) → 투명 유지 |
 
-### 7.2 리그 렌더 검수 (HERO_RIG v6.4.3-class4)
+### 7.2 리그 렌더 검수 (HERO_RIG v6.4.3-class4 → v6.4.4-class4)
 - **전 17개 애니 키 × 10개 로드아웃 = 170회 스윕**(`IDLE, WALK_1H, WALK_2H, DASH_1H, DASH_2H, SLASH_1H, SLASH_2H, THRUST_1H, THRUST_2H, THRUST_SPEAR, SWEEP_SPEAR, FLURRY, CROSS_DAGGER, SHOOT, CAST, HIT, DIE`) → 렌더 예외 0 · 콘솔/페이지 오류 0 · 누락 에셋(4xx) 0.
 - **미니앱 뷰어(headless Chromium)**: 390×844 · 360×800 모두 가로 넘침 0 · 버튼 최소 44px 충족 · 모션 17 · 로드아웃 10 · 망토 버튼/문구 0.
 - **피드백 항목별 시각 검증(뷰어 스테이지 내부 확인샷)**:
@@ -386,7 +477,26 @@ if (!twoHand) {
   - `SHOOT` t=0.36: 활 손(F) 세로 활 그립 유지, 시위 당기는 손(B)도 활 손과 같은 정면 그립.
   - `dagger_dual + SLASH_2H` 강제: 판독기 `장착: 무기 대검` 만 표시(보조·방패 `–`), 보조단검 미렌더.
 - 미리보기 시트: `incoming/class4-samples/class4_rig_fit_preview.png` (1800×1874) — 도적 양손 클로 4컷, 마법사 완드+마도서 4컷, 궁수 활+화살통 4컷, 전사 개선 포즈 4컷(걷기 2H·방패돌격·대검 수평 대시·양팔 뻗은 찌르기) + 샘플 4종 누끼 썸네일·SLOT + 반영 요약.
-- **검수 뷰어(미니앱)**: `mini-apps/hero-rig-viewer/` (`리깅 전 모션 검수 뷰어`, 🦴, v6.4.3-class4). 17개 애니 × 10개 로드아웃을 재생/일시정지·프레임 이동(◀ ▶)·시간 슬라이더·속도(0.25/0.5/1/1.5×)·좌우 반전·확대(0.7~2.5×)·기준점/투구/VFX 토글·각도 수치 표시로 확인한다. 12칸 판독기의 `망토` 칸은 `손F/B 회전` 으로 교체, 망토 토글·망토 에셋 삭제. Android 성능을 위해 네이티브 `<img>` 드로잉(미맵 캔버스 미사용).
+- **검수 뷰어(미니앱)**: `mini-apps/hero-rig-viewer/` (`리깅 전 모션 검수 뷰어`, 🦴, v6.4.4-class4). 17개 애니 × 10개 로드아웃을 재생/일시정지·프레임 이동(◀ ▶)·시간 슬라이더·속도(0.25/0.5/1/1.5×)·좌우 반전·확대(0.7~2.5×)·기준점/투구/VFX 토글·각도 수치 표시로 확인한다. 12칸 판독기의 `망토` 칸은 `손F/B 회전` 으로 교체, 망토 토글·망토 에셋 삭제. Android 성능을 위해 네이티브 `<img>` 드로잉(미맵 캔버스 미사용).
+
+### 7.3 v6.4.4-class4 검수(추가 패치 — 주먹↔무기 1:1 고정 · 타격대 상향 · 클로 야수식 · 창 대형 휘두름)
+- **전 17개 애니 × 10개 로드아웃 = 170쌍 스윕**(headless Chromium, 미니앱 뷰어): UI 클릭 170회 `#errMsg` 0 · API `drawAt` 850회(각 쌍 5시점, VFX 포함) 예외 0 · 비유한 각도/좌표 0 · 콘솔/페이지 오류 0 · 4xx 에셋 0 · 390×844·360×800 가로넘침 0 · 버튼 최소44px(41개 전부) 충족.
+- **주먹↔무기 드리프트 테스트**(10모션 × 10로드아웃 × 61샘플 = 6,100 프레임):
+  | 항목 | v6.4.3(이전) | **v6.4.4(이번)** |
+  |---|---|---|
+  | `ang.handF − ang.weapon` 주무기(오프셋 0° 기준) | 최대 **175.3°** | **0.000°** (5,490 샘플) |
+  | `ang.handF − ang.weapon` 활(−90° 기준, 모든 모션) | 178.9° | **0.000°** (244 샘플) |
+  | `ang.handB − ang.weapon` 양손 공유 자루(two_hand + DASH_2H bik) | 124.1° | **0.000°** (1,830 샘플) |
+  | `ang.handB − ang.off` 보조단검(dagger_o) | 167.3° | **0.000°** (915 샘플) |
+  | (`SHOOT` 활 시위 손) `ang.handB − ang.weapon + 90°` | 0.000° (이미 고정) | **0.000°** (244 샘플) |
+  | `SHOOT` + 보조단검 강제 시 `handB − off` | 91.2° | **0.000°** |
+  - 적용 모션: `SLASH_1H, SLASH_2H, THRUST_1H, THRUST_2H, THRUST_SPEAR, CROSS_DAGGER, FLURRY, CAST, IDLE, DASH_1H` (+ `SHOOT` 별도). 클로 6쌍은 주먹을 그리지 않아 비고정(의도).
+- **비주얼 검증(내부 검수 몽타주·비포/애프터 비교샷)**:
+  - `SLASH_1H` t=.10/.24/.50 · `SLASH_2H` t=.06/.13/.40 · `THRUST_SPEAR` t=.30 · `IDLE` t=.55 · `WALK_2H` t=.26(빈손 유지) · `SHOOT` t=.36: 손가락 4줄이 무기 축과 직각으로 정합, 애프터에서 주먹과 무기가 한 몸처럼 회전. 비포(SLASH_2H t=.06 handF 11° vs wpn 80°)에서 보이던 69° 스큐 소멸.
+  - `FLURRY`(단검) t=.16/.34/.56: 칼날이 **가슴 높이 수평 앞**·충격점 y ≈ −306/−313/−277(이전 −96…−188) · 큰 호가 어깨 위를 넘어 앞으로. `CROSS_DAGGER` t=.21/.27: 양 칼날이 가슴 앞 X자(충격점 (411,−255)·(306,−359)).
+  - `FLURRY`·`CROSS_DAGGER` **양손 클로**: claw_keys 로 팔 전체 스윙(0.06·0.25·0.43 / 0.06·0.11 어깨 크게 열어 뒤위 windup → 어깨 위 앞 mid → 팔 쭉 뻗어 가슴 높이 rake), 손목 펄럭임 없음. VFX 는 검 리본 대신 발톱 3줄 곡선 할퀴기 자국 + 클로 끝 기준 불꽃. `SLASH_1H`+클로(강제 표시)도 3줄 자국으로 교체 확인. 비클로(단검·검·창 등) 리본 VFX 회귀 없음.
+  - `SWEEP_SPEAR` t=.13/.20/.245/.28/.34/.51: windup 창이 어깨 턱으로 크게 넘어가고(궤적 폭 ≈190°, tip −840→+38), 대검 수준의 큰 호·긴 follow-through. B손은 모든 키에서 자루에 실제로 닿음(IK 거리 ≤124).
+  - 비주얼 검수 이미지(워크스페이스): `.work-fistlock/out/compare_before_after.png`, `compare_zoom_before_after.png`, `montage_v644_after.png`, `montage_v644_zoom.png`, `it4_flurry_dagger.png`, `it3_flurry_claw.png`, `it3_cross_claw.png`, `it3_sweep_spear.png`, `viewer_stage_grid.png`, `fistlock_report.json`.
 
 ---
 
@@ -425,5 +535,6 @@ if (!twoHand) {
 - 창 슬림은 엔진 `SLOT.spear.sx 0.42` 로 처리했다 — 게임 쪽 `HERO_RIG` v6.4.2 `SLOT`·`drawPartRaw` 에 `sx` 인자를 넣어야 반영된다(6절 (1)(3)(4)(5)).
 - 마도서의 방패 앵커 재사용은 `shield_dx/dy/ang` pose 파라미터를 그대로 쓰므로, 방패와 동일하게 `CAST` 등에서 팔과 함께 기울어 든다. 별도 마도서 전용 모션이 필요하면 후속 작업.
 - `단검+방패`·`완드+방패`의 공격 중 방패 유지는 의도된 변경이다(기존에는 공격 프레임에서 방패가 사라졌음). 2H 전용 모션에서 보조무기·방패를 숨기는 것도 의도된 변경.
-- 포즈 수정(`DASH_1H` 방패돌격, `DASH_2H`, `THRUST_1H/2H/SPEAR`, `SHOOT` 손 회전, 보조무기 가드 오버레이)은 **키프레임 값 수정 + 조건부 오버레이**다. 게임 쪽 통합 시 같은 `DATA.anims` 값과 `applyEquipPose` 를 그대로 옮긴다.
+- 포즈 수정(`DASH_1H` 방패돌격, `DASH_2H`, `THRUST_1H/2H/SPEAR`, `SHOOT` 손 회전, 보조무기 가드 오버레이, v6.4.4 `FLURRY`·`CROSS_DAGGER` 타격대 상향·`SWEEP_SPEAR` 대형화)은 **키프레임 값 수정 + 조건부 오버레이**다. 게임 쪽 통합 시 같은 `DATA.anims` 값과 `applyEquipPose` 를 그대로 옮긴다.
+- **v6.4.4 추가 통합 필수**: ① `fistAngles()` + 상수 3개(주먹↔무기 고정, 6.1 (11)) — 게임 `HERO_RIG` 의 `PH` 도 반드시 이걸 쓰게 바꿔야 한다. ② `FLURRY.claw_keys`·`CROSS_DAGGER.claw_keys` + `evalKeysArr/poseAtTa` 분기(6.1 (12), 6.3). ③ `clawScratchInto` + `vfxState`/`drawVfx` 클로 스크래치(6.1 (13)). ④ `SWEEP_SPEAR`·`FLURRY`·`CROSS_DAGGER` 키 값(6.2). ⑤ 창 등 긴 무기의 큰 스윕은 뷰어 기본 확대(1.0×)에서 오른쪽 끝이 조금 잘릴 수 있다 — 필요하면 뷰어 축소(0.7×)로 확인.
 - 미니앱 뷰어는 Android 성능을 위해 단순 회전 드로잉을 쓴다(브레이서-전완 정렬·손목 고정은 엔진과 동일).
