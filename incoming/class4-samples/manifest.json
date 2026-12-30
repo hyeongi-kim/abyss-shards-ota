@@ -1,0 +1,383 @@
+{
+  "title": "4-class expansion — new weapon/off-hand gi0 sample cutouts (claw, wand, grimoire, quiver) + HERO_RIG SLOT fit",
+  "branch": "feat/class4-rig-samples",
+  "base_commit": "ef9351fd8f9bc10dbfa56a031a5e94a04d25d7dd",
+  "created_at": "2026-12-30 (KST)",
+  "target_dir": "incoming/class4-samples",
+  "scope": "ONLY 4 single gi0 sample images (1 per new item). Full 10-grade production (claw/wand/grimoire/quiver x gi0..gi9 = 40 images) is handed to @kimhyeongi309.",
+  "preview_sheet": "incoming/class4-samples/class4_rig_fit_preview.png",
+  "spec_doc": "docs/class4-rig-spec.md",
+  "conventions": {
+    "bg_hex_default": "#FF00FF",
+    "bg_hex_exception": "#00FF00 only if the art itself contains purple/magenta tones (none of these 4 gi0 samples do)",
+    "keyness_definition": "magenta bg: k = min(R,B) - G. background=+255. alpha = clip(1 - k/255, 0, 1); neutral/grey foreground (k<=0) stays fully opaque. despill forces keyness(F)<=0 on every kept pixel.",
+    "cutout_rules": "single connected component, 0 residual chroma px, 10px transparent padding on all 4 sides, no baked text/effects/sparkles/shadow",
+    "orientation": "weapon tip/claw/crystal points UP (-y) for hand-held items (same as sword/dagger/staff gi assets); quiver arrows point UP; grimoire upright cover facing viewer.",
+    "production_naming": "v2/hero/linear10/{claw,wand,grimoire,quiver}_gi{0..9}.png (10 grades each, 40 files total; off-hand claw reuses claw_giN via flipX — no separate claw_off file)"
+  },
+  "slot_table": {
+    "claw": {
+      "eq": "claw",
+      "H": 290,
+      "fx": 0.46471,
+      "fy": 0.6439,
+      "rot": 0,
+      "gi": "weapon",
+      "anchor": "far-hand grip F.sword.p = F.gripF (hand_palm grip), weapon tranche [palm -> claw -> fingers]",
+      "motion": "FLURRY / CROSS_DAGGER (dual), WALK_1H / DASH_1H (1H family)"
+    },
+    "claw_off": {
+      "eq": "claw",
+      "H": 290,
+      "fx": 0.46471,
+      "fy": 0.6439,
+      "rot": 0,
+      "gi": "weapon",
+      "flipX": true,
+      "anchor": "near-hand grip F.swordB.p = F.gripB; same claw_gi{N}.png mirrored (flipX)",
+      "motion": "FLURRY / CROSS_DAGGER off-hand"
+    },
+    "wand": {
+      "eq": "wand",
+      "H": 320,
+      "fx": 0.5,
+      "fy": 0.80169,
+      "rot": 0,
+      "gi": "weapon",
+      "anchor": "far-hand grip F.sword.p = F.gripF",
+      "motion": "CAST (reuse), WALK_1H / DASH_1H (1H family)"
+    },
+    "grimoire": {
+      "eq": "grimoire",
+      "H": 150,
+      "fx": 0.49667,
+      "fy": 0.5,
+      "rot": 0,
+      "gi": "weapon",
+      "anchor": "off-hand hold on shield anchor F.shield.p / F.shield.ang (shield_dx/dy/ang pose params)",
+      "motion": "no own motion: follows shield anchor in every anim (IDLE/WALK/DASH/CAST/HIT/DIE + shd_drop)"
+    },
+    "quiver": {
+      "eq": "quiver",
+      "H": 300,
+      "fx": 0.4153,
+      "fy": 0.50336,
+      "rot": -18,
+      "gi": "weapon",
+      "attach": [
+        -130,
+        -155
+      ],
+      "anchor": "torso-local attach [-130,-155] world = F.torso.p + rot(attach, F.torso.ang); drawn after cape, before body",
+      "motion": "follows torso in every anim (no own bone); paired with bow / SHOOT"
+    }
+  },
+  "items": [
+    {
+      "id": "claw_gi0_sample",
+      "name": "claw",
+      "raw_path": "incoming/class4-samples/raw/claw_gi0_raw.png",
+      "png_path": "incoming/class4-samples/png/claw_gi0_sample.png",
+      "raw_sha256": "6e307cd0fd8e07937a905f0b979dd929a765ef041e5c084801280c717324b03d",
+      "sha256": "3dcacf5c5738ec547120b96407f2f8b29b88c439df6c9fb727abb844d6e27807",
+      "raw_size": [
+        1024,
+        1024
+      ],
+      "size": [
+        340,
+        893
+      ],
+      "bbox": [
+        10,
+        10,
+        329,
+        882
+      ],
+      "bbox_size": [
+        320,
+        873
+      ],
+      "padding_px": {
+        "left": 10,
+        "right": 10,
+        "top": 10,
+        "bottom": 10
+      },
+      "pivot_px": [
+        158,
+        575
+      ],
+      "pivot_norm": [
+        0.46471,
+        0.6439
+      ],
+      "bg_hex": "#FF00FF",
+      "slot": {
+        "eq": "claw",
+        "H": 290,
+        "fx": 0.46471,
+        "fy": 0.6439,
+        "rot": 0,
+        "gi": "weapon",
+        "anchor": "far-hand grip F.sword.p = F.gripF (hand_palm grip), weapon tranche [palm -> claw -> fingers]",
+        "motion": "FLURRY / CROSS_DAGGER (dual), WALK_1H / DASH_1H (1H family)"
+      },
+      "qa": {
+        "residual_chroma_px": 0,
+        "residual_chroma_any_px": 0,
+        "residual_keyness_max": 0.0,
+        "components": 1,
+        "component_sizes": [
+          166349
+        ],
+        "interior_open_gaps": 0,
+        "interior_open_gap_px": 0,
+        "interior_gap_sizes_top5": [],
+        "edge_keyness_mean": -0.0,
+        "edge_keyness_max": 0.0,
+        "opaque_px": 172078,
+        "bbox_fill_ratio": 0.616,
+        "alpha_soft_px": 19893
+      },
+      "slot_off": {
+        "eq": "claw",
+        "H": 290,
+        "fx": 0.46471,
+        "fy": 0.6439,
+        "rot": 0,
+        "gi": "weapon",
+        "flipX": true,
+        "anchor": "near-hand grip F.swordB.p = F.gripB; same claw_gi{N}.png mirrored (flipX)",
+        "motion": "FLURRY / CROSS_DAGGER off-hand"
+      },
+      "pivot_off_px": [
+        182,
+        575
+      ],
+      "pivot_off_norm": [
+        0.53529,
+        0.6439
+      ]
+    },
+    {
+      "id": "wand_gi0_sample",
+      "name": "wand",
+      "raw_path": "incoming/class4-samples/raw/wand_gi0_raw.png",
+      "png_path": "incoming/class4-samples/png/wand_gi0_sample.png",
+      "raw_sha256": "d8dc48796352869b50a280d05d682e4cb989396eca5948d7c6412b08e7d19245",
+      "sha256": "85a92455d2c5070f8665d0d60710ad5fa9a7685303d5cdff0a6817ade0fdd21f",
+      "raw_size": [
+        864,
+        1152
+      ],
+      "size": [
+        159,
+        948
+      ],
+      "bbox": [
+        10,
+        10,
+        148,
+        937
+      ],
+      "bbox_size": [
+        139,
+        928
+      ],
+      "padding_px": {
+        "left": 10,
+        "right": 10,
+        "top": 10,
+        "bottom": 10
+      },
+      "pivot_px": [
+        79.5,
+        760
+      ],
+      "pivot_norm": [
+        0.5,
+        0.80169
+      ],
+      "bg_hex": "#FF00FF",
+      "slot": {
+        "eq": "wand",
+        "H": 320,
+        "fx": 0.5,
+        "fy": 0.80169,
+        "rot": 0,
+        "gi": "weapon",
+        "anchor": "far-hand grip F.sword.p = F.gripF",
+        "motion": "CAST (reuse), WALK_1H / DASH_1H (1H family)"
+      },
+      "qa": {
+        "residual_chroma_px": 0,
+        "residual_chroma_any_px": 0,
+        "residual_keyness_max": 0.0,
+        "components": 1,
+        "component_sizes": [
+          58768
+        ],
+        "interior_open_gaps": 0,
+        "interior_open_gap_px": 0,
+        "interior_gap_sizes_top5": [],
+        "edge_keyness_mean": -0.0,
+        "edge_keyness_max": 0.0,
+        "opaque_px": 61906,
+        "bbox_fill_ratio": 0.4799,
+        "alpha_soft_px": 7194
+      }
+    },
+    {
+      "id": "grimoire_gi0_sample",
+      "name": "grimoire",
+      "raw_path": "incoming/class4-samples/raw/grimoire_gi0_raw.png",
+      "png_path": "incoming/class4-samples/png/grimoire_gi0_sample.png",
+      "raw_sha256": "8786ca04dca86bb9c486bf86e44c45265a6c64b15b60b2805a9b494338df3976",
+      "sha256": "eb9950d72e3dbadf88d8cd753db13641f44ff356c5ce1fd9c0aa9db72968d963",
+      "raw_size": [
+        1024,
+        1024
+      ],
+      "size": [
+        600,
+        800
+      ],
+      "bbox": [
+        10,
+        10,
+        589,
+        789
+      ],
+      "bbox_size": [
+        580,
+        780
+      ],
+      "padding_px": {
+        "left": 10,
+        "right": 10,
+        "top": 10,
+        "bottom": 10
+      },
+      "pivot_px": [
+        298,
+        400
+      ],
+      "pivot_norm": [
+        0.49667,
+        0.5
+      ],
+      "bg_hex": "#FF00FF",
+      "slot": {
+        "eq": "grimoire",
+        "H": 150,
+        "fx": 0.49667,
+        "fy": 0.5,
+        "rot": 0,
+        "gi": "weapon",
+        "anchor": "off-hand hold on shield anchor F.shield.p / F.shield.ang (shield_dx/dy/ang pose params)",
+        "motion": "no own motion: follows shield anchor in every anim (IDLE/WALK/DASH/CAST/HIT/DIE + shd_drop)"
+      },
+      "qa": {
+        "residual_chroma_px": 0,
+        "residual_chroma_any_px": 0,
+        "residual_keyness_max": 0.0,
+        "components": 1,
+        "component_sizes": [
+          429352
+        ],
+        "interior_open_gaps": 0,
+        "interior_open_gap_px": 0,
+        "interior_gap_sizes_top5": [],
+        "edge_keyness_mean": -0.0,
+        "edge_keyness_max": 0.0,
+        "opaque_px": 433519,
+        "bbox_fill_ratio": 0.9583,
+        "alpha_soft_px": 9496
+      }
+    },
+    {
+      "id": "quiver_gi0_sample",
+      "name": "quiver",
+      "raw_path": "incoming/class4-samples/raw/quiver_gi0_raw.png",
+      "png_path": "incoming/class4-samples/png/quiver_gi0_sample.png",
+      "raw_sha256": "759ebdfe902f484b82a6223b298d8c51b33c16037d25358a2776a62468d0a11f",
+      "sha256": "d32b9d01cc1f896e99e5456f8686cd9057a53b1735bce921135607b8e33e2e97",
+      "raw_size": [
+        864,
+        1152
+      ],
+      "size": [
+        366,
+        894
+      ],
+      "bbox": [
+        10,
+        10,
+        355,
+        883
+      ],
+      "bbox_size": [
+        346,
+        874
+      ],
+      "padding_px": {
+        "left": 10,
+        "right": 10,
+        "top": 10,
+        "bottom": 10
+      },
+      "pivot_px": [
+        152,
+        450
+      ],
+      "pivot_norm": [
+        0.4153,
+        0.50336
+      ],
+      "bg_hex": "#FF00FF",
+      "slot": {
+        "eq": "quiver",
+        "H": 300,
+        "fx": 0.4153,
+        "fy": 0.50336,
+        "rot": -18,
+        "gi": "weapon",
+        "attach": [
+          -130,
+          -155
+        ],
+        "anchor": "torso-local attach [-130,-155] world = F.torso.p + rot(attach, F.torso.ang); drawn after cape, before body",
+        "motion": "follows torso in every anim (no own bone); paired with bow / SHOOT"
+      },
+      "qa": {
+        "residual_chroma_px": 0,
+        "residual_chroma_any_px": 0,
+        "residual_keyness_max": 0.0,
+        "components": 1,
+        "component_sizes": [
+          170974
+        ],
+        "interior_open_gaps": 5,
+        "interior_open_gap_px": 17990,
+        "interior_gap_sizes_top5": [
+          15920,
+          1996,
+          40,
+          27,
+          7
+        ],
+        "edge_keyness_mean": -0.0,
+        "edge_keyness_max": 0.0,
+        "opaque_px": 177529,
+        "bbox_fill_ratio": 0.5871,
+        "alpha_soft_px": 17115
+      },
+      "attach_torso_local": [
+        -130,
+        -155
+      ],
+      "note_open_gaps": "interior transparent gaps (5: strap loop 15,920px + gaps between arrows 1,996px etc.) are real negative space and are kept transparent on purpose (NOT filled)."
+    }
+  ]
+}
