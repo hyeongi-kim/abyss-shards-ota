@@ -1,0 +1,1208 @@
+{
+  "task": "equip-linear10 shield: front gi0..gi9 single-chain --edit evolution + mirrored back sides",
+  "repo": "hyeongi-kim/abyss-shards-ota",
+  "base_main": "fe79c3b41399a4d13b37e3900c0128be9dcd898f",
+  "branch": "art/equip-linear10-shield",
+  "produced_at": "2026-12-30T11:07:56+09:00",
+  "spec_reference": [
+    "memory/clones/db62540b-kimhyeongi309/pickle/2026-12-30-1031/received/2-shield.png (shield spec: heater shield, slight 3/4 angle)",
+    "memory/clones/db62540b-kimhyeongi309/pickle/2026-12-30-1031/received/0-linear10_sword_armor_grid.png (QA/style ladder reference)"
+  ],
+  "edit_chain": "strict single chain: gi0 (from spec ref) -> gi1 (edit shield_gi0.png raw) -> ... -> gi9 (edit shield_gi8.png raw); each step re-composited from the previous RAW only (rescaled to target height fraction on the target key color)",
+  "design_ladder": {
+    "gi0": "낡음/일반: 무광 낡은 나무 판자 + 찌그러진 회색 철테, 장식 없음 (무광 목재)",
+    "gi1": "튼튼: 기본 강철 림 + 둥근 리벳 + 가죽 보강 띠",
+    "gi2": "고급: 청동 테두리·청동 리벳 + 놋쇠 매듭 문양 내부 테두리 + 청동 보스",
+    "gi3": "희귀: 푸른 강철 판 + 입체 베벨 엣지 + 은 리벳",
+    "gi4": "영웅: 은장 이중 가드 림 + 중앙 은장 문장(날개 문양) + 푸른 사파이어 보석 1개",
+    "gi5": "고대: 흑철 베이스 + 금 테두리 + 황금 룬 각인 시작 + 금 메달리온",
+    "gi6": "전설: 진홍 도장 면 + 진홍 룬 각인 + 붉은 보석 + 금 림",
+    "gi7": "신화: 다층 룬 + 대형 보석 + 금 날개 스파이크/블레이드 장식(실루엣 확장)",
+    "gi8": "태초: 금백 신광 + 태양 문양 + 찬란한 황금 이중 날개(실루엣 대폭 확장)",
+    "gi9": "심연: 흑요석 보라 면 + 균열 + 보라·청록 코어 보석 + 흑요석 날개·암금 스파이크 최상위 실루엣"
+  },
+  "chroma_key": {
+    "default": "#FF00FF",
+    "green_tiers": [
+      "gi6",
+      "gi7",
+      "gi9"
+    ],
+    "green_reason": "진홍·보라·청록 번짐 우려 등급은 #00FF00 예외 사용 (magenta keyness(min(r,b)-g)가 진홍/보라 하이라이트를 먹지 않도록)",
+    "note": "키 색이 바뀌는 단계(gi5→gi6, gi7→gi8, gi8→gi9)는 직전 raw를 키잉해 타깃 키 배경 위에 재합성한 입력을 --edit 로 사용"
+  },
+  "postprocess": "unpremultiply(linear alpha) + despill + boundary 1-2px key-tint 제거 + edge color bleed, alpha bbox crop + 10px transparent padding, single largest component, interior pinhole fill (0)",
+  "framing": {
+    "note": "1024x1024 캔버스에 직전 raw 추출 오브젝트를 목표 높이 비율(FRAME_H)로 중앙 확대 재합성 후 --edit; 재합성 입력 파일은 작업 폴더 work/shield-linear10/edit_in/ 에만 보관(커밋 안 함)",
+    "FRAME_H": {
+      "gi0": 0.56,
+      "gi1": 0.6,
+      "gi2": 0.64,
+      "gi3": 0.68,
+      "gi4": 0.72,
+      "gi5": 0.76,
+      "gi6": 0.8,
+      "gi7": 0.84,
+      "gi8": 0.88,
+      "gi9": 0.92
+    }
+  },
+  "back_side": {
+    "method": "final front PNG -> FLIP_LEFT_RIGHT (alpha 채널 그대로 복사: silhouette IoU=1.0, alpha bit-identical); rim/border must remain mirrored front; interior replaced with cel-shaded back panel (wood planks + 2 metal reinforcement bands + center vertical strip + leather grip bar with metal caps/rivets + inner groove outline)",
+    "rim_color": "front rim color sampled from the mirrored front (6..18px inner ring median) used for bands/caps; rim zone pixels unchanged",
+    "interior_mask_methods": {
+      "gi0": "erode_rect rx=36 ry=53",
+      "gi1": "erode_rect rx=64 ry=60",
+      "gi2": "erode_rect rx=64 ry=76",
+      "gi3": "erode_rect rx=44 ry=58",
+      "gi4": "erode_rect rx=50 ry=60",
+      "gi5": "erode_rect rx=52 ry=66",
+      "gi6": "erode_rect rx=72 ry=72",
+      "gi7": "opening R=115 + erode r=55",
+      "gi8": "flood gray>=110 + hole fill + closing 20px",
+      "gi9": "flood gray>=30 + hole fill + closing 20px"
+    }
+  },
+  "monotonic": {
+    "strict_W_H_solid_increase": true,
+    "table": [
+      {
+        "tier": "gi0",
+        "W": 438,
+        "H": 569,
+        "solid_px": 185273,
+        "growth": null
+      },
+      {
+        "tier": "gi1",
+        "W": 480,
+        "H": 621,
+        "solid_px": 217729,
+        "growth": {
+          "dW": 42,
+          "dH": 52,
+          "dsolid": 32456,
+          "dW_pct": 9.59,
+          "dH_pct": 9.14,
+          "dsolid_pct": 17.52
+        }
+      },
+      {
+        "tier": "gi2",
+        "W": 506,
+        "H": 655,
+        "solid_px": 242217,
+        "growth": {
+          "dW": 26,
+          "dH": 34,
+          "dsolid": 24488,
+          "dW_pct": 5.42,
+          "dH_pct": 5.48,
+          "dsolid_pct": 11.25
+        }
+      },
+      {
+        "tier": "gi3",
+        "W": 538,
+        "H": 696,
+        "solid_px": 273588,
+        "growth": {
+          "dW": 32,
+          "dH": 41,
+          "dsolid": 31371,
+          "dW_pct": 6.32,
+          "dH_pct": 6.26,
+          "dsolid_pct": 12.95
+        }
+      },
+      {
+        "tier": "gi4",
+        "W": 570,
+        "H": 737,
+        "solid_px": 306889,
+        "growth": {
+          "dW": 32,
+          "dH": 41,
+          "dsolid": 33301,
+          "dW_pct": 5.95,
+          "dH_pct": 5.89,
+          "dsolid_pct": 12.17
+        }
+      },
+      {
+        "tier": "gi5",
+        "W": 602,
+        "H": 777,
+        "solid_px": 342189,
+        "growth": {
+          "dW": 32,
+          "dH": 40,
+          "dsolid": 35300,
+          "dW_pct": 5.61,
+          "dH_pct": 5.43,
+          "dsolid_pct": 11.5
+        }
+      },
+      {
+        "tier": "gi6",
+        "W": 635,
+        "H": 819,
+        "solid_px": 380610,
+        "growth": {
+          "dW": 33,
+          "dH": 42,
+          "dsolid": 38421,
+          "dW_pct": 5.48,
+          "dH_pct": 5.41,
+          "dsolid_pct": 11.23
+        }
+      },
+      {
+        "tier": "gi7",
+        "W": 802,
+        "H": 896,
+        "solid_px": 458576,
+        "growth": {
+          "dW": 167,
+          "dH": 77,
+          "dsolid": 77966,
+          "dW_pct": 26.3,
+          "dH_pct": 9.4,
+          "dsolid_pct": 20.48
+        }
+      },
+      {
+        "tier": "gi8",
+        "W": 975,
+        "H": 910,
+        "solid_px": 583823,
+        "growth": {
+          "dW": 173,
+          "dH": 14,
+          "dsolid": 125247,
+          "dW_pct": 21.57,
+          "dH_pct": 1.56,
+          "dsolid_pct": 27.31
+        }
+      },
+      {
+        "tier": "gi9",
+        "W": 982,
+        "H": 926,
+        "solid_px": 608039,
+        "growth": {
+          "dW": 7,
+          "dH": 16,
+          "dsolid": 24216,
+          "dW_pct": 0.72,
+          "dH_pct": 1.76,
+          "dsolid_pct": 4.15
+        }
+      }
+    ]
+  },
+  "count_front": 10,
+  "count_back": 10,
+  "items": [
+    {
+      "id": "shield_gi0",
+      "tier": "gi0",
+      "edit_chain_prev": null,
+      "raw_path": "raw/shield_gi0.png",
+      "png_path": "png/shield_gi0.png",
+      "raw_sha256": "6ff9831e5a86eb733ba3175c49f853f064b30ab56de4032beb6de68b58f4da47",
+      "sha256": "2e08cef553cb3673869436598975ceac504a94eebf0951af12c9b39b544caf17",
+      "bg_hex": "#FF00FF",
+      "size": [
+        438,
+        569
+      ],
+      "output_size": [
+        458,
+        589
+      ],
+      "solid_px": 185273,
+      "coverage_pct": 74.3,
+      "bbox_in_raw": [
+        293,
+        227,
+        731,
+        796
+      ],
+      "framing_input": {
+        "source": "memory/clones/db62540b-kimhyeongi309/pickle/2026-12-30-1031/received/2-shield.png (spec ref, tight crop 182x236)",
+        "edit_input": "edit_in/shield_gi0_input.png",
+        "target_key": "#FF00FF",
+        "h_frac": 0.56,
+        "scale": 2.428,
+        "dst_size": [
+          442,
+          573
+        ]
+      },
+      "growth_vs_prev": null,
+      "qa": {
+        "bg_hex": "#FF00FF",
+        "W": 438,
+        "H": 569,
+        "out_size": [
+          458,
+          589
+        ],
+        "solid_px": 185273,
+        "coverage_pct": 74.3,
+        "residual_bg": 0,
+        "chroma_spill": 0,
+        "key_fringe": 0,
+        "interior_holes": 0,
+        "components": 1,
+        "components_before_prune": 1,
+        "pruned_px": 0,
+        "holes_filled": 0,
+        "pad_err": 0,
+        "edge_keyness_p90": 0.0,
+        "edge_keyness_max": 0.0,
+        "bbox_in_raw": [
+          293,
+          227,
+          731,
+          796
+        ]
+      }
+    },
+    {
+      "id": "shield_gi1",
+      "tier": "gi1",
+      "edit_chain_prev": "shield_gi0.png (raw)",
+      "raw_path": "raw/shield_gi1.png",
+      "png_path": "png/shield_gi1.png",
+      "raw_sha256": "8b2e68a084fdd0c5cb508ecb394b4ab7871cba8f54a926df48e6583f2e86f375",
+      "sha256": "96c39b9f1b0e49ab659e378386161cce043f5a9ebae419fcc8ae50be7751ec8b",
+      "bg_hex": "#FF00FF",
+      "size": [
+        480,
+        621
+      ],
+      "output_size": [
+        500,
+        641
+      ],
+      "solid_px": 217729,
+      "coverage_pct": 73.0,
+      "bbox_in_raw": [
+        272,
+        202,
+        752,
+        823
+      ],
+      "framing_input": {
+        "source": "shield_gi0.png (raw, extracted then rescaled)",
+        "edit_input": "edit_in/shield_gi1_input.png",
+        "prev_key": "#FF00FF",
+        "target_key": "#FF00FF",
+        "h_frac": 0.6,
+        "scale": 1.0791,
+        "src_size": [
+          438,
+          569
+        ],
+        "dst_size": [
+          473,
+          614
+        ],
+        "key_switched": false
+      },
+      "growth_vs_prev": {
+        "dW": 42,
+        "dH": 52,
+        "dsolid": 32456,
+        "dW_pct": 9.59,
+        "dH_pct": 9.14,
+        "dsolid_pct": 17.52
+      },
+      "qa": {
+        "bg_hex": "#FF00FF",
+        "W": 480,
+        "H": 621,
+        "out_size": [
+          500,
+          641
+        ],
+        "solid_px": 217729,
+        "coverage_pct": 73.0,
+        "residual_bg": 0,
+        "chroma_spill": 0,
+        "key_fringe": 0,
+        "interior_holes": 0,
+        "components": 1,
+        "components_before_prune": 1,
+        "pruned_px": 0,
+        "holes_filled": 0,
+        "pad_err": 0,
+        "edge_keyness_p90": 0.0,
+        "edge_keyness_max": 0.0,
+        "bbox_in_raw": [
+          272,
+          202,
+          752,
+          823
+        ]
+      }
+    },
+    {
+      "id": "shield_gi2",
+      "tier": "gi2",
+      "edit_chain_prev": "shield_gi1.png (raw)",
+      "raw_path": "raw/shield_gi2.png",
+      "png_path": "png/shield_gi2.png",
+      "raw_sha256": "cf67232f7a584557c210ef41c9761eeb10fbbeea92745cb0aac42d717be45f50",
+      "sha256": "c2da1cbc5073ce2529255c3252206ad21189eda7397d9af54048c127f276477e",
+      "bg_hex": "#FF00FF",
+      "size": [
+        506,
+        655
+      ],
+      "output_size": [
+        526,
+        675
+      ],
+      "solid_px": 242217,
+      "coverage_pct": 73.1,
+      "bbox_in_raw": [
+        259,
+        184,
+        765,
+        839
+      ],
+      "framing_input": {
+        "source": "shield_gi1.png (raw, extracted then rescaled)",
+        "edit_input": "edit_in/shield_gi2_input.png",
+        "prev_key": "#FF00FF",
+        "target_key": "#FF00FF",
+        "h_frac": 0.64,
+        "scale": 1.0548,
+        "src_size": [
+          480,
+          621
+        ],
+        "dst_size": [
+          506,
+          655
+        ],
+        "key_switched": false
+      },
+      "growth_vs_prev": {
+        "dW": 26,
+        "dH": 34,
+        "dsolid": 24488,
+        "dW_pct": 5.42,
+        "dH_pct": 5.48,
+        "dsolid_pct": 11.25
+      },
+      "qa": {
+        "bg_hex": "#FF00FF",
+        "W": 506,
+        "H": 655,
+        "out_size": [
+          526,
+          675
+        ],
+        "solid_px": 242217,
+        "coverage_pct": 73.1,
+        "residual_bg": 0,
+        "chroma_spill": 0,
+        "key_fringe": 0,
+        "interior_holes": 0,
+        "components": 1,
+        "components_before_prune": 1,
+        "pruned_px": 0,
+        "holes_filled": 0,
+        "pad_err": 0,
+        "edge_keyness_p90": 0.0,
+        "edge_keyness_max": 0.0,
+        "bbox_in_raw": [
+          259,
+          184,
+          765,
+          839
+        ]
+      }
+    },
+    {
+      "id": "shield_gi3",
+      "tier": "gi3",
+      "edit_chain_prev": "shield_gi2.png (raw)",
+      "raw_path": "raw/shield_gi3.png",
+      "png_path": "png/shield_gi3.png",
+      "raw_sha256": "cc325a634857d7dab7a68c02e719f486766f129e2910e7aaafdbc0cb65d0cf61",
+      "sha256": "a246fc5e6ec7f63f492d4cfafbeff2bb7aa170aecf56a3aeef2fd3d557fa18c7",
+      "bg_hex": "#FF00FF",
+      "size": [
+        538,
+        696
+      ],
+      "output_size": [
+        558,
+        716
+      ],
+      "solid_px": 273588,
+      "coverage_pct": 73.1,
+      "bbox_in_raw": [
+        243,
+        164,
+        781,
+        860
+      ],
+      "framing_input": {
+        "source": "shield_gi2.png (raw, extracted then rescaled)",
+        "edit_input": "edit_in/shield_gi3_input.png",
+        "prev_key": "#FF00FF",
+        "target_key": "#FF00FF",
+        "h_frac": 0.68,
+        "scale": 1.0626,
+        "src_size": [
+          506,
+          655
+        ],
+        "dst_size": [
+          538,
+          696
+        ],
+        "key_switched": false
+      },
+      "growth_vs_prev": {
+        "dW": 32,
+        "dH": 41,
+        "dsolid": 31371,
+        "dW_pct": 6.32,
+        "dH_pct": 6.26,
+        "dsolid_pct": 12.95
+      },
+      "qa": {
+        "bg_hex": "#FF00FF",
+        "W": 538,
+        "H": 696,
+        "out_size": [
+          558,
+          716
+        ],
+        "solid_px": 273588,
+        "coverage_pct": 73.1,
+        "residual_bg": 0,
+        "chroma_spill": 0,
+        "key_fringe": 0,
+        "interior_holes": 0,
+        "components": 1,
+        "components_before_prune": 1,
+        "pruned_px": 0,
+        "holes_filled": 0,
+        "pad_err": 0,
+        "edge_keyness_p90": 0.0,
+        "edge_keyness_max": 0.0,
+        "bbox_in_raw": [
+          243,
+          164,
+          781,
+          860
+        ]
+      }
+    },
+    {
+      "id": "shield_gi4",
+      "tier": "gi4",
+      "edit_chain_prev": "shield_gi3.png (raw)",
+      "raw_path": "raw/shield_gi4.png",
+      "png_path": "png/shield_gi4.png",
+      "raw_sha256": "8aab85786d5327ed0e143464c773918463128a28af723c0653e0bfeaea69ce7f",
+      "sha256": "f4516ef20f21a304db3acc4c92eef905f47337c48921f1e60864e16007c41916",
+      "bg_hex": "#FF00FF",
+      "size": [
+        570,
+        737
+      ],
+      "output_size": [
+        590,
+        757
+      ],
+      "solid_px": 306889,
+      "coverage_pct": 73.1,
+      "bbox_in_raw": [
+        227,
+        143,
+        797,
+        880
+      ],
+      "framing_input": {
+        "source": "shield_gi3.png (raw, extracted then rescaled)",
+        "edit_input": "edit_in/shield_gi4_input.png",
+        "prev_key": "#FF00FF",
+        "target_key": "#FF00FF",
+        "h_frac": 0.72,
+        "scale": 1.0589,
+        "src_size": [
+          538,
+          696
+        ],
+        "dst_size": [
+          570,
+          737
+        ],
+        "key_switched": false
+      },
+      "growth_vs_prev": {
+        "dW": 32,
+        "dH": 41,
+        "dsolid": 33301,
+        "dW_pct": 5.95,
+        "dH_pct": 5.89,
+        "dsolid_pct": 12.17
+      },
+      "qa": {
+        "bg_hex": "#FF00FF",
+        "W": 570,
+        "H": 737,
+        "out_size": [
+          590,
+          757
+        ],
+        "solid_px": 306889,
+        "coverage_pct": 73.1,
+        "residual_bg": 0,
+        "chroma_spill": 0,
+        "key_fringe": 0,
+        "interior_holes": 0,
+        "components": 1,
+        "components_before_prune": 1,
+        "pruned_px": 0,
+        "holes_filled": 0,
+        "pad_err": 0,
+        "edge_keyness_p90": 0.0,
+        "edge_keyness_max": 0.0,
+        "bbox_in_raw": [
+          227,
+          143,
+          797,
+          880
+        ]
+      }
+    },
+    {
+      "id": "shield_gi5",
+      "tier": "gi5",
+      "edit_chain_prev": "shield_gi4.png (raw)",
+      "raw_path": "raw/shield_gi5.png",
+      "png_path": "png/shield_gi5.png",
+      "raw_sha256": "6e094dee184fda821fe1e95c960d475b56c4f8c481b23b85432415b7ee1c2670",
+      "sha256": "e962c97f89dcc1c68af9998576f35e9a4748b09062611857dac026b324b9c83a",
+      "bg_hex": "#FF00FF",
+      "size": [
+        602,
+        777
+      ],
+      "output_size": [
+        622,
+        797
+      ],
+      "solid_px": 342189,
+      "coverage_pct": 73.2,
+      "bbox_in_raw": [
+        211,
+        124,
+        813,
+        901
+      ],
+      "framing_input": {
+        "source": "shield_gi4.png (raw, extracted then rescaled)",
+        "edit_input": "edit_in/shield_gi5_input.png",
+        "prev_key": "#FF00FF",
+        "target_key": "#FF00FF",
+        "h_frac": 0.76,
+        "scale": 1.0556,
+        "src_size": [
+          570,
+          737
+        ],
+        "dst_size": [
+          602,
+          778
+        ],
+        "key_switched": false
+      },
+      "growth_vs_prev": {
+        "dW": 32,
+        "dH": 40,
+        "dsolid": 35300,
+        "dW_pct": 5.61,
+        "dH_pct": 5.43,
+        "dsolid_pct": 11.5
+      },
+      "qa": {
+        "bg_hex": "#FF00FF",
+        "W": 602,
+        "H": 777,
+        "out_size": [
+          622,
+          797
+        ],
+        "solid_px": 342189,
+        "coverage_pct": 73.2,
+        "residual_bg": 0,
+        "chroma_spill": 0,
+        "key_fringe": 0,
+        "interior_holes": 0,
+        "components": 1,
+        "components_before_prune": 1,
+        "pruned_px": 0,
+        "holes_filled": 0,
+        "pad_err": 0,
+        "edge_keyness_p90": 0.0,
+        "edge_keyness_max": 0.0,
+        "bbox_in_raw": [
+          211,
+          124,
+          813,
+          901
+        ]
+      }
+    },
+    {
+      "id": "shield_gi6",
+      "tier": "gi6",
+      "edit_chain_prev": "shield_gi5.png (raw)",
+      "raw_path": "raw/shield_gi6.png",
+      "png_path": "png/shield_gi6.png",
+      "raw_sha256": "bb2c0248984c181002c1e54f47e6d1a92d72d146900ca55d7213d0359a3a80d6",
+      "sha256": "b299337dbd7242e63b6a936d2d6099b21015c33ad39377ae671994686fd344f8",
+      "bg_hex": "#00FF00",
+      "size": [
+        635,
+        819
+      ],
+      "output_size": [
+        655,
+        839
+      ],
+      "solid_px": 380610,
+      "coverage_pct": 73.2,
+      "bbox_in_raw": [
+        194,
+        102,
+        829,
+        921
+      ],
+      "framing_input": {
+        "source": "shield_gi5.png (raw, extracted then rescaled)",
+        "edit_input": "edit_in/shield_gi6_input.png",
+        "prev_key": "#FF00FF",
+        "target_key": "#00FF00",
+        "h_frac": 0.8,
+        "scale": 1.0541,
+        "src_size": [
+          602,
+          777
+        ],
+        "dst_size": [
+          635,
+          819
+        ],
+        "key_switched": true
+      },
+      "growth_vs_prev": {
+        "dW": 33,
+        "dH": 42,
+        "dsolid": 38421,
+        "dW_pct": 5.48,
+        "dH_pct": 5.41,
+        "dsolid_pct": 11.23
+      },
+      "qa": {
+        "bg_hex": "#00FF00",
+        "W": 635,
+        "H": 819,
+        "out_size": [
+          655,
+          839
+        ],
+        "solid_px": 380610,
+        "coverage_pct": 73.2,
+        "residual_bg": 0,
+        "chroma_spill": 0,
+        "key_fringe": 0,
+        "interior_holes": 0,
+        "components": 1,
+        "components_before_prune": 1,
+        "pruned_px": 0,
+        "holes_filled": 0,
+        "pad_err": 0,
+        "edge_keyness_p90": 0.0,
+        "edge_keyness_max": 0.0,
+        "bbox_in_raw": [
+          194,
+          102,
+          829,
+          921
+        ]
+      }
+    },
+    {
+      "id": "shield_gi7",
+      "tier": "gi7",
+      "edit_chain_prev": "shield_gi6.png (raw)",
+      "raw_path": "raw/shield_gi7.png",
+      "png_path": "png/shield_gi7.png",
+      "raw_sha256": "56431a14a1b28f22b25605078e1519c9065b257cd2d5a4ab58066be1199d20f2",
+      "sha256": "9f8e3ff548d8f099e9dbf66323878a1d00c5a24b65e50926ea43c5d3d43a22a4",
+      "bg_hex": "#00FF00",
+      "size": [
+        802,
+        896
+      ],
+      "output_size": [
+        822,
+        916
+      ],
+      "solid_px": 458576,
+      "coverage_pct": 63.8,
+      "bbox_in_raw": [
+        117,
+        67,
+        919,
+        963
+      ],
+      "framing_input": {
+        "source": "shield_gi6.png (raw, extracted then rescaled)",
+        "edit_input": "edit_in/shield_gi7_input.png",
+        "prev_key": "#00FF00",
+        "target_key": "#00FF00",
+        "h_frac": 0.84,
+        "scale": 1.0501,
+        "src_size": [
+          635,
+          819
+        ],
+        "dst_size": [
+          667,
+          860
+        ],
+        "key_switched": false
+      },
+      "growth_vs_prev": {
+        "dW": 167,
+        "dH": 77,
+        "dsolid": 77966,
+        "dW_pct": 26.3,
+        "dH_pct": 9.4,
+        "dsolid_pct": 20.48
+      },
+      "qa": {
+        "bg_hex": "#00FF00",
+        "W": 802,
+        "H": 896,
+        "out_size": [
+          822,
+          916
+        ],
+        "solid_px": 458576,
+        "coverage_pct": 63.8,
+        "residual_bg": 0,
+        "chroma_spill": 0,
+        "key_fringe": 0,
+        "interior_holes": 0,
+        "components": 1,
+        "components_before_prune": 1,
+        "pruned_px": 0,
+        "holes_filled": 0,
+        "pad_err": 0,
+        "edge_keyness_p90": 0.0,
+        "edge_keyness_max": 0.0,
+        "bbox_in_raw": [
+          117,
+          67,
+          919,
+          963
+        ]
+      }
+    },
+    {
+      "id": "shield_gi8",
+      "tier": "gi8",
+      "edit_chain_prev": "shield_gi7.png (raw)",
+      "raw_path": "raw/shield_gi8.png",
+      "png_path": "png/shield_gi8.png",
+      "raw_sha256": "df3c7a52a05130a9b9f927d6d9cede3727b0ef850d1dfee637fa9fd97205c8ec",
+      "sha256": "145266261682b131b4f87189b0373cb47cbb52853e3c6e62351d9f2e05770109",
+      "bg_hex": "#FF00FF",
+      "size": [
+        975,
+        910
+      ],
+      "output_size": [
+        995,
+        930
+      ],
+      "solid_px": 583823,
+      "coverage_pct": 65.8,
+      "bbox_in_raw": [
+        27,
+        52,
+        1002,
+        962
+      ],
+      "framing_input": {
+        "source": "shield_gi7.png (raw, extracted then rescaled)",
+        "edit_input": "edit_in/shield_gi8_input.png",
+        "prev_key": "#00FF00",
+        "target_key": "#FF00FF",
+        "h_frac": 0.88,
+        "scale": 1.0056,
+        "src_size": [
+          802,
+          896
+        ],
+        "dst_size": [
+          806,
+          901
+        ],
+        "key_switched": true
+      },
+      "growth_vs_prev": {
+        "dW": 173,
+        "dH": 14,
+        "dsolid": 125247,
+        "dW_pct": 21.57,
+        "dH_pct": 1.56,
+        "dsolid_pct": 27.31
+      },
+      "qa": {
+        "bg_hex": "#FF00FF",
+        "W": 975,
+        "H": 910,
+        "out_size": [
+          995,
+          930
+        ],
+        "solid_px": 583823,
+        "coverage_pct": 65.8,
+        "residual_bg": 0,
+        "chroma_spill": 0,
+        "key_fringe": 0,
+        "interior_holes": 0,
+        "components": 1,
+        "components_before_prune": 18,
+        "pruned_px": 241,
+        "holes_filled": 0,
+        "pad_err": 0,
+        "edge_keyness_p90": 0.0,
+        "edge_keyness_max": 0.0,
+        "bbox_in_raw": [
+          27,
+          52,
+          1002,
+          962
+        ]
+      }
+    },
+    {
+      "id": "shield_gi9",
+      "tier": "gi9",
+      "edit_chain_prev": "shield_gi8.png (raw)",
+      "raw_path": "raw/shield_gi9.png",
+      "png_path": "png/shield_gi9.png",
+      "raw_sha256": "4545522f5d91e9c88ed5d84db7d521257c9f24325e1cf44896b02f18037a4674",
+      "sha256": "22d33d69b62af8410d49f94f71ac20039d8c9495718c9a24c2a227e096f515f4",
+      "bg_hex": "#00FF00",
+      "size": [
+        982,
+        926
+      ],
+      "output_size": [
+        1002,
+        946
+      ],
+      "solid_px": 608039,
+      "coverage_pct": 66.9,
+      "bbox_in_raw": [
+        22,
+        51,
+        1004,
+        977
+      ],
+      "framing_input": {
+        "source": "shield_gi8.png (raw, extracted then rescaled)",
+        "edit_input": "edit_in/shield_gi9_input.png",
+        "prev_key": "#FF00FF",
+        "target_key": "#00FF00",
+        "h_frac": 0.92,
+        "scale": 1.0256,
+        "src_size": [
+          975,
+          910
+        ],
+        "dst_size": [
+          1000,
+          933
+        ],
+        "key_switched": true
+      },
+      "growth_vs_prev": {
+        "dW": 7,
+        "dH": 16,
+        "dsolid": 24216,
+        "dW_pct": 0.72,
+        "dH_pct": 1.76,
+        "dsolid_pct": 4.15
+      },
+      "qa": {
+        "bg_hex": "#00FF00",
+        "W": 982,
+        "H": 926,
+        "out_size": [
+          1002,
+          946
+        ],
+        "solid_px": 608039,
+        "coverage_pct": 66.9,
+        "residual_bg": 0,
+        "chroma_spill": 0,
+        "key_fringe": 0,
+        "interior_holes": 0,
+        "components": 1,
+        "components_before_prune": 1,
+        "pruned_px": 0,
+        "holes_filled": 0,
+        "pad_err": 0,
+        "edge_keyness_p90": 0.0,
+        "edge_keyness_max": 0.0,
+        "bbox_in_raw": [
+          22,
+          51,
+          1004,
+          977
+        ]
+      }
+    }
+  ],
+  "backs": [
+    {
+      "id": "shield_back_gi0",
+      "tier": "gi0",
+      "png_path": "png/shield_back_gi0.png",
+      "sha256": "b525798a92710851c46c1191ccf484375f36ba73b0812b2e2ee858426cb361d9",
+      "mirrored_from": "png/shield_gi0.png (FLIP_LEFT_RIGHT)",
+      "size": [
+        458,
+        589
+      ],
+      "silhouette_iou": 1.0,
+      "alpha_bit_identical": true,
+      "rim_zone_preserved": 0.998711,
+      "interior_method": "erode_rect rx=36 ry=53",
+      "interior_px": 106836,
+      "interior_frac": 0.577,
+      "rim_color_rgb": [
+        98,
+        96,
+        94
+      ]
+    },
+    {
+      "id": "shield_back_gi1",
+      "tier": "gi1",
+      "png_path": "png/shield_back_gi1.png",
+      "sha256": "f9d53bbf016343461a2654d59d8d88faac92e2e66da4ae1f51c58c7662223e3f",
+      "mirrored_from": "png/shield_gi1.png (FLIP_LEFT_RIGHT)",
+      "size": [
+        500,
+        641
+      ],
+      "silhouette_iou": 1.0,
+      "alpha_bit_identical": true,
+      "rim_zone_preserved": 0.998493,
+      "interior_method": "erode_rect rx=64 ry=60",
+      "interior_px": 100532,
+      "interior_frac": 0.462,
+      "rim_color_rgb": [
+        95,
+        93,
+        91
+      ]
+    },
+    {
+      "id": "shield_back_gi2",
+      "tier": "gi2",
+      "png_path": "png/shield_back_gi2.png",
+      "sha256": "14cc844fc708401d034593ef6e8c42b7f635c87f1b20526aacd55d94cdbce974",
+      "mirrored_from": "png/shield_gi2.png (FLIP_LEFT_RIGHT)",
+      "size": [
+        526,
+        675
+      ],
+      "silhouette_iou": 1.0,
+      "alpha_bit_identical": true,
+      "rim_zone_preserved": 0.999092,
+      "interior_method": "erode_rect rx=64 ry=76",
+      "interior_px": 105785,
+      "interior_frac": 0.437,
+      "rim_color_rgb": [
+        119,
+        78,
+        53
+      ]
+    },
+    {
+      "id": "shield_back_gi3",
+      "tier": "gi3",
+      "png_path": "png/shield_back_gi3.png",
+      "sha256": "0457ba90bb5250a6ecc0f6af629fe953611d4ffebb413dbc74a05c5f9bb845c6",
+      "mirrored_from": "png/shield_gi3.png (FLIP_LEFT_RIGHT)",
+      "size": [
+        558,
+        716
+      ],
+      "silhouette_iou": 1.0,
+      "alpha_bit_identical": true,
+      "rim_zone_preserved": 0.998162,
+      "interior_method": "erode_rect rx=44 ry=58",
+      "interior_px": 162450,
+      "interior_frac": 0.594,
+      "rim_color_rgb": [
+        75,
+        87,
+        101
+      ]
+    },
+    {
+      "id": "shield_back_gi4",
+      "tier": "gi4",
+      "png_path": "png/shield_back_gi4.png",
+      "sha256": "48e37bff1b3c05b851402bc66eef852687148d7c76e6b7607463b9f2d160245b",
+      "mirrored_from": "png/shield_gi4.png (FLIP_LEFT_RIGHT)",
+      "size": [
+        590,
+        757
+      ],
+      "silhouette_iou": 1.0,
+      "alpha_bit_identical": true,
+      "rim_zone_preserved": 0.997783,
+      "interior_method": "erode_rect rx=50 ry=60",
+      "interior_px": 179627,
+      "interior_frac": 0.585,
+      "rim_color_rgb": [
+        71,
+        83,
+        97
+      ]
+    },
+    {
+      "id": "shield_back_gi5",
+      "tier": "gi5",
+      "png_path": "png/shield_back_gi5.png",
+      "sha256": "d7a5ac09b4931c5173721d97c495e31d97d4ef5076d5802967bf46c907756038",
+      "mirrored_from": "png/shield_gi5.png (FLIP_LEFT_RIGHT)",
+      "size": [
+        622,
+        797
+      ],
+      "silhouette_iou": 1.0,
+      "alpha_bit_identical": true,
+      "rim_zone_preserved": 0.998879,
+      "interior_method": "erode_rect rx=52 ry=66",
+      "interior_px": 198673,
+      "interior_frac": 0.581,
+      "rim_color_rgb": [
+        81,
+        61,
+        44
+      ]
+    },
+    {
+      "id": "shield_back_gi6",
+      "tier": "gi6",
+      "png_path": "png/shield_back_gi6.png",
+      "sha256": "cf6bfc6d1e8df2894e2ea2a827fd6a7ce33efe9659312aca86456d3ce5a33384",
+      "mirrored_from": "png/shield_gi6.png (FLIP_LEFT_RIGHT)",
+      "size": [
+        655,
+        839
+      ],
+      "silhouette_iou": 1.0,
+      "alpha_bit_identical": true,
+      "rim_zone_preserved": 0.999011,
+      "interior_method": "erode_rect rx=72 ry=72",
+      "interior_px": 197322,
+      "interior_frac": 0.518,
+      "rim_color_rgb": [
+        92,
+        66,
+        42
+      ]
+    },
+    {
+      "id": "shield_back_gi7",
+      "tier": "gi7",
+      "png_path": "png/shield_back_gi7.png",
+      "sha256": "b9a00e1352eab2ac03b80c5e37b41be73004b2aaf366f9e4c8f561efb913f6d1",
+      "mirrored_from": "png/shield_gi7.png (FLIP_LEFT_RIGHT)",
+      "size": [
+        822,
+        916
+      ],
+      "silhouette_iou": 1.0,
+      "alpha_bit_identical": true,
+      "rim_zone_preserved": 0.996846,
+      "interior_method": "opening R=115 + erode r=55",
+      "interior_px": 269400,
+      "interior_frac": 0.587,
+      "rim_color_rgb": [
+        108,
+        72,
+        43
+      ]
+    },
+    {
+      "id": "shield_back_gi8",
+      "tier": "gi8",
+      "png_path": "png/shield_back_gi8.png",
+      "sha256": "4823270a4be25be347b264c72ee3daae90c63e580efa60472f1393db8f7d3978",
+      "mirrored_from": "png/shield_gi8.png (FLIP_LEFT_RIGHT)",
+      "size": [
+        995,
+        930
+      ],
+      "silhouette_iou": 1.0,
+      "alpha_bit_identical": true,
+      "rim_zone_preserved": 0.997768,
+      "interior_method": "flood gray>=110 + hole fill + closing 20px",
+      "interior_px": 234552,
+      "interior_frac": 0.402,
+      "rim_color_rgb": [
+        218,
+        174,
+        123
+      ]
+    },
+    {
+      "id": "shield_back_gi9",
+      "tier": "gi9",
+      "png_path": "png/shield_back_gi9.png",
+      "sha256": "5d7e106354f1f4629cca4b616f978a81d7d660ccb91cde83fa3e410e815356c7",
+      "mirrored_from": "png/shield_gi9.png (FLIP_LEFT_RIGHT)",
+      "size": [
+        1002,
+        946
+      ],
+      "silhouette_iou": 1.0,
+      "alpha_bit_identical": true,
+      "rim_zone_preserved": 0.997673,
+      "interior_method": "flood gray>=30 + hole fill + closing 20px",
+      "interior_px": 265150,
+      "interior_frac": 0.436,
+      "rim_color_rgb": [
+        62,
+        57,
+        76
+      ]
+    }
+  ],
+  "review_sheet": "review_shield_linear10.png"
+}
