@@ -1,0 +1,1215 @@
+{
+  "task": "equip-linear10 cape: cape_back ×10 + cape_top_slim ×10 (gi0→gi9 single-line --edit evolution chains)",
+  "repo": "hyeongi-kim/abyss-shards-ota",
+  "base_main": "fe79c3b41399a4d13b37e3900c0128be9dcd898f",
+  "branch": "art/equip-linear10-cape",
+  "produced_at": "2026-12-30T11:01:51+09:00",
+  "method": {
+    "chain": "진짜 1줄 --edit 체인 2개(독립·병렬): cape_back gi0→gi9, cape_top_slim gi0→gi9. gi0은 수신 기준 이미지(3-cape.png / 4-cape_top_slim.png)를 --edit 시드로 사용(각 체인 1장), gi(n)은 직전 raw gi(n-1) 1장만 --edit 입력으로 사용. 다른 참조·중간 합성 없음.",
+    "tool": "images <prompt> --edit <prev raw> --out <raw path> (skills/media-generation)",
+    "raw_sizes": "cape_back: 1024×1024 전부 / cape_top_slim: 1178×864 전부"
+  },
+  "design_ladder": {
+    "cape_back": {
+      "gi0": "낡음/일반 — 거친 무광 천(칙칙한 회갈색), 소박한 밧줄 매듭, 해진 자락",
+      "gi1": "튼튼 — 두꺼운 갈색 직물, 가죽 박음질 테두리, 철 버클 목끈",
+      "gi2": "고급 — 황토빛 천, 청동 리벳·테두리 보강, 가벼운 스크롤 문양",
+      "gi3": "희귀 — 스틸 블루 천, 강철/건메탈 트리밍, 입체 견부(어깨 장식)",
+      "gi4": "영웅 — 은장 테두리·은 자수, 이중 견부 버클, 푸른 보석 1개",
+      "gi5": "고대 — 흑철/짙은 원단, 금 테두리, 룬 각인 시작",
+      "gi6": "전설 — 진홍+금, 붉은 룬 자수, 붉은 보석 (키 #00FF00)",
+      "gi7": "신화 — 다층 룬, 대형 보석, 화려한 견부·다층 자락·프린지 (키 #00FF00)",
+      "gi8": "태초 — 금백 신광, 찬란한 황금 이중 날개, 다층 망토 (키 #FF00FF)",
+      "gi9": "심연 — 보라·청록 균열/코어 보석, 어둠의 날개, 최상위 다층 망토 (키 #00FF00)"
+    },
+    "cape_top_slim": {
+      "gi0": "낡음/일반 — 거친 무광 천, 밧줄 매듭, 해진 가장자리",
+      "gi1": "튼튼 — 두꺼운 갈색 직물, 가죽 박음질 테두리, 철 링 버클",
+      "gi2": "고급 — 황토빛 천, 청동 리벳·테두리 보강, 부조 문양",
+      "gi3": "희귀 — 스틸 블루 천, 강철 트리밍, 입체로 선 깃",
+      "gi4": "영웅 — 은장 테두리, 이중 견부 버클, 푸른 보석 1개",
+      "gi5": "고대 — 흑철/짙은 원단, 금 테두리, 룬 각인 시작",
+      "gi6": "전설 — 진홍+금, 붉은 룬 자수, 붉은 보석 (키 #00FF00)",
+      "gi7": "신화 — 다층 룬, 대형 보석, 주름 다층 깃 (키 #00FF00)",
+      "gi8": "태초 — 금백 신광, 황금 날개 장식, 황금 보석 (키 #FF00FF)",
+      "gi9": "심연 — 보라·청록 코어 보석, 균열 무늬, 최상위 다층 깃 (키 #00FF00)"
+    }
+  },
+  "chroma_key": {
+    "default": "#FF00FF",
+    "green_parts": [
+      "cape_back_gi6",
+      "cape_back_gi7",
+      "cape_back_gi9",
+      "cape_top_slim_gi6",
+      "cape_top_slim_gi7",
+      "cape_top_slim_gi9"
+    ],
+    "green_reason": "진홍/보라/청록(붉은 룬·심연 보라·청록 코어) 번짐 방지를 위해 gi6/gi7/gi9는 #00FF00 사용 (소드/아머 선형 10등급 그리드와 동일한 키 색 규칙: gi6·gi7 그린, gi8 마젠타, gi9 그린)",
+    "postprocess": "unpremultiply + despill → 반투명 경계 픽셀은 인접 불투명 내부 색으로 컬러 풀(보색 후광 제거) → 경계 1~2px 키 틴트 스크럽 → 알파 bbox 크롭 + 10px 투명 패딩 → 단일 최대 컴포넌트 → 내부 핀홀 0 (cape_top_slim의 목 구멍만 투명 유지) → 투명 픽셀 엣지 컬러 블리드(4px)",
+    "resample": "단조 증가 달성을 위해 자연 추출 크기에서 프리멀티플라이드 Lanczos 리샘플(모두 축소 또는 0.99 근접) + 리샘플 후 핀홀(1~2px) 보정 및 경계 재정리. 목표 content 폭: cape_back 560→956, cape_top_slim 580→1100"
+  },
+  "count": 20,
+  "items": [
+    {
+      "id": "cape_back_gi0",
+      "part": "cape_back",
+      "gi_tier": "gi0",
+      "edit_input": "memory/clones/db62540b-kimhyeongi309/pickle/2026-12-30-1031/received/3-cape.png",
+      "bg_hex": "#FF00FF",
+      "raw_path": "incoming/equip-linear10/cape/raw/cape_back_gi0.png",
+      "png_path": "incoming/equip-linear10/cape/png/cape_back_gi0.png",
+      "raw_size": [
+        1024,
+        1024
+      ],
+      "natural_extract_size": [
+        910,
+        844
+      ],
+      "size": [
+        560,
+        519
+      ],
+      "output_size": [
+        580,
+        539
+      ],
+      "scale_from_natural": 0.6154,
+      "anchor": [
+        280.0,
+        0.0
+      ],
+      "origin_norm": [
+        0.5,
+        0.0
+      ],
+      "raw_sha256": "f1372fa12a9f1ad4b966736fb096d727c1ca482bb0a16b77e53786c2d1d3e7e6",
+      "sha256": "5669a6132302a5273b135525b9a4decf98239e6c0fccdb8e6431bab1fb23afe1",
+      "qa": {
+        "bg_key": "#FF00FF",
+        "residual_chroma_px": 0,
+        "residual_chroma_px_strict": 0,
+        "opposite_key_hue_px": 9,
+        "holes_filled_pinholes_raw": 0,
+        "pinholes_filled_after_resample_px": 0,
+        "interior_holes_final": [],
+        "components": 1,
+        "solid_px": 171503,
+        "coverage_pct": 59.77,
+        "edge_keyness_mean": -9.32,
+        "edge_keyness_max": 0,
+        "pad_px": 10,
+        "raw_touch_edges": [
+          false,
+          false,
+          false,
+          false
+        ]
+      }
+    },
+    {
+      "id": "cape_back_gi1",
+      "part": "cape_back",
+      "gi_tier": "gi1",
+      "edit_input": "incoming/equip-linear10/cape/raw/cape_back_gi0.png",
+      "bg_hex": "#FF00FF",
+      "raw_path": "incoming/equip-linear10/cape/raw/cape_back_gi1.png",
+      "png_path": "incoming/equip-linear10/cape/png/cape_back_gi1.png",
+      "raw_size": [
+        1024,
+        1024
+      ],
+      "natural_extract_size": [
+        898,
+        844
+      ],
+      "size": [
+        594,
+        558
+      ],
+      "output_size": [
+        614,
+        578
+      ],
+      "scale_from_natural": 0.6615,
+      "anchor": [
+        297.0,
+        0.0
+      ],
+      "origin_norm": [
+        0.5,
+        0.0
+      ],
+      "raw_sha256": "bd62ae0af4a4fc3cc4e37e88b35a4f0a0a3ce585936cf282367479c4506280d2",
+      "sha256": "bfeaafcd5c42d38c65b79b834e5a5d82a46aa73e06a3e06ee80bf168fd82fb90",
+      "qa": {
+        "bg_key": "#FF00FF",
+        "residual_chroma_px": 0,
+        "residual_chroma_px_strict": 0,
+        "opposite_key_hue_px": 0,
+        "holes_filled_pinholes_raw": 0,
+        "pinholes_filled_after_resample_px": 0,
+        "interior_holes_final": [],
+        "components": 1,
+        "solid_px": 199187,
+        "coverage_pct": 60.87,
+        "edge_keyness_mean": -9.93,
+        "edge_keyness_max": 0,
+        "pad_px": 10,
+        "raw_touch_edges": [
+          false,
+          false,
+          false,
+          false
+        ]
+      }
+    },
+    {
+      "id": "cape_back_gi2",
+      "part": "cape_back",
+      "gi_tier": "gi2",
+      "edit_input": "incoming/equip-linear10/cape/raw/cape_back_gi1.png",
+      "bg_hex": "#FF00FF",
+      "raw_path": "incoming/equip-linear10/cape/raw/cape_back_gi2.png",
+      "png_path": "incoming/equip-linear10/cape/png/cape_back_gi2.png",
+      "raw_size": [
+        1024,
+        1024
+      ],
+      "natural_extract_size": [
+        899,
+        844
+      ],
+      "size": [
+        630,
+        591
+      ],
+      "output_size": [
+        650,
+        611
+      ],
+      "scale_from_natural": 0.7008,
+      "anchor": [
+        315.0,
+        0.0
+      ],
+      "origin_norm": [
+        0.5,
+        0.0
+      ],
+      "raw_sha256": "06bdd6ef419857f24c6ed63bfe667b1727cbed6ca8df2218b8857f55cca39952",
+      "sha256": "5c42bdd645fb3edaa6586477eea5afab6d649471d0f3e2cb13046e1c6f6da847",
+      "qa": {
+        "bg_key": "#FF00FF",
+        "residual_chroma_px": 0,
+        "residual_chroma_px_strict": 0,
+        "opposite_key_hue_px": 0,
+        "holes_filled_pinholes_raw": 0,
+        "pinholes_filled_after_resample_px": 0,
+        "interior_holes_final": [],
+        "components": 1,
+        "solid_px": 223545,
+        "coverage_pct": 60.87,
+        "edge_keyness_mean": -10.84,
+        "edge_keyness_max": 0,
+        "pad_px": 10,
+        "raw_touch_edges": [
+          false,
+          false,
+          false,
+          false
+        ]
+      }
+    },
+    {
+      "id": "cape_back_gi3",
+      "part": "cape_back",
+      "gi_tier": "gi3",
+      "edit_input": "incoming/equip-linear10/cape/raw/cape_back_gi2.png",
+      "bg_hex": "#FF00FF",
+      "raw_path": "incoming/equip-linear10/cape/raw/cape_back_gi3.png",
+      "png_path": "incoming/equip-linear10/cape/png/cape_back_gi3.png",
+      "raw_size": [
+        1024,
+        1024
+      ],
+      "natural_extract_size": [
+        898,
+        844
+      ],
+      "size": [
+        669,
+        629
+      ],
+      "output_size": [
+        689,
+        649
+      ],
+      "scale_from_natural": 0.745,
+      "anchor": [
+        334.5,
+        0.0
+      ],
+      "origin_norm": [
+        0.5,
+        0.0
+      ],
+      "raw_sha256": "78a266578cd19fab1b284c50a73ec24ab7cd9e489333667d9940bf0d42b52a24",
+      "sha256": "fba81b907946bac4b14542f2721b3c98c981c5aa04e1d472c1e226bba49b80f4",
+      "qa": {
+        "bg_key": "#FF00FF",
+        "residual_chroma_px": 0,
+        "residual_chroma_px_strict": 0,
+        "opposite_key_hue_px": 0,
+        "holes_filled_pinholes_raw": 0,
+        "pinholes_filled_after_resample_px": 0,
+        "interior_holes_final": [],
+        "components": 1,
+        "solid_px": 253365,
+        "coverage_pct": 61.09,
+        "edge_keyness_mean": -12.07,
+        "edge_keyness_max": 0,
+        "pad_px": 10,
+        "raw_touch_edges": [
+          false,
+          false,
+          false,
+          false
+        ]
+      }
+    },
+    {
+      "id": "cape_back_gi4",
+      "part": "cape_back",
+      "gi_tier": "gi4",
+      "edit_input": "incoming/equip-linear10/cape/raw/cape_back_gi3.png",
+      "bg_hex": "#FF00FF",
+      "raw_path": "incoming/equip-linear10/cape/raw/cape_back_gi4.png",
+      "png_path": "incoming/equip-linear10/cape/png/cape_back_gi4.png",
+      "raw_size": [
+        1024,
+        1024
+      ],
+      "natural_extract_size": [
+        899,
+        844
+      ],
+      "size": [
+        710,
+        667
+      ],
+      "output_size": [
+        730,
+        687
+      ],
+      "scale_from_natural": 0.7898,
+      "anchor": [
+        355.0,
+        0.0
+      ],
+      "origin_norm": [
+        0.5,
+        0.0
+      ],
+      "raw_sha256": "0c16e3a681b56f5b37b7856bcec66e263a27e72faac22c3e54c2d78211a34db9",
+      "sha256": "5256b9ece14c035759db5d918935ce90b75e60ad0a34b31177a387c239991ec2",
+      "qa": {
+        "bg_key": "#FF00FF",
+        "residual_chroma_px": 0,
+        "residual_chroma_px_strict": 0,
+        "opposite_key_hue_px": 0,
+        "holes_filled_pinholes_raw": 0,
+        "pinholes_filled_after_resample_px": 0,
+        "interior_holes_final": [],
+        "components": 1,
+        "solid_px": 284644,
+        "coverage_pct": 61.11,
+        "edge_keyness_mean": -10.06,
+        "edge_keyness_max": 0,
+        "pad_px": 10,
+        "raw_touch_edges": [
+          false,
+          false,
+          false,
+          false
+        ]
+      }
+    },
+    {
+      "id": "cape_back_gi5",
+      "part": "cape_back",
+      "gi_tier": "gi5",
+      "edit_input": "incoming/equip-linear10/cape/raw/cape_back_gi4.png",
+      "bg_hex": "#FF00FF",
+      "raw_path": "incoming/equip-linear10/cape/raw/cape_back_gi5.png",
+      "png_path": "incoming/equip-linear10/cape/png/cape_back_gi5.png",
+      "raw_size": [
+        1024,
+        1024
+      ],
+      "natural_extract_size": [
+        899,
+        844
+      ],
+      "size": [
+        753,
+        707
+      ],
+      "output_size": [
+        773,
+        727
+      ],
+      "scale_from_natural": 0.8376,
+      "anchor": [
+        376.5,
+        0.0
+      ],
+      "origin_norm": [
+        0.5,
+        0.0
+      ],
+      "raw_sha256": "00515bac0294738a83f6a5598d1387230dd384bc522ed777364a808eb8467331",
+      "sha256": "45d40fdebac89300d35f01a8ecf044c9a9f43ba10fa59a3636e7fc4bad6b2713",
+      "qa": {
+        "bg_key": "#FF00FF",
+        "residual_chroma_px": 0,
+        "residual_chroma_px_strict": 0,
+        "opposite_key_hue_px": 0,
+        "holes_filled_pinholes_raw": 0,
+        "pinholes_filled_after_resample_px": 0,
+        "interior_holes_final": [],
+        "components": 1,
+        "solid_px": 320096,
+        "coverage_pct": 61.16,
+        "edge_keyness_mean": -6.01,
+        "edge_keyness_max": 0,
+        "pad_px": 10,
+        "raw_touch_edges": [
+          false,
+          false,
+          false,
+          false
+        ]
+      }
+    },
+    {
+      "id": "cape_back_gi6",
+      "part": "cape_back",
+      "gi_tier": "gi6",
+      "edit_input": "incoming/equip-linear10/cape/raw/cape_back_gi5.png",
+      "bg_hex": "#00FF00",
+      "raw_path": "incoming/equip-linear10/cape/raw/cape_back_gi6.png",
+      "png_path": "incoming/equip-linear10/cape/png/cape_back_gi6.png",
+      "raw_size": [
+        1024,
+        1024
+      ],
+      "natural_extract_size": [
+        898,
+        844
+      ],
+      "size": [
+        798,
+        750
+      ],
+      "output_size": [
+        818,
+        770
+      ],
+      "scale_from_natural": 0.8886,
+      "anchor": [
+        399.0,
+        0.0
+      ],
+      "origin_norm": [
+        0.5,
+        0.0
+      ],
+      "raw_sha256": "7f228f6ac6964160ea18285817d2589defb50685a03303b81cb16dce763c97fe",
+      "sha256": "8de747ad2aef5d579bf74b76dbd2178d9e4b0177ecdbfd3a358e2cd32dc8cbda",
+      "qa": {
+        "bg_key": "#00FF00",
+        "residual_chroma_px": 0,
+        "residual_chroma_px_strict": 0,
+        "opposite_key_hue_px": 0,
+        "holes_filled_pinholes_raw": 0,
+        "pinholes_filled_after_resample_px": 0,
+        "interior_holes_final": [],
+        "components": 1,
+        "solid_px": 361374,
+        "coverage_pct": 61.19,
+        "edge_keyness_mean": -8.08,
+        "edge_keyness_max": 0,
+        "pad_px": 10,
+        "raw_touch_edges": [
+          false,
+          false,
+          false,
+          false
+        ]
+      }
+    },
+    {
+      "id": "cape_back_gi7",
+      "part": "cape_back",
+      "gi_tier": "gi7",
+      "edit_input": "incoming/equip-linear10/cape/raw/cape_back_gi6.png",
+      "bg_hex": "#00FF00",
+      "raw_path": "incoming/equip-linear10/cape/raw/cape_back_gi7.png",
+      "png_path": "incoming/equip-linear10/cape/png/cape_back_gi7.png",
+      "raw_size": [
+        1024,
+        1024
+      ],
+      "natural_extract_size": [
+        918,
+        856
+      ],
+      "size": [
+        848,
+        791
+      ],
+      "output_size": [
+        868,
+        811
+      ],
+      "scale_from_natural": 0.9237,
+      "anchor": [
+        424.0,
+        0.0
+      ],
+      "origin_norm": [
+        0.5,
+        0.0
+      ],
+      "raw_sha256": "b8fe96cc3a057e3127e1745a3eb3b94d95aa8288efd997b1c01cf5b1dd18bf6a",
+      "sha256": "e1f7dd52c05f49dfdda31ab075cacf67919246900a555c9e2b5b96fa13601151",
+      "qa": {
+        "bg_key": "#00FF00",
+        "residual_chroma_px": 0,
+        "residual_chroma_px_strict": 0,
+        "opposite_key_hue_px": 19,
+        "holes_filled_pinholes_raw": 687,
+        "pinholes_filled_after_resample_px": 2,
+        "interior_holes_final": [],
+        "components": 1,
+        "solid_px": 407561,
+        "coverage_pct": 61.9,
+        "edge_keyness_mean": -13.1,
+        "edge_keyness_max": 0,
+        "pad_px": 10,
+        "raw_touch_edges": [
+          false,
+          false,
+          false,
+          false
+        ]
+      }
+    },
+    {
+      "id": "cape_back_gi8",
+      "part": "cape_back",
+      "gi_tier": "gi8",
+      "edit_input": "incoming/equip-linear10/cape/raw/cape_back_gi7.png",
+      "bg_hex": "#FF00FF",
+      "raw_path": "incoming/equip-linear10/cape/raw/cape_back_gi8.png",
+      "png_path": "incoming/equip-linear10/cape/png/cape_back_gi8.png",
+      "raw_size": [
+        1024,
+        1024
+      ],
+      "natural_extract_size": [
+        965,
+        905
+      ],
+      "size": [
+        900,
+        844
+      ],
+      "output_size": [
+        920,
+        864
+      ],
+      "scale_from_natural": 0.9326,
+      "anchor": [
+        450.0,
+        0.0
+      ],
+      "origin_norm": [
+        0.5,
+        0.0
+      ],
+      "raw_sha256": "cf2a63aa8c706ffee18853bec1d864439baf50201c34de86f24babcc6b51e03a",
+      "sha256": "c2144091f5c157ea1527e287be637256e56956828e84c53cd9eddea8d5531d49",
+      "qa": {
+        "bg_key": "#FF00FF",
+        "residual_chroma_px": 0,
+        "residual_chroma_px_strict": 0,
+        "opposite_key_hue_px": 12,
+        "holes_filled_pinholes_raw": 513,
+        "pinholes_filled_after_resample_px": 12,
+        "interior_holes_final": [],
+        "components": 1,
+        "solid_px": 495402,
+        "coverage_pct": 66.62,
+        "edge_keyness_mean": -12.15,
+        "edge_keyness_max": 0,
+        "pad_px": 10,
+        "raw_touch_edges": [
+          false,
+          false,
+          false,
+          false
+        ]
+      }
+    },
+    {
+      "id": "cape_back_gi9",
+      "part": "cape_back",
+      "gi_tier": "gi9",
+      "edit_input": "incoming/equip-linear10/cape/raw/cape_back_gi8.png",
+      "bg_hex": "#00FF00",
+      "raw_path": "incoming/equip-linear10/cape/raw/cape_back_gi9.png",
+      "png_path": "incoming/equip-linear10/cape/png/cape_back_gi9.png",
+      "raw_size": [
+        1024,
+        1024
+      ],
+      "natural_extract_size": [
+        967,
+        906
+      ],
+      "size": [
+        956,
+        896
+      ],
+      "output_size": [
+        976,
+        916
+      ],
+      "scale_from_natural": 0.9886,
+      "anchor": [
+        478.0,
+        0.0
+      ],
+      "origin_norm": [
+        0.5,
+        0.0
+      ],
+      "raw_sha256": "f96c132f0ccb4ff9fa2d4ff7c1147112ee50f896bae9d93803c9d2c77feecf2f",
+      "sha256": "edcafaabcbf86ef18d055f8f530947433cece29322c7e9bfd89e6a269033d594",
+      "qa": {
+        "bg_key": "#00FF00",
+        "residual_chroma_px": 0,
+        "residual_chroma_px_strict": 0,
+        "opposite_key_hue_px": 88,
+        "holes_filled_pinholes_raw": 962,
+        "pinholes_filled_after_resample_px": 21,
+        "interior_holes_final": [],
+        "components": 1,
+        "solid_px": 556638,
+        "coverage_pct": 66.73,
+        "edge_keyness_mean": -13.05,
+        "edge_keyness_max": 0,
+        "pad_px": 10,
+        "raw_touch_edges": [
+          false,
+          false,
+          false,
+          false
+        ]
+      }
+    },
+    {
+      "id": "cape_top_slim_gi0",
+      "part": "cape_top_slim",
+      "gi_tier": "gi0",
+      "edit_input": "memory/clones/db62540b-kimhyeongi309/pickle/2026-12-30-1031/received/4-cape_top_slim.png",
+      "bg_hex": "#FF00FF",
+      "raw_path": "incoming/equip-linear10/cape/raw/cape_top_slim_gi0.png",
+      "png_path": "incoming/equip-linear10/cape/png/cape_top_slim_gi0.png",
+      "raw_size": [
+        1178,
+        864
+      ],
+      "natural_extract_size": [
+        1029,
+        725
+      ],
+      "size": [
+        580,
+        409
+      ],
+      "output_size": [
+        600,
+        429
+      ],
+      "scale_from_natural": 0.5637,
+      "anchor": [
+        290.0,
+        204.5
+      ],
+      "origin_norm": [
+        0.5,
+        0.5
+      ],
+      "raw_sha256": "fbcf65a81e8a7e8cb596acefab424921c13e42f38afe0f616251e882f51b65e2",
+      "sha256": "6018c7774ad63a65b2f7fbd92551b3bca35e8e3c2f83895f0aadfc970339b703",
+      "qa": {
+        "bg_key": "#FF00FF",
+        "residual_chroma_px": 0,
+        "residual_chroma_px_strict": 0,
+        "opposite_key_hue_px": 7,
+        "holes_filled_pinholes_raw": 0,
+        "pinholes_filled_after_resample_px": 0,
+        "interior_holes_final": [
+          27396
+        ],
+        "components": 1,
+        "solid_px": 139636,
+        "coverage_pct": 60.04,
+        "edge_keyness_mean": -9.31,
+        "edge_keyness_max": 0,
+        "pad_px": 10,
+        "raw_touch_edges": [
+          false,
+          false,
+          false,
+          false
+        ]
+      }
+    },
+    {
+      "id": "cape_top_slim_gi1",
+      "part": "cape_top_slim",
+      "gi_tier": "gi1",
+      "edit_input": "incoming/equip-linear10/cape/raw/cape_top_slim_gi0.png",
+      "bg_hex": "#FF00FF",
+      "raw_path": "incoming/equip-linear10/cape/raw/cape_top_slim_gi1.png",
+      "png_path": "incoming/equip-linear10/cape/png/cape_top_slim_gi1.png",
+      "raw_size": [
+        1178,
+        864
+      ],
+      "natural_extract_size": [
+        1025,
+        726
+      ],
+      "size": [
+        623,
+        441
+      ],
+      "output_size": [
+        643,
+        461
+      ],
+      "scale_from_natural": 0.6078,
+      "anchor": [
+        311.5,
+        220.5
+      ],
+      "origin_norm": [
+        0.5,
+        0.5
+      ],
+      "raw_sha256": "b8fad6bbd39c6d247202b2aaca92400d969fecd6d9cde8decbe47c69ce58958c",
+      "sha256": "73b4c0b06ec95fa5fd85dc54ec40938b5fc91e2fe738d97f4873a2c5f431d8e9",
+      "qa": {
+        "bg_key": "#FF00FF",
+        "residual_chroma_px": 0,
+        "residual_chroma_px_strict": 0,
+        "opposite_key_hue_px": 0,
+        "holes_filled_pinholes_raw": 0,
+        "pinholes_filled_after_resample_px": 0,
+        "interior_holes_final": [
+          31456
+        ],
+        "components": 1,
+        "solid_px": 160551,
+        "coverage_pct": 59.58,
+        "edge_keyness_mean": -11.02,
+        "edge_keyness_max": -2,
+        "pad_px": 10,
+        "raw_touch_edges": [
+          false,
+          false,
+          false,
+          false
+        ]
+      }
+    },
+    {
+      "id": "cape_top_slim_gi2",
+      "part": "cape_top_slim",
+      "gi_tier": "gi2",
+      "edit_input": "incoming/equip-linear10/cape/raw/cape_top_slim_gi1.png",
+      "bg_hex": "#FF00FF",
+      "raw_path": "incoming/equip-linear10/cape/raw/cape_top_slim_gi2.png",
+      "png_path": "incoming/equip-linear10/cape/png/cape_top_slim_gi2.png",
+      "raw_size": [
+        1178,
+        864
+      ],
+      "natural_extract_size": [
+        1025,
+        726
+      ],
+      "size": [
+        669,
+        474
+      ],
+      "output_size": [
+        689,
+        494
+      ],
+      "scale_from_natural": 0.6527,
+      "anchor": [
+        334.5,
+        237.0
+      ],
+      "origin_norm": [
+        0.5,
+        0.5
+      ],
+      "raw_sha256": "d75c81ee4dfb6e9e40934eaaced7e326b9b327ccaf9e71ab5841c200a3102220",
+      "sha256": "281762fe81647dcb44e033e9c1d0af16e15ac98529ec44a57d2dcb80b62b703f",
+      "qa": {
+        "bg_key": "#FF00FF",
+        "residual_chroma_px": 0,
+        "residual_chroma_px_strict": 0,
+        "opposite_key_hue_px": 0,
+        "holes_filled_pinholes_raw": 0,
+        "pinholes_filled_after_resample_px": 0,
+        "interior_holes_final": [
+          36339
+        ],
+        "components": 1,
+        "solid_px": 185464,
+        "coverage_pct": 59.71,
+        "edge_keyness_mean": -12.15,
+        "edge_keyness_max": -1,
+        "pad_px": 10,
+        "raw_touch_edges": [
+          false,
+          false,
+          false,
+          false
+        ]
+      }
+    },
+    {
+      "id": "cape_top_slim_gi3",
+      "part": "cape_top_slim",
+      "gi_tier": "gi3",
+      "edit_input": "incoming/equip-linear10/cape/raw/cape_top_slim_gi2.png",
+      "bg_hex": "#FF00FF",
+      "raw_path": "incoming/equip-linear10/cape/raw/cape_top_slim_gi3.png",
+      "png_path": "incoming/equip-linear10/cape/png/cape_top_slim_gi3.png",
+      "raw_size": [
+        1178,
+        864
+      ],
+      "natural_extract_size": [
+        1025,
+        733
+      ],
+      "size": [
+        718,
+        513
+      ],
+      "output_size": [
+        738,
+        533
+      ],
+      "scale_from_natural": 0.7005,
+      "anchor": [
+        359.0,
+        256.5
+      ],
+      "origin_norm": [
+        0.5,
+        0.5
+      ],
+      "raw_sha256": "c5267dd4050421014a139f17413a710918efbc30a5ec486d70778e17bbdfb1c1",
+      "sha256": "58f4559114474db724e7b74587a28d95132cd36eca79585009c06ea9ae9e712c",
+      "qa": {
+        "bg_key": "#FF00FF",
+        "residual_chroma_px": 0,
+        "residual_chroma_px_strict": 0,
+        "opposite_key_hue_px": 0,
+        "holes_filled_pinholes_raw": 0,
+        "pinholes_filled_after_resample_px": 0,
+        "interior_holes_final": [
+          40300
+        ],
+        "components": 1,
+        "solid_px": 216728,
+        "coverage_pct": 60.04,
+        "edge_keyness_mean": -14.8,
+        "edge_keyness_max": -2,
+        "pad_px": 10,
+        "raw_touch_edges": [
+          false,
+          false,
+          false,
+          false
+        ]
+      }
+    },
+    {
+      "id": "cape_top_slim_gi4",
+      "part": "cape_top_slim",
+      "gi_tier": "gi4",
+      "edit_input": "incoming/equip-linear10/cape/raw/cape_top_slim_gi3.png",
+      "bg_hex": "#FF00FF",
+      "raw_path": "incoming/equip-linear10/cape/raw/cape_top_slim_gi4.png",
+      "png_path": "incoming/equip-linear10/cape/png/cape_top_slim_gi4.png",
+      "raw_size": [
+        1178,
+        864
+      ],
+      "natural_extract_size": [
+        1026,
+        733
+      ],
+      "size": [
+        771,
+        551
+      ],
+      "output_size": [
+        791,
+        571
+      ],
+      "scale_from_natural": 0.7515,
+      "anchor": [
+        385.5,
+        275.5
+      ],
+      "origin_norm": [
+        0.5,
+        0.5
+      ],
+      "raw_sha256": "5f48952c8e3f3f1f0cb6e8eecff44d966c9afdea16674aff913f61ef4df1d0a3",
+      "sha256": "bd006cb8b7de0571180dce6f17c00fac5e5b639ea3771336ff2c15c6b97ff942",
+      "qa": {
+        "bg_key": "#FF00FF",
+        "residual_chroma_px": 0,
+        "residual_chroma_px_strict": 0,
+        "opposite_key_hue_px": 0,
+        "holes_filled_pinholes_raw": 0,
+        "pinholes_filled_after_resample_px": 0,
+        "interior_holes_final": [
+          46027
+        ],
+        "components": 1,
+        "solid_px": 250638,
+        "coverage_pct": 60.29,
+        "edge_keyness_mean": -15.3,
+        "edge_keyness_max": -4,
+        "pad_px": 10,
+        "raw_touch_edges": [
+          false,
+          false,
+          false,
+          false
+        ]
+      }
+    },
+    {
+      "id": "cape_top_slim_gi5",
+      "part": "cape_top_slim",
+      "gi_tier": "gi5",
+      "edit_input": "incoming/equip-linear10/cape/raw/cape_top_slim_gi4.png",
+      "bg_hex": "#FF00FF",
+      "raw_path": "incoming/equip-linear10/cape/raw/cape_top_slim_gi5.png",
+      "png_path": "incoming/equip-linear10/cape/png/cape_top_slim_gi5.png",
+      "raw_size": [
+        1178,
+        864
+      ],
+      "natural_extract_size": [
+        1026,
+        733
+      ],
+      "size": [
+        828,
+        592
+      ],
+      "output_size": [
+        848,
+        612
+      ],
+      "scale_from_natural": 0.807,
+      "anchor": [
+        414.0,
+        296.0
+      ],
+      "origin_norm": [
+        0.5,
+        0.5
+      ],
+      "raw_sha256": "d21ffa2d254636474ea6e9aa0109175898503fd67b14c6fa0ae081d78bbc9771",
+      "sha256": "32bb93297588ebf8ed84099dcb762e9f6e59b6d14ea922da58ae387c5b5d10e6",
+      "qa": {
+        "bg_key": "#FF00FF",
+        "residual_chroma_px": 0,
+        "residual_chroma_px_strict": 0,
+        "opposite_key_hue_px": 0,
+        "holes_filled_pinholes_raw": 0,
+        "pinholes_filled_after_resample_px": 0,
+        "interior_holes_final": [
+          54220
+        ],
+        "components": 1,
+        "solid_px": 288193,
+        "coverage_pct": 60.08,
+        "edge_keyness_mean": -12.61,
+        "edge_keyness_max": 0,
+        "pad_px": 10,
+        "raw_touch_edges": [
+          false,
+          false,
+          false,
+          false
+        ]
+      }
+    },
+    {
+      "id": "cape_top_slim_gi6",
+      "part": "cape_top_slim",
+      "gi_tier": "gi6",
+      "edit_input": "incoming/equip-linear10/cape/raw/cape_top_slim_gi5.png",
+      "bg_hex": "#00FF00",
+      "raw_path": "incoming/equip-linear10/cape/raw/cape_top_slim_gi6.png",
+      "png_path": "incoming/equip-linear10/cape/png/cape_top_slim_gi6.png",
+      "raw_size": [
+        1178,
+        864
+      ],
+      "natural_extract_size": [
+        1025,
+        732
+      ],
+      "size": [
+        889,
+        635
+      ],
+      "output_size": [
+        909,
+        655
+      ],
+      "scale_from_natural": 0.8673,
+      "anchor": [
+        444.5,
+        317.5
+      ],
+      "origin_norm": [
+        0.5,
+        0.5
+      ],
+      "raw_sha256": "29dfdae8a8b56532635b75aee018537dcc09d3c169fd123526d240c47c7f5a56",
+      "sha256": "befd08e2fa1f95344fb4f1cea0151663ed0079c8c5f7aab8b7a3bf635097389d",
+      "qa": {
+        "bg_key": "#00FF00",
+        "residual_chroma_px": 0,
+        "residual_chroma_px_strict": 0,
+        "opposite_key_hue_px": 0,
+        "holes_filled_pinholes_raw": 0,
+        "pinholes_filled_after_resample_px": 0,
+        "interior_holes_final": [
+          62331
+        ],
+        "components": 1,
+        "solid_px": 333329,
+        "coverage_pct": 60.1,
+        "edge_keyness_mean": -8.91,
+        "edge_keyness_max": 0,
+        "pad_px": 10,
+        "raw_touch_edges": [
+          false,
+          false,
+          false,
+          false
+        ]
+      }
+    },
+    {
+      "id": "cape_top_slim_gi7",
+      "part": "cape_top_slim",
+      "gi_tier": "gi7",
+      "edit_input": "incoming/equip-linear10/cape/raw/cape_top_slim_gi6.png",
+      "bg_hex": "#00FF00",
+      "raw_path": "incoming/equip-linear10/cape/raw/cape_top_slim_gi7.png",
+      "png_path": "incoming/equip-linear10/cape/png/cape_top_slim_gi7.png",
+      "raw_size": [
+        1178,
+        864
+      ],
+      "natural_extract_size": [
+        1108,
+        753
+      ],
+      "size": [
+        954,
+        648
+      ],
+      "output_size": [
+        974,
+        668
+      ],
+      "scale_from_natural": 0.861,
+      "anchor": [
+        477.0,
+        324.0
+      ],
+      "origin_norm": [
+        0.5,
+        0.5
+      ],
+      "raw_sha256": "64c9ff680243ce87714856fb32989dc8ff41b129d5620d652977aadd8ab7fbc5",
+      "sha256": "09ea38a42dc8077203c4094e0af673b31ab84605a008d823abfdeae72c872f28",
+      "qa": {
+        "bg_key": "#00FF00",
+        "residual_chroma_px": 0,
+        "residual_chroma_px_strict": 0,
+        "opposite_key_hue_px": 0,
+        "holes_filled_pinholes_raw": 0,
+        "pinholes_filled_after_resample_px": 0,
+        "interior_holes_final": [
+          61199
+        ],
+        "components": 1,
+        "solid_px": 391779,
+        "coverage_pct": 64.96,
+        "edge_keyness_mean": -13.51,
+        "edge_keyness_max": 1,
+        "pad_px": 10,
+        "raw_touch_edges": [
+          false,
+          false,
+          false,
+          false
+        ]
+      }
+    },
+    {
+      "id": "cape_top_slim_gi8",
+      "part": "cape_top_slim",
+      "gi_tier": "gi8",
+      "edit_input": "incoming/equip-linear10/cape/raw/cape_top_slim_gi7.png",
+      "bg_hex": "#FF00FF",
+      "raw_path": "incoming/equip-linear10/cape/raw/cape_top_slim_gi8.png",
+      "png_path": "incoming/equip-linear10/cape/png/cape_top_slim_gi8.png",
+      "raw_size": [
+        1178,
+        864
+      ],
+      "natural_extract_size": [
+        1108,
+        756
+      ],
+      "size": [
+        1024,
+        699
+      ],
+      "output_size": [
+        1044,
+        719
+      ],
+      "scale_from_natural": 0.9242,
+      "anchor": [
+        512.0,
+        349.5
+      ],
+      "origin_norm": [
+        0.5,
+        0.5
+      ],
+      "raw_sha256": "46507b4ca90971519feb2c0ff7ce6a6f5958b76a749081b782dd07e342db1212",
+      "sha256": "b85dd02d5e70079e1f6c3fccf9eda4ea75db7c8b41f4cfeccfbad60497591935",
+      "qa": {
+        "bg_key": "#FF00FF",
+        "residual_chroma_px": 0,
+        "residual_chroma_px_strict": 0,
+        "opposite_key_hue_px": 0,
+        "holes_filled_pinholes_raw": 0,
+        "pinholes_filled_after_resample_px": 0,
+        "interior_holes_final": [
+          70855
+        ],
+        "components": 1,
+        "solid_px": 473159,
+        "coverage_pct": 67.54,
+        "edge_keyness_mean": -10.52,
+        "edge_keyness_max": 0,
+        "pad_px": 10,
+        "raw_touch_edges": [
+          false,
+          false,
+          false,
+          false
+        ]
+      }
+    },
+    {
+      "id": "cape_top_slim_gi9",
+      "part": "cape_top_slim",
+      "gi_tier": "gi9",
+      "edit_input": "incoming/equip-linear10/cape/raw/cape_top_slim_gi8.png",
+      "bg_hex": "#00FF00",
+      "raw_path": "incoming/equip-linear10/cape/raw/cape_top_slim_gi9.png",
+      "png_path": "incoming/equip-linear10/cape/png/cape_top_slim_gi9.png",
+      "raw_size": [
+        1178,
+        864
+      ],
+      "natural_extract_size": [
+        1109,
+        757
+      ],
+      "size": [
+        1100,
+        751
+      ],
+      "output_size": [
+        1120,
+        771
+      ],
+      "scale_from_natural": 0.9919,
+      "anchor": [
+        550.0,
+        375.5
+      ],
+      "origin_norm": [
+        0.5,
+        0.5
+      ],
+      "raw_sha256": "e794c846573c86efd0df2004b4a4398591c95b41a0a2c4f35fc310715af3cd54",
+      "sha256": "bc5d98dd4c5711432fc09c455f71adab6f984258f75bc6f6368a8f743c5b276d",
+      "qa": {
+        "bg_key": "#00FF00",
+        "residual_chroma_px": 0,
+        "residual_chroma_px_strict": 0,
+        "opposite_key_hue_px": 842,
+        "holes_filled_pinholes_raw": 0,
+        "pinholes_filled_after_resample_px": 0,
+        "interior_holes_final": [
+          81479
+        ],
+        "components": 1,
+        "solid_px": 545674,
+        "coverage_pct": 67.74,
+        "edge_keyness_mean": -9.33,
+        "edge_keyness_max": 0,
+        "pad_px": 10,
+        "raw_touch_edges": [
+          false,
+          false,
+          false,
+          false
+        ]
+      }
+    }
+  ]
+}
