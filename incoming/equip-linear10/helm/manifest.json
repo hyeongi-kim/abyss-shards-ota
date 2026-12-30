@@ -1,0 +1,951 @@
+{
+  "task": "equip-linear10 helm 10-tier (gi0..gi9) sequential --edit evolution chain, chroma-key cutout parts",
+  "repo": "hyeongi-kim/abyss-shards-ota",
+  "base_main": "fe79c3b41399a4d13b37e3900c0128be9dcd898f",
+  "branch": "art/equip-linear10-helm",
+  "produced_at": "2026-12-30T11:13:34+09:00",
+  "spec_reference": "memory/clones/db62540b-kimhyeongi309/pickle/2026-12-30-1031/received/1-helm.png (3/4 우측 시선, 앞 챙 수평 기울기, 정사각 열림부·좌우 볼 대칭, 붉은 깃털 투구)",
+  "design_ladder": {
+    "gi0": {
+      "name": "낡음/일반",
+      "desc": "무광 낡은 철·가죽, 장식 거의 없음 (스크래치·찌그러짐·녹, 무광 철 돔, 헌 가죽 브로우 밴드, 칙칙한 붉은 깃털)"
+    },
+    "gi1": {
+      "name": "튼튼",
+      "desc": "튼튼: 기본 강철 돔·브러시드 광택, 가죽 박음질 브로우 밴드+강철 림, 철 리벳, 가죽 테두리 박음질, 더 풍성한 붉은 깃털"
+    },
+    "gi2": {
+      "name": "고급",
+      "desc": "고급: 광택 강철 돔, 청동 브로우 밴드·테두리, 청동 리벳·힌지 메달리온, 은은한 스크롤 문양, 청동 깃털 홀더"
+    },
+    "gi3": {
+      "name": "희귀",
+      "desc": "희귀: 푸른 강철 돔·볼가드, 입체 베벨 림(브로우 밴드·볼가드), 네이비 밴드+은 리벳, 은 힌지 메달리온, 더 큰 선명한 붉은 깃털"
+    },
+    "gi4": {
+      "name": "영웅",
+      "desc": "영웅: 은청 강철, 이중 은 브로우 가드, 겹친 은 볼 보호판, 브로우 피크에 블루 사파이어 1개, 은 필리그리, 풍성한 진홍 깃털"
+    },
+    "gi5": {
+      "name": "고대",
+      "desc": "고대: 흑철 돔·볼가드 + 금 테두리·금 힌지 메달리온·금 리벳, 흑철 돔 금 스크롤 각인 시작, 금 세팅 호박석(금 보석) 1개, 금 홀더·금 줄무늬 진홍 깃털"
+    },
+    "gi6": {
+      "name": "전설",
+      "desc": "전설: 진홍 레커 돔 + 화려한 금 테두리·필리그리, 브로우 밴드·돔에 빛나는 붉은 룬 각인, 루비 보석, 금 힌지, 훨씬 크고 불타는 진홍 깃털"
+    },
+    "gi7": {
+      "name": "신화",
+      "desc": "신화: 진홍+금, 다층 룬 밴드, 대형 루비(금 프레임), 양쪽 금빛·진홍 날개 장식, 왕관 스파이크, 겹친 금 테두리 볼 플레이트, 대형 진홍 깃털"
+    },
+    "gi8": {
+      "name": "태초",
+      "desc": "태초: 금백 신광의 황금 돔, 황금 크라운 크레스트, 찬란한 황금 이중 날개, 브로우 대형 태양광 보석(날개 장식 프레임), 금백 빛깃털"
+    },
+    "gi9": {
+      "name": "심연",
+      "desc": "심연: 흑보라 흑요석 돔 + 보라·청록 균열 문양, 다중 첨탑 심연 크라운, 보라·청록 심연 코어 보석, 보라 룬, 보라 날개 크라운 장식, 보라-청록 깃털"
+    }
+  },
+  "chroma_key": {
+    "default": "#FF00FF",
+    "green_tiers": [
+      "gi6",
+      "gi7",
+      "gi9"
+    ],
+    "green_reason": "진홍·보라·청록(번짐 우려) 등급은 magenta keyness(min(r,b)-g)가 하이라이트를 먹으므로 #00FF00 사용",
+    "key_changes": [
+      "gi5→gi6 (#FF00FF→#00FF00)",
+      "gi7→gi8 (#00FF00→#FF00FF)",
+      "gi8→gi9 (#FF00FF→#00FF00)"
+    ]
+  },
+  "chain": {
+    "rule": "gi0은 기준 1-helm.png 1장만, gi(n)은 직전 gi(n-1) raw 1장만 --edit 입력으로 사용(중간 끼워넣기·재참조 없음). 키 색이 바뀌는 단계와 단조 증가 프레이밍은 직전 raw의 전경을 새 1024x1024 키 캔버스에 목표 높이로 재합성해 입력으로 씀.",
+    "framing_target_h": [
+      820,
+      828,
+      838,
+      848,
+      858,
+      870,
+      882,
+      894,
+      908,
+      924
+    ],
+    "steps": [
+      {
+        "tier": "gi0",
+        "edit_input": "edit_in/helm_gi0_in.png",
+        "source": "reference spec 1-helm.png (memory/clones/db62540b-kimhyeongi309/pickle/2026-12-30-1031/received/1-helm.png) composited on #FF00FF 1024x1024 canvas",
+        "target_h": 820
+      },
+      {
+        "tier": "gi1",
+        "edit_input": "edit_in/helm_gi1_in.png",
+        "source": "raw/helm_gi0.png (previous tier raw ONLY) -> foreground re-composited on #FF00FF 1024x1024 canvas",
+        "target_h": 828
+      },
+      {
+        "tier": "gi2",
+        "edit_input": "edit_in/helm_gi2_in.png",
+        "source": "raw/helm_gi1.png (previous tier raw ONLY) -> foreground re-composited on #FF00FF 1024x1024 canvas",
+        "target_h": 838
+      },
+      {
+        "tier": "gi3",
+        "edit_input": "edit_in/helm_gi3_in.png",
+        "source": "raw/helm_gi2.png (previous tier raw ONLY) -> foreground re-composited on #FF00FF 1024x1024 canvas",
+        "target_h": 848
+      },
+      {
+        "tier": "gi4",
+        "edit_input": "edit_in/helm_gi4_in.png",
+        "source": "raw/helm_gi3.png (previous tier raw ONLY) -> foreground re-composited on #FF00FF 1024x1024 canvas",
+        "target_h": 858
+      },
+      {
+        "tier": "gi5",
+        "edit_input": "edit_in/helm_gi5_in.png",
+        "source": "raw/helm_gi4.png (previous tier raw ONLY) -> foreground re-composited on #FF00FF 1024x1024 canvas",
+        "target_h": 870
+      },
+      {
+        "tier": "gi6",
+        "edit_input": "edit_in/helm_gi6_in.png",
+        "source": "raw/helm_gi5.png (previous tier raw ONLY) -> foreground re-composited on #00FF00 1024x1024 canvas",
+        "target_h": 882
+      },
+      {
+        "tier": "gi7",
+        "edit_input": "edit_in/helm_gi7_in.png",
+        "source": "raw/helm_gi6.png (previous tier raw ONLY) -> foreground re-composited on #00FF00 1024x1024 canvas",
+        "target_h": 894
+      },
+      {
+        "tier": "gi8",
+        "edit_input": "edit_in/helm_gi8_in.png",
+        "source": "raw/helm_gi7.png (previous tier raw ONLY) -> foreground re-composited on #FF00FF 1024x1024 canvas",
+        "target_h": 908
+      },
+      {
+        "tier": "gi9",
+        "edit_input": "edit_in/helm_gi9_in.png",
+        "source": "raw/helm_gi8.png (previous tier raw ONLY) -> foreground re-composited on #00FF00 1024x1024 canvas",
+        "target_h": 924
+      }
+    ]
+  },
+  "postprocess": "keyness 기반 2px 크리스프 알파 램프(K_CUT=140,K_FG=90) → 코어 디스필 → 링 픽셀 컬러 블리드(내부 코어 색을 경계로) → 최대 단일 컴포넌트 prune → 소형 핀홀(≤400px) 채움(큰 배경 열림부는 투명 유지) → 경계 밴드 키 틴트 0 강제 → 알파 bbox 크롭 + 10px 투명 패딩 → 투명 링 2px 에지 컬러 블리드(bleed_edge_colors)",
+  "monotonic": {
+    "rule": "content W, H, solid_px(alpha>=128) strictly increasing gi0<gi1<...<gi9",
+    "table": [
+      {
+        "gi": "gi0",
+        "W": 785,
+        "H": 812,
+        "solid_px": 284025,
+        "ok": null
+      },
+      {
+        "gi": "gi1",
+        "W": 799,
+        "H": 826,
+        "solid_px": 293888,
+        "ok": true
+      },
+      {
+        "gi": "gi2",
+        "W": 807,
+        "H": 835,
+        "solid_px": 299877,
+        "ok": true
+      },
+      {
+        "gi": "gi3",
+        "W": 816,
+        "H": 845,
+        "solid_px": 306700,
+        "ok": true
+      },
+      {
+        "gi": "gi4",
+        "W": 826,
+        "H": 855,
+        "solid_px": 314736,
+        "ok": true
+      },
+      {
+        "gi": "gi5",
+        "W": 837,
+        "H": 866,
+        "solid_px": 322481,
+        "ok": true
+      },
+      {
+        "gi": "gi6",
+        "W": 849,
+        "H": 877,
+        "solid_px": 331506,
+        "ok": true
+      },
+      {
+        "gi": "gi7",
+        "W": 865,
+        "H": 893,
+        "solid_px": 417694,
+        "ok": true
+      },
+      {
+        "gi": "gi8",
+        "W": 877,
+        "H": 906,
+        "solid_px": 431098,
+        "ok": true
+      },
+      {
+        "gi": "gi9",
+        "W": 893,
+        "H": 921,
+        "solid_px": 448594,
+        "ok": true
+      }
+    ],
+    "all_strict": true
+  },
+  "deviations": [
+    "gi5에 금 세팅 호박석(금 보석) 1개와 금 스크롤 장식 포함 — 사다리 '각인 시작' 취지 내 장식이며 룬 문자는 gi6부터 본격화",
+    "gi3~gi5는 gi2의 스크롤 문양을 소재만 바꿔 유지",
+    "gi9 raw의 장식 스파클 5점(147px)은 단일 컴포넌트 규칙에 따라 prune",
+    "gi7~gi9는 깃털과 왼쪽 날개 사이에 둘러싸인 큰 배경 틈(6943/7542/7183px)을 핀홀이 아닌 투명 열림부로 유지",
+    "gi7~gi9의 소형 핀홀 1개씩(62/58/90px)은 이웃 색으로 채움",
+    "gi0 연한 깃털 프린지 안의 1px 투명 틈 1개는 프린지 알파로 마감(내부 핀홀 0 유지)"
+  ],
+  "count": 10,
+  "items": [
+    {
+      "id": "helm_gi0",
+      "part": "helm",
+      "gi_tier": "gi0",
+      "tier_name": "낡음/일반",
+      "raw_path": "raw/helm_gi0.png",
+      "png_path": "png/helm_gi0.png",
+      "bg_hex": "#FF00FF",
+      "raw_size": [
+        1024,
+        1024
+      ],
+      "content_size": [
+        785,
+        812
+      ],
+      "output_size": [
+        805,
+        832
+      ],
+      "bbox_in_raw": [
+        121,
+        106,
+        906,
+        918
+      ],
+      "anchor": [
+        392.5,
+        406.0
+      ],
+      "origin_norm": [
+        0.5,
+        0.5
+      ],
+      "raw_sha256": "c3dfe1c66bdbcd06bb1d90e6b4dbb6ec1be18a0a9b4b0d62d1f151fd0b213069",
+      "sha256": "b6e9e47f75ccaa70faab04e830219dd1669c92327266f67e0b0f58a5f4b67ad7",
+      "input": {
+        "input_path": "edit_in/helm_gi0_in.png",
+        "input_source": "reference spec 1-helm.png (memory/clones/db62540b-kimhyeongi309/pickle/2026-12-30-1031/received/1-helm.png) composited on #FF00FF 1024x1024 canvas",
+        "target_h": 820
+      },
+      "growth_vs_prev": null,
+      "monotonic_ok": null,
+      "qa": {
+        "bg_key": "#FF00FF",
+        "residual_chroma_px": 0,
+        "residual_chroma_px_strict": 0,
+        "edge_keyness_p90": 0.0,
+        "edge_keyness_mean": 0.0,
+        "edge_keyness_max": 0.0,
+        "components": 1,
+        "components_before_prune": 1,
+        "pruned_px": 0,
+        "pinholes_filled": 0,
+        "pinholes_filled_px": 0,
+        "openings_kept": [],
+        "interior_holes_remaining": 0,
+        "coverage_pct": 44.8,
+        "solid_px": 284025,
+        "pad_px": 10
+      }
+    },
+    {
+      "id": "helm_gi1",
+      "part": "helm",
+      "gi_tier": "gi1",
+      "tier_name": "튼튼",
+      "raw_path": "raw/helm_gi1.png",
+      "png_path": "png/helm_gi1.png",
+      "bg_hex": "#FF00FF",
+      "raw_size": [
+        1024,
+        1024
+      ],
+      "content_size": [
+        799,
+        826
+      ],
+      "output_size": [
+        819,
+        846
+      ],
+      "bbox_in_raw": [
+        112,
+        99,
+        911,
+        925
+      ],
+      "anchor": [
+        399.5,
+        413.0
+      ],
+      "origin_norm": [
+        0.5,
+        0.5
+      ],
+      "raw_sha256": "d3db744a475e149a580814acff126e15726048b61664c954751610bf6fe7b89a",
+      "sha256": "d23d5815f2f934017f813e3c149cf176e03bc8eb7ab9b258eb78ee30d1494147",
+      "input": {
+        "input_path": "edit_in/helm_gi1_in.png",
+        "input_source": "raw/helm_gi0.png (previous tier raw ONLY) -> foreground re-composited on #FF00FF 1024x1024 canvas",
+        "target_h": 828,
+        "framed_content": [
+          801,
+          828
+        ]
+      },
+      "growth_vs_prev": {
+        "W": 1.0178,
+        "H": 1.0172,
+        "solid_px": 1.0347
+      },
+      "monotonic_ok": true,
+      "qa": {
+        "bg_key": "#FF00FF",
+        "residual_chroma_px": 0,
+        "residual_chroma_px_strict": 0,
+        "edge_keyness_p90": 0.0,
+        "edge_keyness_mean": 0.0,
+        "edge_keyness_max": 0.0,
+        "components": 1,
+        "components_before_prune": 1,
+        "pruned_px": 0,
+        "pinholes_filled": 0,
+        "pinholes_filled_px": 0,
+        "openings_kept": [],
+        "interior_holes_remaining": 0,
+        "coverage_pct": 44.7,
+        "solid_px": 293888,
+        "pad_px": 10
+      }
+    },
+    {
+      "id": "helm_gi2",
+      "part": "helm",
+      "gi_tier": "gi2",
+      "tier_name": "고급",
+      "raw_path": "raw/helm_gi2.png",
+      "png_path": "png/helm_gi2.png",
+      "bg_hex": "#FF00FF",
+      "raw_size": [
+        1024,
+        1024
+      ],
+      "content_size": [
+        807,
+        835
+      ],
+      "output_size": [
+        827,
+        855
+      ],
+      "bbox_in_raw": [
+        109,
+        95,
+        916,
+        930
+      ],
+      "anchor": [
+        403.5,
+        417.5
+      ],
+      "origin_norm": [
+        0.5,
+        0.5
+      ],
+      "raw_sha256": "bafa85684d6295cc6749b88a74e4d871c2831f0c9580b2b9aa2f78e078d7ae71",
+      "sha256": "5968070adb785e0f8b1ccf94317be654a26fc4ad0d181ef38bf5a8fbb92a9208",
+      "input": {
+        "input_path": "edit_in/helm_gi2_in.png",
+        "input_source": "raw/helm_gi1.png (previous tier raw ONLY) -> foreground re-composited on #FF00FF 1024x1024 canvas",
+        "target_h": 838,
+        "framed_content": [
+          810,
+          838
+        ]
+      },
+      "growth_vs_prev": {
+        "W": 1.01,
+        "H": 1.0109,
+        "solid_px": 1.0204
+      },
+      "monotonic_ok": true,
+      "qa": {
+        "bg_key": "#FF00FF",
+        "residual_chroma_px": 0,
+        "residual_chroma_px_strict": 0,
+        "edge_keyness_p90": 0.0,
+        "edge_keyness_mean": 0.0,
+        "edge_keyness_max": 0.0,
+        "components": 1,
+        "components_before_prune": 1,
+        "pruned_px": 0,
+        "pinholes_filled": 0,
+        "pinholes_filled_px": 0,
+        "openings_kept": [],
+        "interior_holes_remaining": 0,
+        "coverage_pct": 44.7,
+        "solid_px": 299877,
+        "pad_px": 10
+      }
+    },
+    {
+      "id": "helm_gi3",
+      "part": "helm",
+      "gi_tier": "gi3",
+      "tier_name": "희귀",
+      "raw_path": "raw/helm_gi3.png",
+      "png_path": "png/helm_gi3.png",
+      "bg_hex": "#FF00FF",
+      "raw_size": [
+        1024,
+        1024
+      ],
+      "content_size": [
+        816,
+        845
+      ],
+      "output_size": [
+        836,
+        865
+      ],
+      "bbox_in_raw": [
+        105,
+        90,
+        921,
+        935
+      ],
+      "anchor": [
+        408.0,
+        422.5
+      ],
+      "origin_norm": [
+        0.5,
+        0.5
+      ],
+      "raw_sha256": "3c939df38b129bc6442042806d06e81926542307eb5da4a8c40b8900c7a4a1bd",
+      "sha256": "ac67c86f7589d95d51e0c30d5a7629301e747fcb6516733b790a15e0555e6f48",
+      "input": {
+        "input_path": "edit_in/helm_gi3_in.png",
+        "input_source": "raw/helm_gi2.png (previous tier raw ONLY) -> foreground re-composited on #FF00FF 1024x1024 canvas",
+        "target_h": 848,
+        "framed_content": [
+          820,
+          848
+        ]
+      },
+      "growth_vs_prev": {
+        "W": 1.0112,
+        "H": 1.012,
+        "solid_px": 1.0228
+      },
+      "monotonic_ok": true,
+      "qa": {
+        "bg_key": "#FF00FF",
+        "residual_chroma_px": 0,
+        "residual_chroma_px_strict": 0,
+        "edge_keyness_p90": 0.0,
+        "edge_keyness_mean": 0.0,
+        "edge_keyness_max": 0.0,
+        "components": 1,
+        "components_before_prune": 1,
+        "pruned_px": 0,
+        "pinholes_filled": 0,
+        "pinholes_filled_px": 0,
+        "openings_kept": [],
+        "interior_holes_remaining": 0,
+        "coverage_pct": 44.7,
+        "solid_px": 306700,
+        "pad_px": 10
+      }
+    },
+    {
+      "id": "helm_gi4",
+      "part": "helm",
+      "gi_tier": "gi4",
+      "tier_name": "영웅",
+      "raw_path": "raw/helm_gi4.png",
+      "png_path": "png/helm_gi4.png",
+      "bg_hex": "#FF00FF",
+      "raw_size": [
+        1024,
+        1024
+      ],
+      "content_size": [
+        826,
+        855
+      ],
+      "output_size": [
+        846,
+        875
+      ],
+      "bbox_in_raw": [
+        100,
+        85,
+        926,
+        940
+      ],
+      "anchor": [
+        413.0,
+        427.5
+      ],
+      "origin_norm": [
+        0.5,
+        0.5
+      ],
+      "raw_sha256": "bbf0ef800b79ef2a695c81c7cafb6ac87c06becc97ae80a41d8a3c7f19e3b6e8",
+      "sha256": "4130d3b851ea24c9731852b56b22274dd7fe90078d6dd607ab51dfea1f57bbe3",
+      "input": {
+        "input_path": "edit_in/helm_gi4_in.png",
+        "input_source": "raw/helm_gi3.png (previous tier raw ONLY) -> foreground re-composited on #FF00FF 1024x1024 canvas",
+        "target_h": 858,
+        "framed_content": [
+          831,
+          858
+        ]
+      },
+      "growth_vs_prev": {
+        "W": 1.0123,
+        "H": 1.0118,
+        "solid_px": 1.0262
+      },
+      "monotonic_ok": true,
+      "qa": {
+        "bg_key": "#FF00FF",
+        "residual_chroma_px": 0,
+        "residual_chroma_px_strict": 0,
+        "edge_keyness_p90": 0.0,
+        "edge_keyness_mean": 0.0,
+        "edge_keyness_max": 0.0,
+        "components": 1,
+        "components_before_prune": 1,
+        "pruned_px": 0,
+        "pinholes_filled": 0,
+        "pinholes_filled_px": 0,
+        "openings_kept": [],
+        "interior_holes_remaining": 0,
+        "coverage_pct": 44.8,
+        "solid_px": 314736,
+        "pad_px": 10
+      }
+    },
+    {
+      "id": "helm_gi5",
+      "part": "helm",
+      "gi_tier": "gi5",
+      "tier_name": "고대",
+      "raw_path": "raw/helm_gi5.png",
+      "png_path": "png/helm_gi5.png",
+      "bg_hex": "#FF00FF",
+      "raw_size": [
+        1024,
+        1024
+      ],
+      "content_size": [
+        837,
+        866
+      ],
+      "output_size": [
+        857,
+        886
+      ],
+      "bbox_in_raw": [
+        94,
+        79,
+        931,
+        945
+      ],
+      "anchor": [
+        418.5,
+        433.0
+      ],
+      "origin_norm": [
+        0.5,
+        0.5
+      ],
+      "raw_sha256": "b1e01b8ccd0fb63b332f9cd0494aaa239a73586b6a3fc33e504e70658e4b1fdd",
+      "sha256": "a135d8db4a84e497d8b2edd5f7ee1910edf73de742637678b07c0dd5a84e5622",
+      "input": {
+        "input_path": "edit_in/helm_gi5_in.png",
+        "input_source": "raw/helm_gi4.png (previous tier raw ONLY) -> foreground re-composited on #FF00FF 1024x1024 canvas",
+        "target_h": 870,
+        "framed_content": [
+          841,
+          870
+        ]
+      },
+      "growth_vs_prev": {
+        "W": 1.0133,
+        "H": 1.0129,
+        "solid_px": 1.0246
+      },
+      "monotonic_ok": true,
+      "qa": {
+        "bg_key": "#FF00FF",
+        "residual_chroma_px": 0,
+        "residual_chroma_px_strict": 0,
+        "edge_keyness_p90": 0.0,
+        "edge_keyness_mean": 0.0,
+        "edge_keyness_max": 0.0,
+        "components": 1,
+        "components_before_prune": 1,
+        "pruned_px": 0,
+        "pinholes_filled": 0,
+        "pinholes_filled_px": 0,
+        "openings_kept": [],
+        "interior_holes_remaining": 0,
+        "coverage_pct": 44.8,
+        "solid_px": 322481,
+        "pad_px": 10
+      }
+    },
+    {
+      "id": "helm_gi6",
+      "part": "helm",
+      "gi_tier": "gi6",
+      "tier_name": "전설",
+      "raw_path": "raw/helm_gi6.png",
+      "png_path": "png/helm_gi6.png",
+      "bg_hex": "#00FF00",
+      "raw_size": [
+        1024,
+        1024
+      ],
+      "content_size": [
+        849,
+        877
+      ],
+      "output_size": [
+        869,
+        897
+      ],
+      "bbox_in_raw": [
+        88,
+        74,
+        937,
+        951
+      ],
+      "anchor": [
+        424.5,
+        438.5
+      ],
+      "origin_norm": [
+        0.5,
+        0.5
+      ],
+      "raw_sha256": "8986297996230e2d8dd0f37944ebd6c52287718889523ac1dc76a3830d0b4824",
+      "sha256": "bf90be3ffc5846a95583f0c67e695502deb277dc0539df7283006d156a672b00",
+      "input": {
+        "input_path": "edit_in/helm_gi6_in.png",
+        "input_source": "raw/helm_gi5.png (previous tier raw ONLY) -> foreground re-composited on #00FF00 1024x1024 canvas",
+        "target_h": 882,
+        "framed_content": [
+          852,
+          882
+        ]
+      },
+      "growth_vs_prev": {
+        "W": 1.0143,
+        "H": 1.0127,
+        "solid_px": 1.028
+      },
+      "monotonic_ok": true,
+      "qa": {
+        "bg_key": "#00FF00",
+        "residual_chroma_px": 0,
+        "residual_chroma_px_strict": 0,
+        "edge_keyness_p90": 0.0,
+        "edge_keyness_mean": 0.0,
+        "edge_keyness_max": 0.0,
+        "components": 1,
+        "components_before_prune": 1,
+        "pruned_px": 0,
+        "pinholes_filled": 0,
+        "pinholes_filled_px": 0,
+        "openings_kept": [],
+        "interior_holes_remaining": 0,
+        "coverage_pct": 44.8,
+        "solid_px": 331506,
+        "pad_px": 10
+      }
+    },
+    {
+      "id": "helm_gi7",
+      "part": "helm",
+      "gi_tier": "gi7",
+      "tier_name": "신화",
+      "raw_path": "raw/helm_gi7.png",
+      "png_path": "png/helm_gi7.png",
+      "bg_hex": "#00FF00",
+      "raw_size": [
+        1024,
+        1024
+      ],
+      "content_size": [
+        865,
+        893
+      ],
+      "output_size": [
+        885,
+        913
+      ],
+      "bbox_in_raw": [
+        80,
+        66,
+        945,
+        959
+      ],
+      "anchor": [
+        432.5,
+        446.5
+      ],
+      "origin_norm": [
+        0.5,
+        0.5
+      ],
+      "raw_sha256": "9c719499fe9b59f09d342d4f88e4287455d321267b256eb7663963b52cc8a59a",
+      "sha256": "6b42913423b2a62a5787cd7ae13828cba124f398f8caa7162fa2f4fe3a52c85d",
+      "input": {
+        "input_path": "edit_in/helm_gi7_in.png",
+        "input_source": "raw/helm_gi6.png (previous tier raw ONLY) -> foreground re-composited on #00FF00 1024x1024 canvas",
+        "target_h": 894,
+        "framed_content": [
+          866,
+          894
+        ]
+      },
+      "growth_vs_prev": {
+        "W": 1.0188,
+        "H": 1.0182,
+        "solid_px": 1.26
+      },
+      "monotonic_ok": true,
+      "qa": {
+        "bg_key": "#00FF00",
+        "residual_chroma_px": 0,
+        "residual_chroma_px_strict": 0,
+        "edge_keyness_p90": 0.0,
+        "edge_keyness_mean": 0.0,
+        "edge_keyness_max": 0.0,
+        "components": 1,
+        "components_before_prune": 1,
+        "pruned_px": 0,
+        "pinholes_filled": 1,
+        "pinholes_filled_px": 62,
+        "openings_kept": [
+          {
+            "px": 6943,
+            "bbox": [
+              308,
+              279,
+              510,
+              446
+            ]
+          }
+        ],
+        "interior_holes_remaining": 0,
+        "coverage_pct": 54.3,
+        "solid_px": 417694,
+        "pad_px": 10
+      }
+    },
+    {
+      "id": "helm_gi8",
+      "part": "helm",
+      "gi_tier": "gi8",
+      "tier_name": "태초",
+      "raw_path": "raw/helm_gi8.png",
+      "png_path": "png/helm_gi8.png",
+      "bg_hex": "#FF00FF",
+      "raw_size": [
+        1024,
+        1024
+      ],
+      "content_size": [
+        877,
+        906
+      ],
+      "output_size": [
+        897,
+        926
+      ],
+      "bbox_in_raw": [
+        73,
+        59,
+        950,
+        965
+      ],
+      "anchor": [
+        438.5,
+        453.0
+      ],
+      "origin_norm": [
+        0.5,
+        0.5
+      ],
+      "raw_sha256": "aeeab1218eaa593662e6465f9cc0de33a2d73c68214fd955b6ec6e91297fa17b",
+      "sha256": "6129d3be95e6ffbf7fb3aef23888f4b919a92aba3b6bffb9739f8c4549b13b77",
+      "input": {
+        "input_path": "edit_in/helm_gi8_in.png",
+        "input_source": "raw/helm_gi7.png (previous tier raw ONLY) -> foreground re-composited on #FF00FF 1024x1024 canvas",
+        "target_h": 908,
+        "framed_content": [
+          881,
+          908
+        ]
+      },
+      "growth_vs_prev": {
+        "W": 1.0139,
+        "H": 1.0146,
+        "solid_px": 1.0321
+      },
+      "monotonic_ok": true,
+      "qa": {
+        "bg_key": "#FF00FF",
+        "residual_chroma_px": 0,
+        "residual_chroma_px_strict": 0,
+        "edge_keyness_p90": 0.0,
+        "edge_keyness_mean": 0.0,
+        "edge_keyness_max": 0.0,
+        "components": 1,
+        "components_before_prune": 1,
+        "pruned_px": 0,
+        "pinholes_filled": 1,
+        "pinholes_filled_px": 58,
+        "openings_kept": [
+          {
+            "px": 7542,
+            "bbox": [
+              303,
+              275,
+              508,
+              446
+            ]
+          }
+        ],
+        "interior_holes_remaining": 0,
+        "coverage_pct": 54.4,
+        "solid_px": 431098,
+        "pad_px": 10
+      }
+    },
+    {
+      "id": "helm_gi9",
+      "part": "helm",
+      "gi_tier": "gi9",
+      "tier_name": "심연",
+      "raw_path": "raw/helm_gi9.png",
+      "png_path": "png/helm_gi9.png",
+      "bg_hex": "#00FF00",
+      "raw_size": [
+        1024,
+        1024
+      ],
+      "content_size": [
+        893,
+        921
+      ],
+      "output_size": [
+        913,
+        941
+      ],
+      "bbox_in_raw": [
+        66,
+        52,
+        959,
+        973
+      ],
+      "anchor": [
+        446.5,
+        460.5
+      ],
+      "origin_norm": [
+        0.5,
+        0.5
+      ],
+      "raw_sha256": "4d490ba75f8ec2520c37dc673a3d2df6a589671911b11b83419fecc19a84a7ab",
+      "sha256": "be408855e9173d6a03885408f55370e3bbbc320a536491fd0d9f179cd24b1c1b",
+      "input": {
+        "input_path": "edit_in/helm_gi9_in.png",
+        "input_source": "raw/helm_gi8.png (previous tier raw ONLY) -> foreground re-composited on #00FF00 1024x1024 canvas",
+        "target_h": 924,
+        "framed_content": [
+          896,
+          924
+        ]
+      },
+      "growth_vs_prev": {
+        "W": 1.0182,
+        "H": 1.0166,
+        "solid_px": 1.0406
+      },
+      "monotonic_ok": true,
+      "qa": {
+        "bg_key": "#00FF00",
+        "residual_chroma_px": 0,
+        "residual_chroma_px_strict": 0,
+        "edge_keyness_p90": 0.0,
+        "edge_keyness_mean": 0.0,
+        "edge_keyness_max": 0.0,
+        "components": 1,
+        "components_before_prune": 6,
+        "pruned_px": 147,
+        "pinholes_filled": 1,
+        "pinholes_filled_px": 90,
+        "openings_kept": [
+          {
+            "px": 7183,
+            "bbox": [
+              299,
+              269,
+              510,
+              445
+            ]
+          }
+        ],
+        "interior_holes_remaining": 0,
+        "coverage_pct": 54.7,
+        "solid_px": 448594,
+        "pad_px": 10
+      }
+    }
+  ]
+}
