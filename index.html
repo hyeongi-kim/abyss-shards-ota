@@ -2159,6 +2159,1403 @@ html, body { touch-action: manipulation; }
 #skillBar.sk-locked::after { content: '🔒 스킬 — 쉬움 1-5 클리어 후 해금'; position: absolute; right: 104px; bottom: 196px; font-size: 6.5px; color: #c9a66b; text-shadow: 0 1px 2px #000; white-space: nowrap; }
 .chip.c-lock { opacity: .6; }
 </style>
+<script id="hero-rig-engine">
+/* ═══════════════════════════════════════════════════════════════════════════════
+   v1.0.19 — 자체 2D 관절 리깅 엔진 (관절 리깅 데모 v6.4.2 이식)
+   · HERO_RIG.drawHero / drawPreview / drawStill  → 게임 영웅·초상화·잔상 렌더
+   · 리그 기준 파츠: v2/hero/rig/   10등급 장비: v2/hero/linear10/{type}_gi{0..9}.png
+   ═══════════════════════════════════════════════════════════════════════════════ */
+window.HERO_RIG = (function () {
+  'use strict';
+  const DATA = {"rig":{"torso":{"file":"torso.png","w":183,"h":230,"sx":0.95,"sy":1.03,"origin":[91.5,213.4],"neck":[78.91,21.78],"shoulderB":[20.87,73.48],"shoulderF":[129.45,63.9]},"pelvis":{"file":"pelvis.png","w":213,"h":113,"sx":0.95,"sy":0.88,"origin":[113.05,18.48],"hipB":[56.05,71.28],"hipF":[170.05,71.28]},"upper_arm":{"file":"upper_arm.png","w":61,"h":106,"sx":0.45,"sy":0.45,"origin":[31.57,22.02],"elbow":[31.57,77.27]},"upper_arm_b":{"file":"upper_arm_b.png","w":61,"h":106,"sx":0.45,"sy":0.45,"origin":[31.57,22.02],"elbow":[31.57,77.27]},"forearm":{"file":"forearm.png","w":60,"h":131,"sx":0.45,"sy":0.45,"origin":[29.84,28.29],"grip":[29.84,106.76]},"forearm_b":{"file":"forearm_b.png","w":60,"h":131,"sx":0.45,"sy":0.45,"origin":[29.84,28.29],"grip":[29.84,106.76]},"thigh":{"file":"thigh.png","w":88,"h":105,"sx":0.45,"sy":0.45,"origin":[38.27,20.04],"knee":[38.17,84.96]},"thigh_b":{"file":"thigh_b.png","w":88,"h":105,"sx":0.45,"sy":0.45,"origin":[38.27,20.04],"knee":[38.17,84.96]},"shin":{"file":"shin.png","w":87,"h":93,"sx":1.0,"sy":1.0,"origin":[45.29,9.08],"ankle":[50.0,58.0]},"shin_b":{"file":"shin_b.png","w":87,"h":93,"sx":1.0,"sy":1.0,"origin":[45.29,9.08],"ankle":[50.0,58.0]},"boot":{"file":"boot.png","w":108,"h":81,"sx":1.0,"sy":1.0,"origin":[49.0,27.0],"solePts":[[-42.0,31.0],[-34.0,35.0],[-26.0,37.0],[-18.0,37.0],[-10.0,42.0],[-2.0,46.0],[6.0,48.0],[14.0,50.0],[22.0,51.0],[30.0,51.0],[38.0,51.0],[46.0,50.0],[54.0,48.0]]},"boot_b":{"file":"boot_b.png","w":108,"h":81,"sx":1.0,"sy":1.0,"origin":[49.0,27.0],"solePts":[[-42.0,31.0],[-34.0,35.0],[-26.0,37.0],[-18.0,37.0],[-10.0,42.0],[-2.0,46.0],[6.0,48.0],[14.0,50.0],[22.0,51.0],[30.0,51.0],[38.0,51.0],[46.0,50.0],[54.0,48.0]]},"sword_c":{"file":"sword_c.png","w":85,"h":326,"sx":0.5,"sy":0.5,"origin":[43.0,274.0],"tip":[43.0,2.0],"guard":[43.0,233.0]},"sword_i":{"file":"sword_i.png","w":89,"h":333,"sx":0.49,"sy":0.49,"origin":[45.57,280.28],"tip":[45.57,1.96],"guard":[45.57,238.14]},"shield":{"file":"shield.png","w":182,"h":236,"sx":0.36,"sy":0.36,"origin":[91.28,108.0]},"helm":{"file":"helm.png","w":306,"h":314,"sx":0.5,"sy":0.5,"origin":[141.0,170.0],"open":[186.0,240.0]},"cape":{"file":"cape.png","w":255,"h":240,"sx":0.4,"sy":0.4,"origin":[113.2,33.6],"clasp":[113.2,33.6]},"great":{"file":"great.png","w":172,"h":518,"origin":[85.72,439.18],"tip":[85.72,4.18]},"spear":{"file":"spear.png","w":169,"h":817,"origin":[107.37,432.16],"tip":[107.37,3.77]},"staff":{"file":"staff.png","w":110,"h":672,"origin":[54.82,271.96],"tip":[54.82,46.38]},"dagger_m":{"file":"dagger_m.png","w":97,"h":287,"origin":[48.38,240.72],"tip":[48.38,4.72]},"dagger_o":{"file":"dagger_o.png","w":90,"h":303,"origin":[44.84,252.24],"tip":[44.84,4.24]},"bow":{"file":"bow.png","w":586,"h":135,"origin":[290.0,34.0],"tip":[199.57,1.0],"tipA":[36.96,55.44],"tipB":[546.48,124.08],"half":257.06,"tipAl":[-258.72,5.28],"tipBl":[250.8,73.92]},"great_blade":{"file":"great_blade.png","w":172,"h":375,"origin":[85.72,439.18],"tip":[85.72,4.18]},"great_hilt":{"file":"great_hilt.png","w":162,"h":152,"origin":[80.72,73.18]},"hair_back":{"file":"hair_back.png","w":264,"h":269,"origin":[136.12,252.96]},"face_idle":{"file":"face_idle.png","w":264,"h":269,"origin":[136.12,252.96]},"face_attack":{"file":"face_attack.png","w":264,"h":269,"origin":[136.12,252.96]},"face_hit":{"file":"face_hit.png","w":264,"h":269,"origin":[136.12,252.96]},"hair_front":{"file":"hair_front.png","w":264,"h":269,"origin":[136.12,252.96]},"head_helm_idle":{"file":"head_helm_idle.png","w":264,"h":269,"origin":[136.12,252.96]},"head_helm_attack":{"file":"head_helm_attack.png","w":264,"h":269,"origin":[136.12,252.96]},"head_helm_hit":{"file":"head_helm_hit.png","w":264,"h":269,"origin":[136.12,252.96]},"shield_back":{"file":"shield_back.png","w":182,"h":236,"origin":[90.72,108.0]},"cape_top_slim":{"file":"cape_top_slim.png","w":75,"h":55,"origin":[35.12,23.58]},"hand_palm":{"file":"hand_palm.png","w":53,"h":82,"origin":[27.98,-40.57],"grip":[27.98,37.9]},"hand_palm_b":{"file":"hand_palm_b.png","w":53,"h":82,"origin":[25.02,-40.57],"grip":[25.02,37.9]},"hand_fingers":{"file":"hand_fingers.png","w":40,"h":57,"origin":[20.67,-55.08],"grip":[20.67,23.39]},"hand_fingers_b":{"file":"hand_fingers_b.png","w":40,"h":57,"origin":[19.33,-55.08],"grip":[19.33,23.39]}},"base":{"rootX":0.0,"rootY":-212.0,"pelvis":0.0,"torso":3.0,"head":-2.0,"hipIn":0.0,"wRoll":0.0,"armB_upper":-65.5,"armB_fore":84.0,"armF_upper":37.0,"armF_fore":36.0,"wristF":48.0,"shield_dx":1.7,"shield_dy":44.3,"shield_ang":-23.5,"fB_mode":1.0,"fB_cx":-38.0,"fB_ax":-38.0,"fB_ay":-40.0,"fB_pitch":-10.0,"fF_mode":1.0,"fF_cx":74.0,"fF_ax":74.0,"fF_ay":-40.0,"fF_pitch":-10.0,"cape_ang":8.0,"cape_amp":8.0,"cape_ph":0.0,"cape_lag":8.0,"cape_flut":3.0,"wristB":0.0,"bik":0.0,"bik_x":0.0,"bik_y":0.0,"bik_flip":0.0,"wpn_drop":0.0,"wpn_x":0.0,"wpn_y":0.0,"wpn_ang":0.0,"wpn_slide":0.0,"shd_drop":0.0,"shd_x":0.0,"shd_y":0.0,"shd_ang":0.0,"footFlat":1.0},"anims":[{"key":"IDLE","label":"대기","kind":"idle","dur":1.6,"loop":true,"scroll":false,"equip":{"weapon":"sword","off":null,"shield":true,"arm_front":false,"face":"face_idle"},"T":1.6,"rootY":-210.9,"bobUp":0.8,"bobDn":0.5,"pelA":0.35,"torso":3.0,"torsoA":1.15,"head":-2.0,"headA":1.25,"headPh":0.55,"armFu":8.0,"armFuA":3.2,"armFf":14.0,"armFfA":2.6,"wristF":46.0,"wristFA":5.0,"armBu":14.0,"armBuA":2.6,"armBf":34.0,"armBfA":2.6,"shdx":-20.0,"shdxA":1.4,"shdy":33.0,"shdyA":1.6,"shang":-36.0,"shangA":2.4,"cape_freq":0.95,"cape_amp":9.5,"cape_ampA":2.6,"cape_lag":8.0,"cape_lagA":2.0,"cape_flut":3.4,"cape_ang":9.0,"cape_angA":1.6,"cxF":72.0,"cxB":-34.0},{"key":"WALK_1H","label":"걷기 1H","kind":"walk","arm":"1h","dur":0.64,"loop":true,"scroll":true,"equip":{"weapon":"sword","off":null,"shield":true,"arm_front":false,"face":"face_idle"},"T":0.64,"duty":0.5,"S":64.0,"hipIn":41.0,"baseF":37.89,"baseB":5.89,"ikM":0.15,"soft":0.35,"lift":20.0,"swingSnap":0.5,"lean":6.8,"leanA":2.0,"leanPh":0.02,"pelvA":-2.5,"pelvPh":0.0,"swayX":5.0,"swayPh":0.0,"head":-3.2,"headA":1.6,"headPh":0.06,"armF_u":9.0,"armF_uA":12.0,"armF_uPh":0.52,"armF_f":15.0,"armF_fA":5.0,"armF_fPh":0.57,"wristF":46.0,"wristFA":-12.0,"wristPh":0.52,"armB_u":14.0,"armB_uA":8.0,"armB_f":32.0,"armB_fA":4.0,"shield_dx":-18.0,"shield_dxA":1.2,"shield_dy":34.0,"shield_dyA":1.6,"shield_ang":-36.0,"shield_angA":2.2,"cape_freq":1.85,"cape_amp":16.0,"cape_ampA":4.0,"cape_lag":22.0,"cape_flut":5.0,"cape_ang":13.0,"cape_angA":3.0,"p_heel":-10.0,"p_flat":-10.0,"p_toe":6.0,"p_swing":6.0},{"key":"WALK_2H","label":"걷기 2H","kind":"walk","arm":"free","dur":0.68,"loop":true,"scroll":true,"equip":{"weapon":"great","off":null,"shield":false,"arm_front":true,"weapon_back":true,"face":"face_idle"},"T":0.68,"duty":0.5,"S":62.0,"hipIn":41.0,"baseF":37.89,"baseB":5.89,"ikM":0.15,"soft":0.35,"lift":20.0,"swingSnap":0.5,"lean":7.6,"leanA":2.0,"leanPh":0.02,"pelvA":-2.5,"pelvPh":0.0,"swayX":5.0,"swayPh":0.0,"head":-3.0,"headA":1.5,"headPh":0.06,"armF_u":-7.41,"armF_uA":2.0,"armF_uPh":0.55,"armF_f":147.86,"armF_fA":1.6,"armF_fPh":0.55,"wristF":-250.85,"wristFA":2.4,"wristPh":0.55,"armB_u":-20.0,"armB_uA":19.0,"armB_f":40.0,"armB_fA":10.0,"shield_dx":-18.0,"shield_dxA":0.0,"shield_dy":34.0,"shield_dyA":0.0,"shield_ang":-36.0,"shield_angA":0.0,"cape_freq":1.75,"cape_amp":15.0,"cape_ampA":4.0,"cape_lag":22.0,"cape_flut":5.0,"cape_ang":13.0,"cape_angA":3.0,"p_heel":-10.0,"p_flat":-10.0,"p_toe":6.0,"p_swing":6.0},{"key":"DASH_1H","label":"대시 1H","kind":"keys","dur":0.5,"loop":true,"scroll":false,"keys":[[0.0,"smooth",{"rootX":24.0,"rootY":-188.0,"pelvis":10.0,"torso":32.0,"head":-34.0,"hipIn":0.0,"wRoll":1.0,"armB_upper":-26.0,"armB_fore":64.0,"armF_upper":-98.1,"armF_fore":93.98,"wristF":-17.88,"shield_dx":18.0,"shield_dy":118.0,"shield_ang":-26.0,"fB_mode":1.0,"fB_cx":-52.0,"fB_ax":-38.63,"fB_ay":-67.65,"fB_pitch":-10.0,"fF_mode":1.0,"fF_cx":112.0,"fF_ax":103.23,"fF_ay":-54.19,"fF_pitch":-10.0,"cape_ang":58.0,"cape_amp":34.0,"cape_ph":0.0,"cape_lag":38.0,"cape_flut":8.0,"wristB":0.0,"bik":0.0,"bik_x":0.0,"bik_y":0.0,"bik_flip":0.0,"wpn_drop":0.0,"wpn_x":0.0,"wpn_y":0.0,"wpn_ang":0.0,"wpn_slide":0.0,"shd_drop":0.0,"shd_x":0.0,"shd_y":0.0,"shd_ang":0.0,"wpn_back":0.0}],[0.25,"smooth",{"rootX":28.0,"rootY":-184.0,"pelvis":10.0,"torso":35.0,"head":-36.0,"hipIn":0.0,"wRoll":1.0,"armB_upper":-14.0,"armB_fore":70.0,"armF_upper":-102.54,"armF_fore":101.64,"wristF":-15.1,"shield_dx":18.0,"shield_dy":112.0,"shield_ang":-26.0,"fB_mode":1.0,"fB_cx":-52.0,"fB_ax":-34.01,"fB_ay":-69.48,"fB_pitch":-10.0,"fF_mode":1.0,"fF_cx":112.0,"fF_ax":106.73,"fF_ay":-56.48,"fF_pitch":-10.0,"cape_ang":58.0,"cape_amp":34.0,"cape_ph":0.0,"cape_lag":38.0,"cape_flut":8.0,"wristB":0.0,"bik":0.0,"bik_x":0.0,"bik_y":0.0,"bik_flip":0.0,"wpn_drop":0.0,"wpn_x":0.0,"wpn_y":0.0,"wpn_ang":0.0,"wpn_slide":0.0,"shd_drop":0.0,"shd_x":0.0,"shd_y":0.0,"shd_ang":0.0,"wpn_back":0.0}],[0.5,"smooth",{"rootX":24.0,"rootY":-188.0,"pelvis":10.0,"torso":32.0,"head":-34.0,"hipIn":0.0,"wRoll":1.0,"armB_upper":-26.0,"armB_fore":64.0,"armF_upper":-98.1,"armF_fore":93.98,"wristF":-17.88,"shield_dx":18.0,"shield_dy":118.0,"shield_ang":-26.0,"fB_mode":1.0,"fB_cx":-52.0,"fB_ax":-38.63,"fB_ay":-67.65,"fB_pitch":-10.0,"fF_mode":1.0,"fF_cx":112.0,"fF_ax":103.23,"fF_ay":-54.19,"fF_pitch":-10.0,"cape_ang":58.0,"cape_amp":34.0,"cape_ph":0.0,"cape_lag":38.0,"cape_flut":8.0,"wristB":0.0,"bik":0.0,"bik_x":0.0,"bik_y":0.0,"bik_flip":0.0,"wpn_drop":0.0,"wpn_x":0.0,"wpn_y":0.0,"wpn_ang":0.0,"wpn_slide":0.0,"shd_drop":0.0,"shd_x":0.0,"shd_y":0.0,"shd_ang":0.0,"wpn_back":0.0}]],"freeze":null,"equip":{"weapon":"sword","off":null,"shield":true,"arm_front":false,"face":"face_idle"},"vfx":{"kind":"dash","lines":16,"seed":8123,"y0":-560.0,"y1":-18.0,"len0":70.0,"len1":170.0,"x1":30.0,"spd":900.0,"range":620.0,"alpha":0.62,"flick":0.9,"w0":2.0,"w1":4.2},"cape":{"freq":2.3,"amp":26.0,"flut":6.5,"base":42.0,"lag":28.0,"phase":0.3,"keyed":true},"ghost":{"n":3,"dt":0.06,"dx":-22.0,"dy":0.0,"a":0.26},"camX":0.0},{"key":"DASH_2H","label":"대시 2H","kind":"keys","dur":0.5,"loop":true,"scroll":false,"keys":[[0.0,"smooth",{"rootX":24.0,"rootY":-190.0,"pelvis":10.0,"torso":30.0,"head":-32.0,"hipIn":0.0,"wRoll":1.0,"armB_upper":-86.91,"armB_fore":137.32,"armF_upper":-107.23,"armF_fore":97.25,"wristF":-20.02,"shield_dx":-20.0,"shield_dy":33.0,"shield_ang":-36.0,"fB_mode":1.0,"fB_cx":-54.0,"fB_ax":-40.88,"fB_ay":-67.54,"fB_pitch":-10.0,"fF_mode":1.0,"fF_cx":114.0,"fF_ax":103.41,"fF_ay":-53.01,"fF_pitch":-10.0,"cape_ang":60.0,"cape_amp":36.0,"cape_ph":0.0,"cape_lag":40.0,"cape_flut":8.0,"wristB":0.0,"bik":0.0,"bik_x":0.0,"bik_y":0.0,"bik_flip":0.0,"wpn_drop":0.0,"wpn_x":0.0,"wpn_y":0.0,"wpn_ang":0.0,"wpn_slide":0.0,"shd_drop":0.0,"shd_x":0.0,"shd_y":0.0,"shd_ang":0.0,"wpn_back":0.0}],[0.25,"smooth",{"rootX":28.0,"rootY":-186.0,"pelvis":10.0,"torso":33.0,"head":-34.0,"hipIn":0.0,"wRoll":1.0,"armB_upper":-96.55,"armB_fore":133.59,"armF_upper":-110.16,"armF_fore":102.08,"wristF":-15.92,"shield_dx":-20.0,"shield_dy":33.0,"shield_ang":-36.0,"fB_mode":1.0,"fB_cx":-54.0,"fB_ax":-36.11,"fB_ay":-69.44,"fB_pitch":-10.0,"fF_mode":1.0,"fF_cx":114.0,"fF_ax":106.98,"fF_ay":-55.25,"fF_pitch":-10.0,"cape_ang":60.0,"cape_amp":36.0,"cape_ph":0.0,"cape_lag":40.0,"cape_flut":8.0,"wristB":0.0,"bik":0.0,"bik_x":0.0,"bik_y":0.0,"bik_flip":0.0,"wpn_drop":0.0,"wpn_x":0.0,"wpn_y":0.0,"wpn_ang":0.0,"wpn_slide":0.0,"shd_drop":0.0,"shd_x":0.0,"shd_y":0.0,"shd_ang":0.0,"wpn_back":0.0}],[0.5,"smooth",{"rootX":24.0,"rootY":-190.0,"pelvis":10.0,"torso":30.0,"head":-32.0,"hipIn":0.0,"wRoll":1.0,"armB_upper":-86.91,"armB_fore":137.32,"armF_upper":-107.23,"armF_fore":97.25,"wristF":-20.02,"shield_dx":-20.0,"shield_dy":33.0,"shield_ang":-36.0,"fB_mode":1.0,"fB_cx":-54.0,"fB_ax":-40.88,"fB_ay":-67.54,"fB_pitch":-10.0,"fF_mode":1.0,"fF_cx":114.0,"fF_ax":103.41,"fF_ay":-53.01,"fF_pitch":-10.0,"cape_ang":60.0,"cape_amp":36.0,"cape_ph":0.0,"cape_lag":40.0,"cape_flut":8.0,"wristB":0.0,"bik":0.0,"bik_x":0.0,"bik_y":0.0,"bik_flip":0.0,"wpn_drop":0.0,"wpn_x":0.0,"wpn_y":0.0,"wpn_ang":0.0,"wpn_slide":0.0,"shd_drop":0.0,"shd_x":0.0,"shd_y":0.0,"shd_ang":0.0,"wpn_back":0.0}]],"freeze":null,"equip":{"weapon":"great","off":null,"shield":false,"arm_front":false,"face":"face_idle"},"vfx":{"kind":"dash","lines":16,"seed":8123,"y0":-560.0,"y1":-18.0,"len0":70.0,"len1":170.0,"x1":30.0,"spd":900.0,"range":620.0,"alpha":0.62,"flick":0.9,"w0":2.0,"w1":4.2},"cape":{"freq":2.3,"amp":28.0,"flut":6.5,"base":44.0,"lag":30.0,"phase":0.3,"keyed":true},"ghost":{"n":3,"dt":0.06,"dx":-22.0,"dy":0.0,"a":0.26},"camX":0.0},{"key":"SLASH_1H","label":"베기 1H","kind":"keys","dur":0.68,"loop":true,"scroll":false,"keys":[[0.0,"lin",{"rootX":0.0,"rootY":-210.8,"pelvis":0.0,"torso":4.0,"head":-2.0,"hipIn":0.0,"wRoll":1.0,"armB_upper":-65.5,"armB_fore":84.4,"armF_upper":38.0,"armF_fore":40.0,"wristF":42.0,"shield_dx":1.4,"shield_dy":52.15,"shield_ang":-18.9,"fB_mode":1.0,"fB_cx":-34.0,"fB_ax":-55.89,"fB_ay":-46.81,"fB_pitch":-10.0,"fF_mode":1.0,"fF_cx":72.0,"fF_ax":53.22,"fF_ay":-48.33,"fF_pitch":-10.0,"cape_ang":8.0,"cape_amp":8.0,"cape_ph":0.0,"cape_lag":8.0,"cape_flut":3.0,"wristB":0.0,"bik":0.0,"bik_x":0.0,"bik_y":0.0,"bik_flip":0.0,"wpn_drop":0.0,"wpn_x":0.0,"wpn_y":0.0,"wpn_ang":0.0,"wpn_slide":0.0,"shd_drop":0.0,"shd_x":0.0,"shd_y":0.0,"shd_ang":0.0}],[0.1,"out3",{"rootX":-10.0,"rootY":-208.79,"pelvis":-3.0,"torso":-7.0,"head":9.0,"hipIn":0.0,"wRoll":1.0,"armB_upper":-65.5,"armB_fore":84.4,"armF_upper":85.0,"armF_fore":75.0,"wristF":32.0,"shield_dx":4.0,"shield_dy":44.4,"shield_ang":-27.0,"fB_mode":1.0,"fB_cx":-34.0,"fB_ax":-52.97,"fB_ay":-48.22,"fB_pitch":-10.0,"fF_mode":1.0,"fF_cx":72.0,"fF_ax":50.11,"fF_ay":-46.81,"fF_pitch":-10.0,"cape_ang":8.0,"cape_amp":8.0,"cape_ph":0.0,"cape_lag":8.0,"cape_flut":3.0,"wristB":0.0,"bik":0.0,"bik_x":0.0,"bik_y":0.0,"bik_flip":0.0,"wpn_drop":0.0,"wpn_x":0.0,"wpn_y":0.0,"wpn_ang":0.0,"wpn_slide":0.0,"shd_drop":0.0,"shd_x":0.0,"shd_y":0.0,"shd_ang":0.0}],[0.112,"lin",{"rootX":-9.31,"rootY":-208.79,"pelvis":-2.83,"torso":-6.42,"head":8.65,"hipIn":0.0,"wRoll":1.0,"armB_upper":-65.5,"armB_fore":84.4,"armF_upper":86.04,"armF_fore":72.29,"wristF":32.12,"shield_dx":3.96,"shield_dy":44.4,"shield_ang":-26.91,"fB_mode":1.0,"fB_cx":-34.0,"fB_ax":-52.85,"fB_ay":-48.29,"fB_pitch":-10.0,"fF_mode":0.0,"fF_cx":72.0,"fF_ax":55.56,"fF_ay":-56.39,"fF_pitch":-10.0,"cape_ang":8.0,"cape_amp":8.0,"cape_ph":0.0,"cape_lag":8.0,"cape_flut":3.0,"wristB":0.0,"bik":0.0,"bik_x":0.0,"bik_y":0.0,"bik_flip":0.0,"wpn_drop":0.0,"wpn_x":0.0,"wpn_y":0.0,"wpn_ang":0.0,"wpn_slide":0.0,"shd_drop":0.0,"shd_x":0.0,"shd_y":0.0,"shd_ang":0.0}],[0.15,"in",{"rootX":2.0,"rootY":-208.96,"pelvis":0.0,"torso":3.0,"head":3.0,"hipIn":0.0,"wRoll":1.0,"armB_upper":-65.5,"armB_fore":84.4,"armF_upper":103.0,"armF_fore":28.0,"wristF":34.0,"shield_dx":3.4,"shield_dy":50.63,"shield_ang":-19.9,"fB_mode":1.0,"fB_cx":-34.0,"fB_ax":-51.97,"fB_ay":-48.78,"fB_pitch":-10.0,"fF_mode":0.0,"fF_cx":72.0,"fF_ax":80.81,"fF_ay":-74.56,"fF_pitch":-10.0,"cape_ang":8.0,"cape_amp":8.0,"cape_ph":0.0,"cape_lag":8.0,"cape_flut":3.0,"wristB":0.0,"bik":0.0,"bik_x":0.0,"bik_y":0.0,"bik_flip":0.0,"wpn_drop":0.0,"wpn_x":0.0,"wpn_y":0.0,"wpn_ang":0.0,"wpn_slide":0.0,"shd_drop":0.0,"shd_x":0.0,"shd_y":0.0,"shd_ang":0.0}],[0.2,"lin",{"rootX":18.0,"rootY":-208.41,"pelvis":2.0,"torso":10.0,"head":-8.0,"hipIn":0.0,"wRoll":1.0,"armB_upper":-65.5,"armB_fore":84.4,"armF_upper":86.0,"armF_fore":14.0,"wristF":18.0,"shield_dx":4.0,"shield_dy":69.94,"shield_ang":-10.9,"fB_mode":1.0,"fB_cx":-34.0,"fB_ax":-45.01,"fB_ay":-52.72,"fB_pitch":-10.0,"fF_mode":0.0,"fF_cx":72.0,"fF_ax":90.97,"fF_ay":-64.26,"fF_pitch":-10.0,"cape_ang":8.0,"cape_amp":8.0,"cape_ph":0.0,"cape_lag":8.0,"cape_flut":3.0,"wristB":0.0,"bik":0.0,"bik_x":0.0,"bik_y":0.0,"bik_flip":0.0,"wpn_drop":0.0,"wpn_x":0.0,"wpn_y":0.0,"wpn_ang":0.0,"wpn_slide":0.0,"shd_drop":0.0,"shd_x":0.0,"shd_y":0.0,"shd_ang":0.0}],[0.232,"lin",{"rootX":26.0,"rootY":-208.18,"pelvis":1.84,"torso":15.76,"head":-12.0,"hipIn":0.0,"wRoll":1.0,"armB_upper":-65.5,"armB_fore":84.4,"armF_upper":59.6,"armF_fore":18.8,"wristF":11.6,"shield_dx":3.52,"shield_dy":82.94,"shield_ang":-5.3,"fB_mode":1.0,"fB_cx":-34.0,"fB_ax":-37.83,"fB_ay":-57.46,"fB_pitch":-10.0,"fF_mode":0.0,"fF_cx":72.0,"fF_ax":90.97,"fF_ay":-51.88,"fF_pitch":-10.0,"cape_ang":8.0,"cape_amp":8.0,"cape_ph":0.0,"cape_lag":8.0,"cape_flut":3.0,"wristB":0.0,"bik":0.0,"bik_x":0.0,"bik_y":0.0,"bik_flip":0.0,"wpn_drop":0.0,"wpn_x":0.0,"wpn_y":0.0,"wpn_ang":0.0,"wpn_slide":0.0,"shd_drop":0.0,"shd_x":0.0,"shd_y":0.0,"shd_ang":0.0}],[0.24,"lin",{"rootX":28.0,"rootY":-208.18,"pelvis":1.8,"torso":17.2,"head":-13.0,"hipIn":0.0,"wRoll":1.0,"armB_upper":-65.5,"armB_fore":84.4,"armF_upper":53.0,"armF_fore":20.0,"wristF":10.0,"shield_dx":3.4,"shield_dy":86.37,"shield_ang":-3.9,"fB_mode":1.0,"fB_cx":-34.0,"fB_ax":-36.34,"fB_ay":-58.42,"fB_pitch":-10.0,"fF_mode":1.0,"fF_cx":106.0,"fF_ax":90.97,"fF_ay":-50.28,"fF_pitch":-10.0,"cape_ang":8.0,"cape_amp":8.0,"cape_ph":0.0,"cape_lag":8.0,"cape_flut":3.0,"wristB":0.0,"bik":0.0,"bik_x":0.0,"bik_y":0.0,"bik_flip":0.0,"wpn_drop":0.0,"wpn_x":0.0,"wpn_y":0.0,"wpn_ang":0.0,"wpn_slide":0.0,"shd_drop":0.0,"shd_x":0.0,"shd_y":0.0,"shd_ang":0.0}],[0.34,"out3",{"rootX":34.0,"rootY":-208.18,"pelvis":1.2,"torso":20.8,"head":-15.0,"hipIn":0.0,"wRoll":1.0,"armB_upper":-65.5,"armB_fore":84.4,"armF_upper":58.0,"armF_fore":16.0,"wristF":6.0,"shield_dx":3.8,"shield_dy":93.97,"shield_ang":-0.9,"fB_mode":1.0,"fB_cx":-34.0,"fB_ax":-30.87,"fB_ay":-62.03,"fB_pitch":-10.0,"fF_mode":1.0,"fF_cx":106.0,"fF_ax":94.57,"fF_ay":-52.43,"fF_pitch":-10.0,"cape_ang":8.0,"cape_amp":8.0,"cape_ph":0.0,"cape_lag":8.0,"cape_flut":3.0,"wristB":0.0,"bik":0.0,"bik_x":0.0,"bik_y":0.0,"bik_flip":0.0,"wpn_drop":0.0,"wpn_x":0.0,"wpn_y":0.0,"wpn_ang":0.0,"wpn_slide":0.0,"shd_drop":0.0,"shd_x":0.0,"shd_y":0.0,"shd_ang":0.0}],[0.48,"smooth",{"rootX":16.0,"rootY":-208.49,"pelvis":1.5,"torso":9.5,"head":-5.0,"hipIn":0.0,"wRoll":1.0,"armB_upper":-65.5,"armB_fore":84.4,"armF_upper":53.0,"armF_fore":22.0,"wristF":24.0,"shield_dx":2.2,"shield_dy":67.46,"shield_ang":-11.9,"fB_mode":1.0,"fB_cx":-34.0,"fB_ax":-45.21,"fB_ay":-52.59,"fB_pitch":-10.0,"fF_mode":1.0,"fF_cx":106.0,"fF_ax":84.11,"fF_ay":-46.81,"fF_pitch":-10.0,"cape_ang":8.0,"cape_amp":8.0,"cape_ph":0.0,"cape_lag":8.0,"cape_flut":3.0,"wristB":0.0,"bik":0.0,"bik_x":0.0,"bik_y":0.0,"bik_flip":0.0,"wpn_drop":0.0,"wpn_x":0.0,"wpn_y":0.0,"wpn_ang":0.0,"wpn_slide":0.0,"shd_drop":0.0,"shd_x":0.0,"shd_y":0.0,"shd_ang":0.0}],[0.498,"lin",{"rootX":15.28,"rootY":-209.21,"pelvis":1.43,"torso":9.25,"head":-4.86,"hipIn":0.0,"wRoll":1.0,"armB_upper":-65.5,"armB_fore":84.4,"armF_upper":52.32,"armF_fore":22.82,"wristF":24.82,"shield_dx":2.16,"shield_dy":66.75,"shield_ang":-12.22,"fB_mode":1.0,"fB_cx":-34.0,"fB_ax":-47.93,"fB_ay":-50.78,"fB_pitch":-10.0,"fF_mode":0.0,"fF_cx":106.0,"fF_ax":76.62,"fF_ay":-61.37,"fF_pitch":-10.0,"cape_ang":8.0,"cape_amp":8.0,"cape_ph":0.0,"cape_lag":8.0,"cape_flut":3.0,"wristB":0.0,"bik":0.0,"bik_x":0.0,"bik_y":0.0,"bik_flip":0.0,"wpn_drop":0.0,"wpn_x":0.0,"wpn_y":0.0,"wpn_ang":0.0,"wpn_slide":0.0,"shd_drop":0.0,"shd_x":0.0,"shd_y":0.0,"shd_ang":0.0}],[0.545,"lin",{"rootX":8.86,"rootY":-209.44,"pelvis":0.83,"torso":7.04,"head":-3.66,"hipIn":0.0,"wRoll":1.0,"armB_upper":-65.5,"armB_fore":84.4,"armF_upper":46.3,"armF_fore":30.04,"wristF":32.04,"shield_dx":1.84,"shield_dy":60.51,"shield_ang":-15.03,"fB_mode":1.0,"fB_cx":-34.0,"fB_ax":-50.74,"fB_ay":-49.43,"fB_pitch":-10.0,"fF_mode":0.0,"fF_cx":106.0,"fF_ax":56.37,"fF_ay":-74.12,"fF_pitch":-10.0,"cape_ang":8.0,"cape_amp":8.0,"cape_ph":0.0,"cape_lag":8.0,"cape_flut":3.0,"wristB":0.0,"bik":0.0,"bik_x":0.0,"bik_y":0.0,"bik_flip":0.0,"wpn_drop":0.0,"wpn_x":0.0,"wpn_y":0.0,"wpn_ang":0.0,"wpn_slide":0.0,"shd_drop":0.0,"shd_x":0.0,"shd_y":0.0,"shd_ang":0.0}],[0.585,"lin",{"rootX":2.5,"rootY":-209.57,"pelvis":0.23,"torso":4.86,"head":-2.47,"hipIn":0.0,"wRoll":1.0,"armB_upper":-65.5,"armB_fore":84.4,"armF_upper":40.34,"armF_fore":37.19,"wristF":39.19,"shield_dx":1.52,"shield_dy":54.48,"shield_ang":-17.81,"fB_mode":1.0,"fB_cx":-34.0,"fB_ax":-53.98,"fB_ay":-47.7,"fB_pitch":-10.0,"fF_mode":0.0,"fF_cx":106.0,"fF_ax":55.41,"fF_ay":-52.89,"fF_pitch":-10.0,"cape_ang":8.0,"cape_amp":8.0,"cape_ph":0.0,"cape_lag":8.0,"cape_flut":3.0,"wristB":0.0,"bik":0.0,"bik_x":0.0,"bik_y":0.0,"bik_flip":0.0,"wpn_drop":0.0,"wpn_x":0.0,"wpn_y":0.0,"wpn_ang":0.0,"wpn_slide":0.0,"shd_drop":0.0,"shd_x":0.0,"shd_y":0.0,"shd_ang":0.0}],[0.605,"lin",{"rootX":0.51,"rootY":-210.36,"pelvis":0.05,"torso":4.18,"head":-2.1,"hipIn":0.0,"wRoll":1.0,"armB_upper":-65.5,"armB_fore":84.4,"armF_upper":38.48,"armF_fore":39.42,"wristF":41.42,"shield_dx":1.43,"shield_dy":52.63,"shield_ang":-18.68,"fB_mode":1.0,"fB_cx":-34.0,"fB_ax":-55.89,"fB_ay":-46.81,"fB_pitch":-10.0,"fF_mode":1.0,"fF_cx":72.0,"fF_ax":55.41,"fF_ay":-49.51,"fF_pitch":-10.0,"cape_ang":8.0,"cape_amp":8.0,"cape_ph":0.0,"cape_lag":8.0,"cape_flut":3.0,"wristB":0.0,"bik":0.0,"bik_x":0.0,"bik_y":0.0,"bik_flip":0.0,"wpn_drop":0.0,"wpn_x":0.0,"wpn_y":0.0,"wpn_ang":0.0,"wpn_slide":0.0,"shd_drop":0.0,"shd_x":0.0,"shd_y":0.0,"shd_ang":0.0}],[0.62,"lin",{"rootX":0.0,"rootY":-210.8,"pelvis":0.0,"torso":4.0,"head":-2.0,"hipIn":0.0,"wRoll":1.0,"armB_upper":-65.5,"armB_fore":84.4,"armF_upper":38.0,"armF_fore":40.0,"wristF":42.0,"shield_dx":1.4,"shield_dy":52.15,"shield_ang":-18.9,"fB_mode":1.0,"fB_cx":-34.0,"fB_ax":-55.89,"fB_ay":-46.81,"fB_pitch":-10.0,"fF_mode":1.0,"fF_cx":72.0,"fF_ax":53.22,"fF_ay":-48.33,"fF_pitch":-10.0,"cape_ang":8.0,"cape_amp":8.0,"cape_ph":0.0,"cape_lag":8.0,"cape_flut":3.0,"wristB":0.0,"bik":0.0,"bik_x":0.0,"bik_y":0.0,"bik_flip":0.0,"wpn_drop":0.0,"wpn_x":0.0,"wpn_y":0.0,"wpn_ang":0.0,"wpn_slide":0.0,"shd_drop":0.0,"shd_x":0.0,"shd_y":0.0,"shd_ang":0.0}]],"freeze":[[0.24,0.3]],"impact":0.24,"equip":{"weapon":"sword","off":null,"shield":true,"arm_front":true,"face":"face_attack"},"vfx":{"kind":"slash","swing0":0.105,"swing1":0.245,"samples":40,"ribbonLife":0.28,"sparkT":0.24,"sparkLife":[0.24,0.46],"sparks":26,"seed":4321,"sparkAng":[-120.0,30.0],"sparkSpd":[180.0,700.0],"sparkGrav":900.0,"sparkFlick":120.0,"flashT":0.24,"flashLife":0.14,"shakeT":0.24,"shakeAmp":6.0,"shakeDecay":0.075,"shakeFreq":26.0},"cape":{"freq":1.4,"amp":9.0,"ampAdd":5.0,"flut":4.0,"base":10.0,"angAdd":8.0,"lag":10.0,"lagAdd":16.0,"phase":0.4,"win":[0.1,0.28]},"ghost":null,"camX":0.0},{"key":"SLASH_2H","label":"베기 2H","kind":"keys","dur":0.84,"loop":true,"scroll":false,"keys":[[0.0,"lin",{"rootX":0.0,"rootY":-207.2,"pelvis":0.0,"torso":4.0,"head":-2.0,"hipIn":0.0,"wRoll":1.0,"armB_upper":14.0,"armB_fore":34.0,"armF_upper":-42.73,"armF_fore":132.25,"wristF":-33.52,"shield_dx":-20.0,"shield_dy":33.0,"shield_ang":-36.0,"fB_mode":1.0,"fB_cx":-46.0,"fB_ax":-54.12,"fB_ay":-54.59,"fB_pitch":-10.0,"fF_mode":1.0,"fF_cx":86.0,"fF_ax":65.84,"fF_ay":-47.61,"fF_pitch":-10.0,"cape_ang":8.0,"cape_amp":8.0,"cape_ph":0.0,"cape_lag":8.0,"cape_flut":3.0,"wristB":0.0,"bik":1.0,"bik_x":0.0,"bik_y":32.0,"bik_flip":1.0,"wpn_drop":0.0,"wpn_x":0.0,"wpn_y":0.0,"wpn_ang":0.0,"wpn_slide":30.0,"shd_drop":0.0,"shd_x":0.0,"shd_y":0.0,"shd_ang":0.0,"wpn_back":0.0}],[0.06,"smooth",{"rootX":-5.0,"rootY":-198.45,"pelvis":-4.0,"torso":8.0,"head":0.0,"hipIn":0.0,"wRoll":1.0,"armB_upper":14.0,"armB_fore":34.0,"armF_upper":46.05,"armF_fore":126.93,"wristF":-68.98,"shield_dx":-20.0,"shield_dy":33.0,"shield_ang":-36.0,"fB_mode":1.0,"fB_cx":-46.0,"fB_ax":-43.85,"fB_ay":-61.37,"fB_pitch":-10.0,"fF_mode":1.0,"fF_cx":86.0,"fF_ax":70.55,"fF_ay":-50.08,"fF_pitch":-10.0,"cape_ang":8.0,"cape_amp":8.0,"cape_ph":0.0,"cape_lag":8.0,"cape_flut":3.0,"wristB":0.0,"bik":1.0,"bik_x":0.0,"bik_y":56.0,"bik_flip":1.0,"wpn_drop":0.0,"wpn_x":0.0,"wpn_y":0.0,"wpn_ang":0.0,"wpn_slide":30.0,"shd_drop":0.0,"shd_x":0.0,"shd_y":0.0,"shd_ang":0.0,"wpn_back":0.0}],[0.13,"out3",{"rootX":-8.0,"rootY":-199.0,"pelvis":-12.0,"torso":2.0,"head":-4.0,"hipIn":0.0,"wRoll":1.0,"armB_upper":14.0,"armB_fore":34.0,"armF_upper":135.05,"armF_fore":-316.556,"wristF":476.505,"shield_dx":-20.0,"shield_dy":33.0,"shield_ang":-36.0,"fB_mode":1.0,"fB_cx":-46.0,"fB_ax":-38.24,"fB_ay":-64.84,"fB_pitch":-10.0,"fF_mode":1.0,"fF_cx":86.0,"fF_ax":64.11,"fF_ay":-46.81,"fF_pitch":-10.0,"cape_ang":8.0,"cape_amp":8.0,"cape_ph":0.0,"cape_lag":8.0,"cape_flut":3.0,"wristB":0.0,"bik":1.0,"bik_x":0.0,"bik_y":-90.0,"bik_flip":1.0,"wpn_drop":0.0,"wpn_x":0.0,"wpn_y":0.0,"wpn_ang":0.0,"wpn_slide":10.0,"shd_drop":0.0,"shd_x":0.0,"shd_y":0.0,"shd_ang":0.0,"wpn_back":1.0}],[0.18,"in",{"rootX":2.0,"rootY":-198.45,"pelvis":-5.0,"torso":14.0,"head":-4.0,"hipIn":0.0,"wRoll":1.0,"armB_upper":14.0,"armB_fore":34.0,"armF_upper":104.16,"armF_fore":67.82,"wristF":-44.98,"shield_dx":-20.0,"shield_dy":33.0,"shield_ang":-36.0,"fB_mode":1.0,"fB_cx":-46.0,"fB_ax":-38.33,"fB_ay":-64.79,"fB_pitch":-10.0,"fF_mode":1.0,"fF_cx":86.0,"fF_ax":74.37,"fF_ay":-52.3,"fF_pitch":-10.0,"cape_ang":8.0,"cape_amp":8.0,"cape_ph":0.0,"cape_lag":8.0,"cape_flut":3.0,"wristB":0.0,"bik":1.0,"bik_x":0.0,"bik_y":64.0,"bik_flip":1.0,"wpn_drop":0.0,"wpn_x":0.0,"wpn_y":0.0,"wpn_ang":0.0,"wpn_slide":30.0,"shd_drop":0.0,"shd_x":0.0,"shd_y":0.0,"shd_ang":0.0,"wpn_back":0.0}],[0.215,"lin",{"rootX":18.0,"rootY":-201.2,"pelvis":4.0,"torso":20.0,"head":-10.0,"hipIn":0.0,"wRoll":1.0,"armB_upper":14.0,"armB_fore":34.0,"armF_upper":56.76,"armF_fore":124.68,"wristF":-67.44,"shield_dx":-20.0,"shield_dy":33.0,"shield_ang":-36.0,"fB_mode":1.0,"fB_cx":-46.0,"fB_ax":-42.14,"fB_ay":-62.5,"fB_pitch":-10.0,"fF_mode":1.0,"fF_cx":86.0,"fF_ax":84.69,"fF_ay":-59.05,"fF_pitch":-10.0,"cape_ang":8.0,"cape_amp":8.0,"cape_ph":0.0,"cape_lag":8.0,"cape_flut":3.0,"wristB":0.0,"bik":1.0,"bik_x":0.0,"bik_y":44.0,"bik_flip":1.0,"wpn_drop":0.0,"wpn_x":0.0,"wpn_y":0.0,"wpn_ang":0.0,"wpn_slide":30.0,"shd_drop":0.0,"shd_x":0.0,"shd_y":0.0,"shd_ang":0.0,"wpn_back":0.0}],[0.24,"lin",{"rootX":30.0,"rootY":-199.0,"pelvis":8.0,"torso":26.0,"head":-14.0,"hipIn":0.0,"wRoll":1.0,"armB_upper":14.0,"armB_fore":34.0,"armF_upper":-55.58,"armF_fore":145.83,"wristF":-5.25,"shield_dx":-20.0,"shield_dy":33.0,"shield_ang":-36.0,"fB_mode":1.0,"fB_cx":-46.0,"fB_ax":-41.75,"fB_ay":-62.75,"fB_pitch":-10.0,"fF_mode":1.0,"fF_cx":86.0,"fF_ax":91.94,"fF_ay":-63.79,"fF_pitch":-10.0,"cape_ang":8.0,"cape_amp":8.0,"cape_ph":0.0,"cape_lag":8.0,"cape_flut":3.0,"wristB":0.0,"bik":1.0,"bik_x":0.0,"bik_y":22.0,"bik_flip":1.0,"wpn_drop":0.0,"wpn_x":0.0,"wpn_y":0.0,"wpn_ang":0.0,"wpn_slide":30.0,"shd_drop":0.0,"shd_x":0.0,"shd_y":0.0,"shd_ang":0.0,"wpn_back":0.0}],[0.3,"lin",{"rootX":30.0,"rootY":-198.0,"pelvis":8.0,"torso":26.0,"head":-14.0,"hipIn":0.0,"wRoll":1.0,"armB_upper":14.0,"armB_fore":34.0,"armF_upper":-55.58,"armF_fore":145.83,"wristF":-5.25,"shield_dx":-20.0,"shield_dy":33.0,"shield_ang":-36.0,"fB_mode":1.0,"fB_cx":-46.0,"fB_ax":-40.1,"fB_ay":-63.76,"fB_pitch":-10.0,"fF_mode":1.0,"fF_cx":86.0,"fF_ax":92.62,"fF_ay":-64.19,"fF_pitch":-10.0,"cape_ang":8.0,"cape_amp":8.0,"cape_ph":0.0,"cape_lag":8.0,"cape_flut":3.0,"wristB":0.0,"bik":1.0,"bik_x":0.0,"bik_y":22.0,"bik_flip":1.0,"wpn_drop":0.0,"wpn_x":0.0,"wpn_y":0.0,"wpn_ang":0.0,"wpn_slide":30.0,"shd_drop":0.0,"shd_x":0.0,"shd_y":0.0,"shd_ang":0.0,"wpn_back":0.0}],[0.4,"out3",{"rootX":34.0,"rootY":-197.5,"pelvis":9.0,"torso":29.0,"head":-15.0,"hipIn":0.0,"wRoll":1.0,"armB_upper":14.0,"armB_fore":34.0,"armF_upper":-56.42,"armF_fore":145.54,"wristF":9.88,"shield_dx":-20.0,"shield_dy":33.0,"shield_ang":-36.0,"fB_mode":1.0,"fB_cx":-46.0,"fB_ax":-39.57,"fB_ay":-64.08,"fB_pitch":-10.0,"fF_mode":1.0,"fF_cx":86.0,"fF_ax":94.85,"fF_ay":-65.44,"fF_pitch":-10.0,"cape_ang":8.0,"cape_amp":8.0,"cape_ph":0.0,"cape_lag":8.0,"cape_flut":3.0,"wristB":0.0,"bik":1.0,"bik_x":0.0,"bik_y":18.0,"bik_flip":1.0,"wpn_drop":0.0,"wpn_x":0.0,"wpn_y":0.0,"wpn_ang":0.0,"wpn_slide":30.0,"shd_drop":0.0,"shd_x":0.0,"shd_y":0.0,"shd_ang":0.0,"wpn_back":0.0}],[0.56,"smooth",{"rootX":16.0,"rootY":-199.95,"pelvis":4.0,"torso":14.0,"head":-6.0,"hipIn":0.0,"wRoll":1.0,"armB_upper":14.0,"armB_fore":34.0,"armF_upper":-45.86,"armF_fore":145.32,"wristF":-5.46,"shield_dx":-20.0,"shield_dy":33.0,"shield_ang":-36.0,"fB_mode":1.0,"fB_cx":-46.0,"fB_ax":-42.2,"fB_ay":-62.47,"fB_pitch":-10.0,"fF_mode":1.0,"fF_cx":86.0,"fF_ax":84.26,"fF_ay":-58.79,"fF_pitch":-10.0,"cape_ang":8.0,"cape_amp":8.0,"cape_ph":0.0,"cape_lag":8.0,"cape_flut":3.0,"wristB":0.0,"bik":1.0,"bik_x":0.0,"bik_y":26.0,"bik_flip":1.0,"wpn_drop":0.0,"wpn_x":0.0,"wpn_y":0.0,"wpn_ang":0.0,"wpn_slide":30.0,"shd_drop":0.0,"shd_x":0.0,"shd_y":0.0,"shd_ang":0.0,"wpn_back":0.0}],[0.7,"smooth",{"rootX":4.0,"rootY":-205.95,"pelvis":1.0,"torso":6.0,"head":-2.5,"hipIn":0.0,"wRoll":1.0,"armB_upper":14.0,"armB_fore":34.0,"armF_upper":-46.08,"armF_fore":138.1,"wristF":-23.02,"shield_dx":-20.0,"shield_dy":33.0,"shield_ang":-36.0,"fB_mode":1.0,"fB_cx":-46.0,"fB_ax":-51.64,"fB_ay":-56.23,"fB_pitch":-10.0,"fF_mode":1.0,"fF_cx":86.0,"fF_ax":70.77,"fF_ay":-50.18,"fF_pitch":-10.0,"cape_ang":8.0,"cape_amp":8.0,"cape_ph":0.0,"cape_lag":8.0,"cape_flut":3.0,"wristB":0.0,"bik":1.0,"bik_x":0.0,"bik_y":30.0,"bik_flip":1.0,"wpn_drop":0.0,"wpn_x":0.0,"wpn_y":0.0,"wpn_ang":0.0,"wpn_slide":30.0,"shd_drop":0.0,"shd_x":0.0,"shd_y":0.0,"shd_ang":0.0,"wpn_back":0.0}],[0.84,"smooth",{"rootX":0.0,"rootY":-207.2,"pelvis":0.0,"torso":4.0,"head":-2.0,"hipIn":0.0,"wRoll":1.0,"armB_upper":14.0,"armB_fore":34.0,"armF_upper":-42.73,"armF_fore":132.25,"wristF":-33.52,"shield_dx":-20.0,"shield_dy":33.0,"shield_ang":-36.0,"fB_mode":1.0,"fB_cx":-46.0,"fB_ax":-54.12,"fB_ay":-54.59,"fB_pitch":-10.0,"fF_mode":1.0,"fF_cx":86.0,"fF_ax":65.84,"fF_ay":-47.61,"fF_pitch":-10.0,"cape_ang":8.0,"cape_amp":8.0,"cape_ph":0.0,"cape_lag":8.0,"cape_flut":3.0,"wristB":0.0,"bik":1.0,"bik_x":0.0,"bik_y":32.0,"bik_flip":1.0,"wpn_drop":0.0,"wpn_x":0.0,"wpn_y":0.0,"wpn_ang":0.0,"wpn_slide":30.0,"shd_drop":0.0,"shd_x":0.0,"shd_y":0.0,"shd_ang":0.0,"wpn_back":0.0}]],"freeze":[[0.24,0.3]],"impact":0.24,"equip":{"weapon":"great","off":null,"shield":false,"arm_front":true,"two_hand":true,"face":"face_attack"},"vfx":{"kind":"slash","swing0":0.15,"swing1":0.25,"samples":44,"ribbonLife":0.26,"ribbonW":1.35,"sparkT":0.24,"sparkLife":[0.24,0.54],"sparks":38,"seed":4322,"sparkAng":[-125.0,25.0],"sparkSpd":[220.0,900.0],"sparkGrav":980.0,"sparkFlick":120.0,"flashT":0.24,"flashLife":0.2,"shakeT":0.24,"shakeAmp":12.0,"shakeDecay":0.1,"shakeFreq":24.0},"cape":{"freq":1.35,"amp":9.0,"ampAdd":5.5,"flut":4.0,"base":10.0,"angAdd":9.0,"lag":10.0,"lagAdd":17.0,"phase":0.4,"win":[0.1,0.34]},"ghost":null,"camX":-20.0},{"key":"THRUST_1H","label":"찌르기 1H","kind":"keys","dur":0.58,"loop":true,"scroll":false,"keys":[[0.0,"lin",{"rootX":0.0,"rootY":-207.45,"pelvis":0.0,"torso":4.0,"head":-2.0,"hipIn":0.0,"wRoll":1.0,"armB_upper":-42.0,"armB_fore":86.0,"armF_upper":-48.43,"armF_fore":134.88,"wristF":-22.45,"shield_dx":4.0,"shield_dy":70.0,"shield_ang":-40.0,"fB_mode":1.0,"fB_cx":-40.0,"fB_ax":-52.96,"fB_ay":-51.35,"fB_pitch":-10.0,"fF_mode":1.0,"fF_cx":84.0,"fF_ax":64.69,"fF_ay":-48.02,"fF_pitch":-10.0,"cape_ang":8.0,"cape_amp":8.0,"cape_ph":0.0,"cape_lag":8.0,"cape_flut":3.0,"wristB":0.0,"bik":0.0,"bik_x":0.0,"bik_y":0.0,"bik_flip":0.0,"wpn_drop":0.0,"wpn_x":0.0,"wpn_y":0.0,"wpn_ang":0.0,"wpn_slide":0.0,"shd_drop":0.0,"shd_x":0.0,"shd_y":0.0,"shd_ang":0.0,"wpn_back":0.0}],[0.1,"out3",{"rootX":-14.0,"rootY":-207.45,"pelvis":-3.0,"torso":-4.0,"head":5.0,"hipIn":0.0,"wRoll":1.0,"armB_upper":-42.0,"armB_fore":86.0,"armF_upper":-139.08,"armF_fore":121.06,"wristF":95.02,"shield_dx":4.0,"shield_dy":70.0,"shield_ang":-40.0,"fB_mode":1.0,"fB_cx":-40.0,"fB_ax":-56.07,"fB_ay":-49.78,"fB_pitch":-10.0,"fF_mode":1.0,"fF_cx":84.0,"fF_ax":62.11,"fF_ay":-46.81,"fF_pitch":-10.0,"cape_ang":8.0,"cape_amp":8.0,"cape_ph":0.0,"cape_lag":8.0,"cape_flut":3.0,"wristB":0.0,"bik":0.0,"bik_x":0.0,"bik_y":0.0,"bik_flip":0.0,"wpn_drop":0.0,"wpn_x":0.0,"wpn_y":0.0,"wpn_ang":0.0,"wpn_slide":0.0,"shd_drop":0.0,"shd_x":0.0,"shd_y":0.0,"shd_ang":0.0,"wpn_back":0.0}],[0.17,"in",{"rootX":8.0,"rootY":-205.7,"pelvis":2.0,"torso":10.0,"head":-6.0,"hipIn":0.0,"wRoll":1.0,"armB_upper":-42.0,"armB_fore":86.0,"armF_upper":-1.45,"armF_fore":128.91,"wristF":-27.46,"shield_dx":4.0,"shield_dy":70.0,"shield_ang":-40.0,"fB_mode":1.0,"fB_cx":-40.0,"fB_ax":-48.72,"fB_ay":-54.22,"fB_pitch":-10.0,"fF_mode":1.0,"fF_cx":84.0,"fF_ax":73.44,"fF_ay":-53.03,"fF_pitch":-10.0,"cape_ang":8.0,"cape_amp":8.0,"cape_ph":0.0,"cape_lag":8.0,"cape_flut":3.0,"wristB":0.0,"bik":0.0,"bik_x":0.0,"bik_y":0.0,"bik_flip":0.0,"wpn_drop":0.0,"wpn_x":0.0,"wpn_y":0.0,"wpn_ang":0.0,"wpn_slide":0.0,"shd_drop":0.0,"shd_x":0.0,"shd_y":0.0,"shd_ang":0.0,"wpn_back":0.0}],[0.22,"lin",{"rootX":24.0,"rootY":-205.7,"pelvis":4.0,"torso":18.0,"head":-11.0,"hipIn":0.0,"wRoll":1.0,"armB_upper":-42.0,"armB_fore":86.0,"armF_upper":70.89,"armF_fore":63.85,"wristF":-22.74,"shield_dx":4.0,"shield_dy":70.0,"shield_ang":-40.0,"fB_mode":1.0,"fB_cx":-40.0,"fB_ax":-41.98,"fB_ay":-58.65,"fB_pitch":-10.0,"fF_mode":1.0,"fF_cx":84.0,"fF_ax":84.37,"fF_ay":-60.13,"fF_pitch":-10.0,"cape_ang":8.0,"cape_amp":8.0,"cape_ph":0.0,"cape_lag":8.0,"cape_flut":3.0,"wristB":0.0,"bik":0.0,"bik_x":0.0,"bik_y":0.0,"bik_flip":0.0,"wpn_drop":0.0,"wpn_x":0.0,"wpn_y":0.0,"wpn_ang":0.0,"wpn_slide":0.0,"shd_drop":0.0,"shd_x":0.0,"shd_y":0.0,"shd_ang":0.0,"wpn_back":0.0}],[0.28,"lin",{"rootX":25.0,"rootY":-205.7,"pelvis":4.0,"torso":19.0,"head":-11.0,"hipIn":0.0,"wRoll":1.0,"armB_upper":-42.0,"armB_fore":86.0,"armF_upper":74.06,"armF_fore":60.41,"wristF":-21.47,"shield_dx":4.0,"shield_dy":70.0,"shield_ang":-40.0,"fB_mode":1.0,"fB_cx":-40.0,"fB_ax":-41.33,"fB_ay":-59.04,"fB_pitch":-10.0,"fF_mode":1.0,"fF_cx":84.0,"fF_ax":85.04,"fF_ay":-60.61,"fF_pitch":-10.0,"cape_ang":8.0,"cape_amp":8.0,"cape_ph":0.0,"cape_lag":8.0,"cape_flut":3.0,"wristB":0.0,"bik":0.0,"bik_x":0.0,"bik_y":0.0,"bik_flip":0.0,"wpn_drop":0.0,"wpn_x":0.0,"wpn_y":0.0,"wpn_ang":0.0,"wpn_slide":0.0,"shd_drop":0.0,"shd_x":0.0,"shd_y":0.0,"shd_ang":0.0,"wpn_back":0.0}],[0.4,"smooth",{"rootX":10.0,"rootY":-205.7,"pelvis":2.0,"torso":8.0,"head":-4.0,"hipIn":0.0,"wRoll":1.0,"armB_upper":-42.0,"armB_fore":86.0,"armF_upper":-5.56,"armF_fore":127.43,"wristF":-33.87,"shield_dx":4.0,"shield_dy":70.0,"shield_ang":-40.0,"fB_mode":1.0,"fB_cx":-40.0,"fB_ax":-47.39,"fB_ay":-55.03,"fB_pitch":-10.0,"fF_mode":1.0,"fF_cx":84.0,"fF_ax":74.77,"fF_ay":-53.9,"fF_pitch":-10.0,"cape_ang":8.0,"cape_amp":8.0,"cape_ph":0.0,"cape_lag":8.0,"cape_flut":3.0,"wristB":0.0,"bik":0.0,"bik_x":0.0,"bik_y":0.0,"bik_flip":0.0,"wpn_drop":0.0,"wpn_x":0.0,"wpn_y":0.0,"wpn_ang":0.0,"wpn_slide":0.0,"shd_drop":0.0,"shd_x":0.0,"shd_y":0.0,"shd_ang":0.0,"wpn_back":0.0}],[0.58,"smooth",{"rootX":0.0,"rootY":-207.45,"pelvis":0.0,"torso":4.0,"head":-2.0,"hipIn":0.0,"wRoll":1.0,"armB_upper":-42.0,"armB_fore":86.0,"armF_upper":-48.43,"armF_fore":134.88,"wristF":-22.45,"shield_dx":4.0,"shield_dy":70.0,"shield_ang":-40.0,"fB_mode":1.0,"fB_cx":-40.0,"fB_ax":-52.96,"fB_ay":-51.35,"fB_pitch":-10.0,"fF_mode":1.0,"fF_cx":84.0,"fF_ax":64.69,"fF_ay":-48.02,"fF_pitch":-10.0,"cape_ang":8.0,"cape_amp":8.0,"cape_ph":0.0,"cape_lag":8.0,"cape_flut":3.0,"wristB":0.0,"bik":0.0,"bik_x":0.0,"bik_y":0.0,"bik_flip":0.0,"wpn_drop":0.0,"wpn_x":0.0,"wpn_y":0.0,"wpn_ang":0.0,"wpn_slide":0.0,"shd_drop":0.0,"shd_x":0.0,"shd_y":0.0,"shd_ang":0.0,"wpn_back":0.0}]],"freeze":[[0.2,0.26]],"equip":{"weapon":"sword","off":null,"shield":true,"arm_front":true,"face":"face_attack"},"vfx":{"kind":"thrust","swing0":0.15,"swing1":0.225,"samples":24,"ribbonLife":0.1,"flashT":0.22,"flashLife":0.16,"beamLife":0.26,"beamExt":100.0,"beamW":15.0,"sparks":20,"sparkLife":[0.16,0.34],"sparkAng":[-32.0,32.0],"sparkSpd":[280.0,840.0],"sparkGrav":500.0,"sparkFlick":0.0,"seed":9753,"shakeT":0.22,"shakeAmp":6.0,"shakeDecay":0.07,"shakeFreq":24.0},"cape":{"freq":1.6,"amp":10.0,"ampAdd":6.0,"flut":4.5,"base":10.0,"angAdd":9.0,"lag":10.0,"lagAdd":16.0,"phase":0.3,"win":[0.1,0.28]},"ghost":null,"camX":-40.0},{"key":"THRUST_2H","label":"찌르기 2H","kind":"keys","dur":0.62,"loop":true,"scroll":false,"keys":[[0.0,"lin",{"rootX":0.0,"rootY":-207.45,"pelvis":0.0,"torso":4.0,"head":-2.0,"hipIn":0.0,"wRoll":1.0,"armB_upper":14.0,"armB_fore":34.0,"armF_upper":-45.23,"armF_fore":131.97,"wristF":-0.74,"shield_dx":-20.0,"shield_dy":33.0,"shield_ang":-36.0,"fB_mode":1.0,"fB_cx":-40.0,"fB_ax":-52.96,"fB_ay":-51.35,"fB_pitch":-10.0,"fF_mode":1.0,"fF_cx":84.0,"fF_ax":64.69,"fF_ay":-48.02,"fF_pitch":-10.0,"cape_ang":8.0,"cape_amp":8.0,"cape_ph":0.0,"cape_lag":8.0,"cape_flut":3.0,"wristB":0.0,"bik":1.0,"bik_x":0.0,"bik_y":52.0,"bik_flip":1.0,"wpn_drop":0.0,"wpn_x":0.0,"wpn_y":0.0,"wpn_ang":0.0,"wpn_slide":0.0,"shd_drop":0.0,"shd_x":0.0,"shd_y":0.0,"shd_ang":0.0,"wpn_back":0.0}],[0.11,"out3",{"rootX":-14.0,"rootY":-207.45,"pelvis":-3.0,"torso":-4.0,"head":5.0,"hipIn":0.0,"wRoll":1.0,"armB_upper":14.0,"armB_fore":34.0,"armF_upper":-141.1,"armF_fore":135.33,"wristF":84.77,"shield_dx":-20.0,"shield_dy":33.0,"shield_ang":-36.0,"fB_mode":1.0,"fB_cx":-40.0,"fB_ax":-56.07,"fB_ay":-49.78,"fB_pitch":-10.0,"fF_mode":1.0,"fF_cx":84.0,"fF_ax":62.11,"fF_ay":-46.81,"fF_pitch":-10.0,"cape_ang":8.0,"cape_amp":8.0,"cape_ph":0.0,"cape_lag":8.0,"cape_flut":3.0,"wristB":0.0,"bik":1.0,"bik_x":0.0,"bik_y":56.0,"bik_flip":1.0,"wpn_drop":0.0,"wpn_x":0.0,"wpn_y":0.0,"wpn_ang":0.0,"wpn_slide":0.0,"shd_drop":0.0,"shd_x":0.0,"shd_y":0.0,"shd_ang":0.0,"wpn_back":0.0}],[0.18,"in",{"rootX":8.0,"rootY":-205.7,"pelvis":2.0,"torso":10.0,"head":-5.0,"hipIn":0.0,"wRoll":1.0,"armB_upper":14.0,"armB_fore":34.0,"armF_upper":-7.54,"armF_fore":132.07,"wristF":-22.53,"shield_dx":-20.0,"shield_dy":33.0,"shield_ang":-36.0,"fB_mode":1.0,"fB_cx":-40.0,"fB_ax":-48.72,"fB_ay":-54.22,"fB_pitch":-10.0,"fF_mode":1.0,"fF_cx":84.0,"fF_ax":73.44,"fF_ay":-53.03,"fF_pitch":-10.0,"cape_ang":8.0,"cape_amp":8.0,"cape_ph":0.0,"cape_lag":8.0,"cape_flut":3.0,"wristB":0.0,"bik":1.0,"bik_x":0.0,"bik_y":68.0,"bik_flip":1.0,"wpn_drop":0.0,"wpn_x":0.0,"wpn_y":0.0,"wpn_ang":0.0,"wpn_slide":0.0,"shd_drop":0.0,"shd_x":0.0,"shd_y":0.0,"shd_ang":0.0,"wpn_back":0.0}],[0.24,"lin",{"rootX":26.0,"rootY":-205.7,"pelvis":4.0,"torso":19.0,"head":-10.0,"hipIn":0.0,"wRoll":1.0,"armB_upper":14.0,"armB_fore":34.0,"armF_upper":27.38,"armF_fore":128.2,"wristF":-42.58,"shield_dx":-20.0,"shield_dy":33.0,"shield_ang":-36.0,"fB_mode":1.0,"fB_cx":-40.0,"fB_ax":-40.69,"fB_ay":-59.42,"fB_pitch":-10.0,"fF_mode":1.0,"fF_cx":84.0,"fF_ax":85.71,"fF_ay":-61.07,"fF_pitch":-10.0,"cape_ang":8.0,"cape_amp":8.0,"cape_ph":0.0,"cape_lag":8.0,"cape_flut":3.0,"wristB":0.0,"bik":1.0,"bik_x":0.0,"bik_y":78.0,"bik_flip":1.0,"wpn_drop":0.0,"wpn_x":0.0,"wpn_y":0.0,"wpn_ang":0.0,"wpn_slide":0.0,"shd_drop":0.0,"shd_x":0.0,"shd_y":0.0,"shd_ang":0.0,"wpn_back":0.0}],[0.3,"lin",{"rootX":27.0,"rootY":-205.7,"pelvis":4.0,"torso":20.0,"head":-10.5,"hipIn":0.0,"wRoll":1.0,"armB_upper":14.0,"armB_fore":34.0,"armF_upper":30.29,"armF_fore":126.11,"wristF":-42.4,"shield_dx":-20.0,"shield_dy":33.0,"shield_ang":-36.0,"fB_mode":1.0,"fB_cx":-40.0,"fB_ax":-40.02,"fB_ay":-59.85,"fB_pitch":-10.0,"fF_mode":1.0,"fF_cx":84.0,"fF_ax":86.37,"fF_ay":-61.52,"fF_pitch":-10.0,"cape_ang":8.0,"cape_amp":8.0,"cape_ph":0.0,"cape_lag":8.0,"cape_flut":3.0,"wristB":0.0,"bik":1.0,"bik_x":0.0,"bik_y":78.0,"bik_flip":1.0,"wpn_drop":0.0,"wpn_x":0.0,"wpn_y":0.0,"wpn_ang":0.0,"wpn_slide":0.0,"shd_drop":0.0,"shd_x":0.0,"shd_y":0.0,"shd_ang":0.0,"wpn_back":0.0}],[0.42,"smooth",{"rootX":10.0,"rootY":-205.7,"pelvis":2.0,"torso":8.0,"head":-3.0,"hipIn":0.0,"wRoll":1.0,"armB_upper":14.0,"armB_fore":34.0,"armF_upper":-23.95,"armF_fore":135.59,"wristF":-17.64,"shield_dx":-20.0,"shield_dy":33.0,"shield_ang":-36.0,"fB_mode":1.0,"fB_cx":-40.0,"fB_ax":-47.39,"fB_ay":-55.03,"fB_pitch":-10.0,"fF_mode":1.0,"fF_cx":84.0,"fF_ax":74.77,"fF_ay":-53.9,"fF_pitch":-10.0,"cape_ang":8.0,"cape_amp":8.0,"cape_ph":0.0,"cape_lag":8.0,"cape_flut":3.0,"wristB":0.0,"bik":1.0,"bik_x":0.0,"bik_y":60.0,"bik_flip":1.0,"wpn_drop":0.0,"wpn_x":0.0,"wpn_y":0.0,"wpn_ang":0.0,"wpn_slide":0.0,"shd_drop":0.0,"shd_x":0.0,"shd_y":0.0,"shd_ang":0.0,"wpn_back":0.0}],[0.62,"smooth",{"rootX":0.0,"rootY":-207.45,"pelvis":0.0,"torso":4.0,"head":-2.0,"hipIn":0.0,"wRoll":1.0,"armB_upper":14.0,"armB_fore":34.0,"armF_upper":-45.23,"armF_fore":131.97,"wristF":-0.74,"shield_dx":-20.0,"shield_dy":33.0,"shield_ang":-36.0,"fB_mode":1.0,"fB_cx":-40.0,"fB_ax":-52.96,"fB_ay":-51.35,"fB_pitch":-10.0,"fF_mode":1.0,"fF_cx":84.0,"fF_ax":64.69,"fF_ay":-48.02,"fF_pitch":-10.0,"cape_ang":8.0,"cape_amp":8.0,"cape_ph":0.0,"cape_lag":8.0,"cape_flut":3.0,"wristB":0.0,"bik":1.0,"bik_x":0.0,"bik_y":52.0,"bik_flip":1.0,"wpn_drop":0.0,"wpn_x":0.0,"wpn_y":0.0,"wpn_ang":0.0,"wpn_slide":0.0,"shd_drop":0.0,"shd_x":0.0,"shd_y":0.0,"shd_ang":0.0,"wpn_back":0.0}]],"freeze":[[0.24,0.3]],"equip":{"weapon":"great","off":null,"shield":false,"arm_front":true,"two_hand":true,"face":"face_attack"},"vfx":{"kind":"thrust","swing0":0.165,"swing1":0.245,"samples":24,"ribbonLife":0.1,"flashT":0.24,"flashLife":0.16,"beamLife":0.26,"beamExt":70.0,"beamW":20.0,"sparks":26,"sparkLife":[0.16,0.36],"sparkAng":[-32.0,32.0],"sparkSpd":[280.0,860.0],"sparkGrav":520.0,"sparkFlick":0.0,"seed":9754,"shakeT":0.24,"shakeAmp":7.5,"shakeDecay":0.08,"shakeFreq":24.0},"cape":{"freq":1.5,"amp":10.0,"ampAdd":6.0,"flut":4.5,"base":10.0,"angAdd":9.0,"lag":10.0,"lagAdd":16.0,"phase":0.3,"win":[0.12,0.3]},"ghost":null,"camX":-60.0},{"key":"THRUST_SPEAR","label":"창 찌르기","kind":"keys","dur":0.72,"loop":true,"scroll":false,"keys":[[0.0,"lin",{"rootX":-4.0,"rootY":-201.45,"pelvis":-4.0,"torso":10.0,"head":-3.0,"hipIn":0.0,"wRoll":1.0,"armB_upper":14.0,"armB_fore":34.0,"armF_upper":-46.59,"armF_fore":122.9,"wristF":23.69,"shield_dx":-20.0,"shield_dy":33.0,"shield_ang":-36.0,"fB_mode":1.0,"fB_cx":-48.0,"fB_ax":-45.85,"fB_ay":-61.37,"fB_pitch":-10.0,"fF_mode":1.0,"fF_cx":90.0,"fF_ax":69.44,"fF_ay":-47.44,"fF_pitch":-10.0,"cape_ang":8.0,"cape_amp":8.0,"cape_ph":0.0,"cape_lag":8.0,"cape_flut":3.0,"wristB":0.0,"bik":1.0,"bik_x":0.0,"bik_y":18.0,"bik_flip":1.0,"wpn_drop":0.0,"wpn_x":0.0,"wpn_y":0.0,"wpn_ang":0.0,"wpn_slide":82.0,"shd_drop":0.0,"shd_x":0.0,"shd_y":0.0,"shd_ang":0.0,"wpn_back":0.0}],[0.13,"out3",{"rootX":-20.0,"rootY":-201.45,"pelvis":-7.0,"torso":4.0,"head":5.0,"hipIn":0.0,"wRoll":1.0,"armB_upper":14.0,"armB_fore":34.0,"armF_upper":-113.56,"armF_fore":131.26,"wristF":82.3,"shield_dx":-20.0,"shield_dy":33.0,"shield_ang":-36.0,"fB_mode":1.0,"fB_cx":-48.0,"fB_ax":-52.31,"fB_ay":-57.14,"fB_pitch":-10.0,"fF_mode":1.0,"fF_cx":90.0,"fF_ax":68.11,"fF_ay":-46.81,"fF_pitch":-10.0,"cape_ang":8.0,"cape_amp":8.0,"cape_ph":0.0,"cape_lag":8.0,"cape_flut":3.0,"wristB":0.0,"bik":1.0,"bik_x":0.0,"bik_y":30.0,"bik_flip":1.0,"wpn_drop":0.0,"wpn_x":0.0,"wpn_y":0.0,"wpn_ang":0.0,"wpn_slide":96.0,"shd_drop":0.0,"shd_x":0.0,"shd_y":0.0,"shd_ang":0.0,"wpn_back":0.0}],[0.19,"in",{"rootX":4.0,"rootY":-201.45,"pelvis":-2.0,"torso":10.0,"head":-2.0,"hipIn":0.0,"wRoll":1.0,"armB_upper":14.0,"armB_fore":34.0,"armF_upper":-17.67,"armF_fore":130.28,"wristF":-11.61,"shield_dx":-20.0,"shield_dy":33.0,"shield_ang":-36.0,"fB_mode":1.0,"fB_cx":-48.0,"fB_ax":-43.33,"fB_ay":-63.01,"fB_pitch":-10.0,"fF_mode":1.0,"fF_cx":90.0,"fF_ax":75.55,"fF_ay":-50.55,"fF_pitch":-10.0,"cape_ang":8.0,"cape_amp":8.0,"cape_ph":0.0,"cape_lag":8.0,"cape_flut":3.0,"wristB":0.0,"bik":1.0,"bik_x":0.0,"bik_y":60.0,"bik_flip":1.0,"wpn_drop":0.0,"wpn_x":0.0,"wpn_y":0.0,"wpn_ang":0.0,"wpn_slide":52.0,"shd_drop":0.0,"shd_x":0.0,"shd_y":0.0,"shd_ang":0.0,"wpn_back":0.0}],[0.24,"lin",{"rootX":26.0,"rootY":-202.5,"pelvis":4.0,"torso":20.0,"head":-10.0,"hipIn":0.0,"wRoll":1.0,"armB_upper":14.0,"armB_fore":34.0,"armF_upper":58.38,"armF_fore":94.83,"wristF":-30.21,"shield_dx":-20.0,"shield_dy":33.0,"shield_ang":-36.0,"fB_mode":1.0,"fB_cx":-48.0,"fB_ax":-42.83,"fB_ay":-63.32,"fB_pitch":-10.0,"fF_mode":1.0,"fF_cx":90.0,"fF_ax":88.04,"fF_ay":-58.66,"fF_pitch":-10.0,"cape_ang":8.0,"cape_amp":8.0,"cape_ph":0.0,"cape_lag":8.0,"cape_flut":3.0,"wristB":0.0,"bik":1.0,"bik_x":0.0,"bik_y":110.0,"bik_flip":1.0,"wpn_drop":0.0,"wpn_x":0.0,"wpn_y":0.0,"wpn_ang":0.0,"wpn_slide":-18.0,"shd_drop":0.0,"shd_x":0.0,"shd_y":0.0,"shd_ang":0.0,"wpn_back":0.0}],[0.3,"lin",{"rootX":27.0,"rootY":-202.5,"pelvis":4.0,"torso":21.0,"head":-10.5,"hipIn":0.0,"wRoll":1.0,"armB_upper":14.0,"armB_fore":34.0,"armF_upper":61.0,"armF_fore":92.37,"wristF":-29.37,"shield_dx":-20.0,"shield_dy":33.0,"shield_ang":-36.0,"fB_mode":1.0,"fB_cx":-48.0,"fB_ax":-42.21,"fB_ay":-63.7,"fB_pitch":-10.0,"fF_mode":1.0,"fF_cx":90.0,"fF_ax":88.66,"fF_ay":-59.04,"fF_pitch":-10.0,"cape_ang":8.0,"cape_amp":8.0,"cape_ph":0.0,"cape_lag":8.0,"cape_flut":3.0,"wristB":0.0,"bik":1.0,"bik_x":0.0,"bik_y":114.0,"bik_flip":1.0,"wpn_drop":0.0,"wpn_x":0.0,"wpn_y":0.0,"wpn_ang":0.0,"wpn_slide":-22.0,"shd_drop":0.0,"shd_x":0.0,"shd_y":0.0,"shd_ang":0.0,"wpn_back":0.0}],[0.44,"smooth",{"rootX":8.0,"rootY":-205.45,"pelvis":0.0,"torso":12.0,"head":-4.0,"hipIn":0.0,"wRoll":1.0,"armB_upper":14.0,"armB_fore":34.0,"armF_upper":-22.5,"armF_fore":134.43,"wristF":-0.93,"shield_dx":-20.0,"shield_dy":33.0,"shield_ang":-36.0,"fB_mode":1.0,"fB_cx":-48.0,"fB_ax":-47.27,"fB_ay":-60.39,"fB_pitch":-10.0,"fF_mode":1.0,"fF_cx":90.0,"fF_ax":74.77,"fF_ay":-50.18,"fF_pitch":-10.0,"cape_ang":8.0,"cape_amp":8.0,"cape_ph":0.0,"cape_lag":8.0,"cape_flut":3.0,"wristB":0.0,"bik":1.0,"bik_x":0.0,"bik_y":60.0,"bik_flip":1.0,"wpn_drop":0.0,"wpn_x":0.0,"wpn_y":0.0,"wpn_ang":0.0,"wpn_slide":44.0,"shd_drop":0.0,"shd_x":0.0,"shd_y":0.0,"shd_ang":0.0,"wpn_back":0.0}],[0.72,"smooth",{"rootX":-4.0,"rootY":-201.45,"pelvis":-4.0,"torso":10.0,"head":-3.0,"hipIn":0.0,"wRoll":1.0,"armB_upper":14.0,"armB_fore":34.0,"armF_upper":-46.59,"armF_fore":122.9,"wristF":23.69,"shield_dx":-20.0,"shield_dy":33.0,"shield_ang":-36.0,"fB_mode":1.0,"fB_cx":-48.0,"fB_ax":-45.85,"fB_ay":-61.37,"fB_pitch":-10.0,"fF_mode":1.0,"fF_cx":90.0,"fF_ax":69.44,"fF_ay":-47.44,"fF_pitch":-10.0,"cape_ang":8.0,"cape_amp":8.0,"cape_ph":0.0,"cape_lag":8.0,"cape_flut":3.0,"wristB":0.0,"bik":1.0,"bik_x":0.0,"bik_y":18.0,"bik_flip":1.0,"wpn_drop":0.0,"wpn_x":0.0,"wpn_y":0.0,"wpn_ang":0.0,"wpn_slide":82.0,"shd_drop":0.0,"shd_x":0.0,"shd_y":0.0,"shd_ang":0.0,"wpn_back":0.0}]],"freeze":[[0.24,0.3]],"equip":{"weapon":"spear","off":null,"shield":false,"arm_front":true,"two_hand":true,"face":"face_attack"},"vfx":{"kind":"thrust","swing0":0.16,"swing1":0.245,"samples":26,"ribbonLife":0.1,"flashT":0.24,"flashLife":0.18,"beamLife":0.28,"beamExt":46.0,"beamW":18.0,"sparks":22,"sparkLife":[0.18,0.38],"sparkAng":[-32.0,32.0],"sparkSpd":[300.0,900.0],"sparkGrav":500.0,"sparkFlick":0.0,"seed":9753,"shakeT":0.24,"shakeAmp":6.5,"shakeDecay":0.08,"shakeFreq":24.0},"cape":{"freq":1.6,"amp":10.0,"ampAdd":6.0,"flut":4.5,"base":10.0,"angAdd":9.0,"lag":10.0,"lagAdd":16.0,"phase":0.3,"win":[0.1,0.3]},"ghost":null,"camX":-80.0,"zoom":0.8},{"key":"SWEEP_SPEAR","label":"창휘두르기","kind":"keys","dur":0.92,"loop":true,"scroll":false,"keys":[[0.0,"lin",{"rootX":-4.0,"rootY":-201.45,"pelvis":-2.0,"torso":6.0,"head":0.0,"hipIn":0.0,"wRoll":1.0,"armB_upper":14.0,"armB_fore":34.0,"armF_upper":-44.64,"armF_fore":147.81,"wristF":12.83,"shield_dx":-20.0,"shield_dy":33.0,"shield_ang":-36.0,"fB_mode":1.0,"fB_cx":-46.0,"fB_ax":-47.75,"fB_ay":-58.79,"fB_pitch":-10.0,"fF_mode":1.0,"fF_cx":88.0,"fF_ax":70.04,"fF_ay":-48.79,"fF_pitch":-10.0,"cape_ang":8.0,"cape_amp":8.0,"cape_ph":0.0,"cape_lag":8.0,"cape_flut":3.0,"wristB":0.0,"bik":1.0,"bik_x":0.0,"bik_y":114.0,"bik_flip":1.0,"wpn_drop":0.0,"wpn_x":0.0,"wpn_y":0.0,"wpn_ang":0.0,"wpn_slide":-40.0,"shd_drop":0.0,"shd_x":0.0,"shd_y":0.0,"shd_ang":0.0,"wpn_back":0.0}],[0.13,"out3",{"rootX":-18.0,"rootY":-201.45,"pelvis":-8.0,"torso":-2.0,"head":7.0,"hipIn":0.0,"wRoll":1.0,"armB_upper":14.0,"armB_fore":34.0,"armF_upper":43.7,"armF_fore":138.46,"wristF":-44.16,"shield_dx":-20.0,"shield_dy":33.0,"shield_ang":-36.0,"fB_mode":1.0,"fB_cx":-46.0,"fB_ax":-49.13,"fB_ay":-57.91,"fB_pitch":-10.0,"fF_mode":1.0,"fF_cx":88.0,"fF_ax":66.11,"fF_ay":-46.81,"fF_pitch":-10.0,"cape_ang":8.0,"cape_amp":8.0,"cape_ph":0.0,"cape_lag":8.0,"cape_flut":3.0,"wristB":0.0,"bik":1.0,"bik_x":0.0,"bik_y":144.0,"bik_flip":1.0,"wpn_drop":0.0,"wpn_x":0.0,"wpn_y":0.0,"wpn_ang":0.0,"wpn_slide":-52.0,"shd_drop":0.0,"shd_x":0.0,"shd_y":0.0,"shd_ang":0.0,"wpn_back":0.0}],[0.2,"in",{"rootX":4.0,"rootY":-201.45,"pelvis":-2.0,"torso":8.0,"head":0.0,"hipIn":0.0,"wRoll":1.0,"armB_upper":14.0,"armB_fore":34.0,"armF_upper":42.59,"armF_fore":124.78,"wristF":-49.37,"shield_dx":-20.0,"shield_dy":33.0,"shield_ang":-36.0,"fB_mode":1.0,"fB_cx":-46.0,"fB_ax":-42.6,"fB_ay":-62.21,"fB_pitch":-10.0,"fF_mode":1.0,"fF_cx":88.0,"fF_ax":74.67,"fF_ay":-51.07,"fF_pitch":-10.0,"cape_ang":8.0,"cape_amp":8.0,"cape_ph":0.0,"cape_lag":8.0,"cape_flut":3.0,"wristB":0.0,"bik":1.0,"bik_x":0.0,"bik_y":156.0,"bik_flip":1.0,"wpn_drop":0.0,"wpn_x":0.0,"wpn_y":0.0,"wpn_ang":0.0,"wpn_slide":-64.0,"shd_drop":0.0,"shd_x":0.0,"shd_y":0.0,"shd_ang":0.0,"wpn_back":0.0}],[0.245,"lin",{"rootX":18.0,"rootY":-204.2,"pelvis":3.0,"torso":18.0,"head":-8.0,"hipIn":0.0,"wRoll":1.0,"armB_upper":14.0,"armB_fore":34.0,"armF_upper":25.58,"armF_fore":118.72,"wristF":-39.3,"shield_dx":-20.0,"shield_dy":33.0,"shield_ang":-36.0,"fB_mode":1.0,"fB_cx":-46.0,"fB_ax":-43.76,"fB_ay":-61.43,"fB_pitch":-10.0,"fF_mode":1.0,"fF_cx":88.0,"fF_ax":83.08,"fF_ay":-56.72,"fF_pitch":-10.0,"cape_ang":8.0,"cape_amp":8.0,"cape_ph":0.0,"cape_lag":8.0,"cape_flut":3.0,"wristB":0.0,"bik":1.0,"bik_x":0.0,"bik_y":136.0,"bik_flip":1.0,"wpn_drop":0.0,"wpn_x":0.0,"wpn_y":0.0,"wpn_ang":0.0,"wpn_slide":-52.0,"shd_drop":0.0,"shd_x":0.0,"shd_y":0.0,"shd_ang":0.0,"wpn_back":0.0}],[0.28,"lin",{"rootX":30.0,"rootY":-201.5,"pelvis":5.0,"torso":26.0,"head":-12.0,"hipIn":0.0,"wRoll":1.0,"armB_upper":14.0,"armB_fore":34.0,"armF_upper":-16.557,"armF_fore":97.085,"wristF":9.472,"shield_dx":-20.0,"shield_dy":33.0,"shield_ang":-36.0,"fB_mode":1.0,"fB_cx":-46.0,"fB_ax":-39.87,"fB_ay":-63.9,"fB_pitch":-10.0,"fF_mode":1.0,"fF_cx":88.0,"fF_ax":91.0,"fF_ay":-61.94,"fF_pitch":-10.0,"cape_ang":8.0,"cape_amp":8.0,"cape_ph":0.0,"cape_lag":8.0,"cape_flut":3.0,"wristB":0.0,"bik":1.0,"bik_x":0.0,"bik_y":118.0,"bik_flip":1.0,"wpn_drop":0.0,"wpn_x":0.0,"wpn_y":0.0,"wpn_ang":0.0,"wpn_slide":-40.0,"shd_drop":0.0,"shd_x":0.0,"shd_y":0.0,"shd_ang":0.0,"wpn_back":0.0}],[0.34,"lin",{"rootX":30.0,"rootY":-201.5,"pelvis":5.0,"torso":26.0,"head":-12.0,"hipIn":0.0,"wRoll":1.0,"armB_upper":14.0,"armB_fore":34.0,"armF_upper":-16.557,"armF_fore":97.085,"wristF":9.472,"shield_dx":-20.0,"shield_dy":33.0,"shield_ang":-36.0,"fB_mode":1.0,"fB_cx":-46.0,"fB_ax":-38.34,"fB_ay":-64.78,"fB_pitch":-10.0,"fF_mode":1.0,"fF_cx":88.0,"fF_ax":91.9,"fF_ay":-62.53,"fF_pitch":-10.0,"cape_ang":8.0,"cape_amp":8.0,"cape_ph":0.0,"cape_lag":8.0,"cape_flut":3.0,"wristB":0.0,"bik":1.0,"bik_x":0.0,"bik_y":118.0,"bik_flip":1.0,"wpn_drop":0.0,"wpn_x":0.0,"wpn_y":0.0,"wpn_ang":0.0,"wpn_slide":-40.0,"shd_drop":0.0,"shd_x":0.0,"shd_y":0.0,"shd_ang":0.0,"wpn_back":0.0}],[0.45,"out3",{"rootX":34.0,"rootY":-200.0,"pelvis":6.0,"torso":30.0,"head":-13.0,"hipIn":0.0,"wRoll":1.0,"armB_upper":14.0,"armB_fore":34.0,"armF_upper":-19.347,"armF_fore":97.148,"wristF":13.199,"shield_dx":-20.0,"shield_dy":33.0,"shield_ang":-36.0,"fB_mode":1.0,"fB_cx":-46.0,"fB_ax":-37.8,"fB_ay":-65.08,"fB_pitch":-10.0,"fF_mode":1.0,"fF_cx":88.0,"fF_ax":94.36,"fF_ay":-64.04,"fF_pitch":-10.0,"cape_ang":8.0,"cape_amp":8.0,"cape_ph":0.0,"cape_lag":8.0,"cape_flut":3.0,"wristB":0.0,"bik":1.0,"bik_x":0.0,"bik_y":106.0,"bik_flip":1.0,"wpn_drop":0.0,"wpn_x":0.0,"wpn_y":0.0,"wpn_ang":0.0,"wpn_slide":-34.0,"shd_drop":0.0,"shd_x":0.0,"shd_y":0.0,"shd_ang":0.0,"wpn_back":0.0}],[0.62,"smooth",{"rootX":14.0,"rootY":-202.95,"pelvis":2.0,"torso":14.0,"head":-5.0,"hipIn":0.0,"wRoll":1.0,"armB_upper":14.0,"armB_fore":34.0,"armF_upper":-9.91,"armF_fore":135.03,"wristF":-23.12,"shield_dx":-20.0,"shield_dy":33.0,"shield_ang":-36.0,"fB_mode":1.0,"fB_cx":-46.0,"fB_ax":-43.27,"fB_ay":-61.76,"fB_pitch":-10.0,"fF_mode":1.0,"fF_cx":88.0,"fF_ax":81.3,"fF_ay":-55.46,"fF_pitch":-10.0,"cape_ang":8.0,"cape_amp":8.0,"cape_ph":0.0,"cape_lag":8.0,"cape_flut":3.0,"wristB":0.0,"bik":1.0,"bik_x":0.0,"bik_y":122.0,"bik_flip":1.0,"wpn_drop":0.0,"wpn_x":0.0,"wpn_y":0.0,"wpn_ang":0.0,"wpn_slide":-44.0,"shd_drop":0.0,"shd_x":0.0,"shd_y":0.0,"shd_ang":0.0,"wpn_back":0.0}],[0.74,"smooth",{"rootX":-2.0,"rootY":-208.2,"pelvis":-1.0,"torso":4.0,"head":1.0,"hipIn":0.0,"wRoll":1.0,"armB_upper":14.0,"armB_fore":34.0,"armF_upper":-29.18,"armF_fore":131.54,"wristF":4.64,"shield_dx":-20.0,"shield_dy":33.0,"shield_ang":-36.0,"fB_mode":1.0,"fB_cx":-46.0,"fB_ax":-54.85,"fB_ay":-54.14,"fB_pitch":-10.0,"fF_mode":1.0,"fF_cx":88.0,"fF_ax":66.11,"fF_ay":-46.81,"fF_pitch":-10.0,"cape_ang":8.0,"cape_amp":8.0,"cape_ph":0.0,"cape_lag":8.0,"cape_flut":3.0,"wristB":0.0,"bik":1.0,"bik_x":0.0,"bik_y":120.0,"bik_flip":1.0,"wpn_drop":0.0,"wpn_x":0.0,"wpn_y":0.0,"wpn_ang":0.0,"wpn_slide":-44.0,"shd_drop":0.0,"shd_x":0.0,"shd_y":0.0,"shd_ang":0.0,"wpn_back":0.0}],[0.92,"smooth",{"rootX":-4.0,"rootY":-201.45,"pelvis":-2.0,"torso":6.0,"head":0.0,"hipIn":0.0,"wRoll":1.0,"armB_upper":14.0,"armB_fore":34.0,"armF_upper":-44.64,"armF_fore":147.81,"wristF":12.83,"shield_dx":-20.0,"shield_dy":33.0,"shield_ang":-36.0,"fB_mode":1.0,"fB_cx":-46.0,"fB_ax":-47.75,"fB_ay":-58.79,"fB_pitch":-10.0,"fF_mode":1.0,"fF_cx":88.0,"fF_ax":70.04,"fF_ay":-48.79,"fF_pitch":-10.0,"cape_ang":8.0,"cape_amp":8.0,"cape_ph":0.0,"cape_lag":8.0,"cape_flut":3.0,"wristB":0.0,"bik":1.0,"bik_x":0.0,"bik_y":114.0,"bik_flip":1.0,"wpn_drop":0.0,"wpn_x":0.0,"wpn_y":0.0,"wpn_ang":0.0,"wpn_slide":-40.0,"shd_drop":0.0,"shd_x":0.0,"shd_y":0.0,"shd_ang":0.0,"wpn_back":0.0}]],"freeze":[[0.28,0.34]],"equip":{"weapon":"spear","off":null,"shield":false,"arm_front":true,"two_hand":true,"face":"face_attack"},"vfx":{"kind":"slash","swing0":0.14,"swing1":0.35,"samples":52,"ribbonLife":0.36,"ribbonW":1.15,"sparkT":0.28,"sparkLife":[0.28,0.58],"sparks":34,"seed":4323,"sparkAng":[-120.0,30.0],"sparkSpd":[200.0,800.0],"sparkGrav":950.0,"sparkFlick":120.0,"flashT":0.28,"flashLife":0.2,"shakeT":0.28,"shakeAmp":11.0,"shakeDecay":0.1,"shakeFreq":24.0},"cape":{"freq":1.35,"amp":9.0,"ampAdd":5.5,"flut":4.0,"base":10.0,"angAdd":9.0,"lag":10.0,"lagAdd":17.0,"phase":0.4,"win":[0.1,0.34]},"ghost":null,"camX":-80.0,"zoom":0.72},{"key":"FLURRY","label":"연타","kind":"keys","dur":0.76,"loop":true,"scroll":false,"keys":[[0.0,"lin",{"rootX":0.0,"rootY":-208.2,"pelvis":0.0,"torso":6.0,"head":-2.0,"hipIn":0.0,"wRoll":1.0,"armB_upper":-127.81,"armB_fore":138.1,"armF_upper":-29.8,"armF_fore":129.32,"wristF":26.48,"shield_dx":-20.0,"shield_dy":33.0,"shield_ang":-36.0,"fB_mode":1.0,"fB_cx":-40.0,"fB_ax":-54.14,"fB_ay":-50.68,"fB_pitch":-10.0,"fF_mode":1.0,"fF_cx":82.0,"fF_ax":62.68,"fF_ay":-48.01,"fF_pitch":-10.0,"cape_ang":8.0,"cape_amp":8.0,"cape_ph":0.0,"cape_lag":8.0,"cape_flut":3.0,"wristB":145.71,"bik":0.0,"bik_x":0.0,"bik_y":0.0,"bik_flip":0.0,"wpn_drop":0.0,"wpn_x":0.0,"wpn_y":0.0,"wpn_ang":0.0,"wpn_slide":0.0,"shd_drop":0.0,"shd_x":0.0,"shd_y":0.0,"shd_ang":0.0,"wpn_back":0.0}],[0.06,"out3",{"rootX":-8.0,"rootY":-208.2,"pelvis":-3.0,"torso":-4.0,"head":4.0,"hipIn":0.0,"wRoll":1.0,"armB_upper":-149.43,"armB_fore":134.88,"armF_upper":-99.62,"armF_fore":146.26,"wristF":-148.64,"shield_dx":-20.0,"shield_dy":33.0,"shield_ang":-36.0,"fB_mode":1.0,"fB_cx":-40.0,"fB_ax":-53.47,"fB_ay":-50.98,"fB_pitch":-10.0,"fF_mode":1.0,"fF_cx":82.0,"fF_ax":60.11,"fF_ay":-46.81,"fF_pitch":-10.0,"cape_ang":8.0,"cape_amp":8.0,"cape_ph":0.0,"cape_lag":8.0,"cape_flut":3.0,"wristB":157.55,"bik":0.0,"bik_x":0.0,"bik_y":0.0,"bik_flip":0.0,"wpn_drop":0.0,"wpn_x":0.0,"wpn_y":0.0,"wpn_ang":0.0,"wpn_slide":0.0,"shd_drop":0.0,"shd_x":0.0,"shd_y":0.0,"shd_ang":0.0,"wpn_back":0.0}],[0.11,"in",{"rootX":4.0,"rootY":-207.7,"pelvis":0.0,"torso":8.0,"head":-3.0,"hipIn":0.0,"wRoll":1.0,"armB_upper":-129.07,"armB_fore":138.26,"armF_upper":-1.61,"armF_fore":130.66,"wristF":-101.05,"shield_dx":-20.0,"shield_dy":33.0,"shield_ang":-36.0,"fB_mode":1.0,"fB_cx":-40.0,"fB_ax":-50.23,"fB_ay":-53.25,"fB_pitch":-10.0,"fF_mode":1.0,"fF_cx":82.0,"fF_ax":66.25,"fF_ay":-49.93,"fF_pitch":-10.0,"cape_ang":8.0,"cape_amp":8.0,"cape_ph":0.0,"cape_lag":8.0,"cape_flut":3.0,"wristB":146.81,"bik":0.0,"bik_x":0.0,"bik_y":0.0,"bik_flip":0.0,"wpn_drop":0.0,"wpn_x":0.0,"wpn_y":0.0,"wpn_ang":0.0,"wpn_slide":0.0,"shd_drop":0.0,"shd_x":0.0,"shd_y":0.0,"shd_ang":0.0,"wpn_back":0.0}],[0.16,"lin",{"rootX":14.0,"rootY":-207.7,"pelvis":3.0,"torso":16.0,"head":-7.0,"hipIn":0.0,"wRoll":1.0,"armB_upper":-114.81,"armB_fore":138.1,"armF_upper":57.07,"armF_fore":87.37,"wristF":-55.44,"shield_dx":-20.0,"shield_dy":33.0,"shield_ang":-36.0,"fB_mode":1.0,"fB_cx":-40.0,"fB_ax":-50.96,"fB_ay":-52.75,"fB_pitch":-10.0,"fF_mode":1.0,"fF_cx":82.0,"fF_ax":74.9,"fF_ay":-55.2,"fF_pitch":-10.0,"cape_ang":8.0,"cape_amp":8.0,"cape_ph":0.0,"cape_lag":8.0,"cape_flut":3.0,"wristB":135.71,"bik":0.0,"bik_x":0.0,"bik_y":0.0,"bik_flip":0.0,"wpn_drop":0.0,"wpn_x":0.0,"wpn_y":0.0,"wpn_ang":0.0,"wpn_slide":0.0,"shd_drop":0.0,"shd_x":0.0,"shd_y":0.0,"shd_ang":0.0,"wpn_back":0.0}],[0.18,"lin",{"rootX":14.0,"rootY":-207.7,"pelvis":3.0,"torso":16.0,"head":-7.0,"hipIn":0.0,"wRoll":1.0,"armB_upper":-114.81,"armB_fore":138.1,"armF_upper":57.07,"armF_fore":87.37,"wristF":-55.44,"shield_dx":-20.0,"shield_dy":33.0,"shield_ang":-36.0,"fB_mode":1.0,"fB_cx":-40.0,"fB_ax":-50.96,"fB_ay":-52.75,"fB_pitch":-10.0,"fF_mode":1.0,"fF_cx":82.0,"fF_ax":74.9,"fF_ay":-55.2,"fF_pitch":-10.0,"cape_ang":8.0,"cape_amp":8.0,"cape_ph":0.0,"cape_lag":8.0,"cape_flut":3.0,"wristB":135.71,"bik":0.0,"bik_x":0.0,"bik_y":0.0,"bik_flip":0.0,"wpn_drop":0.0,"wpn_x":0.0,"wpn_y":0.0,"wpn_ang":0.0,"wpn_slide":0.0,"shd_drop":0.0,"shd_x":0.0,"shd_y":0.0,"shd_ang":0.0,"wpn_back":0.0}],[0.25,"out3",{"rootX":-4.0,"rootY":-207.7,"pelvis":-2.0,"torso":4.0,"head":3.0,"hipIn":0.0,"wRoll":1.0,"armB_upper":-148.07,"armB_fore":130.39,"armF_upper":-35.82,"armF_fore":134.88,"wristF":18.94,"shield_dx":-20.0,"shield_dy":33.0,"shield_ang":-36.0,"fB_mode":1.0,"fB_cx":-40.0,"fB_ax":-51.8,"fB_ay":-52.17,"fB_pitch":-10.0,"fF_mode":1.0,"fF_cx":82.0,"fF_ax":60.11,"fF_ay":-46.81,"fF_pitch":-10.0,"cape_ang":8.0,"cape_amp":8.0,"cape_ph":0.0,"cape_lag":8.0,"cape_flut":3.0,"wristB":-80.32,"bik":0.0,"bik_x":0.0,"bik_y":0.0,"bik_flip":0.0,"wpn_drop":0.0,"wpn_x":0.0,"wpn_y":0.0,"wpn_ang":0.0,"wpn_slide":0.0,"shd_drop":0.0,"shd_x":0.0,"shd_y":0.0,"shd_ang":0.0,"wpn_back":0.0}],[0.3,"in",{"rootX":14.0,"rootY":-205.7,"pelvis":2.0,"torso":16.0,"head":-6.0,"hipIn":0.0,"wRoll":1.0,"armB_upper":-1.82,"armB_fore":135.48,"armF_upper":-41.42,"armF_fore":140.7,"wristF":48.72,"shield_dx":-20.0,"shield_dy":33.0,"shield_ang":-36.0,"fB_mode":1.0,"fB_cx":-40.0,"fB_ax":-44.49,"fB_ay":-57.01,"fB_pitch":-10.0,"fF_mode":1.0,"fF_cx":82.0,"fF_ax":76.73,"fF_ay":-56.48,"fF_pitch":-10.0,"cape_ang":8.0,"cape_amp":8.0,"cape_ph":0.0,"cape_lag":8.0,"cape_flut":3.0,"wristB":-105.66,"bik":0.0,"bik_x":0.0,"bik_y":0.0,"bik_flip":0.0,"wpn_drop":0.0,"wpn_x":0.0,"wpn_y":0.0,"wpn_ang":0.0,"wpn_slide":0.0,"shd_drop":0.0,"shd_x":0.0,"shd_y":0.0,"shd_ang":0.0,"wpn_back":0.0}],[0.34,"lin",{"rootX":24.0,"rootY":-205.7,"pelvis":4.0,"torso":24.0,"head":-9.0,"hipIn":0.0,"wRoll":1.0,"armB_upper":76.7,"armB_fore":67.36,"armF_upper":-39.54,"armF_fore":140.58,"wristF":54.96,"shield_dx":-20.0,"shield_dy":33.0,"shield_ang":-36.0,"fB_mode":1.0,"fB_cx":-40.0,"fB_ax":-41.98,"fB_ay":-58.65,"fB_pitch":-10.0,"fF_mode":1.0,"fF_cx":82.0,"fF_ax":83.71,"fF_ay":-61.07,"fF_pitch":-10.0,"cape_ang":8.0,"cape_amp":8.0,"cape_ph":0.0,"cape_lag":8.0,"cape_flut":3.0,"wristB":-64.06,"bik":0.0,"bik_x":0.0,"bik_y":0.0,"bik_flip":0.0,"wpn_drop":0.0,"wpn_x":0.0,"wpn_y":0.0,"wpn_ang":0.0,"wpn_slide":0.0,"shd_drop":0.0,"shd_x":0.0,"shd_y":0.0,"shd_ang":0.0,"wpn_back":0.0}],[0.36,"lin",{"rootX":24.0,"rootY":-205.7,"pelvis":4.0,"torso":24.0,"head":-9.0,"hipIn":0.0,"wRoll":1.0,"armB_upper":76.7,"armB_fore":67.36,"armF_upper":-39.54,"armF_fore":140.58,"wristF":54.96,"shield_dx":-20.0,"shield_dy":33.0,"shield_ang":-36.0,"fB_mode":1.0,"fB_cx":-40.0,"fB_ax":-41.98,"fB_ay":-58.65,"fB_pitch":-10.0,"fF_mode":1.0,"fF_cx":82.0,"fF_ax":83.71,"fF_ay":-61.07,"fF_pitch":-10.0,"cape_ang":8.0,"cape_amp":8.0,"cape_ph":0.0,"cape_lag":8.0,"cape_flut":3.0,"wristB":-64.06,"bik":0.0,"bik_x":0.0,"bik_y":0.0,"bik_flip":0.0,"wpn_drop":0.0,"wpn_x":0.0,"wpn_y":0.0,"wpn_ang":0.0,"wpn_slide":0.0,"shd_drop":0.0,"shd_x":0.0,"shd_y":0.0,"shd_ang":0.0,"wpn_back":0.0}],[0.43,"out3",{"rootX":2.0,"rootY":-205.7,"pelvis":0.0,"torso":6.0,"head":2.0,"hipIn":0.0,"wRoll":1.0,"armB_upper":217.67,"armB_fore":137.32,"armF_upper":-87.28,"armF_fore":144.49,"wristF":-151.21,"shield_dx":-20.0,"shield_dy":33.0,"shield_ang":-36.0,"fB_mode":1.0,"fB_cx":-40.0,"fB_ax":-48.86,"fB_ay":-54.13,"fB_pitch":-10.0,"fF_mode":1.0,"fF_cx":82.0,"fF_ax":67.63,"fF_ay":-50.58,"fF_pitch":-10.0,"cape_ang":8.0,"cape_amp":8.0,"cape_ph":0.0,"cape_lag":8.0,"cape_flut":3.0,"wristB":-238.99,"bik":0.0,"bik_x":0.0,"bik_y":0.0,"bik_flip":0.0,"wpn_drop":0.0,"wpn_x":0.0,"wpn_y":0.0,"wpn_ang":0.0,"wpn_slide":0.0,"shd_drop":0.0,"shd_x":0.0,"shd_y":0.0,"shd_ang":0.0,"wpn_back":0.0}],[0.48,"in",{"rootX":16.0,"rootY":-203.45,"pelvis":3.0,"torso":16.0,"head":-6.0,"hipIn":0.0,"wRoll":1.0,"armB_upper":297.24,"armB_fore":146.02,"armF_upper":14.62,"armF_fore":129.45,"wristF":-109.07,"shield_dx":-20.0,"shield_dy":33.0,"shield_ang":-36.0,"fB_mode":1.0,"fB_cx":-40.0,"fB_ax":-42.19,"fB_ay":-58.51,"fB_pitch":-10.0,"fF_mode":1.0,"fF_cx":82.0,"fF_ax":80.26,"fF_ay":-58.79,"fF_pitch":-10.0,"cape_ang":8.0,"cape_amp":8.0,"cape_ph":0.0,"cape_lag":8.0,"cape_flut":3.0,"wristB":-304.26,"bik":0.0,"bik_x":0.0,"bik_y":0.0,"bik_flip":0.0,"wpn_drop":0.0,"wpn_x":0.0,"wpn_y":0.0,"wpn_ang":0.0,"wpn_slide":0.0,"shd_drop":0.0,"shd_x":0.0,"shd_y":0.0,"shd_ang":0.0,"wpn_back":0.0}],[0.52,"lin",{"rootX":30.0,"rootY":-203.45,"pelvis":6.0,"torso":28.0,"head":-11.0,"hipIn":0.0,"wRoll":1.0,"armB_upper":334.11,"armB_fore":142.36,"armF_upper":61.13,"armF_fore":94.51,"wristF":-63.64,"shield_dx":-20.0,"shield_dy":33.0,"shield_ang":-36.0,"fB_mode":1.0,"fB_cx":-40.0,"fB_ax":-38.83,"fB_ay":-60.7,"fB_pitch":-10.0,"fF_mode":1.0,"fF_cx":82.0,"fF_ax":89.26,"fF_ay":-64.56,"fF_pitch":-10.0,"cape_ang":8.0,"cape_amp":8.0,"cape_ph":0.0,"cape_lag":8.0,"cape_flut":3.0,"wristB":-318.47,"bik":0.0,"bik_x":0.0,"bik_y":0.0,"bik_flip":0.0,"wpn_drop":0.0,"wpn_x":0.0,"wpn_y":0.0,"wpn_ang":0.0,"wpn_slide":0.0,"shd_drop":0.0,"shd_x":0.0,"shd_y":0.0,"shd_ang":0.0,"wpn_back":0.0}],[0.54,"lin",{"rootX":30.0,"rootY":-203.45,"pelvis":6.0,"torso":28.0,"head":-11.0,"hipIn":0.0,"wRoll":1.0,"armB_upper":334.11,"armB_fore":142.36,"armF_upper":61.13,"armF_fore":94.51,"wristF":-63.64,"shield_dx":-20.0,"shield_dy":33.0,"shield_ang":-36.0,"fB_mode":1.0,"fB_cx":-40.0,"fB_ax":-38.83,"fB_ay":-60.7,"fB_pitch":-10.0,"fF_mode":1.0,"fF_cx":82.0,"fF_ax":89.26,"fF_ay":-64.56,"fF_pitch":-10.0,"cape_ang":8.0,"cape_amp":8.0,"cape_ph":0.0,"cape_lag":8.0,"cape_flut":3.0,"wristB":-318.47,"bik":0.0,"bik_x":0.0,"bik_y":0.0,"bik_flip":0.0,"wpn_drop":0.0,"wpn_x":0.0,"wpn_y":0.0,"wpn_ang":0.0,"wpn_slide":0.0,"shd_drop":0.0,"shd_x":0.0,"shd_y":0.0,"shd_ang":0.0,"wpn_back":0.0}],[0.64,"smooth",{"rootX":12.0,"rootY":-203.45,"pelvis":2.0,"torso":12.0,"head":-4.0,"hipIn":0.0,"wRoll":1.0,"armB_upper":297.64,"armB_fore":146.26,"armF_upper":-7.83,"armF_fore":124.55,"wristF":-2.72,"shield_dx":-20.0,"shield_dy":33.0,"shield_ang":-36.0,"fB_mode":1.0,"fB_cx":-40.0,"fB_ax":-43.06,"fB_ay":-57.96,"fB_pitch":-10.0,"fF_mode":1.0,"fF_cx":82.0,"fF_ax":77.54,"fF_ay":-57.03,"fF_pitch":-10.0,"cape_ang":8.0,"cape_amp":8.0,"cape_ph":0.0,"cape_lag":8.0,"cape_flut":3.0,"wristB":-299.9,"bik":0.0,"bik_x":0.0,"bik_y":0.0,"bik_flip":0.0,"wpn_drop":0.0,"wpn_x":0.0,"wpn_y":0.0,"wpn_ang":0.0,"wpn_slide":0.0,"shd_drop":0.0,"shd_x":0.0,"shd_y":0.0,"shd_ang":0.0,"wpn_back":0.0}],[0.76,"smooth",{"rootX":0.0,"rootY":-208.2,"pelvis":0.0,"torso":6.0,"head":-2.0,"hipIn":0.0,"wRoll":1.0,"armB_upper":232.19,"armB_fore":138.1,"armF_upper":-29.8,"armF_fore":129.32,"wristF":26.48,"shield_dx":-20.0,"shield_dy":33.0,"shield_ang":-36.0,"fB_mode":1.0,"fB_cx":-40.0,"fB_ax":-54.14,"fB_ay":-50.68,"fB_pitch":-10.0,"fF_mode":1.0,"fF_cx":82.0,"fF_ax":62.68,"fF_ay":-48.01,"fF_pitch":-10.0,"cape_ang":8.0,"cape_amp":8.0,"cape_ph":0.0,"cape_lag":8.0,"cape_flut":3.0,"wristB":-214.29,"bik":0.0,"bik_x":0.0,"bik_y":0.0,"bik_flip":0.0,"wpn_drop":0.0,"wpn_x":0.0,"wpn_y":0.0,"wpn_ang":0.0,"wpn_slide":0.0,"shd_drop":0.0,"shd_x":0.0,"shd_y":0.0,"shd_ang":0.0,"wpn_back":0.0}]],"freeze":[[0.16,0.18],[0.34,0.36],[0.52,0.54]],"equip":{"weapon":"dagger_m","off":"dagger_o","shield":false,"arm_front":true,"face":"face_attack"},"vfx":{"kind":"flurry","swings":[[0.055,0.16,"F"],[0.25,0.34,"B"],[0.425,0.52,"F"]],"samples":22,"ribbonLife":0.13,"ribbonW":0.85,"impactTA":[[0.16,"F"],[0.34,"B"],[0.52,"F"]],"impacts":[[0.16,"F"],[0.36,"B"],[0.54,"F"]],"flashLife":0.1,"sparks":10,"sparkLife":[0.1,0.24],"sparkAng":[-100.0,40.0],"sparkSpd":[160.0,520.0],"sparkGrav":600.0,"sparkFlick":0.0,"seed":2468},"cape":{"freq":1.9,"amp":10.0,"ampAdd":5.0,"flut":5.0,"base":10.0,"angAdd":7.0,"lag":10.0,"lagAdd":12.0,"phase":0.3,"win":[0.05,0.56]},"ghost":null,"camX":-20.0},{"key":"CROSS_DAGGER","label":"교차베기","kind":"keys","dur":0.82,"loop":true,"scroll":false,"keys":[[0.0,"lin",{"rootX":0.0,"rootY":-206.95,"pelvis":0.0,"torso":6.0,"head":-2.0,"hipIn":0.0,"wRoll":1.0,"armB_upper":-127.81,"armB_fore":138.1,"armF_upper":-29.8,"armF_fore":129.32,"wristF":26.48,"shield_dx":-20.0,"shield_dy":33.0,"shield_ang":-36.0,"fB_mode":1.0,"fB_cx":-42.0,"fB_ax":-52.53,"fB_ay":-53.05,"fB_pitch":-10.0,"fF_mode":1.0,"fF_cx":84.0,"fF_ax":65.56,"fF_ay":-48.52,"fF_pitch":-10.0,"cape_ang":8.0,"cape_amp":8.0,"cape_ph":0.0,"cape_lag":8.0,"cape_flut":3.0,"wristB":145.71,"bik":0.0,"bik_x":0.0,"bik_y":0.0,"bik_flip":0.0,"wpn_drop":0.0,"wpn_x":0.0,"wpn_y":0.0,"wpn_ang":0.0,"wpn_slide":0.0,"shd_drop":0.0,"shd_x":0.0,"shd_y":0.0,"shd_ang":0.0,"wpn_back":0.0}],[0.06,"out3",{"rootX":-10.0,"rootY":-203.2,"pelvis":-4.0,"torso":-8.0,"head":6.0,"hipIn":0.0,"wRoll":1.0,"armB_upper":-174.87,"armB_fore":145.27,"armF_upper":8.95,"armF_fore":131.54,"wristF":5.51,"shield_dx":-20.0,"shield_dy":33.0,"shield_ang":-36.0,"fB_mode":1.0,"fB_cx":-42.0,"fB_ax":-48.85,"fB_ay":-55.36,"fB_pitch":-10.0,"fF_mode":1.0,"fF_cx":84.0,"fF_ax":62.11,"fF_ay":-46.81,"fF_pitch":-10.0,"cape_ang":8.0,"cape_amp":8.0,"cape_ph":0.0,"cape_lag":8.0,"cape_flut":3.0,"wristB":-102.4,"bik":0.0,"bik_x":0.0,"bik_y":0.0,"bik_flip":0.0,"wpn_drop":0.0,"wpn_x":0.0,"wpn_y":0.0,"wpn_ang":0.0,"wpn_slide":0.0,"shd_drop":0.0,"shd_x":0.0,"shd_y":0.0,"shd_ang":0.0,"wpn_back":0.0}],[0.11,"out3",{"rootX":-16.0,"rootY":-203.2,"pelvis":-7.0,"torso":-12.0,"head":8.0,"hipIn":0.0,"wRoll":1.0,"armB_upper":-166.73,"armB_fore":135.59,"armF_upper":41.11,"armF_fore":111.02,"wristF":4.87,"shield_dx":-20.0,"shield_dy":33.0,"shield_ang":-36.0,"fB_mode":1.0,"fB_cx":-42.0,"fB_ax":-48.76,"fB_ay":-55.42,"fB_pitch":-10.0,"fF_mode":1.0,"fF_cx":84.0,"fF_ax":62.11,"fF_ay":-46.81,"fF_pitch":-10.0,"cape_ang":8.0,"cape_amp":8.0,"cape_ph":0.0,"cape_lag":8.0,"cape_flut":3.0,"wristB":-115.86,"bik":0.0,"bik_x":0.0,"bik_y":0.0,"bik_flip":0.0,"wpn_drop":0.0,"wpn_x":0.0,"wpn_y":0.0,"wpn_ang":0.0,"wpn_slide":0.0,"shd_drop":0.0,"shd_x":0.0,"shd_y":0.0,"shd_ang":0.0,"wpn_back":0.0}],[0.16,"in",{"rootX":8.0,"rootY":-203.2,"pelvis":1.0,"torso":8.0,"head":-2.0,"hipIn":0.0,"wRoll":1.0,"armB_upper":-95.64,"armB_fore":140.04,"armF_upper":62.45,"armF_fore":115.07,"wristF":-56.52,"shield_dx":-20.0,"shield_dy":33.0,"shield_ang":-36.0,"fB_mode":1.0,"fB_cx":-42.0,"fB_ax":-44.46,"fB_ay":-58.34,"fB_pitch":-10.0,"fF_mode":1.0,"fF_cx":84.0,"fF_ax":75.58,"fF_ay":-54.41,"fF_pitch":-10.0,"cape_ang":8.0,"cape_amp":8.0,"cape_ph":0.0,"cape_lag":8.0,"cape_flut":3.0,"wristB":-65.4,"bik":0.0,"bik_x":0.0,"bik_y":0.0,"bik_flip":0.0,"wpn_drop":0.0,"wpn_x":0.0,"wpn_y":0.0,"wpn_ang":0.0,"wpn_slide":0.0,"shd_drop":0.0,"shd_x":0.0,"shd_y":0.0,"shd_ang":0.0,"wpn_back":0.0}],[0.21,"lin",{"rootX":22.0,"rootY":-204.7,"pelvis":5.0,"torso":20.0,"head":-8.0,"hipIn":0.0,"wRoll":1.0,"armB_upper":63.81,"armB_fore":60.77,"armF_upper":17.0,"armF_fore":113.3,"wristF":-145.3,"shield_dx":-20.0,"shield_dy":33.0,"shield_ang":-36.0,"fB_mode":1.0,"fB_cx":-42.0,"fB_ax":-44.64,"fB_ay":-58.23,"fB_pitch":-10.0,"fF_mode":1.0,"fF_cx":84.0,"fF_ax":83.98,"fF_ay":-59.85,"fF_pitch":-10.0,"cape_ang":8.0,"cape_amp":8.0,"cape_ph":0.0,"cape_lag":8.0,"cape_flut":3.0,"wristB":-55.58,"bik":0.0,"bik_x":0.0,"bik_y":0.0,"bik_flip":0.0,"wpn_drop":0.0,"wpn_x":0.0,"wpn_y":0.0,"wpn_ang":0.0,"wpn_slide":0.0,"shd_drop":0.0,"shd_x":0.0,"shd_y":0.0,"shd_ang":0.0,"wpn_back":0.0}],[0.27,"lin",{"rootX":22.0,"rootY":-203.45,"pelvis":5.0,"torso":20.0,"head":-8.0,"hipIn":0.0,"wRoll":1.0,"armB_upper":63.81,"armB_fore":60.77,"armF_upper":17.0,"armF_fore":113.3,"wristF":-145.3,"shield_dx":-20.0,"shield_dy":33.0,"shield_ang":-36.0,"fB_mode":1.0,"fB_cx":-42.0,"fB_ax":-42.8,"fB_ay":-59.36,"fB_pitch":-10.0,"fF_mode":1.0,"fF_cx":84.0,"fF_ax":84.95,"fF_ay":-60.55,"fF_pitch":-10.0,"cape_ang":8.0,"cape_amp":8.0,"cape_ph":0.0,"cape_lag":8.0,"cape_flut":3.0,"wristB":-55.58,"bik":0.0,"bik_x":0.0,"bik_y":0.0,"bik_flip":0.0,"wpn_drop":0.0,"wpn_x":0.0,"wpn_y":0.0,"wpn_ang":0.0,"wpn_slide":0.0,"shd_drop":0.0,"shd_x":0.0,"shd_y":0.0,"shd_ang":0.0,"wpn_back":0.0}],[0.37,"out3",{"rootX":26.0,"rootY":-203.45,"pelvis":6.0,"torso":24.0,"head":-9.0,"hipIn":0.0,"wRoll":1.0,"armB_upper":58.69,"armB_fore":70.45,"armF_upper":16.1,"armF_fore":113.91,"wristF":-154.01,"shield_dx":-20.0,"shield_dy":33.0,"shield_ang":-36.0,"fB_mode":1.0,"fB_cx":-42.0,"fB_ax":-42.33,"fB_ay":-59.64,"fB_pitch":-10.0,"fF_mode":1.0,"fF_cx":84.0,"fF_ax":87.53,"fF_ay":-62.29,"fF_pitch":-10.0,"cape_ang":8.0,"cape_amp":8.0,"cape_ph":0.0,"cape_lag":8.0,"cape_flut":3.0,"wristB":-43.14,"bik":0.0,"bik_x":0.0,"bik_y":0.0,"bik_flip":0.0,"wpn_drop":0.0,"wpn_x":0.0,"wpn_y":0.0,"wpn_ang":0.0,"wpn_slide":0.0,"shd_drop":0.0,"shd_x":0.0,"shd_y":0.0,"shd_ang":0.0,"wpn_back":0.0}],[0.53,"smooth",{"rootX":10.0,"rootY":-203.45,"pelvis":2.0,"torso":10.0,"head":-4.0,"hipIn":0.0,"wRoll":1.0,"armB_upper":-47.89,"armB_fore":142.36,"armF_upper":-11.08,"armF_fore":128.47,"wristF":-35.39,"shield_dx":-20.0,"shield_dy":33.0,"shield_ang":-36.0,"fB_mode":1.0,"fB_cx":-42.0,"fB_ax":-45.06,"fB_ay":-57.96,"fB_pitch":-10.0,"fF_mode":1.0,"fF_cx":84.0,"fF_ax":76.86,"fF_ay":-55.18,"fF_pitch":-10.0,"cape_ang":8.0,"cape_amp":8.0,"cape_ph":0.0,"cape_lag":8.0,"cape_flut":3.0,"wristB":27.53,"bik":0.0,"bik_x":0.0,"bik_y":0.0,"bik_flip":0.0,"wpn_drop":0.0,"wpn_x":0.0,"wpn_y":0.0,"wpn_ang":0.0,"wpn_slide":0.0,"shd_drop":0.0,"shd_x":0.0,"shd_y":0.0,"shd_ang":0.0,"wpn_back":0.0}],[0.68,"smooth",{"rootX":3.0,"rootY":-208.95,"pelvis":0.5,"torso":7.0,"head":-2.5,"hipIn":0.0,"wRoll":1.0,"armB_upper":-121.99,"armB_fore":146.26,"armF_upper":-25.09,"armF_fore":130.32,"wristF":10.27,"shield_dx":-20.0,"shield_dy":33.0,"shield_ang":-36.0,"fB_mode":1.0,"fB_cx":-42.0,"fB_ax":-55.55,"fB_ay":-50.95,"fB_pitch":-10.0,"fF_mode":1.0,"fF_cx":84.0,"fF_ax":64.52,"fF_ay":-47.92,"fF_pitch":-10.0,"cape_ang":8.0,"cape_amp":8.0,"cape_ph":0.0,"cape_lag":8.0,"cape_flut":3.0,"wristB":123.23,"bik":0.0,"bik_x":0.0,"bik_y":0.0,"bik_flip":0.0,"wpn_drop":0.0,"wpn_x":0.0,"wpn_y":0.0,"wpn_ang":0.0,"wpn_slide":0.0,"shd_drop":0.0,"shd_x":0.0,"shd_y":0.0,"shd_ang":0.0,"wpn_back":0.0}],[0.82,"smooth",{"rootX":0.0,"rootY":-206.95,"pelvis":0.0,"torso":6.0,"head":-2.0,"hipIn":0.0,"wRoll":1.0,"armB_upper":-127.81,"armB_fore":138.1,"armF_upper":-29.8,"armF_fore":129.32,"wristF":26.48,"shield_dx":-20.0,"shield_dy":33.0,"shield_ang":-36.0,"fB_mode":1.0,"fB_cx":-42.0,"fB_ax":-52.53,"fB_ay":-53.05,"fB_pitch":-10.0,"fF_mode":1.0,"fF_cx":84.0,"fF_ax":65.56,"fF_ay":-48.52,"fF_pitch":-10.0,"cape_ang":8.0,"cape_amp":8.0,"cape_ph":0.0,"cape_lag":8.0,"cape_flut":3.0,"wristB":145.71,"bik":0.0,"bik_x":0.0,"bik_y":0.0,"bik_flip":0.0,"wpn_drop":0.0,"wpn_x":0.0,"wpn_y":0.0,"wpn_ang":0.0,"wpn_slide":0.0,"shd_drop":0.0,"shd_x":0.0,"shd_y":0.0,"shd_ang":0.0,"wpn_back":0.0}]],"freeze":[[0.21,0.27]],"equip":{"weapon":"dagger_m","off":"dagger_o","shield":false,"arm_front":true,"face":"face_attack"},"vfx":{"kind":"flurry","swings":[[0.165,0.21,"F"],[0.15,0.21,"B"]],"samples":22,"ribbonLife":0.22,"ribbonW":0.95,"impactTA":[[0.21,"F"],[0.21,"B"]],"impacts":[[0.21,"F"],[0.21,"B"]],"flashLife":0.16,"sparks":14,"sparkLife":[0.12,0.3],"sparkAng":[-100.0,40.0],"sparkSpd":[180.0,600.0],"sparkGrav":650.0,"sparkFlick":0.0,"seed":2469,"shakeT":0.21,"shakeAmp":7.0,"shakeDecay":0.08,"shakeFreq":24.0},"cape":{"freq":1.7,"amp":10.0,"ampAdd":5.5,"flut":5.0,"base":10.0,"angAdd":8.0,"lag":10.0,"lagAdd":14.0,"phase":0.3,"win":[0.08,0.36]},"ghost":null,"camX":-30.0},{"key":"SHOOT","label":"활쏘기","kind":"keys","dur":0.92,"loop":true,"scroll":false,"keys":[[0.0,"lin",{"rootX":0.0,"rootY":-209.5,"pelvis":0.0,"torso":4.0,"head":-2.0,"hipIn":0.0,"wRoll":1.0,"armB_upper":-31.0,"armB_fore":130.0,"armF_upper":-5.524,"armF_fore":140.93,"wristF":-63.407,"shield_dx":-20.0,"shield_dy":33.0,"shield_ang":-36.0,"fB_mode":1.0,"fB_cx":-40.0,"fB_ax":-56.25,"fB_ay":-49.68,"fB_pitch":-10.0,"fF_mode":1.0,"fF_cx":80.0,"fF_ax":59.4,"fF_ay":-47.42,"fF_pitch":-10.0,"cape_ang":8.0,"cape_amp":8.0,"cape_ph":0.0,"cape_lag":8.0,"cape_flut":3.0,"wristB":0.0,"bik":0.0,"bik_x":0.0,"bik_y":0.0,"bik_flip":0.0,"wpn_drop":0.0,"wpn_x":0.0,"wpn_y":0.0,"wpn_ang":0.0,"wpn_slide":0.0,"shd_drop":0.0,"shd_x":0.0,"shd_y":0.0,"shd_ang":0.0,"wpn_back":0.0,"handF_rot":153.407}],[0.08,"out3",{"rootX":-3.0,"rootY":-209.5,"pelvis":-1.0,"torso":4.5,"head":0.0,"hipIn":0.0,"wRoll":1.0,"armB_upper":35.918,"armB_fore":94.436,"armF_upper":24.513,"armF_fore":107.224,"wristF":-40.237,"shield_dx":-20.0,"shield_dy":33.0,"shield_ang":-36.0,"fB_mode":1.0,"fB_cx":-40.0,"fB_ax":-56.25,"fB_ay":-49.68,"fB_pitch":-10.0,"fF_mode":1.0,"fF_cx":80.0,"fF_ax":59.4,"fF_ay":-47.42,"fF_pitch":-10.0,"cape_ang":8.0,"cape_amp":8.0,"cape_ph":0.0,"cape_lag":8.0,"cape_flut":3.0,"wristB":0.0,"bik":0.0,"bik_x":0.0,"bik_y":0.0,"bik_flip":0.0,"wpn_drop":0.0,"wpn_x":0.0,"wpn_y":0.0,"wpn_ang":0.0,"wpn_slide":0.0,"shd_drop":0.0,"shd_x":0.0,"shd_y":0.0,"shd_ang":0.0,"wpn_back":0.0,"handF_rot":130.237}],[0.2,"out3",{"rootX":-6.0,"rootY":-210.0,"pelvis":-1.0,"torso":4.5,"head":1.0,"hipIn":0.0,"wRoll":1.0,"armB_upper":5.197,"armB_fore":135.047,"armF_upper":47.071,"armF_fore":75.828,"wristF":-29.399,"shield_dx":-20.0,"shield_dy":33.0,"shield_ang":-36.0,"fB_mode":1.0,"fB_cx":-40.0,"fB_ax":-56.25,"fB_ay":-49.68,"fB_pitch":-10.0,"fF_mode":1.0,"fF_cx":80.0,"fF_ax":59.4,"fF_ay":-47.42,"fF_pitch":-10.0,"cape_ang":8.0,"cape_amp":8.0,"cape_ph":0.0,"cape_lag":8.0,"cape_flut":3.0,"wristB":0.0,"bik":0.0,"bik_x":0.0,"bik_y":0.0,"bik_flip":0.0,"wpn_drop":0.0,"wpn_x":0.0,"wpn_y":0.0,"wpn_ang":0.0,"wpn_slide":0.0,"shd_drop":0.0,"shd_x":0.0,"shd_y":0.0,"shd_ang":0.0,"wpn_back":0.0,"handF_rot":119.399}],[0.36,"out3",{"rootX":-10.0,"rootY":-210.5,"pelvis":-1.0,"torso":5.0,"head":2.0,"hipIn":0.0,"wRoll":1.0,"armB_upper":-86.0,"armB_fore":181.014,"armF_upper":58.846,"armF_fore":58.597,"wristF":-23.443,"shield_dx":-20.0,"shield_dy":33.0,"shield_ang":-36.0,"fB_mode":1.0,"fB_cx":-40.0,"fB_ax":-56.25,"fB_ay":-49.68,"fB_pitch":-10.0,"fF_mode":1.0,"fF_cx":80.0,"fF_ax":59.4,"fF_ay":-47.42,"fF_pitch":-10.0,"cape_ang":8.0,"cape_amp":8.0,"cape_ph":0.0,"cape_lag":8.0,"cape_flut":3.0,"wristB":0.0,"bik":0.0,"bik_x":0.0,"bik_y":0.0,"bik_flip":0.0,"wpn_drop":0.0,"wpn_x":0.0,"wpn_y":0.0,"wpn_ang":0.0,"wpn_slide":0.0,"shd_drop":0.0,"shd_x":0.0,"shd_y":0.0,"shd_ang":0.0,"wpn_back":0.0,"handF_rot":113.443}],[0.52,"lin",{"rootX":-10.0,"rootY":-210.5,"pelvis":-1.0,"torso":5.0,"head":2.0,"hipIn":0.0,"wRoll":1.0,"armB_upper":-86.0,"armB_fore":181.014,"armF_upper":58.846,"armF_fore":58.597,"wristF":-23.443,"shield_dx":-20.0,"shield_dy":33.0,"shield_ang":-36.0,"fB_mode":1.0,"fB_cx":-40.0,"fB_ax":-56.25,"fB_ay":-49.68,"fB_pitch":-10.0,"fF_mode":1.0,"fF_cx":80.0,"fF_ax":59.4,"fF_ay":-47.42,"fF_pitch":-10.0,"cape_ang":8.0,"cape_amp":8.0,"cape_ph":0.0,"cape_lag":8.0,"cape_flut":3.0,"wristB":0.0,"bik":0.0,"bik_x":0.0,"bik_y":0.0,"bik_flip":0.0,"wpn_drop":0.0,"wpn_x":0.0,"wpn_y":0.0,"wpn_ang":0.0,"wpn_slide":0.0,"shd_drop":0.0,"shd_x":0.0,"shd_y":0.0,"shd_ang":0.0,"wpn_back":0.0,"handF_rot":113.443}],[0.57,"in",{"rootX":-6.0,"rootY":-210.0,"pelvis":-1.0,"torso":4.5,"head":1.0,"hipIn":0.0,"wRoll":1.0,"armB_upper":-86.5,"armB_fore":181.04,"armF_upper":50.894,"armF_fore":69.825,"wristF":-27.219,"shield_dx":-20.0,"shield_dy":33.0,"shield_ang":-36.0,"fB_mode":1.0,"fB_cx":-40.0,"fB_ax":-56.25,"fB_ay":-49.68,"fB_pitch":-10.0,"fF_mode":1.0,"fF_cx":80.0,"fF_ax":59.4,"fF_ay":-47.42,"fF_pitch":-10.0,"cape_ang":8.0,"cape_amp":8.0,"cape_ph":0.0,"cape_lag":8.0,"cape_flut":3.0,"wristB":0.0,"bik":0.0,"bik_x":0.0,"bik_y":0.0,"bik_flip":0.0,"wpn_drop":0.0,"wpn_x":0.0,"wpn_y":0.0,"wpn_ang":0.0,"wpn_slide":0.0,"shd_drop":0.0,"shd_x":0.0,"shd_y":0.0,"shd_ang":0.0,"wpn_back":0.0,"handF_rot":117.219}],[0.66,"out3",{"rootX":-8.0,"rootY":-210.5,"pelvis":-1.0,"torso":5.0,"head":1.0,"hipIn":0.0,"wRoll":1.0,"armB_upper":-86.0,"armB_fore":178.824,"armF_upper":39.865,"armF_fore":85.789,"wristF":-31.655,"shield_dx":-20.0,"shield_dy":33.0,"shield_ang":-36.0,"fB_mode":1.0,"fB_cx":-40.0,"fB_ax":-56.25,"fB_ay":-49.68,"fB_pitch":-10.0,"fF_mode":1.0,"fF_cx":80.0,"fF_ax":59.4,"fF_ay":-47.42,"fF_pitch":-10.0,"cape_ang":8.0,"cape_amp":8.0,"cape_ph":0.0,"cape_lag":8.0,"cape_flut":3.0,"wristB":0.0,"bik":0.0,"bik_x":0.0,"bik_y":0.0,"bik_flip":0.0,"wpn_drop":0.0,"wpn_x":0.0,"wpn_y":0.0,"wpn_ang":0.0,"wpn_slide":0.0,"shd_drop":0.0,"shd_x":0.0,"shd_y":0.0,"shd_ang":0.0,"wpn_back":0.0,"handF_rot":121.655}],[0.78,"smooth",{"rootX":-3.0,"rootY":-210.0,"pelvis":0.0,"torso":4.0,"head":-1.0,"hipIn":0.0,"wRoll":1.0,"armB_upper":-56.0,"armB_fore":158.0,"armF_upper":10.33,"armF_fore":123.086,"wristF":-57.416,"shield_dx":-20.0,"shield_dy":33.0,"shield_ang":-36.0,"fB_mode":1.0,"fB_cx":-40.0,"fB_ax":-56.25,"fB_ay":-49.68,"fB_pitch":-10.0,"fF_mode":1.0,"fF_cx":80.0,"fF_ax":59.4,"fF_ay":-47.42,"fF_pitch":-10.0,"cape_ang":8.0,"cape_amp":8.0,"cape_ph":0.0,"cape_lag":8.0,"cape_flut":3.0,"wristB":0.0,"bik":0.0,"bik_x":0.0,"bik_y":0.0,"bik_flip":0.0,"wpn_drop":0.0,"wpn_x":0.0,"wpn_y":0.0,"wpn_ang":0.0,"wpn_slide":0.0,"shd_drop":0.0,"shd_x":0.0,"shd_y":0.0,"shd_ang":0.0,"wpn_back":0.0,"handF_rot":147.416}],[0.92,"smooth",{"rootX":0.0,"rootY":-209.5,"pelvis":0.0,"torso":4.0,"head":-2.0,"hipIn":0.0,"wRoll":1.0,"armB_upper":-31.0,"armB_fore":130.0,"armF_upper":-5.524,"armF_fore":140.93,"wristF":-63.407,"shield_dx":-20.0,"shield_dy":33.0,"shield_ang":-36.0,"fB_mode":1.0,"fB_cx":-40.0,"fB_ax":-56.25,"fB_ay":-49.68,"fB_pitch":-10.0,"fF_mode":1.0,"fF_cx":80.0,"fF_ax":59.4,"fF_ay":-47.42,"fF_pitch":-10.0,"cape_ang":8.0,"cape_amp":8.0,"cape_ph":0.0,"cape_lag":8.0,"cape_flut":3.0,"wristB":0.0,"bik":0.0,"bik_x":0.0,"bik_y":0.0,"bik_flip":0.0,"wpn_drop":0.0,"wpn_x":0.0,"wpn_y":0.0,"wpn_ang":0.0,"wpn_slide":0.0,"shd_drop":0.0,"shd_x":0.0,"shd_y":0.0,"shd_ang":0.0,"wpn_back":0.0,"handF_rot":153.407}]],"freeze":null,"equip":{"weapon":"bow","off":null,"shield":false,"arm_front":true,"face":"face_attack"},"vfx":{"kind":"shoot","releaseT":0.56,"releaseRealT":0.56,"pullMax":240.0,"draw0":0.06,"draw1":0.2,"arrowStart":30.0,"arrowSpd":900.0,"arrowLen":150.0,"arrowLife":0.22,"flashLife":0.16,"nockMax":16.0},"cape":{"freq":1.2,"amp":9.0,"ampAdd":2.0,"flut":4.0,"base":9.0,"angAdd":3.0,"lag":8.0,"lagAdd":6.0,"phase":0.3,"win":[0.34,0.58]},"ghost":null,"camX":-20.0},{"key":"CAST","label":"시전","kind":"keys","dur":1.12,"loop":true,"scroll":false,"keys":[[0.0,"lin",{"rootX":0.0,"rootY":-208.45,"pelvis":0.0,"torso":4.0,"head":-2.0,"hipIn":0.0,"wRoll":1.0,"armB_upper":-6.0,"armB_fore":110.0,"armF_upper":-26.58,"armF_fore":126.11,"wristF":12.47,"shield_dx":-20.0,"shield_dy":33.0,"shield_ang":-36.0,"fB_mode":1.0,"fB_cx":-38.0,"fB_ax":-53.69,"fB_ay":-49.96,"fB_pitch":-10.0,"fF_mode":1.0,"fF_cx":78.0,"fF_ax":61.04,"fF_ay":-49.32,"fF_pitch":-10.0,"cape_ang":8.0,"cape_amp":8.0,"cape_ph":0.0,"cape_lag":8.0,"cape_flut":3.0,"wristB":0.0,"bik":0.0,"bik_x":0.0,"bik_y":0.0,"bik_flip":0.0,"wpn_drop":0.0,"wpn_x":0.0,"wpn_y":0.0,"wpn_ang":0.0,"wpn_slide":0.0,"shd_drop":0.0,"shd_x":0.0,"shd_y":0.0,"shd_ang":0.0,"wpn_back":0.0}],[0.14,"out3",{"rootX":-6.0,"rootY":-206.45,"pelvis":-3.0,"torso":-5.0,"head":5.0,"hipIn":0.0,"wRoll":1.0,"armB_upper":-38.0,"armB_fore":25.0,"armF_upper":77.2,"armF_fore":82.33,"wristF":-13.53,"shield_dx":-20.0,"shield_dy":33.0,"shield_ang":-36.0,"fB_mode":1.0,"fB_cx":-38.0,"fB_ax":-49.22,"fB_ay":-52.58,"fB_pitch":-10.0,"fF_mode":1.0,"fF_cx":78.0,"fF_ax":56.32,"fF_ay":-46.91,"fF_pitch":-10.0,"cape_ang":8.0,"cape_amp":8.0,"cape_ph":0.0,"cape_lag":8.0,"cape_flut":3.0,"wristB":0.0,"bik":0.0,"bik_x":0.0,"bik_y":0.0,"bik_flip":0.0,"wpn_drop":0.0,"wpn_x":0.0,"wpn_y":0.0,"wpn_ang":0.0,"wpn_slide":0.0,"shd_drop":0.0,"shd_x":0.0,"shd_y":0.0,"shd_ang":0.0,"wpn_back":0.0}],[0.28,"out3",{"rootX":-10.0,"rootY":-205.2,"pelvis":-5.0,"torso":-8.0,"head":7.0,"hipIn":0.0,"wRoll":1.0,"armB_upper":-53.0,"armB_fore":15.0,"armF_upper":91.34,"armF_fore":52.8,"wristF":10.86,"shield_dx":-20.0,"shield_dy":33.0,"shield_ang":-36.0,"fB_mode":1.0,"fB_cx":-38.0,"fB_ax":-47.56,"fB_ay":-53.68,"fB_pitch":-10.0,"fF_mode":1.0,"fF_cx":78.0,"fF_ax":56.11,"fF_ay":-46.81,"fF_pitch":-10.0,"cape_ang":8.0,"cape_amp":8.0,"cape_ph":0.0,"cape_lag":8.0,"cape_flut":3.0,"wristB":0.0,"bik":0.0,"bik_x":0.0,"bik_y":0.0,"bik_flip":0.0,"wpn_drop":0.0,"wpn_x":0.0,"wpn_y":0.0,"wpn_ang":0.0,"wpn_slide":0.0,"shd_drop":0.0,"shd_x":0.0,"shd_y":0.0,"shd_ang":0.0,"wpn_back":0.0}],[0.4,"out3",{"rootX":-12.0,"rootY":-205.2,"pelvis":-6.0,"torso":-10.0,"head":8.0,"hipIn":0.0,"wRoll":1.0,"armB_upper":-58.0,"armB_fore":12.0,"armF_upper":98.93,"armF_fore":36.19,"wristF":20.88,"shield_dx":-20.0,"shield_dy":33.0,"shield_ang":-36.0,"fB_mode":1.0,"fB_cx":-38.0,"fB_ax":-47.46,"fB_ay":-53.75,"fB_pitch":-10.0,"fF_mode":1.0,"fF_cx":78.0,"fF_ax":56.11,"fF_ay":-46.81,"fF_pitch":-10.0,"cape_ang":8.0,"cape_amp":8.0,"cape_ph":0.0,"cape_lag":8.0,"cape_flut":3.0,"wristB":0.0,"bik":0.0,"bik_x":0.0,"bik_y":0.0,"bik_flip":0.0,"wpn_drop":0.0,"wpn_x":0.0,"wpn_y":0.0,"wpn_ang":0.0,"wpn_slide":0.0,"shd_drop":0.0,"shd_x":0.0,"shd_y":0.0,"shd_ang":0.0,"wpn_back":0.0}],[0.5,"in",{"rootX":16.0,"rootY":-205.2,"pelvis":3.0,"torso":14.0,"head":-8.0,"hipIn":0.0,"wRoll":1.0,"armB_upper":-35.0,"armB_fore":0.0,"armF_upper":113.0,"armF_fore":0.0,"wristF":-16.0,"shield_dx":-20.0,"shield_dy":33.0,"shield_ang":-36.0,"fB_mode":1.0,"fB_cx":-38.0,"fB_ax":-43.96,"fB_ay":-56.0,"fB_pitch":-10.0,"fF_mode":1.0,"fF_cx":78.0,"fF_ax":77.31,"fF_ay":-59.43,"fF_pitch":-10.0,"cape_ang":8.0,"cape_amp":8.0,"cape_ph":0.0,"cape_lag":8.0,"cape_flut":3.0,"wristB":0.0,"bik":0.0,"bik_x":0.0,"bik_y":0.0,"bik_flip":0.0,"wpn_drop":0.0,"wpn_x":0.0,"wpn_y":0.0,"wpn_ang":0.0,"wpn_slide":0.0,"shd_drop":0.0,"shd_x":0.0,"shd_y":0.0,"shd_ang":0.0,"wpn_back":0.0}],[0.58,"out3",{"rootX":19.0,"rootY":-206.7,"pelvis":4.0,"torso":17.0,"head":-9.0,"hipIn":0.0,"wRoll":1.0,"armB_upper":-33.0,"armB_fore":0.0,"armF_upper":115.0,"armF_fore":0.0,"wristF":-11.0,"shield_dx":-20.0,"shield_dy":33.0,"shield_ang":-36.0,"fB_mode":1.0,"fB_cx":-38.0,"fB_ax":-47.24,"fB_ay":-53.89,"fB_pitch":-10.0,"fF_mode":1.0,"fF_cx":78.0,"fF_ax":78.12,"fF_ay":-59.95,"fF_pitch":-10.0,"cape_ang":8.0,"cape_amp":8.0,"cape_ph":0.0,"cape_lag":8.0,"cape_flut":3.0,"wristB":0.0,"bik":0.0,"bik_x":0.0,"bik_y":0.0,"bik_flip":0.0,"wpn_drop":0.0,"wpn_x":0.0,"wpn_y":0.0,"wpn_ang":0.0,"wpn_slide":0.0,"shd_drop":0.0,"shd_x":0.0,"shd_y":0.0,"shd_ang":0.0,"wpn_back":0.0}],[0.78,"smooth",{"rootX":6.0,"rootY":-206.7,"pelvis":1.0,"torso":8.0,"head":-4.0,"hipIn":0.0,"wRoll":1.0,"armB_upper":-26.0,"armB_fore":0.0,"armF_upper":83.0,"armF_fore":0.0,"wristF":18.0,"shield_dx":-20.0,"shield_dy":33.0,"shield_ang":-36.0,"fB_mode":1.0,"fB_cx":-38.0,"fB_ax":-48.92,"fB_ay":-52.79,"fB_pitch":-10.0,"fF_mode":1.0,"fF_cx":78.0,"fF_ax":68.5,"fF_ay":-53.73,"fF_pitch":-10.0,"cape_ang":8.0,"cape_amp":8.0,"cape_ph":0.0,"cape_lag":8.0,"cape_flut":3.0,"wristB":0.0,"bik":0.0,"bik_x":0.0,"bik_y":0.0,"bik_flip":0.0,"wpn_drop":0.0,"wpn_x":0.0,"wpn_y":0.0,"wpn_ang":0.0,"wpn_slide":0.0,"shd_drop":0.0,"shd_x":0.0,"shd_y":0.0,"shd_ang":0.0,"wpn_back":0.0}],[1.12,"smooth",{"rootX":0.0,"rootY":-208.45,"pelvis":0.0,"torso":4.0,"head":-2.0,"hipIn":0.0,"wRoll":1.0,"armB_upper":-6.0,"armB_fore":110.0,"armF_upper":-26.58,"armF_fore":126.11,"wristF":12.47,"shield_dx":-20.0,"shield_dy":33.0,"shield_ang":-36.0,"fB_mode":1.0,"fB_cx":-38.0,"fB_ax":-53.69,"fB_ay":-49.96,"fB_pitch":-10.0,"fF_mode":1.0,"fF_cx":78.0,"fF_ax":61.04,"fF_ay":-49.32,"fF_pitch":-10.0,"cape_ang":8.0,"cape_amp":8.0,"cape_ph":0.0,"cape_lag":8.0,"cape_flut":3.0,"wristB":0.0,"bik":0.0,"bik_x":0.0,"bik_y":0.0,"bik_flip":0.0,"wpn_drop":0.0,"wpn_x":0.0,"wpn_y":0.0,"wpn_ang":0.0,"wpn_slide":0.0,"shd_drop":0.0,"shd_x":0.0,"shd_y":0.0,"shd_ang":0.0,"wpn_back":0.0}]],"freeze":null,"equip":{"weapon":"staff","off":null,"shield":false,"arm_front":true,"face":"face_attack"},"vfx":{"kind":"cast","charge0":0.1,"releaseT":0.5,"releaseRealT":0.5,"ringR0":30.0,"ringR1":108.0,"stars":8,"spokes":4,"flashLife":0.24,"pillarLife":0.38,"pillarH":520.0,"pillarW":46.0,"sparks":26,"sparkLife":[0.2,0.44],"sparkAng":[-150.0,30.0],"sparkSpd":[140.0,620.0],"sparkGrav":700.0,"sparkFlick":0.0,"seed":6421},"cape":{"keyed":true,"freq":2.0,"phase":0.3},"ghost":null,"camX":-30.0},{"key":"HIT","label":"피격","kind":"keys","dur":0.42,"loop":true,"scroll":false,"keys":[[0.0,"lin",{"rootX":0.0,"rootY":-207.45,"pelvis":0.0,"torso":3.0,"head":-2.0,"hipIn":0.0,"wRoll":1.0,"armB_upper":14.0,"armB_fore":34.0,"armF_upper":8.0,"armF_fore":14.0,"wristF":46.0,"shield_dx":-20.0,"shield_dy":33.0,"shield_ang":-36.0,"fB_mode":1.0,"fB_cx":-34.0,"fB_ax":-50.6,"fB_ay":-49.5,"fB_pitch":-10.0,"fF_mode":1.0,"fF_cx":72.0,"fF_ax":60.68,"fF_ay":-52.51,"fF_pitch":-10.0,"cape_ang":8.0,"cape_amp":8.0,"cape_ph":0.0,"cape_lag":8.0,"cape_flut":3.0,"wristB":0.0,"bik":0.0,"bik_x":0.0,"bik_y":0.0,"bik_flip":0.0,"wpn_drop":0.0,"wpn_x":0.0,"wpn_y":0.0,"wpn_ang":0.0,"shd_drop":0.0,"shd_x":0.0,"shd_y":0.0,"shd_ang":0.0}],[0.045,"out3",{"rootX":-12.0,"rootY":-206.2,"pelvis":-4.0,"torso":-14.0,"head":12.0,"hipIn":0.0,"wRoll":1.0,"armB_upper":26.0,"armB_fore":44.0,"armF_upper":24.0,"armF_fore":10.0,"wristF":52.0,"shield_dx":-16.0,"shield_dy":35.0,"shield_ang":-31.0,"fB_mode":1.0,"fB_cx":-34.0,"fB_ax":-49.68,"fB_ay":-49.97,"fB_pitch":-10.0,"fF_mode":1.0,"fF_cx":72.0,"fF_ax":50.11,"fF_ay":-46.81,"fF_pitch":-10.0,"cape_ang":8.0,"cape_amp":8.0,"cape_ph":0.0,"cape_lag":8.0,"cape_flut":3.0,"wristB":0.0,"bik":0.0,"bik_x":0.0,"bik_y":0.0,"bik_flip":0.0,"wpn_drop":0.0,"wpn_x":0.0,"wpn_y":0.0,"wpn_ang":0.0,"shd_drop":0.0,"shd_x":0.0,"shd_y":0.0,"shd_ang":0.0}],[0.1,"out3",{"rootX":-18.0,"rootY":-206.2,"pelvis":-5.0,"torso":-19.0,"head":16.0,"hipIn":0.0,"wRoll":1.0,"armB_upper":30.0,"armB_fore":50.0,"armF_upper":30.0,"armF_fore":8.0,"wristF":58.0,"shield_dx":-14.0,"shield_dy":36.0,"shield_ang":-29.0,"fB_mode":1.0,"fB_cx":-34.0,"fB_ax":-51.78,"fB_ay":-48.88,"fB_pitch":-10.0,"fF_mode":1.0,"fF_cx":72.0,"fF_ax":50.11,"fF_ay":-46.81,"fF_pitch":-10.0,"cape_ang":8.0,"cape_amp":8.0,"cape_ph":0.0,"cape_lag":8.0,"cape_flut":3.0,"wristB":0.0,"bik":0.0,"bik_x":0.0,"bik_y":0.0,"bik_flip":0.0,"wpn_drop":0.0,"wpn_x":0.0,"wpn_y":0.0,"wpn_ang":0.0,"shd_drop":0.0,"shd_x":0.0,"shd_y":0.0,"shd_ang":0.0}],[0.2,"smooth",{"rootX":-4.0,"rootY":-206.2,"pelvis":-1.0,"torso":6.0,"head":-3.0,"hipIn":0.0,"wRoll":1.0,"armB_upper":18.0,"armB_fore":38.0,"armF_upper":12.0,"armF_fore":16.0,"wristF":48.0,"shield_dx":-20.0,"shield_dy":33.0,"shield_ang":-36.0,"fB_mode":1.0,"fB_cx":-34.0,"fB_ax":-49.58,"fB_ay":-50.01,"fB_pitch":-10.0,"fF_mode":1.0,"fF_cx":72.0,"fF_ax":58.59,"fF_ay":-51.01,"fF_pitch":-10.0,"cape_ang":8.0,"cape_amp":8.0,"cape_ph":0.0,"cape_lag":8.0,"cape_flut":3.0,"wristB":0.0,"bik":0.0,"bik_x":0.0,"bik_y":0.0,"bik_flip":0.0,"wpn_drop":0.0,"wpn_x":0.0,"wpn_y":0.0,"wpn_ang":0.0,"shd_drop":0.0,"shd_x":0.0,"shd_y":0.0,"shd_ang":0.0}],[0.3,"smooth",{"rootX":1.0,"rootY":-210.45,"pelvis":0.0,"torso":3.5,"head":-2.5,"hipIn":0.0,"wRoll":1.0,"armB_upper":14.0,"armB_fore":34.0,"armF_upper":8.0,"armF_fore":14.0,"wristF":46.0,"shield_dx":-20.0,"shield_dy":33.0,"shield_ang":-36.0,"fB_mode":1.0,"fB_cx":-34.0,"fB_ax":-55.89,"fB_ay":-46.81,"fB_pitch":-10.0,"fF_mode":1.0,"fF_cx":72.0,"fF_ax":55.42,"fF_ay":-49.51,"fF_pitch":-10.0,"cape_ang":8.0,"cape_amp":8.0,"cape_ph":0.0,"cape_lag":8.0,"cape_flut":3.0,"wristB":0.0,"bik":0.0,"bik_x":0.0,"bik_y":0.0,"bik_flip":0.0,"wpn_drop":0.0,"wpn_x":0.0,"wpn_y":0.0,"wpn_ang":0.0,"shd_drop":0.0,"shd_x":0.0,"shd_y":0.0,"shd_ang":0.0}],[0.42,"smooth",{"rootX":0.0,"rootY":-211.45,"pelvis":0.0,"torso":3.0,"head":-2.0,"hipIn":0.0,"wRoll":1.0,"armB_upper":14.0,"armB_fore":34.0,"armF_upper":8.0,"armF_fore":14.0,"wristF":46.0,"shield_dx":-20.0,"shield_dy":33.0,"shield_ang":-36.0,"fB_mode":1.0,"fB_cx":-34.0,"fB_ax":-55.89,"fB_ay":-46.81,"fB_pitch":-10.0,"fF_mode":1.0,"fF_cx":72.0,"fF_ax":50.11,"fF_ay":-46.81,"fF_pitch":-10.0,"cape_ang":8.0,"cape_amp":8.0,"cape_ph":0.0,"cape_lag":8.0,"cape_flut":3.0,"wristB":0.0,"bik":0.0,"bik_x":0.0,"bik_y":0.0,"bik_flip":0.0,"wpn_drop":0.0,"wpn_x":0.0,"wpn_y":0.0,"wpn_ang":0.0,"shd_drop":0.0,"shd_x":0.0,"shd_y":0.0,"shd_ang":0.0}]],"freeze":null,"equip":{"weapon":"sword","off":null,"shield":true,"arm_front":false,"face":"face_hit"},"vfx":{"kind":"hit","screenT":0.025,"screenLife":0.14,"screenA":0.55,"flashT":0.04,"flashLife":0.18,"impact":[42.0,-330.0],"sparks":16,"sparkAng":[-175.0,5.0],"sparkSpd":[150.0,620.0],"sparkLife":[0.12,0.26],"sparkGrav":600.0,"sparkFlick":0.0,"seed":1357,"shakeT":0.025,"shakeAmp":8.0,"shakeDecay":0.06,"shakeFreq":24.0},"cape":{"freq":1.8,"amp":10.0,"ampAdd":5.0,"flut":5.0,"base":10.0,"angAdd":7.0,"lag":10.0,"lagAdd":12.0,"phase":0.3,"win":[0.02,0.2]},"ghost":null,"camX":0.0},{"key":"DIE","label":"사망","kind":"keys","dur":1.5,"loop":false,"scroll":false,"keys":[[0.0,"lin",{"rootX":0.0,"rootY":-208.45,"pelvis":0.0,"torso":3.0,"head":-2.0,"hipIn":0.0,"wRoll":1.0,"armB_upper":14.0,"armB_fore":34.0,"armF_upper":8.0,"armF_fore":14.0,"wristF":46.0,"shield_dx":-20.0,"shield_dy":33.0,"shield_ang":-36.0,"fB_mode":1.0,"fB_cx":-34.0,"fB_ax":-52.34,"fB_ay":-48.58,"fB_pitch":-10.0,"fF_mode":1.0,"fF_cx":72.0,"fF_ax":58.63,"fF_ay":-51.04,"fF_pitch":-10.0,"cape_ang":9.0,"cape_amp":9.0,"cape_ph":0.0,"cape_lag":8.0,"cape_flut":3.5,"wristB":0.0,"bik":0.0,"bik_x":0.0,"bik_y":0.0,"bik_flip":0.0,"wpn_drop":0.0,"wpn_x":0.0,"wpn_y":0.0,"wpn_ang":0.0,"shd_drop":0.0,"shd_x":0.0,"shd_y":0.0,"shd_ang":0.0}],[0.07,"out3",{"rootX":-8.0,"rootY":-206.2,"pelvis":-3.0,"torso":-14.0,"head":13.0,"hipIn":0.0,"wRoll":1.0,"armB_upper":28.0,"armB_fore":46.0,"armF_upper":26.0,"armF_fore":8.0,"wristF":52.0,"shield_dx":-16.0,"shield_dy":35.0,"shield_ang":-31.0,"fB_mode":1.0,"fB_cx":-34.0,"fB_ax":-48.82,"fB_ay":-50.37,"fB_pitch":-10.0,"fF_mode":1.0,"fF_cx":72.0,"fF_ax":53.86,"fF_ay":-48.69,"fF_pitch":-10.0,"cape_ang":10.0,"cape_amp":12.0,"cape_ph":0.0,"cape_lag":12.0,"cape_flut":5.0,"wristB":0.0,"bik":0.0,"bik_x":0.0,"bik_y":0.0,"bik_flip":0.0,"wpn_drop":0.0,"wpn_x":0.0,"wpn_y":0.0,"wpn_ang":0.0,"shd_drop":0.0,"shd_x":0.0,"shd_y":0.0,"shd_ang":0.0}],[0.2,"in",{"rootX":-20.0,"rootY":-176.0,"pelvis":-5.0,"torso":-22.0,"head":16.0,"hipIn":0.0,"wRoll":1.0,"armB_upper":34.0,"armB_fore":44.0,"armF_upper":34.0,"armF_fore":14.0,"wristF":64.0,"shield_dx":-14.0,"shield_dy":38.0,"shield_ang":-32.0,"fB_mode":1.0,"fB_cx":-34.0,"fB_ax":-39.1,"fB_ay":-56.6,"fB_pitch":-10.0,"fF_mode":1.0,"fF_cx":72.0,"fF_ax":68.76,"fF_ay":-57.84,"fF_pitch":-10.0,"cape_ang":20.0,"cape_amp":12.0,"cape_ph":0.0,"cape_lag":12.0,"cape_flut":4.5,"wristB":0.0,"bik":0.0,"bik_x":0.0,"bik_y":0.0,"bik_flip":0.0,"wpn_drop":0.0,"wpn_x":0.0,"wpn_y":0.0,"wpn_ang":0.0,"shd_drop":0.0,"shd_x":0.0,"shd_y":0.0,"shd_ang":0.0}],[0.32,"in",{"rootX":-28.0,"rootY":-152.0,"pelvis":-6.0,"torso":-28.0,"head":12.0,"hipIn":0.0,"wRoll":1.0,"armB_upper":40.0,"armB_fore":36.0,"armF_upper":30.0,"armF_fore":26.0,"wristF":86.0,"shield_dx":-10.0,"shield_dy":42.0,"shield_ang":-34.0,"fB_mode":1.0,"fB_cx":-34.0,"fB_ax":-40.98,"fB_ay":-55.27,"fB_pitch":-10.0,"fF_mode":1.0,"fF_cx":72.0,"fF_ax":68.98,"fF_ay":-57.99,"fF_pitch":-10.0,"cape_ang":104.0,"cape_amp":11.0,"cape_ph":0.0,"cape_lag":11.0,"cape_flut":4.0,"wristB":0.0,"bik":0.0,"bik_x":0.0,"bik_y":0.0,"bik_flip":0.0,"wpn_drop":0.0,"wpn_x":0.0,"wpn_y":0.0,"wpn_ang":0.0,"shd_drop":0.0,"shd_x":0.0,"shd_y":0.0,"shd_ang":0.0}],[0.44,"in",{"rootX":-42.0,"rootY":-148.0,"pelvis":-40.0,"torso":-24.0,"head":8.0,"hipIn":0.0,"wRoll":1.0,"armB_upper":48.0,"armB_fore":30.0,"armF_upper":-6.0,"armF_fore":24.0,"wristF":56.0,"shield_dx":-6.0,"shield_dy":44.0,"shield_ang":-30.0,"fB_mode":0.0,"fB_cx":-34.0,"fB_ax":56.0,"fB_ay":-42.0,"fB_pitch":-10.0,"fF_mode":0.0,"fF_cx":72.0,"fF_ax":88.0,"fF_ay":-52.0,"fF_pitch":-10.0,"cape_ang":132.0,"cape_amp":9.0,"cape_ph":0.0,"cape_lag":9.0,"cape_flut":3.2,"wristB":0.0,"bik":0.0,"bik_x":0.0,"bik_y":0.0,"bik_flip":0.0,"wpn_drop":0.22,"wpn_x":150.0,"wpn_y":-49.41,"wpn_ang":98.0,"shd_drop":0.16,"shd_x":-430.0,"shd_y":-89.85,"shd_ang":70.0}],[0.54,"in",{"rootX":-56.0,"rootY":-138.0,"pelvis":-70.0,"torso":-14.0,"head":2.0,"hipIn":0.0,"wRoll":1.0,"armB_upper":26.0,"armB_fore":24.0,"armF_upper":-52.0,"armF_fore":28.0,"wristF":20.0,"shield_dx":-2.0,"shield_dy":46.0,"shield_ang":-26.0,"fB_mode":0.0,"fB_cx":-34.0,"fB_ax":86.0,"fB_ay":-50.0,"fB_pitch":-10.0,"fF_mode":0.0,"fF_cx":72.0,"fF_ax":104.0,"fF_ay":-70.0,"fF_pitch":-10.0,"cape_ang":164.0,"cape_amp":7.0,"cape_ph":0.0,"cape_lag":7.0,"cape_flut":2.6,"wristB":0.0,"bik":0.0,"bik_x":0.0,"bik_y":0.0,"bik_flip":0.0,"wpn_drop":0.78,"wpn_x":150.0,"wpn_y":-49.41,"wpn_ang":98.0,"shd_drop":0.74,"shd_x":-430.0,"shd_y":-89.85,"shd_ang":70.0}],[0.62,"in",{"rootX":-66.0,"rootY":-118.45,"pelvis":-86.0,"torso":2.0,"head":-6.0,"hipIn":0.0,"wRoll":1.0,"armB_upper":10.0,"armB_fore":20.0,"armF_upper":-75.0,"armF_fore":30.0,"wristF":0.0,"shield_dx":-20.0,"shield_dy":33.0,"shield_ang":-36.0,"fB_mode":0.0,"fB_cx":-34.0,"fB_ax":100.0,"fB_ay":-50.0,"fB_pitch":-10.0,"fF_mode":0.0,"fF_cx":72.0,"fF_ax":118.0,"fF_ay":-74.0,"fF_pitch":-10.0,"cape_ang":170.0,"cape_amp":5.0,"cape_ph":0.0,"cape_lag":6.0,"cape_flut":2.0,"wristB":0.0,"bik":0.0,"bik_x":0.0,"bik_y":0.0,"bik_flip":0.0,"wpn_drop":1.0,"wpn_x":150.0,"wpn_y":-49.41,"wpn_ang":98.0,"shd_drop":1.0,"shd_x":-430.0,"shd_y":-89.85,"shd_ang":70.0}],[0.7,"out3",{"rootX":-68.0,"rootY":-131.45,"pelvis":-84.0,"torso":3.0,"head":-4.0,"hipIn":0.0,"wRoll":1.0,"armB_upper":12.0,"armB_fore":22.0,"armF_upper":-78.0,"armF_fore":28.0,"wristF":0.0,"shield_dx":-20.0,"shield_dy":33.0,"shield_ang":-36.0,"fB_mode":0.0,"fB_cx":-34.0,"fB_ax":98.0,"fB_ay":-66.0,"fB_pitch":-10.0,"fF_mode":0.0,"fF_cx":72.0,"fF_ax":116.0,"fF_ay":-90.0,"fF_pitch":-10.0,"cape_ang":170.0,"cape_amp":5.0,"cape_ph":0.0,"cape_lag":6.0,"cape_flut":2.0,"wristB":0.0,"bik":0.0,"bik_x":0.0,"bik_y":0.0,"bik_flip":0.0,"wpn_drop":1.0,"wpn_x":150.0,"wpn_y":-49.41,"wpn_ang":98.0,"shd_drop":1.0,"shd_x":-430.0,"shd_y":-89.85,"shd_ang":70.0}],[0.78,"smooth",{"rootX":-66.0,"rootY":-118.45,"pelvis":-86.0,"torso":2.0,"head":-6.0,"hipIn":0.0,"wRoll":1.0,"armB_upper":10.0,"armB_fore":20.0,"armF_upper":-75.0,"armF_fore":30.0,"wristF":0.0,"shield_dx":-20.0,"shield_dy":33.0,"shield_ang":-36.0,"fB_mode":0.0,"fB_cx":-34.0,"fB_ax":100.0,"fB_ay":-50.0,"fB_pitch":-10.0,"fF_mode":0.0,"fF_cx":72.0,"fF_ax":118.0,"fF_ay":-74.0,"fF_pitch":-10.0,"cape_ang":170.0,"cape_amp":5.0,"cape_ph":0.0,"cape_lag":6.0,"cape_flut":2.0,"wristB":0.0,"bik":0.0,"bik_x":0.0,"bik_y":0.0,"bik_flip":0.0,"wpn_drop":1.0,"wpn_x":150.0,"wpn_y":-49.41,"wpn_ang":98.0,"shd_drop":1.0,"shd_x":-430.0,"shd_y":-89.85,"shd_ang":70.0}],[1.5,"smooth",{"rootX":-66.0,"rootY":-118.45,"pelvis":-86.0,"torso":2.0,"head":-6.0,"hipIn":0.0,"wRoll":1.0,"armB_upper":10.0,"armB_fore":20.0,"armF_upper":-75.0,"armF_fore":30.0,"wristF":0.0,"shield_dx":-20.0,"shield_dy":33.0,"shield_ang":-36.0,"fB_mode":0.0,"fB_cx":-34.0,"fB_ax":100.0,"fB_ay":-50.0,"fB_pitch":-10.0,"fF_mode":0.0,"fF_cx":72.0,"fF_ax":118.0,"fF_ay":-74.0,"fF_pitch":-10.0,"cape_ang":170.0,"cape_amp":5.0,"cape_ph":0.0,"cape_lag":6.0,"cape_flut":2.0,"wristB":0.0,"bik":0.0,"bik_x":0.0,"bik_y":0.0,"bik_flip":0.0,"wpn_drop":1.0,"wpn_x":150.0,"wpn_y":-49.41,"wpn_ang":98.0,"shd_drop":1.0,"shd_x":-430.0,"shd_y":-89.85,"shd_ang":70.0}]],"freeze":null,"equip":{"weapon":"sword","off":null,"shield":true,"arm_front":false,"face":"face_hit"},"vfx":{"kind":"die","dustT":0.62,"dustLife":0.55,"puffs":14,"seed":5151,"cx":-60.0,"cxSpread":280.0,"drift":60.0,"rise":26.0,"r0":10.0,"r1":14.0,"grow":55.0,"shakeT":0.62,"shakeAmp":5.0,"shakeDecay":0.09,"shakeFreq":20.0},"cape":{"keyed":true,"freq":1.5,"phase":0.3},"ghost":null,"camX":40.0}],"const":{"torsoAttach":[0.0,31.4],"helmFaceOff":[-4.0,-57.0],"capeAttach":[-30.0,-116.0],"capeDx":-46.0,"pFlat":-10.0,"pHeel":[-2.0,46.0],"pBall":[26.0,51.0],"flatSup":[21.8871996166,46.8093131633],"ankleMax":26.0,"ikMargin":0.15,"capeTopSlim":[-9.98,-183.2]}};
+  const RIG = DATA.rig, BASE = DATA.base, ANIMS = DATA.anims, C = DATA.const;
+  const TAU = Math.PI * 2;
+  const rad = d => d * Math.PI / 180;
+  const r2 = v => Math.round(v * 100) / 100;
+  const hyp = Math.hypot, cos = Math.cos, sin = Math.sin, atan2 = Math.atan2;
+  const acos = Math.acos, abs = Math.abs, max = Math.max, min = Math.min, sqrt = Math.sqrt;
+
+  function rot(v, deg) {
+    const t = rad(deg), c = cos(t), s = sin(t);
+    return [v[0] * c - v[1] * s, v[0] * s + v[1] * c];
+  }
+  const add = (p, v) => [p[0] + v[0], p[1] + v[1]];
+  const lerp = (a, b, u) => a + (b - a) * u;
+  function local(n, a) { const p = RIG[n], q = p[a]; return [q[0] - p.origin[0], q[1] - p.origin[1]]; }
+  function deg(v) { return v * 180 / Math.PI; }
+
+  // ------------------------------------------------------------ rig constants
+  const SHOULDER_B = local('torso', 'shoulderB'), SHOULDER_F = local('torso', 'shoulderF'), NECK = local('torso', 'neck');
+  const HEAD_ATTACH = [r2(NECK[0]), r2(NECK[1] + 5.5)];
+  const TORSO_ATTACH = C.torsoAttach;
+  const HIP_B = local('pelvis', 'hipB'), HIP_F = local('pelvis', 'hipF');
+  const LU = local('upper_arm', 'elbow')[1], LF = local('forearm', 'grip')[1];
+  const L1 = local('thigh', 'knee')[1], ANKLE = local('shin', 'ankle'), L2 = ANKLE[1];
+  const BOOT_SOLE_PTS = RIG.boot.solePts;
+  const SWORD_TIP = {};
+  for (const k in RIG) if (RIG[k].tip) SWORD_TIP[k] = local(k, 'tip');
+  const HELM_OPEN = local('helm', 'open'), HELM_FACE_OFF = C.helmFaceOff;
+  const ANKLE_MAX = C.ankleMax, IK_MARGIN = C.ikMargin;
+  const CAPE_ORIGIN = RIG.cape.origin, CAPE_W = RIG.cape.w, CAPE_H = RIG.cape.h;
+  const CAPE_ATTACH_REST = C.capeAttach, CAPE_DX = C.capeDx, CAPE_COLS = 4, CAPE_ROWS = 6;
+  const CAPE_TOP_SLIM_ATTACH = C.capeTopSlim;   // v6.2 slim cape collar ring anchor (torso-local)
+
+  function ik2(hip, ax, ay) {
+    const dx = ax - hip[0], dy = ay - hip[1];
+    let d = hyp(dx, dy);
+    const dmin = abs(L1 - L2) + 1.0, dmax = L1 + L2 - IK_MARGIN;
+    const dc = min(max(d, dmin), dmax);
+    let base = atan2(dy, dx);
+    if (d < 1e-6) { d = 1e-6; base = Math.PI / 2; }
+    let ca = (L1 * L1 + dc * dc - L2 * L2) / (2 * L1 * dc);
+    ca = min(1, max(-1, ca));
+    const A = acos(ca);
+    const ka = base - A;
+    const kx = hip[0] + L1 * cos(ka), ky = hip[1] + L1 * sin(ka);
+    const ex = hip[0] + dc * cos(base), ey = hip[1] + dc * sin(base);
+    const thigh = deg(atan2(-(kx - hip[0]), ky - hip[1]));
+    const shin = deg(atan2(-(ex - kx), ey - ky));
+    return [thigh, shin, [kx, ky], [ex, ey]];
+  }
+
+  function armIk(sh, tgt, flip) {
+    // 2-bone off-hand IK onto a point (two-handed grip): [upper_canvas, fore_canvas]
+    const dx = tgt[0] - sh[0], dy = tgt[1] - sh[1];
+    const d = hyp(dx, dy);
+    const dmin = abs(LU - LF) + 1.0, dmax = LU + LF - 0.5;
+    const dc = min(max(d, dmin), dmax);
+    const base = atan2(dy, dx);
+    let ca = (LU * LU + dc * dc - LF * LF) / (2 * LU * dc);
+    ca = min(1, max(-1, ca));
+    const A = acos(ca);
+    const ka = flip ? base + A : base - A;
+    const ex = sh[0] + LU * cos(ka), ey = sh[1] + LU * sin(ka);
+    const gx2 = sh[0] + dc * cos(base), gy2 = sh[1] + dc * sin(base);
+    const aU = deg(atan2(-(ex - sh[0]), ey - sh[1]));
+    const aF = deg(atan2(-(gx2 - ex), gy2 - ey));
+    return [aU, aF];
+  }
+
+  function bootLowest(pitch) {
+    const t = rad(pitch), c = cos(t), s = sin(t);
+    let ymax = -1e9;
+    const ys = [];
+    for (let i = 0; i < BOOT_SOLE_PTS.length; i++) {
+      const p = BOOT_SOLE_PTS[i];
+      const y = p[0] * s + p[1] * c;
+      ys.push(y);
+      if (y > ymax) ymax = y;
+    }
+    let xi = 0, yi = 0, n = 0;
+    for (let i = 0; i < BOOT_SOLE_PTS.length; i++) {
+      if (ys[i] >= ymax - 1.5) {
+        const p = BOOT_SOLE_PTS[i];
+        xi += p[0] * c - p[1] * s;
+        yi += ys[i];
+        n++;
+      }
+    }
+    return [xi / n, yi / n];
+  }
+
+  function stance(hip, cx, pitch) {
+    const lo = bootLowest(pitch);
+    const res = ik2(hip, cx - lo[0], -lo[1]);
+    return [res[0], res[1], res[2], res[3], pitch];
+  }
+
+  // ---- v2.3 WALK rolling support (mirror of rig.py boot_support / stance_w / stance_roll)
+  const P_HEEL = C.pHeel, P_BALL = C.pBall, FLAT_SUP = C.flatSup;
+  function hipOff(hl, hi) { return hi ? [hl[0] - (hl[0] > 0 ? hi : -hi), hl[1]] : hl; }
+  function bootSupport(pitch) {
+    const piv = pitch >= C.pFlat ? P_BALL : P_HEEL;
+    const a = rot(piv, pitch), b = rot(piv, C.pFlat);
+    const t = rad(pitch), sn = sin(t), cs = cos(t);
+    let ymax = -1e9;
+    for (let i = 0; i < BOOT_SOLE_PTS.length; i++) {
+      const p = BOOT_SOLE_PTS[i];
+      const y = p[0] * sn + p[1] * cs;
+      if (y > ymax) ymax = y;
+    }
+    return [FLAT_SUP[0] + a[0] - b[0], ymax];
+  }
+  function stanceW(hip, cx, pitch) {
+    const lo = bootSupport(pitch);
+    const res = ik2(hip, cx - lo[0], -lo[1]);
+    return [res[0], res[1], res[2], res[3], pitch];
+  }
+  function stanceRoll(hip, cx, pDes, pInit) {
+    let pitch = (pInit === undefined || pInit === null) ? pDes : pInit;
+    for (let i = 0; i < 40; i++) {
+      const lo = bootSupport(pitch);
+      const res = ik2(hip, cx - lo[0], -lo[1]);
+      const pNew = min(max(pDes, res[1] - ANKLE_MAX), res[1] + ANKLE_MAX);
+      const step = pNew - pitch;
+      pitch += 0.6 * step;
+      if (abs(step) < 0.0008) break;
+    }
+    const lo = bootSupport(pitch);
+    const res = ik2(hip, cx - lo[0], -lo[1]);
+    return [res[0], res[1], res[2], res[3], pitch];
+  }
+
+  function fk(pose) {
+    const g = (k, d) => (pose[k] !== undefined ? pose[k] : (d !== undefined ? d : 0));
+    const angP = g('pelvis');
+    const angT = angP + g('torso');
+    const angH = angT + g('head');
+    const pel = [g('rootX'), g('rootY')];
+    const pTor = add(pel, rot(TORSO_ATTACH, angP));
+    const pHead = add(pTor, rot(HEAD_ATTACH, angT));
+    const shB = add(pTor, rot(SHOULDER_B, angT));
+    const shF = add(pTor, rot(SHOULDER_F, angT));
+
+    const aUF = angT - g('armF_upper');
+    const aFF = angT - (g('armF_upper') + g('armF_fore'));
+    const elbF = add(shF, rot([0, LU], aUF));
+    const gripF = add(elbF, rot([0, LF], aFF));
+    let aSword = aFF - g('wristF') + 180;   // weapon asset blade/tip points up (-y)
+    let pSword = gripF;
+    const slideW = g('wpn_slide');
+    if (slideW !== 0) pSword = add(gripF, rot([0, slideW], aSword));
+    const drop = g('wpn_drop');
+    if (drop > 0) {
+      pSword = [gripF[0] + (g('wpn_x') - gripF[0]) * drop, gripF[1] + (g('wpn_y') - gripF[1]) * drop];
+      aSword = aSword + (g('wpn_ang') - aSword) * drop;
+    }
+
+    let aUB = angT - g('armB_upper');
+    let aFB = angT - (g('armB_upper') + g('armB_fore'));
+    const bik = g('bik');
+    if (bik > 0.0001) {
+      // off-hand reaches a point on the main weapon handle (two-handed grip)
+      const tgt = add(pSword, rot([g('bik_x'), g('bik_y')], aSword));
+      const ik = armIk(shB, tgt, g('bik_flip') > 0.5);
+      aUB = aUB + (ik[0] - aUB) * bik;
+      aFB = aFB + (ik[1] - aFB) * bik;
+    }
+    const elbB = add(shB, rot([0, LU], aUB));
+    const gripB = add(elbB, rot([0, LF], aFB));
+    const aOff = aFB - g('wristB') + 180;  // off-hand weapon (same up = tip convention)
+
+    let pShield = add(elbB, rot([g('shield_dx'), g('shield_dy')], aFB));
+    let angShield = aFB - g('shield_ang');
+    const sd = g('shd_drop');
+    if (sd > 0) {
+      pShield = [pShield[0] + (g('shd_x') - pShield[0]) * sd, pShield[1] + (g('shd_y') - pShield[1]) * sd];
+      angShield = angShield + (g('shd_ang') - angShield) * sd;
+    }
+
+    const legs = {};
+    const sides = [['B', HIP_B], ['F', HIP_F]];
+    const roll = g('wRoll'), hin = g('hipIn');
+    for (const [side, hipLocal0] of sides) {
+      const hipLocal = hipOff(hipLocal0, hin);
+      const hip = add(pel, rot(hipLocal, angP));
+      const mode = g('f' + side + '_mode', 1);
+      const cx = g('f' + side + '_cx');
+      const pitchIn = g('f' + side + '_pitch', C.pFlat);
+      const footFlat = g('footFlat', 1.0) > 0.5;   // v6.4: keyed combat stances keep the sole flat (WALK sets 0)
+      const pl = mode > 0.0001 ? ((roll > 0.5 && !footFlat) ? stanceRoll(hip, cx, pitchIn) : stanceW(hip, cx, pitchIn)) : null;
+      const fr = mode < 0.9999 ? ik2(hip, g('f' + side + '_ax'), g('f' + side + '_ay')) : null;
+      let thT, thS, knee, ankle, pitch;
+      const clampA = (p, sh) => min(max(p, sh - ANKLE_MAX), sh + ANKLE_MAX);
+      if (!pl) {
+        // free (swing) foot: the boot follows the shin within the natural ankle range
+        thT = fr[0]; thS = fr[1]; knee = fr[2]; ankle = fr[3];
+        pitch = clampA(pitchIn, thS);
+      } else if (!fr) {
+        // planted foot: WALK carries the rolled pitch; SLASH/IDLE keep the v2.2 clamp
+        thT = pl[0]; thS = pl[1]; knee = pl[2]; ankle = pl[3];
+        pitch = roll > 0.5 ? pl[4] : clampA(pitchIn, thS);
+      } else {
+        thT = lerp(fr[0], pl[0], mode);
+        thS = lerp(fr[1], pl[1], mode);
+        knee = [lerp(fr[2][0], pl[2][0], mode), lerp(fr[2][1], pl[2][1], mode)];
+        ankle = [lerp(fr[3][0], pl[3][0], mode), lerp(fr[3][1], pl[3][1], mode)];
+        pitch = clampA(pl[4], thS);
+      }
+      legs[side] = { hip: hip, thigh: thT, shin: thS, knee: knee, ankle: ankle, boot: pitch };
+    }
+    return {
+      pelvis: { p: pel, ang: angP },
+      torso: { p: pTor, ang: angT },
+      head: { p: pHead, ang: angH },
+      upper_arm_B: { p: shB, ang: aUB }, forearm_B: { p: elbB, ang: aFB },
+      upper_arm_F: { p: shF, ang: aUF }, forearm_F: { p: elbF, ang: aFF },
+      sword: { p: pSword, ang: aSword },
+      swordB: { p: gripB, ang: aOff },
+      shield: { p: pShield, ang: angShield },
+      helm: { p: add(pHead, rot([HELM_FACE_OFF[0] - HELM_OPEN[0], HELM_FACE_OFF[1] - HELM_OPEN[1]], angH)), ang: angH },
+      legB: legs.B, legF: legs.F,
+      elbB: elbB, elbF: elbF, gripB: gripB, gripF: gripF, shB: shB, shF: shF,
+      p_head: pHead, p_tor: pTor, p_pel: pel,
+      cape_ang: angT + g('cape_ang'),
+    };
+  }
+
+  function contactPoints(F) {
+    const out = {};
+    for (const s of ['B', 'F']) {
+      const leg = F['leg' + s];
+      const lo = bootLowest(leg.boot);
+      out[s] = add(leg.ankle, lo);
+    }
+    return out;
+  }
+
+  // ---------------------------------------------------------------- motions
+  function easeFn(name, u) {
+    switch (name) {
+      case 'lin': return u;
+      case 'smooth': return u * u * (3 - 2 * u);
+      case 'in': return u * u;
+      case 'in3': return u * u * u;
+      case 'in4': return u * u * u * u;
+      case 'out': return 1 - (1 - u) * (1 - u);
+      case 'out3': return 1 - Math.pow(1 - u, 3);
+      case 'out4': return 1 - Math.pow(1 - u, 4);
+      case 'snap': return 1 - Math.pow(1 - u, 5);
+      case 'back': { const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(u - 1, 3) + c1 * Math.pow(u - 1, 2); }
+      default: return u;
+    }
+  }
+
+  function walkStance(hipEff, cx, pDes, rootX, angP, a) {
+    // mirror of motions.walk_stance: full-extension height bound + rolled boot pitch
+    const dmax = L1 + L2 - a.ikM;
+    const hr = rot(hipEff, angP);
+    const hx = rootX + hr[0];
+    let pitch = pDes;
+    for (let i = 0; i < 40; i++) {
+      const lo = bootSupport(pitch);
+      const dx = (cx - lo[0]) - hx;
+      const V = sqrt(max(1e-4, dmax * dmax - dx * dx)) - a.soft;
+      const ikr = ik2([0, 0], dx, V);
+      const pNew = min(max(pDes, ikr[1] - ANKLE_MAX), ikr[1] + ANKLE_MAX);
+      const step = pNew - pitch;
+      pitch += 0.6 * step;
+      if (abs(step) < 0.004) break;
+    }
+    const fx = bootSupport(a.p_flat);
+    const dxf = (cx - fx[0]) - hx;
+    const Vf = sqrt(max(1e-4, dmax * dmax - dxf * dxf)) - a.soft;
+    return [-(fx[1] + Vf + hr[1]), pitch];
+  }
+
+  function walkRootStance(phi, a) {
+    const rootX = a.swayX * sin(TAU * (phi - a.swayPh));
+    const angP = a.pelvA * sin(TAU * (phi - a.pelvPh));
+    const hin = a.hipIn || 0;
+    const defs = [['F', HIP_F, 0.0, a.baseF], ['B', HIP_B, 0.5, a.baseB]];
+    for (const [side, hipLocal, ph0, base] of defs) {
+      const ph = ((phi - ph0) % 1 + 1) % 1;
+      if (ph < a.duty) {
+        const s = ph / a.duty;
+        const cx = base + a.S * 0.5 - a.S * s;
+        const ws = walkStance(hipOff(hipLocal, hin), cx, walkPitch(ph, a), rootX, angP, a);
+        return [rootX, angP, ws[0]];
+      }
+    }
+    return [rootX, angP, -200];
+  }
+
+  function walkLeg(hipLocal, ph0, base, phi, a, rootX, angP) {
+    const duty = a.duty, S = a.S, hin = a.hipIn || 0;
+    const ph = ((phi - ph0) % 1 + 1) % 1;
+    const pDes = walkPitch(ph, a);
+    if (ph < duty) {
+      const cx = base + S * 0.5 - S * (ph / duty);
+      const ws = walkStance(hipOff(hipLocal, hin), cx, pDes, rootX, angP, a);
+      return { mode: 1, cx: cx, ax: 0, ay: 0, pitch: ws[1], rootY: ws[0] };
+    }
+    const u = (ph - duty) / (1 - duty);
+    const phi0 = (ph0 + duty) % 1, phi1 = ph0 % 1;
+    const hip0 = walkHip(hipLocal, phi0, a), hip1 = walkHip(hipLocal, phi1, a);
+    const cx0 = base - S * 0.5, cx1 = base + S * 0.5;
+    const p0 = stanceRoll(hip0, cx0, walkPitch(duty - 1e-4, a))[3];
+    const p1 = stanceW(hip1, cx1, walkPitch(0, a))[3];
+    const us = min(1, u / a.swingSnap);
+    const e = us * us * (3 - 2 * us);
+    const ex = p0[0] + (p1[0] - p0[0]) * (e * 0.90 + u * 0.10);
+    const lift = a.lift * sin(Math.PI * Math.pow(u, 1.25));
+    const ey = p0[1] + (p1[1] - p0[1]) * e - lift;
+    return { mode: 0, cx: cx0, ax: ex, ay: ey, pitch: pDes, rootY: null };
+  }
+
+  function walkRoot(phi, a) {
+    // rootY = lowest pelvis that still lets BOTH legs reach: the planted leg rides at full
+    // extension and a swinging leg reaching for its landing spot pulls the pelvis down before
+    // touch-down (continuous bounce across every hand-off)
+    const rootX = a.swayX * sin(TAU * (phi - a.swayPh));
+    const angP = a.pelvA * sin(TAU * (phi - a.pelvPh));
+    const hin = a.hipIn || 0;
+    const dmax = L1 + L2 - a.ikM;
+    let best = -1e9;
+    const defs = [['F', HIP_F, 0.0, a.baseF], ['B', HIP_B, 0.5, a.baseB]];
+    for (const [side, hipLocal, ph0, base] of defs) {
+      const leg = walkLeg(hipLocal, ph0, base, phi, a, rootX, angP);
+      let h;
+      if (leg.mode > 0.5) {
+        h = leg.rootY;
+      } else {
+        const hr = rot(hipOff(hipLocal, hin), angP);
+        const dx = leg.ax - (rootX + hr[0]);
+        h = leg.ay - hr[1] - sqrt(max(0, dmax * dmax - dx * dx)) + a.soft;
+      }
+      if (h > best) best = h;
+    }
+    return [rootX, angP, best];
+  }
+
+  function walkHip(hipLocal, phi, a) {
+    const rr = walkRootStance(phi, a);
+    const r = rot(hipOff(hipLocal, a.hipIn || 0), rr[1]);
+    return [rr[0] + r[0], rr[2] + r[1]];
+  }
+
+  function walkPitch(ph, a) {
+    const duty = a.duty, pf = a.p_flat, phh = a.p_heel, pt = a.p_toe, ps = a.p_swing;
+    if (ph < duty) {
+      const s = ph / duty;
+      if (s < 0.16) { const u = s / 0.16; return phh + (pf - phh) * (u * u * (3 - 2 * u)); }
+      if (s < 0.56) return pf;
+      const u = (s - 0.56) / 0.44;
+      return pf + (pt - pf) * Math.pow(u, 1.6);
+    }
+    const u = (ph - duty) / (1 - duty);
+    if (u < 0.30) { const e = u / 0.30; return pt + (ps - pt) * (e * e * (3 - 2 * e)); }
+    if (u < 0.86) { const e = (u - 0.30) / 0.56; return ps + (phh - ps) * (e * e * (3 - 2 * e)); }
+    return phh;
+  }
+
+  function evalWalk(t, a) {
+    const T = a.T, phi = ((t / T) % 1 + 1) % 1;
+    const wr = walkRoot(phi, a);
+    const rootX = wr[0], angP = wr[1], rootY = wr[2];
+    const hin = a.hipIn || 0;
+    const angT = a.lean + a.leanA * cos(2 * TAU * (phi - a.leanPh));
+    const angH = a.head + a.headA * cos(2 * TAU * (phi - a.headPh));
+    const pose = Object.assign({}, BASE);
+    Object.assign(pose, {
+      rootX: rootX, rootY: rootY, pelvis: angP, torso: angT - angP, head: angH,
+      hipIn: hin, wRoll: 1, footFlat: 0,   // v6.4: WALK keeps the rolling stance (keys/idle stay flat)
+      armF_upper: a.armF_u + a.armF_uA * cos(TAU * (phi - (a.armF_uPh !== undefined ? a.armF_uPh : 0.52))),
+      armF_fore: a.armF_f + a.armF_fA * cos(TAU * (phi - (a.armF_fPh !== undefined ? a.armF_fPh : 0.57))),
+      wristF: a.wristF + a.wristFA * cos(TAU * (phi - (a.wristPh !== undefined ? a.wristPh : 0.62))),
+    });
+    if (a.arm === '2h') {
+      // both hands on the handle: off-hand arm solved by IK in fk() (bik = 1)
+      pose.bik = 1;
+      pose.bik_x = a.bik_x !== undefined ? a.bik_x : 0;
+      pose.bik_y = a.bik_y !== undefined ? a.bik_y : -24;
+      pose.bik_flip = a.bik_flip !== undefined ? a.bik_flip : 1;
+    } else {
+      Object.assign(pose, {
+        // shield arm eases forward as the B leg goes back (phi=0)
+        armB_upper: a.armB_u + a.armB_uA * cos(TAU * (phi - 0.02)),
+        armB_fore: a.armB_f - a.armB_fA * cos(TAU * (phi - 0.08)),
+        shield_dx: a.shield_dx + a.shield_dxA * cos(TAU * (phi - 0.02)),
+        shield_dy: a.shield_dy + a.shield_dyA * cos(2 * TAU * (phi - 0.27)),
+        shield_ang: a.shield_ang - a.shield_angA * cos(TAU * (phi - 0.06)),
+      });
+    }
+    const phc = TAU * a.cape_freq * t;
+    pose.cape_ang = a.cape_ang + a.cape_angA * sin(phc + 0.6);
+    pose.cape_amp = a.cape_amp + a.cape_ampA * sin(phc * 0.5 + 1.2);
+    pose.cape_ph = phc;
+    pose.cape_lag = a.cape_lag + 4.0 * sin(TAU * (phi - 0.1));
+    pose.cape_flut = a.cape_flut;
+
+    const legsDef = [['F', HIP_F, 0.0, a.baseF], ['B', HIP_B, 0.5, a.baseB]];
+    for (const [side, hipLocal, ph0, base] of legsDef) {
+      const leg = walkLeg(hipLocal, ph0, base, phi, a, rootX, angP);
+      pose['f' + side + '_mode'] = leg.mode;
+      pose['f' + side + '_cx'] = leg.cx;
+      pose['f' + side + '_pitch'] = leg.pitch;
+      if (leg.mode > 0.5) {
+        pose['f' + side + '_ax'] = 0; pose['f' + side + '_ay'] = 0;
+        // roll the planted boot against the ACTUAL hip (the pelvis may already be pulled down
+        // by the other leg reaching for its landing spot), same branch as the height solve
+        const hr = rot(hipOff(hipLocal, hin), angP);
+        const hip = [rootX + hr[0], rootY + hr[1]];
+        const ph = ((phi - ph0) % 1 + 1) % 1;
+        pose['f' + side + '_pitch'] = stanceRoll(hip, leg.cx, walkPitch(ph, a), leg.pitch)[4];
+      } else {
+        pose['f' + side + '_ax'] = leg.ax;
+        pose['f' + side + '_ay'] = leg.ay;
+      }
+    }
+    return pose;
+  }
+
+  function evalIdle(t, a) {
+    const T = a.T, phi = ((t / T) % 1 + 1) % 1;
+    const s = sin(TAU * phi), br = 0.5 - 0.5 * cos(TAU * phi);
+    const pose = Object.assign({}, BASE);
+    Object.assign(pose, {
+      rootX: 0, rootY: a.rootY - a.bobUp * s + a.bobDn * br,
+      pelvis: a.pelA * s, torso: a.torso + a.torsoA * s,
+      head: a.head - a.headA * sin(TAU * phi - a.headPh),
+      wRoll: 1,
+      armF_upper: a.armFu + a.armFuA * sin(TAU * phi + 0.30),
+      armF_fore: a.armFf + a.armFfA * sin(TAU * phi + 0.55),
+      wristF: a.wristF + a.wristFA * sin(TAU * phi + 0.85),
+      armB_upper: a.armBu + a.armBuA * sin(TAU * phi + 1.55),
+      armB_fore: a.armBf + a.armBfA * sin(TAU * phi + 1.85),
+      shield_dx: a.shdx + a.shdxA * sin(TAU * phi + 1.55),
+      shield_dy: a.shdy + a.shdyA * sin(TAU * phi + 1.35),
+      shield_ang: a.shang + a.shangA * sin(TAU * phi + 1.45),
+      fF_mode: 1, fF_cx: a.cxF, fF_ax: 0, fF_ay: 0, fF_pitch: -10,
+      fB_mode: 1, fB_cx: a.cxB, fB_ax: 0, fB_ay: 0, fB_pitch: -10,
+    });
+    const phc = TAU * a.cape_freq * t;
+    pose.cape_ang = a.cape_ang + a.cape_angA * sin(phc + 0.5);
+    pose.cape_amp = a.cape_amp + a.cape_ampA * sin(phc * 0.5 + 1.1);
+    pose.cape_ph = phc;
+    pose.cape_lag = a.cape_lag + a.cape_lagA * sin(TAU * phi - 0.2);
+    pose.cape_flut = a.cape_flut;
+    return pose;
+  }
+
+  function evalKeys(anim, ta) {
+    const keys = anim.keys;
+    if (ta <= keys[0][0]) return Object.assign({}, BASE, keys[0][2]);
+    for (let i = 0; i < keys.length - 1; i++) {
+      const t0 = keys[i][0], p0 = keys[i][2];
+      const t1 = keys[i + 1][0], e1 = keys[i + 1][1], p1 = keys[i + 1][2];
+      if (t0 <= ta && ta <= t1) {
+        const u = t1 === t0 ? 0 : (ta - t0) / (t1 - t0);
+        const e = easeFn(e1, u);
+        const p = Object.assign({}, BASE);
+        for (const k in p0) {
+          const a0 = p0[k], b0 = (p1[k] !== undefined ? p1[k] : a0);
+          p[k] = a0 + (b0 - a0) * e;
+        }
+        for (const k in p1) if (!(k in p0)) p[k] = p1[k];
+        return p;
+      }
+    }
+    return Object.assign({}, BASE, keys[keys.length - 1][2]);
+  }
+
+  function animTa(anim, tl) {
+    let ta = tl;
+    const fz = anim.freeze;
+    let wins = [];
+    if (fz) wins = (typeof fz[0] === 'number') ? [fz] : fz;
+    for (const [a0, a1] of wins) {
+      if (tl >= a1) ta -= (a1 - a0);
+      else if (tl > a0) { ta = a0; break; }
+    }
+    return ta;
+  }
+
+  function evalAnim(anim, t) {
+    let tl = anim.loop ? (((t % anim.dur) + anim.dur) % anim.dur) : min(max(t, 0), anim.dur);
+    if (anim.kind === 'walk') return { pose: evalWalk(tl, anim), ta: tl, tl: tl, shake: [0, 0] };
+    if (anim.kind === 'idle') return { pose: evalIdle(tl, anim), ta: tl, tl: tl, shake: [0, 0] };
+    const ta = animTa(anim, tl);
+    const pose = evalKeys(anim, ta);
+    const c = anim.cape;
+    if (c) {
+      if (c.freq !== undefined && c.freq !== null) pose.cape_ph = TAU * c.freq * ta + (c.phase !== undefined ? c.phase : 0);
+      if (!c.keyed) {
+        const w = c.win || [0, 0];
+        let sw = 0;
+        if (w[1] > w[0]) sw = max(0, sin(Math.PI * min(1, max(0, (ta - w[0]) / (w[1] - w[0])))));
+        if (c.amp !== undefined && c.amp !== null) pose.cape_amp = c.amp + (c.ampAdd || 0) * sw;
+        pose.cape_flut = c.flut !== undefined ? c.flut : 4;
+        if (c.base !== undefined && c.base !== null) pose.cape_ang = c.base + (c.angAdd || 0) * sw;
+        pose.cape_lag = (c.lag !== undefined ? c.lag : 10) + (c.lagAdd || 0) * sw;
+      }
+    }
+    let shake = [0, 0];
+    const vf = anim.vfx;
+    if (vf && vf.shakeT !== undefined && vf.shakeT !== null) {
+      const ts = tl - vf.shakeT;
+      if (ts >= 0) {
+        const amp = vf.shakeAmp * Math.exp(-ts / vf.shakeDecay);
+        shake = [amp * sin(TAU * vf.shakeFreq * ts), amp * 0.55 * cos(TAU * vf.shakeFreq * 1.3 * ts)];
+      }
+    }
+    return { pose: pose, ta: ta, tl: tl, shake: shake };
+  }
+
+  function ghostState(anim, tl) {
+    const g = anim.ghost;
+    if (!g) return [];
+    const out = [];
+    const dur = anim.dur;
+    for (let k = 0; k < g.n; k++) {
+      let t = tl - g.dt * (k + 1);
+      if (anim.loop) t = ((t % dur) + dur) % dur; else t = max(0, t);
+      out.push({ t: t, dx: g.dx * (k + 1), dy: (g.dy || 0) * (k + 1), a: g.a / (k + 1) });
+    }
+    return out;
+  }
+
+  function swordFrame(anim, ta) {
+    const pose = evalKeys(anim, ta);
+    const c = anim.cape;
+    if (c) pose.cape_ph = TAU * (c.freq !== undefined ? c.freq : 1.4) * ta + (c.phase !== undefined ? c.phase : 0.4);
+    return fk(pose);
+  }
+
+  function handPoint(F, side) {
+    const w = side === 'B' ? F.swordB : F.sword;
+    return [w.p, w.ang];
+  }
+
+  function ribbonInto(out, anim, t0, t1, N, ta, ribbonLife, tipL, side, thick) {
+    t1 = min(ta, t1);
+    const span = t1 - t0;
+    if (span <= 1e-4) return;
+    const samples = [];
+    for (let i = 0; i <= N; i++) {
+      const ts = t0 + span * (i / N);
+      const Fs = swordFrame(anim, ts);
+      const hp = handPoint(Fs, side || 'F');
+      const g = hp[0], a = hp[1];
+      samples.push([ts, g, add(g, rot(tipL, a)), a]);
+    }
+    const age = ta - t1;
+    if (age > ribbonLife + 0.08) return;
+    const fade = age <= 0.02 ? 1 : max(0, 1 - (age - 0.02) / (ribbonLife + 0.06));
+    for (let i = 0; i < N; i++) {
+      const s0 = samples[i], s1 = samples[i + 1];
+      const da = abs(((s1[3] - s0[3] + 180) % 360 + 360) % 360 - 180);
+      if (da < 1.2) continue;
+      const u0 = i / N, u1 = (i + 1) / N;
+      out.ribbon.push({
+        g0: s0[1], g1: s1[1], t0: s0[2], t1: s1[2], u: u1,
+        inten: (0.35 + 0.65 * u1) * fade,
+        kin0: 1.0 - 0.30 * (0.30 + 0.70 * u0), kin1: 1.0 - 0.30 * (0.30 + 0.70 * u1),
+        tw: (thick === undefined ? 1 : thick),
+      });
+    }
+  }
+
+  function sparksInto(out, vf, ts, imp) {
+    const life0 = vf.sparkLife[0], life1 = vf.sparkLife[1];
+    if (ts < 0 || ts > life1) return;
+    const a0 = vf.sparkAng[0], a1 = vf.sparkAng[1];
+    const s0 = vf.sparkSpd[0], s1 = vf.sparkSpd[1];
+    const grav = vf.sparkGrav !== undefined ? vf.sparkGrav : 900;
+    const flick = vf.sparkFlick !== undefined ? vf.sparkFlick : 0;
+    let s = vf.seed ^ (vf._sparkSalt || 0);
+    for (let i = 0; i < vf.sparks; i++) {
+      s = (25173 * s + 13849) & 0xffff; const r1 = (s % 1000) / 1000;
+      s = (25173 * s + 13849) & 0xffff; const r2 = (s % 1000) / 1000;
+      s = (25173 * s + 13849) & 0xffff; const r3 = (s % 1000) / 1000;
+      const ang = rad(a0 + r1 * (a1 - a0));
+      const spd = s0 + r2 * (s1 - s0);
+      const vx = cos(ang) * spd, vy = sin(ang) * spd - flick * r3;
+      const life = life0 + r3 * (life1 - life0);
+      if (ts <= life) {
+        const u = ts / life;
+        const x = imp[0] + vx * ts, y = imp[1] + vy * ts + grav * ts * ts;
+        out.sparks.push({ x: x, y: y, px: x - vx * 0.035, py: y - (vy + 2.0 * grav * ts) * 0.035, u: u, r: 2.2 + 2.6 * r2 });
+      }
+    }
+  }
+
+  function vfxState(anim, ta, tl, weapon, off) {
+    const vf = anim.vfx;
+    if (!vf) return null;
+    const kind = vf.kind || 'slash';
+    const out = { kind: kind, ribbon: [], sparks: [], flash: null, flashes: [], impact: null,
+                  screen: null, beam: null, streaks: [], puffs: [], bow: null, arrow: null, draw_arrow: null,
+                  ring: null, stars: [], pillar: null };
+    const tipL = SWORD_TIP[weapon] || SWORD_TIP.sword_c;
+    const offTip = off ? (SWORD_TIP[off] || tipL) : tipL;
+
+    if (kind === 'slash') {
+      ribbonInto(out, anim, vf.swing0, vf.swing1, vf.samples, ta, vf.ribbonLife, tipL, 'F', vf.ribbonW);
+      const Fi = swordFrame(anim, vf.flashT);
+      const hp = handPoint(Fi, 'F');
+      const gi = hp[0], ai = hp[1];
+      const tipi = add(gi, rot(tipL, ai));
+      let imp = [gi[0] + (tipi[0] - gi[0]) * 0.86, gi[1] + (tipi[1] - gi[1]) * 0.86];
+      imp = [imp[0], min(imp[1], -6.0)];
+      out.impact = imp;
+      const tf = tl - vf.flashT;
+      if (tf >= 0 && tf <= vf.flashLife) {
+        const u = tf / vf.flashLife;
+        out.flash = { x: imp[0], y: imp[1], u: u, r: 80 + 95 * easeFn('out3', u), a: Math.pow(1 - u, 1.6) };
+      }
+      sparksInto(out, vf, tl - vf.sparkT, imp);
+
+    } else if (kind === 'thrust') {
+      const Fi = swordFrame(anim, vf.flashT);
+      const hp = handPoint(Fi, 'F');
+      const gi = hp[0], ai = hp[1];
+      const tipi = add(gi, rot(tipL, ai));
+      out.impact = tipi;
+      ribbonInto(out, anim, vf.swing0, vf.swing1, vf.samples, ta, vf.ribbonLife, tipL, 'F', vf.ribbonW);
+      const tf = tl - vf.flashT;
+      if (tf >= 0 && tf <= vf.beamLife) {
+        const u = tf / vf.beamLife;
+        const dx = sin(rad(ai)), dy = -cos(rad(ai));
+        const x0 = gi[0] - dx * 16, y0 = gi[1] - dy * 16;
+        const ext = vf.beamExt * (0.45 + 0.55 * Math.sqrt(u));
+        out.beam = { x0: x0, y0: y0, x1: tipi[0] + dx * ext, y1: tipi[1] + dy * ext,
+                     w0: vf.beamW * (1 - 0.45 * u), w1: vf.beamW * 0.35 * (1 - 0.3 * u),
+                     a: Math.pow(1 - u, 1.3), core: Math.pow(1 - u, 0.7) };
+      }
+      if (tf >= 0 && tf <= vf.flashLife) {
+        const u = tf / vf.flashLife;
+        out.flash = { x: tipi[0], y: tipi[1], u: u, r: 66 + 70 * easeFn('out3', u), a: Math.pow(1 - u, 1.6) };
+      }
+      sparksInto(out, vf, tf, tipi);
+
+    } else if (kind === 'flurry') {
+      for (const sw of vf.swings) {
+        const sd = sw.length > 2 ? sw[2] : 'F';
+        ribbonInto(out, anim, sw[0], sw[1], vf.samples, ta, vf.ribbonLife, sd === 'F' ? tipL : offTip, sd, vf.ribbonW);
+      }
+      for (let i = 0; i < vf.impacts.length; i++) {
+        const tiTa = vf.impactTA[i][0], sd = vf.impactTA[i][1];
+        const Fi = swordFrame(anim, tiTa);
+        const hp = handPoint(Fi, sd);
+        const gi = hp[0], ai = hp[1];
+        const tl_ = sd === 'F' ? tipL : offTip;
+        const tipi = add(gi, rot(tl_, ai));
+        const imp = [gi[0] + (tipi[0] - gi[0]) * 0.80, gi[1] + (tipi[1] - gi[1]) * 0.80];
+        if (i === 0) out.impact = imp;
+        const tf = tl - vf.impacts[i][0];
+        if (tf >= 0 && tf <= vf.flashLife + 1e-9) {
+          const u = min(1, tf / vf.flashLife);
+          out.flashes.push({ x: imp[0], y: imp[1], u: u, r: 52 + 60 * easeFn('out3', u), a: Math.pow(1 - u, 1.5) });
+        }
+        sparksInto(out, vf, tf, imp);
+      }
+
+    } else if (kind === 'dash') {
+      const n = vf.lines;
+      let s = vf.seed;
+      for (let i = 0; i < n; i++) {
+        s = (25173 * s + 13849) & 0xffff; const r1 = (s % 1000) / 1000;
+        s = (25173 * s + 13849) & 0xffff; const r2 = (s % 1000) / 1000;
+        s = (25173 * s + 13849) & 0xffff; const r3 = (s % 1000) / 1000;
+        s = (25173 * s + 13849) & 0xffff; const r4 = (s % 1000) / 1000;
+        const y = vf.y0 + r1 * (vf.y1 - vf.y0);
+        const L = vf.len0 + r2 * (vf.len1 - vf.len0);
+        const xc = vf.x1 - (((tl * vf.spd + r3 * vf.range) % vf.range) + vf.range) % vf.range;
+        const a = vf.alpha * (0.45 + 0.55 * abs(sin(TAU * (tl * vf.flick + r4))));
+        const w = vf.w0 + r4 * (vf.w1 - vf.w0);
+        out.streaks.push({ x0: xc, y0: y, x1: xc + L, y1: y, w: w, a: a });
+      }
+
+    } else if (kind === 'hit') {
+      out.impact = [vf.impact[0], vf.impact[1]];
+      let tf = tl - vf.screenT;
+      if (tf >= 0 && tf <= vf.screenLife) {
+        const u = tf / vf.screenLife;
+        out.screen = { a: vf.screenA * Math.pow(1 - u, 2), rgb: [255, 244, 238] };
+      }
+      tf = tl - vf.flashT;
+      if (tf >= 0 && tf <= vf.flashLife) {
+        const u = tf / vf.flashLife;
+        out.flash = { x: vf.impact[0], y: vf.impact[1], u: u, r: 60 + 64 * easeFn('out3', u), a: Math.pow(1 - u, 1.5) };
+      }
+      sparksInto(out, vf, tf, [vf.impact[0], vf.impact[1]]);
+
+    } else if (kind === 'die') {
+      const ts = tl - vf.dustT;
+      if (ts >= 0 && ts <= vf.dustLife) {
+        const u = ts / vf.dustLife;
+        let s = vf.seed;
+        for (let i = 0; i < vf.puffs; i++) {
+          s = (25173 * s + 13849) & 0xffff; const r1 = (s % 1000) / 1000;
+          s = (25173 * s + 13849) & 0xffff; const r2 = (s % 1000) / 1000;
+          s = (25173 * s + 13849) & 0xffff; const r3 = (s % 1000) / 1000;
+          const x = vf.cx + (r1 - 0.5) * vf.cxSpread + (r1 - 0.5) * vf.drift * ts;
+          const y = -6.0 - vf.rise * r2 * ts;
+          const rr = vf.r0 + vf.r1 * r3 + vf.grow * ts;
+          const a = Math.pow(1 - u, 1.5) * (0.22 + 0.18 * r3);
+          out.puffs.push({ x: x, y: y, r: rr, a: a });
+        }
+      }
+
+    } else if (kind === 'shoot') {
+      const Fp = swordFrame(anim, ta);
+      const hp = handPoint(Fp, 'F');
+      const g = hp[0], ang = hp[1];
+      const dx = sin(rad(ang)), dy = -cos(rad(ang));
+      const px = -dy, py = dx;
+      const bm = RIG.bow;
+      const tipA = add(g, rot([bm.tipAl[0], bm.tipAl[1]], ang));
+      const tipB = add(g, rot([bm.tipBl[0], bm.tipBl[1]], ang));
+      const gb = Fp.gripB;
+      const rel = (gb[0] - g[0]) * dx + (gb[1] - g[1]) * dy;
+      let pull = max(0, min(vf.pullMax, -rel));
+      if ((vf.draw1 || 0) > (vf.draw0 || 0)) {
+        const uu = min(1, max(0, (ta - vf.draw0) / (vf.draw1 - vf.draw0)));
+        pull *= uu * uu * (3 - 2 * uu);
+      }
+      let nyoff = max(-vf.nockMax, min(vf.nockMax, (gb[0] - g[0]) * px + (gb[1] - g[1]) * py));
+      const trel = tl - vf.releaseRealT;
+      let nx, ny;
+      if (ta >= vf.releaseT) {
+        let vib = 0;
+        if (trel >= 0) vib = 7.0 * sin(TAU * 24.0 * trel) * Math.exp(-trel / 0.07);
+        nx = (tipA[0] + tipB[0]) * 0.5 + dx * vib;
+        ny = (tipA[1] + tipB[1]) * 0.5 + dy * vib;
+        pull = 0; nyoff = 0;
+      } else {
+        nx = g[0] - dx * pull + px * nyoff;
+        ny = g[1] - dy * pull + py * nyoff;
+      }
+      out.bow = { ax: tipA[0], ay: tipA[1], bx: tipB[0], by: tipB[1], nx: nx, ny: ny,
+                  gx: g[0], gy: g[1], draw: pull / vf.pullMax, a: 1.0, dx: dx, dy: dy };
+      out.impact = [g[0] + dx * 24, g[1] + dy * 24];
+      if (ta < vf.releaseT && pull > 6) {
+        out.draw_arrow = { x0: nx, y0: ny, x1: g[0] + dx * vf.arrowStart, y1: g[1] + dy * vf.arrowStart, a: 0.9 };
+      }
+      if (trel >= 0 && trel <= vf.arrowLife) {
+        const u = trel / vf.arrowLife;
+        const cxp = g[0] + dx * (vf.arrowStart + vf.arrowSpd * trel);
+        const cyp = g[1] + dy * (vf.arrowStart + vf.arrowSpd * trel);
+        const hl = vf.arrowLen * 0.5;
+        out.arrow = { x0: cxp - dx * hl, y0: cyp - dy * hl, x1: cxp + dx * hl, y1: cyp + dy * hl, a: Math.pow(1 - u, 1.3) };
+      }
+      if (trel >= 0 && trel <= vf.flashLife) {
+        const u = trel / vf.flashLife;
+        out.flash = { x: g[0] + dx * 26, y: g[1] + dy * 26, u: u, r: 46 + 44 * easeFn('out3', u), a: Math.pow(1 - u, 1.6) };
+      }
+
+    } else if (kind === 'cast') {
+      if (ta < vf.releaseT) {
+        if (ta >= vf.charge0) {
+          const u = (ta - vf.charge0) / (vf.releaseT - vf.charge0);
+          const Fp = swordFrame(anim, ta);
+          const hp = handPoint(Fp, 'F');
+          const orb = add(hp[0], rot(tipL, hp[1]));
+          const cx = orb[0], cy = orb[1];
+          const r = vf.ringR0 + (vf.ringR1 - vf.ringR0) * u;
+          out.ring = { x: cx, y: cy, r: r, a: 0.30 + 0.50 * u, rot: TAU * 1.7 * ta, spokes: vf.spokes };
+          for (let i = 0; i < vf.stars; i++) {
+            const ang = TAU * i / vf.stars + TAU * 0.9 * ta;
+            const rr = r * (1.06 + 0.12 * sin(TAU * 2.0 * ta + i));
+            out.stars.push({ x: cx + cos(ang) * rr, y: cy + sin(ang) * rr * 0.55, r: 3.0 + 2.4 * ((i % 3) / 2), a: 0.45 + 0.5 * u });
+          }
+        }
+      } else {
+        const trel = tl - vf.releaseRealT;
+        const Fi = swordFrame(anim, vf.releaseT);
+        const hp = handPoint(Fi, 'F');
+        const tipi = add(hp[0], rot(tipL, hp[1]));
+        out.impact = tipi;
+        if (trel >= 0 && trel <= vf.flashLife) {
+          const u = trel / vf.flashLife;
+          out.ring = { x: tipi[0], y: tipi[1], r: vf.ringR1 * (1.0 + 0.85 * u), a: Math.pow(1 - u, 1.5) * 0.85, rot: TAU * 1.7 * ta, spokes: vf.spokes };
+          out.flash = { x: tipi[0], y: tipi[1], u: u, r: 74 + 84 * easeFn('out3', u), a: Math.pow(1 - u, 1.6) };
+        }
+        if (trel >= 0 && trel <= vf.pillarLife) {
+          const u = trel / vf.pillarLife;
+          out.pillar = { x: tipi[0], y0: tipi[1] + 6, y1: tipi[1] - vf.pillarH * (0.35 + 0.65 * Math.sqrt(u)),
+                         w: vf.pillarW * (1 - 0.35 * u), a: Math.pow(1 - u, 1.4) };
+        }
+        sparksInto(out, vf, trel, tipi);
+      }
+    }
+    return out;
+  }
+  // ======================= v1.0.19 GAME INTEGRATION: images + equipment slots =======================
+  let ctx = null;
+  let C0X = 0, C0Y = 0, S = 0.28, GA = 1, GX = 0;
+  const state = { weapon: 'sword_c', off: null, shield: true, helm: false, cape: true, unarmed: false };
+  let GI = { weapon: 0, armor: 0, helm: 0, cape: 0, shield: 0 };
+  let ON = { armor: false };
+  const RIG_DIR = 'v2/hero/rig/', LIN_DIR = 'v2/hero/linear10/';
+  const imgs = {};
+  for (const n in RIG) {
+    const im = new Image();
+    im.src = RIG_DIR + RIG[n].file;
+    imgs[n] = im;
+  }
+  // 도끼는 리그 원본 파츠가 없어 대검 리그 지오메트리를 빌려 쓴다(폴백 파일 = great.png, 실제로는 linear10/axe_giN)
+  RIG.axe = { file: 'great.png', w: 172, h: 518, origin: [85.72, 439.18], tip: [85.72, 4.18] };
+  try { SWORD_TIP.axe = [0, 4.18 - 439.18]; } catch (_) {}
+
+  const _byFile = {};
+  function imgsByName(file) {
+    if (!_byFile[file]) {
+      for (const n in RIG) if (RIG[n].file === file) { _byFile[file] = imgs[n]; break; }
+    }
+    return _byFile[file];
+  }
+  function imgOk(im) { return !!(im && im.complete && im.naturalWidth > 0); }
+
+  // ---- 10등급(gi0..gi9) 장비 에셋: 필요할 때만 로드(LRU 18장 상한) ----
+  const LIN_FILE = { cape: 'cape_back' };
+  const linImgs = {}, linOrder = [];
+  function linInt(v) { const n = Math.round(Number(v)); return isFinite(n) ? max(0, min(9, n)) : 0; }
+  function linReq(type, gi) {
+    gi = linInt(gi);
+    const key = type + gi;
+    let im = linImgs[key];
+    if (!im) {
+      im = new Image();
+      im.src = LIN_DIR + (LIN_FILE[type] || type) + '_gi' + gi + '.png';
+      linImgs[key] = im;
+      linOrder.push(key);
+    } else {
+      const at = linOrder.indexOf(key);
+      if (at >= 0 && at !== linOrder.length - 1) { linOrder.splice(at, 1); linOrder.push(key); }
+    }
+    while (linOrder.length > 16) { const old = linOrder.shift(); if (old !== key) delete linImgs[old]; }
+    return imgOk(im) ? im : null;
+  }
+
+  // 슬롯별로 linear10 에셋을 리그 기준 파츠 크기/피벗에 맞춘다.
+  //   H  = 리그 기준 파츠 높이(rig world px)  fx,fy = 피벗(원점)의 이미지 내 비율
+  //   on = 이 장비를 착용 중일 때만 교체, gi = 등급 인덱스를 가져올 슬롯
+  const SLOT = {
+    torso:         { eq: 'armor',         H: 230, fx: 0.50000, fy: 0.92783, on: 'armor',  gi: 'armor'  },
+    helm:          { eq: 'helm',          H: 314, fx: 0.46078, fy: 0.54140, on: 'helm',   gi: 'helm'   },
+    shield:        { eq: 'shield',        H: 236, fx: 0.50154, fy: 0.45763, on: 'shield', gi: 'shield' },
+    cape_top_slim: { eq: 'cape_top_slim', H:  55, fx: 0.46827, fy: 0.42873, on: 'cape',   gi: 'cape'   },
+    sword_c:       { eq: 'sword',         H: 326, fx: 0.50600, fy: 0.84049, gi: 'weapon' },
+    great:         { eq: 'great',         H: 518, fx: 0.49800, fy: 0.84784, gi: 'weapon' },
+    great_blade:   { eq: 'great',         H: 518, fx: 0.49800, fy: 0.84784, gi: 'weapon' },
+    great_hilt:    { skip: true },
+    axe:           { eq: 'axe',           H: 518, fx: 0.50000, fy: 0.84800, gi: 'weapon' },
+    spear:         { eq: 'spear',         H: 817, fx: 0.50000, fy: 0.52898, gi: 'weapon' },
+    staff:         { eq: 'staff',         H: 672, fx: 0.50000, fy: 0.40470, gi: 'weapon' },
+    dagger_m:      { eq: 'dagger_m',      H: 287, fx: 0.49900, fy: 0.83874, gi: 'weapon' },
+    dagger_o:      { eq: 'dagger_o',      H: 303, fx: 0.49800, fy: 0.83248, gi: 'weapon' },
+    bow:           { eq: 'bow',           H: 586, fx: 0.50000, fy: 0.50000, gi: 'weapon', rot: -90 },
+  };
+  function ovrFor(name) {
+    const sl = SLOT[name]; if (!sl) return null;
+    if (sl.skip) return 'skip';
+    if (sl.on) {
+      if (sl.on === 'armor') { if (!ON.armor) return null; }
+      else if (sl.on === 'helm') { if (!state.helm) return null; }
+      else if (sl.on === 'cape') { if (!state.cape) return null; }
+      else if (sl.on === 'shield') { if (!state.shield) return null; }
+    }
+    const im = linReq(sl.eq, GI[sl.gi || sl.on || 'armor']);
+    if (!im) return null;
+    return { img: im, c: sl.H / (im.naturalHeight || 1), ox: sl.fx * (im.naturalWidth || 1), oy: sl.fy * (im.naturalHeight || 1), rot: sl.rot || 0 };
+  }
+  function drawPartRaw(img, origin, p, ang, extra, alpha) {
+    if (!img || !img.complete || !img.naturalWidth) return;
+    const k = S * (extra || 1);
+    ctx.save();
+    ctx.translate(C0X + S * (p[0] + GX), C0Y + S * p[1]);
+    ctx.rotate(rad(ang));
+    ctx.scale(k, k);
+    const aa = (alpha === undefined ? 1 : alpha) * GA;
+    if (aa < 1) ctx.globalAlpha = aa;
+    ctx.drawImage(img, -origin[0], -origin[1]);
+    ctx.restore();
+  }
+  function drawSlot(name, p, ang, extra, alpha) {
+    const ov = ovrFor(name);
+    if (ov === 'skip') return;
+    if (ov) { drawPartRaw(ov.img, [ov.ox, ov.oy], p, ang + ov.rot, (extra || 1) * ov.c, alpha); return; }
+    const mm = RIG[name]; if (!mm) return;
+    drawPartRaw(imgsByName(mm.file), mm.origin, p, ang, extra, alpha);
+  }
+
+  function capeGrid(pose, F) {
+    const g = (k, d) => (pose[k] !== undefined ? pose[k] : d);
+    const amp = g('cape_amp', 8), ph = g('cape_ph', 0), lag = g('cape_lag', 0), flut = g('cape_flut', 3);
+    const ang = F.cape_ang;
+    const attach = add(F.torso.p, rot(CAPE_ATTACH_REST, F.torso.ang));
+    const pts = [];
+    for (let j = 0; j <= CAPE_ROWS; j++) {
+      const u = j / CAPE_ROWS;
+      const row = [];
+      for (let i = 0; i <= CAPE_COLS; i++) {
+        const v = i / CAPE_COLS;
+        const rx = v * CAPE_W - CAPE_ORIGIN[0] + CAPE_DX;
+        const ry = u * CAPE_H - CAPE_ORIGIN[1];
+        const w = Math.pow(u, 1.6), w2 = Math.pow(u, 2.2);
+        const s1 = sin(ph - u * 3.3 + (v - 0.5) * 1.0);
+        const s2 = sin(ph * 2.15 - u * 5.6 + v * 2.6 + 1.3);
+        let dx = -amp * w * (0.55 + 0.45 * s1) - lag * w;
+        dx += flut * w2 * s2;
+        let dy = amp * 0.16 * w * cos(ph - u * 3.3) + flut * 0.5 * w2 * cos(ph * 2.15 - u * 5.6 + v * 2.6 + 1.3);
+        dy += -0.10 * abs(dx) * u;
+        row.push(add(attach, rot([rx + dx, ry + dy], ang)));
+      }
+      pts.push(row);
+    }
+    return pts;
+  }
+
+  function drawCape(pose, F) {
+    let img = imgs.cape, cw = CAPE_W, ch = CAPE_H;
+    if (state.cape) {
+      const cim = linReq('cape', GI.cape);
+      if (cim) { img = cim; cw = cim.naturalWidth; ch = cim.naturalHeight; }
+    }
+    if (!img || !img.complete || !img.naturalWidth) return;
+    const grid = capeGrid(pose, F);
+    const scr = grid.map(row => row.map(p => [C0X + S * p[0], C0Y + S * p[1]]));
+    for (let j = 0; j < CAPE_ROWS; j++) {
+      for (let i = 0; i < CAPE_COLS; i++) {
+        const u0 = i / CAPE_COLS, u1 = (i + 1) / CAPE_COLS;
+        const v0 = j / CAPE_ROWS, v1 = (j + 1) / CAPE_ROWS;
+        const src = [[u0 * cw - 1, v0 * ch - 1], [u1 * cw + 1, v0 * ch - 1],
+                     [u1 * cw + 1, v1 * ch + 1], [u0 * cw - 1, v1 * ch + 1]];
+        const d00 = scr[j][i], d10 = scr[j][i + 1], d11 = scr[j + 1][i + 1], d01 = scr[j + 1][i];
+        tri(img, src[0], src[1], src[2], d00, d10, d11);
+        tri(img, src[0], src[2], src[3], d00, d11, d01);
+      }
+    }
+  }
+
+  function tri(img, s0, s1, s2, d0, d1, d2) {
+    const d00 = s1[0] - s0[0], d01 = s2[0] - s0[0], d10 = s1[1] - s0[1], d11 = s2[1] - s0[1];
+    const det = d00 * d11 - d01 * d10;
+    if (abs(det) < 1e-9) return;
+    const e00 = d1[0] - d0[0], e01 = d2[0] - d0[0], e10 = d1[1] - d0[1], e11 = d2[1] - d0[1];
+    const m00 = (e00 * d11 - e01 * d10) / det, m01 = (-e00 * d01 + e01 * d00) / det;
+    const m10 = (e10 * d11 - e11 * d10) / det, m11 = (-e10 * d01 + e11 * d00) / det;
+    const tx = d0[0] - (m00 * s0[0] + m01 * s0[1]), ty = d0[1] - (m10 * s0[0] + m11 * s0[1]);
+    // expand slightly around centroid to hide seams
+    const cx = (d0[0] + d1[0] + d2[0]) / 3, cy = (d0[1] + d1[1] + d2[1]) / 3;
+    const K = 1.6 / Math.max(4, Math.min(40, Math.abs(d2[0] - d0[0]) + Math.abs(d2[1] - d0[1])));
+    const ex = v => cx + (v[0] - cx) * (1 + K * 0.9);
+    const ey = v => cy + (v[1] - cy) * (1 + K * 0.9);
+    ctx.save();
+    ctx.beginPath();
+    ctx.moveTo(ex(d0), ey(d0)); ctx.lineTo(ex(d1), ey(d1)); ctx.lineTo(ex(d2), ey(d2)); ctx.closePath();
+    ctx.clip();
+    ctx.transform(m00, m10, m01, m11, tx, ty);
+    ctx.drawImage(img, 0, 0);
+    ctx.restore();
+  }
+  const EQUIP_DEFAULT = { weapon: 'sword_c', off: null, shield: true, helm: false, cape: true, arm_front: false };
+
+  // v1.0.19 game equip: the game's equipped weapon class drives the rig weapon token.
+  //   state.weapon: 'sword_c'|'great'|'axe'|'spear'|'dagger_m'|'bow'|'staff' (state.off = 'dagger_o' for dual daggers)
+  //   unarmed -> no weapon / no off-hand / no shield
+  function resolveEquip(anim) {
+    const ae = anim.equip || {};
+    const eq = {};
+    const w0 = ae.weapon !== undefined ? ae.weapon : 'sword';
+    let w = w0;
+    if (state.unarmed) w = null;
+    else if (w0 === 'sword') w = state.weapon || null;
+    else if (w0 === 'great' && (state.weapon === 'axe' || state.weapon === 'spear')) w = state.weapon;
+    eq.weapon = w;
+    eq.off = state.unarmed ? null : ((ae.off !== undefined && ae.off !== null) ? ae.off : (state.off || null));
+    eq.shield = (ae.shield !== undefined ? ae.shield : true) && state.shield && !state.unarmed;
+    eq.helm = state.helm;
+    eq.cape = state.cape;
+    eq.arm_front = !!ae.arm_front;
+    eq.two_hand = !!ae.two_hand;
+    eq.weapon_back = !!ae.weapon_back;
+    eq.face = ae.face || 'face_idle';
+    return eq;
+  }
+
+  function drawCharacter(pose, F, equip, ghost, dir) {
+    // v6.4 layer order (mirrored in v64ref/rig.py draw_character):
+    //   * 3-layer normal-proportion hand (v8.1 1:1 hand_palm + hand_fingers, ky squash removed):
+    //       far arm (armF):  upper_arm -> forearm -> hand_palm -> weapon -> hand_fingers   (empty: palm -> fingers)
+    //       near arm (armB): upper_arm_b -> forearm_b -> hand_palm_b -> [off weapon | shield] -> hand_fingers_b
+    //   * two_hand (SLASH_2H, THRUST_2H, THRUST_SPEAR, SWEEP_SPEAR): near arm arm-part, then
+    //       hand_palm(F) + hand_palm_b(B) -> weapon -> hand_fingers(F) + hand_fingers_b(B)  (in front of the torso)
+    //   * two_hand + weaponBack (SLASH_2H backswing, wpn_back>0.5): great_blade behind the head,
+    //       hilt + both hands stay in front of the head
+    //   * head = hair_back + face(expression) + hair_front  |  helm on: head_helm_<face> + helm
+    //   * cape_on: slim collar ring (cape_top_slim) over the shoulders
+    //   * horizontal mirror keeps shield on near arm in both directions → always draw shield FRONT (shield)
+    const left = (dir === undefined ? ((state.dir || 1) < 0) : dir < 0);
+    const sA = GA, sX = GX;
+    if (ghost) { GA = ghost.a; GX = ghost.dx; } else { GA = 1; GX = 0; }
+    if (equip.cape && !ghost) drawCape(pose, F);
+    const P = (name, p, ang, extra) => drawSlot(name, p, ang, extra);
+    // v6.4.2: hand parts can rotate around their grip anchor by pose.handF_rot / handB_rot (deg).
+    // 0/absent -> identical to v6.4.1. SHOOT sets handF_rot = 90 - wristF so the bow hand stays
+    // locked to the bow grip (fist upright around the vertical bow, knuckles/thumb to the arrow).
+    const HF = pose.handF_rot || 0, HB = pose.handB_rot || 0;
+    const PH = (name, side, p, ang) => {
+      const d = side === 'F' ? HF : HB;
+      const m = RIG[name]; if (!m) return;
+      if (!d) { drawPartRaw(imgsByName(m.file), m.origin, p, ang); return; }
+      const gr = m.grip;
+      drawPartRaw(imgsByName(m.file), [gr[0] - LF * sin(rad(d)), gr[1] - LF * cos(rad(d))], p, ang + d);
+    };
+    const weaponBack = (!!equip.weapon_back || (pose.wpn_back || 0) > 0.5);
+    const wp = equip.weapon, off = equip.off;
+    const twoHand = !!equip.two_hand;
+    if (weaponBack && wp && RIG[wp]) {
+      if (RIG[wp + '_blade']) P(wp + '_blade', F.sword.p, F.sword.ang);
+      else P(wp, F.sword.p, F.sword.ang);
+    }
+    // far arm (armF, shoulderF x=152.0): upper arm + forearm stay behind the torso
+    // v6.4 3-layer hand: hand_palm -> weapon -> hand_fingers (empty / weapon-back: palm -> [hilt] -> fingers)
+    P('upper_arm', F.upper_arm_F.p, F.upper_arm_F.ang);
+    P('forearm', F.forearm_F.p, F.forearm_F.ang);
+    if (!twoHand) {
+      PH('hand_palm', 'F', F.forearm_F.p, F.forearm_F.ang);
+      if (wp && RIG[wp] && !weaponBack) P(wp, F.sword.p, F.sword.ang);
+      else if (weaponBack && wp && RIG[wp + '_hilt']) P(wp + '_hilt', F.sword.p, F.sword.ang);
+      PH('hand_fingers', 'F', F.forearm_F.p, F.forearm_F.ang);
+    }
+    const lb = F.legB, lf = F.legF;
+    // leg order: shin+boot first, then the thigh/shorts over the knee joint
+    P('shin_b', lb.knee, lb.shin); P('boot_b', lb.ankle, lb.boot); P('thigh_b', lb.hip, lb.thigh);
+    P('shin', lf.knee, lf.shin); P('boot', lf.ankle, lf.boot); P('thigh', lf.hip, lf.thigh);
+    P('torso', F.torso.p, F.torso.ang);
+    P('pelvis', F.pelvis.p, F.pelvis.ang);
+    // v6.2: slim crimson collar ring of the cape (cape_top_slim) over the shoulders
+    if (equip.cape && RIG.cape_top_slim) P('cape_top_slim', add(F.torso.p, rot(CAPE_TOP_SLIM_ATTACH, F.torso.ang)), F.torso.ang);
+    // head: hair_back -> face expression -> hair_front   (helm on: head_helm_<face> clipped to the helmet + helm)
+    const face = (equip.face && RIG[equip.face]) ? equip.face : 'face_idle';
+    if (!equip.helm) {
+      P('hair_back', F.head.p, F.head.ang);
+      P(face, F.head.p, F.head.ang);
+      P('hair_front', F.head.p, F.head.ang);
+    } else {
+      P('head_helm_' + face.split('_')[1], F.head.p, F.head.ang);
+      P('helm', F.helm.p, F.helm.ang);
+    }
+    // v6.4 near arm (armB, shoulderB x=22.8) in front of the torso.
+    // two_hand: near arm arm-part -> hand_palm(F)+hand_palm_b(B) -> weapon -> hand_fingers(F)+hand_fingers_b(B)
+    // two_hand + weaponBack (SLASH_2H backswing): great_blade was laid behind the head above; the hilt and
+    //   both hands stay in front of the head -> hand_palm(F) -> hilt -> hand_fingers(F) -> palm_b -> fingers_b
+    // otherwise: near arm arm-part -> hand_palm_b -> [off weapon | shield | nothing] -> hand_fingers_b
+    P('upper_arm_b', F.upper_arm_B.p, F.upper_arm_B.ang);
+    P('forearm_b', F.forearm_B.p, F.forearm_B.ang);
+    if (twoHand && wp && RIG[wp] && !weaponBack) {
+      PH('hand_palm', 'F', F.forearm_F.p, F.forearm_F.ang);
+      PH('hand_palm_b', 'B', F.forearm_B.p, F.forearm_B.ang);
+      P(wp, F.sword.p, F.sword.ang);
+      PH('hand_fingers', 'F', F.forearm_F.p, F.forearm_F.ang);
+      PH('hand_fingers_b', 'B', F.forearm_B.p, F.forearm_B.ang);
+    } else if (twoHand && wp && RIG[wp] && weaponBack) {
+      PH('hand_palm', 'F', F.forearm_F.p, F.forearm_F.ang);
+      if (RIG[wp + '_hilt']) P(wp + '_hilt', F.sword.p, F.sword.ang);
+      PH('hand_fingers', 'F', F.forearm_F.p, F.forearm_F.ang);
+      PH('hand_palm_b', 'B', F.forearm_B.p, F.forearm_B.ang);
+      PH('hand_fingers_b', 'B', F.forearm_B.p, F.forearm_B.ang);
+    } else {
+      PH('hand_palm_b', 'B', F.forearm_B.p, F.forearm_B.ang);
+      if (off && RIG[off]) {
+        P(off, F.swordB.p, F.swordB.ang);
+        PH('hand_fingers_b', 'B', F.forearm_B.p, F.forearm_B.ang);
+      } else if (equip.shield) {
+        PH('hand_fingers_b', 'B', F.forearm_B.p, F.forearm_B.ang);
+        P('shield', F.shield.p, F.shield.ang);
+      } else {
+        PH('hand_fingers_b', 'B', F.forearm_B.p, F.forearm_B.ang);
+      }
+    }
+    GA = sA; GX = sX;
+  }
+  // ---------------------------------------------------------------- vfx
+  const sx = p => C0X + S * p[0];
+  const sy = p => C0Y + S * p[1];
+  function polyFill(pts, color, alpha, mode) {
+    if (alpha <= 0.004) return;
+    ctx.globalCompositeOperation = mode || 'lighter';
+    ctx.fillStyle = 'rgba(' + color[0] + ',' + color[1] + ',' + color[2] + ',' + alpha.toFixed(3) + ')';
+    ctx.beginPath();
+    ctx.moveTo(pts[0][0], pts[0][1]);
+    for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i][0], pts[i][1]);
+    ctx.closePath(); ctx.fill();
+  }
+  function mixc(a, b, w) { return [a[0] + (b[0] - a[0]) * w, a[1] + (b[1] - a[1]) * w, a[2] + (b[2] - a[2]) * w]; }
+
+  function drawVfx(st) {
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+    const tx2 = (x, y) => [C0X + S * x, C0Y + S * y];
+    const seg = (x0, y0, x1, y1, lw, col) => { ctx.strokeStyle = col; ctx.lineWidth = lw; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke(); };
+    const poly = (pts, color, alpha) => polyFill(pts, color, alpha, 'lighter');
+    // ribbon
+    for (const seg of st.ribbon) {
+      const g0 = [sx(seg.g0), sy(seg.g0)], g1 = [sx(seg.g1), sy(seg.g1)];
+      const t0 = [sx(seg.t0), sy(seg.t0)], t1 = [sx(seg.t1), sy(seg.t1)];
+      const u = seg.u, it = seg.inten, tw = seg.tw === undefined ? 1 : seg.tw;
+      const k0 = 1 - (1 - seg.kin0) * tw, k1 = 1 - (1 - seg.kin1) * tw;
+      const band = (ka, kb, kout, color, alpha) => {
+        const o0 = [g0[0] + (t0[0] - g0[0]) * kout, g0[1] + (t0[1] - g0[1]) * kout];
+        const o1 = [g1[0] + (t1[0] - g1[0]) * kout, g1[1] + (t1[1] - g1[1]) * kout];
+        const i0 = [g0[0] + (t0[0] - g0[0]) * ka, g0[1] + (t0[1] - g0[1]) * ka];
+        const i1 = [g1[0] + (t1[0] - g1[0]) * kb, g1[1] + (t1[1] - g1[1]) * kb];
+        polyFill([o0, o1, i1, i0], color, alpha, 'lighter');
+      };
+      band(k0 - 0.17, k1 - 0.17, 1.08, [34, 92, 235], 0.13 * it);
+      band(k0 - 0.08, k1 - 0.08, 1.045, [72, 165, 255], 0.22 * it);
+      band(k0, k1, 1.0, mixc([120, 210, 255], [255, 240, 190], u * u * u), 0.62 * Math.pow(it, 1.25));
+      band(k0 + 0.16, k1 + 0.16, 0.992, [255, 252, 240], 0.72 * Math.pow(it, 1.8));
+    }
+    // speed streaks (DASH)
+    for (const sk of (st.streaks || [])) {
+      const x0 = sx([sk.x0, 0]), x1 = sx([sk.x1, 0]), y = sy([0, sk.y0]);
+      const a = sk.a;
+      ctx.lineCap = 'round';
+      ctx.strokeStyle = 'rgba(60,120,230,' + (0.35 * a).toFixed(3) + ')';
+      ctx.lineWidth = max(1, sk.w * S * 2.2);
+      ctx.beginPath(); ctx.moveTo(x0, y); ctx.lineTo(x1, y); ctx.stroke();
+      ctx.strokeStyle = 'rgba(150,210,255,' + (0.62 * a).toFixed(3) + ')';
+      ctx.lineWidth = max(0.8, sk.w * S);
+      ctx.beginPath(); ctx.moveTo(x0, y); ctx.lineTo(x1, y); ctx.stroke();
+    }
+    // starburst flashes
+    const fls = [];
+    if (st.flash) fls.push(st.flash);
+    for (const f of (st.flashes || [])) fls.push(f);
+    for (const fl of fls) {
+      const fx = C0X + S * fl.x, fy = C0Y + S * fl.y, r = fl.r * S, a = fl.a;
+      const rg = ctx.createRadialGradient(fx, fy, 0, fx, fy, r * 2.2);
+      rg.addColorStop(0, 'rgba(255,255,255,' + (0.85 * a).toFixed(3) + ')');
+      rg.addColorStop(0.35, 'rgba(150,215,255,' + (0.45 * a).toFixed(3) + ')');
+      rg.addColorStop(1, 'rgba(60,120,255,0)');
+      ctx.fillStyle = rg; ctx.beginPath(); ctx.arc(fx, fy, r * 2.2, 0, TAU); ctx.fill();
+      for (let k = 0; k < 10; k++) {
+        const ang = -Math.PI / 2 + k * TAU / 10 + 0.18;
+        const isLong = (k % 2 === 0);
+        const L = r * (isLong ? 2.3 : 1.25), wd = isLong ? 0.085 * r : 0.055 * r;
+        const ex = fx + cos(ang) * L, ey = fy + sin(ang) * L;
+        const nx = -sin(ang) * wd, ny = cos(ang) * wd;
+        polyFill([[fx + nx, fy + ny], [ex, ey], [fx - nx, fy - ny]], [210, 240, 255], 0.55 * a, 'lighter');
+        polyFill([[fx + nx * 0.4, fy + ny * 0.4], [fx + cos(ang) * L * 0.55, fy + sin(ang) * L * 0.55], [fx - nx * 0.4, fy - ny * 0.4]], [255, 255, 255], 0.65 * a, 'lighter');
+      }
+    }
+    // sparks
+    for (const sp of st.sparks) {
+      const x = C0X + S * sp.x, y = C0Y + S * sp.y, px = C0X + S * sp.px, py = C0Y + S * sp.py;
+      const a = Math.pow(1 - sp.u, 1.2);
+      ctx.strokeStyle = 'rgba(255,220,140,' + (0.8 * a).toFixed(3) + ')';
+      ctx.lineWidth = max(1.2, sp.r * S * 1.0);
+      ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(x, y); ctx.stroke();
+      ctx.fillStyle = 'rgba(255,250,230,' + (0.9 * a).toFixed(3) + ')';
+      ctx.beginPath(); ctx.arc(x, y, max(1.0, sp.r * S * 0.8), 0, TAU); ctx.fill();
+    }
+    // thrust beam
+    const bm = st.beam;
+    if (bm) {
+      const x0 = C0X + S * bm.x0, y0 = C0Y + S * bm.y0, x1 = C0X + S * bm.x1, y1 = C0Y + S * bm.y1;
+      const dx = x1 - x0, dy = y1 - y0, L = hyp(dx, dy);
+      if (L > 1e-3) {
+        const nx = -dy / L, ny = dx / L;
+        const q = (ta, tb, color, alpha) => {
+          polyFill([[x0 + nx * ta * S * 0.5, y0 + ny * ta * S * 0.5], [x1 + nx * tb * S * 0.5, y1 + ny * tb * S * 0.5],
+                    [x1 - nx * tb * S * 0.5, y1 - ny * tb * S * 0.5], [x0 - nx * ta * S * 0.5, y0 - ny * ta * S * 0.5]], color, alpha, 'lighter');
+        };
+        q(bm.w0 * 1.9, bm.w1 * 1.9, [40, 110, 255], 0.50 * bm.a);
+        q(bm.w0 * 1.05, bm.w1 * 1.05, [120, 200, 255], 0.80 * bm.a);
+        q(bm.w0 * 0.42, bm.w1 * 0.42, [255, 255, 255], 0.95 * bm.core);
+      }
+    }
+    // dust puffs (DIE)
+    for (const pf of (st.puffs || [])) {
+      const x = C0X + S * pf.x, y = C0Y + S * pf.y;
+      const r0 = pf.r * S * 1.4, r1 = pf.r * S * 0.8;
+      if (r0 > 0.4 && pf.a > 0.004) {
+        ctx.fillStyle = 'rgba(96,100,118,' + (pf.a * 0.7).toFixed(3) + ')';
+        ctx.beginPath(); ctx.arc(x, y, r0, 0, TAU); ctx.fill();
+        ctx.fillStyle = 'rgba(150,154,170,' + (pf.a * 0.8).toFixed(3) + ')';
+        ctx.beginPath(); ctx.arc(x, y, r1, 0, TAU); ctx.fill();
+      }
+    }
+    // bow + string (SHOOT)
+    const bw = st.bow;
+    if (bw) {
+      const axp = tx2(bw.ax, bw.ay), bxp = tx2(bw.bx, bw.by), np = tx2(bw.nx, bw.ny);
+      const a = bw.a;
+      seg(axp[0], axp[1], np[0], np[1], max(2.2, 4.0 * S), 'rgba(70,170,245,' + (0.42 * a).toFixed(3) + ')');
+      seg(bxp[0], bxp[1], np[0], np[1], max(2.2, 4.0 * S), 'rgba(70,170,245,' + (0.42 * a).toFixed(3) + ')');
+      seg(axp[0], axp[1], np[0], np[1], max(1.2, 2.0 * S), 'rgba(170,235,255,' + (0.90 * a).toFixed(3) + ')');
+      seg(bxp[0], bxp[1], np[0], np[1], max(1.2, 2.0 * S), 'rgba(170,235,255,' + (0.90 * a).toFixed(3) + ')');
+    }
+    for (const ar of [st.draw_arrow, st.arrow]) {
+      if (!ar) continue;
+      const a0 = tx2(ar.x0, ar.y0), a1 = tx2(ar.x1, ar.y1);
+      const a = ar.a;
+      seg(a0[0], a0[1], a1[0], a1[1], max(2.0, 4.0 * S), 'rgba(255,226,150,' + (0.92 * a).toFixed(3) + ')');
+      seg(a0[0], a0[1], a1[0], a1[1], max(1.0, 1.6 * S), 'rgba(255,255,255,' + (0.92 * a).toFixed(3) + ')');
+      const dl = hyp(a1[0] - a0[0], a1[1] - a0[1]) || 1;
+      const ux = (a1[0] - a0[0]) / dl, uy = (a1[1] - a0[1]) / dl;
+      const px_ = -uy, py_ = ux;
+      poly([[a1[0] + ux * 8 * S, a1[1] + uy * 8 * S], [a1[0] + px_ * 5 * S, a1[1] + py_ * 5 * S], [a1[0] - px_ * 5 * S, a1[1] - py_ * 5 * S]],
+           [255, 240, 190], 0.95 * a);
+    }
+    // magic ring + stars + pillar (CAST)
+    const rg = st.ring;
+    if (rg) {
+      const gx = C0X + S * rg.x, gy = C0Y + S * rg.y, r = rg.r * S, a = rg.a, ry_ = r * 0.46;
+      ctx.lineCap = 'round';
+      ctx.strokeStyle = 'rgba(110,160,255,' + (0.72 * a).toFixed(3) + ')';
+      ctx.lineWidth = max(1.5, 3.2 * S);
+      ctx.beginPath(); ctx.ellipse(gx, gy, r, ry_, 0, 0, TAU); ctx.stroke();
+      const ri = r * 0.62;
+      ctx.strokeStyle = 'rgba(200,225,255,' + (0.62 * a).toFixed(3) + ')';
+      ctx.lineWidth = max(1.0, 1.8 * S);
+      ctx.beginPath(); ctx.ellipse(gx, gy, ri, ri * 0.46, 0, 0, TAU); ctx.stroke();
+      ctx.strokeStyle = 'rgba(170,210,255,' + (0.66 * a).toFixed(3) + ')';
+      ctx.lineWidth = max(1.2, 2.6 * S);
+      for (let k = 0; k < rg.spokes; k++) {
+        const ang = rg.rot + k * TAU / rg.spokes;
+        ctx.beginPath();
+        ctx.moveTo(gx + cos(ang) * ri * 0.35, gy + sin(ang) * ri * 0.35 * 0.46);
+        ctx.lineTo(gx + cos(ang) * r, gy + sin(ang) * r * 0.46);
+        ctx.stroke();
+      }
+    }
+    for (const st_ of (st.stars || [])) {
+      const x = C0X + S * st_.x, y = C0Y + S * st_.y;
+      ctx.fillStyle = 'rgba(255,235,170,' + (0.55 * st_.a).toFixed(3) + ')';
+      ctx.beginPath(); ctx.arc(x, y, max(1.2, st_.r * S * 1.8), 0, TAU); ctx.fill();
+      ctx.fillStyle = 'rgba(255,252,235,' + (0.95 * st_.a).toFixed(3) + ')';
+      ctx.beginPath(); ctx.arc(x, y, max(0.8, st_.r * S), 0, TAU); ctx.fill();
+    }
+    const pl = st.pillar;
+    if (pl) {
+      const x0 = C0X + S * pl.x, y0 = C0Y + S * pl.y0, y1 = C0Y + S * pl.y1, w = pl.w * S, a = pl.a;
+      polyFill([[x0 - w * 0.9, y0], [x0 + w * 0.9, y0], [x0 + w * 0.45, y1], [x0 - w * 0.45, y1]], [60, 130, 255], 0.45 * a, 'lighter');
+      polyFill([[x0 - w * 0.5, y0], [x0 + w * 0.5, y0], [x0 + w * 0.25, y1], [x0 - w * 0.25, y1]], [140, 205, 255], 0.72 * a, 'lighter');
+      polyFill([[x0 - w * 0.2, y0], [x0 + w * 0.2, y0], [x0 + w * 0.1, y1], [x0 - w * 0.1, y1]], [255, 255, 255], 0.90 * a, 'lighter');
+    }
+    ctx.restore();
+  }
+  // ======================= v1.0.19 GAME API =======================
+  const ANIM_BY_KEY = {};
+  for (let i = 0; i < ANIMS.length; i++) ANIM_BY_KEY[ANIMS[i].key] = ANIMS[i];
+  const MUST = ['torso', 'pelvis', 'upper_arm', 'upper_arm_b', 'forearm', 'forearm_b', 'thigh', 'thigh_b',
+                'shin', 'shin_b', 'boot', 'boot_b', 'hair_front', 'hair_back', 'face_idle',
+                'hand_palm', 'hand_palm_b', 'hand_fingers', 'hand_fingers_b'];
+  function coreReady() {
+    for (let i = 0; i < MUST.length; i++) {
+      const mm = RIG[MUST[i]]; if (!mm) continue;
+      if (!imgOk(imgsByName(mm.file))) return false;
+    }
+    return true;
+  }
+  function clamp01(v) { v = Number(v); return isFinite(v) ? max(0, min(1, v)) : 0; }
+  function twoH(o) { return o.cls === '대검' || o.cls === '도끼' || o.cls === '창'; }
+  function attackKey(o) {
+    const cls = o.cls || '';
+    const v = (o.atkVar || 0) & 1;
+    if (cls === '한손검') return v ? 'THRUST_1H' : 'SLASH_1H';
+    if (cls === '대검' || cls === '도끼') return v ? 'THRUST_2H' : 'SLASH_2H';
+    if (cls === '창') return v ? 'SWEEP_SPEAR' : 'THRUST_SPEAR';
+    if (cls === '단검/쌍검') return v ? 'CROSS_DAGGER' : 'FLURRY';
+    if (cls === '활') return 'SHOOT';
+    if (cls === '지팡이') return 'CAST';
+    return 'FLURRY';   // 맨손
+  }
+  let tState = 0, lastNow = 0, curKey = '';
+  function nowSec() {
+    try { return (typeof performance !== 'undefined' && performance.now) ? performance.now() / 1000 : Date.now() / 1000; }
+    catch (_) { return Date.now() / 1000; }
+  }
+  function stepTime(key) {
+    const now = nowSec();
+    let dt = now - lastNow; lastNow = now;
+    if (!(dt >= 0) || dt > 0.25) dt = 0.016;
+    if (key !== curKey) { curKey = key; tState = 0; }
+    tState += dt;
+    return tState;
+  }
+
+  let _lastErr = null;
+  function applyState(o) {
+    GI = o.gi || GI;
+    ON.armor = !!o.armor;
+    state.weapon = o.weapon || null;
+    state.off = o.off || null;
+    state.shield = !!o.shield;
+    state.helm = !!o.helm;
+    state.cape = !!o.cape;
+    state.unarmed = !o.armed;
+  }
+
+  // 모션 → 리그 애니/시간 (정지 포즈용: 미리보기·잔상)
+  function poseFor(m, o) {
+    if (m.state === 'dead') return { key: 'DIE', tt: clamp01(m.p) * ANIM_BY_KEY.DIE.dur };
+    if (m.state === 'hit') return { key: 'HIT', tt: clamp01(m.p) * ANIM_BY_KEY.HIT.dur };
+    if (m.state === 'attack') { const k = attackKey(o); return { key: k, tt: clamp01(m.p) * ANIM_BY_KEY[k].dur }; }
+    if (m.state === 'dash') return { key: twoH(o) ? 'DASH_2H' : 'DASH_1H', tt: 0.25 };
+    if (m.state === 'walk') return { key: twoH(o) ? 'WALK_2H' : 'WALK_1H', tt: 0.2 };
+    return { key: 'IDLE', tt: 0.55 };
+  }
+
+  // 주 게임 전투/마을 영웅 렌더 (ctx 는 게임 월드 좌표계)
+  function drawHero(c, o) {
+    if (!ctxOk(c) || !o || !coreReady()) return false;
+    applyState(o);
+    const m = o.motion || {};
+    let key, tt;
+    if (m.state === 'dead') { key = 'DIE'; tt = clamp01(m.p) * ANIM_BY_KEY.DIE.dur; }
+    else if (m.state === 'hit') { key = 'HIT'; tt = clamp01(m.p) * ANIM_BY_KEY.HIT.dur; }
+    else if (m.state === 'attack') { key = attackKey(o); tt = clamp01(m.p) * ANIM_BY_KEY[key].dur; }
+    else if (m.state === 'dash') { key = twoH(o) ? 'DASH_2H' : 'DASH_1H'; tt = stepTime(key); }
+    else if (m.state === 'walk') { key = twoH(o) ? 'WALK_2H' : 'WALK_1H'; tt = stepTime(key); }
+    else { key = 'IDLE'; tt = stepTime('IDLE'); }
+    _lastAnim = key;
+    const anim = ANIM_BY_KEY[key] || ANIM_BY_KEY.IDLE;
+    return drawAnim(c, anim, tt, o.x, o.y, o.scale, o.dir, key !== 'IDLE' && key !== 'WALK_1H' && key !== 'WALK_2H');
+  }
+  let _lastAnim = '';
+
+  // UI 미리보기/초상화 (캔버스 원점 = 발 위치, scale = 옛 drawModularCharacter 의 scale 인자)
+  function drawPreview(c, scale, o) {
+    if (!ctxOk(c) || !o || !coreReady()) return false;
+    applyState(o);
+    return drawAnim(c, ANIM_BY_KEY.IDLE, 0.55, 0, 0, 0.123 * (scale || 1), (o.dir === -1) ? -1 : 1, false);
+  }
+
+  // 대시 잔상 캡처 등 정지 포즈 (오프스크린 캔버스, 원점 = (o.x, o.y))
+  function drawStill(c, o) {
+    if (!ctxOk(c) || !o || !coreReady()) return false;
+    applyState(o);
+    const pf = poseFor(o.motion || {}, o);
+    const anim = ANIM_BY_KEY[pf.key] || ANIM_BY_KEY.IDLE;
+    return drawAnim(c, anim, pf.tt, o.x || 0, o.y || 0, o.scale || 0.28, 1, false);
+  }
+
+  function ctxOk(c) { return !!(c && typeof c.drawImage === 'function'); }
+
+  function drawAnim(c, anim, tt, x, y, scale, dir, withVfx) {
+    ctx = c;
+    C0X = x; C0Y = y; S = scale; GA = 1; GX = 0;
+    const rp = evalAnim(anim, tt);
+    const F = fk(rp.pose);
+    const eqp = resolveEquip(anim);
+    const d = (dir === -1) ? -1 : 1;
+    if (d < 0) { c.save(); c.translate(2 * C0X, 0); c.scale(-1, 1); }
+    try {
+      drawCharacter(rp.pose, F, eqp, undefined, d);
+      if (withVfx && anim.vfx) {
+        try {
+          const st = vfxState(anim, rp.ta, rp.tl, eqp.weapon, eqp.off);
+          if (st) drawVfx(st);
+        } catch (e2) { _lastErr = e2; }
+      }
+    } finally {
+      if (d < 0) c.restore();
+    }
+    return true;
+  }
+
+  return {
+    version: '6.4.2',
+    coreReady: coreReady,
+    drawHero: drawHero,
+    drawPreview: drawPreview,
+    drawStill: drawStill,
+    get lastAnim() { return _lastAnim; },
+    drawSlot: drawSlot,
+    linReq: linReq,
+    RIG: RIG, SLOT: SLOT,
+    get lastError() { return _lastErr; },
+  };
+
+})();
+
+</script>
 <script>
 (() => {
   const SAVE_KEY = 'dot_horde_v1_0_2';
@@ -3527,7 +4924,7 @@ html, body { touch-action: manipulation; }
   function sd2ManKey(kind, style, pose, g) { if (g === 'f') return kind === 'man' ? ('man_f_' + pose) : ('man_f_' + kind + '_' + style + '_' + pose); return kind === 'man' ? ('man_m_' + pose) : ('man_' + kind + '_' + style + '_' + pose); }
   function sd2ManPath(kind, style, pose, g) { if (g === 'f') return kind === 'man' ? `v2/hero/sd2_man/f_man_${pose}.png` : `v2/hero/sd2_man/f_${kind}_${style}_${pose}.png`; return kind === 'man' ? `v2/hero/sd2_man/m_man_${pose}.png` : `v2/hero/sd2_man/m_${kind}_${style}_${pose}.png`; }
   function sd2ManLoad(kind, style, pose, g) { const k = sd2ManKey(kind, style, pose, g); if (ART_IMG[k]) return ART_IMG[k]; return artLoad(k, sd2ManPath(kind, style, pose, g)); }
-  const BUNDLE_VERSION = '1.0.18.1'; // v1.0.18.1 OTA web bundle (누끼·투구 분리·포켓 청소 재추출: 한손검·대검·도끼·창·활 l4f 272장 + 03-render/02-core 무기계열 폴백 가드·창·활 초승달 검기 아크 0) // v1.0.18 OTA web bundle (활 남·여 풀세트 분리 레이어 l4f 54장: 마네킹+헤어 5/7종+표정 3종+장비 12계열+무기 티어 C/E/I/T · 양손·방패 없음 · 순수 활+시위만(화살·검기·궤적·섬광·글로우 베이크 0) · 4f 활 들어 겨누기→귀 뒤까지 빈 시위 만작→시위 튕김·반동→활 내려 복귀 · 활시위 안쪽 흰 포켓 제거) // v1.0.17 OTA web bundle (창 남·여 풀세트 분리 레이어 l4f 54장: 마네킹+헤어 5/7종+표정 3종+장비 12계열+무기 티어 C/E/I/T · 양손·방패 없음 · 4f 허리 뒤 당겨 조준→전방 수평 직선 찌르기→최대 사거리 관통 홀드→창 당겨 복귀 · 만니킨 근접 귀속 슬라이서 · 닫힌 흰 포켓 0) // v1.0.16 OTA web bundle (도끼 남·여 풀세트 분리 레이어 l4f 54장: 마네킹+헤어 5/7종+표정 3종+장비 12계열+무기 티어 C/E/I/T · 양손·방패 없음 · 4f 어깨 뒤 젖혀 준비→수평·대각 강타→바닥 찍기→복귀 · 닫힌 흰 포켓 0) // v1.0.15 OTA web bundle (대검 남·여 풀세트 분리 레이어 l4f 54장: 마네킹+헤어 5/7종+표정 3종+장비 12계열+무기 티어 C/E/I/T · 양손·방패 없음 · 4f 하늘 준비→대각 내려베기→지면 충격→복귀 · fg 합집합 캔버스로 검끝 잘림 0) // v1.0.14 OTA web bundle (한손검 남·여 풀세트 분리 레이어 l4f: 마네킹+헤어 5/7종+표정 3종+장비 12계열+무기 티어 C/E/I/T+방패 세로 방어 레이어 · 블롭 귀속 슬라이서로 검끝 잘림 0 · 한손검 4f 공격 모션) // v1.0.13 OTA web bundle (여캐 민머리·민얼굴 마네킹 + 분리 헤어 5종·표정 3종 · 여캐 활 바람 트레일/화살 제거 · 전투 시야 추가 줌아웃 0.58× · 몬스터 종별 체급 0.72~1.55× · 메인 동료 자율 AI 사냥·복귀) // v1.0.12 OTA web bundle (손4개 walk 수정·고딕 UI 아트·56px 독립 대시·방패 표기/코디 배지·순차 해금·치명타 3단계·Lv 자유 스탯/각성·강화 +16·난이도/골드 리밸런싱) // v1.0.11 OTA web bundle (무기 적응형 공용 스킬+7무기 도감 미리보기 · 통합 코디 옷장(드랍+스킨+헤어/표정) · 강화 오라(강화 단계×스킨 테마·ON/OFF) · 잔상 수정(대시/고변위 돌진만·최대 2·실제 레이어 실루엣) · 망토 이름 정리)
+  const BUNDLE_VERSION = '1.0.19.0'; // v1.0.19.0 OTA web bundle (자체 2D 관절 리깅 HERO_RIG v6.4.2 영웅·초상화·잔상 렌더 + 10등급 linear10 장비 140장 v2/hero/linear10 배치·등급 gi 매핑) // v1.0.18.1 OTA web bundle (누끼·투구 분리·포켓 청소 재추출: 한손검·대검·도끼·창·활 l4f 272장 + 03-render/02-core 무기계열 폴백 가드·창·활 초승달 검기 아크 0) // v1.0.18 OTA web bundle (활 남·여 풀세트 분리 레이어 l4f 54장: 마네킹+헤어 5/7종+표정 3종+장비 12계열+무기 티어 C/E/I/T · 양손·방패 없음 · 순수 활+시위만(화살·검기·궤적·섬광·글로우 베이크 0) · 4f 활 들어 겨누기→귀 뒤까지 빈 시위 만작→시위 튕김·반동→활 내려 복귀 · 활시위 안쪽 흰 포켓 제거) // v1.0.17 OTA web bundle (창 남·여 풀세트 분리 레이어 l4f 54장: 마네킹+헤어 5/7종+표정 3종+장비 12계열+무기 티어 C/E/I/T · 양손·방패 없음 · 4f 허리 뒤 당겨 조준→전방 수평 직선 찌르기→최대 사거리 관통 홀드→창 당겨 복귀 · 만니킨 근접 귀속 슬라이서 · 닫힌 흰 포켓 0) // v1.0.16 OTA web bundle (도끼 남·여 풀세트 분리 레이어 l4f 54장: 마네킹+헤어 5/7종+표정 3종+장비 12계열+무기 티어 C/E/I/T · 양손·방패 없음 · 4f 어깨 뒤 젖혀 준비→수평·대각 강타→바닥 찍기→복귀 · 닫힌 흰 포켓 0) // v1.0.15 OTA web bundle (대검 남·여 풀세트 분리 레이어 l4f 54장: 마네킹+헤어 5/7종+표정 3종+장비 12계열+무기 티어 C/E/I/T · 양손·방패 없음 · 4f 하늘 준비→대각 내려베기→지면 충격→복귀 · fg 합집합 캔버스로 검끝 잘림 0) // v1.0.14 OTA web bundle (한손검 남·여 풀세트 분리 레이어 l4f: 마네킹+헤어 5/7종+표정 3종+장비 12계열+무기 티어 C/E/I/T+방패 세로 방어 레이어 · 블롭 귀속 슬라이서로 검끝 잘림 0 · 한손검 4f 공격 모션) // v1.0.13 OTA web bundle (여캐 민머리·민얼굴 마네킹 + 분리 헤어 5종·표정 3종 · 여캐 활 바람 트레일/화살 제거 · 전투 시야 추가 줌아웃 0.58× · 몬스터 종별 체급 0.72~1.55× · 메인 동료 자율 AI 사냥·복귀) // v1.0.12 OTA web bundle (손4개 walk 수정·고딕 UI 아트·56px 독립 대시·방패 표기/코디 배지·순차 해금·치명타 3단계·Lv 자유 스탯/각성·강화 +16·난이도/골드 리밸런싱) // v1.0.11 OTA web bundle (무기 적응형 공용 스킬+7무기 도감 미리보기 · 통합 코디 옷장(드랍+스킨+헤어/표정) · 강화 오라(강화 단계×스킨 테마·ON/OFF) · 잔상 수정(대시/고변위 돌진만·최대 2·실제 레이어 실루엣) · 망토 이름 정리)
   // Remote live-rate multipliers (overwritten by Supabase remote_config 'live_rates'; default 1× = offline-safe)
   const REMOTE_LIVE = { dropMult: 1, goldMult: 1, expMult: 1, eventLabel: '' };
 
@@ -9136,6 +10533,13 @@ html, body { touch-action: manipulation; }
     let g = S.gender === 'female' ? 'f' : 'm';
     if (typeof frameOverride === 'string' && (frameOverride[0] === 'm' || frameOverride[0] === 'f')) g = frameOverride[0];
     const look = sd2HeroLook();
+    // v1.0.19: 리깅 엔진 미리보기/초상화 (준비 전·실패 시 기존 SD2 프리뷰로 폴백)
+    if (window.HERO_RIG && window.HERO_RIG.coreReady && window.HERO_RIG.coreReady()) {
+      try {
+        const ro = heroRigEquip(look); ro.dir = 1;
+        if (window.HERO_RIG.drawPreview(c, scale, ro)) return true;
+      } catch (_) {}
+    }
     const img = sd2HeroImg(g, 'idle');
     if (!img) return false;
     const h = 80 * (scale || 1);
@@ -9345,6 +10749,13 @@ html, body { touch-action: manipulation; }
   // 현재 영웅의 실제 레이어 스택(cape → man/body → hair → face → armor → helm → weapon)을 오프스크린에 합성 (정면 = +1 기준)
   function _paintHeroGhostLayers(c2, cx, cy) {
     const M = heroMotionState();
+    // v1.0.19: 리깅 잔상(실루엣) — 리깅 영웅과 같은 모습으로 오프스크린 캡처
+    if (window.HERO_RIG && window.HERO_RIG.coreReady && window.HERO_RIG.coreReady()) {
+      try {
+        const ro = heroRigEquip(sd2HeroLook()); ro.x = cx; ro.y = cy; ro.scale = 0.28; ro.motion = _rigMotionOf(M);
+        if (window.HERO_RIG.drawStill(c2, ro)) return true;
+      } catch (_) {}
+    }
     const _W = heroWeaponInfo();
     const cls = _W.armed ? _W.cls : '';
     const look = sd2HeroLook();
@@ -10298,6 +11709,60 @@ html, body { touch-action: manipulation; }
     return null;
   }
 
+  // ═══ v1.0.19 HERO_RIG 연동: 게임 장비/등급 → 리깅 엔진 옵션 ═══════════════════════════════════
+  //  · 게임 등급 8단계(C..G, gi 0..7) → linear10 에셋 gi0..gi7 (상위 호환 클램프 0..9)
+  //  · 무기 클래스 → 리그 무기 토큰, 방패는 한손검일 때만, 망토/투구/갑옷은 착용 중일 때만
+  function _rigGi(v) {
+    try {
+      if (v && typeof v === 'object') {
+        if (typeof gearGrade === 'function') { const g = gearGrade(v.grade); if (g) return g.gi | 0; }
+        if (v.gi != null) return v.gi | 0;
+        return 0;
+      }
+      if (typeof gearGrade === 'function') { const g = gearGrade(v || 'C'); if (g) return g.gi | 0; }
+    } catch (_) {}
+    return 0;
+  }
+  function _rigClampGi(n) { n = Math.round(Number(n) || 0); return n < 0 ? 0 : (n > 9 ? 9 : n); }
+  function heroRigEquip(look) {
+    const _W = heroWeaponInfo();
+    const cls = _W.armed ? _W.cls : '';
+    const wTok = cls === '한손검' ? 'sword_c' : cls === '대검' ? 'great' : cls === '도끼' ? 'axe' : cls === '창' ? 'spear'
+      : cls === '단검/쌍검' ? 'dagger_m' : cls === '활' ? 'bow' : cls === '지팡이' ? 'staff' : null;
+    const g = (look && look.gear) ? look.gear : {};
+    const wGi = _rigClampGi(_rigGi(_W.grade || 'C'));
+    const aGi = _rigClampGi(_rigGi(g.armor || g.helm || g.cape || null));
+    const hGi = _rigClampGi(_rigGi(g.helm || g.armor || null));
+    const cGi = _rigClampGi(_rigGi(g.cape || g.armor || null));
+    const shieldOn = cls === '한손검' && !(S.wardrobe && S.wardrobe.shield === 'none');
+    return {
+      cls: cls, armed: !!_W.armed, weapon: wTok, off: cls === '단검/쌍검' ? 'dagger_o' : null,
+      shield: shieldOn, helm: !!(g.helm), cape: !!g.cape, armor: !!g.armor, atkVar: hero.atkVar || 0,
+      gi: { weapon: wGi, armor: aGi, helm: hGi, cape: cGi, shield: wGi },
+    };
+  }
+  function heroRigOpts(M, look, x, y, faceSign) {
+    const o = heroRigEquip(look);
+    o.x = x; o.y = y; o.scale = 0.28; o.dir = ((faceSign || 1) < 0 ? -1 : 1);
+    let st = 'idle', p = 0;
+    if (M.dead) { st = 'dead'; p = Math.max(0, Math.min(1, 1 - (hero.deathT || 0) / 0.95)); }
+    else if (M.hurtK > 0) { st = 'hit'; p = 1 - Math.max(0, Math.min(1, (hero.hurt || 0) / 0.14)); }
+    else if (M.atk) { st = 'attack'; p = M.atk.p; }
+    else if (M.dashK > 0) st = 'dash';
+    else if (M.moving) st = 'walk';
+    o.motion = { state: st, p: p };
+    return o;
+  }
+  function _rigMotionOf(M) {
+    let st = 'idle', p = 0;
+    if (M.dead) { st = 'dead'; p = Math.max(0, Math.min(1, 1 - (hero.deathT || 0) / 0.95)); }
+    else if (M.hurtK > 0) { st = 'hit'; p = 1 - Math.max(0, Math.min(1, (hero.hurt || 0) / 0.14)); }
+    else if (M.atk) { st = 'attack'; p = M.atk.p; }
+    else if (M.dashK > 0) st = 'dash';
+    else if (M.moving) st = 'walk';
+    return { state: st, p: p };
+  }
+
   function drawHero(x, y) {
     const M = heroMotionState();
     const t = M.t, walk = M.walk || 0, moving = M.moving, grounded = M.grounded, atk = M.atk;
@@ -10362,6 +11827,15 @@ html, body { touch-action: manipulation; }
     }
     // v1.0.11: 강화 오라(순수 코드) — 강화 수치가 세기·밀도, 스킨 테마가 색·모양을 결정
     if (!M.dead) { try { drawEnhAura(x, y, t); } catch (_) {} }
+    // ── v1.0.19: 자체 2D 관절 리깅(HERO_RIG v6.4.2) 영웅 렌더 — 준비 전/실패 시 기존 SD2 경로로 폴백 ──
+    if (window.HERO_RIG && window.HERO_RIG.coreReady && window.HERO_RIG.coreReady()) {
+      try {
+        if (window.HERO_RIG.drawHero(ctx, heroRigOpts(M, look, x, y, faceSign))) {
+          _lastHeroFrame = { rig: true, anim: window.HERO_RIG.lastAnim || '', g: (S.gender === 'female' ? 'f' : 'm'), has: true, name: window.HERO_RIG.lastAnim || '', ready: true, armed: _W.armed, weapon: _W.cls || '', weaponGrade: _W.grade || 'C', artFrame: true, atkGear: false, man: 0, look: _ls, wearHelm: _wearHelm, l4f: null, l4fLayers: null, isWalk: false, fam: null, ph: -1, gearPose: 'rig', gear: look.gear, state: M.dead ? 'dead' : (atk ? ('atk_' + atk.name) : (hero.hurt > 0 ? 'hit' : (!grounded ? 'air' : (moving ? 'walk' : 'idle')))) };
+          return;
+        }
+      } catch (_rigErr) { try { window.__heroRigErr = String((_rigErr && _rigErr.stack) || _rigErr); } catch (_) {} }
+    }
     if (!img) return;
     const fw = img.width || img.naturalWidth, fh = img.height || img.naturalHeight;
 
@@ -18440,6 +19914,7 @@ html, body { touch-action: manipulation; }
         buildCloudSavePayload, uploadSave, restoreSave, fetchLeaderboard, fetchMails, claimMail, mailClaimed, applyMailRewards,
         showRewardAd, watchRewardAd, grantAdReward, canClaimAdReward,
         otaBridge, otaAvailable, otaGetStatus, otaCheckNow, otaClearCache, otaStatusText,
+        HERO_RIG: window.HERO_RIG, heroRigEquip, heroRigOpts,
         openCloudModal, renderCloudModal, bestiaryEntry, damageEnemy, normalizeSaveObject, adoptSaveObject,
       });
     } catch (_) {}
