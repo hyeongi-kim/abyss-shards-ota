@@ -2197,7 +2197,8 @@ window.HERO_RIG = (function () {
   const HELM_OPEN = local('helm', 'open'), HELM_FACE_OFF = C.helmFaceOff;
   const ANKLE_MAX = C.ankleMax, IK_MARGIN = C.ikMargin;
   const CAPE_ORIGIN = RIG.cape.origin, CAPE_W = RIG.cape.w, CAPE_H = RIG.cape.h;
-  const CAPE_ATTACH_REST = C.capeAttach, CAPE_DX = C.capeDx, CAPE_COLS = 4, CAPE_ROWS = 6;
+  // v1.0.19.1: 망토 메시 4×6 → 2×3 (프레임당 클리핑 삼각형 48 → 12, ctx save/clip/transform/drawImage 4× 감소)
+  const CAPE_ATTACH_REST = C.capeAttach, CAPE_DX = C.capeDx, CAPE_COLS = 2, CAPE_ROWS = 3;
   const CAPE_TOP_SLIM_ATTACH = C.capeTopSlim;   // v6.2 slim cape collar ring anchor (torso-local)
 
   function ik2(hip, ax, ay) {
@@ -2991,6 +2992,50 @@ window.HERO_RIG = (function () {
   // ---- 10등급(gi0..gi9) 장비 에셋: 필요할 때만 로드(LRU 18장 상한) ----
   const LIN_FILE = { cape: 'cape_back' };
   const linImgs = {}, linOrder = [];
+  // ---- v1.0.19.1: 1회 다운스케일 미맵(offscreen <canvas>) 캐시 ----
+  //   linear10 원본은 최대 ~1120px PNG 라 매 프레임 축소 샘플링하면 Android WebView 가 크게 버벅인다.
+  //   이미지 로드 완료(imgOk) 후 처음 한 번만 최대 MIP_MAX px 캔버스로 굽고(2배 초과분은 0.5× 단계 축소),
+  //   이후 모든 파트 렌더는 이 표면 { src, w, h } 을 사용한다. 작은 이미지(≤MIP_MAX)는 확대하지 않고 원본 그대로.
+  //   피벗·스케일은 반환 표면의 실제 width/height(w,h) 기준으로 계산하므로 정렬은 원본과 100% 동일.
+  //   캔버스 생성 불가 환경(또는 실패)에서는 원본 Image 로 자동 폴백한다.
+  const MIP_MAX = 340;
+  const mipCache = new Map();   // Image -> { src, w, h, nw, nh }
+  function mipOf(im) {
+    if (!imgOk(im)) return null;
+    let m = mipCache.get(im);
+    if (m) return m;
+    const nw = im.naturalWidth, nh = im.naturalHeight;
+    m = { src: im, w: nw, h: nh, nw: nw, nh: nh };
+    if (max(nw, nh) > MIP_MAX) {
+      try {
+        if (typeof document !== 'undefined' && document.createElement) {
+          let cur = im, cw = nw, ch = nh;
+          while (max(cw, ch) > MIP_MAX * 2) {
+            const hw = max(1, Math.round(cw / 2)), hh = max(1, Math.round(ch / 2));
+            const hc = document.createElement('canvas'); hc.width = hw; hc.height = hh;
+            const hx = hc.getContext('2d');
+            if (!hx) break;
+            hx.imageSmoothingEnabled = true; try { hx.imageSmoothingQuality = 'high'; } catch (_) {}
+            hx.drawImage(cur, 0, 0, hw, hh);
+            cur = hc; cw = hw; ch = hh;
+          }
+          if (max(cw, ch) > MIP_MAX) {
+            const r = MIP_MAX / max(cw, ch);
+            const tw = max(1, Math.round(cw * r)), th = max(1, Math.round(ch * r));
+            const tc = document.createElement('canvas'); tc.width = tw; tc.height = th;
+            const tx = tc.getContext('2d');
+            if (tx) {
+              tx.imageSmoothingEnabled = true; try { tx.imageSmoothingQuality = 'high'; } catch (_) {}
+              tx.drawImage(cur, 0, 0, tw, th);
+              m = { src: tc, w: tw, h: th, nw: nw, nh: nh };
+            }
+          }
+        }
+      } catch (_) { /* 캔버스 생성 실패 → 원본 Image 폴백 */ }
+    }
+    mipCache.set(im, m);
+    return m;
+  }
   function linInt(v) { const n = Math.round(Number(v)); return isFinite(n) ? max(0, min(9, n)) : 0; }
   function linReq(type, gi) {
     gi = linInt(gi);
@@ -3005,7 +3050,10 @@ window.HERO_RIG = (function () {
       const at = linOrder.indexOf(key);
       if (at >= 0 && at !== linOrder.length - 1) { linOrder.splice(at, 1); linOrder.push(key); }
     }
-    while (linOrder.length > 16) { const old = linOrder.shift(); if (old !== key) delete linImgs[old]; }
+    while (linOrder.length > 16) {
+      const old = linOrder.shift();
+      if (old !== key) { const oim = linImgs[old]; if (oim) mipCache.delete(oim); delete linImgs[old]; }
+    }
     return imgOk(im) ? im : null;
   }
 
@@ -3039,26 +3087,39 @@ window.HERO_RIG = (function () {
     }
     const im = linReq(sl.eq, GI[sl.gi || sl.on || 'armor']);
     if (!im) return null;
-    return { img: im, c: sl.H / (im.naturalHeight || 1), ox: sl.fx * (im.naturalWidth || 1), oy: sl.fy * (im.naturalHeight || 1), rot: sl.rot || 0 };
+    const m = mipOf(im); if (!m) return null;
+    // v1.0.19.1: c·ox·oy 모두 반환 표면의 실제 크기(w,h) 기준 — H 는 리그 기준 파트 높이(rig world px)
+    return { img: m, c: sl.H / (m.h || 1), ox: sl.fx * m.w, oy: sl.fy * m.h, rot: sl.rot || 0 };
   }
-  function drawPartRaw(img, origin, p, ang, extra, alpha) {
-    if (!img || !img.complete || !img.naturalWidth) return;
+  // surf: { src, w, h, nw, nh } 미맵 캐시 캔버스(또는 원본 Image 폴백) · origin: 표면 픽셀 기준 피벗
+  //   nw/nh 는 원본 자연 크기. 미맵은 정수 픽셀 반올림으로 rx=w/nw · ry=h/nh 가 아주 조금 어긋나므로
+  //   x축 스케일만 ry/rx 로 보정해 원본 Image 렌더와 같은 리그 월드 폭·피벗을 정확히 유지한다.
+  function drawPartRaw(surf, origin, p, ang, extra, alpha) {
+    if (!surf || !surf.src) return;
     const k = S * (extra || 1);
+    const rx = surf.w / (surf.nw || surf.w), ry = surf.h / (surf.nh || surf.h);
     ctx.save();
     ctx.translate(C0X + S * (p[0] + GX), C0Y + S * p[1]);
     ctx.rotate(rad(ang));
-    ctx.scale(k, k);
+    ctx.scale(k * (ry / rx), k);
     const aa = (alpha === undefined ? 1 : alpha) * GA;
     if (aa < 1) ctx.globalAlpha = aa;
-    ctx.drawImage(img, -origin[0], -origin[1]);
+    ctx.drawImage(surf.src, -origin[0], -origin[1], surf.w, surf.h);
     ctx.restore();
+  }
+  // 리그 원본 파츠(imgs)를 미맵 표면 경유로 그린다 — 자연 픽셀 원점을 표면 좌표로 환산하고
+  // 축소율(ry)만큼 extra 를 키워 리그 월드 파트 크기를 원본 Image 렌더와 동일하게 유지한다.
+  function drawRigRaw(im, origin, p, ang, extra, alpha) {
+    const m = mipOf(im); if (!m) return;
+    const rx = m.w / m.nw, ry = m.h / m.nh;
+    drawPartRaw(m, [origin[0] * rx, origin[1] * ry], p, ang, (extra || 1) / ry, alpha);
   }
   function drawSlot(name, p, ang, extra, alpha) {
     const ov = ovrFor(name);
     if (ov === 'skip') return;
     if (ov) { drawPartRaw(ov.img, [ov.ox, ov.oy], p, ang + ov.rot, (extra || 1) * ov.c, alpha); return; }
     const mm = RIG[name]; if (!mm) return;
-    drawPartRaw(imgsByName(mm.file), mm.origin, p, ang, extra, alpha);
+    drawRigRaw(imgsByName(mm.file), mm.origin, p, ang, extra, alpha);
   }
 
   function capeGrid(pose, F) {
@@ -3089,43 +3150,55 @@ window.HERO_RIG = (function () {
   }
 
   function drawCape(pose, F) {
-    let img = imgs.cape, cw = CAPE_W, ch = CAPE_H;
+    // v1.0.19.1: 원본 대형 PNG(최대 ~980px) 대신 1회 다운스케일된 미맵 캔버스에서 샘플링
+    //   UV(cw, ch) 는 반드시 캐시 캔버스의 실제 width/height 와 일치시킨다.
+    let m = null;
     if (state.cape) {
       const cim = linReq('cape', GI.cape);
-      if (cim) { img = cim; cw = cim.naturalWidth; ch = cim.naturalHeight; }
+      if (cim) m = mipOf(cim);
     }
-    if (!img || !img.complete || !img.naturalWidth) return;
+    if (!m) m = mipOf(imgs.cape);
+    if (!m) return;
+    const img = m.src, cw = m.w, ch = m.h;
     const grid = capeGrid(pose, F);
-    const scr = grid.map(row => row.map(p => [C0X + S * p[0], C0Y + S * p[1]]));
+    for (let j = 0; j <= CAPE_ROWS; j++) {
+      const row = grid[j];
+      for (let i = 0; i <= CAPE_COLS; i++) { const q = row[i]; q[0] = C0X + S * q[0]; q[1] = C0Y + S * q[1]; }
+    }
+    const invC = 1 / CAPE_COLS, invR = 1 / CAPE_ROWS;
     for (let j = 0; j < CAPE_ROWS; j++) {
+      const r0 = grid[j], r1 = grid[j + 1];
+      const v0 = j * invR, v1 = (j + 1) * invR;
+      const sy0 = v0 * ch - 1, sy1 = v1 * ch + 1;
       for (let i = 0; i < CAPE_COLS; i++) {
-        const u0 = i / CAPE_COLS, u1 = (i + 1) / CAPE_COLS;
-        const v0 = j / CAPE_ROWS, v1 = (j + 1) / CAPE_ROWS;
-        const src = [[u0 * cw - 1, v0 * ch - 1], [u1 * cw + 1, v0 * ch - 1],
-                     [u1 * cw + 1, v1 * ch + 1], [u0 * cw - 1, v1 * ch + 1]];
-        const d00 = scr[j][i], d10 = scr[j][i + 1], d11 = scr[j + 1][i + 1], d01 = scr[j + 1][i];
-        tri(img, src[0], src[1], src[2], d00, d10, d11);
-        tri(img, src[0], src[2], src[3], d00, d11, d01);
+        const u0 = i * invC, u1 = (i + 1) * invC;
+        const sx0 = u0 * cw - 1, sx1 = u1 * cw + 1;
+        const d00 = r0[i], d10 = r0[i + 1], d11 = r1[i + 1], d01 = r1[i];
+        tri(img, sx0, sy0, sx1, sy0, sx1, sy1, d00[0], d00[1], d10[0], d10[1], d11[0], d11[1]);
+        tri(img, sx0, sy0, sx1, sy1, sx0, sy1, d00[0], d00[1], d11[0], d11[1], d01[0], d01[1]);
       }
     }
   }
 
-  function tri(img, s0, s1, s2, d0, d1, d2) {
-    const d00 = s1[0] - s0[0], d01 = s2[0] - s0[0], d10 = s1[1] - s0[1], d11 = s2[1] - s0[1];
+  // 스칼라 인자 버전(배열·클로저 할당 제거) — 삼각형 아핀 변환·클리핑 수학은 이전과 동일
+  function tri(img, s0x, s0y, s1x, s1y, s2x, s2y, d0x, d0y, d1x, d1y, d2x, d2y) {
+    const d00 = s1x - s0x, d01 = s2x - s0x, d10 = s1y - s0y, d11 = s2y - s0y;
     const det = d00 * d11 - d01 * d10;
     if (abs(det) < 1e-9) return;
-    const e00 = d1[0] - d0[0], e01 = d2[0] - d0[0], e10 = d1[1] - d0[1], e11 = d2[1] - d0[1];
+    const e00 = d1x - d0x, e01 = d2x - d0x, e10 = d1y - d0y, e11 = d2y - d0y;
     const m00 = (e00 * d11 - e01 * d10) / det, m01 = (-e00 * d01 + e01 * d00) / det;
     const m10 = (e10 * d11 - e11 * d10) / det, m11 = (-e10 * d01 + e11 * d00) / det;
-    const tx = d0[0] - (m00 * s0[0] + m01 * s0[1]), ty = d0[1] - (m10 * s0[0] + m11 * s0[1]);
+    const tx = d0x - (m00 * s0x + m01 * s0y), ty = d0y - (m10 * s0x + m11 * s0y);
     // expand slightly around centroid to hide seams
-    const cx = (d0[0] + d1[0] + d2[0]) / 3, cy = (d0[1] + d1[1] + d2[1]) / 3;
-    const K = 1.6 / Math.max(4, Math.min(40, Math.abs(d2[0] - d0[0]) + Math.abs(d2[1] - d0[1])));
-    const ex = v => cx + (v[0] - cx) * (1 + K * 0.9);
-    const ey = v => cy + (v[1] - cy) * (1 + K * 0.9);
+    const cx = (d0x + d1x + d2x) / 3, cy = (d0y + d1y + d2y) / 3;
+    const K = 1.6 / Math.max(4, Math.min(40, Math.abs(d2x - d0x) + Math.abs(d2y - d0y)));
+    const E = 1 + K * 0.9;
     ctx.save();
     ctx.beginPath();
-    ctx.moveTo(ex(d0), ey(d0)); ctx.lineTo(ex(d1), ey(d1)); ctx.lineTo(ex(d2), ey(d2)); ctx.closePath();
+    ctx.moveTo(cx + (d0x - cx) * E, cy + (d0y - cy) * E);
+    ctx.lineTo(cx + (d1x - cx) * E, cy + (d1y - cy) * E);
+    ctx.lineTo(cx + (d2x - cx) * E, cy + (d2y - cy) * E);
+    ctx.closePath();
     ctx.clip();
     ctx.transform(m00, m10, m01, m11, tx, ty);
     ctx.drawImage(img, 0, 0);
@@ -3180,9 +3253,9 @@ window.HERO_RIG = (function () {
     const PH = (name, side, p, ang) => {
       const d = side === 'F' ? HF : HB;
       const m = RIG[name]; if (!m) return;
-      if (!d) { drawPartRaw(imgsByName(m.file), m.origin, p, ang); return; }
+      if (!d) { drawRigRaw(imgsByName(m.file), m.origin, p, ang); return; }
       const gr = m.grip;
-      drawPartRaw(imgsByName(m.file), [gr[0] - LF * sin(rad(d)), gr[1] - LF * cos(rad(d))], p, ang + d);
+      drawRigRaw(imgsByName(m.file), [gr[0] - LF * sin(rad(d)), gr[1] - LF * cos(rad(d))], p, ang + d);
     };
     const weaponBack = (!!equip.weapon_back || (pose.wpn_back || 0) > 0.5);
     const wp = equip.weapon, off = equip.off;
@@ -3266,6 +3339,25 @@ window.HERO_RIG = (function () {
   }
   function mixc(a, b, w) { return [a[0] + (b[0] - a[0]) * w, a[1] + (b[1] - a[1]) * w, a[2] + (b[2] - a[2]) * w]; }
 
+  // v1.0.19.1: 스타버스트 방사형 글로우 1회 캐시(128×128) — 실패 시 createRadialGradient 폴백
+  let _vfxGlowCv = null, _vfxGlowTried = false;
+  function vfxGlowTex() {
+    if (_vfxGlowTried) return _vfxGlowCv;
+    _vfxGlowTried = true;
+    try {
+      if (typeof document === 'undefined' || !document.createElement) return null;
+      const gv = document.createElement('canvas'); gv.width = 128; gv.height = 128;
+      const gc = gv.getContext('2d'); if (!gc) return null;
+      const rg = gc.createRadialGradient(64, 64, 0, 64, 64, 64);
+      rg.addColorStop(0, 'rgba(255,255,255,0.85)');
+      rg.addColorStop(0.35, 'rgba(150,215,255,0.45)');
+      rg.addColorStop(1, 'rgba(60,120,255,0)');
+      gc.fillStyle = rg; gc.fillRect(0, 0, 128, 128);
+      _vfxGlowCv = gv;
+    } catch (_) { _vfxGlowCv = null; }
+    return _vfxGlowCv;
+  }
+
   function drawVfx(st) {
     ctx.save();
     ctx.globalCompositeOperation = 'lighter';
@@ -3308,11 +3400,20 @@ window.HERO_RIG = (function () {
     for (const f of (st.flashes || [])) fls.push(f);
     for (const fl of fls) {
       const fx = C0X + S * fl.x, fy = C0Y + S * fl.y, r = fl.r * S, a = fl.a;
-      const rg = ctx.createRadialGradient(fx, fy, 0, fx, fy, r * 2.2);
-      rg.addColorStop(0, 'rgba(255,255,255,' + (0.85 * a).toFixed(3) + ')');
-      rg.addColorStop(0.35, 'rgba(150,215,255,' + (0.45 * a).toFixed(3) + ')');
-      rg.addColorStop(1, 'rgba(60,120,255,0)');
-      ctx.fillStyle = rg; ctx.beginPath(); ctx.arc(fx, fy, r * 2.2, 0, TAU); ctx.fill();
+      // v1.0.19.1: 프레임마다 createRadialGradient 를 새로 만들지 않고 1회 구운 128×128 글로우 텍스처를 globalAlpha 로 합성
+      const gt = vfxGlowTex();
+      if (gt) {
+        const R2 = r * 2.2;
+        ctx.globalAlpha = a < 0 ? 0 : (a > 1 ? 1 : a);
+        ctx.drawImage(gt, fx - R2, fy - R2, R2 * 2, R2 * 2);
+        ctx.globalAlpha = 1;
+      } else {
+        const rg = ctx.createRadialGradient(fx, fy, 0, fx, fy, r * 2.2);
+        rg.addColorStop(0, 'rgba(255,255,255,' + (0.85 * a).toFixed(3) + ')');
+        rg.addColorStop(0.35, 'rgba(150,215,255,' + (0.45 * a).toFixed(3) + ')');
+        rg.addColorStop(1, 'rgba(60,120,255,0)');
+        ctx.fillStyle = rg; ctx.beginPath(); ctx.arc(fx, fy, r * 2.2, 0, TAU); ctx.fill();
+      }
       for (let k = 0; k < 10; k++) {
         const ang = -Math.PI / 2 + k * TAU / 10 + 0.18;
         const isLong = (k % 2 === 0);
@@ -4924,7 +5025,7 @@ window.HERO_RIG = (function () {
   function sd2ManKey(kind, style, pose, g) { if (g === 'f') return kind === 'man' ? ('man_f_' + pose) : ('man_f_' + kind + '_' + style + '_' + pose); return kind === 'man' ? ('man_m_' + pose) : ('man_' + kind + '_' + style + '_' + pose); }
   function sd2ManPath(kind, style, pose, g) { if (g === 'f') return kind === 'man' ? `v2/hero/sd2_man/f_man_${pose}.png` : `v2/hero/sd2_man/f_${kind}_${style}_${pose}.png`; return kind === 'man' ? `v2/hero/sd2_man/m_man_${pose}.png` : `v2/hero/sd2_man/m_${kind}_${style}_${pose}.png`; }
   function sd2ManLoad(kind, style, pose, g) { const k = sd2ManKey(kind, style, pose, g); if (ART_IMG[k]) return ART_IMG[k]; return artLoad(k, sd2ManPath(kind, style, pose, g)); }
-  const BUNDLE_VERSION = '1.0.19.0'; // v1.0.19.0 OTA web bundle (자체 2D 관절 리깅 HERO_RIG v6.4.2 영웅·초상화·잔상 렌더 + 10등급 linear10 장비 140장 v2/hero/linear10 배치·등급 gi 매핑) // v1.0.18.1 OTA web bundle (누끼·투구 분리·포켓 청소 재추출: 한손검·대검·도끼·창·활 l4f 272장 + 03-render/02-core 무기계열 폴백 가드·창·활 초승달 검기 아크 0) // v1.0.18 OTA web bundle (활 남·여 풀세트 분리 레이어 l4f 54장: 마네킹+헤어 5/7종+표정 3종+장비 12계열+무기 티어 C/E/I/T · 양손·방패 없음 · 순수 활+시위만(화살·검기·궤적·섬광·글로우 베이크 0) · 4f 활 들어 겨누기→귀 뒤까지 빈 시위 만작→시위 튕김·반동→활 내려 복귀 · 활시위 안쪽 흰 포켓 제거) // v1.0.17 OTA web bundle (창 남·여 풀세트 분리 레이어 l4f 54장: 마네킹+헤어 5/7종+표정 3종+장비 12계열+무기 티어 C/E/I/T · 양손·방패 없음 · 4f 허리 뒤 당겨 조준→전방 수평 직선 찌르기→최대 사거리 관통 홀드→창 당겨 복귀 · 만니킨 근접 귀속 슬라이서 · 닫힌 흰 포켓 0) // v1.0.16 OTA web bundle (도끼 남·여 풀세트 분리 레이어 l4f 54장: 마네킹+헤어 5/7종+표정 3종+장비 12계열+무기 티어 C/E/I/T · 양손·방패 없음 · 4f 어깨 뒤 젖혀 준비→수평·대각 강타→바닥 찍기→복귀 · 닫힌 흰 포켓 0) // v1.0.15 OTA web bundle (대검 남·여 풀세트 분리 레이어 l4f 54장: 마네킹+헤어 5/7종+표정 3종+장비 12계열+무기 티어 C/E/I/T · 양손·방패 없음 · 4f 하늘 준비→대각 내려베기→지면 충격→복귀 · fg 합집합 캔버스로 검끝 잘림 0) // v1.0.14 OTA web bundle (한손검 남·여 풀세트 분리 레이어 l4f: 마네킹+헤어 5/7종+표정 3종+장비 12계열+무기 티어 C/E/I/T+방패 세로 방어 레이어 · 블롭 귀속 슬라이서로 검끝 잘림 0 · 한손검 4f 공격 모션) // v1.0.13 OTA web bundle (여캐 민머리·민얼굴 마네킹 + 분리 헤어 5종·표정 3종 · 여캐 활 바람 트레일/화살 제거 · 전투 시야 추가 줌아웃 0.58× · 몬스터 종별 체급 0.72~1.55× · 메인 동료 자율 AI 사냥·복귀) // v1.0.12 OTA web bundle (손4개 walk 수정·고딕 UI 아트·56px 독립 대시·방패 표기/코디 배지·순차 해금·치명타 3단계·Lv 자유 스탯/각성·강화 +16·난이도/골드 리밸런싱) // v1.0.11 OTA web bundle (무기 적응형 공용 스킬+7무기 도감 미리보기 · 통합 코디 옷장(드랍+스킨+헤어/표정) · 강화 오라(강화 단계×스킨 테마·ON/OFF) · 잔상 수정(대시/고변위 돌진만·최대 2·실제 레이어 실루엣) · 망토 이름 정리)
+  const BUNDLE_VERSION = '1.0.19.1'; // v1.0.19.1 OTA web bundle (리깅 렉 최적화: 망토 메시 4×6→2×3 · linear10·RIG 파츠 1회 다운스케일 미맵 캔버스 캐시(최대 340px) · VFX 스타버스트 글로우 텍스처 캐시 · 피벗·스케일은 표면 실제 크기 기준으로 100% 동일) // v1.0.19.0 OTA web bundle (자체 2D 관절 리깅 HERO_RIG v6.4.2 영웅·초상화·잔상 렌더 + 10등급 linear10 장비 140장 v2/hero/linear10 배치·등급 gi 매핑) // v1.0.18.1 OTA web bundle (누끼·투구 분리·포켓 청소 재추출: 한손검·대검·도끼·창·활 l4f 272장 + 03-render/02-core 무기계열 폴백 가드·창·활 초승달 검기 아크 0) // v1.0.18 OTA web bundle (활 남·여 풀세트 분리 레이어 l4f 54장: 마네킹+헤어 5/7종+표정 3종+장비 12계열+무기 티어 C/E/I/T · 양손·방패 없음 · 순수 활+시위만(화살·검기·궤적·섬광·글로우 베이크 0) · 4f 활 들어 겨누기→귀 뒤까지 빈 시위 만작→시위 튕김·반동→활 내려 복귀 · 활시위 안쪽 흰 포켓 제거) // v1.0.17 OTA web bundle (창 남·여 풀세트 분리 레이어 l4f 54장: 마네킹+헤어 5/7종+표정 3종+장비 12계열+무기 티어 C/E/I/T · 양손·방패 없음 · 4f 허리 뒤 당겨 조준→전방 수평 직선 찌르기→최대 사거리 관통 홀드→창 당겨 복귀 · 만니킨 근접 귀속 슬라이서 · 닫힌 흰 포켓 0) // v1.0.16 OTA web bundle (도끼 남·여 풀세트 분리 레이어 l4f 54장: 마네킹+헤어 5/7종+표정 3종+장비 12계열+무기 티어 C/E/I/T · 양손·방패 없음 · 4f 어깨 뒤 젖혀 준비→수평·대각 강타→바닥 찍기→복귀 · 닫힌 흰 포켓 0) // v1.0.15 OTA web bundle (대검 남·여 풀세트 분리 레이어 l4f 54장: 마네킹+헤어 5/7종+표정 3종+장비 12계열+무기 티어 C/E/I/T · 양손·방패 없음 · 4f 하늘 준비→대각 내려베기→지면 충격→복귀 · fg 합집합 캔버스로 검끝 잘림 0) // v1.0.14 OTA web bundle (한손검 남·여 풀세트 분리 레이어 l4f: 마네킹+헤어 5/7종+표정 3종+장비 12계열+무기 티어 C/E/I/T+방패 세로 방어 레이어 · 블롭 귀속 슬라이서로 검끝 잘림 0 · 한손검 4f 공격 모션) // v1.0.13 OTA web bundle (여캐 민머리·민얼굴 마네킹 + 분리 헤어 5종·표정 3종 · 여캐 활 바람 트레일/화살 제거 · 전투 시야 추가 줌아웃 0.58× · 몬스터 종별 체급 0.72~1.55× · 메인 동료 자율 AI 사냥·복귀) // v1.0.12 OTA web bundle (손4개 walk 수정·고딕 UI 아트·56px 독립 대시·방패 표기/코디 배지·순차 해금·치명타 3단계·Lv 자유 스탯/각성·강화 +16·난이도/골드 리밸런싱) // v1.0.11 OTA web bundle (무기 적응형 공용 스킬+7무기 도감 미리보기 · 통합 코디 옷장(드랍+스킨+헤어/표정) · 강화 오라(강화 단계×스킨 테마·ON/OFF) · 잔상 수정(대시/고변위 돌진만·최대 2·실제 레이어 실루엣) · 망토 이름 정리)
   // Remote live-rate multipliers (overwritten by Supabase remote_config 'live_rates'; default 1× = offline-safe)
   const REMOTE_LIVE = { dropMult: 1, goldMult: 1, expMult: 1, eventLabel: '' };
 
