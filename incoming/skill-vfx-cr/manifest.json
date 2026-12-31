@@ -1,0 +1,273 @@
+{
+  "pack": "skill-vfx-cr",
+  "game": "심연의 파편 : 균열 키우기",
+  "batch": 1,
+  "frame_w": 256,
+  "frame_h": 256,
+  "frames": 4,
+  "fps": 12,
+  "sheet_layout": "4x1 horizontal, 1024x256, equal 256px cells",
+  "frame_order": [
+    "telegraph(전조)",
+    "release(발생)",
+    "climax(절정)",
+    "aftermath(잔향)"
+  ],
+  "alpha": "straight RGBA, authored directly in alpha (no chroma-key background)",
+  "skills": [
+    {
+      "id": "vfx_arrow_shot",
+      "tier": "C",
+      "enemy_id": "al1",
+      "enemy": "수련 궁수",
+      "name": "화살 발사",
+      "color": "#34d399",
+      "fps": 12,
+      "blend_hint": "add",
+      "frame_files": [
+        "frames/vfx_arrow_shot_f0.png",
+        "frames/vfx_arrow_shot_f1.png",
+        "frames/vfx_arrow_shot_f2.png",
+        "frames/vfx_arrow_shot_f3.png"
+      ],
+      "frames_sha256": [
+        "425dcd978a8a0392f83b941bd9e942bc1a0df3a8cea2ef520590d066c8b5d098",
+        "2f620b8f4ffaf516484e868bc4bb431cd9e9ba785e9a5de2cf526d2c831aad5a",
+        "d3d2fb616c3d99d825fc7b15529a3fe6028f599444c7dfe86cda52a00da90bd9",
+        "ab0a2e65233082da02290456fc850cf4339043b6566ac5c074edaf047435892c"
+      ],
+      "sheet": "sheets/vfx_arrow_shot.png",
+      "sheet_sha256": "df2024410272055e207a6fe49dc64b7a5b039b30182a81d99459680dcec90317"
+    },
+    {
+      "id": "vfx_shield_bash",
+      "tier": "C",
+      "enemy_id": "al2",
+      "enemy": "강철 방패병",
+      "name": "방패 치기",
+      "color": "#94a3b8",
+      "fps": 12,
+      "blend_hint": "normal",
+      "frame_files": [
+        "frames/vfx_shield_bash_f0.png",
+        "frames/vfx_shield_bash_f1.png",
+        "frames/vfx_shield_bash_f2.png",
+        "frames/vfx_shield_bash_f3.png"
+      ],
+      "frames_sha256": [
+        "0599f4b129c4f8147b3006dad97164144c8d1e9e33df3403a6ba230187c884e0",
+        "f8837ca1eff5b66ef2eeef5e13520b2b8951ce3f0e351429fb796c9a0606c0cb",
+        "2880680f76416a385f7150cd0eba04c0073cd876fbd03ac73f1e94b1137745be",
+        "6b26450c2bfe6693f48abb280b44985e563f99928047b9bcd7b1e0a38fe13f4b"
+      ],
+      "sheet": "sheets/vfx_shield_bash.png",
+      "sheet_sha256": "04d257832bcd8b4bd0d11bb47fcb0d6b4dd57edb5c4fe5c93b76042c2ad7de30"
+    },
+    {
+      "id": "vfx_coin_toss",
+      "tier": "C",
+      "enemy_id": "al3",
+      "enemy": "골드 고블린",
+      "name": "동전 던지기",
+      "color": "#facc15",
+      "fps": 12,
+      "blend_hint": "normal",
+      "frame_files": [
+        "frames/vfx_coin_toss_f0.png",
+        "frames/vfx_coin_toss_f1.png",
+        "frames/vfx_coin_toss_f2.png",
+        "frames/vfx_coin_toss_f3.png"
+      ],
+      "frames_sha256": [
+        "f37e5f3731cf3430e2e2d2029f9b0996486db170513c1f023ed98b3165716505",
+        "882e37e334aa1d2514d5b9f32c5177adee4b9555bdcd00dc23ac275dbe8c7b40",
+        "640762cc645d0ad93e6e08782f11ad4823a252210160b2e1eecbf7ad9bde489c",
+        "7d8fe71056cb863a613272a335cf5464e5691b50a4d1f6c9d0659684834f74d8"
+      ],
+      "sheet": "sheets/vfx_coin_toss.png",
+      "sheet_sha256": "a49d8902c472a86c32440eddb333ff4c1995cee5b2d330fdcd32d974063e68c5"
+    },
+    {
+      "id": "vfx_ambush_slash",
+      "tier": "C",
+      "enemy_id": "al4",
+      "enemy": "단검 도적",
+      "name": "기습 베기",
+      "color": "#cbd5e1",
+      "fps": 12,
+      "blend_hint": "add",
+      "frame_files": [
+        "frames/vfx_ambush_slash_f0.png",
+        "frames/vfx_ambush_slash_f1.png",
+        "frames/vfx_ambush_slash_f2.png",
+        "frames/vfx_ambush_slash_f3.png"
+      ],
+      "frames_sha256": [
+        "097b131ce0063a44dbae6d7cb715ea4f75a608bab852ac183bb3065e7b763921",
+        "feaaacfeaaee18de3783a4f6781fb0765dfb2e8897a8c0966e7d21f307607b70",
+        "27bf6bf7d43913bd3c7e7f2f43ca28fc68459385f60a12b168fd2a4f1992b029",
+        "fcecfe2b71c185390a30d7b6698e9db27a516adc7e6c5ed02bcf863d5f7ba2bc"
+      ],
+      "sheet": "sheets/vfx_ambush_slash.png",
+      "sheet_sha256": "33bb0a41c8f8be7e711a74ed81e8a014d8da7ac966bb6adcf28d8866201511d3"
+    },
+    {
+      "id": "vfx_pierce_rain",
+      "tier": "R",
+      "enemy_id": "al5",
+      "enemy": "숲의 궁수",
+      "name": "관통 화살비",
+      "color": "#22c55e",
+      "fps": 12,
+      "blend_hint": "add",
+      "frame_files": [
+        "frames/vfx_pierce_rain_f0.png",
+        "frames/vfx_pierce_rain_f1.png",
+        "frames/vfx_pierce_rain_f2.png",
+        "frames/vfx_pierce_rain_f3.png"
+      ],
+      "frames_sha256": [
+        "bf4836f6b757bdef24fbdd25223b3c0bdd83227a2c3d7d71f42be075cd46d0c2",
+        "14b30abb6b9d82a76a81b0a9739e8a4b5839b154d3eeea636faa73c87e9e5cef",
+        "024abe23bd7d66b7189bc4c84103992b0c543703ad05c1ab6b91d9863c30eda7",
+        "af83b9b44d1e023d31111fbc13548657a11d39638f9941e9f73a018fe47bccdd"
+      ],
+      "sheet": "sheets/vfx_pierce_rain.png",
+      "sheet_sha256": "c200f760a9275c55b08dff23129a05c3344efc82957f4ae01e58b775c250918c"
+    },
+    {
+      "id": "vfx_wind_blade",
+      "tier": "R",
+      "enemy_id": "al6",
+      "enemy": "바람 정찰병",
+      "name": "바람 칼날",
+      "color": "#38bdf8",
+      "fps": 12,
+      "blend_hint": "add",
+      "frame_files": [
+        "frames/vfx_wind_blade_f0.png",
+        "frames/vfx_wind_blade_f1.png",
+        "frames/vfx_wind_blade_f2.png",
+        "frames/vfx_wind_blade_f3.png"
+      ],
+      "frames_sha256": [
+        "55c1b4fdb35c988280b34891fb2d30a338a3447dac106e4484d3bac074516a65",
+        "f2656339117cc54fd720ce77ff518a6d7a3537d2ed005d571fb9b222ed0bc782",
+        "5fe82cc51570a6a18e6bd8091434ef74b37d0ef444a18cb9060d93376b0ee72e",
+        "067c9e4f6399b9084f89e7750234857df08f13c8cb33f1d94961b07652bdfece"
+      ],
+      "sheet": "sheets/vfx_wind_blade.png",
+      "sheet_sha256": "6e9217b93a530f67c75f3113faa74b108f4d863edd10da3d9ef57974f45a815f"
+    },
+    {
+      "id": "vfx_treasure_bomb",
+      "tier": "R",
+      "enemy_id": "al7",
+      "enemy": "보물 고블린",
+      "name": "보물 폭탄",
+      "color": "#fbbf24",
+      "fps": 12,
+      "blend_hint": "normal",
+      "frame_files": [
+        "frames/vfx_treasure_bomb_f0.png",
+        "frames/vfx_treasure_bomb_f1.png",
+        "frames/vfx_treasure_bomb_f2.png",
+        "frames/vfx_treasure_bomb_f3.png"
+      ],
+      "frames_sha256": [
+        "a09e49e7f7ca994b5399e5879dbe8d5b6dfa5b959e6b00f79f6c5771a8592eec",
+        "cd24fee2ac2ea0e46907dcfc1c2245f452f2a476125ac10b8beb6c93000a10b1",
+        "f6eee212cab602bffaf025866c13f656ce3b83ff70c1d44e47d3d73fccdc59bb",
+        "c76be86f3e45e0b9ae1272678fba19b53666af846957b03fba6e81cec4df6dfe"
+      ],
+      "sheet": "sheets/vfx_treasure_bomb.png",
+      "sheet_sha256": "82543a0ed959e95ef4bef419b1a84f04b6c92168761d60d18defcafa2c4afd29"
+    },
+    {
+      "id": "vfx_ice_arrow",
+      "tier": "R",
+      "enemy_id": "al8",
+      "enemy": "얼음 마법사",
+      "name": "빙결 화살",
+      "color": "#67e8f9",
+      "fps": 12,
+      "blend_hint": "add",
+      "frame_files": [
+        "frames/vfx_ice_arrow_f0.png",
+        "frames/vfx_ice_arrow_f1.png",
+        "frames/vfx_ice_arrow_f2.png",
+        "frames/vfx_ice_arrow_f3.png"
+      ],
+      "frames_sha256": [
+        "66e4a39f94ee783a293d2ec0337e0fad25b1b89ff9141d19b307197a16678a9b",
+        "a8f438b8639d4fdc3059b87e32b0bae7d74adec53fca88f2b2dddf2c0f4eb671",
+        "ac69dff2abede544c3acf0d82117f6d5954f64a1fa46d4edb4ac5c2366b80b5f",
+        "e1036a3061c763cc0431fc2bfa529a93cc2844d43e0b87c8f8b6d09c13a8b6c6"
+      ],
+      "sheet": "sheets/vfx_ice_arrow.png",
+      "sheet_sha256": "b2075a24b69f8976d49e804ccbbace193e52a4babef98cc865b45477c9ec4ce2"
+    },
+    {
+      "id": "vfx_bleed_bite",
+      "tier": "R",
+      "enemy_id": "al9",
+      "enemy": "사냥꾼 늑대",
+      "name": "출혈 물기",
+      "color": "#ef4444",
+      "fps": 12,
+      "blend_hint": "normal",
+      "frame_files": [
+        "frames/vfx_bleed_bite_f0.png",
+        "frames/vfx_bleed_bite_f1.png",
+        "frames/vfx_bleed_bite_f2.png",
+        "frames/vfx_bleed_bite_f3.png"
+      ],
+      "frames_sha256": [
+        "75819a3dba9e78f0e8662402e5a4c1e3fcd1138fb48f029a01d1a8915a0a5ba1",
+        "1f8d0a39a5542968365c3d3ae6655f920f0d26b29b44181342cf3fed2849f5df",
+        "bd50b13a14aad078d1dac808ac8ffb0f0d0d043847cd533fe2c543f40e9132cf",
+        "49d961bf97f182c10fada298b3ad99aa2dcee2a2cf3461d65b0f67c7a25e32ba"
+      ],
+      "sheet": "sheets/vfx_bleed_bite.png",
+      "sheet_sha256": "e1f3fb95abb297cf495d001d69ce153d46c058c3390b12811e63c96b8b337cfd"
+    },
+    {
+      "id": "vfx_duel_thrust",
+      "tier": "R",
+      "enemy_id": "al10",
+      "enemy": "결투장 검사",
+      "name": "견제 찌르기",
+      "color": "#e879f9",
+      "fps": 12,
+      "blend_hint": "add",
+      "frame_files": [
+        "frames/vfx_duel_thrust_f0.png",
+        "frames/vfx_duel_thrust_f1.png",
+        "frames/vfx_duel_thrust_f2.png",
+        "frames/vfx_duel_thrust_f3.png"
+      ],
+      "frames_sha256": [
+        "2f6ec6c295ea7621bd515480d05a00577b9d5c3573d11cffe81348b13ff4cf85",
+        "dca10e9315e5802f2572f482b028a1645d222e6480bb98cd26d168dd19b17aa3",
+        "4499877ac6a2b55aac1a310ed41b49e1e2be67648497dc97f0c62bb47ab16760",
+        "522586205de885dca4523b438842e0c225d24acb9714454eb221971624e033e7"
+      ],
+      "sheet": "sheets/vfx_duel_thrust.png",
+      "sheet_sha256": "1467b3c32563741f1386caf747344585453bb86c857407d042ce508836b48c0b"
+    }
+  ],
+  "blend_hint": {
+    "vfx_arrow_shot": "add",
+    "vfx_shield_bash": "normal",
+    "vfx_coin_toss": "normal",
+    "vfx_ambush_slash": "add",
+    "vfx_pierce_rain": "add",
+    "vfx_wind_blade": "add",
+    "vfx_treasure_bomb": "normal",
+    "vfx_ice_arrow": "add",
+    "vfx_bleed_bite": "normal",
+    "vfx_duel_thrust": "add"
+  },
+  "blend_hint_note": "add = additive/screen glow-style VFX (energy, light, slash); normal = straight alpha blend (solid objects: steel shards, coins, orb, fangs)",
+  "sha256": "per frame in skills[].frames_sha256, per sheet in skills[].sheet_sha256"
+}
