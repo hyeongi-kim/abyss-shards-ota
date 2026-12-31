@@ -1,7 +1,7 @@
 # 4직업 확장 — 신규 무기 4종 샘플 & HERO_RIG 피팅 명세
 
 > 브랜치: `feat/class4-rig-samples` (base `main` = `ef9351f`, v1.0.19.1 — **`main` 무수정**)
-> 작성: 2026-12-30 (KST) · 대상 엔진: `HERO_RIG` **v6.4.10-class4** (보조단검 `dagger_o` **상시 역수 그립 `rot: 180`** · `OFF_BLADE_FLIP` 삭제 · `FLURRY` 2타 B / `CROSS_DAGGER` B 밑→위 궤적 재정렬 · `DASH_1H`/`DASH_2H` 방패·닌자·마법사 텔레포트·고개 숙임 · 클로 스크래치 1.5× · `SWORD_TIP` 완드/클로 스케일 수정)
+> 작성: 2026-12-30 (KST) · 갱신: 2026-12-31 (KST) · 대상 엔진: `HERO_RIG` **v6.4.11-class4** (v6.4.10: 보조단검 `dagger_o` **상시 역수 그립 `rot: 180`** · `OFF_BLADE_FLIP` 삭제 · `FLURRY` 2타 B / `CROSS_DAGGER` B 밑→위 궤적 재정렬 · `DASH_1H`/`DASH_2H` 방패·닌자·마법사 텔레포트 · 클로 스크래치 1.5× · `SWORD_TIP` 완드/클로 스케일 수정 / **v6.4.11**: `DASH_1H`·`DASH_2H` 고개 `head` **−16°**(시선 정면·목 이음새 유지) · `clawScratchInto` **대폭 확대**(길이 440·간격 34·굵기 17.5·휨 0.20·전방 앵커 이동))
 > 이 문서는 v1.0.20 통합용 **정확한 SLOT 수치·앵커·레이어 순서·모션 매핑·포즈 수정값·`@kimhyeongi309` 생산 인계**를 담는다.
 
 > **v6.4.3-class4 (2026-12-30) 한 줄 요약** — ① 망토(`cape_back`·`cape_top_slim`·`drawCape`) **전면 폐기** ⇒ 신규 제작 160장 → **100장** ② 창(`spear`) **가로 슬림 `sx 0.42`** ③ **모든 손 180° 정방향 그립**(검지·엄지가 무기 끝을 향함, SHOOT 활 손은 보정값 유지·시위 손은 활 손과 같은 정면 그립) ④ **클로는 주먹 숨기고 손목 관절에 건틀릿 고정** ⑤ **어깨 앵커를 셔츠 어깨선 위로 상향** ⑥ `WALK_2H`·`DASH_1H`(방패돌격)·`DASH_2H`·`SLASH_1H`·`THRUST_1H`·`THRUST_2H`·`THRUST_SPEAR` 포즈 수정 ⑦ 2H 전용 모션에서 보조무기·마도서·방패 숨김 ⑧ 보조무기(보조단검·클로) 장착 시 보조손 가드 자세.
@@ -18,6 +18,8 @@
 
 > **v6.4.10-class4 (2026-12-31) 한 줄 요약** — 현기님 `"엄지 쪽에 칼날이 가 있다고 첫 시작이"` / `"그러다가 갑자기 새끼 쪽으로 칼날이 갔다고"` / `"왜 역수가 아니라 정수로 하냐고"` / `"교차베기 쌍수도"` / `"그것도 저거처럼 궤적이랑 역수 상태로 시원하게 위로 올려"` / `"대시에서 방패가 방향이 좌우반전된 거 같은데"` / `"쌍검하고 클로 같은 경우는 닌자 대시처럼 양팔을 뒤로 뻗는 느낌으로"` / `"마법사는 대시가 아니라 텔레포트여야 하는데"` / `"대시할 때 목이 너무 정면을 바라보고 꼿꼿이 서 있다"` / `"갑옷 이음새에서 목이 떨어져 나온 것처럼"` / `"클로는 VFX가 좀 작네"` / `"완드는 VFX가 완전히 떨어진 허공에서"`. ① **보조단검(`dagger_o`) 상시 역수 그립**: `SLOT.dagger_o.rot: 180` **한 규칙**(손 `handB = F.swordB.ang`, 위(−y)=엄지·검지=**포멜**, 아래(+y)=새끼=**칼날**) — 애니별 시간창 `OFF_BLADE_FLIP`·`offBladeFlipAt`·`pose.offBladeFlip` **완전 삭제**(중간 반전 0). ② **`FLURRY` 2타 B**: `wristB` 0.215/**262**·0.250/**233**·0.300/**155**·0.34/**169**·0.36/**181**·0.395/**228** + **0.33 키 신설(170)** → 그려진 칼날 150→**202(↓↙ f8)**→120(f9)→**90(→ f10)**→86→74→62→가드 58, `arcInto` **−173.3°**(154.9→−18.5, R 336.4) 아래→앞위. ③ **`CROSS_DAGGER` B**: `wristB` 0.06/**225**·0.11/**210**·0.16/**195**·0.21/**250**·0.27/**250**·0.37/**200**·0.53/**210**, B 스윙 창 `0.15→0.13`, `arcInto` **−171.4°**(146.5→−24.9, R 280) — 0.21 충격 **X 교차(F 140° ╲ · B 55° ╱)** 유지. ④ **`DASH_1H`/`DASH_2H`**: 고개 `head` **+14°**(angH 56, 상체 기울기와 정렬·목 이음새 정합), `DASH_1H` 방패돌격 `shield_pose` = `{armB_upper 94, armB_fore 30, shield_dx −40, shield_dy 30, shield_ang −98}`(런타임 방패각 **+16°** — 돌진 방향으로 기울여 전면이 앞을 향함, 눈은 방패 위로), 쌍수(보조단검·양손 클로) **`ninja_pose`** 양팔 뒤로 뻗음, 마법사(`staff`/`wand`) **`mage_keys` 텔레포트**(응축→블링크 아웃→전방 `rootX +130` 재등장→정착, 루프용 2차 소멸). ⑤ **클로 스크래치 VFX 1.5×**(`Ls` 250→290, 3줄 간격 17→25.5, 굵기 8→12, 휨 0.14→0.17) · **`SWORD_TIP.wand` `[0,−230.74]`**(보석 중심)·**`claw` `[18.19,−183.53]` / `claw_off` `[−18.19,−183.53]`**(발톱 끝, 렌더 스케일 환산). ⑥ `version: '6.4.10-class4'` + 뷰어 부제.
 
+> **v6.4.11-class4 (2026-12-31) 한 줄 요약** — 현기님 `"목이붙은건좋은데 아래를보고있잖아"` / `"우리그리고  클로vfx 크기도 좀 크우자고하지않앗야 아직도 시원찮네"`. ① **`DASH_1H`·`DASH_2H` 고개 `head` 14° → −16°**(모든 키) — `angH = pelvis+torso+head` 이므로 14° 는 angH 56°(과도한 숙임), 0~−2° 도 angH 40~42° 로 여전히 아래를 봄. 3×·전신 렌더 스윕으로 **−16°(angH 24~29°)** 확정: 눈은 앞을 똑바로 보고 고개는 돌진 방향으로 자연스럽게 기울며, 턱이 갑옷 깃을 덮어 목 이음새 유지(뚫린 틈 0px, `HEAD_ATTACH`·다른 15모션 무변경). ② **클로 스크래치 VFX 대폭 확대**: `Ls` 290→**440**(`min(440,max(360,L*1.05))`), 3줄 간격 25.5→**34**(`CLAW_SCRATCH_OFF*2.0`), 굵기 12→**17.5**, 휨 0.17→**0.20**, 시작점을 `clearX = max(torso.x+105, head.x+110)` 까지 진행방향으로 밀어 얼굴·몸통을 가리지 않게 함(전방 이동 63~283px). `FLURRY` 3타·`CROSS_DAGGER` X 교차·`SLASH_1H`(클로) 전부 시원하게 커짐 — 1.0× 뷰어에서는 FLURRY/CROSS 우측 끝 ~20~30%가 캔버스 경계 밖, 0.8× 이하에서 전체 확인. ③ `version: '6.4.11-class4'` + 뷰어 부제.
+
 ---
 
 ## 0. 이 브랜치 산출물
@@ -32,7 +34,7 @@
 | `incoming/class4-samples/class4_rig_fit_preview.png` | **v6.4.3-class4 반영** 4직업 착용 합성 프리뷰 1장 (1800×1874) |
 | `incoming/class4-samples/manifest.json` | 파일 해시·QA·피벗·SLOT 기계 판독용 |
 | `docs/class4-rig-spec.md` | 이 문서 |
-| (워크스페이스, 저장소 밖) `mini-apps/hero-rig-viewer/` | 전 모션 검수 뷰어 미니앱 `리깅 전 모션 검수 뷰어` (v6.4.10-class4, 망토 토글 제거, `손F/B 회전` 표시 — 손 각도는 실제 고정값, 슬래시 궤적 초승달 원호 `)`, 보조단검 **상시 역수 `rot: 180`**(중간 반전 없음), `FLURRY` 2타 B 밑→위(202→120→90→86→74→62), `CROSS_DAGGER` B 밑→위 + X 교차, `DASH_1H` 방패돌격(+16°)·쌍수 닌자 대시·마법사 텔레포트, `DASH_1H/2H` 고개 +14°, 클로 스크래치 1.5×) |
+| (워크스페이스, 저장소 밖) `mini-apps/hero-rig-viewer/` | 전 모션 검수 뷰어 미니앱 `리깅 전 모션 검수 뷰어` (v6.4.11-class4, 망토 토글 제거, `손F/B 회전` 표시 — 손 각도는 실제 고정값, 슬래시 궤적 초승달 원호 `)`, 보조단검 **상시 역수 `rot: 180`**(중간 반전 없음), `FLURRY` 2타 B 밑→위(202→120→90→86→74→62), `CROSS_DAGGER` B 밑→위 + X 교차, `DASH_1H` 방패돌격(+16°)·쌍수 닌자 대시·마법사 텔레포트, `DASH_1H/2H` 고개 **−16°(시선 정면)**, 클로 스크래치 **대폭 확대(440·34·17.5·0.20)**) |
 
 **범위**: 샘플 **4장(gi0 1장씩)만**. 본생산은 **무기 4종 × 10등급 = 40장 + 도적·궁수·마법사 갑옷 30장 + 투구 30장 = 합 100장**을 `@kimhyeongi309` 담당 (12-30 망토 전면 폐기로 160장 → **100장** 축소).
 `index.html`·`ota/`·버전 번호는 이 브랜치에서 **수정하지 않았다** (main 불변, v1.0.20 통합 시 6절 패치 적용).
@@ -828,6 +830,50 @@ aFB(전완 세계각)·그려진 칼날 `D = aFB − wristB` (rot 180 이라 `F.
 
 **(7) 버전**: `version: '6.4.10-class4'` + 뷰어 부제 `HERO_RIG v6.4.10-class4`.
 
+### 6.9 v6.4.11-class4 `DASH` 고개 시선 정면화(`head` −16°) · `clawScratchInto` 대폭 확대 (v1.0.20 통합 시 이 값으로 교체)
+
+**(1) `DASH_1H` · `DASH_2H` `keys` 의 `head` 모든 키 14 → −16**
+- 데이터 변경은 이 6개 값뿐: `DASH_1H.keys[0/1/2].head` **−16**, `DASH_2H.keys[0/1/2].head` **−16**. **엔진 코드 변경은 `version` 문자열 외 0** — 다른 15모션·`mage_keys`·`shield_pose`·`ninja_pose`·`claw_keys`·`HEAD_ATTACH` 무수정.
+- `angH = pelvis + torso + head`: DASH_1H 42/45/42 + (−16) = **26/29/26°**, DASH_2H 40/43/40 + (−16) = **24/27/24°**.
+- 근거(3×·전신 렌더 스윕 14, 8, 4, 2, 0, −2, −4, −6, −8, −12, −14, −16, −18, −20, −26, −32, −34): `head` 0°~−2° 로는 angH 40~42° 라 얼굴이 여전히 40° 이상 숙어 "아래를 보는" 상태가 남고, v6.4.9 의 −34°(angH≈8°)는 "꼿꼿이 정면" 지적 그대로. **−16°(angH 24~29°)** 가 눈은 앞을 똑바로 보면서 고개는 돌진 방향으로 자연스럽게 기울는 지점.
+- 목 이음새: −16° 에서도 턱이 갑옷 깃 윗단을 덮어 밀착 유지(2× 확대 `out/seam_final_3x.png` — before 14° | final −16° | old v6.4.9 −34°). 배경 `#ff00ff` 렌더의 폐색(뚫린) 배경 픽셀 검사 **0px**(DASH_2H great t0/0.25·helm on/off, DASH_1H claw 0.25) → **DASH 전용 목 깊이 오프셋(`head_neck`)은 불필요해 넣지 않았다**.
+
+**(2) `clawScratchInto` 대폭 확대 — 길이 440 · 3줄 간격 34 · 굵기 17.5 · 휨 0.20 · 전방 앵커 이동**
+| 상수 | v6.4.10 | **v6.4.11** |
+|---|---|---|
+| `Ls` (자국 길이) | `min(290, max(200, L*0.80))` | **`min(440, max(360, L*1.05))`** |
+| 3줄 간격 (lane offset) | `CLAW_SCRATCH_OFF*1.5 = 25.5` | **`CLAW_SCRATCH_OFF*2.0 = 34.0`** |
+| 굵기 `w` (`sc.w`; 글로우 3.4×·몸통 1.6×·심선 0.62×) | 12 | **17.5** |
+| 휨 `bulge` | `±Ls*0.17 + dev*0.30` | **`±Ls*0.20 + dev*0.30`** |
+| 앵커(시작점) 이동 | 없음 (`S = E − u·Ls`) | **`clearX = max(torso.p[0]+105, head.p[0]+110)` — `S.x < clearX && u.x > 0.05` 이면 진행방향 `u` 를 따라 `(clearX − S.x)/u.x` 만큼 S·E 동시 이동** |
+- 코드(그대로 이식):
+```js
+    const Ls = min(440, max(360, L * 1.05));       // v6.4.11
+    const Ex0 = B[0] + ux * 6, Ey0 = B[1] + uy * 6;
+    let Sx = Ex0 - ux * Ls, Sy = Ey0 - uy * Ls, Ex = Ex0, Ey = Ey0;
+    const refF = swordFrame(anim, t1);
+    const clearX = max(refF.torso.p[0] + 105, refF.head.p[0] + 110);
+    if (Sx < clearX && ux > 0.05) { const sh = (clearX - Sx) / ux; Sx += ux * sh; Sy += uy * sh; Ex += ux * sh; Ey += uy * sh; }
+    ...
+    const bulge = (dev >= 0 ? 1 : -1) * Ls * 0.20 + dev * 0.30;
+    const lanes = [[-CLAW_SCRATCH_OFF * 2.0, 0.86], [0, 1.0], [CLAW_SCRATCH_OFF * 2.0, 0.86]];
+    ...
+    out.scratches.push({ pts: pts, n: nSt, fade: fade, reveal: reveal, w: 17.5, tw: (thick === undefined ? 1 : thick) });
+```
+- 새 자국 기하(rig 월드, `out/claw_geom.json`):
+
+| 스윙 | L | Ls | S(시작) | E(끝) | 제어점 | 전방 이동 | bulge |
+|---|---|---|---|---|---|---|---|
+| `SLASH_1H` F 0.105–0.245 | 551 | 440 | (186,−447) | (388,−56) | (404,−312) | 63 | −132 |
+| `FLURRY` F1 0.055–0.16 | 754 | 440 | (215,−371) | (634,−236) | (464,−425) | 184 | −127 |
+| `FLURRY` B 0.25–0.34 | 791 | 440 | (230,−361) | (636,−532) | (489,−315) | 283 | +143 |
+| `FLURRY` F3 0.425–0.52 | 780 | 440 | (235,−359) | (654,−224) | (491,−435) | 188 | −150 |
+| `CROSS_DAGGER` F 0.165–0.21 | 423 | 440 | (322,−537) | (398,−104) | (466,−340) | 0 | −108 |
+| `CROSS_DAGGER` B 0.13–0.21 | 765 | 440 | (218,−315) | (634,−457) | (472,−252) | 277 | +142 |
+
+- `SLASH_1H`·`CROSS_DAGGER` F 는 E(끝)가 종전과 같고 시작점만 위로 길어졌고(SLASH 는 63px 전방 이동 포함), `FLURRY` 3타·`CROSS_DAGGER` B 는 중심이 진행방향 앞쪽으로 184~283px 이동해 시작점이 얼굴 오른쪽 경계(`head.p[0]+110`)에 닿는다.
+- 뷰어 기본 1.0×(캔버스 390×295 → 보이는 rig x ±523)에서는 `FLURRY`·`CROSS_DAGGER` 의 우측 끝 ~20~30%가 화면 오른쪽 경계 밖으로 나가고, **0.8× 이하에서 자국 전체가 보인다**(다른 무기 큰 스윕과 같은 사정).
+
 ## 7. 검수(QA) 결과
 
 ### 7.1 누끼 QA (`incoming/class4-samples/manifest.json`)
@@ -965,6 +1011,16 @@ aFB(전완 세계각)·그려진 칼날 `D = aFB − wristB` (rot 180 이라 `F.
 - **클로 VFX**: `out/clawvfx_before.png` → `out/clawvfx_after3.png`(SLASH_1H 0.24 · FLURRY claw F1 0.16/B 0.34 · CROSS claw 0.21) — 3줄 굵기 12·간격 25.5·길이 290.
 - **미니앱**: `f5185b12-8d14-4281-bf58-6e8f68ab1281` 갱신 완료(새 `seen` `p9RhbEo0UQoG_WG6PaKsSgaO8CQVfBUK5mCTdLKEyHds`).
 
+### 7.10 v6.4.11-class4 검수(`DASH` 고개 −16° · `clawScratchInto` 확대)
+- **스윕**(17애니×10로드아웃, headless Chromium, 미니앱 뷰어): UI 클릭 **170** `#errMsg` 0 · API `drawAt` **850**(VFX 포함) 예외 0 · 비유한 0 · 콘솔/페이지 오류 0 · 4xx 0 · 390×844·360×800 가로넘침 0 · 버튼 <44px 0(41개). 엔진·부제 `v6.4.11-class4`. (`out/verify_report.json`)
+- **VFX 스윕**(`FLURRY`·`CROSS_DAGGER` × dagger_dual/claw/staff/wand_grimoire/wand_shield, `DASH_1H`/`DASH_2H` mage 3종 & dagger_dual/claw, `SLASH_1H`/claw — 19조합 × 101 = 1,919 draw): 예외 0 · 비유한 0.
+- **포즈 수치 diff**(17×10×61=10,370 샘플 `poseInfo`): 달라진 것은 **14쌍 = `DASH_1H`·`DASH_2H` × 비마법사 7로드아웃의 `ang.head` 뿐**(−30°), 나머지 필드·좌표·다른 15모션·마법사 3로드아웃(`mage_keys`) 0 diff. (`out/pose_diff.json`)
+- **픽셀 해시 회귀(VFX OFF, v6.4.10 → v6.4.11, 850샘플)**: 변경 **70 = `DASH_1H`·`DASH_2H` × 7로드아웃 × 5시점**. 나머지 780 해시 동일 ⇒ 다른 15모션·마법사 DASH 픽셀 동일. VFX ON 해시: 변경 **78** = 위 70 + `FLURRY`/`CROSS_DAGGER`/`SLASH_1H` × `claw`(각 0.25·0.50·0.75) 뿐 — 클로 외 다른 로드아웃·다른 모션 VFX 무변. (`out/hash_report.json`, `out/hash_vfx_report.json`)
+- **드리프트**: v6.4.10 과 동일(최대 `handF−weapon` 0.000 / 양손 B 0 / 활 −90 / 시위 0 / `dagger_o` 역수 180±0.1 반올림; `DIE` `wpn_drop`·클로 무주먹만 예외).
+- **목 이음새**: 2× 확대 비교 `out/seam_final_3x.png`(before 14° | final −16° | old −34° — DASH_1H sword_shield helm0/1 · claw 0.25 · DASH_2H great helm0/1 · spear 0.25 helm1): final 전부 턱이 깃 윗단을 덮음. 배경 `#ff00ff` 폐색 배경(뚫린 틈) 검사 `out/gap_final_*.png` → **0px**(before 도 0). 뷰어 스테이지 `out/vf_dash/` 12컷 — DASH_1H claw 0/0.25 · sword_shield 0/0.25 · dagger_dual 0.25 · staff 0.10/0.33 · wand_shield 0.09 · DASH_2H great 0/0.25 · spear 0.25 · wand_grimoire 0.30: 눈이 앞을 봄(angH 24~29°), 마법사 텔레포트 무변.
+- **클로 VFX 뷰어 스테이지**: `out/vf_claw/` 12컷(1.0× 7컷 + 0.8× 5컷) — `SLASH_1H` 0.16/0.24 · `FLURRY` 0.16(F1)·0.34(B)·0.52(F3) · `CROSS_DAGGER` 0.21(X 교차)·0.37. before 비교 `out/vb_claw/`. 1.0×에서 `SLASH_1H` 는 완전히 화면 안(끝 (388,−56)), FLURRY/CROSS 는 우측 끝이 경계 밖, 0.8× 에서 전체 확인.
+- **미니앱**: `f5185b12-8d14-4281-bf58-6e8f68ab1281` 갱신(새 `seen` — 최종 보고 참조).
+
 ---
 
 ## 8. `@kimhyeongi309` 생산 인계 — 10등급 **100장** (무기 4종 40장 + 3직업 갑옷·투구 60장)
@@ -1011,4 +1067,5 @@ aFB(전완 세계각)·그려진 칼날 `D = aFB − wristB` (rot 180 이라 `F.
 - **v6.4.9 추가 통합 필수(최종)**: [v6.4.10 에서 폐기 — ①~④ 모두 §6.8 로 대체] ① `OFF_BLADE_FLIP = { FLURRY: [[0.215, 0.395]] }` + `offBladeFlipAt(anim, ta)` + `evalAnim()` 에서 `if (offBladeFlipAt(anim, ta)) pose.offBladeFlip = 1;` (§6.7 (1)) ② `drawCharacter()` 보조무기 드로우를 `const offFlip = (off === 'dagger_o' && pose.offBladeFlip) ? 180 : 0; P(off, F.swordB.p, F.swordB.ang + offFlip);` 로 ③ `poseInfo().ang.off` 에 `((eq.off === 'dagger_o' && rp.pose.offBladeFlip) ? 180 : 0)` 추가(선택·판독기 정합) ④ `version: '6.4.9-class4'` + 뷰어 부제. **`SLOT.dagger_o.rot: 0`·`FLURRY`/`CROSS_DAGGER` `keys`·`claw_keys`·`fistAngles()`·`swordFrame`·`vfxState()`·`arcInto`·`clawScratchInto` 는 v6.4.8 그대로 무수정.** 게임 VFX 가 보조단검 칼끝을 따로 계산할 때 창 안에서도 v6.4.8 좌표(호 끝·플래시)를 그대로 쓴다(칼 그림 끝만 반대쪽).
 - **v6.4.8 추가 통합 필수**: ① `SLOT.dagger_o` 를 **`rot: 0`** 으로(v6.4.7의 `rot: 180` 제거) ② `FLURRY` B `wristB` 0.215/**465**·0.250/**450**·0.300/**360**·0.340/**390**·0.360/**390**·0.395/**450**, `CROSS_DAGGER` B `wristB` 0.060/**460**·0.110/**445**·0.160/**390**·0.210/**430**·0.270/**430**·0.370/**380**·0.530/**390** (§6.6 (2)) ③ `version: '6.4.8-class4'` + 뷰어 부제 ④ v6.4.7 통합 항목 ②③(`vfxState` `offTip` 의 `rot(SWORD_TIP[off], SLOT[off].rot)`, `poseInfo().ang.off` 의 `+ SLOT[off].rot`)은 유지해도 `rot: 0` 이라 0°로 동일 — 게임 VFX 가 보조단검 칼끝을 따로 계산할 때 v6.4.7 문서의 `swordB.ang + 180°` 는 **쓰지 않는다**(`swordB.ang + 0°`). `claw_keys`·F 키·`arcInto`·`clawScratchInto`·`fistAngles` 는 v6.4.7 그대로.
 - **v6.4.7 통합 항목 중 대체된 것**: ① `rot: 180` → v6.4.8 `rot: 0`, ④ B `wristB` 값 → v6.4.8 표. 나머지(②③ ⑤)는 유효.
+- **v6.4.11 추가 통합 필수(최종)**: ① `DASH_1H`·`DASH_2H` `keys` 의 `head` 전 키 **−16** (14 → −16; `angH 26/29/26`, `24/27/24`) — 다른 값·오버레이·`mage_keys` 무변. ② `clawScratchInto`: `Ls = min(440, max(360, L*1.05))`, `bulge ±Ls*0.20`, lanes `CLAW_SCRATCH_OFF*2.0`, `w 17.5`, 시작점 전방 이동 `clearX = max(swordFrame(anim,t1).torso.p[0]+105, .head.p[0]+110)` (§6.9 (2)). ③ `version: '6.4.11-class4'` + 뷰어 부제. v6.4.10 항목은 전부 유효(대체 없음).
 - 3차 FLURRY 임팩트(x 518)·호 상단은 뷰어 기본 1.0× 에서 끝·상단이 1~수 px 접근/접침 — 큰 스윕 공통 사항이며 0.8× 이하에서 전체가 보인다. v6.4.7 `FLURRY` 2타(역수 상승) 호는 R 362 · 스윕 190° 로 발밑 지면선을 수~十 px 지난다(칼끝 자체는 지면 위 y −17.5, 0.8×·1.0× 확인샷 정상).
