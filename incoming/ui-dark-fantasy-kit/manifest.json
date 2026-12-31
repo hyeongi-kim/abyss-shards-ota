@@ -1,0 +1,1382 @@
+{
+  "pack": "ui-dark-fantasy-kit",
+  "title": "다크판타지 UI 아트 킷",
+  "game": "《심연의 파편 : 균열 키우기》",
+  "generated_at": "2026-12-31 18:15:47",
+  "asset_root": "prod-parts/ui-dark-fantasy-kit",
+  "preview_sheet": "downloads/ui_dark_fantasy_kit_grid.png",
+  "branch_note": "art/ui-dark-fantasy-kit 브랜치 푸시 예정 산출물. main·GitHub·mini-apps 수정/푸시 없음.",
+  "style": {
+    "mood": "다크판타지 · 흑석(obsidian) · 고딕 황동(antique brass) · 에메랄드/사파이어/자수정 포인트",
+    "palette": {
+      "canvas_dark": "#0f172a",
+      "obsidian": "#0b0e16",
+      "slate": "#1d2535",
+      "brass": {
+        "shadow": "#3d2a12",
+        "dark": "#6b451a",
+        "mid": "#a8752a",
+        "light": "#d6a74a",
+        "highlight": "#f6e2a2"
+      },
+      "tier": {
+        "common": "#9ea8b6",
+        "uncommon": "#2fd08a",
+        "rare": "#3d8ef0",
+        "hero": "#9a5ae0",
+        "legend": "#e8a020",
+        "mythic": "#b51f2f"
+      }
+    },
+    "outline": "#06080d (3px 외곽선, 128px 아이콘 기준)",
+    "shading": "셀 셰이딩 + 베벨 하이라이트(좌상단 광원) + 4× SSAA"
+  },
+  "technical": {
+    "authoring": "Python 3 / PIL / numpy / cv2 절차적 벡터·베벨 렌더 (AI 크로마키 미사용 → 잔여 키/스필 원천 0px)",
+    "supersampling": "4× SSAA → LANCZOS 다운스케일",
+    "alpha": "straight (non-premultiplied) RGBA, 8-bit/channel",
+    "text_or_emoji_in_art": false,
+    "nine_slice_guide": "inset 값은 각 프레임의 `nine_slice` 필드 참조. 중앙 영역은 평탄(모달 흑석 alpha 239, 빈 슬롯 alpha 214, 등급 슬롯 alpha 0). 코너 장식은 모두 inset 바깥에 위치.",
+    "frame_geometry": "프레임 8종 모두 alpha 실루엣의 수평·수직 대칭 true. 코너 12px 여유를 제외한 직선 변의 9-slice 스트레치 축 방향 alpha 변화량 0/255(내부 RGBA 균일, 외곽 안티에일리어싱 픽셀만 최대 4/255). 9-slice 760×520/360×192 스트레치 시험에서 이음새 없음.",
+    "qa_summary": {
+      "total_assets": 26,
+      "all_png_rgba": true,
+      "all_transparent_border": true,
+      "all_alpha_symmetric_frames": true,
+      "max_edge_alpha_step_frames": 0,
+      "min_margin_px_alpha_gt_8": 3
+    }
+  },
+  "categories": [
+    {
+      "id": "frames",
+      "label": "패널 · 슬롯 프레임",
+      "count": 8,
+      "dir": "frames",
+      "items": [
+        "panel_modal_dark",
+        "slot_empty",
+        "slot_common",
+        "slot_uncommon",
+        "slot_rare",
+        "slot_hero",
+        "slot_legend",
+        "slot_mythic"
+      ]
+    },
+    {
+      "id": "buttons",
+      "label": "인게임 원형 버튼 & 검 아이콘",
+      "count": 5,
+      "dir": "buttons",
+      "items": [
+        "btn_round_attack",
+        "icon_btn_sword",
+        "btn_round_dash",
+        "btn_round_potion",
+        "btn_round_skill"
+      ]
+    },
+    {
+      "id": "icons",
+      "label": "커스텀 메뉴 아이콘",
+      "count": 8,
+      "dir": "icons",
+      "items": [
+        "menu_equip",
+        "menu_skill",
+        "menu_growth",
+        "menu_ally",
+        "menu_bag",
+        "menu_codex",
+        "menu_market",
+        "menu_settings"
+      ]
+    },
+    {
+      "id": "gems",
+      "label": "보석 소켓 아이콘",
+      "count": 5,
+      "dir": "gems",
+      "items": [
+        "gem_ruby",
+        "gem_sapphire",
+        "gem_emerald",
+        "gem_topaz",
+        "gem_amethyst"
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "panel_modal_dark",
+      "name": "메인 모달 패널 (흑석·황동)",
+      "category": "frames",
+      "file": "frames/panel_modal_dark.png",
+      "path": "prod-parts/ui-dark-fantasy-kit/frames/panel_modal_dark.png",
+      "size": [
+        512,
+        512
+      ],
+      "width": 512,
+      "height": 512,
+      "format": "PNG",
+      "mode": "RGBA",
+      "usage": "모달/팝업 배경. 9-slice inset 112px. 중앙 60% 평탄·반투명 흑석, 모서리 황동 고딕 장식+진홍 보석.",
+      "nine_slice": {
+        "left": 112,
+        "top": 112,
+        "right": 112,
+        "bottom": 112
+      },
+      "transparent_border": true,
+      "border_alpha_max": 0,
+      "margins_px_alpha_gt_8": {
+        "left": 11,
+        "top": 11,
+        "right": 11,
+        "bottom": 11
+      },
+      "alpha_bbox_alpha_gt_8": [
+        11,
+        11,
+        500,
+        500
+      ],
+      "corner_alpha_max": 0,
+      "center_rgba": [
+        9,
+        12,
+        21,
+        239
+      ],
+      "sha256": "7e769289a106854f175d00d8a22e6eea7dd378d95217b6188c7cb7cbeae68483",
+      "nine_slice_check": {
+        "alpha_symmetric_hv": true,
+        "edge_max_alpha_step_top": 0,
+        "edge_max_alpha_step_bottom": 0,
+        "edge_max_alpha_step_left": 0,
+        "edge_max_alpha_step_right": 0,
+        "edge_max_rgba_step_top": 0,
+        "edge_max_rgba_step_bottom": 0,
+        "edge_max_rgba_step_left": 1,
+        "edge_max_rgba_step_right": 4
+      },
+      "center_flat": true,
+      "center_alpha": 239,
+      "transparent_center": false,
+      "recommended_display_px": [
+        320,
+        960
+      ]
+    },
+    {
+      "id": "slot_empty",
+      "name": "빈 장비/인벤토리 슬롯",
+      "category": "frames",
+      "file": "frames/slot_empty.png",
+      "path": "prod-parts/ui-dark-fantasy-kit/frames/slot_empty.png",
+      "size": [
+        192,
+        192
+      ],
+      "width": 192,
+      "height": 192,
+      "format": "PNG",
+      "mode": "RGBA",
+      "usage": "빈 슬롯 프레임(오목한 석재/철 홈). 9-slice inset 48px. 중앙 반투명 흑석.",
+      "nine_slice": {
+        "left": 48,
+        "top": 48,
+        "right": 48,
+        "bottom": 48
+      },
+      "transparent_border": true,
+      "border_alpha_max": 0,
+      "margins_px_alpha_gt_8": {
+        "left": 7,
+        "top": 7,
+        "right": 7,
+        "bottom": 7
+      },
+      "alpha_bbox_alpha_gt_8": [
+        7,
+        7,
+        184,
+        184
+      ],
+      "corner_alpha_max": 0,
+      "center_rgba": [
+        9,
+        13,
+        20,
+        214
+      ],
+      "sha256": "a28d7ec39344da19cecc09ebf736380c242df422caa8032c44aa728cad5913aa",
+      "nine_slice_check": {
+        "alpha_symmetric_hv": true,
+        "edge_max_alpha_step_top": 0,
+        "edge_max_alpha_step_bottom": 0,
+        "edge_max_alpha_step_left": 0,
+        "edge_max_alpha_step_right": 0,
+        "edge_max_rgba_step_top": 0,
+        "edge_max_rgba_step_bottom": 0,
+        "edge_max_rgba_step_left": 0,
+        "edge_max_rgba_step_right": 0
+      },
+      "center_flat": true,
+      "center_alpha": 214,
+      "transparent_center": false,
+      "recommended_display_px": [
+        64,
+        192
+      ]
+    },
+    {
+      "id": "slot_common",
+      "name": "일반 등급 슬롯 테두리",
+      "category": "frames",
+      "file": "frames/slot_common.png",
+      "path": "prod-parts/ui-dark-fantasy-kit/frames/slot_common.png",
+      "size": [
+        192,
+        192
+      ],
+      "width": 192,
+      "height": 192,
+      "format": "PNG",
+      "mode": "RGBA",
+      "usage": "일반(회백/철) 등급 슬롯. 9-slice inset 48px, 중앙 투명.",
+      "nine_slice": {
+        "left": 48,
+        "top": 48,
+        "right": 48,
+        "bottom": 48
+      },
+      "transparent_border": true,
+      "border_alpha_max": 0,
+      "margins_px_alpha_gt_8": {
+        "left": 7,
+        "top": 7,
+        "right": 7,
+        "bottom": 7
+      },
+      "alpha_bbox_alpha_gt_8": [
+        7,
+        7,
+        184,
+        184
+      ],
+      "corner_alpha_max": 0,
+      "center_rgba": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sha256": "9f7c18664bf9d5608a85de7fb46b41a7f46e5621a5683fe3b47ab0385e23496f",
+      "nine_slice_check": {
+        "alpha_symmetric_hv": true,
+        "edge_max_alpha_step_top": 0,
+        "edge_max_alpha_step_bottom": 0,
+        "edge_max_alpha_step_left": 0,
+        "edge_max_alpha_step_right": 0,
+        "edge_max_rgba_step_top": 0,
+        "edge_max_rgba_step_bottom": 0,
+        "edge_max_rgba_step_left": 0,
+        "edge_max_rgba_step_right": 0
+      },
+      "center_flat": true,
+      "center_alpha": 0,
+      "transparent_center": true,
+      "recommended_display_px": [
+        64,
+        192
+      ]
+    },
+    {
+      "id": "slot_uncommon",
+      "name": "고급 등급 슬롯 테두리",
+      "category": "frames",
+      "file": "frames/slot_uncommon.png",
+      "path": "prod-parts/ui-dark-fantasy-kit/frames/slot_uncommon.png",
+      "size": [
+        192,
+        192
+      ],
+      "width": 192,
+      "height": 192,
+      "format": "PNG",
+      "mode": "RGBA",
+      "usage": "고급(녹/에메랄드) 등급 슬롯. 9-slice inset 48px, 중앙 투명.",
+      "nine_slice": {
+        "left": 48,
+        "top": 48,
+        "right": 48,
+        "bottom": 48
+      },
+      "transparent_border": true,
+      "border_alpha_max": 0,
+      "margins_px_alpha_gt_8": {
+        "left": 7,
+        "top": 7,
+        "right": 7,
+        "bottom": 7
+      },
+      "alpha_bbox_alpha_gt_8": [
+        7,
+        7,
+        184,
+        184
+      ],
+      "corner_alpha_max": 0,
+      "center_rgba": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sha256": "860c4df5cebf2ca3e3753ebe5f988cb1bead0ff3492064e5d15d55a388f76530",
+      "nine_slice_check": {
+        "alpha_symmetric_hv": true,
+        "edge_max_alpha_step_top": 0,
+        "edge_max_alpha_step_bottom": 0,
+        "edge_max_alpha_step_left": 0,
+        "edge_max_alpha_step_right": 0,
+        "edge_max_rgba_step_top": 0,
+        "edge_max_rgba_step_bottom": 0,
+        "edge_max_rgba_step_left": 0,
+        "edge_max_rgba_step_right": 0
+      },
+      "center_flat": true,
+      "center_alpha": 0,
+      "transparent_center": true,
+      "recommended_display_px": [
+        64,
+        192
+      ]
+    },
+    {
+      "id": "slot_rare",
+      "name": "희귀 등급 슬롯 테두리",
+      "category": "frames",
+      "file": "frames/slot_rare.png",
+      "path": "prod-parts/ui-dark-fantasy-kit/frames/slot_rare.png",
+      "size": [
+        192,
+        192
+      ],
+      "width": 192,
+      "height": 192,
+      "format": "PNG",
+      "mode": "RGBA",
+      "usage": "희귀(청/사파이어) 등급 슬롯. 9-slice inset 48px, 중앙 투명.",
+      "nine_slice": {
+        "left": 48,
+        "top": 48,
+        "right": 48,
+        "bottom": 48
+      },
+      "transparent_border": true,
+      "border_alpha_max": 0,
+      "margins_px_alpha_gt_8": {
+        "left": 7,
+        "top": 7,
+        "right": 7,
+        "bottom": 7
+      },
+      "alpha_bbox_alpha_gt_8": [
+        7,
+        7,
+        184,
+        184
+      ],
+      "corner_alpha_max": 0,
+      "center_rgba": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sha256": "de740f31cf3d1f52958410bf7680a08a60bd24252747488a6f17a1b4b5de9f56",
+      "nine_slice_check": {
+        "alpha_symmetric_hv": true,
+        "edge_max_alpha_step_top": 0,
+        "edge_max_alpha_step_bottom": 0,
+        "edge_max_alpha_step_left": 0,
+        "edge_max_alpha_step_right": 0,
+        "edge_max_rgba_step_top": 0,
+        "edge_max_rgba_step_bottom": 0,
+        "edge_max_rgba_step_left": 0,
+        "edge_max_rgba_step_right": 0
+      },
+      "center_flat": true,
+      "center_alpha": 0,
+      "transparent_center": true,
+      "recommended_display_px": [
+        64,
+        192
+      ]
+    },
+    {
+      "id": "slot_hero",
+      "name": "영웅 등급 슬롯 테두리",
+      "category": "frames",
+      "file": "frames/slot_hero.png",
+      "path": "prod-parts/ui-dark-fantasy-kit/frames/slot_hero.png",
+      "size": [
+        192,
+        192
+      ],
+      "width": 192,
+      "height": 192,
+      "format": "PNG",
+      "mode": "RGBA",
+      "usage": "영웅(보라/자수정) 등급 슬롯. 9-slice inset 48px, 중앙 투명.",
+      "nine_slice": {
+        "left": 48,
+        "top": 48,
+        "right": 48,
+        "bottom": 48
+      },
+      "transparent_border": true,
+      "border_alpha_max": 0,
+      "margins_px_alpha_gt_8": {
+        "left": 7,
+        "top": 7,
+        "right": 7,
+        "bottom": 7
+      },
+      "alpha_bbox_alpha_gt_8": [
+        7,
+        7,
+        184,
+        184
+      ],
+      "corner_alpha_max": 0,
+      "center_rgba": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sha256": "181d4ef1eebabfa61c585ea10bc8f7930d28dbd8ba151e52b835da2b00c130e4",
+      "nine_slice_check": {
+        "alpha_symmetric_hv": true,
+        "edge_max_alpha_step_top": 0,
+        "edge_max_alpha_step_bottom": 0,
+        "edge_max_alpha_step_left": 0,
+        "edge_max_alpha_step_right": 0,
+        "edge_max_rgba_step_top": 0,
+        "edge_max_rgba_step_bottom": 0,
+        "edge_max_rgba_step_left": 0,
+        "edge_max_rgba_step_right": 0
+      },
+      "center_flat": true,
+      "center_alpha": 0,
+      "transparent_center": true,
+      "recommended_display_px": [
+        64,
+        192
+      ]
+    },
+    {
+      "id": "slot_legend",
+      "name": "전설 등급 슬롯 테두리",
+      "category": "frames",
+      "file": "frames/slot_legend.png",
+      "path": "prod-parts/ui-dark-fantasy-kit/frames/slot_legend.png",
+      "size": [
+        192,
+        192
+      ],
+      "width": 192,
+      "height": 192,
+      "format": "PNG",
+      "mode": "RGBA",
+      "usage": "전설(금/호박) 등급 슬롯. 9-slice inset 48px, 중앙 투명.",
+      "nine_slice": {
+        "left": 48,
+        "top": 48,
+        "right": 48,
+        "bottom": 48
+      },
+      "transparent_border": true,
+      "border_alpha_max": 0,
+      "margins_px_alpha_gt_8": {
+        "left": 7,
+        "top": 7,
+        "right": 7,
+        "bottom": 7
+      },
+      "alpha_bbox_alpha_gt_8": [
+        7,
+        7,
+        184,
+        184
+      ],
+      "corner_alpha_max": 0,
+      "center_rgba": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sha256": "293fa728e0972aa24aa02559bd445333497d6fcafd670c3567aaf4de1818cacb",
+      "nine_slice_check": {
+        "alpha_symmetric_hv": true,
+        "edge_max_alpha_step_top": 0,
+        "edge_max_alpha_step_bottom": 0,
+        "edge_max_alpha_step_left": 0,
+        "edge_max_alpha_step_right": 0,
+        "edge_max_rgba_step_top": 0,
+        "edge_max_rgba_step_bottom": 0,
+        "edge_max_rgba_step_left": 0,
+        "edge_max_rgba_step_right": 0
+      },
+      "center_flat": true,
+      "center_alpha": 0,
+      "transparent_center": true,
+      "recommended_display_px": [
+        64,
+        192
+      ]
+    },
+    {
+      "id": "slot_mythic",
+      "name": "신화/창세 등급 슬롯 테두리",
+      "category": "frames",
+      "file": "frames/slot_mythic.png",
+      "path": "prod-parts/ui-dark-fantasy-kit/frames/slot_mythic.png",
+      "size": [
+        192,
+        192
+      ],
+      "width": 192,
+      "height": 192,
+      "format": "PNG",
+      "mode": "RGBA",
+      "usage": "신화·창세(진홍+금+백광) 등급 슬롯. 9-slice inset 48px, 중앙 투명.",
+      "nine_slice": {
+        "left": 48,
+        "top": 48,
+        "right": 48,
+        "bottom": 48
+      },
+      "transparent_border": true,
+      "border_alpha_max": 0,
+      "margins_px_alpha_gt_8": {
+        "left": 7,
+        "top": 7,
+        "right": 7,
+        "bottom": 7
+      },
+      "alpha_bbox_alpha_gt_8": [
+        7,
+        7,
+        184,
+        184
+      ],
+      "corner_alpha_max": 0,
+      "center_rgba": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sha256": "04a682c5ec9494895e08be5603fb251c6ac385aafdb6ff3505ddf074bfbee65f",
+      "nine_slice_check": {
+        "alpha_symmetric_hv": true,
+        "edge_max_alpha_step_top": 0,
+        "edge_max_alpha_step_bottom": 0,
+        "edge_max_alpha_step_left": 0,
+        "edge_max_alpha_step_right": 0,
+        "edge_max_rgba_step_top": 0,
+        "edge_max_rgba_step_bottom": 0,
+        "edge_max_rgba_step_left": 0,
+        "edge_max_rgba_step_right": 0
+      },
+      "center_flat": true,
+      "center_alpha": 0,
+      "transparent_center": true,
+      "recommended_display_px": [
+        64,
+        192
+      ]
+    },
+    {
+      "id": "btn_round_attack",
+      "name": "원형 공격 버튼 프레임",
+      "category": "buttons",
+      "file": "buttons/btn_round_attack.png",
+      "path": "prod-parts/ui-dark-fantasy-kit/buttons/btn_round_attack.png",
+      "size": [
+        256,
+        256
+      ],
+      "width": 256,
+      "height": 256,
+      "format": "PNG",
+      "mode": "RGBA",
+      "usage": "인게임 공격 버튼 프레임(황동+진홍 링). 중앙에 icon_btn_sword 합성 권장.",
+      "nine_slice": null,
+      "transparent_border": true,
+      "border_alpha_max": 0,
+      "margins_px_alpha_gt_8": {
+        "left": 8,
+        "top": 8,
+        "right": 8,
+        "bottom": 8
+      },
+      "alpha_bbox_alpha_gt_8": [
+        8,
+        8,
+        247,
+        247
+      ],
+      "corner_alpha_max": 0,
+      "center_rgba": [
+        58,
+        15,
+        17,
+        255
+      ],
+      "sha256": "7b41bc5790bb2b4365c4083c2cb2878a1190621f60bb60cb00877dd0b979552c",
+      "recommended_display_px": [
+        64,
+        128
+      ]
+    },
+    {
+      "id": "icon_btn_sword",
+      "name": "공격 버튼용 검 아이콘",
+      "category": "buttons",
+      "file": "buttons/icon_btn_sword.png",
+      "path": "prod-parts/ui-dark-fantasy-kit/buttons/icon_btn_sword.png",
+      "size": [
+        256,
+        256
+      ],
+      "width": 256,
+      "height": 256,
+      "format": "PNG",
+      "mode": "RGBA",
+      "usage": "btn_round_attack 중앙에 68~72% 스케일로 합성하는 대각선 대검 아이콘.",
+      "nine_slice": null,
+      "transparent_border": true,
+      "border_alpha_max": 0,
+      "margins_px_alpha_gt_8": {
+        "left": 47,
+        "top": 50,
+        "right": 50,
+        "bottom": 47
+      },
+      "alpha_bbox_alpha_gt_8": [
+        47,
+        50,
+        205,
+        208
+      ],
+      "corner_alpha_max": 0,
+      "center_rgba": [
+        146,
+        164,
+        188,
+        255
+      ],
+      "sha256": "d2bb0c2503e6455dbf479ed1b21d3c5e86be93e82b56c598e8ae514275f5af76",
+      "recommended_display_px": [
+        150,
+        190
+      ]
+    },
+    {
+      "id": "btn_round_dash",
+      "name": "원형 대시 버튼 (날개 부츠)",
+      "category": "buttons",
+      "file": "buttons/btn_round_dash.png",
+      "path": "prod-parts/ui-dark-fantasy-kit/buttons/btn_round_dash.png",
+      "size": [
+        256,
+        256
+      ],
+      "width": 256,
+      "height": 256,
+      "format": "PNG",
+      "mode": "RGBA",
+      "usage": "대시 버튼. 강철청 링 + 날개 달린 부츠 모티브 통합.",
+      "nine_slice": null,
+      "transparent_border": true,
+      "border_alpha_max": 0,
+      "margins_px_alpha_gt_8": {
+        "left": 8,
+        "top": 8,
+        "right": 8,
+        "bottom": 8
+      },
+      "alpha_bbox_alpha_gt_8": [
+        8,
+        8,
+        247,
+        247
+      ],
+      "corner_alpha_max": 0,
+      "center_rgba": [
+        93,
+        57,
+        28,
+        255
+      ],
+      "sha256": "a786198a944ec50ff2b2799815bd6939f2701f7ce5a5f9ecb8fc0c0c4a2034b7",
+      "recommended_display_px": [
+        64,
+        128
+      ]
+    },
+    {
+      "id": "btn_round_potion",
+      "name": "원형 물약 버튼 (붉은 성배)",
+      "category": "buttons",
+      "file": "buttons/btn_round_potion.png",
+      "path": "prod-parts/ui-dark-fantasy-kit/buttons/btn_round_potion.png",
+      "size": [
+        256,
+        256
+      ],
+      "width": 256,
+      "height": 256,
+      "format": "PNG",
+      "mode": "RGBA",
+      "usage": "물약 버튼. 황동 링 + 붉은 포션이 담긴 황금 성배 모티브 통합.",
+      "nine_slice": null,
+      "transparent_border": true,
+      "border_alpha_max": 0,
+      "margins_px_alpha_gt_8": {
+        "left": 8,
+        "top": 8,
+        "right": 8,
+        "bottom": 8
+      },
+      "alpha_bbox_alpha_gt_8": [
+        8,
+        8,
+        247,
+        247
+      ],
+      "corner_alpha_max": 0,
+      "center_rgba": [
+        179,
+        129,
+        49,
+        255
+      ],
+      "sha256": "c03df166369807f8084dca7959190b6259de9cf086d1775456fcdf96508f498d",
+      "recommended_display_px": [
+        64,
+        128
+      ]
+    },
+    {
+      "id": "btn_round_skill",
+      "name": "원형 스킬 버튼 (룬 링)",
+      "category": "buttons",
+      "file": "buttons/btn_round_skill.png",
+      "path": "prod-parts/ui-dark-fantasy-kit/buttons/btn_round_skill.png",
+      "size": [
+        256,
+        256
+      ],
+      "width": 256,
+      "height": 256,
+      "format": "PNG",
+      "mode": "RGBA",
+      "usage": "스킬 버튼. 황금 링 + 남색 룬 밴드 + 중앙 마법진 플레이트.",
+      "nine_slice": null,
+      "transparent_border": true,
+      "border_alpha_max": 0,
+      "margins_px_alpha_gt_8": {
+        "left": 8,
+        "top": 8,
+        "right": 8,
+        "bottom": 8
+      },
+      "alpha_bbox_alpha_gt_8": [
+        8,
+        8,
+        247,
+        247
+      ],
+      "corner_alpha_max": 0,
+      "center_rgba": [
+        107,
+        125,
+        191,
+        255
+      ],
+      "sha256": "dd686a7b606e7f2f018e323da3d86cd31c71c44159b30c3bb8dbce4f61c357f7",
+      "recommended_display_px": [
+        64,
+        128
+      ]
+    },
+    {
+      "id": "menu_equip",
+      "name": "장비 메뉴 아이콘",
+      "category": "icons",
+      "file": "icons/menu_equip.png",
+      "path": "prod-parts/ui-dark-fantasy-kit/icons/menu_equip.png",
+      "size": [
+        128,
+        128
+      ],
+      "width": 128,
+      "height": 128,
+      "format": "PNG",
+      "mode": "RGBA",
+      "usage": "검+방패(에메랄드 문장) 모티브. 메뉴 28~36px 표시용.",
+      "nine_slice": null,
+      "transparent_border": true,
+      "border_alpha_max": 0,
+      "margins_px_alpha_gt_8": {
+        "left": 17,
+        "top": 7,
+        "right": 15,
+        "bottom": 3
+      },
+      "alpha_bbox_alpha_gt_8": [
+        17,
+        7,
+        112,
+        124
+      ],
+      "corner_alpha_max": 0,
+      "center_rgba": [
+        27,
+        52,
+        120,
+        255
+      ],
+      "sha256": "ae497a7c56f9abdc25d5c0891c601f59621a34767ce3d97a4d9a081dd8a2438d",
+      "recommended_display_px": [
+        28,
+        36
+      ]
+    },
+    {
+      "id": "menu_skill",
+      "name": "스킬 메뉴 아이콘",
+      "category": "icons",
+      "file": "icons/menu_skill.png",
+      "path": "prod-parts/ui-dark-fantasy-kit/icons/menu_skill.png",
+      "size": [
+        128,
+        128
+      ],
+      "width": 128,
+      "height": 128,
+      "format": "PNG",
+      "mode": "RGBA",
+      "usage": "번개+펼친 마법서 모티브. 메뉴 28~36px 표시용.",
+      "nine_slice": null,
+      "transparent_border": true,
+      "border_alpha_max": 0,
+      "margins_px_alpha_gt_8": {
+        "left": 7,
+        "top": 7,
+        "right": 5,
+        "bottom": 4
+      },
+      "alpha_bbox_alpha_gt_8": [
+        7,
+        7,
+        122,
+        123
+      ],
+      "corner_alpha_max": 0,
+      "center_rgba": [
+        46,
+        161,
+        240,
+        255
+      ],
+      "sha256": "2762dd5d6fd43ff9b052e0c1b6c2fa9fe4486bcf2c33e0845f641325859ef1a8",
+      "recommended_display_px": [
+        28,
+        36
+      ]
+    },
+    {
+      "id": "menu_growth",
+      "name": "성장 메뉴 아이콘",
+      "category": "icons",
+      "file": "icons/menu_growth.png",
+      "path": "prod-parts/ui-dark-fantasy-kit/icons/menu_growth.png",
+      "size": [
+        128,
+        128
+      ],
+      "width": 128,
+      "height": 128,
+      "format": "PNG",
+      "mode": "RGBA",
+      "usage": "에메랄드 상승 화살+수정 쐐기 모티브. 메뉴 28~36px 표시용.",
+      "nine_slice": null,
+      "transparent_border": true,
+      "border_alpha_max": 0,
+      "margins_px_alpha_gt_8": {
+        "left": 10,
+        "top": 7,
+        "right": 8,
+        "bottom": 3
+      },
+      "alpha_bbox_alpha_gt_8": [
+        10,
+        7,
+        119,
+        124
+      ],
+      "corner_alpha_max": 0,
+      "center_rgba": [
+        38,
+        59,
+        34,
+        255
+      ],
+      "sha256": "2af90effad0903a8f8b2f700c54b05b9c5beca91fb3faae62a8254a3a6ea39d4",
+      "recommended_display_px": [
+        28,
+        36
+      ]
+    },
+    {
+      "id": "menu_ally",
+      "name": "동료 메뉴 아이콘",
+      "category": "icons",
+      "file": "icons/menu_ally.png",
+      "path": "prod-parts/ui-dark-fantasy-kit/icons/menu_ally.png",
+      "size": [
+        128,
+        128
+      ],
+      "width": 128,
+      "height": 128,
+      "format": "PNG",
+      "mode": "RGBA",
+      "usage": "왕관+세 기사 실루엣 모티브. 메뉴 28~36px 표시용.",
+      "nine_slice": null,
+      "transparent_border": true,
+      "border_alpha_max": 0,
+      "margins_px_alpha_gt_8": {
+        "left": 6,
+        "top": 7,
+        "right": 4,
+        "bottom": 4
+      },
+      "alpha_bbox_alpha_gt_8": [
+        6,
+        7,
+        123,
+        123
+      ],
+      "corner_alpha_max": 0,
+      "center_rgba": [
+        224,
+        185,
+        107,
+        255
+      ],
+      "sha256": "22fc3f3ad407b297d6140dde53b41f64aed94dc94f6998d1974f43a002f90d5c",
+      "recommended_display_px": [
+        28,
+        36
+      ]
+    },
+    {
+      "id": "menu_bag",
+      "name": "가방 메뉴 아이콘",
+      "category": "icons",
+      "file": "icons/menu_bag.png",
+      "path": "prod-parts/ui-dark-fantasy-kit/icons/menu_bag.png",
+      "size": [
+        128,
+        128
+      ],
+      "width": 128,
+      "height": 128,
+      "format": "PNG",
+      "mode": "RGBA",
+      "usage": "가죽 배낭+황금 버클/에메랄드 잠금쇠 모티브. 메뉴 28~36px 표시용.",
+      "nine_slice": null,
+      "transparent_border": true,
+      "border_alpha_max": 0,
+      "margins_px_alpha_gt_8": {
+        "left": 11,
+        "top": 10,
+        "right": 9,
+        "bottom": 7
+      },
+      "alpha_bbox_alpha_gt_8": [
+        11,
+        10,
+        118,
+        120
+      ],
+      "corner_alpha_max": 0,
+      "center_rgba": [
+        6,
+        25,
+        21,
+        255
+      ],
+      "sha256": "2f0551a615f76b9a9fae824656f10458ba502acff222dfce424b72f471f62920",
+      "recommended_display_px": [
+        28,
+        36
+      ]
+    },
+    {
+      "id": "menu_codex",
+      "name": "도감 메뉴 아이콘",
+      "category": "icons",
+      "file": "icons/menu_codex.png",
+      "path": "prod-parts/ui-dark-fantasy-kit/icons/menu_codex.png",
+      "size": [
+        128,
+        128
+      ],
+      "width": 128,
+      "height": 128,
+      "format": "PNG",
+      "mode": "RGBA",
+      "usage": "펼친 고서+자수정 스파인 보석+진홍 책갈피 모티브. 메뉴 28~36px 표시용.",
+      "nine_slice": null,
+      "transparent_border": true,
+      "border_alpha_max": 0,
+      "margins_px_alpha_gt_8": {
+        "left": 6,
+        "top": 16,
+        "right": 4,
+        "bottom": 13
+      },
+      "alpha_bbox_alpha_gt_8": [
+        6,
+        16,
+        123,
+        114
+      ],
+      "corner_alpha_max": 0,
+      "center_rgba": [
+        186,
+        136,
+        59,
+        255
+      ],
+      "sha256": "ce6e5f8b345376d441919bb7dde32ec6d8fc8e4364b57323064b7d136f4f7a49",
+      "recommended_display_px": [
+        28,
+        36
+      ]
+    },
+    {
+      "id": "menu_market",
+      "name": "경매장 메뉴 아이콘",
+      "category": "icons",
+      "file": "icons/menu_market.png",
+      "path": "prod-parts/ui-dark-fantasy-kit/icons/menu_market.png",
+      "size": [
+        128,
+        128
+      ],
+      "width": 128,
+      "height": 128,
+      "format": "PNG",
+      "mode": "RGBA",
+      "usage": "황금 저울+금화 더미 모티브. 메뉴 28~36px 표시용.",
+      "nine_slice": null,
+      "transparent_border": true,
+      "border_alpha_max": 0,
+      "margins_px_alpha_gt_8": {
+        "left": 9,
+        "top": 8,
+        "right": 7,
+        "bottom": 3
+      },
+      "alpha_bbox_alpha_gt_8": [
+        9,
+        8,
+        120,
+        124
+      ],
+      "corner_alpha_max": 0,
+      "center_rgba": [
+        203,
+        149,
+        60,
+        255
+      ],
+      "sha256": "12dce16a6d81e8fb8ee9cf09dc3291fe457c05a40416405aa7da4f405c5169a9",
+      "recommended_display_px": [
+        28,
+        36
+      ]
+    },
+    {
+      "id": "menu_settings",
+      "name": "설정 메뉴 아이콘",
+      "category": "icons",
+      "file": "icons/menu_settings.png",
+      "path": "prod-parts/ui-dark-fantasy-kit/icons/menu_settings.png",
+      "size": [
+        128,
+        128
+      ],
+      "width": 128,
+      "height": 128,
+      "format": "PNG",
+      "mode": "RGBA",
+      "usage": "황동 톱니바퀴+에메랄드 중심 보석 모티브. 메뉴 28~36px 표시용.",
+      "nine_slice": null,
+      "transparent_border": true,
+      "border_alpha_max": 0,
+      "margins_px_alpha_gt_8": {
+        "left": 7,
+        "top": 7,
+        "right": 5,
+        "bottom": 4
+      },
+      "alpha_bbox_alpha_gt_8": [
+        7,
+        7,
+        122,
+        123
+      ],
+      "corner_alpha_max": 0,
+      "center_rgba": [
+        60,
+        201,
+        134,
+        255
+      ],
+      "sha256": "ccf7ffd610fe8c88442084137a28d1ea3591ad2456b75412bc80bfcf6e401aef",
+      "recommended_display_px": [
+        28,
+        36
+      ]
+    },
+    {
+      "id": "gem_ruby",
+      "name": "루비 소켓 보석",
+      "category": "gems",
+      "file": "gems/gem_ruby.png",
+      "path": "prod-parts/ui-dark-fantasy-kit/gems/gem_ruby.png",
+      "size": [
+        128,
+        128
+      ],
+      "width": 128,
+      "height": 128,
+      "format": "PNG",
+      "mode": "RGBA",
+      "usage": "진홍 쿠션 컷 루비. 소켓/장비 상세 표시용.",
+      "nine_slice": null,
+      "transparent_border": true,
+      "border_alpha_max": 0,
+      "margins_px_alpha_gt_8": {
+        "left": 16,
+        "top": 16,
+        "right": 14,
+        "bottom": 13
+      },
+      "alpha_bbox_alpha_gt_8": [
+        16,
+        16,
+        113,
+        114
+      ],
+      "corner_alpha_max": 0,
+      "center_rgba": [
+        216,
+        48,
+        56,
+        255
+      ],
+      "sha256": "803bc88e5fb81e63c4b44a2dfb5fa40aa3223eb173141a5f94ff32038c233c8e",
+      "recommended_display_px": [
+        24,
+        40
+      ]
+    },
+    {
+      "id": "gem_sapphire",
+      "name": "사파이어 소켓 보석",
+      "category": "gems",
+      "file": "gems/gem_sapphire.png",
+      "path": "prod-parts/ui-dark-fantasy-kit/gems/gem_sapphire.png",
+      "size": [
+        128,
+        128
+      ],
+      "width": 128,
+      "height": 128,
+      "format": "PNG",
+      "mode": "RGBA",
+      "usage": "청색 라운드 브릴리언트 컷 사파이어. 소켓/장비 상세 표시용.",
+      "nine_slice": null,
+      "transparent_border": true,
+      "border_alpha_max": 0,
+      "margins_px_alpha_gt_8": {
+        "left": 8,
+        "top": 8,
+        "right": 6,
+        "bottom": 6
+      },
+      "alpha_bbox_alpha_gt_8": [
+        8,
+        8,
+        121,
+        121
+      ],
+      "corner_alpha_max": 0,
+      "center_rgba": [
+        104,
+        170,
+        250,
+        255
+      ],
+      "sha256": "02a3e303afd7e5a324ba127a644bc745d2aa0943b2de82290170d82928d7a6ff",
+      "recommended_display_px": [
+        24,
+        40
+      ]
+    },
+    {
+      "id": "gem_emerald",
+      "name": "에메랄드 소켓 보석",
+      "category": "gems",
+      "file": "gems/gem_emerald.png",
+      "path": "prod-parts/ui-dark-fantasy-kit/gems/gem_emerald.png",
+      "size": [
+        128,
+        128
+      ],
+      "width": 128,
+      "height": 128,
+      "format": "PNG",
+      "mode": "RGBA",
+      "usage": "녹색 스텝 컷 에메랄드. 소켓/장비 상세 표시용.",
+      "nine_slice": null,
+      "transparent_border": true,
+      "border_alpha_max": 0,
+      "margins_px_alpha_gt_8": {
+        "left": 12,
+        "top": 12,
+        "right": 10,
+        "bottom": 9
+      },
+      "alpha_bbox_alpha_gt_8": [
+        12,
+        12,
+        117,
+        118
+      ],
+      "corner_alpha_max": 0,
+      "center_rgba": [
+        56,
+        196,
+        128,
+        255
+      ],
+      "sha256": "5c25e7f203985dc00df5f71c947676df660806a606397b0824ac7694cdd6e8d8",
+      "recommended_display_px": [
+        24,
+        40
+      ]
+    },
+    {
+      "id": "gem_topaz",
+      "name": "토파즈 소켓 보석",
+      "category": "gems",
+      "file": "gems/gem_topaz.png",
+      "path": "prod-parts/ui-dark-fantasy-kit/gems/gem_topaz.png",
+      "size": [
+        128,
+        128
+      ],
+      "width": 128,
+      "height": 128,
+      "format": "PNG",
+      "mode": "RGBA",
+      "usage": "황금색 브릴리언트 컷 토파즈. 소켓/장비 상세 표시용.",
+      "nine_slice": null,
+      "transparent_border": true,
+      "border_alpha_max": 0,
+      "margins_px_alpha_gt_8": {
+        "left": 10,
+        "top": 8,
+        "right": 9,
+        "bottom": 6
+      },
+      "alpha_bbox_alpha_gt_8": [
+        10,
+        8,
+        118,
+        121
+      ],
+      "corner_alpha_max": 0,
+      "center_rgba": [
+        251,
+        203,
+        96,
+        255
+      ],
+      "sha256": "c8a136940161207055d5167bd05d5d610b5954ceedf0ab2047fc5d1c6fccd4b8",
+      "recommended_display_px": [
+        24,
+        40
+      ]
+    },
+    {
+      "id": "gem_amethyst",
+      "name": "자수정 소켓 보석",
+      "category": "gems",
+      "file": "gems/gem_amethyst.png",
+      "path": "prod-parts/ui-dark-fantasy-kit/gems/gem_amethyst.png",
+      "size": [
+        128,
+        128
+      ],
+      "width": 128,
+      "height": 128,
+      "format": "PNG",
+      "mode": "RGBA",
+      "usage": "보라색 페어 컷 자수정. 소켓/장비 상세 표시용.",
+      "nine_slice": null,
+      "transparent_border": true,
+      "border_alpha_max": 0,
+      "margins_px_alpha_gt_8": {
+        "left": 17,
+        "top": 6,
+        "right": 16,
+        "bottom": 3
+      },
+      "alpha_bbox_alpha_gt_8": [
+        17,
+        6,
+        111,
+        124
+      ],
+      "corner_alpha_max": 0,
+      "center_rgba": [
+        217,
+        157,
+        255,
+        255
+      ],
+      "sha256": "3c3b7ca69b9f0c3b6e80ff0e3c0d4ef11e3c1c736dd4b1790a93fffa146e166d",
+      "recommended_display_px": [
+        24,
+        40
+      ]
+    }
+  ]
+}
