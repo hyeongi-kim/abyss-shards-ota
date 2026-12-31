@@ -1,0 +1,356 @@
+{
+ "title": "동료 외형 파츠 — al33 태초의 수호신 (G 태초)",
+ "game": "심연의 파편 : 균열 키우기",
+ "created": "2026-12-31",
+ "batch": "allies-parts batch 4 (I2+T3+G2=7종)",
+ "ally": {
+  "id": "al33",
+  "name": "태초의 수호신",
+  "rarity": "G",
+  "rarity_label": "태초",
+  "tag": "악몽",
+  "skill": "태초 결계",
+  "color": "#ffd76a",
+  "icon": "🛡️",
+  "weapon_slot": "sword_c",
+  "weapon_desc": "태초 수호 검 (rig sword_c 슬롯, 843px 정규화 · H326 fx0.506 fy0.84049) + 대형 태초 황금 결계 방패 (+ shield_back)",
+  "parts": [
+   "torso",
+   "helm",
+   "weapon",
+   "shield"
+  ]
+ },
+ "base_reference": "main @ 8ef9d9078c2ba91b7ce57e85b5af787eb3829b35 v2/hero/rig mannequin (torso 183×230 · helm 306×314 · great 172×518 · sword_c 85×326 · spear 169×817 · staff 110×672 · shield 182×236 · shield_back 182×236) · face_idle.png 264×269",
+ "chroma_key": "#FF00FF",
+ "pipeline": "images --edit(rig ref 1024 chroma) → key_rgba → despill_boundary_ring → cleanup_components → bleed_edge_colors (1024 raw) → fill_large_holes(dark outline tone; al27 helm 후광 링 내부는 성광 그라데이션) → rig fit (torso 181×228@(1,1) / helm MAP+adj / shield 180×234@(1,1) / weapon 843px content+10px pad / spear slim 843px 자루16·창날42·길이190~230) → fit 후 잔여 구멍 채움 → final despill+bleed → shield_back 거울반전",
+ "rig_fit": {
+  "torso": {
+   "H": 230,
+   "fx": 0.5,
+   "fy": 0.92783,
+   "origin": [
+    91.5,
+    213.4
+   ]
+  },
+  "helm": {
+   "H": 314,
+   "ax": 0.60784,
+   "ay": 0.76433,
+   "origin": [
+    141.0,
+    170.0
+   ],
+   "open": [
+    186.0,
+    240.0
+   ],
+   "face_center_px": [
+    186,
+    240
+   ],
+   "fit_adj_about_face_center": {
+    "k": 0.9726,
+    "dx": 0.8,
+    "dy": -5.01
+   }
+  },
+  "weapon": {
+   "slot": "sword_c",
+   "H": 326,
+   "fx": 0.506,
+   "fy": 0.84049
+  },
+  "shield": {
+   "slot": "shield",
+   "H": 236,
+   "fx": 0.50154,
+   "fy": 0.45763
+  },
+  "shield_back": {
+   "slot": "shield_back",
+   "origin": [
+    90.72,
+    108.0
+   ],
+   "note": "shield.png 좌우 거울반전"
+  }
+ },
+ "files": {
+  "torso.png": {
+   "path": "prod-parts/allies-parts/al33/png/torso.png",
+   "raw": "prod-parts/allies-parts/al33/raw/torso.png",
+   "size": [
+    183,
+    230
+   ],
+   "mode": "RGBA",
+   "bytes": 96040,
+   "sha256": "916c00729058145f993514a24aea8c78f05899268a23fa8912d771e1fe32d9f0",
+   "raw_sha256": "2e5ff431e7229e85e36206fbdd89521f9bd442b0bacd7387c2e2560edbec5550",
+   "bbox": [
+    1,
+    1,
+    182,
+    229
+   ],
+   "solid_px": 32636,
+   "residual_chroma_px": 0,
+   "spill_px": 0,
+   "leftover_bg_px": 0,
+   "holes_total": 0,
+   "components_n": 1,
+   "edge_keyness_mean": -17.02,
+   "edge_keyness_p90": -7.0,
+   "edge_keyness_max": -2.0,
+   "chroma_key": "#FF00FF",
+   "raw_key": {
+    "leftover_bg_px": 0,
+    "residual_chroma_px": 0,
+    "spill_px": 0,
+    "holes_total": 0,
+    "components_n": 1,
+    "pinholes_filled_px": 0,
+    "holes_filled_dark": [],
+    "edge_keyness_max": 6.0
+   },
+   "fit": {
+    "src_content": [
+     555,
+     628
+    ],
+    "scale": [
+     0.3261,
+     0.3631
+    ],
+    "ring_despill_px": 710,
+    "silhouette_iou_vs_rig_torso": 0.8801
+   }
+  },
+  "helm.png": {
+   "path": "prod-parts/allies-parts/al33/png/helm.png",
+   "raw": "prod-parts/allies-parts/al33/raw/helm.png",
+   "size": [
+    306,
+    314
+   ],
+   "mode": "RGBA",
+   "bytes": 132540,
+   "sha256": "8eca04772095b47fa8730b3ec8d54482be56eb48da9abdc202aab7920f6ac744",
+   "raw_sha256": "da124a4ec18a49ec6fd0ac9b56d940dfb457edc66cf5ebb9e9b369e284b82430",
+   "bbox": [
+    6,
+    3,
+    301,
+    304
+   ],
+   "solid_px": 50017,
+   "residual_chroma_px": 0,
+   "spill_px": 0,
+   "leftover_bg_px": 0,
+   "holes_total": 0,
+   "components_n": 1,
+   "edge_keyness_mean": -18.56,
+   "edge_keyness_p90": -5.0,
+   "edge_keyness_max": -1.0,
+   "chroma_key": "#FF00FF",
+   "raw_key": {
+    "leftover_bg_px": 0,
+    "residual_chroma_px": 0,
+    "spill_px": 0,
+    "holes_total": 3,
+    "components_n": 1,
+    "pinholes_filled_px": 0,
+    "holes_filled_dark": [
+     {
+      "area": 6382,
+      "cx": 699,
+      "cy": 263,
+      "fill_rgb": [
+       56,
+       25,
+       15
+      ]
+     },
+     {
+      "area": 1266,
+      "cx": 479,
+      "cy": 315,
+      "fill_rgb": [
+       52,
+       23,
+       17
+      ]
+     },
+     {
+      "area": 1836,
+      "cx": 390,
+      "cy": 407,
+      "fill_rgb": [
+       44,
+       18,
+       13
+      ]
+     }
+    ],
+    "edge_keyness_max": 1.0
+   },
+   "fit": {
+    "bbox": [
+     6,
+     3,
+     301,
+     304
+    ],
+    "border_px": 0,
+    "adj": {
+     "k": 0.9726,
+     "dx": 0.8,
+     "dy": -5.01
+    },
+    "holes_filled_after_fit": [
+     {
+      "area": 67,
+      "cx": 45,
+      "cy": 97,
+      "fill_rgb": [
+       61,
+       30,
+       11
+      ]
+     }
+    ],
+    "ring_despill_px": 1319,
+    "silhouette_iou_vs_rig_helm": 0.7617,
+    "open_core_px": 10153,
+    "open_core_opaque_px": 117,
+    "open_core_transparent_frac": 0.9885
+   }
+  },
+  "weapon.png": {
+   "path": "prod-parts/allies-parts/al33/png/weapon.png",
+   "raw": "prod-parts/allies-parts/al33/raw/weapon.png",
+   "size": [
+    299,
+    863
+   ],
+   "mode": "RGBA",
+   "bytes": 170024,
+   "sha256": "66edbdaa5cb5f3a2e50c0905f7d5e1a7346ff5633b05061bdd6a97f95c6a8b11",
+   "raw_sha256": "2cf56ae0fd32de0bce2a39b713e8f03f9e5df06fd569e49ce3d4d359de92e775",
+   "bbox": [
+    10,
+    10,
+    289,
+    853
+   ],
+   "solid_px": 68524,
+   "residual_chroma_px": 0,
+   "spill_px": 0,
+   "leftover_bg_px": 0,
+   "holes_total": 0,
+   "components_n": 1,
+   "edge_keyness_mean": -25.6,
+   "edge_keyness_p90": -15.0,
+   "edge_keyness_max": -5.0,
+   "chroma_key": "#FF00FF",
+   "raw_key": {
+    "leftover_bg_px": 0,
+    "residual_chroma_px": 0,
+    "spill_px": 0,
+    "holes_total": 0,
+    "components_n": 1,
+    "pinholes_filled_px": 0,
+    "holes_filled_dark": [],
+    "edge_keyness_max": 5.0
+   },
+   "fit": {
+    "src_content": [
+     294,
+     887
+    ],
+    "scale": 0.95039,
+    "content": [
+     279,
+     843
+    ],
+    "aspect": 0.331,
+    "ring_despill_px": 1744
+   }
+  },
+  "shield.png": {
+   "path": "prod-parts/allies-parts/al33/png/shield.png",
+   "raw": "prod-parts/allies-parts/al33/raw/shield.png",
+   "size": [
+    182,
+    236
+   ],
+   "mode": "RGBA",
+   "bytes": 90311,
+   "sha256": "88aa985057986a936a242447564fed7c906e176b499ed7d0397bcda86f3e763c",
+   "raw_sha256": "c4a88f46aa06e80e638d44bcb3cb06c4f412456ef1d904b0c74521a54b75dd49",
+   "bbox": [
+    1,
+    1,
+    181,
+    235
+   ],
+   "solid_px": 28665,
+   "residual_chroma_px": 0,
+   "spill_px": 0,
+   "leftover_bg_px": 0,
+   "holes_total": 0,
+   "components_n": 1,
+   "edge_keyness_mean": -42.1,
+   "edge_keyness_p90": -27.0,
+   "edge_keyness_max": -13.0,
+   "chroma_key": "#FF00FF",
+   "raw_key": {
+    "leftover_bg_px": 0,
+    "residual_chroma_px": 0,
+    "spill_px": 0,
+    "holes_total": 0,
+    "components_n": 1,
+    "pinholes_filled_px": 0,
+    "holes_filled_dark": [],
+    "edge_keyness_max": 6.0
+   },
+   "fit": {
+    "src_content": [
+     511,
+     589
+    ],
+    "scale": [
+     0.3523,
+     0.3973
+    ],
+    "ring_despill_px": 912,
+    "silhouette_iou_vs_rig_shield": 0.8859
+   }
+  },
+  "shield_back.png": {
+   "path": "prod-parts/allies-parts/al33/png/shield_back.png",
+   "size": [
+    182,
+    236
+   ],
+   "mode": "RGBA",
+   "bytes": 90314,
+   "sha256": "4d5a52dad1f66bc6dda4a73b182f413ea65658664f6e9b850f717b241440341e",
+   "solid_px": 28665,
+   "holes_total": 0,
+   "components_n": 1,
+   "silhouette": {
+    "iou_vs_rig_shield_back": 0.8586
+   },
+   "source": "shield.png 좌우 거울반전 (fliplr + 1px 롤, 피벗 91.28→90.72) — rig shield_back 슬롯 호환",
+   "note": "shield.png 좌우 거울반전 — rig shield_back 슬롯(피벗 90.72,108) 호환"
+  }
+ },
+ "qa": {
+  "all_pass": true,
+  "criteria": "잔여 크로마 0px · 스필 0px · 내부 구멍 0 · 단일 컴포넌트(8-연결) · 투명 RGBA · 보더 클리핑 0 · 무기 내 화살·볼트·시위·투사체·불꽃/오라/파티클 베이크 0"
+ },
+ "design_notes": "순금·백금·사파이어 수호신 성갑 + 황금 태양 왕관 투구 + 태초 수호 검 + 태초 황금 결계 방패"
+}

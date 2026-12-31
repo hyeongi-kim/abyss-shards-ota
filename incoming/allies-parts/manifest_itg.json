@@ -1,0 +1,295 @@
+{
+ "pack": "allies-parts-itg (동료 전용 외형 파츠 배치 4 — I(불멸) 2 + T(초월) 3 + G(태초) 2 = 7종)",
+ "generated_at": "2026-12-31 15:23:20",
+ "base_commit": "8ef9d9078c2ba91b7ce57e85b5af787eb3829b35",
+ "rig_reference": "v2/hero/rig/ (main @ 8ef9d907) — 100% 동일 캔버스·피벗·좌표계 (mini-apps/spine-demo/assets/ 바이트 동일)",
+ "sheet": "downloads/allies_parts_itg_grid.png",
+ "chroma_key_table": {
+  "al26": "#FF00FF",
+  "al27": "#FF00FF",
+  "al28": "#00FF00",
+  "al29": "#FF00FF",
+  "al30": "#FF00FF",
+  "al32": "#00FF00",
+  "al33": "#FF00FF"
+ },
+ "chroma_key_note": "연보라(al28)·자홍/흑요석(al32)은 magenta 키의 keyness(min(r,b)-g)가 하이라이트를 먹어 green 키(#00FF00) 사용. 청록·백금(al26) · 흰·에메랄드(al27) · 순백·은청(al29) · 은백·남청(al30) · 순금·사파이어(al33)은 magenta 키(#FF00FF).",
+ "pipeline": "images CLI 1024² --edit (rig 기준 파츠를 각 키 배경으로 확대 재합성한 레퍼런스) → key_rgba → despill_boundary_ring → cleanup_components(최대 컴포넌트 유지·≤400px 핀홀 채움) → bleed_edge_colors → 내부 구멍(>400px) 채움(외곽선 어두운 톤; al27 helm 후광 링 안쪽은 성광 그라데이션) → 리그 캔버스 피트(torso 181×228→183×230 / helm 306×314 얼굴 중심 자동 핏 + 1px 탐색 / shield 180×234→182×236 / weapon 843px 정규화 + SLOT H/fx/fy / spear 843px 슬림 정규화) → 최종 디스필+bleed → QA",
+ "qa_rule": "최종 PNG 기준 잔여 크로마 0px · 스필 0px · 내부 구멍 0 · 단일 컴포넌트 · 투명 RGBA · 보더 클립 0. 무기·방패·투구 내 화살·볼트·시위·투사체·불꽃/오라/파티클 베이크 0. shield_back 은 shield 좌우 거울반전(피벗 91.28→90.72).",
+ "folders": {
+  "al26": {
+   "name_ko": "불멸의 대마도사",
+   "grade": "I",
+   "grade_label": "불멸",
+   "accent_color": "#2dd4bf",
+   "weapon_slot": "staff",
+   "weapon": "지팡이",
+   "parts": [
+    "torso",
+    "helm",
+    "weapon"
+   ],
+   "files": [
+    "helm.png",
+    "torso.png",
+    "weapon.png"
+   ],
+   "png_sizes": {
+    "helm.png": [
+     306,
+     314
+    ],
+    "torso.png": [
+     183,
+     230
+    ],
+    "weapon.png": [
+     192,
+     863
+    ]
+   },
+   "manifest": "al26/manifest.json",
+   "qa_ok": true
+  },
+  "al27": {
+   "name_ko": "불멸의 성녀",
+   "grade": "I",
+   "grade_label": "불멸",
+   "accent_color": "#5eead4",
+   "weapon_slot": "staff",
+   "weapon": "지팡이",
+   "parts": [
+    "torso",
+    "helm",
+    "weapon"
+   ],
+   "files": [
+    "helm.png",
+    "torso.png",
+    "weapon.png"
+   ],
+   "png_sizes": {
+    "helm.png": [
+     306,
+     314
+    ],
+    "torso.png": [
+     183,
+     230
+    ],
+    "weapon.png": [
+     404,
+     863
+    ]
+   },
+   "manifest": "al27/manifest.json",
+   "qa_ok": true
+  },
+  "al28": {
+   "name_ko": "별빛 발키리",
+   "grade": "T",
+   "grade_label": "초월",
+   "accent_color": "#c4b5fd",
+   "weapon_slot": "spear",
+   "weapon": "창+방패",
+   "parts": [
+    "torso",
+    "helm",
+    "weapon",
+    "shield",
+    "shield_back"
+   ],
+   "files": [
+    "helm.png",
+    "shield.png",
+    "shield_back.png",
+    "torso.png",
+    "weapon.png"
+   ],
+   "png_sizes": {
+    "helm.png": [
+     306,
+     314
+    ],
+    "shield.png": [
+     182,
+     236
+    ],
+    "shield_back.png": [
+     182,
+     236
+    ],
+    "torso.png": [
+     183,
+     230
+    ],
+    "weapon.png": [
+     62,
+     843
+    ]
+   },
+   "manifest": "al28/manifest.json",
+   "qa_ok": true
+  },
+  "al29": {
+   "name_ko": "초월의 대천사",
+   "grade": "T",
+   "grade_label": "초월",
+   "accent_color": "#dbe4ff",
+   "weapon_slot": "spear",
+   "weapon": "창+방패",
+   "parts": [
+    "torso",
+    "helm",
+    "weapon",
+    "shield",
+    "shield_back"
+   ],
+   "files": [
+    "helm.png",
+    "shield.png",
+    "shield_back.png",
+    "torso.png",
+    "weapon.png"
+   ],
+   "png_sizes": {
+    "helm.png": [
+     306,
+     314
+    ],
+    "shield.png": [
+     182,
+     236
+    ],
+    "shield_back.png": [
+     182,
+     236
+    ],
+    "torso.png": [
+     183,
+     230
+    ],
+    "weapon.png": [
+     62,
+     843
+    ]
+   },
+   "manifest": "al29/manifest.json",
+   "qa_ok": true
+  },
+  "al30": {
+   "name_ko": "초월의 현자",
+   "grade": "T",
+   "grade_label": "초월",
+   "accent_color": "#e0e7ff",
+   "weapon_slot": "staff",
+   "weapon": "지팡이",
+   "parts": [
+    "torso",
+    "helm",
+    "weapon"
+   ],
+   "files": [
+    "helm.png",
+    "torso.png",
+    "weapon.png"
+   ],
+   "png_sizes": {
+    "helm.png": [
+     306,
+     314
+    ],
+    "torso.png": [
+     183,
+     230
+    ],
+    "weapon.png": [
+     219,
+     863
+    ]
+   },
+   "manifest": "al30/manifest.json",
+   "qa_ok": true
+  },
+  "al32": {
+   "name_ko": "태초의 파괴신",
+   "grade": "G",
+   "grade_label": "태초",
+   "accent_color": "#ff6bd6",
+   "weapon_slot": "great",
+   "weapon": "대검",
+   "parts": [
+    "torso",
+    "helm",
+    "weapon"
+   ],
+   "files": [
+    "helm.png",
+    "torso.png",
+    "weapon.png"
+   ],
+   "png_sizes": {
+    "helm.png": [
+     306,
+     314
+    ],
+    "torso.png": [
+     183,
+     230
+    ],
+    "weapon.png": [
+     328,
+     863
+    ]
+   },
+   "manifest": "al32/manifest.json",
+   "qa_ok": true
+  },
+  "al33": {
+   "name_ko": "태초의 수호신",
+   "grade": "G",
+   "grade_label": "태초",
+   "accent_color": "#ffd76a",
+   "weapon_slot": "sword_c",
+   "weapon": "한손검+방패",
+   "parts": [
+    "torso",
+    "helm",
+    "weapon",
+    "shield",
+    "shield_back"
+   ],
+   "files": [
+    "helm.png",
+    "shield.png",
+    "shield_back.png",
+    "torso.png",
+    "weapon.png"
+   ],
+   "png_sizes": {
+    "helm.png": [
+     306,
+     314
+    ],
+    "shield.png": [
+     182,
+     236
+    ],
+    "shield_back.png": [
+     182,
+     236
+    ],
+    "torso.png": [
+     183,
+     230
+    ],
+    "weapon.png": [
+     299,
+     863
+    ]
+   },
+   "manifest": "al33/manifest.json",
+   "qa_ok": true
+  }
+ }
+}

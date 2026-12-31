@@ -1,0 +1,329 @@
+{
+ "title": "동료 외형 파츠 — al28 별빛 발키리 (T 초월)",
+ "game": "심연의 파편 : 균열 키우기",
+ "created": "2026-12-31",
+ "batch": "allies-parts batch 4 (I2+T3+G2=7종)",
+ "ally": {
+  "id": "al28",
+  "name": "별빛 발키리",
+  "rarity": "T",
+  "rarity_label": "초월",
+  "tag": "보스",
+  "skill": "초월 성광창",
+  "color": "#c4b5fd",
+  "icon": "🌠",
+  "weapon_slot": "spear",
+  "weapon_desc": "별빛 슬림 창 (rig spear 슬롯, 843px 슬림 정규화 자루 16 · 창날 42 · 길이 208) + 별빛 방패 (+ shield_back)",
+  "parts": [
+   "torso",
+   "helm",
+   "weapon",
+   "shield"
+  ]
+ },
+ "base_reference": "main @ 8ef9d9078c2ba91b7ce57e85b5af787eb3829b35 v2/hero/rig mannequin (torso 183×230 · helm 306×314 · great 172×518 · sword_c 85×326 · spear 169×817 · staff 110×672 · shield 182×236 · shield_back 182×236) · face_idle.png 264×269",
+ "chroma_key": "#00FF00",
+ "pipeline": "images --edit(rig ref 1024 chroma) → key_rgba → despill_boundary_ring → cleanup_components → bleed_edge_colors (1024 raw) → fill_large_holes(dark outline tone; al27 helm 후광 링 내부는 성광 그라데이션) → rig fit (torso 181×228@(1,1) / helm MAP+adj / shield 180×234@(1,1) / weapon 843px content+10px pad / spear slim 843px 자루16·창날42·길이190~230) → fit 후 잔여 구멍 채움 → final despill+bleed → shield_back 거울반전",
+ "rig_fit": {
+  "torso": {
+   "H": 230,
+   "fx": 0.5,
+   "fy": 0.92783,
+   "origin": [
+    91.5,
+    213.4
+   ]
+  },
+  "helm": {
+   "H": 314,
+   "ax": 0.60784,
+   "ay": 0.76433,
+   "origin": [
+    141.0,
+    170.0
+   ],
+   "open": [
+    186.0,
+    240.0
+   ],
+   "face_center_px": [
+    186,
+    240
+   ],
+   "fit_adj_about_face_center": {
+    "k": 0.9644,
+    "dx": 3.31,
+    "dy": -7.29
+   }
+  },
+  "weapon": {
+   "slot": "spear",
+   "H": 817,
+   "fx": 0.5,
+   "fy": 0.52898
+  },
+  "shield": {
+   "slot": "shield",
+   "H": 236,
+   "fx": 0.50154,
+   "fy": 0.45763
+  },
+  "shield_back": {
+   "slot": "shield_back",
+   "origin": [
+    90.72,
+    108.0
+   ],
+   "note": "shield.png 좌우 거울반전"
+  }
+ },
+ "files": {
+  "torso.png": {
+   "path": "prod-parts/allies-parts/al28/png/torso.png",
+   "raw": "prod-parts/allies-parts/al28/raw/torso.png",
+   "size": [
+    183,
+    230
+   ],
+   "mode": "RGBA",
+   "bytes": 90132,
+   "sha256": "cb4a43d62b3c0d515a6e755864ae4c3990865881e1a59391a5f1e627e9c5c4e8",
+   "raw_sha256": "40578a6a81ddfbf089a8e536944e03208e522b4f19c2323721869ec8469bf408",
+   "bbox": [
+    1,
+    1,
+    182,
+    229
+   ],
+   "solid_px": 31336,
+   "residual_chroma_px": 0,
+   "spill_px": 0,
+   "leftover_bg_px": 0,
+   "holes_total": 0,
+   "components_n": 1,
+   "edge_keyness_mean": -24.14,
+   "edge_keyness_p90": -20.0,
+   "edge_keyness_max": -13.0,
+   "chroma_key": "#00FF00",
+   "raw_key": {
+    "leftover_bg_px": 0,
+    "residual_chroma_px": 0,
+    "spill_px": 0,
+    "holes_total": 0,
+    "components_n": 1,
+    "pinholes_filled_px": 0,
+    "holes_filled_dark": [],
+    "edge_keyness_max": -10.0
+   },
+   "fit": {
+    "src_content": [
+     564,
+     696
+    ],
+    "scale": [
+     0.3209,
+     0.3276
+    ],
+    "ring_despill_px": 89,
+    "silhouette_iou_vs_rig_torso": 0.9367
+   }
+  },
+  "helm.png": {
+   "path": "prod-parts/allies-parts/al28/png/helm.png",
+   "raw": "prod-parts/allies-parts/al28/raw/helm.png",
+   "size": [
+    306,
+    314
+   ],
+   "mode": "RGBA",
+   "bytes": 132024,
+   "sha256": "1eec40d60684fa03fd8d25cf19a6c3250cd8853f44c043bd37c7342e2c97e018",
+   "raw_sha256": "56b7535b463667bbe0e665513faa12b806a770d0ec5e0bb549111e862520e8c3",
+   "bbox": [
+    3,
+    2,
+    302,
+    301
+   ],
+   "solid_px": 50055,
+   "residual_chroma_px": 0,
+   "spill_px": 0,
+   "leftover_bg_px": 0,
+   "holes_total": 0,
+   "components_n": 1,
+   "edge_keyness_mean": -22.61,
+   "edge_keyness_p90": -17.0,
+   "edge_keyness_max": -6.0,
+   "chroma_key": "#00FF00",
+   "raw_key": {
+    "leftover_bg_px": 0,
+    "residual_chroma_px": 0,
+    "spill_px": 0,
+    "holes_total": 1,
+    "components_n": 1,
+    "pinholes_filled_px": 0,
+    "holes_filled_dark": [
+     {
+      "area": 5280,
+      "cx": 436,
+      "cy": 362,
+      "fill_rgb": [
+       42,
+       25,
+       17
+      ]
+     }
+    ],
+    "edge_keyness_max": 0.0
+   },
+   "fit": {
+    "bbox": [
+     3,
+     2,
+     302,
+     301
+    ],
+    "border_px": 0,
+    "adj": {
+     "k": 0.9644,
+     "dx": 3.31,
+     "dy": -7.29
+    },
+    "holes_filled_after_fit": [],
+    "ring_despill_px": 930,
+    "silhouette_iou_vs_rig_helm": 0.7316,
+    "open_core_px": 10153,
+    "open_core_opaque_px": 107,
+    "open_core_transparent_frac": 0.9895
+   }
+  },
+  "weapon.png": {
+   "path": "prod-parts/allies-parts/al28/png/weapon.png",
+   "raw": "prod-parts/allies-parts/al28/raw/weapon.png",
+   "size": [
+    62,
+    843
+   ],
+   "mode": "RGBA",
+   "bytes": 34166,
+   "sha256": "a867942f415c6c717ef41e4a19441a54bad6ba3ef9f4006673282d3cc55ee29c",
+   "raw_sha256": "994b3bad2982bdcc89018e5f9d0d5da83b6958db8585182156e1196a932565f5",
+   "bbox": [
+    10,
+    12,
+    52,
+    831
+   ],
+   "solid_px": 16100,
+   "residual_chroma_px": 0,
+   "spill_px": 0,
+   "leftover_bg_px": 0,
+   "holes_total": 0,
+   "components_n": 1,
+   "edge_keyness_mean": -16.53,
+   "edge_keyness_p90": -7.0,
+   "edge_keyness_max": 1.0,
+   "chroma_key": "#00FF00",
+   "raw_key": {
+    "leftover_bg_px": 0,
+    "residual_chroma_px": 0,
+    "spill_px": 0,
+    "holes_total": 0,
+    "components_n": 1,
+    "pinholes_filled_px": 0,
+    "holes_filled_dark": [],
+    "edge_keyness_max": 2.0
+   },
+   "fit": {
+    "content": [
+     42,
+     823
+    ],
+    "final": [
+     62,
+     843
+    ],
+    "shaft_w": 16.0,
+    "blade_w": 42,
+    "blade_len": 208,
+    "src_head_px": 289,
+    "src_shaft_w": 16.0,
+    "src_blade_w": 66,
+    "ring_despill_px": 431
+   }
+  },
+  "shield.png": {
+   "path": "prod-parts/allies-parts/al28/png/shield.png",
+   "raw": "prod-parts/allies-parts/al28/raw/shield.png",
+   "size": [
+    182,
+    236
+   ],
+   "mode": "RGBA",
+   "bytes": 89629,
+   "sha256": "e3de67f46d82915fa86cea1d1c6bdf696b0b37b11073bcca9595ab73d49bebd7",
+   "raw_sha256": "4330e3a035f4818300649bf8892fd215f369fb22b0275bb61a2c4404c425cb94",
+   "bbox": [
+    1,
+    1,
+    181,
+    235
+   ],
+   "solid_px": 31016,
+   "residual_chroma_px": 0,
+   "spill_px": 0,
+   "leftover_bg_px": 0,
+   "holes_total": 0,
+   "components_n": 1,
+   "edge_keyness_mean": -11.99,
+   "edge_keyness_p90": -5.0,
+   "edge_keyness_max": 1.0,
+   "chroma_key": "#00FF00",
+   "raw_key": {
+    "leftover_bg_px": 0,
+    "residual_chroma_px": 0,
+    "spill_px": 0,
+    "holes_total": 0,
+    "components_n": 1,
+    "pinholes_filled_px": 0,
+    "holes_filled_dark": [],
+    "edge_keyness_max": 3.0
+   },
+   "fit": {
+    "src_content": [
+     459,
+     589
+    ],
+    "scale": [
+     0.3922,
+     0.3973
+    ],
+    "ring_despill_px": 198,
+    "silhouette_iou_vs_rig_shield": 0.9844
+   }
+  },
+  "shield_back.png": {
+   "path": "prod-parts/allies-parts/al28/png/shield_back.png",
+   "size": [
+    182,
+    236
+   ],
+   "mode": "RGBA",
+   "bytes": 89759,
+   "sha256": "d72a3ef960e237296e108eb6ea0b95816c4f67e6e94bc0455418a02161f44163",
+   "solid_px": 31016,
+   "holes_total": 0,
+   "components_n": 1,
+   "silhouette": {
+    "iou_vs_rig_shield_back": 0.9331
+   },
+   "source": "shield.png 좌우 거울반전 (fliplr + 1px 롤, 피벗 91.28→90.72) — rig shield_back 슬롯 호환",
+   "note": "shield.png 좌우 거울반전 — rig shield_back 슬롯(피벗 90.72,108) 호환"
+  }
+ },
+ "qa": {
+  "all_pass": true,
+  "criteria": "잔여 크로마 0px · 스필 0px · 내부 구멍 0 · 단일 컴포넌트(8-연결) · 투명 RGBA · 보더 클리핑 0 · 무기 내 화살·볼트·시위·투사체·불꽃/오라/파티클 베이크 0"
+ },
+ "design_notes": "연보라·은백 별빛 발키리 갑옷 + 초승달/별빛 날개 투구 + 별빛 슬림 창 + 별빛 방패 (green chroma)"
+}

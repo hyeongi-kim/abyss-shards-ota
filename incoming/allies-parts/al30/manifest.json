@@ -1,0 +1,313 @@
+{
+ "title": "동료 외형 파츠 — al30 초월의 현자 (T 초월)",
+ "game": "심연의 파편 : 균열 키우기",
+ "created": "2026-12-31",
+ "batch": "allies-parts batch 4 (I2+T3+G2=7종)",
+ "ally": {
+  "id": "al30",
+  "name": "초월의 현자",
+  "rarity": "T",
+  "rarity_label": "초월",
+  "tag": "악몽",
+  "skill": "초월 시간술",
+  "color": "#e0e7ff",
+  "icon": "📖",
+  "weapon_slot": "staff",
+  "weapon_desc": "모래시계/천체 지팡이 (rig staff 슬롯, 843px 정규화)",
+  "parts": [
+   "torso",
+   "helm",
+   "weapon"
+  ]
+ },
+ "base_reference": "main @ 8ef9d9078c2ba91b7ce57e85b5af787eb3829b35 v2/hero/rig mannequin (torso 183×230 · helm 306×314 · great 172×518 · sword_c 85×326 · spear 169×817 · staff 110×672 · shield 182×236 · shield_back 182×236) · face_idle.png 264×269",
+ "chroma_key": "#FF00FF",
+ "pipeline": "images --edit(rig ref 1024 chroma) → key_rgba → despill_boundary_ring → cleanup_components → bleed_edge_colors (1024 raw) → fill_large_holes(dark outline tone; al27 helm 후광 링 내부는 성광 그라데이션) → rig fit (torso 181×228@(1,1) / helm MAP+adj / shield 180×234@(1,1) / weapon 843px content+10px pad / spear slim 843px 자루16·창날42·길이190~230) → fit 후 잔여 구멍 채움 → final despill+bleed → shield_back 거울반전",
+ "rig_fit": {
+  "torso": {
+   "H": 230,
+   "fx": 0.5,
+   "fy": 0.92783,
+   "origin": [
+    91.5,
+    213.4
+   ]
+  },
+  "helm": {
+   "H": 314,
+   "ax": 0.60784,
+   "ay": 0.76433,
+   "origin": [
+    141.0,
+    170.0
+   ],
+   "open": [
+    186.0,
+    240.0
+   ],
+   "face_center_px": [
+    186,
+    240
+   ],
+   "fit_adj_about_face_center": {
+    "k": 0.985,
+    "dx": 6.93,
+    "dy": -7.06
+   }
+  },
+  "weapon": {
+   "slot": "staff",
+   "H": 672,
+   "fx": 0.5,
+   "fy": 0.4047
+  }
+ },
+ "files": {
+  "torso.png": {
+   "path": "prod-parts/allies-parts/al30/png/torso.png",
+   "raw": "prod-parts/allies-parts/al30/raw/torso.png",
+   "size": [
+    183,
+    230
+   ],
+   "mode": "RGBA",
+   "bytes": 86170,
+   "sha256": "a1a0507824687bfb9f9a6444b8154cbe487303611c8805cdff7627c67cf65624",
+   "raw_sha256": "544c9f2ada39bb46ac85d4f99ad4834d90d0b9149727aec593be4a1e2a5ef600",
+   "bbox": [
+    1,
+    1,
+    182,
+    229
+   ],
+   "solid_px": 30733,
+   "residual_chroma_px": 0,
+   "spill_px": 0,
+   "leftover_bg_px": 0,
+   "holes_total": 0,
+   "components_n": 1,
+   "edge_keyness_mean": -1.06,
+   "edge_keyness_p90": 2.0,
+   "edge_keyness_max": 4.0,
+   "chroma_key": "#FF00FF",
+   "raw_key": {
+    "leftover_bg_px": 0,
+    "residual_chroma_px": 0,
+    "spill_px": 0,
+    "holes_total": 0,
+    "components_n": 1,
+    "pinholes_filled_px": 0,
+    "holes_filled_dark": [],
+    "edge_keyness_max": 6.0
+   },
+   "fit": {
+    "src_content": [
+     571,
+     706
+    ],
+    "scale": [
+     0.317,
+     0.3229
+    ],
+    "ring_despill_px": 165,
+    "silhouette_iou_vs_rig_torso": 0.9325
+   }
+  },
+  "helm.png": {
+   "path": "prod-parts/allies-parts/al30/png/helm.png",
+   "raw": "prod-parts/allies-parts/al30/raw/helm.png",
+   "size": [
+    306,
+    314
+   ],
+   "mode": "RGBA",
+   "bytes": 120952,
+   "sha256": "45e0ba01e5abd4af5e401c7d3e31008049786c962f8b564492091879b2b276ea",
+   "raw_sha256": "f58d379c6808c62a4fbc88b147ff7ef072e9c4f3af66635245a2c23e6a8bec06",
+   "bbox": [
+    23,
+    4,
+    300,
+    307
+   ],
+   "solid_px": 45332,
+   "residual_chroma_px": 0,
+   "spill_px": 0,
+   "leftover_bg_px": 0,
+   "holes_total": 0,
+   "components_n": 1,
+   "edge_keyness_mean": -1.64,
+   "edge_keyness_p90": 4.0,
+   "edge_keyness_max": 7.0,
+   "chroma_key": "#FF00FF",
+   "raw_key": {
+    "leftover_bg_px": 0,
+    "residual_chroma_px": 0,
+    "spill_px": 0,
+    "holes_total": 2,
+    "components_n": 1,
+    "pinholes_filled_px": 418,
+    "holes_filled_dark": [
+     {
+      "area": 14348,
+      "cx": 613,
+      "cy": 248,
+      "fill_rgb": [
+       38,
+       24,
+       24
+      ]
+     },
+     {
+      "area": 439,
+      "cx": 600,
+      "cy": 469,
+      "fill_rgb": [
+       36,
+       29,
+       32
+      ]
+     }
+    ],
+    "edge_keyness_max": 6.0
+   },
+   "fit": {
+    "bbox": [
+     23,
+     4,
+     300,
+     307
+    ],
+    "border_px": 0,
+    "adj": {
+     "k": 0.985,
+     "dx": 6.93,
+     "dy": -7.06
+    },
+    "holes_filled_after_fit": [],
+    "ring_despill_px": 2949,
+    "silhouette_iou_vs_rig_helm": 0.5268,
+    "open_core_px": 10153,
+    "open_core_opaque_px": 873,
+    "open_core_transparent_frac": 0.914
+   }
+  },
+  "weapon.png": {
+   "path": "prod-parts/allies-parts/al30/png/weapon.png",
+   "raw": "prod-parts/allies-parts/al30/raw/weapon.png",
+   "size": [
+    219,
+    863
+   ],
+   "mode": "RGBA",
+   "bytes": 113631,
+   "sha256": "a6b537c73a037934a71c19de2475daac57f4016f2d2265f80bbac97ce38c2f9f",
+   "raw_sha256": "c66a41c655775056e339f2ec60f6bc6cedc591e76f9c39df348e38223f4bbe22",
+   "bbox": [
+    10,
+    10,
+    209,
+    853
+   ],
+   "solid_px": 41355,
+   "residual_chroma_px": 0,
+   "spill_px": 0,
+   "leftover_bg_px": 0,
+   "holes_total": 0,
+   "components_n": 1,
+   "edge_keyness_mean": -16.36,
+   "edge_keyness_p90": -4.0,
+   "edge_keyness_max": 8.0,
+   "chroma_key": "#FF00FF",
+   "raw_key": {
+    "leftover_bg_px": 0,
+    "residual_chroma_px": 0,
+    "spill_px": 0,
+    "holes_total": 6,
+    "components_n": 1,
+    "pinholes_filled_px": 0,
+    "holes_filled_dark": [
+     {
+      "area": 2565,
+      "cx": 469,
+      "cy": 188,
+      "fill_rgb": [
+       77,
+       47,
+       15
+      ]
+     },
+     {
+      "area": 2578,
+      "cx": 555,
+      "cy": 188,
+      "fill_rgb": [
+       77,
+       41,
+       14
+      ]
+     },
+     {
+      "area": 517,
+      "cx": 494,
+      "cy": 204,
+      "fill_rgb": [
+       108,
+       67,
+       40
+      ]
+     },
+     {
+      "area": 519,
+      "cx": 529,
+      "cy": 205,
+      "fill_rgb": [
+       111,
+       71,
+       39
+      ]
+     },
+     {
+      "area": 550,
+      "cx": 483,
+      "cy": 249,
+      "fill_rgb": [
+       65,
+       34,
+       0
+      ]
+     },
+     {
+      "area": 562,
+      "cx": 541,
+      "cy": 249,
+      "fill_rgb": [
+       60,
+       35,
+       1
+      ]
+     }
+    ],
+    "edge_keyness_max": 6.0
+   },
+   "fit": {
+    "src_content": [
+     202,
+     854
+    ],
+    "scale": 0.98712,
+    "content": [
+     199,
+     843
+    ],
+    "aspect": 0.2361,
+    "ring_despill_px": 996
+   }
+  }
+ },
+ "qa": {
+  "all_pass": true,
+  "criteria": "잔여 크로마 0px · 스필 0px · 내부 구멍 0 · 단일 컴포넌트(8-연결) · 투명 RGBA · 보더 클리핑 0 · 무기 내 화살·볼트·시위·투사체·불꽃/오라/파티클 베이크 0"
+ },
+ "design_notes": "은백·남청 시간술 현자 로브 + 천체 의기/별빛 서클릿 모자 + 모래시계/천체 지팡이"
+}

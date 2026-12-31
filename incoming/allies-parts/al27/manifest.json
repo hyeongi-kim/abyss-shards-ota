@@ -1,0 +1,238 @@
+{
+ "title": "동료 외형 파츠 — al27 불멸의 성녀 (I 불멸)",
+ "game": "심연의 파편 : 균열 키우기",
+ "created": "2026-12-31",
+ "batch": "allies-parts batch 4 (I2+T3+G2=7종)",
+ "ally": {
+  "id": "al27",
+  "name": "불멸의 성녀",
+  "rarity": "I",
+  "rarity_label": "불멸",
+  "tag": "악몽",
+  "skill": "불멸 축복",
+  "color": "#5eead4",
+  "icon": "✨",
+  "weapon_slot": "staff",
+  "weapon_desc": "연꽃/날개 성녀 지팡이 (rig staff 슬롯, 843px 정규화)",
+  "parts": [
+   "torso",
+   "helm",
+   "weapon"
+  ]
+ },
+ "base_reference": "main @ 8ef9d9078c2ba91b7ce57e85b5af787eb3829b35 v2/hero/rig mannequin (torso 183×230 · helm 306×314 · great 172×518 · sword_c 85×326 · spear 169×817 · staff 110×672 · shield 182×236 · shield_back 182×236) · face_idle.png 264×269",
+ "chroma_key": "#FF00FF",
+ "pipeline": "images --edit(rig ref 1024 chroma) → key_rgba → despill_boundary_ring → cleanup_components → bleed_edge_colors (1024 raw) → fill_large_holes(dark outline tone; al27 helm 후광 링 내부는 성광 그라데이션) → rig fit (torso 181×228@(1,1) / helm MAP+adj / shield 180×234@(1,1) / weapon 843px content+10px pad / spear slim 843px 자루16·창날42·길이190~230) → fit 후 잔여 구멍 채움 → final despill+bleed → shield_back 거울반전",
+ "rig_fit": {
+  "torso": {
+   "H": 230,
+   "fx": 0.5,
+   "fy": 0.92783,
+   "origin": [
+    91.5,
+    213.4
+   ]
+  },
+  "helm": {
+   "H": 314,
+   "ax": 0.60784,
+   "ay": 0.76433,
+   "origin": [
+    141.0,
+    170.0
+   ],
+   "open": [
+    186.0,
+    240.0
+   ],
+   "face_center_px": [
+    186,
+    240
+   ],
+   "fit_adj_about_face_center": {
+    "k": 0.9029,
+    "dx": 5.57,
+    "dy": -8.62
+   }
+  },
+  "weapon": {
+   "slot": "staff",
+   "H": 672,
+   "fx": 0.5,
+   "fy": 0.4047
+  }
+ },
+ "files": {
+  "torso.png": {
+   "path": "prod-parts/allies-parts/al27/png/torso.png",
+   "raw": "prod-parts/allies-parts/al27/raw/torso.png",
+   "size": [
+    183,
+    230
+   ],
+   "mode": "RGBA",
+   "bytes": 85211,
+   "sha256": "5c2f790086b90dadc6491388433ecabc3429973ee8acb4a1a775e1b6381f48d3",
+   "raw_sha256": "ed4d1885e973693cd4272a1360152b313fe8283a06b448453f3f27817166daaf",
+   "bbox": [
+    1,
+    1,
+    182,
+    229
+   ],
+   "solid_px": 31120,
+   "residual_chroma_px": 0,
+   "spill_px": 0,
+   "leftover_bg_px": 0,
+   "holes_total": 0,
+   "components_n": 1,
+   "edge_keyness_mean": -11.69,
+   "edge_keyness_p90": -3.0,
+   "edge_keyness_max": 0.0,
+   "chroma_key": "#FF00FF",
+   "raw_key": {
+    "leftover_bg_px": 0,
+    "residual_chroma_px": 0,
+    "spill_px": 0,
+    "holes_total": 0,
+    "components_n": 1,
+    "pinholes_filled_px": 0,
+    "holes_filled_dark": [],
+    "edge_keyness_max": 2.0
+   },
+   "fit": {
+    "src_content": [
+     555,
+     710
+    ],
+    "scale": [
+     0.3261,
+     0.3211
+    ],
+    "ring_despill_px": 443,
+    "silhouette_iou_vs_rig_torso": 0.9668
+   }
+  },
+  "helm.png": {
+   "path": "prod-parts/allies-parts/al27/png/helm.png",
+   "raw": "prod-parts/allies-parts/al27/raw/helm.png",
+   "size": [
+    306,
+    314
+   ],
+   "mode": "RGBA",
+   "bytes": 124048,
+   "sha256": "5d621e54ccf938f2fed1cc55275da5f300f3dd03ecb3e42be2df76a76470cf03",
+   "raw_sha256": "0e6103cabfd12828386187fd71bf71c255a5b86c30ef381a52d1bed5c983fc9a",
+   "bbox": [
+    22,
+    1,
+    300,
+    310
+   ],
+   "solid_px": 44508,
+   "residual_chroma_px": 0,
+   "spill_px": 0,
+   "leftover_bg_px": 0,
+   "holes_total": 0,
+   "components_n": 1,
+   "edge_keyness_mean": -35.99,
+   "edge_keyness_p90": -12.0,
+   "edge_keyness_max": -1.0,
+   "chroma_key": "#FF00FF",
+   "raw_key": {
+    "leftover_bg_px": 0,
+    "residual_chroma_px": 0,
+    "spill_px": 0,
+    "holes_total": 1,
+    "components_n": 1,
+    "pinholes_filled_px": 1268,
+    "holes_filled_dark": [
+     {
+      "area": 35791,
+      "cx": 406,
+      "cy": 263,
+      "fill": "halo_light_gradient"
+     }
+    ],
+    "edge_keyness_max": 2.0
+   },
+   "fit": {
+    "bbox": [
+     22,
+     1,
+     300,
+     310
+    ],
+    "border_px": 0,
+    "adj": {
+     "k": 0.9029,
+     "dx": 5.57,
+     "dy": -8.62
+    },
+    "holes_filled_after_fit": [],
+    "ring_despill_px": 2627,
+    "silhouette_iou_vs_rig_helm": 0.6018,
+    "open_core_px": 10153,
+    "open_core_opaque_px": 864,
+    "open_core_transparent_frac": 0.9149
+   }
+  },
+  "weapon.png": {
+   "path": "prod-parts/allies-parts/al27/png/weapon.png",
+   "raw": "prod-parts/allies-parts/al27/raw/weapon.png",
+   "size": [
+    404,
+    863
+   ],
+   "mode": "RGBA",
+   "bytes": 189080,
+   "sha256": "1810847d91686987f672ae8b8d268074d541678e7e7464b4c3f0a9ca41f79c7b",
+   "raw_sha256": "01e5a4979a1b8be4d3144d339643dbca12af7f4a1bf217806000ebda7b96e3bd",
+   "bbox": [
+    10,
+    10,
+    394,
+    853
+   ],
+   "solid_px": 63473,
+   "residual_chroma_px": 0,
+   "spill_px": 0,
+   "leftover_bg_px": 0,
+   "holes_total": 0,
+   "components_n": 1,
+   "edge_keyness_mean": -25.08,
+   "edge_keyness_p90": -8.3,
+   "edge_keyness_max": 6.0,
+   "chroma_key": "#FF00FF",
+   "raw_key": {
+    "leftover_bg_px": 0,
+    "residual_chroma_px": 0,
+    "spill_px": 0,
+    "holes_total": 0,
+    "components_n": 1,
+    "pinholes_filled_px": 681,
+    "holes_filled_dark": [],
+    "edge_keyness_max": 6.0
+   },
+   "fit": {
+    "src_content": [
+     384,
+     844
+    ],
+    "scale": 0.99882,
+    "content": [
+     384,
+     843
+    ],
+    "aspect": 0.4555,
+    "ring_despill_px": 658
+   }
+  }
+ },
+ "qa": {
+  "all_pass": true,
+  "criteria": "잔여 크로마 0px · 스필 0px · 내부 구멍 0 · 단일 컴포넌트(8-연결) · 투명 RGBA · 보더 클리핑 0 · 무기 내 화살·볼트·시위·투사체·불꽃/오라/파티클 베이크 0"
+ },
+ "design_notes": "흰색·에메랄드/청록 금장 성녀 로브 + 불멸 성광 베일/관(후광 링 안쪽은 성광 그라데이션) + 연꽃/날개 지팡이"
+}

@@ -1,0 +1,231 @@
+{
+ "title": "동료 외형 파츠 — al32 태초의 파괴신 (G 태초)",
+ "game": "심연의 파편 : 균열 키우기",
+ "created": "2026-12-31",
+ "batch": "allies-parts batch 4 (I2+T3+G2=7종)",
+ "ally": {
+  "id": "al32",
+  "name": "태초의 파괴신",
+  "rarity": "G",
+  "rarity_label": "태초",
+  "tag": "보스",
+  "skill": "태초 붕괴",
+  "color": "#ff6bd6",
+  "icon": "💥",
+  "weapon_slot": "great",
+  "weapon_desc": "태초 균열 대검 (rig great 슬롯, 843px 정규화 · H518 fx0.498 fy0.84784)",
+  "parts": [
+   "torso",
+   "helm",
+   "weapon"
+  ]
+ },
+ "base_reference": "main @ 8ef9d9078c2ba91b7ce57e85b5af787eb3829b35 v2/hero/rig mannequin (torso 183×230 · helm 306×314 · great 172×518 · sword_c 85×326 · spear 169×817 · staff 110×672 · shield 182×236 · shield_back 182×236) · face_idle.png 264×269",
+ "chroma_key": "#00FF00",
+ "pipeline": "images --edit(rig ref 1024 chroma) → key_rgba → despill_boundary_ring → cleanup_components → bleed_edge_colors (1024 raw) → fill_large_holes(dark outline tone; al27 helm 후광 링 내부는 성광 그라데이션) → rig fit (torso 181×228@(1,1) / helm MAP+adj / shield 180×234@(1,1) / weapon 843px content+10px pad / spear slim 843px 자루16·창날42·길이190~230) → fit 후 잔여 구멍 채움 → final despill+bleed → shield_back 거울반전",
+ "rig_fit": {
+  "torso": {
+   "H": 230,
+   "fx": 0.5,
+   "fy": 0.92783,
+   "origin": [
+    91.5,
+    213.4
+   ]
+  },
+  "helm": {
+   "H": 314,
+   "ax": 0.60784,
+   "ay": 0.76433,
+   "origin": [
+    141.0,
+    170.0
+   ],
+   "open": [
+    186.0,
+    240.0
+   ],
+   "face_center_px": [
+    186,
+    240
+   ],
+   "fit_adj_about_face_center": {
+    "k": 0.9212,
+    "dx": -5.86,
+    "dy": -5.68
+   }
+  },
+  "weapon": {
+   "slot": "great",
+   "H": 518,
+   "fx": 0.498,
+   "fy": 0.84784
+  }
+ },
+ "files": {
+  "torso.png": {
+   "path": "prod-parts/allies-parts/al32/png/torso.png",
+   "raw": "prod-parts/allies-parts/al32/raw/torso.png",
+   "size": [
+    183,
+    230
+   ],
+   "mode": "RGBA",
+   "bytes": 78842,
+   "sha256": "ebec99e1f4717048af80356582bcd21eff2f489731c9e5a720416038b05c354f",
+   "raw_sha256": "4a3eb7ed674b9a7006550f342bed18af91e22d434f5e4f2c950c4d783f00359f",
+   "bbox": [
+    1,
+    1,
+    182,
+    229
+   ],
+   "solid_px": 26599,
+   "residual_chroma_px": 0,
+   "spill_px": 0,
+   "leftover_bg_px": 0,
+   "holes_total": 0,
+   "components_n": 1,
+   "edge_keyness_mean": -26.79,
+   "edge_keyness_p90": -14.0,
+   "edge_keyness_max": -6.0,
+   "chroma_key": "#00FF00",
+   "raw_key": {
+    "leftover_bg_px": 0,
+    "residual_chroma_px": 0,
+    "spill_px": 0,
+    "holes_total": 0,
+    "components_n": 1,
+    "pinholes_filled_px": 0,
+    "holes_filled_dark": [],
+    "edge_keyness_max": -6.0
+   },
+   "fit": {
+    "src_content": [
+     704,
+     830
+    ],
+    "scale": [
+     0.2571,
+     0.2747
+    ],
+    "ring_despill_px": 652,
+    "silhouette_iou_vs_rig_torso": 0.7711
+   }
+  },
+  "helm.png": {
+   "path": "prod-parts/allies-parts/al32/png/helm.png",
+   "raw": "prod-parts/allies-parts/al32/raw/helm.png",
+   "size": [
+    306,
+    314
+   ],
+   "mode": "RGBA",
+   "bytes": 120765,
+   "sha256": "d5c08a7dcdaad23570d89cb69d535fcc35326e391aaff5fd66700fbb07c3cb5b",
+   "raw_sha256": "719a76d8b5b8834d763bdd8f0216069edb548189dd0a19ffc5c7c2d6e9988623",
+   "bbox": [
+    22,
+    2,
+    300,
+    312
+   ],
+   "solid_px": 41889,
+   "residual_chroma_px": 0,
+   "spill_px": 0,
+   "leftover_bg_px": 0,
+   "holes_total": 0,
+   "components_n": 1,
+   "edge_keyness_mean": -27.15,
+   "edge_keyness_p90": -9.0,
+   "edge_keyness_max": -3.0,
+   "chroma_key": "#00FF00",
+   "raw_key": {
+    "leftover_bg_px": 0,
+    "residual_chroma_px": 0,
+    "spill_px": 0,
+    "holes_total": 0,
+    "components_n": 1,
+    "pinholes_filled_px": 0,
+    "holes_filled_dark": [],
+    "edge_keyness_max": -2.0
+   },
+   "fit": {
+    "bbox": [
+     22,
+     2,
+     300,
+     312
+    ],
+    "border_px": 0,
+    "adj": {
+     "k": 0.9212,
+     "dx": -5.86,
+     "dy": -5.68
+    },
+    "holes_filled_after_fit": [],
+    "ring_despill_px": 1742,
+    "silhouette_iou_vs_rig_helm": 0.5555,
+    "open_core_px": 10153,
+    "open_core_opaque_px": 612,
+    "open_core_transparent_frac": 0.9397
+   }
+  },
+  "weapon.png": {
+   "path": "prod-parts/allies-parts/al32/png/weapon.png",
+   "raw": "prod-parts/allies-parts/al32/raw/weapon.png",
+   "size": [
+    328,
+    863
+   ],
+   "mode": "RGBA",
+   "bytes": 277603,
+   "sha256": "9ef2d1e877fc53f148e925e20449ec9cc42d17403003343b372d036f2c5817b6",
+   "raw_sha256": "99d402f79045289f13ffd5d8955e32dbc6822c73ec16fed434cefa7f613d4c22",
+   "bbox": [
+    10,
+    10,
+    318,
+    853
+   ],
+   "solid_px": 112081,
+   "residual_chroma_px": 0,
+   "spill_px": 0,
+   "leftover_bg_px": 0,
+   "holes_total": 0,
+   "components_n": 1,
+   "edge_keyness_mean": -24.31,
+   "edge_keyness_p90": -14.0,
+   "edge_keyness_max": -9.0,
+   "chroma_key": "#00FF00",
+   "raw_key": {
+    "leftover_bg_px": 0,
+    "residual_chroma_px": 0,
+    "spill_px": 0,
+    "holes_total": 0,
+    "components_n": 1,
+    "pinholes_filled_px": 0,
+    "holes_filled_dark": [],
+    "edge_keyness_max": -7.0
+   },
+   "fit": {
+    "src_content": [
+     314,
+     859
+    ],
+    "scale": 0.98137,
+    "content": [
+     308,
+     843
+    ],
+    "aspect": 0.3654,
+    "ring_despill_px": 1078
+   }
+  }
+ },
+ "qa": {
+  "all_pass": true,
+  "criteria": "잔여 크로마 0px · 스필 0px · 내부 구멍 0 · 단일 컴포넌트(8-연결) · 투명 RGBA · 보더 클리핑 0 · 무기 내 화살·볼트·시위·투사체·불꽃/오라/파티클 베이크 0"
+ },
+ "design_notes": "흑요석·금장·자홍 균열 파괴신 갑옷 + 대형 태초 뿔 왕관 투구 + 태초 균열 대검 (green chroma, 균열은 음각만)"
+}
