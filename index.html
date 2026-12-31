@@ -3234,10 +3234,20 @@ window.HERO_RIG = (function () {
   // ======================= v1.0.19 GAME INTEGRATION: images + equipment slots =======================
   let ctx = null;
   let C0X = 0, C0Y = 0, S = 0.28, GA = 1, GX = 0;
-  const state = { weapon: 'sword_c', off: null, shield: true, helm: false, quiver: false, unarmed: false, armorSet: null, helmSet: null };
+  const state = { weapon: 'sword_c', off: null, shield: true, helm: false, quiver: false, unarmed: false, armorSet: null, helmSet: null, gender: 'M' };
   let GI = { weapon: 0, armor: 0, helm: 0, shield: 0 };
   let ON = { armor: false };
   const RIG_DIR = 'v2/hero/rig/', LIN_DIR = 'v2/hero/linear10/';
+  // v1.0.20.3: 여성용 리깅 머리·얼굴·헤어 8장 (art/hero-rig-female-head @0b89508) — 남성용과 동일 캔버스 264×269 · origin [136.12, 252.96]
+  //   f_face_{idle,attack,hit} · f_hair_{front,back} · f_head_helm_{idle,attack,hit} — HELM_FIT 4직업(helm/rogue/archer/mage) 0px 삐져나옴 검증본
+  RIG.f_face_idle = { file: 'f_face_idle.png', w: 264, h: 269, origin: [136.12, 252.96] };
+  RIG.f_face_attack = { file: 'f_face_attack.png', w: 264, h: 269, origin: [136.12, 252.96] };
+  RIG.f_face_hit = { file: 'f_face_hit.png', w: 264, h: 269, origin: [136.12, 252.96] };
+  RIG.f_hair_front = { file: 'f_hair_front.png', w: 264, h: 269, origin: [136.12, 252.96] };
+  RIG.f_hair_back = { file: 'f_hair_back.png', w: 264, h: 269, origin: [136.12, 252.96] };
+  RIG.f_head_helm_idle = { file: 'f_head_helm_idle.png', w: 264, h: 269, origin: [136.12, 252.96] };
+  RIG.f_head_helm_attack = { file: 'f_head_helm_attack.png', w: 264, h: 269, origin: [136.12, 252.96] };
+  RIG.f_head_helm_hit = { file: 'f_head_helm_hit.png', w: 264, h: 269, origin: [136.12, 252.96] };
   const imgs = {};
   for (const n in RIG) {
     const im = new Image();
@@ -3505,6 +3515,12 @@ window.HERO_RIG = (function () {
     return { handF: handF, handB: handB };
   }
 
+  // v1.0.20.3: 성별 머리 파츠 토큰 — 여성(F)은 f_face_* / f_hair_* / f_head_helm_* 를 쓴다(없으면 남성용 폴백).
+  function headTok(name) {
+    if (state.gender === 'F') { const f = 'f_' + name; if (RIG[f]) return f; }
+    return name;
+  }
+
   function drawCharacter(pose, F, equip, ghost, dir) {
     // v6.4 layer order (mirrored in v64ref/rig.py draw_character):
     //   * 3-layer normal-proportion hand (v8.1 1:1 hand_palm + hand_fingers, ky squash removed):
@@ -3574,17 +3590,18 @@ window.HERO_RIG = (function () {
     if (ghost && ghost.noHead) {
       /* head skipped for smear ghost */
     } else if (!equip.helm) {
-      P('hair_back', F.head.p, F.head.ang);
-      P(face, F.head.p, F.head.ang);
-      P('hair_front', F.head.p, F.head.ang);
+      // v1.0.20.3: 성별 분기 — 여성(F)은 f_hair_back / f_face_* / f_hair_front
+      P(headTok('hair_back'), F.head.p, F.head.ang);
+      P(headTok(face), F.head.p, F.head.ang);
+      P(headTok('hair_front'), F.head.p, F.head.ang);
     } else {
       // v1.0.20.1: 투구/모자 착용 중 머리카락 삐져나옴 제거 —
       //   · 모자 세트(hair:false, 마법사 모자)는 머리카락 없는 맨얼굴(face_<표정>)만 그린다.
       //   · 그 외(철갑·가죽·경갑)는 앞머리만 있는 head_helm_<표정> (뒷머리 hair_back/hair_front 없음).
       const hset = state.helmSet || 'helm';
       const hf = HELM_FIT[hset];
-      if (hf && hf.hair === false) P(face, F.head.p, F.head.ang);
-      else P('head_helm_' + face.split('_')[1], F.head.p, F.head.ang);
+      if (hf && hf.hair === false) P(headTok(face), F.head.p, F.head.ang);
+      else P(headTok('head_helm_' + face.split('_')[1]), F.head.p, F.head.ang);
       P('helm', F.helm.p, F.helm.ang);
     }
     // v6.4 near arm (armB, shoulderB) in front of the torso.
@@ -3935,6 +3952,8 @@ window.HERO_RIG = (function () {
     state.armorSet = o.armorSet || null;   // v1.0.20 직업별 갑옷 세트 (armor / armor_rogue / armor_archer / armor_mage)
     state.helmSet = o.helmSet || null;     // v1.0.20 직업별 투구 세트 (helm / helm_rogue / helm_archer / helm_mage)
     state.unarmed = !o.armed;
+    // v1.0.20.3: 성별 분기 — 'F'/'f'/'female' 이면 여성용 머리 8장 사용, 그 외 남성
+    state.gender = (o.gender === 'F' || o.gender === 'f' || o.gender === 'female') ? 'F' : 'M';
   }
 
   // 모션 → 리그 애니/시간 (정지 포즈용: 미리보기·잔상)
@@ -3961,7 +3980,7 @@ window.HERO_RIG = (function () {
     else { key = 'IDLE'; tt = stepTime('IDLE'); }
     _lastAnim = key;
     const anim = ANIM_BY_KEY[key] || ANIM_BY_KEY.IDLE;
-    return drawAnim(c, anim, tt, o.x, o.y, o.scale, o.dir, key !== 'IDLE' && key !== 'WALK_1H' && key !== 'WALK_2H');
+    return drawAnim(c, anim, tt, o.x, o.y, o.scale, o.dir, key !== 'IDLE' && key !== 'WALK_1H' && key !== 'WALK_2H', true);
   }
   let _lastAnim = '';
 
@@ -4012,11 +4031,76 @@ window.HERO_RIG = (function () {
     for (let i = 0; i < ws.length; i++) if (tl >= ws[i][0] && tl <= ws[i][1]) return true;
     return false;
   }
-  function drawAnim(c, anim, tt, x, y, scale, dir, withVfx) {
+  // ── v1.0.20.3: 모션 전환 포즈 크로스페이드 블렌딩 (0.10s · ease-out) ─────────────────────
+  //   RUN ↔ SLASH/THRUST/SWEEP/FLURRY/CROSS_DAGGER/SHOOT/CAST ↔ IDLE ↔ DASH ↔ HIT 전환 순간,
+  //   직전 프레임 포즈에서 새 모션의 현재 포즈로 순수 숫자 보간(ease-out)한다. 그리기 명령·clip 없음.
+  //   DIE·초상화·정지샷(drawPreview/drawStill/drawAt)은 allowBlend=false 라 블렌딩 경로를 타지 않는다.
+  const BLEND_DUR = 0.10;
+  const BLENDABLE = { IDLE: 1, WALK_1H: 1, WALK_2H: 1, DASH_1H: 1, DASH_2H: 1, HIT: 1,
+    SLASH_1H: 1, SLASH_2H: 1, THRUST_1H: 1, THRUST_2H: 1, THRUST_SPEAR: 1, SWEEP_SPEAR: 1,
+    FLURRY: 1, CROSS_DAGGER: 1, SHOOT: 1, CAST: 1 };
+  const BLEND_ANGLE = { pelvis: 1, torso: 1, head: 1, armB_upper: 1, armB_fore: 1, armF_upper: 1, armF_fore: 1,
+    wristF: 1, wristB: 1, shield_ang: 1, fB_pitch: 1, fF_pitch: 1, wpn_ang: 1, shd_ang: 1, handF_rot: 1, handB_rot: 1 };
+  const BLEND_SNAP = { footFlat: 1, wRoll: 1, bik_flip: 1, wpn_back: 1 };   // 범주형 플래그는 새 포즈 값 유지
+  let _livePose = null, _liveKey = '', _blendFrom = null, _blendStart = 0, _blendDur = BLEND_DUR;
+  let _liveTip = null, _liveFrame = null;
+  function shortAngleLerp(a, b, t) {
+    let dd = (b - a) % 360; if (dd > 180) dd -= 360; else if (dd < -180) dd += 360;
+    return a + dd * t;
+  }
+  function blendPose(a, b, e) {
+    const out = {};
+    for (const k in b) out[k] = b[k];
+    for (const k in a) {
+      const va = a[k];
+      if (typeof va !== 'number') continue;
+      if (BLEND_SNAP[k]) continue;
+      const vb = (typeof b[k] === 'number') ? b[k] : null;
+      if (vb === null) { out[k] = BLEND_ANGLE[k] ? shortAngleLerp(va, 0, e) : va * (1 - e); continue; }
+      out[k] = BLEND_ANGLE[k] ? shortAngleLerp(va, vb, e) : va + (vb - va) * e;
+    }
+    return out;
+  }
+  // v1.0.20.3: 현재 프레임 무기 끝점(rig 좌표) — 활/석궁 머즐, 지팡이·완드 끝
+  function weaponTipRig(F, eqp) {
+    const wp = eqp.weapon;
+    if (!wp) return null;
+    if (wp === 'bow') return add(F.sword.p, rot([0, -30], F.sword.ang));   // SHOOT vfx arrowStart(30) 와 같은 시위 놓는 지점
+    if (wp === 'crossbow') {
+      const ov = ovrFor('crossbow');
+      if (ov && ov.img) {
+        const vx = (0.97980 * ov.img.w - ov.ox) * ov.c, vy = (0.42414 * ov.img.h - ov.oy) * ov.c;
+        return add(F.sword.p, rot([vx, vy], F.sword.ang + (ov.rot || 0)));
+      }
+      return add(F.sword.p, rot([0, -120], F.sword.ang));
+    }
+    const tl = SWORD_TIP[wp];
+    if (tl) return add(F.sword.p, rot(tl, F.sword.ang + ((SLOT[wp] && SLOT[wp].rot) || 0)));
+    return null;
+  }
+  function _resetLive() { _livePose = null; _liveKey = ''; _blendFrom = null; _liveTip = null; _liveFrame = null; }
+
+  function drawAnim(c, anim, tt, x, y, scale, dir, withVfx, allowBlend) {
     ctx = c;
     C0X = x; C0Y = y; S = scale; GA = 1; GX = 0;
     const rp = evalAnim(anim, tt);
-    const F = fk(rp.pose);
+    // v1.0.20.3: 모션 전환 포즈 크로스페이드 — drawHero 라이브 경로에서만(drawPreview/drawStill/drawAt 제외)
+    let pose = rp.pose;
+    let _blending = false;
+    if (allowBlend) {
+      const bnow = nowSec();
+      if (_liveKey && _livePose && _liveKey !== anim.key && BLENDABLE[anim.key] && BLENDABLE[_liveKey]) {
+        _blendFrom = _livePose; _blendStart = bnow; _blendDur = BLEND_DUR;
+      } else if (!_blendFrom || !BLENDABLE[anim.key]) {
+        _blendFrom = null;
+      }
+      if (_blendFrom) {
+        const u = min(1, max(0, (bnow - _blendStart) / _blendDur));
+        if (u >= 1) _blendFrom = null;
+        else { pose = blendPose(_blendFrom, pose, 1 - (1 - u) * (1 - u)); _blending = true; }
+      }
+    }
+    const F = fk(pose);
     const eqp = resolveEquip(anim);
     const d = (dir === -1) ? -1 : 1;
     const tp = teleportAt(anim, rp.tl);
@@ -4048,14 +4132,14 @@ window.HERO_RIG = (function () {
       if (tp) {
         if (tp.a > 0.001) {
           c.save();
-          const rootScrX = C0X + S * (rp.pose.rootX || 0) * d;
+          const rootScrX = C0X + S * (pose.rootX || 0) * d;
           c.translate(rootScrX, C0Y); c.scale(tp.sx, 1); c.translate(-rootScrX, -C0Y);
           if (tp.a < 1) c.globalAlpha = tp.a * GA;
-          drawCharacter(rp.pose, F, eqp, undefined, d);
+          drawCharacter(pose, F, eqp, undefined, d);
           c.restore();
         }
-      } else drawCharacter(rp.pose, F, eqp, undefined, d);
-      if (withVfx && anim.vfx) {
+      } else drawCharacter(pose, F, eqp, undefined, d);
+      if (withVfx && anim.vfx && !(_blending && anim.key === 'SHOOT')) {
         try {
           const st = vfxState(anim, rp.ta, rp.tl, eqp.weapon, eqp.off);
           if (st) drawVfx(st);
@@ -4063,6 +4147,17 @@ window.HERO_RIG = (function () {
       }
     } finally {
       if (d < 0) c.restore();
+    }
+    // v1.0.20.3: 라이브 프레임 캐시 — 다음 전환 블렌딩 시작점 · 무기 끝점(월드 좌표) · 불변식 검수용
+    if (allowBlend) {
+      _livePose = pose; _liveKey = anim.key;
+      const tr = weaponTipRig(F, eqp);
+      const okTip = !!tr && (eqp.weapon === 'bow' || eqp.weapon === 'crossbow' || eqp.weapon === 'staff' || eqp.weapon === 'wand');
+      _liveTip = okTip ? { x: C0X + d * S * tr[0], y: C0Y + S * tr[1], weapon: eqp.weapon, key: anim.key, ok: true }
+                       : { x: C0X + d * S * 16, y: C0Y - S * 121, weapon: eqp.weapon || null, key: anim.key, ok: false };
+      const _fa = fistAngles(pose, F, eqp);
+      _liveFrame = { key: anim.key, blending: _blending, headP: F.head.p, torsoP: F.torso.p, torsoAng: F.torso.ang,
+        handF: _fa.handF, handB: _fa.handB, weaponAng: F.sword.ang, weapon: eqp.weapon, tip: _liveTip };
     }
     return true;
   }
@@ -4127,8 +4222,12 @@ window.HERO_RIG = (function () {
     };
   }
   return {
-    version: '6.4.12-class4/v1.0.20.2',
+    version: '6.4.13-class4/v1.0.20.3',
     _dbgPose: _dbgPose,
+    _resetLive: _resetLive,
+    muzzleTip: function () { return _liveTip; },
+    lastTip: function () { return _liveTip; },
+    frameInfo: function () { return _liveFrame; },
     coreReady: coreReady,
     drawHero: drawHero,
     drawPreview: drawPreview,
@@ -5612,7 +5711,7 @@ window.HERO_RIG = (function () {
   function sd2ManKey(kind, style, pose, g) { if (g === 'f') return kind === 'man' ? ('man_f_' + pose) : ('man_f_' + kind + '_' + style + '_' + pose); return kind === 'man' ? ('man_m_' + pose) : ('man_' + kind + '_' + style + '_' + pose); }
   function sd2ManPath(kind, style, pose, g) { if (g === 'f') return kind === 'man' ? `v2/hero/sd2_man/f_man_${pose}.png` : `v2/hero/sd2_man/f_${kind}_${style}_${pose}.png`; return kind === 'man' ? `v2/hero/sd2_man/m_man_${pose}.png` : `v2/hero/sd2_man/m_${kind}_${style}_${pose}.png`; }
   function sd2ManLoad(kind, style, pose, g) { const k = sd2ManKey(kind, style, pose, g); if (ART_IMG[k]) return ART_IMG[k]; return artLoad(k, sd2ManPath(kind, style, pose, g)); }
-  const BUNDLE_VERSION = '1.0.20.2'; // v1.0.20.2 OTA web bundle (RUN(WALK_1H/2H) DASH급 전력질주 전용 키프레임 — 8키 루프 0.40s · 전경 pelvis 11~13°/torso 24~27°(abs 35~40°) · 체공 4/8프레임 · 뒷발 차올림 · 무기 펌핑/방패 가드/닌자 런 · 마법사 모자 대머리 복구(hair:true H244 ay.94) · 도적 후드 볼 가림 수정(H300 ax.645 ay.755)) // v1.0.20.1 핫픽스 OTA web bundle (투구 4종 핏·머리카락 제거 · RUN 전면 재튜닝+먼지·스피드라인 · 전 모션 상체 다이내믹 · 스미어 3패스+스트레치 · 직업 배지/세팅 카드/생성 4직업) // v1.0.20 OTA web bundle (4직업 × 9세팅 + 130장 linear10 + HERO_RIG v6.4.11-class4 + 석궁 동적 시위 + 넓은 하이브리드 쿼터뷰 + RUN·스미어 + 망토·mipOf 렉 제거) // v1.0.19.1 OTA web bundle (리깅 렉 최적화: 망토 메시 4×6→2×3 · linear10·RIG 파츠 1회 다운스케일 미맵 캔버스 캐시(최대 340px) · VFX 스타버스트 글로우 텍스처 캐시 · 피벗·스케일은 표면 실제 크기 기준으로 100% 동일) // v1.0.19.0 OTA web bundle (자체 2D 관절 리깅 HERO_RIG v6.4.2 영웅·초상화·잔상 렌더 + 10등급 linear10 장비 140장 v2/hero/linear10 배치·등급 gi 매핑) // v1.0.18.1 OTA web bundle (누끼·투구 분리·포켓 청소 재추출: 한손검·대검·도끼·창·활 l4f 272장 + 03-render/02-core 무기계열 폴백 가드·창·활 초승달 검기 아크 0) // v1.0.18 OTA web bundle (활 남·여 풀세트 분리 레이어 l4f 54장: 마네킹+헤어 5/7종+표정 3종+장비 12계열+무기 티어 C/E/I/T · 양손·방패 없음 · 순수 활+시위만(화살·검기·궤적·섬광·글로우 베이크 0) · 4f 활 들어 겨누기→귀 뒤까지 빈 시위 만작→시위 튕김·반동→활 내려 복귀 · 활시위 안쪽 흰 포켓 제거) // v1.0.17 OTA web bundle (창 남·여 풀세트 분리 레이어 l4f 54장: 마네킹+헤어 5/7종+표정 3종+장비 12계열+무기 티어 C/E/I/T · 양손·방패 없음 · 4f 허리 뒤 당겨 조준→전방 수평 직선 찌르기→최대 사거리 관통 홀드→창 당겨 복귀 · 만니킨 근접 귀속 슬라이서 · 닫힌 흰 포켓 0) // v1.0.16 OTA web bundle (도끼 남·여 풀세트 분리 레이어 l4f 54장: 마네킹+헤어 5/7종+표정 3종+장비 12계열+무기 티어 C/E/I/T · 양손·방패 없음 · 4f 어깨 뒤 젖혀 준비→수평·대각 강타→바닥 찍기→복귀 · 닫힌 흰 포켓 0) // v1.0.15 OTA web bundle (대검 남·여 풀세트 분리 레이어 l4f 54장: 마네킹+헤어 5/7종+표정 3종+장비 12계열+무기 티어 C/E/I/T · 양손·방패 없음 · 4f 하늘 준비→대각 내려베기→지면 충격→복귀 · fg 합집합 캔버스로 검끝 잘림 0) // v1.0.14 OTA web bundle (한손검 남·여 풀세트 분리 레이어 l4f: 마네킹+헤어 5/7종+표정 3종+장비 12계열+무기 티어 C/E/I/T+방패 세로 방어 레이어 · 블롭 귀속 슬라이서로 검끝 잘림 0 · 한손검 4f 공격 모션) // v1.0.13 OTA web bundle (여캐 민머리·민얼굴 마네킹 + 분리 헤어 5종·표정 3종 · 여캐 활 바람 트레일/화살 제거 · 전투 시야 추가 줌아웃 0.58× · 몬스터 종별 체급 0.72~1.55× · 메인 동료 자율 AI 사냥·복귀) // v1.0.12 OTA web bundle (손4개 walk 수정·고딕 UI 아트·56px 독립 대시·방패 표기/코디 배지·순차 해금·치명타 3단계·Lv 자유 스탯/각성·강화 +16·난이도/골드 리밸런싱) // v1.0.11 OTA web bundle (무기 적응형 공용 스킬+7무기 도감 미리보기 · 통합 코디 옷장(드랍+스킨+헤어/표정) · 강화 오라(강화 단계×스킨 테마·ON/OFF) · 잔상 수정(대시/고변위 돌진만·최대 2·실제 레이어 실루엣) · 망토 이름 정리)
+  const BUNDLE_VERSION = '1.0.20.3'; // v1.0.20.3 OTA web bundle (여성용 리깅 머리·얼굴·헤어 8장 연결 — ♂/♀ 캐릭터 생성 미리보기·인게임·좌상단 초상화 · 전 모션 전환 포즈 크로스페이드 블렌딩 0.10s ease-out · 투사체 발사 원점 = HERO_RIG 무기 끝점(muzzleTip) · 활 화살/석궁 볼트/마력탄 투사체 외형 개선) // v1.0.20.2 OTA web bundle (RUN(WALK_1H/2H) DASH급 전력질주 전용 키프레임 — 8키 루프 0.40s · 전경 pelvis 11~13°/torso 24~27°(abs 35~40°) · 체공 4/8프레임 · 뒷발 차올림 · 무기 펌핑/방패 가드/닌자 런 · 마법사 모자 대머리 복구(hair:true H244 ay.94) · 도적 후드 볼 가림 수정(H300 ax.645 ay.755)) // v1.0.20.1 핫픽스 OTA web bundle (투구 4종 핏·머리카락 제거 · RUN 전면 재튜닝+먼지·스피드라인 · 전 모션 상체 다이내믹 · 스미어 3패스+스트레치 · 직업 배지/세팅 카드/생성 4직업) // v1.0.20 OTA web bundle (4직업 × 9세팅 + 130장 linear10 + HERO_RIG v6.4.11-class4 + 석궁 동적 시위 + 넓은 하이브리드 쿼터뷰 + RUN·스미어 + 망토·mipOf 렉 제거) // v1.0.19.1 OTA web bundle (리깅 렉 최적화: 망토 메시 4×6→2×3 · linear10·RIG 파츠 1회 다운스케일 미맵 캔버스 캐시(최대 340px) · VFX 스타버스트 글로우 텍스처 캐시 · 피벗·스케일은 표면 실제 크기 기준으로 100% 동일) // v1.0.19.0 OTA web bundle (자체 2D 관절 리깅 HERO_RIG v6.4.2 영웅·초상화·잔상 렌더 + 10등급 linear10 장비 140장 v2/hero/linear10 배치·등급 gi 매핑) // v1.0.18.1 OTA web bundle (누끼·투구 분리·포켓 청소 재추출: 한손검·대검·도끼·창·활 l4f 272장 + 03-render/02-core 무기계열 폴백 가드·창·활 초승달 검기 아크 0) // v1.0.18 OTA web bundle (활 남·여 풀세트 분리 레이어 l4f 54장: 마네킹+헤어 5/7종+표정 3종+장비 12계열+무기 티어 C/E/I/T · 양손·방패 없음 · 순수 활+시위만(화살·검기·궤적·섬광·글로우 베이크 0) · 4f 활 들어 겨누기→귀 뒤까지 빈 시위 만작→시위 튕김·반동→활 내려 복귀 · 활시위 안쪽 흰 포켓 제거) // v1.0.17 OTA web bundle (창 남·여 풀세트 분리 레이어 l4f 54장: 마네킹+헤어 5/7종+표정 3종+장비 12계열+무기 티어 C/E/I/T · 양손·방패 없음 · 4f 허리 뒤 당겨 조준→전방 수평 직선 찌르기→최대 사거리 관통 홀드→창 당겨 복귀 · 만니킨 근접 귀속 슬라이서 · 닫힌 흰 포켓 0) // v1.0.16 OTA web bundle (도끼 남·여 풀세트 분리 레이어 l4f 54장: 마네킹+헤어 5/7종+표정 3종+장비 12계열+무기 티어 C/E/I/T · 양손·방패 없음 · 4f 어깨 뒤 젖혀 준비→수평·대각 강타→바닥 찍기→복귀 · 닫힌 흰 포켓 0) // v1.0.15 OTA web bundle (대검 남·여 풀세트 분리 레이어 l4f 54장: 마네킹+헤어 5/7종+표정 3종+장비 12계열+무기 티어 C/E/I/T · 양손·방패 없음 · 4f 하늘 준비→대각 내려베기→지면 충격→복귀 · fg 합집합 캔버스로 검끝 잘림 0) // v1.0.14 OTA web bundle (한손검 남·여 풀세트 분리 레이어 l4f: 마네킹+헤어 5/7종+표정 3종+장비 12계열+무기 티어 C/E/I/T+방패 세로 방어 레이어 · 블롭 귀속 슬라이서로 검끝 잘림 0 · 한손검 4f 공격 모션) // v1.0.13 OTA web bundle (여캐 민머리·민얼굴 마네킹 + 분리 헤어 5종·표정 3종 · 여캐 활 바람 트레일/화살 제거 · 전투 시야 추가 줌아웃 0.58× · 몬스터 종별 체급 0.72~1.55× · 메인 동료 자율 AI 사냥·복귀) // v1.0.12 OTA web bundle (손4개 walk 수정·고딕 UI 아트·56px 독립 대시·방패 표기/코디 배지·순차 해금·치명타 3단계·Lv 자유 스탯/각성·강화 +16·난이도/골드 리밸런싱) // v1.0.11 OTA web bundle (무기 적응형 공용 스킬+7무기 도감 미리보기 · 통합 코디 옷장(드랍+스킨+헤어/표정) · 강화 오라(강화 단계×스킨 테마·ON/OFF) · 잔상 수정(대시/고변위 돌진만·최대 2·실제 레이어 실루엣) · 망토 이름 정리)
   // Remote live-rate multipliers (overwritten by Supabase remote_config 'live_rates'; default 1× = offline-safe)
   const REMOTE_LIVE = { dropMult: 1, goldMult: 1, expMult: 1, eventLabel: '' };
 
@@ -7641,24 +7740,59 @@ window.HERO_RIG = (function () {
     const maxH = hit.maxHits || 12;
     return out.slice(0, maxH).map(o => o.e);
   }
+  // ── v1.0.20.3: 리깅(HERO_RIG)이 그린 현재 프레임 무기 끝점 월드 좌표 ──────────────────────────
+  //   HERO_RIG.muzzleTip() = drawHero 가 마지막으로 그린 프레임의 활/석궁 머즐 · 지팡이/완드 끝(월드 좌표).
+  //   리깅 미준비·근접 무기 폴백은 가슴~어깨 높이(hero.y - 34) — 기존 hero.y - 8(무릎 높이) 제거.
+  function heroMuzzlePoint() {
+    try {
+      const R = window.HERO_RIG;
+      if (R && R.muzzleTip) {
+        const tp = R.muzzleTip();
+        if (tp && tp.ok && isFinite(tp.x) && isFinite(tp.y)) return { x: tp.x, y: tp.y, ok: true };
+      }
+    } catch (_) {}
+    const dir = ((hero.faceSign || 1) >= 0) ? 1 : -1;
+    return { x: hero.x + dir * 16, y: hero.y - 34, ok: false };
+  }
+  function heroProjOrigin(style, fallbackY) {
+    if (style === 'arrow' || style === 'bolt' || style === 'magic') {
+      const mz = heroMuzzlePoint();
+      if (mz.ok) return mz;
+      const dir = ((hero.faceSign || 1) >= 0) ? 1 : -1;
+      return { x: hero.x + dir * 14, y: hero.y - 34, ok: false };
+    }
+    if (style === 'spear') {
+      const _W = heroWeaponInfo();
+      if (_W && _W.cls === '활' && _W.sub && _W.sub !== 'spear') { const mz = heroMuzzlePoint(); if (mz.ok) return mz; }
+    }
+    return { x: hero.x, y: (fallbackY !== undefined ? fallbackY : hero.y - 8), ok: false };
+  }
+  function heroShotStyle(isBow) {
+    if (!isBow) return 'magic';
+    try { const _W = heroWeaponInfo(); if (_W && _W.sub === 'crossbow') return 'bolt'; } catch (_) {}
+    return 'arrow';
+  }
   function _sigSpawnProj(hit, atkBuffMult) {
     const pr = hit.proj || {};
     const isBow = pr.style === 'arrow';
     const tgt = (hero.sig && hero.sig.tgt && !hero.sig.tgt.dead) ? hero.sig.tgt : nearestEnemy();
     const fa = hero.facing || 0;
-    const aimAng = tgt ? Math.atan2((tgt.y - (isBow ? 24 : (tgt.r || 10) * 0.7)) - (hero.y - 34), tgt.x - hero.x) : (hero.facing === 0 ? 0 : Math.PI);
+    // v1.0.20.3: 발사 원점 = HERO_RIG 가 그린 현재 프레임 무기 끝점(활/석궁 머즐 · 지팡이/완드 끝)
+    const mz = heroProjOrigin(isBow ? 'arrow' : 'magic');
+    const aimAng = tgt ? Math.atan2((tgt.y - (isBow ? 24 : (tgt.r || 10) * 0.7)) - mz.y, tgt.x - mz.x) : (hero.facing === 0 ? 0 : Math.PI);
     const n = Math.max(1, Math.min(9, pr.n || 1));
     const sp = pr.speed || (isBow ? 460 : 340);
     const scol = (C && C.w && C.w.glow) || '#38bdf8';
+    const pstyle = heroShotStyle(isBow);
     for (let i = 0; i < n; i++) {
       const ang = aimAng + (n > 1 ? (i - (n - 1) / 2) * (pr.spread || 0.16) : 0);
       projectiles.push({
-        x: hero.x + Math.cos(ang) * 18, y: hero.y - 34 + Math.sin(ang) * 10,
+        x: mz.x + Math.cos(ang) * 6, y: mz.y + Math.sin(ang) * 6,
         vx: Math.cos(ang) * sp, vy: Math.sin(ang) * sp, ang,
         col: scol, sz: pr.sz || (isBow ? 11 : 12),
         dmg: C.atk * atkBuffMult * hit.mult,
         pierce: pr.pierce || 1, aoeR: pr.aoeR || 0,
-        life: pr.life || (isBow ? 1.0 : 0.90), hitSet: new Set(), style: isBow ? 'arrow' : 'magic', isSkill: false,
+        life: pr.life || (isBow ? 1.0 : 0.90), hitSet: new Set(), style: pstyle, isSkill: false,
         impact: isBow ? 'slash' : 'fire',
       });
     }
@@ -7683,6 +7817,9 @@ window.HERO_RIG = (function () {
     const hx = hero.x, hy = hero.y - 28, fy = hero.y - 6;
     const off = (hit && hit.off) || 0;
     const cx = hx + dir * off, cy = hero.y - 10;
+    // v1.0.20.3: 활·석궁·지팡이·완드 발사 섬광은 리깅 무기 끝점(머즐)에서
+    const _mz = heroMuzzlePoint();
+    const mx = _mz.ok ? _mz.x : hx + dir * 20, my = _mz.ok ? _mz.y : hy - 4;
     switch (kind) {
       case 'daggerWind': _sigArc(hx, hy + 6, 44, dir, -0.95, 0.15, '#fbcfe8', 0.12, 8); break;
       case 'slashL': _sigArc(hx, hy + 6, 52, dir, -1.05, 0.55, '#f9a8d4', 0.16, 12); addFlash(hx + dir * 30, hy, 16, '#fbcfe8', 0.06); break;
@@ -7708,17 +7845,17 @@ window.HERO_RIG = (function () {
       // v1.0.18.1: 창 휩쓸기 — 초승달 곡선 검기(_sigArc) 대신 일자 수평 베기 빔(직선 잔상)만
       case 'sweepLong': pushFx({ type: 'beam', x1: hx + dir * 12, y1: hy + 8, x2: hx + dir * 128, y2: hy + 8, col, life: 0.14, maxLife: 0.14 }); addFlash(hx + dir * 60, hy + 8, 16, col, 0.05); break;
       case 'sweepLong2': pushFx({ type: 'beam', x1: hx + dir * 12, y1: hy + 4, x2: hx + dir * 134, y2: hy + 4, col: '#ffffff', life: 0.16, maxLife: 0.16 }); addFlash(hx + dir * 90, hy, 26, col, 0.08); break;
-      case 'arrowShot': addFlash(hx + dir * 20, hy - 4, 14, col, 0.06); break;
-      case 'arrowVolley': addFlash(hx + dir * 20, hy - 4, 12, col, 0.05); if (typeof addDust === 'function' && hit && hit.idx === 0) addDust(hx, hero.y, 4, '#cbd5e1'); break;
-      case 'arrowPierce': addFlash(hx + dir * 24, hy - 4, 26, '#ffffff', 0.09); pushFx({ type: 'beam', x1: hx + dir * 20, y1: hy - 4, x2: hx + dir * 220, y2: hy - 4, col: '#fef3c7', life: 0.12, maxLife: 0.12 }); break;
-      case 'bowDraw': addFlash(hx + dir * 18, hy - 4, 10, col, 0.06); break;
-      case 'bowCharge': addRingFx(hx, hero.y - 18, 26, col, 0.26); addFlash(hx + dir * 18, hy - 4, 12, '#ffffff', 0.07); break;
-      case 'magicBolt': addFlash(hx + dir * 22, hy - 6, 16, col, 0.08); break;
+      case 'arrowShot': addFlash(mx, my, 14, col, 0.06); break;
+      case 'arrowVolley': addFlash(mx, my, 12, col, 0.05); if (typeof addDust === 'function' && hit && hit.idx === 0) addDust(hx, hero.y, 4, '#cbd5e1'); break;
+      case 'arrowPierce': addFlash(mx, my, 26, '#ffffff', 0.09); pushFx({ type: 'beam', x1: mx, y1: my, x2: mx + dir * 200, y2: my, col: '#fef3c7', life: 0.12, maxLife: 0.12 }); break;
+      case 'bowDraw': addFlash(mx, my, 10, col, 0.06); break;
+      case 'bowCharge': addRingFx(hx, hero.y - 18, 26, col, 0.26); addFlash(mx, my, 12, '#ffffff', 0.07); break;
+      case 'magicBolt': addFlash(mx, my, 16, col, 0.08); break;
       case 'runeBurst': pushFx({ type: 'rune', x: cx, y: cy, r: (hit && hit.r) || 70, col, life: 0.24, maxLife: 0.24 }); addFlash(cx, cy, 26, '#ffffff', 0.08); if (nHit > 0) addEmbers(cx, cy, col, 6); break;
       case 'runeOpen': pushFx({ type: 'rune', x: cx, y: cy, r: 74, col, life: 0.3, maxLife: 0.3 }); break;
       case 'skyFall': pushFx({ type: 'pillar', x: cx, y: cy + 8, w: 20, h: 300, col, life: 0.2, maxLife: 0.2 }); addRingFx(cx, cy + 8, (hit && hit.r) || 58, col, 0.24); addFlash(cx, cy, 30, '#ffffff', 0.09); break;
       case 'skyFall2': pushFx({ type: 'pillar', x: cx, y: cy + 8, w: 26, h: 320, col: '#ffffff', life: 0.24, maxLife: 0.24 }); addRingFx(cx, cy + 8, (hit && hit.r) || 64, '#ffffff', 0.26); addEmbers(cx, cy, col, 8); break;
-      case 'staffCharge': if (typeof spawnVfx === 'function') spawnVfx('arcane', hx + dir * 20, hy - 6, 30, { col, ground: false }); addRingFx(hx, hero.y - 18, 30, col, 0.24); break;
+      case 'staffCharge': if (typeof spawnVfx === 'function') spawnVfx('arcane', mx, my, 30, { col, ground: false }); addRingFx(hx, hero.y - 18, 30, col, 0.24); break;
       case 'staffRaise': pushFx({ type: 'pillar', x: hx, y: hero.y - 4, w: 12, h: 200, col, life: 0.28, maxLife: 0.28 }); addFlash(hx, hy - 18, 22, '#ffffff', 0.1); break;
       default: break;
     }
@@ -8325,12 +8462,14 @@ window.HERO_RIG = (function () {
       }
     };
     const _radialArrows = (total, speed) => {
+      const _rStyle = cls === '활' ? heroShotStyle(true) : 'wave';
+      const _rO = heroProjOrigin(_rStyle, hero.y - 8);
       for (let i = 0; i < total; i++) {
         const ang = hero.facing + (i / total) * Math.PI * 2;
         projectiles.push({
-          x: hero.x + Math.cos(ang) * 14, y: hero.y - 8 + Math.sin(ang) * 10, vx: Math.cos(ang) * speed, vy: Math.sin(ang) * speed, ang,
+          x: _rO.x + Math.cos(ang) * 6, y: _rO.y + Math.sin(ang) * 6, vx: Math.cos(ang) * speed, vy: Math.sin(ang) * speed, ang,
           col: cls === '활' ? '#86efac' : gcol, sz: 12, dmg: perHit, pierce: 4, life: Math.max(0.16, Math.min(0.62, range / speed)), hitSet: new Set(),
-          style: cls === '활' ? 'arrow' : 'wave', isSkill: true, impact: opts.impact,
+          style: _rStyle, isSkill: true, impact: opts.impact,
         });
       }
       _hitLog.push({ n: 0, dmg: Math.round(perHit), via: 'radial x' + total });
@@ -8364,15 +8503,18 @@ window.HERO_RIG = (function () {
     } else if (sk.kind === 'single') {
       if (va.shape === 'proj') {
         // 활: 화살 / 지팡이: 마력 구체 — 대상에게 투사체가 날아가 적중
-        const ang = tgt ? Math.atan2((tgt.y - 12) - (hero.y - 12), tgt.x - hero.x) : hero.facing;
+        // v1.0.20.3: 발사 원점 = 리깅 무기 끝점(활·석궁 머즐 / 지팡이·완드 끝)
+        const _sStyle = heroShotStyle(cls === '활');
+        const _sO = heroProjOrigin(_sStyle);
+        const ang = tgt ? Math.atan2((tgt.y - 12) - _sO.y, tgt.x - _sO.x) : hero.facing;
         const _spd = cls === '활' ? 720 : 540;
         projectiles.push({
-          x: hero.x + Math.cos(ang) * 16, y: hero.y - 12 + Math.sin(ang) * 8, vx: Math.cos(ang) * _spd, vy: Math.sin(ang) * _spd, ang,
+          x: _sO.x + Math.cos(ang) * 6, y: _sO.y + Math.sin(ang) * 6, vx: Math.cos(ang) * _spd, vy: Math.sin(ang) * _spd, ang,
           col: cls === '활' ? '#86efac' : '#c084fc', sz: 14, dmg, pierce: cls === '활' ? 3 : 1, life: 1.0, hitSet: new Set(),
-          style: cls === '활' ? 'arrow' : 'magic', isSkill: true, impact: opts.impact, aoeR: cls === '지팡이' ? 46 : 0,
+          style: _sStyle, isSkill: true, impact: opts.impact, aoeR: cls === '지팡이' ? 46 : 0,
         });
         _hitLog.push({ n: 0, dmg: Math.round(dmg), via: 'proj' });
-        addFlash(hero.x + Math.cos(ang) * 22, hero.y - 26, 20, '#ffffff', 0.07);
+        addFlash(_sO.x + Math.cos(ang) * 8, _sO.y + Math.sin(ang) * 8, 20, '#ffffff', 0.07);
       } else {
         addFlash(tx, ty - 8, 36, '#ffffff', 0.08);
         const _splashR = Math.min(range, 90) * (va.shape === 'line' ? 0.32 : 0.48);
@@ -8402,14 +8544,16 @@ window.HERO_RIG = (function () {
       const _isBow = cls === '활', _isStaff = cls === '지팡이';
       const _spd = _isBow ? 410 : (_isStaff ? 380 : (cls === '창' ? 480 : 360));
       const _per = dmg * (total >= 7 ? 0.72 : (total >= 5 ? 0.50 : (total >= 3 ? 0.62 : 0.95)));
+      const _fStyle = _isBow ? heroShotStyle(true) : (_isStaff ? 'magic' : 'wave');
+      const _fO = heroProjOrigin(_fStyle, hero.y - 8);
       for (let i = 0; i < total; i++) {
         const ang = hero.facing + (total === 1 ? 0 : (i - (total - 1) / 2) * (arc / Math.max(1, total - 1)) * 1.6);
         projectiles.push({
-          x: hero.x + Math.cos(ang) * 14, y: hero.y + Math.sin(ang) * 12 - 8,
+          x: _fO.x + Math.cos(ang) * 6, y: _fO.y + Math.sin(ang) * 6,
           vx: Math.cos(ang) * _spd, vy: Math.sin(ang) * _spd, ang,
           col: (syn && _isBow) ? '#6ee7b7' : gcol, sz: _isStaff ? 13 : ((cls === '대검' || cls === '도끼') ? 16 : 12),
           dmg: _per, pierce: _isBow ? (syn ? 9 : 6) : (_isStaff ? 2 : (cls === '창' ? 6 : 4)), life: Math.max(0.15, Math.min(0.8, range / _spd)), hitSet: new Set(),
-          style: _isBow ? 'arrow' : (_isStaff ? 'magic' : 'wave'), isSkill: true, impact: opts.impact, aoeR: _isStaff ? 38 : 0,
+          style: _fStyle, isSkill: true, impact: opts.impact, aoeR: _isStaff ? 38 : 0,
         });
       }
       _hitLog.push({ n: 0, dmg: Math.round(_per), via: 'fan x' + total });
@@ -8515,9 +8659,11 @@ window.HERO_RIG = (function () {
     } else if (sk.kind === 'whirl') {
       addFlash(tx, ty, 48, '#ffe8c8', 0.1);
       if (va.shape === 'proj') {
+        const _wStyle = heroShotStyle(true);
+        const _wO = heroProjOrigin(_wStyle, hero.y - 8);
         for (let i = 0; i < nStrike; i++) {
           const ang = hero.facing + (i - (nStrike - 1) / 2) * 0.18;
-          projectiles.push({ x: hero.x + Math.cos(ang) * 14, y: hero.y - 8 + Math.sin(ang) * 8, vx: Math.cos(ang) * 460, vy: Math.sin(ang) * 460, ang, col: '#fb923c', sz: 13, dmg: perHit, pierce: 3, life: Math.max(0.16, Math.min(0.6, range / 460)), hitSet: new Set(), style: 'arrow', isSkill: true, impact: opts.impact, burn: 1 });
+          projectiles.push({ x: _wO.x + Math.cos(ang) * 6, y: _wO.y + Math.sin(ang) * 6, vx: Math.cos(ang) * 460, vy: Math.sin(ang) * 460, ang, col: '#fb923c', sz: 13, dmg: perHit, pierce: 3, life: Math.max(0.16, Math.min(0.6, range / 460)), hitSet: new Set(), style: _wStyle, isSkill: true, impact: opts.impact, burn: 1 });
         }
         _hitLog.push({ n: 0, dmg: Math.round(perHit), via: 'whirl proj x' + nStrike });
       } else _pulseHit(tx, ty, range, 22, {});
@@ -8529,10 +8675,11 @@ window.HERO_RIG = (function () {
       const _pLife = Math.max(0.12, Math.min(0.56, range / 520));
       const total = (syn && cls === '창') ? count * 2 : count;
       const _pDmg = dmg * 0.8 * (3 / Math.max(1, total));
+      const _pO = heroProjOrigin('spear', hero.y - 6);
       for (let k = 0; k < total; k++) {
         const a2 = ang + (total <= 1 ? 0 : (k - (total - 1) / 2) * Math.min(0.12, 0.5 / total));
         projectiles.push({
-          x: hero.x, y: hero.y - 6, vx: Math.cos(a2) * (480 + (k % 3) * 40), vy: Math.sin(a2) * (480 + (k % 3) * 40), ang: a2,
+          x: _pO.x + Math.cos(a2) * 4, y: _pO.y + Math.sin(a2) * 4, vx: Math.cos(a2) * (480 + (k % 3) * 40), vy: Math.sin(a2) * (480 + (k % 3) * 40), ang: a2,
           col: cls === '활' ? '#86efac' : '#67e8f9', sz: 15, dmg: _pDmg, pierce: 99, life: _pLife, hitSet: new Set(), style: 'spear', isSkill: true, impact: opts.impact,
         });
       }
@@ -12508,6 +12655,7 @@ window.HERO_RIG = (function () {
       cls: cls, armed: !!_W.armed, weapon: wTok, off: st ? st.off : null,
       shield: shieldOn, quiver: !!(st && st.quiver), helm: !!(g.helm), armor: !!(g.armor), atkVar: hero.atkVar || 0,
       armorSet: aSet ? ('armor_' + aSet) : 'armor', helmSet: hSet ? ('helm_' + hSet) : 'helm',
+      gender: (S.gender === 'female') ? 'F' : 'M',   // v1.0.20.3: 여성용 리깅 머리 8장(f_face_*·f_hair_*·f_head_helm_*) 분기
       gi: { weapon: wGi, armor: aGi, helm: hGi, shield: wGi },
     };
   }
@@ -14083,13 +14231,14 @@ window.HERO_RIG = (function () {
       _drawMonsterEntity(it.e, bgKey);
     }
 
-    // 9) projectiles — v1.0.2 animated motion: trailing afterimages, pulsing scale, ember/frost streaks
+    // 9) projectiles — v1.0.20.3 무기·속성별 외형: 활 화살(나무 화살대+강철 촉+흰 깃) · 석궁 볼트(짧고 묵직한 강철) · 마력탄(속성 코어+외곽 글로우) · 기존 spear/wave 유지
     for (const pr of projectiles) {
       ctx.save(); ctx.translate(pr.x, pr.y); ctx.rotate(pr.ang || 0);
       const prAge = pr.age || 0;
+      const _stl = pr.style;
       if (!S.lowFx) {
         ctx.save(); ctx.globalCompositeOperation = 'lighter';
-        if (pr.style === 'magic') {
+        if (_stl === 'magic') {
           for (let g = 1; g <= 3; g++) {
             const k = 1 - g * 0.24;
             ctx.globalAlpha = 0.34 * k;
@@ -14099,10 +14248,14 @@ window.HERO_RIG = (function () {
             ctx.globalAlpha = 0.5 * k; ctx.fillStyle = '#ffffff';
             ctx.beginPath(); ctx.arc(-g * pr.sz * 1.45 + Math.sin(prAge * 30 + g) * 2, Math.cos(prAge * 24 + g * 2) * pr.sz * 0.35, 1.8, 0, Math.PI * 2); ctx.fill();
           }
-        } else if (pr.style === 'spear') {
+        } else if (_stl === 'spear') {
           for (let g = 1; g <= 3; g++) { ctx.globalAlpha = 0.4 / g; ctx.fillStyle = pr.col || '#67e8f9'; ctx.fillRect(-28 - g * 14, -3 + (g % 2), 18, 6); }
-        } else if (pr.style === 'arrow') {
-          for (let g = 1; g <= 2; g++) { ctx.globalAlpha = 0.3 / g; ctx.strokeStyle = '#6ee7b7'; ctx.lineWidth = 3 - g; ctx.beginPath(); ctx.moveTo(-18 - g * 12, 0); ctx.lineTo(10 - g * 12, 0); ctx.stroke(); }
+        } else if (_stl === 'arrow' || _stl === 'bolt') {
+          // v1.0.20.3: 얇은 비행 잔상(흰-하늘색 2겹) — 녹색 이쑤시개 제거
+          for (let g = 1; g <= 2; g++) {
+            ctx.globalAlpha = 0.22 / g; ctx.strokeStyle = _stl === 'bolt' ? '#cbd5e1' : '#e0f2fe'; ctx.lineWidth = (_stl === 'bolt' ? 2.8 : 2.2) - g * 0.7; ctx.lineCap = 'round';
+            ctx.beginPath(); ctx.moveTo(-(_stl === 'bolt' ? 16 : 22) - g * 12, 0); ctx.lineTo(-(_stl === 'bolt' ? 5 : 8) - g * 4, 0); ctx.stroke();
+          }
         } else {
           for (let g = 1; g <= 2; g++) {
             ctx.save(); ctx.translate(-g * pr.sz * 1.25, 0); ctx.rotate(prAge * 9 * g * (g % 2 ? 1 : -1));
@@ -14113,21 +14266,56 @@ window.HERO_RIG = (function () {
         ctx.restore();
       }
       const prPulse = 1 + Math.sin(prAge * 26) * 0.07; ctx.scale(prPulse, prPulse);
-      if (pr.style === 'arrow') {
-        ctx.globalAlpha = 0.92; ctx.strokeStyle = '#6ee7b7'; ctx.lineWidth = 4;
-        ctx.beginPath(); ctx.moveTo(-18, 0); ctx.lineTo(10, 0); ctx.stroke();
-        ctx.fillStyle = '#d1fae5'; ctx.beginPath(); ctx.moveTo(15, 0); ctx.lineTo(5, -4); ctx.lineTo(5, 4); ctx.closePath(); ctx.fill();
-      } else if (pr.style === 'spear') {
+      if (_stl === 'arrow') {
+        // ── 활 화살: 짙은 나무 화살대 + 강철 삼각 촉 + 흰 깃(fletching) ──
+        const k = Math.max(0.72, Math.min(1.3, (pr.sz || 11) / 11));
+        ctx.save(); ctx.scale(k, k);
+        ctx.globalAlpha = 0.94;
+        ctx.fillStyle = '#f8fafc';
+        ctx.beginPath(); ctx.moveTo(-15.5, -0.8); ctx.lineTo(-8.2, -4.6); ctx.lineTo(-5.8, -1.1); ctx.lineTo(-11.5, 0); ctx.closePath(); ctx.fill();
+        ctx.fillStyle = '#cbd5e1';
+        ctx.beginPath(); ctx.moveTo(-15.5, 0.8); ctx.lineTo(-8.2, 4.6); ctx.lineTo(-5.8, 1.1); ctx.lineTo(-11.5, 0); ctx.closePath(); ctx.fill();
+        ctx.fillStyle = '#5a3b20'; ctx.fillRect(-14, -1.25, 23, 2.5);
+        ctx.fillStyle = '#8a5f36'; ctx.fillRect(-14, -1.25, 23, 0.9);
+        ctx.fillStyle = '#aab6c8';
+        ctx.beginPath(); ctx.moveTo(8.2, -3.9); ctx.lineTo(17.6, 0); ctx.lineTo(8.2, 3.9); ctx.closePath(); ctx.fill();
+        ctx.fillStyle = '#eef2f8';
+        ctx.beginPath(); ctx.moveTo(9.2, -1.5); ctx.lineTo(16.2, 0); ctx.lineTo(9.2, 1.5); ctx.closePath(); ctx.fill();
+        ctx.fillStyle = '#33241a'; ctx.fillRect(-15.6, -1.4, 2.2, 2.8);
+        ctx.restore();
+      } else if (_stl === 'bolt') {
+        // ── 석궁 볼트: 짧고 묵직한 강철 볼트 + 날카로운 금속 촉 + 짧은 직선 잔상 ──
+        const k = Math.max(0.78, Math.min(1.35, (pr.sz || 11) / 11));
+        ctx.save(); ctx.scale(k, k);
+        ctx.globalAlpha = 0.95;
+        ctx.fillStyle = '#2b3444';
+        ctx.beginPath(); ctx.moveTo(-11.5, -1.5); ctx.lineTo(-5.4, -4.4); ctx.lineTo(-4.2, -1.4); ctx.closePath(); ctx.fill();
+        ctx.beginPath(); ctx.moveTo(-11.5, 1.5); ctx.lineTo(-5.4, 4.4); ctx.lineTo(-4.2, 1.4); ctx.closePath(); ctx.fill();
+        ctx.fillStyle = '#3f4a5c'; ctx.fillRect(-11, -1.9, 17, 3.8);
+        ctx.fillStyle = '#6b7b91'; ctx.fillRect(-11, -1.9, 17, 1.3);
+        ctx.fillStyle = '#93a3b8';
+        ctx.beginPath(); ctx.moveTo(5.6, -4.3); ctx.lineTo(18.6, 0); ctx.lineTo(5.6, 4.3); ctx.closePath(); ctx.fill();
+        ctx.fillStyle = '#dbe3ee';
+        ctx.beginPath(); ctx.moveTo(7.4, -1.5); ctx.lineTo(16.8, 0); ctx.lineTo(7.4, 1.5); ctx.closePath(); ctx.fill();
+        ctx.restore();
+      } else if (_stl === 'spear') {
         ctx.globalCompositeOperation = 'lighter';
         ctx.globalAlpha = 0.75; ctx.fillStyle = pr.col || '#67e8f9'; ctx.fillRect(-28, -3, 50, 6);
         ctx.globalAlpha = 0.95; ctx.fillStyle = '#fff'; ctx.fillRect(12, -3, 12, 6);
-      } else if (pr.style === 'magic') {
+      } else if (_stl === 'magic') {
+        // ── 지팡이·완드 마력탄: 속성색 외곽 글로우 + 밝은 코어 + 꼬리 잔광 ──
+        const mc = pr.col || '#c084fc';
+        const sz = pr.sz || 12;
         ctx.globalCompositeOperation = 'lighter';
-        const g = ctx.createRadialGradient(0, 0, 1, 0, 0, pr.sz * 1.8);
-        g.addColorStop(0, 'rgba(255,255,255,0.95)'); g.addColorStop(0.4, hexA(pr.col || '#c084fc', 0.8)); g.addColorStop(1, hexA(pr.col || '#c084fc', 0));
-        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0, 0, pr.sz * 1.8, 0, Math.PI * 2); ctx.fill();
-        ctx.globalAlpha = 0.5; ctx.strokeStyle = pr.col || '#c084fc'; ctx.lineWidth = 3;
-        ctx.beginPath(); ctx.moveTo(-22, 0); ctx.lineTo(-4, 0); ctx.stroke();
+        const g = ctx.createRadialGradient(0, 0, 1, 0, 0, sz * 2.0);
+        g.addColorStop(0, 'rgba(255,255,255,0.95)'); g.addColorStop(0.32, hexA(mc, 0.85)); g.addColorStop(1, hexA(mc, 0));
+        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0, 0, sz * 2.0, 0, Math.PI * 2); ctx.fill();
+        ctx.globalAlpha = 0.95; ctx.fillStyle = '#ffffff';
+        ctx.beginPath(); ctx.arc(0, 0, sz * 0.46, 0, Math.PI * 2); ctx.fill();
+        ctx.globalAlpha = 0.55; ctx.strokeStyle = mc; ctx.lineWidth = 3; ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.moveTo(-sz * 2.4, 0); ctx.lineTo(-sz * 0.5, 0); ctx.stroke();
+        ctx.globalAlpha = 0.35; ctx.lineWidth = 1.6; ctx.strokeStyle = '#ffffff';
+        ctx.beginPath(); ctx.moveTo(-sz * 1.8, 0); ctx.lineTo(-sz * 0.4, 0); ctx.stroke();
       } else {
         ctx.globalCompositeOperation = 'lighter';
         ctx.globalAlpha = 0.5; ctx.strokeStyle = pr.col; ctx.lineWidth = pr.sz >= 11 ? 9 : 6;
