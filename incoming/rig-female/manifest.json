@@ -1,0 +1,373 @@
+{
+ "title": "여성용 리깅 머리·얼굴·헤어 파츠 8장 (rig-female)",
+ "game": "심연의 파편 : 균열 키우기",
+ "created": "2026-12-31",
+ "canvas": [
+  264,
+  269
+ ],
+ "origin": [
+  136.12,
+  252.96
+ ],
+ "helm_face_offset": [
+  -4.0,
+  -57.0
+ ],
+ "base_reference": {
+  "target": "v2/hero/rig male 8 parts @ main 8ef9d9078c2ba91b7ce57e85b5af787eb3829b35",
+  "origin_px_in_canvas": [
+   132.12,
+   195.96
+  ]
+ },
+ "files": {
+  "f_face_idle": {
+   "path": "prod-parts/rig-female/png/f_face_idle.png",
+   "size": [
+    264,
+    269
+   ],
+   "mode": "RGBA",
+   "sha256": "a6d88962702157835d818b228a2980f23830925dcc1fcc2bc027a259ec4ec176",
+   "bytes": 51739,
+   "bbox": [
+    34,
+    57,
+    230,
+    267
+   ],
+   "solid_px": 32307,
+   "leftover_chroma_px": 0,
+   "spill_px": 0,
+   "edge_px": 927,
+   "fringe_px": 0,
+   "edge_keyness_p90": 3.0
+  },
+  "f_face_attack": {
+   "path": "prod-parts/rig-female/png/f_face_attack.png",
+   "size": [
+    264,
+    269
+   ],
+   "mode": "RGBA",
+   "sha256": "fd034947550b095fd5913002ea21bf12ff0f1859ccb75741224815cc108e090e",
+   "bytes": 56023,
+   "bbox": [
+    34,
+    57,
+    230,
+    267
+   ],
+   "solid_px": 32307,
+   "leftover_chroma_px": 0,
+   "spill_px": 0,
+   "edge_px": 927,
+   "fringe_px": 0,
+   "edge_keyness_p90": 4.0
+  },
+  "f_face_hit": {
+   "path": "prod-parts/rig-female/png/f_face_hit.png",
+   "size": [
+    264,
+    269
+   ],
+   "mode": "RGBA",
+   "sha256": "d72f61183bc55a45274e10cd21c6d3c1cfe4f8afe35d60dd8b76922ac2a6b8a6",
+   "bytes": 53273,
+   "bbox": [
+    34,
+    57,
+    230,
+    267
+   ],
+   "solid_px": 32307,
+   "leftover_chroma_px": 0,
+   "spill_px": 0,
+   "edge_px": 927,
+   "fringe_px": 0,
+   "edge_keyness_p90": 3.0
+  },
+  "f_hair_front": {
+   "path": "prod-parts/rig-female/png/f_hair_front.png",
+   "size": [
+    264,
+    269
+   ],
+   "mode": "RGBA",
+   "sha256": "f15ccdc48e248802034f49f8a55cac7f127b62f537d708f6e812896c21bed6ad",
+   "bytes": 66365,
+   "bbox": [
+    4,
+    3,
+    250,
+    239
+   ],
+   "solid_px": 32905,
+   "leftover_chroma_px": 0,
+   "spill_px": 0,
+   "edge_px": 2040,
+   "fringe_px": 0,
+   "edge_keyness_p90": 5.0
+  },
+  "f_hair_back": {
+   "path": "prod-parts/rig-female/png/f_hair_back.png",
+   "size": [
+    264,
+    269
+   ],
+   "mode": "RGBA",
+   "sha256": "c9b4cdecfe88adc2fed7acb66052beab4babbad9d0a9ab12fb818d80cba52e49",
+   "bytes": 49512,
+   "bbox": [
+    28,
+    27,
+    237,
+    223
+   ],
+   "solid_px": 30510,
+   "leftover_chroma_px": 0,
+   "spill_px": 0,
+   "edge_px": 959,
+   "fringe_px": 0,
+   "edge_keyness_p90": 6.0
+  },
+  "f_head_helm_idle": {
+   "path": "prod-parts/rig-female/png/f_head_helm_idle.png",
+   "size": [
+    264,
+    269
+   ],
+   "mode": "RGBA",
+   "sha256": "7001612a5d66822c5c3957cfd8ef77f4285f533d443522d8630394a499be56e9",
+   "bytes": 72285,
+   "bbox": [
+    20,
+    17,
+    241,
+    267
+   ],
+   "solid_px": 39977,
+   "leftover_chroma_px": 0,
+   "spill_px": 0,
+   "edge_px": 1087,
+   "fringe_px": 0,
+   "edge_keyness_p90": -1.0
+  },
+  "f_head_helm_attack": {
+   "path": "prod-parts/rig-female/png/f_head_helm_attack.png",
+   "size": [
+    264,
+    269
+   ],
+   "mode": "RGBA",
+   "sha256": "d9a618bc3bdb14b638d25e250cd7871b65482186f86d63259a94488bdc5ed39b",
+   "bytes": 76134,
+   "bbox": [
+    20,
+    17,
+    241,
+    267
+   ],
+   "solid_px": 39977,
+   "leftover_chroma_px": 0,
+   "spill_px": 0,
+   "edge_px": 1087,
+   "fringe_px": 0,
+   "edge_keyness_p90": 1.0
+  },
+  "f_head_helm_hit": {
+   "path": "prod-parts/rig-female/png/f_head_helm_hit.png",
+   "size": [
+    264,
+    269
+   ],
+   "mode": "RGBA",
+   "sha256": "f83a2fd8ff328793985ac58bf489a86f7b63842969a23b5b894e24565f8ece3a",
+   "bytes": 73803,
+   "bbox": [
+    20,
+    17,
+    241,
+    267
+   ],
+   "solid_px": 39977,
+   "leftover_chroma_px": 0,
+   "spill_px": 0,
+   "edge_px": 1087,
+   "fringe_px": 0,
+   "edge_keyness_p90": 0.0
+  }
+ },
+ "face_alignment": {
+  "idle": {
+   "scale": 1.0007836025721455,
+   "tx": -0.31994981179417437,
+   "ty": -0.448949184441517,
+   "iou": 0.9944876432418823
+  },
+  "attack": {
+   "scale": 0.9998726375856773,
+   "tx": -0.2873889186954557,
+   "ty": 0.28033024722276423,
+   "iou": 0.9955525398254395
+  },
+  "hit": {
+   "scale": 0.9999312313356774,
+   "tx": -0.3498889186954557,
+   "ty": 0.28033024722276423,
+   "iou": 0.9952380061149597
+  }
+ },
+ "face_silhouette_alpha_diff_px": {
+  "idle_attack": 0,
+  "idle_hit": 0,
+  "attack_hit": 0
+ },
+ "face_alpha_vs_male_face_idle_px": {
+  "idle": 0,
+  "attack": 0,
+  "hit": 0
+ },
+ "face_top_contour_absdiff_rows_0_139": {
+  "idle_vs_attack": 0,
+  "idle_vs_hit": 0,
+  "attack_vs_hit": 0
+ },
+ "hair_placement": {
+  "front": {
+   "bbox": [
+    4,
+    3,
+    249,
+    238
+   ],
+   "px": 33470
+  },
+  "back": {
+   "bbox": [
+    28,
+    27,
+    236,
+    222
+   ],
+   "px": 30770
+  },
+  "front_dy": -18.0,
+  "note": "bangs end just above the brows so expressions stay readable"
+ },
+ "helm_fit_checks": {
+  "f_head_helm_idle|helm": {
+   "visible_px": 12718,
+   "protrude_px": 0,
+   "protrude_bbox": null
+  },
+  "f_head_helm_idle|helm_rogue": {
+   "visible_px": 26465,
+   "protrude_px": 0,
+   "protrude_bbox": null
+  },
+  "f_head_helm_idle|helm_archer": {
+   "visible_px": 15990,
+   "protrude_px": 0,
+   "protrude_bbox": null
+  },
+  "f_head_helm_idle|helm_mage": {
+   "visible_px": 17608,
+   "protrude_px": 0,
+   "protrude_bbox": null
+  },
+  "f_head_helm_attack|helm": {
+   "visible_px": 12718,
+   "protrude_px": 0,
+   "protrude_bbox": null
+  },
+  "f_head_helm_attack|helm_rogue": {
+   "visible_px": 26465,
+   "protrude_px": 0,
+   "protrude_bbox": null
+  },
+  "f_head_helm_attack|helm_archer": {
+   "visible_px": 15990,
+   "protrude_px": 0,
+   "protrude_bbox": null
+  },
+  "f_head_helm_attack|helm_mage": {
+   "visible_px": 17608,
+   "protrude_px": 0,
+   "protrude_bbox": null
+  },
+  "f_head_helm_hit|helm": {
+   "visible_px": 12718,
+   "protrude_px": 0,
+   "protrude_bbox": null
+  },
+  "f_head_helm_hit|helm_rogue": {
+   "visible_px": 26465,
+   "protrude_px": 0,
+   "protrude_bbox": null
+  },
+  "f_head_helm_hit|helm_archer": {
+   "visible_px": 15990,
+   "protrude_px": 0,
+   "protrude_bbox": null
+  },
+  "f_head_helm_hit|helm_mage": {
+   "visible_px": 17608,
+   "protrude_px": 0,
+   "protrude_bbox": null
+  }
+ },
+ "helm_fit_note": "protrude_px = head_helm visible pixel outside all 4 helms opening/silhouette (legit mask). Target 0.",
+ "bare_head_checks": {
+  "idle": {
+   "bbox": [
+    4,
+    3,
+    250,
+    267
+   ],
+   "clipped_at_edge": false
+  },
+  "attack": {
+   "bbox": [
+    4,
+    3,
+    250,
+    267
+   ],
+   "clipped_at_edge": false
+  },
+  "hit": {
+   "bbox": [
+    4,
+    3,
+    250,
+    267
+   ],
+   "clipped_at_edge": false
+  }
+ },
+ "helm_fit_table": {
+  "helm": {
+   "H": 314,
+   "ax": 0.60784,
+   "ay": 0.76433
+  },
+  "helm_rogue": {
+   "H": 300,
+   "ax": 0.645,
+   "ay": 0.755
+  },
+  "helm_archer": {
+   "H": 292,
+   "ax": 0.62,
+   "ay": 0.76
+  },
+  "helm_mage": {
+   "H": 244,
+   "ax": 0.5,
+   "ay": 0.94
+  }
+ }
+}
