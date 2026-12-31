@@ -1,0 +1,1720 @@
+{
+ "pack": "prod-parts/unique-gear-weapons",
+ "title": "《심연의 파편 : 균열 키우기》 4직업 고유 무기(Unique) 12종 — 단독 크로마키 파츠",
+ "generated": "2026-12-31",
+ "generator": "images CLI (1024x1024 RGB) + 슬롯 gi0 프레이밍 레퍼런스 1장 --edit → 자동 크로마키(magenta #FF00FF / green #00FF00) → 언프리멀티플라이·디스필 → 엣지 링 키틴트 디스필(despill_boundary_ring) → bleed_edge_colors → 알파 bbox + 10px 패딩 트림 RGBA PNG",
+ "pack_layout": "prod-parts/unique-gear-weapons/{png,raw}/{id}.png + manifest.json",
+ "spec_note": "HERO_RIG 동일 슬롯 캔버스/피벗: 각 무기는 슬롯별 linear10 gi0 과 같은 프레이밍(세로 슬롯은 내용 높이 약 90~94%, 석궁은 가로 약 85%)으로 생성하고, 엔진 SLOT(fx·fy·rot·H·sx)을 slot_fit 에 그대로 기록. 창(u_w_holylight_spear)은 843px 정규화 기준 자루 14~18px · 창날 폭 38~46px · 길이 190~230px · 전체 폭 ≤120px 슬림 규격(sx 1).",
+ "forbidden_note": "활 2종(u_w_storm_bow·u_w_firehawk_bow)은 시위·화살 없음(stringless arrowless), 석궁(u_w_armorpierce_crossbow)은 시위·볼트 없음(stringless boltless). 전 12장 떠다니는 오라·투사체·파티클 없음 — 균열·룬·성광·번개는 본체에 고정된 음각·장식만. 전 12장 내부 투명 구멍 0(holes_total 0), 단일 컴포넌트(components_n 1).",
+ "class_groups": {
+  "전사": [
+   "u_w_flamelord_great",
+   "u_w_frostwall_sword",
+   "u_w_holylight_spear"
+  ],
+  "도적": [
+   "u_w_frostfang_dagger",
+   "u_w_bloodmoon_claw",
+   "u_w_thunder_dagger"
+  ],
+  "마법사": [
+   "u_w_supernova_staff",
+   "u_w_frostocean_staff",
+   "u_w_abyss_wand"
+  ],
+  "궁수": [
+   "u_w_storm_bow",
+   "u_w_firehawk_bow",
+   "u_w_armorpierce_crossbow"
+  ]
+ },
+ "order": [
+  "u_w_flamelord_great",
+  "u_w_frostwall_sword",
+  "u_w_holylight_spear",
+  "u_w_frostfang_dagger",
+  "u_w_bloodmoon_claw",
+  "u_w_thunder_dagger",
+  "u_w_supernova_staff",
+  "u_w_frostocean_staff",
+  "u_w_abyss_wand",
+  "u_w_storm_bow",
+  "u_w_firehawk_bow",
+  "u_w_armorpierce_crossbow"
+ ],
+ "slot_fit": {
+  "great": {
+   "H": 518,
+   "fx": 0.498,
+   "fy": 0.84784,
+   "rot": 0,
+   "sx": 1
+  },
+  "sword": {
+   "H": 326,
+   "fx": 0.506,
+   "fy": 0.84049,
+   "rot": 0,
+   "sx": 1
+  },
+  "spear": {
+   "H": 817,
+   "fx": 0.5,
+   "fy": 0.52898,
+   "rot": 0,
+   "sx": 1
+  },
+  "dagger_m": {
+   "H": 287,
+   "fx": 0.499,
+   "fy": 0.83874,
+   "rot": 0,
+   "sx": 1
+  },
+  "claw": {
+   "H": 290,
+   "fx": 0.46471,
+   "fy": 0.6439,
+   "rot": 0,
+   "sx": 1
+  },
+  "dagger_o": {
+   "H": 303,
+   "fx": 0.498,
+   "fy": 0.83248,
+   "rot": 0,
+   "sx": 1
+  },
+  "staff": {
+   "H": 672,
+   "fx": 0.5,
+   "fy": 0.4047,
+   "rot": 0,
+   "sx": 1
+  },
+  "wand": {
+   "H": 320,
+   "fx": 0.5,
+   "fy": 0.80169,
+   "rot": 0,
+   "sx": 1
+  },
+  "bow": {
+   "H": 586,
+   "fx": 0.5,
+   "fy": 0.5,
+   "rot": -90,
+   "sx": 1
+  },
+  "crossbow": {
+   "H": null,
+   "fx": null,
+   "fy": null,
+   "rot": 0,
+   "sx": 1,
+   "note": "HERO_RIG SLOT 미정의(4직업 편성은 활+화살통 고정) — 가로 우향(+x) 석궁 규격, 통합 시 SLOT 추가 필요"
+  }
+ },
+ "qa_summary": {
+  "total": 12,
+  "qa_pass": 12,
+  "keys": {
+   "magenta": 8,
+   "green": 4
+  }
+ },
+ "weapons": {
+  "u_w_flamelord_great": {
+   "id": "u_w_flamelord_great",
+   "name_ko": "화염군주의 대검",
+   "name_en": "Flamelord's Greatsword",
+   "class_ko": "전사",
+   "slot": "great",
+   "unique_effect_ko": "회전베기 → 화염 회오리 변환 (고유)",
+   "description_ko": "흑철과 용암 균열로 벼려낸 두 갈래 이빨의 대검. 흑철 가드에 노란 용광로 핵, 숯가죽 그립.",
+   "key": "green #00FF00",
+   "raw": "raw/u_w_flamelord_great.png",
+   "png": "png/u_w_flamelord_great.png",
+   "raw_size": [
+    1024,
+    1024
+   ],
+   "png_size": [
+    312,
+    955
+   ],
+   "content_size": [
+    292,
+    935
+   ],
+   "content_pct_of_canvas": [
+    28.5,
+    91.3
+   ],
+   "trim_box_raw": [
+    356,
+    38,
+    668,
+    993
+   ],
+   "bbox_raw": [
+    366,
+    48,
+    658,
+    983
+   ],
+   "content_bbox_in_trim": [
+    10,
+    10,
+    302,
+    945
+   ],
+   "pad_px": 10,
+   "raw_margin_px": {
+    "left": 366,
+    "top": 48,
+    "right": 366,
+    "bottom": 41
+   },
+   "raw_border_clip": false,
+   "solid_px": 110456,
+   "leftover_bg_px": 0,
+   "border_opaque_frac": 0.0,
+   "edge_px": 9525,
+   "edge_keyness_mean": -15.2,
+   "edge_keyness_p90": -7.0,
+   "edge_bleed": true,
+   "ring_despill_px": 3132,
+   "edge_green_artifact_px": 0,
+   "edge_magenta_artifact_px": 50,
+   "chroma_spill_px": 0,
+   "key_fringe_px": 0,
+   "edge_key_tint_px": 0,
+   "pad5_max_alpha": 0,
+   "pad9_max_alpha": 0,
+   "holes_total": 0,
+   "holes": [],
+   "components_n": 1,
+   "components_top_px": [
+    110456
+   ],
+   "outline_median_px": 15,
+   "outline_mean_px": 21.8,
+   "slot_fit": {
+    "H": 518,
+    "fx": 0.498,
+    "fy": 0.84784,
+    "rot": 0,
+    "sx": 1,
+    "reason": "engin SLOT.great (v6.4.10-class4) 그대로 — fx 0.498 · fy 0.84784 (그립 85% 지점)",
+    "pivot_px": [
+     155.4,
+     809.7
+    ],
+    "pivot_norm": [
+     0.498,
+     0.84784
+    ],
+    "pivot_in_content": true,
+    "pivot_alpha": 255
+   },
+   "shape_check": {
+    "content_w": 288,
+    "content_h": 932,
+    "aspect_h_over_w": 3.236,
+    "aspect_w_over_h": 0.309,
+    "vertical": true,
+    "tip_up": true
+   },
+   "detail_metrics": {
+    "sat_frac": 0.175,
+    "bright_frac": 0.0739,
+    "edge_density": 0.3184
+   },
+   "raw_sha256": "7d9b0fdf4c53f0d12cd05792eaafd9d8dacc8906c7c601facb4bfa257a6c7ea7",
+   "png_sha256": "76c78f2a31339a4603d0696040d92df8e02d5cd5b3f75875f24391a5203ef7b3",
+   "sha256": "76c78f2a31339a4603d0696040d92df8e02d5cd5b3f75875f24391a5203ef7b3",
+   "qa": {
+    "pass": true,
+    "leftover_bg_px": 0,
+    "chroma_spill_px": 0,
+    "key_fringe_px": 0,
+    "edge_key_tint_px": 0,
+    "holes_total": 0,
+    "components_n": 1,
+    "border_opaque_frac": 0.0,
+    "raw_border_clip": false,
+    "pad5_max_alpha": 0,
+    "pad_px": 10,
+    "edge_bleed": true,
+    "ring_despill_px": 3132,
+    "edge_keyness_mean": -15.2,
+    "edge_keyness_p90": -7.0,
+    "outline_median_px": 15,
+    "outline_mean_px": 21.8
+   }
+  },
+  "u_w_frostwall_sword": {
+   "id": "u_w_frostwall_sword",
+   "name_ko": "서리방벽 한손검",
+   "name_en": "Frostwall Sword",
+   "class_ko": "전사",
+   "slot": "sword",
+   "unique_effect_ko": "방패 돌진 시 주변 빙결 (고유)",
+   "description_ko": "청백 빙하 수정으로 깎은 슬림 롱소드. 성벽 모양 성채 가드와 육각 눈꽃 보석, 고드름 폼멜.",
+   "key": "magenta #FF00FF",
+   "raw": "raw/u_w_frostwall_sword.png",
+   "png": "png/u_w_frostwall_sword.png",
+   "raw_size": [
+    1024,
+    1024
+   ],
+   "png_size": [
+    320,
+    972
+   ],
+   "content_size": [
+    300,
+    952
+   ],
+   "content_pct_of_canvas": [
+    29.3,
+    93.0
+   ],
+   "trim_box_raw": [
+    352,
+    29,
+    672,
+    1001
+   ],
+   "bbox_raw": [
+    362,
+    39,
+    662,
+    991
+   ],
+   "content_bbox_in_trim": [
+    10,
+    10,
+    310,
+    962
+   ],
+   "pad_px": 10,
+   "raw_margin_px": {
+    "left": 362,
+    "top": 39,
+    "right": 362,
+    "bottom": 33
+   },
+   "raw_border_clip": false,
+   "solid_px": 95574,
+   "leftover_bg_px": 0,
+   "border_opaque_frac": 0.0,
+   "edge_px": 8156,
+   "edge_keyness_mean": -35.03,
+   "edge_keyness_p90": -23.0,
+   "edge_bleed": true,
+   "ring_despill_px": 3092,
+   "edge_green_artifact_px": 0,
+   "edge_magenta_artifact_px": 0,
+   "chroma_spill_px": 0,
+   "key_fringe_px": 0,
+   "edge_key_tint_px": 0,
+   "pad5_max_alpha": 0,
+   "pad9_max_alpha": 0,
+   "holes_total": 0,
+   "holes": [],
+   "components_n": 1,
+   "components_top_px": [
+    95574
+   ],
+   "outline_median_px": 3,
+   "outline_mean_px": 3.9,
+   "slot_fit": {
+    "H": 326,
+    "fx": 0.506,
+    "fy": 0.84049,
+    "rot": 0,
+    "sx": 1,
+    "reason": "engine SLOT.sword_c (v6.4.10-class4) 그대로 — fx 0.506 · fy 0.84049",
+    "pivot_px": [
+     161.9,
+     817.0
+    ],
+    "pivot_norm": [
+     0.506,
+     0.84049
+    ],
+    "pivot_in_content": true,
+    "pivot_alpha": 255
+   },
+   "shape_check": {
+    "content_w": 296,
+    "content_h": 949,
+    "aspect_h_over_w": 3.206,
+    "aspect_w_over_h": 0.312,
+    "vertical": true,
+    "tip_up": true
+   },
+   "detail_metrics": {
+    "sat_frac": 0.2585,
+    "bright_frac": 0.5413,
+    "edge_density": 0.3817
+   },
+   "raw_sha256": "88d2cf7a8db1b5368b50ff8fbdc59088c903e52bef3e265fa9e07715259baa0b",
+   "png_sha256": "bae2f312fdaba17ab8acc428e98aa2bb66af36c6abb37d45267675dd6ab2309d",
+   "sha256": "bae2f312fdaba17ab8acc428e98aa2bb66af36c6abb37d45267675dd6ab2309d",
+   "qa": {
+    "pass": true,
+    "leftover_bg_px": 0,
+    "chroma_spill_px": 0,
+    "key_fringe_px": 0,
+    "edge_key_tint_px": 0,
+    "holes_total": 0,
+    "components_n": 1,
+    "border_opaque_frac": 0.0,
+    "raw_border_clip": false,
+    "pad5_max_alpha": 0,
+    "pad_px": 10,
+    "edge_bleed": true,
+    "ring_despill_px": 3092,
+    "edge_keyness_mean": -35.03,
+    "edge_keyness_p90": -23.0,
+    "outline_median_px": 3,
+    "outline_mean_px": 3.9
+   }
+  },
+  "u_w_holylight_spear": {
+   "id": "u_w_holylight_spear",
+   "name_ko": "성광의 용창",
+   "name_en": "Spear of Holy Light",
+   "class_ko": "전사",
+   "slot": "spear",
+   "unique_effect_ko": "찌르기 시 성광 관통파 추가 (고유)",
+   "description_ko": "금백 용머리 칼라에 컴팩트한 날개를 단 슬림 창. 843px 정규화 자루 14~18px · 창날 폭 38~46px · 길이 190~230px.",
+   "key": "magenta #FF00FF",
+   "raw": "raw/u_w_holylight_spear.png",
+   "png": "png/u_w_holylight_spear.png",
+   "raw_size": [
+    1024,
+    1024
+   ],
+   "png_size": [
+    146,
+    957
+   ],
+   "content_size": [
+    126,
+    937
+   ],
+   "content_pct_of_canvas": [
+    12.3,
+    91.5
+   ],
+   "trim_box_raw": [
+    439,
+    34,
+    585,
+    991
+   ],
+   "bbox_raw": [
+    449,
+    44,
+    575,
+    981
+   ],
+   "content_bbox_in_trim": [
+    10,
+    10,
+    136,
+    947
+   ],
+   "pad_px": 10,
+   "raw_margin_px": {
+    "left": 449,
+    "top": 44,
+    "right": 449,
+    "bottom": 43
+   },
+   "raw_border_clip": false,
+   "solid_px": 24044,
+   "leftover_bg_px": 0,
+   "border_opaque_frac": 0.0,
+   "edge_px": 7574,
+   "edge_keyness_mean": -27.81,
+   "edge_keyness_p90": -10.0,
+   "edge_bleed": true,
+   "ring_despill_px": 2490,
+   "edge_green_artifact_px": 12,
+   "edge_magenta_artifact_px": 0,
+   "chroma_spill_px": 0,
+   "key_fringe_px": 0,
+   "edge_key_tint_px": 0,
+   "pad5_max_alpha": 0,
+   "pad9_max_alpha": 0,
+   "holes_total": 0,
+   "holes": [],
+   "components_n": 1,
+   "components_top_px": [
+    24044
+   ],
+   "outline_median_px": 3,
+   "outline_mean_px": 3.1,
+   "slot_fit": {
+    "H": 817,
+    "fx": 0.5,
+    "fy": 0.52898,
+    "rot": 0,
+    "sx": 1,
+    "reason": "engine SLOT.spear (v6.4.10-class4) 그대로 — fx 0.5 · fy 0.52898 · sx 1 (PNG 자체가 843px 슬림 규격)",
+    "pivot_px": [
+     73.0,
+     506.2
+    ],
+    "pivot_norm": [
+     0.5,
+     0.52898
+    ],
+    "pivot_in_content": true,
+    "pivot_alpha": 255
+   },
+   "shape_check": {
+    "content_w": 122,
+    "content_h": 932,
+    "aspect_h_over_w": 7.639,
+    "aspect_w_over_h": 0.131,
+    "vertical": true,
+    "tip_up": true
+   },
+   "detail_metrics": {
+    "sat_frac": 0.2251,
+    "bright_frac": 0.3108,
+    "edge_density": 0.6753
+   },
+   "raw_sha256": "77946185744949ba1ec31aea90ad7fcb3f5d2b82faae9258645cd1c418545950",
+   "png_sha256": "bd9fa76e49c0fa8044e0f5eb47be4bc9a7a3bb0b1d4b058555ad61ccf862c2f2",
+   "sha256": "bd9fa76e49c0fa8044e0f5eb47be4bc9a7a3bb0b1d4b058555ad61ccf862c2f2",
+   "qa": {
+    "pass": true,
+    "leftover_bg_px": 0,
+    "chroma_spill_px": 0,
+    "key_fringe_px": 0,
+    "edge_key_tint_px": 0,
+    "holes_total": 0,
+    "components_n": 1,
+    "border_opaque_frac": 0.0,
+    "raw_border_clip": false,
+    "pad5_max_alpha": 0,
+    "pad_px": 10,
+    "edge_bleed": true,
+    "ring_despill_px": 2490,
+    "edge_keyness_mean": -27.81,
+    "edge_keyness_p90": -10.0,
+    "outline_median_px": 3,
+    "outline_mean_px": 3.1
+   },
+   "spear_proportion": {
+    "normalized_height_px": 843,
+    "shaft_px": 15.3,
+    "head_width_px": 43.2,
+    "head_length_px": 212.3,
+    "max_total_width_px": 90.0,
+    "aspect_h_over_head_w": 19.52,
+    "natural_head_width_before_slim": 57.6,
+    "natural_shaft_px": 15.3,
+    "head_slim_k": 0.7294,
+    "slim_note": "창날 행(상단 약 25%)만 가로 k배(축 x 고정)로 축소해 슬림 규격을 맞춤 — 자루·드래곤 칼라·날개는 무변",
+    "gate_pass": true,
+    "gate_fails": []
+   }
+  },
+  "u_w_frostfang_dagger": {
+   "id": "u_w_frostfang_dagger",
+   "name_ko": "서리송곳니 단검",
+   "name_en": "Frostfang Dagger",
+   "class_ko": "도적",
+   "slot": "dagger_m",
+   "unique_effect_ko": "출혈 대상 빙결 폭발 (고유)",
+   "description_ko": "짐승 송곳니처럼 굽은 청백 수정 곡도. 등줄기를 따라 고드름 이빨, 서리 보석 가드.",
+   "key": "magenta #FF00FF",
+   "raw": "raw/u_w_frostfang_dagger.png",
+   "png": "png/u_w_frostfang_dagger.png",
+   "raw_size": [
+    1024,
+    1024
+   ],
+   "png_size": [
+    278,
+    951
+   ],
+   "content_size": [
+    258,
+    931
+   ],
+   "content_pct_of_canvas": [
+    25.2,
+    90.9
+   ],
+   "trim_box_raw": [
+    373,
+    37,
+    651,
+    988
+   ],
+   "bbox_raw": [
+    383,
+    47,
+    641,
+    978
+   ],
+   "content_bbox_in_trim": [
+    10,
+    10,
+    268,
+    941
+   ],
+   "pad_px": 10,
+   "raw_margin_px": {
+    "left": 383,
+    "top": 47,
+    "right": 383,
+    "bottom": 46
+   },
+   "raw_border_clip": false,
+   "solid_px": 113908,
+   "leftover_bg_px": 0,
+   "border_opaque_frac": 0.0,
+   "edge_px": 8365,
+   "edge_keyness_mean": -24.35,
+   "edge_keyness_p90": -4.0,
+   "edge_bleed": true,
+   "ring_despill_px": 2968,
+   "edge_green_artifact_px": 0,
+   "edge_magenta_artifact_px": 0,
+   "chroma_spill_px": 0,
+   "key_fringe_px": 0,
+   "edge_key_tint_px": 0,
+   "pad5_max_alpha": 0,
+   "pad9_max_alpha": 0,
+   "holes_total": 0,
+   "holes": [],
+   "components_n": 1,
+   "components_top_px": [
+    113908
+   ],
+   "outline_median_px": 5,
+   "outline_mean_px": 12.1,
+   "slot_fit": {
+    "H": 287,
+    "fx": 0.499,
+    "fy": 0.83874,
+    "rot": 0,
+    "sx": 1,
+    "reason": "engine SLOT.dagger_m 그대로 — fx 0.499 · fy 0.83874",
+    "pivot_px": [
+     138.7,
+     797.6
+    ],
+    "pivot_norm": [
+     0.499,
+     0.83874
+    ],
+    "pivot_in_content": true,
+    "pivot_alpha": 255
+   },
+   "shape_check": {
+    "content_w": 256,
+    "content_h": 928,
+    "aspect_h_over_w": 3.625,
+    "aspect_w_over_h": 0.276,
+    "vertical": true,
+    "tip_up": true
+   },
+   "detail_metrics": {
+    "sat_frac": 0.2888,
+    "bright_frac": 0.3738,
+    "edge_density": 0.2652
+   },
+   "raw_sha256": "9a513b8bfc50d5993f5d5c13edd01186f8bbda91b6eebd8d93830d2b08ba040a",
+   "png_sha256": "3b362d0e1ba84dae5dccc3a6e08dc494895f693e79db5a5069752574fea7ca44",
+   "sha256": "3b362d0e1ba84dae5dccc3a6e08dc494895f693e79db5a5069752574fea7ca44",
+   "qa": {
+    "pass": true,
+    "leftover_bg_px": 0,
+    "chroma_spill_px": 0,
+    "key_fringe_px": 0,
+    "edge_key_tint_px": 0,
+    "holes_total": 0,
+    "components_n": 1,
+    "border_opaque_frac": 0.0,
+    "raw_border_clip": false,
+    "pad5_max_alpha": 0,
+    "pad_px": 10,
+    "edge_bleed": true,
+    "ring_despill_px": 2968,
+    "edge_keyness_mean": -24.35,
+    "edge_keyness_p90": -4.0,
+    "outline_median_px": 5,
+    "outline_mean_px": 12.1
+   }
+  },
+  "u_w_bloodmoon_claw": {
+   "id": "u_w_bloodmoon_claw",
+   "name_ko": "혈월의 클로",
+   "name_en": "Bloodmoon Claw",
+   "class_ko": "도적",
+   "slot": "claw",
+   "unique_effect_ko": "할퀴기 치명타 시 흡혈·혈폭발 (고유)",
+   "description_ko": "검붉은 초승달 발톱 3개가 달린 건틀릿 클로. 박쥐날개 너클 플레이트와 초승달 혈석, 핏빛 가죽 브레이서.",
+   "key": "green #00FF00",
+   "raw": "raw/u_w_bloodmoon_claw.png",
+   "png": "png/u_w_bloodmoon_claw.png",
+   "raw_size": [
+    1024,
+    1024
+   ],
+   "png_size": [
+    367,
+    949
+   ],
+   "content_size": [
+    347,
+    929
+   ],
+   "content_pct_of_canvas": [
+    33.9,
+    90.7
+   ],
+   "trim_box_raw": [
+    331,
+    38,
+    698,
+    987
+   ],
+   "bbox_raw": [
+    341,
+    48,
+    688,
+    977
+   ],
+   "content_bbox_in_trim": [
+    10,
+    10,
+    357,
+    939
+   ],
+   "pad_px": 10,
+   "raw_margin_px": {
+    "left": 341,
+    "top": 48,
+    "right": 336,
+    "bottom": 47
+   },
+   "raw_border_clip": false,
+   "solid_px": 190370,
+   "leftover_bg_px": 0,
+   "border_opaque_frac": 0.0,
+   "edge_px": 13912,
+   "edge_keyness_mean": -20.97,
+   "edge_keyness_p90": -10.0,
+   "edge_bleed": true,
+   "ring_despill_px": 4555,
+   "edge_green_artifact_px": 0,
+   "edge_magenta_artifact_px": 709,
+   "chroma_spill_px": 0,
+   "key_fringe_px": 0,
+   "edge_key_tint_px": 0,
+   "pad5_max_alpha": 0,
+   "pad9_max_alpha": 0,
+   "holes_total": 0,
+   "holes": [],
+   "components_n": 1,
+   "components_top_px": [
+    190370
+   ],
+   "outline_median_px": 5,
+   "outline_mean_px": 30.1,
+   "slot_fit": {
+    "H": 290,
+    "fx": 0.46471,
+    "fy": 0.6439,
+    "rot": 0,
+    "sx": 1,
+    "reason": "engine SLOT.claw/claw_off (v6.4.10-class4) 그대로 — fx 0.46471 · fy 0.64390 (손목 관절)",
+    "pivot_px": [
+     170.5,
+     611.1
+    ],
+    "pivot_norm": [
+     0.46471,
+     0.6439
+    ],
+    "pivot_in_content": true,
+    "pivot_alpha": 255
+   },
+   "shape_check": {
+    "content_w": 343,
+    "content_h": 925,
+    "aspect_h_over_w": 2.697,
+    "aspect_w_over_h": 0.371,
+    "vertical": true,
+    "tip_up": true
+   },
+   "detail_metrics": {
+    "sat_frac": 0.1339,
+    "bright_frac": 0.0278,
+    "edge_density": 0.2923
+   },
+   "raw_sha256": "4e91500a3924ba775ab59e7a8fc65bb13aaa5f261b9027235ab004ac94b87fb4",
+   "png_sha256": "e9c335e4b78fdae5600d406d36f114b2c5475010eb6120da3e67d42e7728911d",
+   "sha256": "e9c335e4b78fdae5600d406d36f114b2c5475010eb6120da3e67d42e7728911d",
+   "qa": {
+    "pass": true,
+    "leftover_bg_px": 0,
+    "chroma_spill_px": 0,
+    "key_fringe_px": 0,
+    "edge_key_tint_px": 0,
+    "holes_total": 0,
+    "components_n": 1,
+    "border_opaque_frac": 0.0,
+    "raw_border_clip": false,
+    "pad5_max_alpha": 0,
+    "pad_px": 10,
+    "edge_bleed": true,
+    "ring_despill_px": 4555,
+    "edge_keyness_mean": -20.97,
+    "edge_keyness_p90": -10.0,
+    "outline_median_px": 5,
+    "outline_mean_px": 30.1
+   }
+  },
+  "u_w_thunder_dagger": {
+   "id": "u_w_thunder_dagger",
+   "name_ko": "뇌전의 단검",
+   "name_en": "Thunder Dagger",
+   "class_ko": "도적",
+   "slot": "dagger_o",
+   "unique_effect_ko": "연타베기 3타마다 연쇄 번개 (고유)",
+   "description_ko": "번개 지그재그 혈조와 이중 갈래 S자 패링 가드를 가진 황금 보조단검. 폭풍 푸른 보석, 남청 가죽 그립.",
+   "key": "magenta #FF00FF",
+   "raw": "raw/u_w_thunder_dagger.png",
+   "png": "png/u_w_thunder_dagger.png",
+   "raw_size": [
+    1024,
+    1024
+   ],
+   "png_size": [
+    341,
+    957
+   ],
+   "content_size": [
+    321,
+    937
+   ],
+   "content_pct_of_canvas": [
+    31.3,
+    91.5
+   ],
+   "trim_box_raw": [
+    342,
+    34,
+    683,
+    991
+   ],
+   "bbox_raw": [
+    352,
+    44,
+    673,
+    981
+   ],
+   "content_bbox_in_trim": [
+    10,
+    10,
+    331,
+    947
+   ],
+   "pad_px": 10,
+   "raw_margin_px": {
+    "left": 352,
+    "top": 44,
+    "right": 351,
+    "bottom": 43
+   },
+   "raw_border_clip": false,
+   "solid_px": 80606,
+   "leftover_bg_px": 0,
+   "border_opaque_frac": 0.0,
+   "edge_px": 9254,
+   "edge_keyness_mean": -22.99,
+   "edge_keyness_p90": -6.3,
+   "edge_bleed": true,
+   "ring_despill_px": 3305,
+   "edge_green_artifact_px": 80,
+   "edge_magenta_artifact_px": 4,
+   "chroma_spill_px": 0,
+   "key_fringe_px": 0,
+   "edge_key_tint_px": 4,
+   "pad5_max_alpha": 0,
+   "pad9_max_alpha": 0,
+   "holes_total": 0,
+   "holes": [],
+   "components_n": 1,
+   "components_top_px": [
+    80606
+   ],
+   "outline_median_px": 5,
+   "outline_mean_px": 10.4,
+   "slot_fit": {
+    "H": 303,
+    "fx": 0.498,
+    "fy": 0.83248,
+    "rot": 0,
+    "sx": 1,
+    "reason": "engine SLOT.dagger_o 그대로 — fx 0.498 · fy 0.83248 · rot 0 (상시 역수는 엔진 rot 180 처리)",
+    "pivot_px": [
+     169.8,
+     796.7
+    ],
+    "pivot_norm": [
+     0.498,
+     0.83248
+    ],
+    "pivot_in_content": true,
+    "pivot_alpha": 255
+   },
+   "shape_check": {
+    "content_w": 317,
+    "content_h": 934,
+    "aspect_h_over_w": 2.946,
+    "aspect_w_over_h": 0.339,
+    "vertical": true,
+    "tip_up": true
+   },
+   "detail_metrics": {
+    "sat_frac": 0.5461,
+    "bright_frac": 0.3089,
+    "edge_density": 0.3505
+   },
+   "raw_sha256": "9fbef9ffcc24df5a4c68a4e18b25e08b785c91e700d36dcfb56780cdec7909ff",
+   "png_sha256": "9e1bfd5fdcb1b49ec9d966f7283f75055f08c59c75bc5ffbf510a5438f70ff40",
+   "sha256": "9e1bfd5fdcb1b49ec9d966f7283f75055f08c59c75bc5ffbf510a5438f70ff40",
+   "qa": {
+    "pass": true,
+    "leftover_bg_px": 0,
+    "chroma_spill_px": 0,
+    "key_fringe_px": 0,
+    "edge_key_tint_px": 4,
+    "holes_total": 0,
+    "components_n": 1,
+    "border_opaque_frac": 0.0,
+    "raw_border_clip": false,
+    "pad5_max_alpha": 0,
+    "pad_px": 10,
+    "edge_bleed": true,
+    "ring_despill_px": 3305,
+    "edge_keyness_mean": -22.99,
+    "edge_keyness_p90": -6.3,
+    "outline_median_px": 5,
+    "outline_mean_px": 10.4
+   }
+  },
+  "u_w_supernova_staff": {
+   "id": "u_w_supernova_staff",
+   "name_ko": "초신성 지팡이",
+   "name_en": "Supernova Staff",
+   "class_ko": "마법사",
+   "slot": "staff",
+   "unique_effect_ko": "운석 낙하 폭발 범위 +40% (고유)",
+   "description_ko": "태양 광선 갈퀴 왕관에 타오르는 태양 구체를 물린 황금 지팡이. 황옥 목걸이와 태양 광선 각인 자루.",
+   "key": "magenta #FF00FF",
+   "raw": "raw/u_w_supernova_staff.png",
+   "png": "png/u_w_supernova_staff.png",
+   "raw_size": [
+    1024,
+    1024
+   ],
+   "png_size": [
+    194,
+    954
+   ],
+   "content_size": [
+    174,
+    934
+   ],
+   "content_pct_of_canvas": [
+    17.0,
+    91.2
+   ],
+   "trim_box_raw": [
+    415,
+    40,
+    609,
+    994
+   ],
+   "bbox_raw": [
+    425,
+    50,
+    599,
+    984
+   ],
+   "content_bbox_in_trim": [
+    10,
+    10,
+    184,
+    944
+   ],
+   "pad_px": 10,
+   "raw_margin_px": {
+    "left": 425,
+    "top": 50,
+    "right": 425,
+    "bottom": 40
+   },
+   "raw_border_clip": false,
+   "solid_px": 49809,
+   "leftover_bg_px": 0,
+   "border_opaque_frac": 0.0,
+   "edge_px": 8309,
+   "edge_keyness_mean": -27.37,
+   "edge_keyness_p90": -17.0,
+   "edge_bleed": true,
+   "ring_despill_px": 2779,
+   "edge_green_artifact_px": 0,
+   "edge_magenta_artifact_px": 0,
+   "chroma_spill_px": 0,
+   "key_fringe_px": 0,
+   "edge_key_tint_px": 0,
+   "pad5_max_alpha": 0,
+   "pad9_max_alpha": 0,
+   "holes_total": 0,
+   "holes": [],
+   "components_n": 1,
+   "components_top_px": [
+    49809
+   ],
+   "outline_median_px": 3,
+   "outline_mean_px": 4.9,
+   "slot_fit": {
+    "H": 672,
+    "fx": 0.5,
+    "fy": 0.4047,
+    "rot": 0,
+    "sx": 1,
+    "reason": "engine SLOT.staff 그대로 — fx 0.5 · fy 0.40470",
+    "pivot_px": [
+     97.0,
+     386.1
+    ],
+    "pivot_norm": [
+     0.5,
+     0.4047
+    ],
+    "pivot_in_content": true,
+    "pivot_alpha": 255
+   },
+   "shape_check": {
+    "content_w": 170,
+    "content_h": 930,
+    "aspect_h_over_w": 5.471,
+    "aspect_w_over_h": 0.183,
+    "vertical": true,
+    "tip_up": true
+   },
+   "detail_metrics": {
+    "sat_frac": 0.663,
+    "bright_frac": 0.313,
+    "edge_density": 0.4845
+   },
+   "raw_sha256": "a2e9a2f20ffae343c75e12f2279beb714c73d41c65260e69e494d176fb873a71",
+   "png_sha256": "2943699ca96ae15e7bdd32b18f7effc94ca50bb2a81690e8f8b6408eee00d44c",
+   "sha256": "2943699ca96ae15e7bdd32b18f7effc94ca50bb2a81690e8f8b6408eee00d44c",
+   "qa": {
+    "pass": true,
+    "leftover_bg_px": 0,
+    "chroma_spill_px": 0,
+    "key_fringe_px": 0,
+    "edge_key_tint_px": 0,
+    "holes_total": 0,
+    "components_n": 1,
+    "border_opaque_frac": 0.0,
+    "raw_border_clip": false,
+    "pad5_max_alpha": 0,
+    "pad_px": 10,
+    "edge_bleed": true,
+    "ring_despill_px": 2779,
+    "edge_keyness_mean": -27.37,
+    "edge_keyness_p90": -17.0,
+    "outline_median_px": 3,
+    "outline_mean_px": 4.9
+   }
+  },
+  "u_w_frostocean_staff": {
+   "id": "u_w_frostocean_staff",
+   "name_ko": "빙해의 지팡이",
+   "name_en": "Frostocean Staff",
+   "class_ko": "마법사",
+   "slot": "staff",
+   "unique_effect_ko": "서리 파도 2회 연속 발동 (고유)",
+   "description_ko": "산호 가지와 얼음 수정 왕관이 심해 진주를 감싼 지팡이. 옅은 산호 분홍과 빙하 청색, 표류목 자루.",
+   "key": "magenta #FF00FF",
+   "raw": "raw/u_w_frostocean_staff.png",
+   "png": "png/u_w_frostocean_staff.png",
+   "raw_size": [
+    1024,
+    1024
+   ],
+   "png_size": [
+    246,
+    953
+   ],
+   "content_size": [
+    226,
+    933
+   ],
+   "content_pct_of_canvas": [
+    22.1,
+    91.1
+   ],
+   "trim_box_raw": [
+    388,
+    36,
+    634,
+    989
+   ],
+   "bbox_raw": [
+    398,
+    46,
+    624,
+    979
+   ],
+   "content_bbox_in_trim": [
+    10,
+    10,
+    236,
+    943
+   ],
+   "pad_px": 10,
+   "raw_margin_px": {
+    "left": 398,
+    "top": 46,
+    "right": 400,
+    "bottom": 45
+   },
+   "raw_border_clip": false,
+   "solid_px": 56538,
+   "leftover_bg_px": 0,
+   "border_opaque_frac": 0.0,
+   "edge_px": 15271,
+   "edge_keyness_mean": -12.08,
+   "edge_keyness_p90": 5.0,
+   "edge_bleed": true,
+   "ring_despill_px": 4451,
+   "edge_green_artifact_px": 142,
+   "edge_magenta_artifact_px": 1041,
+   "chroma_spill_px": 0,
+   "key_fringe_px": 0,
+   "edge_key_tint_px": 1041,
+   "pad5_max_alpha": 0,
+   "pad9_max_alpha": 0,
+   "holes_total": 0,
+   "holes": [],
+   "components_n": 1,
+   "components_top_px": [
+    56538
+   ],
+   "outline_median_px": 3,
+   "outline_mean_px": 3.9,
+   "slot_fit": {
+    "H": 672,
+    "fx": 0.5,
+    "fy": 0.4047,
+    "rot": 0,
+    "sx": 1,
+    "reason": "engine SLOT.staff 그대로 — fx 0.5 · fy 0.40470",
+    "pivot_px": [
+     123.0,
+     385.7
+    ],
+    "pivot_norm": [
+     0.5,
+     0.4047
+    ],
+    "pivot_in_content": true,
+    "pivot_alpha": 255
+   },
+   "shape_check": {
+    "content_w": 222,
+    "content_h": 929,
+    "aspect_h_over_w": 4.185,
+    "aspect_w_over_h": 0.239,
+    "vertical": true,
+    "tip_up": true
+   },
+   "detail_metrics": {
+    "sat_frac": 0.1352,
+    "bright_frac": 0.2148,
+    "edge_density": 0.489
+   },
+   "raw_sha256": "56d81a8d69bf9083b0a9ffed33bccff1151dadbf37a79ce3384ff6327c88a8f2",
+   "png_sha256": "eb3885280a7117c92e01533a901aa76fb9d75d4304c92f24c4d8076927f04e63",
+   "sha256": "eb3885280a7117c92e01533a901aa76fb9d75d4304c92f24c4d8076927f04e63",
+   "qa": {
+    "pass": true,
+    "leftover_bg_px": 0,
+    "chroma_spill_px": 0,
+    "key_fringe_px": 0,
+    "edge_key_tint_px": 1041,
+    "holes_total": 0,
+    "components_n": 1,
+    "border_opaque_frac": 0.0,
+    "raw_border_clip": false,
+    "pad5_max_alpha": 0,
+    "pad_px": 10,
+    "edge_bleed": true,
+    "ring_despill_px": 4451,
+    "edge_keyness_mean": -12.08,
+    "edge_keyness_p90": 5.0,
+    "outline_median_px": 3,
+    "outline_mean_px": 3.9
+   }
+  },
+  "u_w_abyss_wand": {
+   "id": "u_w_abyss_wand",
+   "name_ko": "심연의 완드",
+   "name_en": "Abyss Wand",
+   "class_ko": "마법사",
+   "slot": "wand",
+   "unique_effect_ko": "마법 시전 시 쿨타임 -20% (고유)",
+   "description_ko": "심연 흑요석 완드. 세로 동공의 보라 눈구가 촉수 발톱에 물려 있고 자루에 룬 각인.",
+   "key": "green #00FF00",
+   "raw": "raw/u_w_abyss_wand.png",
+   "png": "png/u_w_abyss_wand.png",
+   "raw_size": [
+    1024,
+    1024
+   ],
+   "png_size": [
+    202,
+    949
+   ],
+   "content_size": [
+    182,
+    929
+   ],
+   "content_pct_of_canvas": [
+    17.8,
+    90.7
+   ],
+   "trim_box_raw": [
+    411,
+    38,
+    613,
+    987
+   ],
+   "bbox_raw": [
+    421,
+    48,
+    603,
+    977
+   ],
+   "content_bbox_in_trim": [
+    10,
+    10,
+    192,
+    939
+   ],
+   "pad_px": 10,
+   "raw_margin_px": {
+    "left": 421,
+    "top": 48,
+    "right": 421,
+    "bottom": 47
+   },
+   "raw_border_clip": false,
+   "solid_px": 61597,
+   "leftover_bg_px": 0,
+   "border_opaque_frac": 0.0,
+   "edge_px": 8042,
+   "edge_keyness_mean": -12.76,
+   "edge_keyness_p90": -3.0,
+   "edge_bleed": true,
+   "ring_despill_px": 2700,
+   "edge_green_artifact_px": 0,
+   "edge_magenta_artifact_px": 5502,
+   "chroma_spill_px": 0,
+   "key_fringe_px": 0,
+   "edge_key_tint_px": 0,
+   "pad5_max_alpha": 0,
+   "pad9_max_alpha": 0,
+   "holes_total": 0,
+   "holes": [],
+   "components_n": 1,
+   "components_top_px": [
+    61597
+   ],
+   "outline_median_px": 17,
+   "outline_mean_px": 23.0,
+   "slot_fit": {
+    "H": 320,
+    "fx": 0.5,
+    "fy": 0.80169,
+    "rot": 0,
+    "sx": 1,
+    "reason": "engine SLOT.wand (v6.4.10-class4) 그대로 — fx 0.5 · fy 0.80169",
+    "pivot_px": [
+     101.0,
+     760.8
+    ],
+    "pivot_norm": [
+     0.5,
+     0.80169
+    ],
+    "pivot_in_content": true,
+    "pivot_alpha": 255
+   },
+   "shape_check": {
+    "content_w": 179,
+    "content_h": 927,
+    "aspect_h_over_w": 5.179,
+    "aspect_w_over_h": 0.193,
+    "vertical": true,
+    "tip_up": true
+   },
+   "detail_metrics": {
+    "sat_frac": 0.0392,
+    "bright_frac": 0.0293,
+    "edge_density": 0.3163
+   },
+   "raw_sha256": "6a393072ff8e1f0bc59a19d051203e724e9f18f634d4d5558c5fe8225844dcff",
+   "png_sha256": "388209f47441fba82f77bc08f36e75ccc5bccb8629e8380b4371deed88482969",
+   "sha256": "388209f47441fba82f77bc08f36e75ccc5bccb8629e8380b4371deed88482969",
+   "qa": {
+    "pass": true,
+    "leftover_bg_px": 0,
+    "chroma_spill_px": 0,
+    "key_fringe_px": 0,
+    "edge_key_tint_px": 0,
+    "holes_total": 0,
+    "components_n": 1,
+    "border_opaque_frac": 0.0,
+    "raw_border_clip": false,
+    "pad5_max_alpha": 0,
+    "pad_px": 10,
+    "edge_bleed": true,
+    "ring_despill_px": 2700,
+    "edge_keyness_mean": -12.76,
+    "edge_keyness_p90": -3.0,
+    "outline_median_px": 17,
+    "outline_mean_px": 23.0
+   }
+  },
+  "u_w_storm_bow": {
+   "id": "u_w_storm_bow",
+   "name_ko": "폭풍우 강궁",
+   "name_en": "Storm Bow",
+   "class_ko": "궁수",
+   "slot": "bow",
+   "unique_effect_ko": "화살비에 연쇄 낙뢰 3발 추가 (고유)",
+   "description_ko": "청금 번개 날개 활대에 폭풍 보석 그립. 시위·화살 없음(엔진 동적 렌더).",
+   "key": "magenta #FF00FF",
+   "raw": "raw/u_w_storm_bow.png",
+   "png": "png/u_w_storm_bow.png",
+   "raw_size": [
+    1024,
+    1024
+   ],
+   "png_size": [
+    209,
+    975
+   ],
+   "content_size": [
+    189,
+    955
+   ],
+   "content_pct_of_canvas": [
+    18.5,
+    93.3
+   ],
+   "trim_box_raw": [
+    430,
+    25,
+    639,
+    1000
+   ],
+   "bbox_raw": [
+    440,
+    35,
+    629,
+    990
+   ],
+   "content_bbox_in_trim": [
+    10,
+    10,
+    199,
+    965
+   ],
+   "pad_px": 10,
+   "raw_margin_px": {
+    "left": 440,
+    "top": 35,
+    "right": 395,
+    "bottom": 34
+   },
+   "raw_border_clip": false,
+   "solid_px": 49502,
+   "leftover_bg_px": 0,
+   "border_opaque_frac": 0.0,
+   "edge_px": 9649,
+   "edge_keyness_mean": -18.32,
+   "edge_keyness_p90": -8.0,
+   "edge_bleed": true,
+   "ring_despill_px": 3283,
+   "edge_green_artifact_px": 9,
+   "edge_magenta_artifact_px": 6,
+   "chroma_spill_px": 0,
+   "key_fringe_px": 0,
+   "edge_key_tint_px": 6,
+   "pad5_max_alpha": 0,
+   "pad9_max_alpha": 0,
+   "holes_total": 0,
+   "holes": [],
+   "components_n": 1,
+   "components_top_px": [
+    49502
+   ],
+   "outline_median_px": 4,
+   "outline_mean_px": 6.6,
+   "slot_fit": {
+    "H": 586,
+    "fx": 0.5,
+    "fy": 0.5,
+    "rot": -90,
+    "sx": 1,
+    "reason": "engine SLOT.bow 그대로 — fx 0.5 · fy 0.5 · rot -90 (활대 배가 오른쪽 +x 볼록, 시위 없음)",
+    "pivot_px": [
+     104.5,
+     487.5
+    ],
+    "pivot_norm": [
+     0.5,
+     0.5
+    ],
+    "pivot_in_content": true,
+    "pivot_alpha": 255
+   },
+   "shape_check": {
+    "content_w": 184,
+    "content_h": 952,
+    "aspect_h_over_w": 5.174,
+    "aspect_w_over_h": 0.193,
+    "vertical": true,
+    "horizontal": false,
+    "top_band_cx": 41.8,
+    "mid_band_cx": 121.4,
+    "bottom_band_cx": 41.1,
+    "belly_bulges_right": true,
+    "string_baked": false,
+    "arrow_baked": false
+   },
+   "detail_metrics": {
+    "sat_frac": 0.4206,
+    "bright_frac": 0.1266,
+    "edge_density": 0.5339
+   },
+   "raw_sha256": "ce6335303550d9c6ac0b8eb835761bdc6c31395c6c6f90c68836dd635f645944",
+   "png_sha256": "fe38d8f2f373c4e8f517e46899e8913197894e9e488e2abe54985253a8bed4d3",
+   "sha256": "fe38d8f2f373c4e8f517e46899e8913197894e9e488e2abe54985253a8bed4d3",
+   "qa": {
+    "pass": true,
+    "leftover_bg_px": 0,
+    "chroma_spill_px": 0,
+    "key_fringe_px": 0,
+    "edge_key_tint_px": 6,
+    "holes_total": 0,
+    "components_n": 1,
+    "border_opaque_frac": 0.0,
+    "raw_border_clip": false,
+    "pad5_max_alpha": 0,
+    "pad_px": 10,
+    "edge_bleed": true,
+    "ring_despill_px": 3283,
+    "edge_keyness_mean": -18.32,
+    "edge_keyness_p90": -8.0,
+    "outline_median_px": 4,
+    "outline_mean_px": 6.6
+   },
+   "string_baked": false,
+   "arrow_baked": false
+  },
+  "u_w_firehawk_bow": {
+   "id": "u_w_firehawk_bow",
+   "name_ko": "화염매의 활",
+   "name_en": "Firehawk Bow",
+   "class_ko": "궁수",
+   "slot": "bow",
+   "unique_effect_ko": "치명타 화살이 착탄 폭발 (고유)",
+   "description_ko": "겹겹의 불꽃 깃털로 만든 붉은 매날개 활대. 매부리 금장 그립과 잉걸 보석. 시위·화살 없음.",
+   "key": "green #00FF00",
+   "raw": "raw/u_w_firehawk_bow.png",
+   "png": "png/u_w_firehawk_bow.png",
+   "raw_size": [
+    1024,
+    1024
+   ],
+   "png_size": [
+    246,
+    967
+   ],
+   "content_size": [
+    226,
+    947
+   ],
+   "content_pct_of_canvas": [
+    22.1,
+    92.5
+   ],
+   "trim_box_raw": [
+    389,
+    29,
+    635,
+    996
+   ],
+   "bbox_raw": [
+    399,
+    39,
+    625,
+    986
+   ],
+   "content_bbox_in_trim": [
+    10,
+    10,
+    236,
+    957
+   ],
+   "pad_px": 10,
+   "raw_margin_px": {
+    "left": 399,
+    "top": 39,
+    "right": 399,
+    "bottom": 38
+   },
+   "raw_border_clip": false,
+   "solid_px": 75155,
+   "leftover_bg_px": 0,
+   "border_opaque_frac": 0.0,
+   "edge_px": 10335,
+   "edge_keyness_mean": -33.82,
+   "edge_keyness_p90": -14.0,
+   "edge_bleed": true,
+   "ring_despill_px": 3906,
+   "edge_green_artifact_px": 0,
+   "edge_magenta_artifact_px": 112,
+   "chroma_spill_px": 0,
+   "key_fringe_px": 0,
+   "edge_key_tint_px": 0,
+   "pad5_max_alpha": 0,
+   "pad9_max_alpha": 0,
+   "holes_total": 0,
+   "holes": [],
+   "components_n": 1,
+   "components_top_px": [
+    75155
+   ],
+   "outline_median_px": 4,
+   "outline_mean_px": 10.2,
+   "slot_fit": {
+    "H": 586,
+    "fx": 0.5,
+    "fy": 0.5,
+    "rot": -90,
+    "sx": 1,
+    "reason": "engine SLOT.bow 그대로 — fx 0.5 · fy 0.5 · rot -90 (활대 배가 오른쪽 +x 볼록, 시위 없음)",
+    "pivot_px": [
+     123.0,
+     483.5
+    ],
+    "pivot_norm": [
+     0.5,
+     0.5
+    ],
+    "pivot_in_content": false,
+    "pivot_alpha": 0
+   },
+   "shape_check": {
+    "content_w": 223,
+    "content_h": 944,
+    "aspect_h_over_w": 4.233,
+    "aspect_w_over_h": 0.236,
+    "vertical": true,
+    "horizontal": false,
+    "top_band_cx": 54.8,
+    "mid_band_cx": 167.1,
+    "bottom_band_cx": 54.6,
+    "belly_bulges_right": true,
+    "string_baked": false,
+    "arrow_baked": false
+   },
+   "detail_metrics": {
+    "sat_frac": 0.5402,
+    "bright_frac": 0.1126,
+    "edge_density": 0.4699
+   },
+   "raw_sha256": "0f20a4cb50b916cbf8ec2731dc4d25dffe41defc08b1461819bc201300021d6c",
+   "png_sha256": "1d1a2633569c25ef863822a1777a0c50010590c1c37e3033a667431b76fbe91c",
+   "sha256": "1d1a2633569c25ef863822a1777a0c50010590c1c37e3033a667431b76fbe91c",
+   "qa": {
+    "pass": true,
+    "leftover_bg_px": 0,
+    "chroma_spill_px": 0,
+    "key_fringe_px": 0,
+    "edge_key_tint_px": 0,
+    "holes_total": 0,
+    "components_n": 1,
+    "border_opaque_frac": 0.0,
+    "raw_border_clip": false,
+    "pad5_max_alpha": 0,
+    "pad_px": 10,
+    "edge_bleed": true,
+    "ring_despill_px": 3906,
+    "edge_keyness_mean": -33.82,
+    "edge_keyness_p90": -14.0,
+    "outline_median_px": 4,
+    "outline_mean_px": 10.2
+   },
+   "string_baked": false,
+   "arrow_baked": false
+  },
+  "u_w_armorpierce_crossbow": {
+   "id": "u_w_armorpierce_crossbow",
+   "name_ko": "철갑파쇄 석궁",
+   "name_en": "Armorpierce Crossbow",
+   "class_ko": "궁수",
+   "slot": "crossbow",
+   "unique_effect_ko": "단일 저격 시 방어 무시 +50% (고유)",
+   "description_ko": "리벳 강철 장갑판과 놋쇠 윈치를 갖춘 중장갑 석궁. 볼트·시위 없음, 밀폐 구멍 없음.",
+   "key": "magenta #FF00FF",
+   "raw": "raw/u_w_armorpierce_crossbow.png",
+   "png": "png/u_w_armorpierce_crossbow.png",
+   "raw_size": [
+    1024,
+    1024
+   ],
+   "png_size": [
+    930,
+    530
+   ],
+   "content_size": [
+    910,
+    510
+   ],
+   "content_pct_of_canvas": [
+    88.9,
+    49.8
+   ],
+   "trim_box_raw": [
+    47,
+    248,
+    977,
+    778
+   ],
+   "bbox_raw": [
+    57,
+    258,
+    967,
+    768
+   ],
+   "content_bbox_in_trim": [
+    10,
+    10,
+    920,
+    520
+   ],
+   "pad_px": 10,
+   "raw_margin_px": {
+    "left": 57,
+    "top": 258,
+    "right": 57,
+    "bottom": 256
+   },
+   "raw_border_clip": false,
+   "solid_px": 129361,
+   "leftover_bg_px": 0,
+   "border_opaque_frac": 0.0,
+   "edge_px": 14001,
+   "edge_keyness_mean": -4.6,
+   "edge_keyness_p90": 2.0,
+   "edge_bleed": true,
+   "ring_despill_px": 3576,
+   "edge_green_artifact_px": 0,
+   "edge_magenta_artifact_px": 486,
+   "chroma_spill_px": 0,
+   "key_fringe_px": 0,
+   "edge_key_tint_px": 486,
+   "pad5_max_alpha": 0,
+   "pad9_max_alpha": 0,
+   "holes_total": 0,
+   "holes": [],
+   "components_n": 1,
+   "components_top_px": [
+    129361
+   ],
+   "outline_median_px": 14,
+   "outline_mean_px": 26.2,
+   "slot_fit": {
+    "H": null,
+    "fx": null,
+    "fy": null,
+    "rot": 0,
+    "sx": 1,
+    "note": "HERO_RIG SLOT 미정의(4직업 편성은 활+화살통 고정) — 가로 우향(+x) 석궁 규격, 통합 시 SLOT 추가 필요",
+    "reason": "engine SLOT 미정의 — 가로 우향 (+x) 석궁(linear10/crossbow 규격과 동일 방향·구도), 시위·볼트 없음"
+   },
+   "shape_check": {
+    "content_w": 907,
+    "content_h": 506,
+    "aspect_h_over_w": 0.558,
+    "aspect_w_over_h": 1.792,
+    "vertical": false,
+    "horizontal": true,
+    "top_band_cx": 703.2,
+    "mid_band_cx": 492.3,
+    "bottom_band_cx": 711.9,
+    "belly_bulges_right": false,
+    "left_butt_span_px": 194,
+    "right_limbs_span_px": 506,
+    "limbs_at_right": true,
+    "string_baked": false,
+    "bolt_baked": false
+   },
+   "detail_metrics": {
+    "sat_frac": 0.0999,
+    "bright_frac": 0.0074,
+    "edge_density": 0.3856
+   },
+   "raw_sha256": "508db07e60de5ac93057eb17fb9ecb7eb865fac64d9cf3f54db5cd9365600d28",
+   "png_sha256": "90781d935d10649c750eccf82532ff34c5a513be405e5aa91ed7be234f939dc4",
+   "sha256": "90781d935d10649c750eccf82532ff34c5a513be405e5aa91ed7be234f939dc4",
+   "qa": {
+    "pass": true,
+    "leftover_bg_px": 0,
+    "chroma_spill_px": 0,
+    "key_fringe_px": 0,
+    "edge_key_tint_px": 486,
+    "holes_total": 0,
+    "components_n": 1,
+    "border_opaque_frac": 0.0,
+    "raw_border_clip": false,
+    "pad5_max_alpha": 0,
+    "pad_px": 10,
+    "edge_bleed": true,
+    "ring_despill_px": 3576,
+    "edge_keyness_mean": -4.6,
+    "edge_keyness_p90": 2.0,
+    "outline_median_px": 14,
+    "outline_mean_px": 26.2
+   },
+   "bolt_baked": false,
+   "string_baked": false
+  }
+ }
+}
