@@ -1,0 +1,1911 @@
+{
+ "pack": "prod-parts/equip-linear-10/wand",
+ "title": "《심연의 파편 : 균열 키우기》 10등급(gi0→gi9) 1줄 순차 진화 — wand (한손 완드) 10장",
+ "generated": "2026-12-31",
+ "chain_rule": "gi0 = 승인된 gi0 샘플 PNG(.work-class4-samples/wand_gi0_sample.png)를 그대로 복사(원본 raw 는 샘플을 평면 magenta 1024×1024 캔버스에 중앙 재합성). gi1..gi9 는 매 단계 직전 gi(n-1) 의 raw 를 크로마키로 뽑아 다음 타깃 키 배경 위에 재합성한 1장만 --edit 입력으로 사용 (다른 레퍼런스 없음). 직전 단계 RGBA 를 목표 높이 비율로 중앙 확대 재합성(최소 1.004×, 최대 1016px) → 크기 단조 증가.",
+ "generator": "images CLI (1024×1024 RGB) → 자동 크로마키(키 자동 감지: magenta #FF00FF 기본 / green #00FF00 예외 gi6·gi7·gi9) → 언프리멀티플라이·디스필 → 엣지 링 키틴트 디스필(despill_boundary_ring) → bleed_edge_colors (.work-equip-linear-10/chromakey.py 로직 그대로) → 알파 bbox + 10px 패딩 트림 RGBA PNG",
+ "output_layout": "prod-parts/equip-linear-10/wand/{raw,png}/wand_gi{0..9}.png + manifest.json",
+ "shape_spec": "한손 완드(마법사) — 수직 지팡이. 머리(수정/보석+크래들)가 맨 위(−y), 가는 자루 중간, 가죽 감김 그립 아래(~68~92%), 작은 피니얼 끝. gi0 159×948(10px 패딩). 10등급 모두 같은 방향·중심축(좌우 반전 없음).",
+ "anchor_spec": {
+  "engine_slot": "wand",
+  "fx": 0.5,
+  "fy": 0.80169,
+  "note": "피벗 = 가죽 그립 중앙(위에서 80.2%). 머리(수정/보석) 위 · 가는 자루 중간 · 가죽 그립 아래 30%.",
+  "metric": "head_bottom_pct(머리 끝) · shaft_ratio(자루 폭/높이, gi0 0.055) · grip_cx_pct(그립 중심 x)"
+ },
+ "chroma_key_table": {
+  "0": "magenta #FF00FF",
+  "1": "magenta #FF00FF",
+  "2": "magenta #FF00FF",
+  "3": "magenta #FF00FF",
+  "4": "magenta #FF00FF",
+  "5": "magenta #FF00FF",
+  "6": "green #00FF00",
+  "7": "green #00FF00",
+  "8": "magenta #FF00FF",
+  "9": "green #00FF00"
+ },
+ "chroma_key_note": "gi0~gi5 · gi8 = magenta #FF00FF (기본). gi6(진홍 발광 룬) · gi7(진홍·금 2단 날개) · gi9(심연 보라·청록 균열) = green #00FF00 예외. 전 10장 언프리멀티플라이+디스필+링 디스필+bleed_edge_colors → 잔여 BG 0 · 스필 0 · 프린지 0 · 구멍 0 · 단일 컴포넌트 · 10px 패딩.",
+ "ladder": {
+  "0": {
+   "ko": "낡음/일반",
+   "en": "worn common",
+   "added_ko": "기초 — 굽은 갈색 원목 자루 · 철제 갈퀴 3개가 물고 있는 거친 흰 수정 구슬 · 가운데 밧줄 감김 · 아래 가죽 스트랩 감김 · 장식·보석·발광 0",
+   "key": "magenta #FF00FF"
+  },
+  "1": {
+   "ko": "튼튼",
+   "en": "sturdy",
+   "added_ko": "반듯하게 편 매끈한 원목 자루 · 광택 나는 깎인 흰 수정 · 깔끔한 철 갈퀴+리벳+철 칼라 · 가운데 밧줄→청동 링 밴드 · 박음질 가죽 그립+청동 밴드·청동 페룰",
+   "key": "magenta #FF00FF"
+  },
+  "2": {
+   "ko": "고급",
+   "en": "advanced",
+   "added_ko": "깎은 8면체 무색 수정 · 성형 청동 4갈퀴 크래들+청동 칼라 · 상단 청동 밴드(스크롤 음각)+중간 청동 밴드+목재 음각 선 · 2중 가죽 그립+청동 링·스터드 · 둥근 청동 캡",
+   "key": "magenta #FF00FF"
+  },
+  "3": {
+   "ko": "희귀",
+   "en": "rare",
+   "added_ko": "빙청색 패싯 수정 · 청강철 갈퀴 크래들(계단식 끝·사이드 스파이크) · 네이비 옻칠 자루+청강철 나선 인레이·링 밴드 · 네이비 가죽 그립+청동 링 · 청강철 물방울 피니얼 (보석 0)",
+   "key": "magenta #FF00FF"
+  },
+  "4": {
+   "ko": "영웅",
+   "en": "hero",
+   "added_ko": "은장 날개 갈퀴 4개 크래들+이중 칼라 링 · 머리 푸른 보석 1개(은 세팅) · 은강철 상단 밴드+스파이크·은 링 · 은사 엮은 네이비 가죽 그립 · 은 스파이크 피니얼(날개 리지)",
+   "key": "magenta #FF00FF"
+  },
+  "5": {
+   "ko": "고대",
+   "en": "ancient",
+   "added_ko": "흑철+금 테두리 날개 갈퀴 크래들 · 금 세팅 호박금 보석 1개 · 흑철 자루+금 나선 인레이+금 각인 룬 시작(상단 열) · 흑철+금 칼라 링 · 금 밴드 흑철 가죽 · 금 캡 피니얼",
+   "key": "magenta #FF00FF"
+  },
+  "6": {
+   "ko": "전설",
+   "en": "legendary",
+   "added_ko": "대형 진홍 발광 보석 머리 · 금 날개 갈퀴 크래들+금 필리그리+보석 스터드+위 스파이크 · 진홍 발광 룬 열(금 프레임) · 진홍 가죽+금사 그립 · 금 피니얼(진홍 보석+날개 갈퀴)",
+   "key": "green #00FF00"
+  },
+  "7": {
+   "ko": "신화",
+   "en": "mythic",
+   "added_ko": "다층 룬 각인(중앙 진홍 열+금 프레임+양옆 보조 룬 열+칼라 룬) · 2단 날개 갈퀴 대형 금 크래들 · 더 큰 진홍 발광 보석+보석 스터드 · 더 높은 금 스파이크 팁+강한 진홍 엣지 광 · 금 필리그리 밴드 추가 · 대형 금 피니얼",
+   "key": "green #00FF00"
+  },
+  "8": {
+   "ko": "태초",
+   "en": "primordial",
+   "added_ko": "금백 신광 자루+금백 발광 룬+태양 광선 인레이 · 이중 날개 금백 크래들 · 왕관형 금 크레스트+대형 금백 보석+소형 금 보석 2개 · 금백 그립 · 왕관형 금 피니얼",
+   "key": "magenta #FF00FF"
+  },
+  "9": {
+   "ko": "심연",
+   "en": "abyss",
+   "added_ko": "갈라진 심연 빛의 자루(보라 균열+청록 핵+측면 빛 균열) · 이중 날개 금백 크래들(보라 내부 트림) · 대형 심연 보석(보라+청록 균열 핵)+청록 보석 2개+높은 금백 스파이크 · 금·보라 실 그립 · 보라 보석 피니얼 — 최종 최대·최화려",
+   "key": "green #00FF00"
+  }
+ },
+ "monotonic": {
+  "strict_w": true,
+  "strict_h": true,
+  "strict_solid": true,
+  "qa_all_pass": true,
+  "geometry_all_pass": true,
+  "strict_all": true
+ },
+ "monotonic_tiers": [
+  {
+   "name": "wand_gi0",
+   "gi": 0,
+   "gi_name_ko": "낡음/일반",
+   "content_size": [
+    139,
+    928
+   ],
+   "solid_px": 58768,
+   "area": 128992,
+   "growth": null,
+   "detail": {
+    "sat_frac": 0.1857,
+    "bright_frac": 0.0217,
+    "glow_frac": 0.0,
+    "edge_density": 0.2963
+   },
+   "geometry": {
+    "species": "wand",
+    "content_w": 139,
+    "content_h": 928,
+    "aspect": 0.1498,
+    "solid_px": 58768,
+    "canvas_pct": [
+     87.4,
+     97.9
+    ],
+    "shaft_w": 51.0,
+    "shaft_ratio": 0.055,
+    "head_bottom_pct": 15.9,
+    "head_max_w_pct": 14.7,
+    "head_max_y_pct": 8.7,
+    "shaft_cx_pct": 50.7,
+    "grip_cx_pct": 49.6
+   }
+  },
+  {
+   "name": "wand_gi1",
+   "gi": 1,
+   "gi_name_ko": "튼튼",
+   "content_size": [
+    142,
+    937
+   ],
+   "solid_px": 60194,
+   "area": 133054,
+   "growth": {
+    "vs": "wand_gi0",
+    "w_ratio": 1.0216,
+    "h_ratio": 1.0097,
+    "area_ratio": 1.0315,
+    "solid_ratio": 1.0243,
+    "strict_w": true,
+    "strict_h": true,
+    "strict_solid": true
+   },
+   "detail": {
+    "sat_frac": 0.2245,
+    "bright_frac": 0.0913,
+    "glow_frac": 0.0,
+    "edge_density": 0.3026
+   },
+   "geometry": {
+    "species": "wand",
+    "content_w": 142,
+    "content_h": 937,
+    "aspect": 0.1515,
+    "solid_px": 60194,
+    "canvas_pct": [
+     87.7,
+     97.9
+    ],
+    "shaft_w": 49.0,
+    "shaft_ratio": 0.0523,
+    "head_bottom_pct": 19.1,
+    "head_max_w_pct": 14.7,
+    "head_max_y_pct": 13.7,
+    "shaft_cx_pct": 50.0,
+    "grip_cx_pct": 50.0
+   }
+  },
+  {
+   "name": "wand_gi2",
+   "gi": 2,
+   "gi_name_ko": "고급",
+   "content_size": [
+    151,
+    951
+   ],
+   "solid_px": 62522,
+   "area": 143601,
+   "growth": {
+    "vs": "wand_gi1",
+    "w_ratio": 1.0634,
+    "h_ratio": 1.0149,
+    "area_ratio": 1.0793,
+    "solid_ratio": 1.0387,
+    "strict_w": true,
+    "strict_h": true,
+    "strict_solid": true
+   },
+   "detail": {
+    "sat_frac": 0.2617,
+    "bright_frac": 0.1081,
+    "glow_frac": 0.0,
+    "edge_density": 0.3847
+   },
+   "geometry": {
+    "species": "wand",
+    "content_w": 151,
+    "content_h": 951,
+    "aspect": 0.1588,
+    "solid_px": 62522,
+    "canvas_pct": [
+     88.3,
+     97.9
+    ],
+    "shaft_w": 49.0,
+    "shaft_ratio": 0.0515,
+    "head_bottom_pct": 22.7,
+    "head_max_w_pct": 15.5,
+    "head_max_y_pct": 14.5,
+    "shaft_cx_pct": 50.0,
+    "grip_cx_pct": 50.0
+   }
+  },
+  {
+   "name": "wand_gi3",
+   "gi": 3,
+   "gi_name_ko": "희귀",
+   "content_size": [
+    152,
+    966
+   ],
+   "solid_px": 63159,
+   "area": 146832,
+   "growth": {
+    "vs": "wand_gi2",
+    "w_ratio": 1.0066,
+    "h_ratio": 1.0158,
+    "area_ratio": 1.0225,
+    "solid_ratio": 1.0102,
+    "strict_w": true,
+    "strict_h": true,
+    "strict_solid": true
+   },
+   "detail": {
+    "sat_frac": 0.0621,
+    "bright_frac": 0.1516,
+    "glow_frac": 0.0,
+    "edge_density": 0.4017
+   },
+   "geometry": {
+    "species": "wand",
+    "content_w": 152,
+    "content_h": 966,
+    "aspect": 0.1573,
+    "solid_px": 63159,
+    "canvas_pct": [
+     88.4,
+     98.0
+    ],
+    "shaft_w": 49.0,
+    "shaft_ratio": 0.0507,
+    "head_bottom_pct": 22.8,
+    "head_max_w_pct": 15.3,
+    "head_max_y_pct": 14.5,
+    "shaft_cx_pct": 50.0,
+    "grip_cx_pct": 50.0
+   }
+  },
+  {
+   "name": "wand_gi4",
+   "gi": 4,
+   "gi_name_ko": "영웅",
+   "content_size": [
+    200,
+    969
+   ],
+   "solid_px": 68037,
+   "area": 193800,
+   "growth": {
+    "vs": "wand_gi3",
+    "w_ratio": 1.3158,
+    "h_ratio": 1.0031,
+    "area_ratio": 1.3199,
+    "solid_ratio": 1.0772,
+    "strict_w": true,
+    "strict_h": true,
+    "strict_solid": true
+   },
+   "detail": {
+    "sat_frac": 0.0287,
+    "bright_frac": 0.173,
+    "glow_frac": 0.0,
+    "edge_density": 0.4604
+   },
+   "geometry": {
+    "species": "wand",
+    "content_w": 200,
+    "content_h": 969,
+    "aspect": 0.2064,
+    "solid_px": 68037,
+    "canvas_pct": [
+     90.9,
+     98.0
+    ],
+    "shaft_w": 49.0,
+    "shaft_ratio": 0.0506,
+    "head_bottom_pct": 26.7,
+    "head_max_w_pct": 20.2,
+    "head_max_y_pct": 11.1,
+    "shaft_cx_pct": 49.8,
+    "grip_cx_pct": 49.8
+   }
+  },
+  {
+   "name": "wand_gi5",
+   "gi": 5,
+   "gi_name_ko": "고대",
+   "content_size": [
+    217,
+    973
+   ],
+   "solid_px": 70669,
+   "area": 211141,
+   "growth": {
+    "vs": "wand_gi4",
+    "w_ratio": 1.085,
+    "h_ratio": 1.0041,
+    "area_ratio": 1.0895,
+    "solid_ratio": 1.0387,
+    "strict_w": true,
+    "strict_h": true,
+    "strict_solid": true
+   },
+   "detail": {
+    "sat_frac": 0.1351,
+    "bright_frac": 0.0787,
+    "glow_frac": 0.0206,
+    "edge_density": 0.4675
+   },
+   "geometry": {
+    "species": "wand",
+    "content_w": 217,
+    "content_h": 973,
+    "aspect": 0.223,
+    "solid_px": 70669,
+    "canvas_pct": [
+     91.6,
+     98.0
+    ],
+    "shaft_w": 49.0,
+    "shaft_ratio": 0.0504,
+    "head_bottom_pct": 26.6,
+    "head_max_w_pct": 22.0,
+    "head_max_y_pct": 10.3,
+    "shaft_cx_pct": 49.5,
+    "grip_cx_pct": 49.5
+   }
+  },
+  {
+   "name": "wand_gi6",
+   "gi": 6,
+   "gi_name_ko": "전설",
+   "content_size": [
+    221,
+    993
+   ],
+   "solid_px": 73117,
+   "area": 219453,
+   "growth": {
+    "vs": "wand_gi5",
+    "w_ratio": 1.0184,
+    "h_ratio": 1.0206,
+    "area_ratio": 1.0394,
+    "solid_ratio": 1.0346,
+    "strict_w": true,
+    "strict_h": true,
+    "strict_solid": true
+   },
+   "detail": {
+    "sat_frac": 0.35,
+    "bright_frac": 0.1275,
+    "glow_frac": 0.0366,
+    "edge_density": 0.5544
+   },
+   "geometry": {
+    "species": "wand",
+    "content_w": 221,
+    "content_h": 993,
+    "aspect": 0.2226,
+    "solid_px": 73117,
+    "canvas_pct": [
+     91.7,
+     98.0
+    ],
+    "shaft_w": 48.0,
+    "shaft_ratio": 0.0483,
+    "head_bottom_pct": 27.0,
+    "head_max_w_pct": 21.9,
+    "head_max_y_pct": 10.5,
+    "shaft_cx_pct": 50.2,
+    "grip_cx_pct": 50.0
+   }
+  },
+  {
+   "name": "wand_gi7",
+   "gi": 7,
+   "gi_name_ko": "신화",
+   "content_size": [
+    236,
+    1006
+   ],
+   "solid_px": 78955,
+   "area": 237416,
+   "growth": {
+    "vs": "wand_gi6",
+    "w_ratio": 1.0679,
+    "h_ratio": 1.0131,
+    "area_ratio": 1.0819,
+    "solid_ratio": 1.0798,
+    "strict_w": true,
+    "strict_h": true,
+    "strict_solid": true
+   },
+   "detail": {
+    "sat_frac": 0.3298,
+    "bright_frac": 0.122,
+    "glow_frac": 0.0319,
+    "edge_density": 0.5978
+   },
+   "geometry": {
+    "species": "wand",
+    "content_w": 236,
+    "content_h": 1006,
+    "aspect": 0.2346,
+    "solid_px": 78955,
+    "canvas_pct": [
+     92.2,
+     98.1
+    ],
+    "shaft_w": 54.0,
+    "shaft_ratio": 0.0537,
+    "head_bottom_pct": 23.4,
+    "head_max_w_pct": 23.1,
+    "head_max_y_pct": 10.2,
+    "shaft_cx_pct": 50.0,
+    "grip_cx_pct": 50.0
+   }
+  },
+  {
+   "name": "wand_gi8",
+   "gi": 8,
+   "gi_name_ko": "태초",
+   "content_size": [
+    344,
+    1009
+   ],
+   "solid_px": 101454,
+   "area": 347096,
+   "growth": {
+    "vs": "wand_gi7",
+    "w_ratio": 1.4576,
+    "h_ratio": 1.003,
+    "area_ratio": 1.462,
+    "solid_ratio": 1.285,
+    "strict_w": true,
+    "strict_h": true,
+    "strict_solid": true
+   },
+   "detail": {
+    "sat_frac": 0.3157,
+    "bright_frac": 0.3611,
+    "glow_frac": 0.0027,
+    "edge_density": 0.6151
+   },
+   "geometry": {
+    "species": "wand",
+    "content_w": 344,
+    "content_h": 1009,
+    "aspect": 0.3409,
+    "solid_px": 101454,
+    "canvas_pct": [
+     94.5,
+     98.1
+    ],
+    "shaft_w": 54.0,
+    "shaft_ratio": 0.0535,
+    "head_bottom_pct": 28.3,
+    "head_max_w_pct": 33.7,
+    "head_max_y_pct": 7.7,
+    "shaft_cx_pct": 49.7,
+    "grip_cx_pct": 49.9
+   }
+  },
+  {
+   "name": "wand_gi9",
+   "gi": 9,
+   "gi_name_ko": "심연",
+   "content_size": [
+    345,
+    1013
+   ],
+   "solid_px": 102807,
+   "area": 349485,
+   "growth": {
+    "vs": "wand_gi8",
+    "w_ratio": 1.0029,
+    "h_ratio": 1.004,
+    "area_ratio": 1.0069,
+    "solid_ratio": 1.0133,
+    "strict_w": true,
+    "strict_h": true,
+    "strict_solid": true
+   },
+   "detail": {
+    "sat_frac": 0.2346,
+    "bright_frac": 0.2597,
+    "glow_frac": 0.0023,
+    "edge_density": 0.6238
+   },
+   "geometry": {
+    "species": "wand",
+    "content_w": 345,
+    "content_h": 1013,
+    "aspect": 0.3406,
+    "solid_px": 102807,
+    "canvas_pct": [
+     94.5,
+     98.1
+    ],
+    "shaft_w": 54.0,
+    "shaft_ratio": 0.0533,
+    "head_bottom_pct": 28.4,
+    "head_max_w_pct": 33.7,
+    "head_max_y_pct": 7.5,
+    "shaft_cx_pct": 49.9,
+    "grip_cx_pct": 49.9
+   }
+  }
+ ],
+ "parts": {
+  "wand_gi0": {
+   "raw": "wand/raw/wand_gi0.png",
+   "png": "wand/png/wand_gi0.png",
+   "species": "wand",
+   "gi": 0,
+   "gi_name_ko": "낡음/일반",
+   "gi_name_en": "worn common",
+   "key": "magenta #FF00FF",
+   "chroma_key_reason": "기본 키 #FF00FF (목재·가죽·강철·청동·빙청강철·은+푸른 보석·흑철+금·금백 — 진홍/보라/청록 번짐 없음)",
+   "raw_size": [
+    159,
+    948
+   ],
+   "png_size": [
+    159,
+    948
+   ],
+   "content_size": [
+    139,
+    928
+   ],
+   "content_pct_of_canvas": [
+    13.6,
+    90.6
+   ],
+   "trim_box_raw": [
+    432,
+    38,
+    591,
+    986
+   ],
+   "bbox_raw": [
+    442,
+    48,
+    581,
+    976
+   ],
+   "content_bbox_in_trim": [
+    10,
+    10,
+    149,
+    938
+   ],
+   "pad_px": 10,
+   "solid_px": 58768,
+   "leftover_bg_px": 0,
+   "border_opaque_frac": 0.0,
+   "edge_px": 6752,
+   "edge_keyness_mean": -0.0,
+   "edge_keyness_p90": 0.0,
+   "edge_keyness_mean_legacy_unmix": -0.0,
+   "edge_bleed": true,
+   "ring_despill_px": 0,
+   "edge_green_artifact_px": 0,
+   "edge_magenta_artifact_px": 0,
+   "chroma_spill_px": 0,
+   "key_fringe_px": 0,
+   "edge_key_tint_px": 0,
+   "pad5_max_alpha": 0,
+   "holes_total": 0,
+   "components_n": 1,
+   "components_top_px": [
+    58768
+   ],
+   "outline_median_px": 22,
+   "outline_mean_px": 23.9,
+   "geometry": {
+    "species": "wand",
+    "content_w": 139,
+    "content_h": 928,
+    "aspect": 0.1498,
+    "solid_px": 58768,
+    "canvas_pct": [
+     87.4,
+     97.9
+    ],
+    "shaft_w": 51.0,
+    "shaft_ratio": 0.055,
+    "head_bottom_pct": 15.9,
+    "head_max_w_pct": 14.7,
+    "head_max_y_pct": 8.7,
+    "shaft_cx_pct": 50.7,
+    "grip_cx_pct": 49.6
+   },
+   "geometry_gate_pass": true,
+   "geometry_gate_fails": [],
+   "growth_vs_prev": null,
+   "framing_input": null,
+   "detail_metrics": {
+    "sat_frac": 0.1857,
+    "bright_frac": 0.0217,
+    "glow_frac": 0.0,
+    "edge_density": 0.2963
+   },
+   "anchor_engine": {
+    "engine_slot": "wand",
+    "fx": 0.5,
+    "fy": 0.80169,
+    "note": "피벗 = 가죽 그립 중앙(위에서 80.2%). 머리(수정/보석) 위 · 가는 자루 중간 · 가죽 그립 아래 30%.",
+    "metric": "head_bottom_pct(머리 끝) · shaft_ratio(자루 폭/높이, gi0 0.055) · grip_cx_pct(그립 중심 x)"
+   },
+   "added_ko": "기초 — 굽은 갈색 원목 자루 · 철제 갈퀴 3개가 물고 있는 거친 흰 수정 구슬 · 가운데 밧줄 감김 · 아래 가죽 스트랩 감김 · 장식·보석·발광 0",
+   "description_en": "worn basic wooden wand: crooked brown wood shaft, rough uncut white crystal orb held by three crude iron prongs, cord binding at mid-shaft, rough brown leather strap wrap at the lower grip — zero ornament, no gem, no gold, no glow",
+   "raw_sha256": "61d07ec131686d72df11aa3b7d58e1a617db1dbf60522a5916b88e5c046c411d",
+   "png_sha256": "85a92455d2c5070f8665d0d60710ad5fa9a7685303d5cdff0a6817ade0fdd21f",
+   "sha256": "85a92455d2c5070f8665d0d60710ad5fa9a7685303d5cdff0a6817ade0fdd21f",
+   "qa": {
+    "pass": true,
+    "leftover_bg_px": 0,
+    "chroma_spill_px": 0,
+    "key_fringe_px": 0,
+    "edge_key_tint_px": 0,
+    "holes_total": 0,
+    "components_n": 1,
+    "border_opaque_frac": 0.0,
+    "pad5_max_alpha": 0,
+    "pad_px": 10,
+    "edge_bleed": true,
+    "ring_despill_px": 0,
+    "edge_keyness_mean": -0.0,
+    "edge_keyness_p90": 0.0,
+    "outline_median_px": 22,
+    "outline_mean_px": 23.9
+   }
+  },
+  "wand_gi1": {
+   "raw": "wand/raw/wand_gi1.png",
+   "png": "wand/png/wand_gi1.png",
+   "species": "wand",
+   "gi": 1,
+   "gi_name_ko": "튼튼",
+   "gi_name_en": "sturdy",
+   "key": "magenta #FF00FF",
+   "chroma_key_reason": "기본 키 #FF00FF (목재·가죽·강철·청동·빙청강철·은+푸른 보석·흑철+금·금백 — 진홍/보라/청록 번짐 없음)",
+   "raw_size": [
+    1024,
+    1024
+   ],
+   "png_size": [
+    162,
+    957
+   ],
+   "content_size": [
+    142,
+    937
+   ],
+   "content_pct_of_canvas": [
+    13.9,
+    91.5
+   ],
+   "trim_box_raw": [
+    431,
+    34,
+    593,
+    991
+   ],
+   "bbox_raw": [
+    441,
+    44,
+    583,
+    981
+   ],
+   "content_bbox_in_trim": [
+    10,
+    10,
+    152,
+    947
+   ],
+   "pad_px": 10,
+   "solid_px": 60194,
+   "leftover_bg_px": 0,
+   "border_opaque_frac": 0.0,
+   "edge_px": 7529,
+   "edge_keyness_mean": -6.1,
+   "edge_keyness_p90": 1.0,
+   "edge_keyness_mean_legacy_unmix": -57.02,
+   "edge_bleed": true,
+   "ring_despill_px": 1902,
+   "edge_green_artifact_px": 0,
+   "edge_magenta_artifact_px": 136,
+   "chroma_spill_px": 0,
+   "key_fringe_px": 0,
+   "edge_key_tint_px": 136,
+   "pad5_max_alpha": 0,
+   "holes_total": 0,
+   "components_n": 1,
+   "components_top_px": [
+    60194
+   ],
+   "outline_median_px": 17,
+   "outline_mean_px": 21.2,
+   "geometry": {
+    "species": "wand",
+    "content_w": 142,
+    "content_h": 937,
+    "aspect": 0.1515,
+    "solid_px": 60194,
+    "canvas_pct": [
+     87.7,
+     97.9
+    ],
+    "shaft_w": 49.0,
+    "shaft_ratio": 0.0523,
+    "head_bottom_pct": 19.1,
+    "head_max_w_pct": 14.7,
+    "head_max_y_pct": 13.7,
+    "shaft_cx_pct": 50.0,
+    "grip_cx_pct": 50.0
+   },
+   "geometry_gate_pass": true,
+   "geometry_gate_fails": [],
+   "growth_vs_prev": {
+    "vs": "wand_gi0",
+    "w_ratio": 1.0216,
+    "h_ratio": 1.0097,
+    "area_ratio": 1.0315,
+    "solid_ratio": 1.0243,
+    "strict_w": true,
+    "strict_h": true,
+    "strict_solid": true
+   },
+   "framing_input": {
+    "prev_content_h": 928,
+    "input_content_h": 934,
+    "zoom": 1.0065
+   },
+   "detail_metrics": {
+    "sat_frac": 0.2245,
+    "bright_frac": 0.0913,
+    "glow_frac": 0.0,
+    "edge_density": 0.3026
+   },
+   "anchor_engine": {
+    "engine_slot": "wand",
+    "fx": 0.5,
+    "fy": 0.80169,
+    "note": "피벗 = 가죽 그립 중앙(위에서 80.2%). 머리(수정/보석) 위 · 가는 자루 중간 · 가죽 그립 아래 30%.",
+    "metric": "head_bottom_pct(머리 끝) · shaft_ratio(자루 폭/높이, gi0 0.055) · grip_cx_pct(그립 중심 x)"
+   },
+   "added_ko": "반듯하게 편 매끈한 원목 자루 · 광택 나는 깎인 흰 수정 · 깔끔한 철 갈퀴+리벳+철 칼라 · 가운데 밧줄→청동 링 밴드 · 박음질 가죽 그립+청동 밴드·청동 페룰",
+   "description_en": "sturdy wooden wand: smooth clean warm-brown straightened wood shaft with neat grain, polished clear white quartz crystal with crisp facets, neat clean iron prongs with small rivets and simple iron collar, neat bronze ring band at mid-shaft, stitched brown leather grip with tan seam and small bronze band, small bronze ferrule at the bottom — no gem colour, no gold, no glow",
+   "raw_sha256": "9287b3ca42c8a94345debc9feb61687ea545db7a7e5d7429231a7d8df6e916a0",
+   "png_sha256": "48abaa4fb70c040d1df6435b532e32b667ef68d7083a3bbd5d49fffb302f5810",
+   "sha256": "48abaa4fb70c040d1df6435b532e32b667ef68d7083a3bbd5d49fffb302f5810",
+   "qa": {
+    "pass": true,
+    "leftover_bg_px": 0,
+    "chroma_spill_px": 0,
+    "key_fringe_px": 0,
+    "edge_key_tint_px": 136,
+    "holes_total": 0,
+    "components_n": 1,
+    "border_opaque_frac": 0.0,
+    "pad5_max_alpha": 0,
+    "pad_px": 10,
+    "edge_bleed": true,
+    "ring_despill_px": 1902,
+    "edge_keyness_mean": -6.1,
+    "edge_keyness_p90": 1.0,
+    "outline_median_px": 17,
+    "outline_mean_px": 21.2
+   }
+  },
+  "wand_gi2": {
+   "raw": "wand/raw/wand_gi2.png",
+   "png": "wand/png/wand_gi2.png",
+   "species": "wand",
+   "gi": 2,
+   "gi_name_ko": "고급",
+   "gi_name_en": "advanced",
+   "key": "magenta #FF00FF",
+   "chroma_key_reason": "기본 키 #FF00FF (목재·가죽·강철·청동·빙청강철·은+푸른 보석·흑철+금·금백 — 진홍/보라/청록 번짐 없음)",
+   "raw_size": [
+    1024,
+    1024
+   ],
+   "png_size": [
+    171,
+    971
+   ],
+   "content_size": [
+    151,
+    951
+   ],
+   "content_pct_of_canvas": [
+    14.7,
+    92.9
+   ],
+   "trim_box_raw": [
+    426,
+    30,
+    597,
+    1001
+   ],
+   "bbox_raw": [
+    436,
+    40,
+    587,
+    991
+   ],
+   "content_bbox_in_trim": [
+    10,
+    10,
+    161,
+    961
+   ],
+   "pad_px": 10,
+   "solid_px": 62522,
+   "leftover_bg_px": 0,
+   "border_opaque_frac": 0.0,
+   "edge_px": 8235,
+   "edge_keyness_mean": -8.58,
+   "edge_keyness_p90": -1.0,
+   "edge_keyness_mean_legacy_unmix": -47.89,
+   "edge_bleed": true,
+   "ring_despill_px": 2214,
+   "edge_green_artifact_px": 0,
+   "edge_magenta_artifact_px": 0,
+   "chroma_spill_px": 0,
+   "key_fringe_px": 0,
+   "edge_key_tint_px": 0,
+   "pad5_max_alpha": 0,
+   "holes_total": 0,
+   "components_n": 1,
+   "components_top_px": [
+    62522
+   ],
+   "outline_median_px": 15,
+   "outline_mean_px": 17.6,
+   "geometry": {
+    "species": "wand",
+    "content_w": 151,
+    "content_h": 951,
+    "aspect": 0.1588,
+    "solid_px": 62522,
+    "canvas_pct": [
+     88.3,
+     97.9
+    ],
+    "shaft_w": 49.0,
+    "shaft_ratio": 0.0515,
+    "head_bottom_pct": 22.7,
+    "head_max_w_pct": 15.5,
+    "head_max_y_pct": 14.5,
+    "shaft_cx_pct": 50.0,
+    "grip_cx_pct": 50.0
+   },
+   "geometry_gate_pass": true,
+   "geometry_gate_fails": [],
+   "growth_vs_prev": {
+    "vs": "wand_gi1",
+    "w_ratio": 1.0634,
+    "h_ratio": 1.0149,
+    "area_ratio": 1.0793,
+    "solid_ratio": 1.0387,
+    "strict_w": true,
+    "strict_h": true,
+    "strict_solid": true
+   },
+   "framing_input": {
+    "prev_content_h": 937,
+    "input_content_h": 943,
+    "zoom": 1.0064
+   },
+   "detail_metrics": {
+    "sat_frac": 0.2617,
+    "bright_frac": 0.1081,
+    "glow_frac": 0.0,
+    "edge_density": 0.3847
+   },
+   "anchor_engine": {
+    "engine_slot": "wand",
+    "fx": 0.5,
+    "fy": 0.80169,
+    "note": "피벗 = 가죽 그립 중앙(위에서 80.2%). 머리(수정/보석) 위 · 가는 자루 중간 · 가죽 그립 아래 30%.",
+    "metric": "head_bottom_pct(머리 끝) · shaft_ratio(자루 폭/높이, gi0 0.055) · grip_cx_pct(그립 중심 x)"
+   },
+   "added_ko": "깎은 8면체 무색 수정 · 성형 청동 4갈퀴 크래들+청동 칼라 · 상단 청동 밴드(스크롤 음각)+중간 청동 밴드+목재 음각 선 · 2중 가죽 그립+청동 링·스터드 · 둥근 청동 캡",
+   "description_en": "advanced wooden wand: cleanly cut octahedron clear white crystal held in a shaped bronze claw-cradle with four curved bronze prongs and bronze collar, bronze band with light engraved scroll ring pattern on the upper shaft, second thin bronze band at mid-shaft, light engraved line patterns on the wood, double-band brown leather grip with tan stitching and extra bronze ring and stud, rounded bronze bottom cap with stud — no gem colour, no gold, no glow",
+   "raw_sha256": "a24597346da80f1a09e30cd8bd3e6e28c7d8562588c7484e2a37b71a44fc9286",
+   "png_sha256": "2e77cf102234172de93899288b7f25a2ba36be8369f34af0260108a6ecad9821",
+   "sha256": "2e77cf102234172de93899288b7f25a2ba36be8369f34af0260108a6ecad9821",
+   "qa": {
+    "pass": true,
+    "leftover_bg_px": 0,
+    "chroma_spill_px": 0,
+    "key_fringe_px": 0,
+    "edge_key_tint_px": 0,
+    "holes_total": 0,
+    "components_n": 1,
+    "border_opaque_frac": 0.0,
+    "pad5_max_alpha": 0,
+    "pad_px": 10,
+    "edge_bleed": true,
+    "ring_despill_px": 2214,
+    "edge_keyness_mean": -8.58,
+    "edge_keyness_p90": -1.0,
+    "outline_median_px": 15,
+    "outline_mean_px": 17.6
+   }
+  },
+  "wand_gi3": {
+   "raw": "wand/raw/wand_gi3.png",
+   "png": "wand/png/wand_gi3.png",
+   "species": "wand",
+   "gi": 3,
+   "gi_name_ko": "희귀",
+   "gi_name_en": "rare",
+   "key": "magenta #FF00FF",
+   "chroma_key_reason": "기본 키 #FF00FF (목재·가죽·강철·청동·빙청강철·은+푸른 보석·흑철+금·금백 — 진홍/보라/청록 번짐 없음)",
+   "raw_size": [
+    1024,
+    1024
+   ],
+   "png_size": [
+    172,
+    986
+   ],
+   "content_size": [
+    152,
+    966
+   ],
+   "content_pct_of_canvas": [
+    14.8,
+    94.3
+   ],
+   "trim_box_raw": [
+    426,
+    23,
+    598,
+    1009
+   ],
+   "bbox_raw": [
+    436,
+    33,
+    588,
+    999
+   ],
+   "content_bbox_in_trim": [
+    10,
+    10,
+    162,
+    976
+   ],
+   "pad_px": 10,
+   "solid_px": 63159,
+   "leftover_bg_px": 0,
+   "border_opaque_frac": 0.0,
+   "edge_px": 8509,
+   "edge_keyness_mean": -9.98,
+   "edge_keyness_p90": -1.0,
+   "edge_keyness_mean_legacy_unmix": -54.75,
+   "edge_bleed": true,
+   "ring_despill_px": 2383,
+   "edge_green_artifact_px": 0,
+   "edge_magenta_artifact_px": 144,
+   "chroma_spill_px": 0,
+   "key_fringe_px": 0,
+   "edge_key_tint_px": 144,
+   "pad5_max_alpha": 0,
+   "holes_total": 0,
+   "components_n": 1,
+   "components_top_px": [
+    63159
+   ],
+   "outline_median_px": 9,
+   "outline_mean_px": 16.0,
+   "geometry": {
+    "species": "wand",
+    "content_w": 152,
+    "content_h": 966,
+    "aspect": 0.1573,
+    "solid_px": 63159,
+    "canvas_pct": [
+     88.4,
+     98.0
+    ],
+    "shaft_w": 49.0,
+    "shaft_ratio": 0.0507,
+    "head_bottom_pct": 22.8,
+    "head_max_w_pct": 15.3,
+    "head_max_y_pct": 14.5,
+    "shaft_cx_pct": 50.0,
+    "grip_cx_pct": 50.0
+   },
+   "geometry_gate_pass": true,
+   "geometry_gate_fails": [],
+   "growth_vs_prev": {
+    "vs": "wand_gi2",
+    "w_ratio": 1.0066,
+    "h_ratio": 1.0158,
+    "area_ratio": 1.0225,
+    "solid_ratio": 1.0102,
+    "strict_w": true,
+    "strict_h": true,
+    "strict_solid": true
+   },
+   "framing_input": {
+    "prev_content_h": 951,
+    "input_content_h": 954,
+    "zoom": 1.0032
+   },
+   "detail_metrics": {
+    "sat_frac": 0.0621,
+    "bright_frac": 0.1516,
+    "glow_frac": 0.0,
+    "edge_density": 0.4017
+   },
+   "anchor_engine": {
+    "engine_slot": "wand",
+    "fx": 0.5,
+    "fy": 0.80169,
+    "note": "피벗 = 가죽 그립 중앙(위에서 80.2%). 머리(수정/보석) 위 · 가는 자루 중간 · 가죽 그립 아래 30%.",
+    "metric": "head_bottom_pct(머리 끝) · shaft_ratio(자루 폭/높이, gi0 0.055) · grip_cx_pct(그립 중심 x)"
+   },
+   "added_ko": "빙청색 패싯 수정 · 청강철 갈퀴 크래들(계단식 끝·사이드 스파이크) · 네이비 옻칠 자루+청강철 나선 인레이·링 밴드 · 네이비 가죽 그립+청동 링 · 청강철 물방울 피니얼 (보석 0)",
+   "description_en": "rare blue-steel wand: bright ice-blue faceted crystal (no glow), blue-steel cradle prongs with stepped ends and small side spikes, deep navy lacquered wood shaft with thin blue-steel spiral inlay lines and ring bands, deep navy wrapped leather grip with tan stitching and bronze rings, pointed blue-steel teardrop bottom finial with bronze band — no gem, no gold, no glow",
+   "raw_sha256": "2955172f798a95b0fdd7406499555889c915b0c364949f3018cda91353a54f78",
+   "png_sha256": "8d7acdccb4d271815de7b18e84100ae5ad5289f3c7d0fa174866ba6d75c0549b",
+   "sha256": "8d7acdccb4d271815de7b18e84100ae5ad5289f3c7d0fa174866ba6d75c0549b",
+   "qa": {
+    "pass": true,
+    "leftover_bg_px": 0,
+    "chroma_spill_px": 0,
+    "key_fringe_px": 0,
+    "edge_key_tint_px": 144,
+    "holes_total": 0,
+    "components_n": 1,
+    "border_opaque_frac": 0.0,
+    "pad5_max_alpha": 0,
+    "pad_px": 10,
+    "edge_bleed": true,
+    "ring_despill_px": 2383,
+    "edge_keyness_mean": -9.98,
+    "edge_keyness_p90": -1.0,
+    "outline_median_px": 9,
+    "outline_mean_px": 16.0
+   }
+  },
+  "wand_gi4": {
+   "raw": "wand/raw/wand_gi4.png",
+   "png": "wand/png/wand_gi4.png",
+   "species": "wand",
+   "gi": 4,
+   "gi_name_ko": "영웅",
+   "gi_name_en": "hero",
+   "key": "magenta #FF00FF",
+   "chroma_key_reason": "기본 키 #FF00FF (목재·가죽·강철·청동·빙청강철·은+푸른 보석·흑철+금·금백 — 진홍/보라/청록 번짐 없음)",
+   "raw_size": [
+    1024,
+    1024
+   ],
+   "png_size": [
+    220,
+    989
+   ],
+   "content_size": [
+    200,
+    969
+   ],
+   "content_pct_of_canvas": [
+    19.5,
+    94.6
+   ],
+   "trim_box_raw": [
+    402,
+    17,
+    622,
+    1006
+   ],
+   "bbox_raw": [
+    412,
+    27,
+    612,
+    996
+   ],
+   "content_bbox_in_trim": [
+    10,
+    10,
+    210,
+    979
+   ],
+   "pad_px": 10,
+   "solid_px": 68037,
+   "leftover_bg_px": 0,
+   "border_opaque_frac": 0.0,
+   "edge_px": 10389,
+   "edge_keyness_mean": -8.69,
+   "edge_keyness_p90": -2.0,
+   "edge_keyness_mean_legacy_unmix": -47.88,
+   "edge_bleed": true,
+   "ring_despill_px": 2709,
+   "edge_green_artifact_px": 0,
+   "edge_magenta_artifact_px": 0,
+   "chroma_spill_px": 0,
+   "key_fringe_px": 0,
+   "edge_key_tint_px": 0,
+   "pad5_max_alpha": 0,
+   "holes_total": 0,
+   "components_n": 1,
+   "components_top_px": [
+    68037
+   ],
+   "outline_median_px": 7,
+   "outline_mean_px": 13.6,
+   "geometry": {
+    "species": "wand",
+    "content_w": 200,
+    "content_h": 969,
+    "aspect": 0.2064,
+    "solid_px": 68037,
+    "canvas_pct": [
+     90.9,
+     98.0
+    ],
+    "shaft_w": 49.0,
+    "shaft_ratio": 0.0506,
+    "head_bottom_pct": 26.7,
+    "head_max_w_pct": 20.2,
+    "head_max_y_pct": 11.1,
+    "shaft_cx_pct": 49.8,
+    "grip_cx_pct": 49.8
+   },
+   "geometry_gate_pass": true,
+   "geometry_gate_fails": [],
+   "growth_vs_prev": {
+    "vs": "wand_gi3",
+    "w_ratio": 1.3158,
+    "h_ratio": 1.0031,
+    "area_ratio": 1.3199,
+    "solid_ratio": 1.0772,
+    "strict_w": true,
+    "strict_h": true,
+    "strict_solid": true
+   },
+   "framing_input": {
+    "prev_content_h": 966,
+    "input_content_h": 969,
+    "zoom": 1.0031
+   },
+   "detail_metrics": {
+    "sat_frac": 0.0287,
+    "bright_frac": 0.173,
+    "glow_frac": 0.0,
+    "edge_density": 0.4604
+   },
+   "anchor_engine": {
+    "engine_slot": "wand",
+    "fx": 0.5,
+    "fy": 0.80169,
+    "note": "피벗 = 가죽 그립 중앙(위에서 80.2%). 머리(수정/보석) 위 · 가는 자루 중간 · 가죽 그립 아래 30%.",
+    "metric": "head_bottom_pct(머리 끝) · shaft_ratio(자루 폭/높이, gi0 0.055) · grip_cx_pct(그립 중심 x)"
+   },
+   "added_ko": "은장 날개 갈퀴 4개 크래들+이중 칼라 링 · 머리 푸른 보석 1개(은 세팅) · 은강철 상단 밴드+스파이크·은 링 · 은사 엮은 네이비 가죽 그립 · 은 스파이크 피니얼(날개 리지)",
+   "description_en": "hero silver-steel wand: ornate silver cradle with four wing-like prongs with sharp upward-curving tips and a secondary collar ring, one faceted light-blue diamond gem in a silver setting as the head stone, polished silver-steel band with small spike on the upper shaft, silver ring bands on the navy shaft, navy leather grip with silver rings and silver wire wrap, silver pointed bottom finial with spike tip and tiny wing ridge — single blue gem, no gold, no glow",
+   "raw_sha256": "9efd4b08cf40f9dce7d32bb1fcb7e7b3f10aa7dd65de302b4e88b8ed3ae747b1",
+   "png_sha256": "8fe1fdc3e651957de938e090aec15d4fb2f35030c9f6d3fd57fdb164a4e9e143",
+   "sha256": "8fe1fdc3e651957de938e090aec15d4fb2f35030c9f6d3fd57fdb164a4e9e143",
+   "qa": {
+    "pass": true,
+    "leftover_bg_px": 0,
+    "chroma_spill_px": 0,
+    "key_fringe_px": 0,
+    "edge_key_tint_px": 0,
+    "holes_total": 0,
+    "components_n": 1,
+    "border_opaque_frac": 0.0,
+    "pad5_max_alpha": 0,
+    "pad_px": 10,
+    "edge_bleed": true,
+    "ring_despill_px": 2709,
+    "edge_keyness_mean": -8.69,
+    "edge_keyness_p90": -2.0,
+    "outline_median_px": 7,
+    "outline_mean_px": 13.6
+   }
+  },
+  "wand_gi5": {
+   "raw": "wand/raw/wand_gi5.png",
+   "png": "wand/png/wand_gi5.png",
+   "species": "wand",
+   "gi": 5,
+   "gi_name_ko": "고대",
+   "gi_name_en": "ancient",
+   "key": "magenta #FF00FF",
+   "chroma_key_reason": "기본 키 #FF00FF (목재·가죽·강철·청동·빙청강철·은+푸른 보석·흑철+금·금백 — 진홍/보라/청록 번짐 없음)",
+   "raw_size": [
+    1024,
+    1024
+   ],
+   "png_size": [
+    237,
+    993
+   ],
+   "content_size": [
+    217,
+    973
+   ],
+   "content_pct_of_canvas": [
+    21.2,
+    95.0
+   ],
+   "trim_box_raw": [
+    393,
+    16,
+    630,
+    1009
+   ],
+   "bbox_raw": [
+    403,
+    26,
+    620,
+    999
+   ],
+   "content_bbox_in_trim": [
+    10,
+    10,
+    227,
+    983
+   ],
+   "pad_px": 10,
+   "solid_px": 70669,
+   "leftover_bg_px": 0,
+   "border_opaque_frac": 0.0,
+   "edge_px": 11048,
+   "edge_keyness_mean": -5.35,
+   "edge_keyness_p90": 3.0,
+   "edge_keyness_mean_legacy_unmix": -50.54,
+   "edge_bleed": true,
+   "ring_despill_px": 2328,
+   "edge_green_artifact_px": 13,
+   "edge_magenta_artifact_px": 581,
+   "chroma_spill_px": 0,
+   "key_fringe_px": 0,
+   "edge_key_tint_px": 581,
+   "pad5_max_alpha": 0,
+   "holes_total": 0,
+   "components_n": 1,
+   "components_top_px": [
+    70669
+   ],
+   "outline_median_px": 11,
+   "outline_mean_px": 16.4,
+   "geometry": {
+    "species": "wand",
+    "content_w": 217,
+    "content_h": 973,
+    "aspect": 0.223,
+    "solid_px": 70669,
+    "canvas_pct": [
+     91.6,
+     98.0
+    ],
+    "shaft_w": 49.0,
+    "shaft_ratio": 0.0504,
+    "head_bottom_pct": 26.6,
+    "head_max_w_pct": 22.0,
+    "head_max_y_pct": 10.3,
+    "shaft_cx_pct": 49.5,
+    "grip_cx_pct": 49.5
+   },
+   "geometry_gate_pass": true,
+   "geometry_gate_fails": [],
+   "growth_vs_prev": {
+    "vs": "wand_gi4",
+    "w_ratio": 1.085,
+    "h_ratio": 1.0041,
+    "area_ratio": 1.0895,
+    "solid_ratio": 1.0387,
+    "strict_w": true,
+    "strict_h": true,
+    "strict_solid": true
+   },
+   "framing_input": {
+    "prev_content_h": 969,
+    "input_content_h": 972,
+    "zoom": 1.0031
+   },
+   "detail_metrics": {
+    "sat_frac": 0.1351,
+    "bright_frac": 0.0787,
+    "glow_frac": 0.0206,
+    "edge_density": 0.4675
+   },
+   "anchor_engine": {
+    "engine_slot": "wand",
+    "fx": 0.5,
+    "fy": 0.80169,
+    "note": "피벗 = 가죽 그립 중앙(위에서 80.2%). 머리(수정/보석) 위 · 가는 자루 중간 · 가죽 그립 아래 30%.",
+    "metric": "head_bottom_pct(머리 끝) · shaft_ratio(자루 폭/높이, gi0 0.055) · grip_cx_pct(그립 중심 x)"
+   },
+   "added_ko": "흑철+금 테두리 날개 갈퀴 크래들 · 금 세팅 호박금 보석 1개 · 흑철 자루+금 나선 인레이+금 각인 룬 시작(상단 열) · 흑철+금 칼라 링 · 금 밴드 흑철 가죽 · 금 캡 피니얼",
+   "description_en": "ancient black-iron and gold wand: faceted dark amber-gold gem in a black-iron cradle with gold trim edges, wing-like prongs and upward-curving tips outlined in gold with gold filigree, dark charcoal black wood/iron shaft with bright silver rings, thin gold spiral inlay line and first engraved gold angular rune column on the upper shaft, black-iron collar rings with gold rims, dark charcoal leather grip with gold bands and cross-wrapping, black-iron bottom finial with gold cap and spike — black iron + gold only",
+   "raw_sha256": "37b64617dde7c6c487db6005e91ea615239ead633cb533cf464f72d1bfe70f4a",
+   "png_sha256": "a0e31a856b9cdbbe7b8bb1eef45acbe8afc8c67f3b55bd8c5cb264c6e0106e62",
+   "sha256": "a0e31a856b9cdbbe7b8bb1eef45acbe8afc8c67f3b55bd8c5cb264c6e0106e62",
+   "qa": {
+    "pass": true,
+    "leftover_bg_px": 0,
+    "chroma_spill_px": 0,
+    "key_fringe_px": 0,
+    "edge_key_tint_px": 581,
+    "holes_total": 0,
+    "components_n": 1,
+    "border_opaque_frac": 0.0,
+    "pad5_max_alpha": 0,
+    "pad_px": 10,
+    "edge_bleed": true,
+    "ring_despill_px": 2328,
+    "edge_keyness_mean": -5.35,
+    "edge_keyness_p90": 3.0,
+    "outline_median_px": 11,
+    "outline_mean_px": 16.4
+   }
+  },
+  "wand_gi6": {
+   "raw": "wand/raw/wand_gi6.png",
+   "png": "wand/png/wand_gi6.png",
+   "species": "wand",
+   "gi": 6,
+   "gi_name_ko": "전설",
+   "gi_name_en": "legendary",
+   "key": "green #00FF00",
+   "chroma_key_reason": "예외 키 #00FF00 — 진홍 발광 룬(gi6) / 진홍·금 2단 날개(gi7) / 심연 보라·청록 균열(gi9)은 magenta 키의 keyness(min(r,b)-g)가 하이라이트를 투명으로 먹으므로 green 키 사용",
+   "raw_size": [
+    1024,
+    1024
+   ],
+   "png_size": [
+    241,
+    1013
+   ],
+   "content_size": [
+    221,
+    993
+   ],
+   "content_pct_of_canvas": [
+    21.6,
+    97.0
+   ],
+   "trim_box_raw": [
+    391,
+    6,
+    632,
+    1019
+   ],
+   "bbox_raw": [
+    401,
+    16,
+    622,
+    1009
+   ],
+   "content_bbox_in_trim": [
+    10,
+    10,
+    231,
+    1003
+   ],
+   "pad_px": 10,
+   "solid_px": 73117,
+   "leftover_bg_px": 0,
+   "border_opaque_frac": 0.0,
+   "edge_px": 10225,
+   "edge_keyness_mean": -21.77,
+   "edge_keyness_p90": 0.0,
+   "edge_keyness_mean_legacy_unmix": -64.45,
+   "edge_bleed": true,
+   "ring_despill_px": 3036,
+   "edge_green_artifact_px": 0,
+   "edge_magenta_artifact_px": 310,
+   "chroma_spill_px": 0,
+   "key_fringe_px": 0,
+   "edge_key_tint_px": 0,
+   "pad5_max_alpha": 0,
+   "holes_total": 0,
+   "components_n": 1,
+   "components_top_px": [
+    73117
+   ],
+   "outline_median_px": 6,
+   "outline_mean_px": 9.4,
+   "geometry": {
+    "species": "wand",
+    "content_w": 221,
+    "content_h": 993,
+    "aspect": 0.2226,
+    "solid_px": 73117,
+    "canvas_pct": [
+     91.7,
+     98.0
+    ],
+    "shaft_w": 48.0,
+    "shaft_ratio": 0.0483,
+    "head_bottom_pct": 27.0,
+    "head_max_w_pct": 21.9,
+    "head_max_y_pct": 10.5,
+    "shaft_cx_pct": 50.2,
+    "grip_cx_pct": 50.0
+   },
+   "geometry_gate_pass": true,
+   "geometry_gate_fails": [],
+   "growth_vs_prev": {
+    "vs": "wand_gi5",
+    "w_ratio": 1.0184,
+    "h_ratio": 1.0206,
+    "area_ratio": 1.0394,
+    "solid_ratio": 1.0346,
+    "strict_w": true,
+    "strict_h": true,
+    "strict_solid": true
+   },
+   "framing_input": {
+    "prev_content_h": 973,
+    "input_content_h": 976,
+    "zoom": 1.0031
+   },
+   "detail_metrics": {
+    "sat_frac": 0.35,
+    "bright_frac": 0.1275,
+    "glow_frac": 0.0366,
+    "edge_density": 0.5544
+   },
+   "anchor_engine": {
+    "engine_slot": "wand",
+    "fx": 0.5,
+    "fy": 0.80169,
+    "note": "피벗 = 가죽 그립 중앙(위에서 80.2%). 머리(수정/보석) 위 · 가는 자루 중간 · 가죽 그립 아래 30%.",
+    "metric": "head_bottom_pct(머리 끝) · shaft_ratio(자루 폭/높이, gi0 0.055) · grip_cx_pct(그립 중심 x)"
+   },
+   "added_ko": "대형 진홍 발광 보석 머리 · 금 날개 갈퀴 크래들+금 필리그리+보석 스터드+위 스파이크 · 진홍 발광 룬 열(금 프레임) · 진홍 가죽+금사 그립 · 금 피니얼(진홍 보석+날개 갈퀴)",
+   "description_en": "legendary crimson-gold wand: large faceted glowing crimson-red gem head held in a lavish gold cradle with wing-like upswept gold prongs, gold filigree scrolls and red gem studs on the collar, small gold spike above the gem, dark charcoal shaft with a glowing crimson-red rune column framed by gold inlay lines and crimson glyphs near the collar, deep crimson leather grip laced with gold wire, gold rings and gold filigree bands, larger gold bottom finial with small crimson gem and small gold wing prongs",
+   "raw_sha256": "cdff4c039df4a84577830bb829ff135a77641fcf3882506b7a2a70fb4021e8c2",
+   "png_sha256": "7ab0e58f7c724c68e993b88fc95d628d32593fbfef16ec95f3114ced02c53324",
+   "sha256": "7ab0e58f7c724c68e993b88fc95d628d32593fbfef16ec95f3114ced02c53324",
+   "qa": {
+    "pass": true,
+    "leftover_bg_px": 0,
+    "chroma_spill_px": 0,
+    "key_fringe_px": 0,
+    "edge_key_tint_px": 0,
+    "holes_total": 0,
+    "components_n": 1,
+    "border_opaque_frac": 0.0,
+    "pad5_max_alpha": 0,
+    "pad_px": 10,
+    "edge_bleed": true,
+    "ring_despill_px": 3036,
+    "edge_keyness_mean": -21.77,
+    "edge_keyness_p90": 0.0,
+    "outline_median_px": 6,
+    "outline_mean_px": 9.4
+   }
+  },
+  "wand_gi7": {
+   "raw": "wand/raw/wand_gi7.png",
+   "png": "wand/png/wand_gi7.png",
+   "species": "wand",
+   "gi": 7,
+   "gi_name_ko": "신화",
+   "gi_name_en": "mythic",
+   "key": "green #00FF00",
+   "chroma_key_reason": "예외 키 #00FF00 — 진홍 발광 룬(gi6) / 진홍·금 2단 날개(gi7) / 심연 보라·청록 균열(gi9)은 magenta 키의 keyness(min(r,b)-g)가 하이라이트를 투명으로 먹으므로 green 키 사용",
+   "raw_size": [
+    1024,
+    1024
+   ],
+   "png_size": [
+    256,
+    1026
+   ],
+   "content_size": [
+    236,
+    1006
+   ],
+   "content_pct_of_canvas": [
+    23.0,
+    98.2
+   ],
+   "trim_box_raw": [
+    384,
+    -4,
+    640,
+    1022
+   ],
+   "bbox_raw": [
+    394,
+    6,
+    630,
+    1012
+   ],
+   "content_bbox_in_trim": [
+    10,
+    10,
+    246,
+    1016
+   ],
+   "pad_px": 10,
+   "solid_px": 78955,
+   "leftover_bg_px": 0,
+   "border_opaque_frac": 0.0,
+   "edge_px": 11349,
+   "edge_keyness_mean": -22.55,
+   "edge_keyness_p90": -11.0,
+   "edge_keyness_mean_legacy_unmix": -62.88,
+   "edge_bleed": true,
+   "ring_despill_px": 3427,
+   "edge_green_artifact_px": 0,
+   "edge_magenta_artifact_px": 226,
+   "chroma_spill_px": 0,
+   "key_fringe_px": 0,
+   "edge_key_tint_px": 0,
+   "pad5_max_alpha": 0,
+   "holes_total": 0,
+   "components_n": 1,
+   "components_top_px": [
+    78955
+   ],
+   "outline_median_px": 5,
+   "outline_mean_px": 8.2,
+   "geometry": {
+    "species": "wand",
+    "content_w": 236,
+    "content_h": 1006,
+    "aspect": 0.2346,
+    "solid_px": 78955,
+    "canvas_pct": [
+     92.2,
+     98.1
+    ],
+    "shaft_w": 54.0,
+    "shaft_ratio": 0.0537,
+    "head_bottom_pct": 23.4,
+    "head_max_w_pct": 23.1,
+    "head_max_y_pct": 10.2,
+    "shaft_cx_pct": 50.0,
+    "grip_cx_pct": 50.0
+   },
+   "geometry_gate_pass": true,
+   "geometry_gate_fails": [],
+   "growth_vs_prev": {
+    "vs": "wand_gi6",
+    "w_ratio": 1.0679,
+    "h_ratio": 1.0131,
+    "area_ratio": 1.0819,
+    "solid_ratio": 1.0798,
+    "strict_w": true,
+    "strict_h": true,
+    "strict_solid": true
+   },
+   "framing_input": {
+    "prev_content_h": 993,
+    "input_content_h": 996,
+    "zoom": 1.003
+   },
+   "detail_metrics": {
+    "sat_frac": 0.3298,
+    "bright_frac": 0.122,
+    "glow_frac": 0.0319,
+    "edge_density": 0.5978
+   },
+   "anchor_engine": {
+    "engine_slot": "wand",
+    "fx": 0.5,
+    "fy": 0.80169,
+    "note": "피벗 = 가죽 그립 중앙(위에서 80.2%). 머리(수정/보석) 위 · 가는 자루 중간 · 가죽 그립 아래 30%.",
+    "metric": "head_bottom_pct(머리 끝) · shaft_ratio(자루 폭/높이, gi0 0.055) · grip_cx_pct(그립 중심 x)"
+   },
+   "added_ko": "다층 룬 각인(중앙 진홍 열+금 프레임+양옆 보조 룬 열+칼라 룬) · 2단 날개 갈퀴 대형 금 크래들 · 더 큰 진홍 발광 보석+보석 스터드 · 더 높은 금 스파이크 팁+강한 진홍 엣지 광 · 금 필리그리 밴드 추가 · 대형 금 피니얼",
+   "description_en": "mythic crimson-gold wand: multi-layered rune engraving — glowing crimson column framed by gold lines + a second outer column of smaller glyphs on each side of the shaft + crimson runes on the collar, larger gold cradle with longer two-tiered wing-like prongs, denser gold filigree, larger faceted glowing crimson-red gem, more red gem studs, taller needle-sharp gold spike above the gem, brighter crimson edge glow along the shaft, ornate crimson grip with extra gold filigree bands/rings/crossed wire, larger gold bottom finial with big crimson gem and longer wing prongs",
+   "raw_sha256": "363183788d68a5a752ed4276c5f2f28bb6f57f49f59fbd58c098a0da1d58bd62",
+   "png_sha256": "12ea59ef56332974982c4f6712146cd57f1bdd2afc7fefd96bc7c3b510ca7320",
+   "sha256": "12ea59ef56332974982c4f6712146cd57f1bdd2afc7fefd96bc7c3b510ca7320",
+   "qa": {
+    "pass": true,
+    "leftover_bg_px": 0,
+    "chroma_spill_px": 0,
+    "key_fringe_px": 0,
+    "edge_key_tint_px": 0,
+    "holes_total": 0,
+    "components_n": 1,
+    "border_opaque_frac": 0.0,
+    "pad5_max_alpha": 0,
+    "pad_px": 10,
+    "edge_bleed": true,
+    "ring_despill_px": 3427,
+    "edge_keyness_mean": -22.55,
+    "edge_keyness_p90": -11.0,
+    "outline_median_px": 5,
+    "outline_mean_px": 8.2
+   }
+  },
+  "wand_gi8": {
+   "raw": "wand/raw/wand_gi8.png",
+   "png": "wand/png/wand_gi8.png",
+   "species": "wand",
+   "gi": 8,
+   "gi_name_ko": "태초",
+   "gi_name_en": "primordial",
+   "key": "magenta #FF00FF",
+   "chroma_key_reason": "기본 키 #FF00FF (목재·가죽·강철·청동·빙청강철·은+푸른 보석·흑철+금·금백 — 진홍/보라/청록 번짐 없음)",
+   "raw_size": [
+    1024,
+    1024
+   ],
+   "png_size": [
+    364,
+    1029
+   ],
+   "content_size": [
+    344,
+    1009
+   ],
+   "content_pct_of_canvas": [
+    33.6,
+    98.5
+   ],
+   "trim_box_raw": [
+    330,
+    -2,
+    694,
+    1027
+   ],
+   "bbox_raw": [
+    340,
+    8,
+    684,
+    1017
+   ],
+   "content_bbox_in_trim": [
+    10,
+    10,
+    354,
+    1019
+   ],
+   "pad_px": 10,
+   "solid_px": 101454,
+   "leftover_bg_px": 0,
+   "border_opaque_frac": 0.0,
+   "edge_px": 14194,
+   "edge_keyness_mean": -23.84,
+   "edge_keyness_p90": -15.0,
+   "edge_keyness_mean_legacy_unmix": -57.92,
+   "edge_bleed": true,
+   "ring_despill_px": 4672,
+   "edge_green_artifact_px": 0,
+   "edge_magenta_artifact_px": 0,
+   "chroma_spill_px": 0,
+   "key_fringe_px": 0,
+   "edge_key_tint_px": 0,
+   "pad5_max_alpha": 0,
+   "holes_total": 0,
+   "components_n": 1,
+   "components_top_px": [
+    101454
+   ],
+   "outline_median_px": 3,
+   "outline_mean_px": 4.1,
+   "geometry": {
+    "species": "wand",
+    "content_w": 344,
+    "content_h": 1009,
+    "aspect": 0.3409,
+    "solid_px": 101454,
+    "canvas_pct": [
+     94.5,
+     98.1
+    ],
+    "shaft_w": 54.0,
+    "shaft_ratio": 0.0535,
+    "head_bottom_pct": 28.3,
+    "head_max_w_pct": 33.7,
+    "head_max_y_pct": 7.7,
+    "shaft_cx_pct": 49.7,
+    "grip_cx_pct": 49.9
+   },
+   "geometry_gate_pass": true,
+   "geometry_gate_fails": [],
+   "growth_vs_prev": {
+    "vs": "wand_gi7",
+    "w_ratio": 1.4576,
+    "h_ratio": 1.003,
+    "area_ratio": 1.462,
+    "solid_ratio": 1.285,
+    "strict_w": true,
+    "strict_h": true,
+    "strict_solid": true
+   },
+   "framing_input": {
+    "prev_content_h": 1006,
+    "input_content_h": 1009,
+    "zoom": 1.003
+   },
+   "detail_metrics": {
+    "sat_frac": 0.3157,
+    "bright_frac": 0.3611,
+    "glow_frac": 0.0027,
+    "edge_density": 0.6151
+   },
+   "anchor_engine": {
+    "engine_slot": "wand",
+    "fx": 0.5,
+    "fy": 0.80169,
+    "note": "피벗 = 가죽 그립 중앙(위에서 80.2%). 머리(수정/보석) 위 · 가는 자루 중간 · 가죽 그립 아래 30%.",
+    "metric": "head_bottom_pct(머리 끝) · shaft_ratio(자루 폭/높이, gi0 0.055) · grip_cx_pct(그립 중심 x)"
+   },
+   "added_ko": "금백 신광 자루+금백 발광 룬+태양 광선 인레이 · 이중 날개 금백 크래들 · 왕관형 금 크레스트+대형 금백 보석+소형 금 보석 2개 · 금백 그립 · 왕관형 금 피니얼",
+   "description_en": "primordial gold-white wand: pale ivory-gold radiant shaft with brilliant golden sheen, radiant gold-white glowing runes and golden sun-ray inlay, large glowing golden-white diamond gem in a double-winged gold-white cradle (large upper pair + smaller lower pair) with gold filigree, crown-shaped golden crest behind the head center, gem in a gold crown setting flanked by two tiny gold gems, white-gold wrapped grip with gold rings and filigree, golden crown-like bottom finial with glowing gold-white gem and small wing prongs",
+   "raw_sha256": "e5a19a74fe734fb57612d3ea52a4039cc9158fa98610cef3d0cd97124239a5e6",
+   "png_sha256": "d5535a4662ad8caf832840bc878d1f930b873d4e967df2e76de7cfd6662a4f5d",
+   "sha256": "d5535a4662ad8caf832840bc878d1f930b873d4e967df2e76de7cfd6662a4f5d",
+   "qa": {
+    "pass": true,
+    "leftover_bg_px": 0,
+    "chroma_spill_px": 0,
+    "key_fringe_px": 0,
+    "edge_key_tint_px": 0,
+    "holes_total": 0,
+    "components_n": 1,
+    "border_opaque_frac": 0.0,
+    "pad5_max_alpha": 0,
+    "pad_px": 10,
+    "edge_bleed": true,
+    "ring_despill_px": 4672,
+    "edge_keyness_mean": -23.84,
+    "edge_keyness_p90": -15.0,
+    "outline_median_px": 3,
+    "outline_mean_px": 4.1
+   }
+  },
+  "wand_gi9": {
+   "raw": "wand/raw/wand_gi9.png",
+   "png": "wand/png/wand_gi9.png",
+   "species": "wand",
+   "gi": 9,
+   "gi_name_ko": "심연",
+   "gi_name_en": "abyss",
+   "key": "green #00FF00",
+   "chroma_key_reason": "예외 키 #00FF00 — 진홍 발광 룬(gi6) / 진홍·금 2단 날개(gi7) / 심연 보라·청록 균열(gi9)은 magenta 키의 keyness(min(r,b)-g)가 하이라이트를 투명으로 먹으므로 green 키 사용",
+   "raw_size": [
+    1024,
+    1024
+   ],
+   "png_size": [
+    365,
+    1033
+   ],
+   "content_size": [
+    345,
+    1013
+   ],
+   "content_pct_of_canvas": [
+    33.7,
+    98.9
+   ],
+   "trim_box_raw": [
+    329,
+    -5,
+    694,
+    1028
+   ],
+   "bbox_raw": [
+    339,
+    5,
+    684,
+    1018
+   ],
+   "content_bbox_in_trim": [
+    10,
+    10,
+    355,
+    1023
+   ],
+   "pad_px": 10,
+   "solid_px": 102807,
+   "leftover_bg_px": 0,
+   "border_opaque_frac": 0.0,
+   "edge_px": 15407,
+   "edge_keyness_mean": -24.2,
+   "edge_keyness_p90": -10.0,
+   "edge_keyness_mean_legacy_unmix": -62.62,
+   "edge_bleed": true,
+   "ring_despill_px": 4873,
+   "edge_green_artifact_px": 326,
+   "edge_magenta_artifact_px": 2381,
+   "chroma_spill_px": 0,
+   "key_fringe_px": 0,
+   "edge_key_tint_px": 326,
+   "pad5_max_alpha": 0,
+   "holes_total": 0,
+   "components_n": 1,
+   "components_top_px": [
+    102807
+   ],
+   "outline_median_px": 4,
+   "outline_mean_px": 5.2,
+   "geometry": {
+    "species": "wand",
+    "content_w": 345,
+    "content_h": 1013,
+    "aspect": 0.3406,
+    "solid_px": 102807,
+    "canvas_pct": [
+     94.5,
+     98.1
+    ],
+    "shaft_w": 54.0,
+    "shaft_ratio": 0.0533,
+    "head_bottom_pct": 28.4,
+    "head_max_w_pct": 33.7,
+    "head_max_y_pct": 7.5,
+    "shaft_cx_pct": 49.9,
+    "grip_cx_pct": 49.9
+   },
+   "geometry_gate_pass": true,
+   "geometry_gate_fails": [],
+   "growth_vs_prev": {
+    "vs": "wand_gi8",
+    "w_ratio": 1.0029,
+    "h_ratio": 1.004,
+    "area_ratio": 1.0069,
+    "solid_ratio": 1.0133,
+    "strict_w": true,
+    "strict_h": true,
+    "strict_solid": true
+   },
+   "framing_input": {
+    "prev_content_h": 1009,
+    "input_content_h": 1011,
+    "zoom": 1.002
+   },
+   "detail_metrics": {
+    "sat_frac": 0.2346,
+    "bright_frac": 0.2597,
+    "glow_frac": 0.0023,
+    "edge_density": 0.6238
+   },
+   "anchor_engine": {
+    "engine_slot": "wand",
+    "fx": 0.5,
+    "fy": 0.80169,
+    "note": "피벗 = 가죽 그립 중앙(위에서 80.2%). 머리(수정/보석) 위 · 가는 자루 중간 · 가죽 그립 아래 30%.",
+    "metric": "head_bottom_pct(머리 끝) · shaft_ratio(자루 폭/높이, gi0 0.055) · grip_cx_pct(그립 중심 x)"
+   },
+   "added_ko": "갈라진 심연 빛의 자루(보라 균열+청록 핵+측면 빛 균열) · 이중 날개 금백 크래들(보라 내부 트림) · 대형 심연 보석(보라+청록 균열 핵)+청록 보석 2개+높은 금백 스파이크 · 금·보라 실 그립 · 보라 보석 피니얼 — 최종 최대·최화려",
+   "description_en": "abyss supreme wand: pale gold-white shaft of split light with a glowing abyssal violet rift and bright teal-cyan core + branching violet light-cracks, radiant gold-white runes with violet glow, grand double-winged golden-white cradle (large upper pair + smaller lower pair, abyssal-violet inner trim, gold filigree), large glowing abyssal gem (deep violet with bright teal-cyan cracked core) in a crown-shaped gold setting flanked by two small teal gems with a tall golden-white spike above, white-gold grip laced with gold and violet thread, golden crown-like bottom finial with smaller violet gem and tiny wing prongs",
+   "raw_sha256": "39400c72e66cab99159d2946a0db5ef461a22959bb12ad9769a424e82ce28110",
+   "png_sha256": "456e32c7fa042ca547c4551ffa81964092f1668678f577151ef7aaf70623daca",
+   "sha256": "456e32c7fa042ca547c4551ffa81964092f1668678f577151ef7aaf70623daca",
+   "qa": {
+    "pass": true,
+    "leftover_bg_px": 0,
+    "chroma_spill_px": 0,
+    "key_fringe_px": 0,
+    "edge_key_tint_px": 326,
+    "holes_total": 0,
+    "components_n": 1,
+    "border_opaque_frac": 0.0,
+    "pad5_max_alpha": 0,
+    "pad_px": 10,
+    "edge_bleed": true,
+    "ring_despill_px": 4873,
+    "edge_keyness_mean": -24.2,
+    "edge_keyness_p90": -10.0,
+    "outline_median_px": 4,
+    "outline_mean_px": 5.2
+   }
+  }
+ }
+}

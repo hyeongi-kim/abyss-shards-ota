@@ -1,0 +1,1971 @@
+{
+ "pack": "prod-parts/equip-linear-10/claw",
+ "title": "《심연의 파편 : 균열 키우기》 10등급(gi0→gi9) 1줄 순차 진화 — claw (양손 클로 건틀릿) 10장",
+ "generated": "2026-12-31",
+ "chain_rule": "gi0 = 승인된 gi0 샘플 PNG(.work-class4-samples/claw_gi0_sample.png)를 그대로 복사(원본 raw 는 샘플을 평면 magenta 1024×1024 캔버스에 중앙 재합성). gi1..gi9 는 매 단계 직전 gi(n-1) 의 raw 를 크로마키로 뽑아 다음 타깃 키 배경 위에 재합성한 1장만 --edit 입력으로 사용 (다른 레퍼런스 없음). 직전 단계 RGBA 를 목표 높이 비율로 중앙 확대 재합성(최소 1.004×, 최대 1016px) → 크기 단조 증가.",
+ "generator": "images CLI (1024×1024 RGB) → 자동 크로마키(키 자동 감지: magenta #FF00FF 기본 / green #00FF00 예외 gi6·gi7·gi9) → 언프리멀티플라이·디스필 → 엣지 링 키틴트 디스필(despill_boundary_ring) → bleed_edge_colors (.work-equip-linear-10/chromakey.py 로직 그대로) → 알파 bbox + 10px 패딩 트림 RGBA PNG",
+ "output_layout": "prod-parts/equip-linear-10/claw/{raw,png}/claw_gi{0..9}.png + manifest.json",
+ "shape_spec": "양손 클로(도적) — 손목 고정 건틀릿. 손에 쥐는 자루·손잡이 없음. 발톱 3개(가운데가 가장 길고 좌우는 살짝 벌어짐)가 위(−y)로, 강철 너클 플레이트 → 가죽 손바닥/장갑(피벗, 위에서 ~64%) → 스트랩 달린 가죽 브레이서(아래 35%) 순. gi0 340×893(10px 패딩), position: 피벗 아래 브레이서 / 위 너클+발톱 3개. 10등급 모두 같은 실루엣 방향(좌우 반전 없음 — 왼손은 엔진 flipX).",
+ "anchor_spec": {
+  "engine_slot": "claw / claw_off (claw_off = 같은 그림 flipX)",
+  "fx": 0.46471,
+  "fy": 0.6439,
+  "note": "피벗 = 손목 관절(장갑 손바닥 중심), 위에서 64.4%. 손목 고정 건틀릿 구조 — 피벗 위 강철 너클 플레이트+발톱 3개, 피벗 아래 가죽 브레이서. ",
+  "metric": "knuckle_merge_pct(발톱 3개가 너클 플레이트에서 하나로 합쳐지는 행) + 19.5 = pivot_est_pct; gi0 표본 44.7 → 64.2 (실제 64.7)"
+ },
+ "chroma_key_table": {
+  "0": "magenta #FF00FF",
+  "1": "magenta #FF00FF",
+  "2": "magenta #FF00FF",
+  "3": "magenta #FF00FF",
+  "4": "magenta #FF00FF",
+  "5": "magenta #FF00FF",
+  "6": "green #00FF00",
+  "7": "green #00FF00",
+  "8": "magenta #FF00FF",
+  "9": "green #00FF00"
+ },
+ "chroma_key_note": "gi0~gi5 · gi8 = magenta #FF00FF (기본). gi6(진홍 발광 룬) · gi7(진홍·금 2단 날개) · gi9(심연 보라·청록 균열) = green #00FF00 예외. 전 10장 언프리멀티플라이+디스필+링 디스필+bleed_edge_colors → 잔여 BG 0 · 스필 0 · 프린지 0 · 구멍 0 · 단일 컴포넌트 · 10px 패딩.",
+ "ladder": {
+  "0": {
+   "ko": "낡음/일반",
+   "en": "worn common",
+   "added_ko": "기초 — 헝클어진 갈색 가죽 건틀릿+브레이서 · 무광 회색 강철 발톱 3개(녹·흠집) · 리벳 박힌 철 너클 플레이트 · 가죽 스트랩 버클 2개 · 팔뚝 철판 (보석·금·발광 0)",
+   "key": "magenta #FF00FF"
+  },
+  "1": {
+   "ko": "튼튼",
+   "en": "sturdy",
+   "added_ko": "깔끔한 강철 발톱(베벨 엣지·녹/흠집 제거) · 너클 플레이트 청동 테두리 스트립+광택 리벳 · 발톱 뿌리 청동 칼라 밴드 · 가죽 십자 박음질+청동 버클 · 브레이서 철판 청동 림",
+   "key": "magenta #FF00FF"
+  },
+  "2": {
+   "ko": "고급",
+   "en": "advanced",
+   "added_ko": "청동 너클 플레이트(스크롤 음각 테두리+청동 리벳 열) · 발톱 뿌리 계단식 청동 페룰+스터드 · 손등 옆 청동 사이드 가드 플레이트 · 2중 가죽 브레이서+청동 밴드+다이아 문장판 · 성형 청동 버클",
+   "key": "magenta #FF00FF"
+  },
+  "3": {
+   "ko": "희귀",
+   "en": "rare",
+   "added_ko": "빙청색 강철 발톱+입체 베벨 패싯 리지 · 청강철 상부 너클 가드 바(양옆 스파이크) · 청강철 브레이서 전면 플레이트+손목 밴드 · 네이비 가죽 · 청강철 발톱 칼라 (보석 0)",
+   "key": "magenta #FF00FF"
+  },
+  "4": {
+   "ko": "영웅",
+   "en": "hero",
+   "added_ko": "은장 이중 너클 플레이트 + 위로 말린 사이드 훅 · 너클 중앙 푸른 보석 1개(은 세팅) · 은강철 패싯 발톱 · 은사 엮은 네이비 가죽+은 링 · 은 스파이크 브레이서 플레이트 · 은 발톱 칼라(날개 리지)",
+   "key": "magenta #FF00FF"
+  },
+  "5": {
+   "ko": "고대",
+   "en": "ancient",
+   "added_ko": "흑철 발톱+은 베벨 · 금 인레이 선+발톱 뿌리 금 각인 룬 시작 · 흑철+금 테두리 너클 가드(사이드 훅 유지)+금 필리그리 · 금 세팅 호박금 보석 1개 · 금 밴드 흑철 가죽 · 금 캡 브레이서 플레이트",
+   "key": "magenta #FF00FF"
+  },
+  "6": {
+   "ko": "전설",
+   "en": "legendary",
+   "added_ko": "진홍 발광 룬 열(금 프레임)+발톱 뿌리 룬 · 금 날개 스파이크 이중 너클 가드+금 필리그리+대형 진홍 보석+보석 스터드 · 발톱 연장·진홍 엣지 광 · 진홍 가죽+금사 그립 · 금 브레이서 플레이트(진홍 보석+날개 갈퀴)",
+   "key": "green #00FF00"
+  },
+  "7": {
+   "ko": "신화",
+   "en": "mythic",
+   "added_ko": "다층 룬 각인(중앙 진홍 열 + 금 프레임 + 양옆 보조 룬 열 + 발톱 뿌리 룬) · 2단 날개 스파이크 대형 금 너클 가드 · 더 큰 진홍 보석+스터드 · 더 길고 뾰족한 발톱+강한 진홍 엣지 광 · 금 필리그리 밴드 추가 · 대형 금 브레이서 플레이트",
+   "key": "green #00FF00"
+  },
+  "8": {
+   "ko": "태초",
+   "en": "primordial",
+   "added_ko": "금백 신광 발톱+금백 발광 룬+태양 광선 인레이 · 이중 날개(상단 큰 날개+하단 작은 날개) 금백 너클 가드 · 왕관형 금 크레스트+대형 금백 보석+소형 금 보석 2개 · 금백 가죽 · 왕관형 금 브레이서 플레이트",
+   "key": "magenta #FF00FF"
+  },
+  "9": {
+   "ko": "심연",
+   "en": "abyss",
+   "added_ko": "갈라진 심연 빛의 발톱(보라 균열+청록 핵+측면 빛 균열) · 이중 날개 금백 너클 가드(보라 내부 트림) · 대형 심연 보석(보라+청록 균열 핵)+청록 보석 2개 · 금·보라 실 가죽 · 보라 보석 브레이서 플레이트 — 최종 최대·최화려",
+   "key": "green #00FF00"
+  }
+ },
+ "monotonic": {
+  "strict_w": true,
+  "strict_h": true,
+  "strict_solid": true,
+  "qa_all_pass": true,
+  "geometry_all_pass": true,
+  "strict_all": true
+ },
+ "monotonic_tiers": [
+  {
+   "name": "claw_gi0",
+   "gi": 0,
+   "gi_name_ko": "낡음/일반",
+   "content_size": [
+    320,
+    873
+   ],
+   "solid_px": 166349,
+   "area": 279360,
+   "growth": null,
+   "detail": {
+    "sat_frac": 0.0477,
+    "bright_frac": 0.0134,
+    "glow_frac": 0.0,
+    "edge_density": 0.2853
+   },
+   "geometry": {
+    "species": "claw",
+    "content_w": 320,
+    "content_h": 873,
+    "aspect": 0.3666,
+    "solid_px": 166349,
+    "canvas_pct": [
+     94.1,
+     97.8
+    ],
+    "prong_first_pct": 4.8,
+    "prong_last_pct": 44.6,
+    "prong_span_pct": 39.8,
+    "prong_rows_n": 348,
+    "max_runs": 4,
+    "pivot_est_pct": 64.2,
+    "pivot_row_center_pct": 52.0,
+    "body_cx_pct": 49.6,
+    "knuckle_merge_pct": 44.7,
+    "body_w": 230
+   }
+  },
+  {
+   "name": "claw_gi1",
+   "gi": 1,
+   "gi_name_ko": "튼튼",
+   "content_size": [
+    325,
+    886
+   ],
+   "solid_px": 171780,
+   "area": 287950,
+   "growth": {
+    "vs": "claw_gi0",
+    "w_ratio": 1.0156,
+    "h_ratio": 1.0149,
+    "area_ratio": 1.0307,
+    "solid_ratio": 1.0326,
+    "strict_w": true,
+    "strict_h": true,
+    "strict_solid": true
+   },
+   "detail": {
+    "sat_frac": 0.0949,
+    "bright_frac": 0.0402,
+    "glow_frac": 0.0,
+    "edge_density": 0.2973
+   },
+   "geometry": {
+    "species": "claw",
+    "content_w": 325,
+    "content_h": 886,
+    "aspect": 0.3668,
+    "solid_px": 171780,
+    "canvas_pct": [
+     94.2,
+     97.8
+    ],
+    "prong_first_pct": 4.9,
+    "prong_last_pct": 44.2,
+    "prong_span_pct": 39.3,
+    "prong_rows_n": 350,
+    "max_runs": 4,
+    "pivot_est_pct": 63.9,
+    "pivot_row_center_pct": 52.2,
+    "body_cx_pct": 49.5,
+    "knuckle_merge_pct": 44.4,
+    "body_w": 235
+   }
+  },
+  {
+   "name": "claw_gi2",
+   "gi": 2,
+   "gi_name_ko": "고급",
+   "content_size": [
+    330,
+    901
+   ],
+   "solid_px": 179063,
+   "area": 297330,
+   "growth": {
+    "vs": "claw_gi1",
+    "w_ratio": 1.0154,
+    "h_ratio": 1.0169,
+    "area_ratio": 1.0326,
+    "solid_ratio": 1.0424,
+    "strict_w": true,
+    "strict_h": true,
+    "strict_solid": true
+   },
+   "detail": {
+    "sat_frac": 0.2002,
+    "bright_frac": 0.0489,
+    "glow_frac": 0.0,
+    "edge_density": 0.3616
+   },
+   "geometry": {
+    "species": "claw",
+    "content_w": 330,
+    "content_h": 901,
+    "aspect": 0.3663,
+    "solid_px": 179063,
+    "canvas_pct": [
+     94.3,
+     97.8
+    ],
+    "prong_first_pct": 4.9,
+    "prong_last_pct": 44.2,
+    "prong_span_pct": 39.3,
+    "prong_rows_n": 355,
+    "max_runs": 3,
+    "pivot_est_pct": 63.8,
+    "pivot_row_center_pct": 53.0,
+    "body_cx_pct": 50.2,
+    "knuckle_merge_pct": 44.3,
+    "body_w": 245
+   }
+  },
+  {
+   "name": "claw_gi3",
+   "gi": 3,
+   "gi_name_ko": "희귀",
+   "content_size": [
+    343,
+    914
+   ],
+   "solid_px": 187310,
+   "area": 313502,
+   "growth": {
+    "vs": "claw_gi2",
+    "w_ratio": 1.0394,
+    "h_ratio": 1.0144,
+    "area_ratio": 1.0544,
+    "solid_ratio": 1.0461,
+    "strict_w": true,
+    "strict_h": true,
+    "strict_solid": true
+   },
+   "detail": {
+    "sat_frac": 0.1359,
+    "bright_frac": 0.0925,
+    "glow_frac": 0.0,
+    "edge_density": 0.379
+   },
+   "geometry": {
+    "species": "claw",
+    "content_w": 343,
+    "content_h": 914,
+    "aspect": 0.3753,
+    "solid_px": 187310,
+    "canvas_pct": [
+     94.5,
+     97.9
+    ],
+    "prong_first_pct": 4.8,
+    "prong_last_pct": 44.1,
+    "prong_span_pct": 39.3,
+    "prong_rows_n": 360,
+    "max_runs": 3,
+    "pivot_est_pct": 63.7,
+    "pivot_row_center_pct": 53.2,
+    "body_cx_pct": 50.5,
+    "knuckle_merge_pct": 44.2,
+    "body_w": 249
+   }
+  },
+  {
+   "name": "claw_gi4",
+   "gi": 4,
+   "gi_name_ko": "영웅",
+   "content_size": [
+    349,
+    928
+   ],
+   "solid_px": 195106,
+   "area": 323872,
+   "growth": {
+    "vs": "claw_gi3",
+    "w_ratio": 1.0175,
+    "h_ratio": 1.0153,
+    "area_ratio": 1.0331,
+    "solid_ratio": 1.0416,
+    "strict_w": true,
+    "strict_h": true,
+    "strict_solid": true
+   },
+   "detail": {
+    "sat_frac": 0.0352,
+    "bright_frac": 0.1052,
+    "glow_frac": 0.0006,
+    "edge_density": 0.4004
+   },
+   "geometry": {
+    "species": "claw",
+    "content_w": 349,
+    "content_h": 928,
+    "aspect": 0.3761,
+    "solid_px": 195106,
+    "canvas_pct": [
+     94.6,
+     97.9
+    ],
+    "prong_first_pct": 5.0,
+    "prong_last_pct": 44.2,
+    "prong_span_pct": 39.2,
+    "prong_rows_n": 365,
+    "max_runs": 6,
+    "pivot_est_pct": 63.8,
+    "pivot_row_center_pct": 53.2,
+    "body_cx_pct": 50.0,
+    "knuckle_merge_pct": 44.3,
+    "body_w": 251
+   }
+  },
+  {
+   "name": "claw_gi5",
+   "gi": 5,
+   "gi_name_ko": "고대",
+   "content_size": [
+    353,
+    942
+   ],
+   "solid_px": 201006,
+   "area": 332526,
+   "growth": {
+    "vs": "claw_gi4",
+    "w_ratio": 1.0115,
+    "h_ratio": 1.0151,
+    "area_ratio": 1.0267,
+    "solid_ratio": 1.0302,
+    "strict_w": true,
+    "strict_h": true,
+    "strict_solid": true
+   },
+   "detail": {
+    "sat_frac": 0.0649,
+    "bright_frac": 0.0479,
+    "glow_frac": 0.0012,
+    "edge_density": 0.4165
+   },
+   "geometry": {
+    "species": "claw",
+    "content_w": 353,
+    "content_h": 942,
+    "aspect": 0.3747,
+    "solid_px": 201006,
+    "canvas_pct": [
+     94.6,
+     97.9
+    ],
+    "prong_first_pct": 5.0,
+    "prong_last_pct": 44.2,
+    "prong_span_pct": 39.2,
+    "prong_rows_n": 370,
+    "max_runs": 6,
+    "pivot_est_pct": 63.8,
+    "pivot_row_center_pct": 53.3,
+    "body_cx_pct": 50.0,
+    "knuckle_merge_pct": 44.3,
+    "body_w": 255
+   }
+  },
+  {
+   "name": "claw_gi6",
+   "gi": 6,
+   "gi_name_ko": "전설",
+   "content_size": [
+    377,
+    962
+   ],
+   "solid_px": 213180,
+   "area": 362674,
+   "growth": {
+    "vs": "claw_gi5",
+    "w_ratio": 1.068,
+    "h_ratio": 1.0212,
+    "area_ratio": 1.0907,
+    "solid_ratio": 1.0606,
+    "strict_w": true,
+    "strict_h": true,
+    "strict_solid": true
+   },
+   "detail": {
+    "sat_frac": 0.1834,
+    "bright_frac": 0.0685,
+    "glow_frac": 0.0025,
+    "edge_density": 0.4335
+   },
+   "geometry": {
+    "species": "claw",
+    "content_w": 377,
+    "content_h": 962,
+    "aspect": 0.3919,
+    "solid_px": 213180,
+    "canvas_pct": [
+     95.0,
+     98.0
+    ],
+    "prong_first_pct": 4.8,
+    "prong_last_pct": 47.9,
+    "prong_span_pct": 43.1,
+    "prong_rows_n": 409,
+    "max_runs": 6,
+    "pivot_est_pct": 64.0,
+    "pivot_row_center_pct": 56.8,
+    "body_cx_pct": 51.5,
+    "knuckle_merge_pct": 44.5,
+    "body_w": 263
+   }
+  },
+  {
+   "name": "claw_gi7",
+   "gi": 7,
+   "gi_name_ko": "신화",
+   "content_size": [
+    381,
+    970
+   ],
+   "solid_px": 217902,
+   "area": 369570,
+   "growth": {
+    "vs": "claw_gi6",
+    "w_ratio": 1.0106,
+    "h_ratio": 1.0083,
+    "area_ratio": 1.019,
+    "solid_ratio": 1.0222,
+    "strict_w": true,
+    "strict_h": true,
+    "strict_solid": true
+   },
+   "detail": {
+    "sat_frac": 0.2084,
+    "bright_frac": 0.085,
+    "glow_frac": 0.0058,
+    "edge_density": 0.4689
+   },
+   "geometry": {
+    "species": "claw",
+    "content_w": 381,
+    "content_h": 970,
+    "aspect": 0.3928,
+    "solid_px": 217902,
+    "canvas_pct": [
+     95.0,
+     98.0
+    ],
+    "prong_first_pct": 4.6,
+    "prong_last_pct": 47.9,
+    "prong_span_pct": 43.3,
+    "prong_rows_n": 412,
+    "max_runs": 6,
+    "pivot_est_pct": 63.9,
+    "pivot_row_center_pct": 56.7,
+    "body_cx_pct": 51.5,
+    "knuckle_merge_pct": 44.4,
+    "body_w": 266
+   }
+  },
+  {
+   "name": "claw_gi8",
+   "gi": 8,
+   "gi_name_ko": "태초",
+   "content_size": [
+    651,
+    984
+   ],
+   "solid_px": 289068,
+   "area": 640584,
+   "growth": {
+    "vs": "claw_gi7",
+    "w_ratio": 1.7087,
+    "h_ratio": 1.0144,
+    "area_ratio": 1.7333,
+    "solid_ratio": 1.3266,
+    "strict_w": true,
+    "strict_h": true,
+    "strict_solid": true
+   },
+   "detail": {
+    "sat_frac": 0.2981,
+    "bright_frac": 0.3058,
+    "glow_frac": 0.0016,
+    "edge_density": 0.517
+   },
+   "geometry": {
+    "species": "claw",
+    "content_w": 651,
+    "content_h": 984,
+    "aspect": 0.6616,
+    "solid_px": 289068,
+    "canvas_pct": [
+     97.0,
+     98.0
+    ],
+    "prong_first_pct": 4.7,
+    "prong_last_pct": 61.3,
+    "prong_span_pct": 56.6,
+    "prong_rows_n": 445,
+    "max_runs": 8,
+    "pivot_est_pct": 63.9,
+    "pivot_row_center_pct": 48.9,
+    "body_cx_pct": 50.1,
+    "knuckle_merge_pct": 44.4,
+    "body_w": 269
+   }
+  },
+  {
+   "name": "claw_gi9",
+   "gi": 9,
+   "gi_name_ko": "심연",
+   "content_size": [
+    660,
+    998
+   ],
+   "solid_px": 297946,
+   "area": 658680,
+   "growth": {
+    "vs": "claw_gi8",
+    "w_ratio": 1.0138,
+    "h_ratio": 1.0142,
+    "area_ratio": 1.0282,
+    "solid_ratio": 1.0307,
+    "strict_w": true,
+    "strict_h": true,
+    "strict_solid": true
+   },
+   "detail": {
+    "sat_frac": 0.204,
+    "bright_frac": 0.2558,
+    "glow_frac": 0.0007,
+    "edge_density": 0.5444
+   },
+   "geometry": {
+    "species": "claw",
+    "content_w": 660,
+    "content_h": 998,
+    "aspect": 0.6613,
+    "solid_px": 297946,
+    "canvas_pct": [
+     97.1,
+     98.0
+    ],
+    "prong_first_pct": 4.7,
+    "prong_last_pct": 61.3,
+    "prong_span_pct": 56.6,
+    "prong_rows_n": 449,
+    "max_runs": 8,
+    "pivot_est_pct": 63.9,
+    "pivot_row_center_pct": 48.9,
+    "body_cx_pct": 50.1,
+    "knuckle_merge_pct": 44.4,
+    "body_w": 272
+   }
+  }
+ ],
+ "parts": {
+  "claw_gi0": {
+   "raw": "claw/raw/claw_gi0.png",
+   "png": "claw/png/claw_gi0.png",
+   "species": "claw",
+   "gi": 0,
+   "gi_name_ko": "낡음/일반",
+   "gi_name_en": "worn common",
+   "key": "magenta #FF00FF",
+   "chroma_key_reason": "기본 키 #FF00FF (목재·가죽·강철·청동·빙청강철·은+푸른 보석·흑철+금·금백 — 진홍/보라/청록 번짐 없음)",
+   "raw_size": [
+    340,
+    893
+   ],
+   "png_size": [
+    340,
+    893
+   ],
+   "content_size": [
+    320,
+    873
+   ],
+   "content_pct_of_canvas": [
+    31.2,
+    85.3
+   ],
+   "trim_box_raw": [
+    342,
+    65,
+    682,
+    958
+   ],
+   "bbox_raw": [
+    352,
+    75,
+    672,
+    948
+   ],
+   "content_bbox_in_trim": [
+    10,
+    10,
+    330,
+    883
+   ],
+   "pad_px": 10,
+   "solid_px": 166349,
+   "leftover_bg_px": 0,
+   "border_opaque_frac": 0.0,
+   "edge_px": 12500,
+   "edge_keyness_mean": -0.0,
+   "edge_keyness_p90": 0.0,
+   "edge_keyness_mean_legacy_unmix": -0.0,
+   "edge_bleed": true,
+   "ring_despill_px": 0,
+   "edge_green_artifact_px": 0,
+   "edge_magenta_artifact_px": 0,
+   "chroma_spill_px": 0,
+   "key_fringe_px": 0,
+   "edge_key_tint_px": 0,
+   "pad5_max_alpha": 0,
+   "holes_total": 0,
+   "components_n": 1,
+   "components_top_px": [
+    166349
+   ],
+   "outline_median_px": 5,
+   "outline_mean_px": 25.4,
+   "geometry": {
+    "species": "claw",
+    "content_w": 320,
+    "content_h": 873,
+    "aspect": 0.3666,
+    "solid_px": 166349,
+    "canvas_pct": [
+     94.1,
+     97.8
+    ],
+    "prong_first_pct": 4.8,
+    "prong_last_pct": 44.6,
+    "prong_span_pct": 39.8,
+    "prong_rows_n": 348,
+    "max_runs": 4,
+    "pivot_est_pct": 64.2,
+    "pivot_row_center_pct": 52.0,
+    "body_cx_pct": 49.6,
+    "knuckle_merge_pct": 44.7,
+    "body_w": 230
+   },
+   "geometry_gate_pass": true,
+   "geometry_gate_fails": [],
+   "growth_vs_prev": null,
+   "framing_input": null,
+   "detail_metrics": {
+    "sat_frac": 0.0477,
+    "bright_frac": 0.0134,
+    "glow_frac": 0.0,
+    "edge_density": 0.2853
+   },
+   "anchor_engine": {
+    "engine_slot": "claw / claw_off (claw_off = 같은 그림 flipX)",
+    "fx": 0.46471,
+    "fy": 0.6439,
+    "note": "피벗 = 손목 관절(장갑 손바닥 중심), 위에서 64.4%. 손목 고정 건틀릿 구조 — 피벗 위 강철 너클 플레이트+발톱 3개, 피벗 아래 가죽 브레이서. ",
+    "metric": "knuckle_merge_pct(발톱 3개가 너클 플레이트에서 하나로 합쳐지는 행) + 19.5 = pivot_est_pct; gi0 표본 44.7 → 64.2 (실제 64.7)"
+   },
+   "added_ko": "기초 — 헝클어진 갈색 가죽 건틀릿+브레이서 · 무광 회색 강철 발톱 3개(녹·흠집) · 리벳 박힌 철 너클 플레이트 · 가죽 스트랩 버클 2개 · 팔뚝 철판 (보석·금·발광 0)",
+   "description_en": "worn basic claw gauntlet: scuffed brown leather glove and bracer with buckled straps, three matte grey scratched steel claws with rust spots, riveted plain iron knuckle plate, plain iron bracer plate — zero ornament, no gem, no gold, no glow",
+   "raw_sha256": "1ae7fc62b4423a11b1919a93f5045bc459850bd2d3d66b82ccb9573f5e3c006a",
+   "png_sha256": "3dcacf5c5738ec547120b96407f2f8b29b88c439df6c9fb727abb844d6e27807",
+   "sha256": "3dcacf5c5738ec547120b96407f2f8b29b88c439df6c9fb727abb844d6e27807",
+   "qa": {
+    "pass": true,
+    "leftover_bg_px": 0,
+    "chroma_spill_px": 0,
+    "key_fringe_px": 0,
+    "edge_key_tint_px": 0,
+    "holes_total": 0,
+    "components_n": 1,
+    "border_opaque_frac": 0.0,
+    "pad5_max_alpha": 0,
+    "pad_px": 10,
+    "edge_bleed": true,
+    "ring_despill_px": 0,
+    "edge_keyness_mean": -0.0,
+    "edge_keyness_p90": 0.0,
+    "outline_median_px": 5,
+    "outline_mean_px": 25.4
+   }
+  },
+  "claw_gi1": {
+   "raw": "claw/raw/claw_gi1.png",
+   "png": "claw/png/claw_gi1.png",
+   "species": "claw",
+   "gi": 1,
+   "gi_name_ko": "튼튼",
+   "gi_name_en": "sturdy",
+   "key": "magenta #FF00FF",
+   "chroma_key_reason": "기본 키 #FF00FF (목재·가죽·강철·청동·빙청강철·은+푸른 보석·흑철+금·금백 — 진홍/보라/청록 번짐 없음)",
+   "raw_size": [
+    1024,
+    1024
+   ],
+   "png_size": [
+    345,
+    906
+   ],
+   "content_size": [
+    325,
+    886
+   ],
+   "content_pct_of_canvas": [
+    31.7,
+    86.5
+   ],
+   "trim_box_raw": [
+    339,
+    59,
+    684,
+    965
+   ],
+   "bbox_raw": [
+    349,
+    69,
+    674,
+    955
+   ],
+   "content_bbox_in_trim": [
+    10,
+    10,
+    335,
+    896
+   ],
+   "pad_px": 10,
+   "solid_px": 171780,
+   "leftover_bg_px": 0,
+   "border_opaque_frac": 0.0,
+   "edge_px": 13798,
+   "edge_keyness_mean": -2.28,
+   "edge_keyness_p90": 2.0,
+   "edge_keyness_mean_legacy_unmix": -43.35,
+   "edge_bleed": true,
+   "ring_despill_px": 3034,
+   "edge_green_artifact_px": 0,
+   "edge_magenta_artifact_px": 519,
+   "chroma_spill_px": 0,
+   "key_fringe_px": 0,
+   "edge_key_tint_px": 519,
+   "pad5_max_alpha": 0,
+   "holes_total": 0,
+   "components_n": 1,
+   "components_top_px": [
+    171780
+   ],
+   "outline_median_px": 5,
+   "outline_mean_px": 20.5,
+   "geometry": {
+    "species": "claw",
+    "content_w": 325,
+    "content_h": 886,
+    "aspect": 0.3668,
+    "solid_px": 171780,
+    "canvas_pct": [
+     94.2,
+     97.8
+    ],
+    "prong_first_pct": 4.9,
+    "prong_last_pct": 44.2,
+    "prong_span_pct": 39.3,
+    "prong_rows_n": 350,
+    "max_runs": 4,
+    "pivot_est_pct": 63.9,
+    "pivot_row_center_pct": 52.2,
+    "body_cx_pct": 49.5,
+    "knuckle_merge_pct": 44.4,
+    "body_w": 235
+   },
+   "geometry_gate_pass": true,
+   "geometry_gate_fails": [],
+   "growth_vs_prev": {
+    "vs": "claw_gi0",
+    "w_ratio": 1.0156,
+    "h_ratio": 1.0149,
+    "area_ratio": 1.0307,
+    "solid_ratio": 1.0326,
+    "strict_w": true,
+    "strict_h": true,
+    "strict_solid": true
+   },
+   "framing_input": {
+    "prev_content_h": 873,
+    "input_content_h": 885,
+    "zoom": 1.0137
+   },
+   "detail_metrics": {
+    "sat_frac": 0.0949,
+    "bright_frac": 0.0402,
+    "glow_frac": 0.0,
+    "edge_density": 0.2973
+   },
+   "anchor_engine": {
+    "engine_slot": "claw / claw_off (claw_off = 같은 그림 flipX)",
+    "fx": 0.46471,
+    "fy": 0.6439,
+    "note": "피벗 = 손목 관절(장갑 손바닥 중심), 위에서 64.4%. 손목 고정 건틀릿 구조 — 피벗 위 강철 너클 플레이트+발톱 3개, 피벗 아래 가죽 브레이서. ",
+    "metric": "knuckle_merge_pct(발톱 3개가 너클 플레이트에서 하나로 합쳐지는 행) + 19.5 = pivot_est_pct; gi0 표본 44.7 → 64.2 (실제 64.7)"
+   },
+   "added_ko": "깔끔한 강철 발톱(베벨 엣지·녹/흠집 제거) · 너클 플레이트 청동 테두리 스트립+광택 리벳 · 발톱 뿌리 청동 칼라 밴드 · 가죽 십자 박음질+청동 버클 · 브레이서 철판 청동 림",
+   "description_en": "sturdy claw gauntlet: clean smooth medium-grey steel claws with bright sharp bevels, bronze trim strip and polished rivets on the steel knuckle plate, small bronze collar band at each claw root, brown leather glove and bracer with tan cross-stitch seam and bronze buckles on both straps, steel bracer plate with bronze rim — no gem, no gold, no glow",
+   "raw_sha256": "800ffbbd978b3504602b4b2d5bf812162e94cee63b87633f59e9f13340d07534",
+   "png_sha256": "e703a7da01f68fad6083639843eb2b2dd0f73e8e8627441e4f3d5558f9012d2f",
+   "sha256": "e703a7da01f68fad6083639843eb2b2dd0f73e8e8627441e4f3d5558f9012d2f",
+   "qa": {
+    "pass": true,
+    "leftover_bg_px": 0,
+    "chroma_spill_px": 0,
+    "key_fringe_px": 0,
+    "edge_key_tint_px": 519,
+    "holes_total": 0,
+    "components_n": 1,
+    "border_opaque_frac": 0.0,
+    "pad5_max_alpha": 0,
+    "pad_px": 10,
+    "edge_bleed": true,
+    "ring_despill_px": 3034,
+    "edge_keyness_mean": -2.28,
+    "edge_keyness_p90": 2.0,
+    "outline_median_px": 5,
+    "outline_mean_px": 20.5
+   }
+  },
+  "claw_gi2": {
+   "raw": "claw/raw/claw_gi2.png",
+   "png": "claw/png/claw_gi2.png",
+   "species": "claw",
+   "gi": 2,
+   "gi_name_ko": "고급",
+   "gi_name_en": "advanced",
+   "key": "magenta #FF00FF",
+   "chroma_key_reason": "기본 키 #FF00FF (목재·가죽·강철·청동·빙청강철·은+푸른 보석·흑철+금·금백 — 진홍/보라/청록 번짐 없음)",
+   "raw_size": [
+    1024,
+    1024
+   ],
+   "png_size": [
+    350,
+    921
+   ],
+   "content_size": [
+    330,
+    901
+   ],
+   "content_pct_of_canvas": [
+    32.2,
+    88.0
+   ],
+   "trim_box_raw": [
+    336,
+    51,
+    686,
+    972
+   ],
+   "bbox_raw": [
+    346,
+    61,
+    676,
+    962
+   ],
+   "content_bbox_in_trim": [
+    10,
+    10,
+    340,
+    911
+   ],
+   "pad_px": 10,
+   "solid_px": 179063,
+   "leftover_bg_px": 0,
+   "border_opaque_frac": 0.0,
+   "edge_px": 16409,
+   "edge_keyness_mean": -1.23,
+   "edge_keyness_p90": 5.0,
+   "edge_keyness_mean_legacy_unmix": -32.66,
+   "edge_bleed": true,
+   "ring_despill_px": 3296,
+   "edge_green_artifact_px": 0,
+   "edge_magenta_artifact_px": 1211,
+   "chroma_spill_px": 0,
+   "key_fringe_px": 0,
+   "edge_key_tint_px": 1211,
+   "pad5_max_alpha": 0,
+   "holes_total": 0,
+   "components_n": 1,
+   "components_top_px": [
+    179063
+   ],
+   "outline_median_px": 4,
+   "outline_mean_px": 16.4,
+   "geometry": {
+    "species": "claw",
+    "content_w": 330,
+    "content_h": 901,
+    "aspect": 0.3663,
+    "solid_px": 179063,
+    "canvas_pct": [
+     94.3,
+     97.8
+    ],
+    "prong_first_pct": 4.9,
+    "prong_last_pct": 44.2,
+    "prong_span_pct": 39.3,
+    "prong_rows_n": 355,
+    "max_runs": 3,
+    "pivot_est_pct": 63.8,
+    "pivot_row_center_pct": 53.0,
+    "body_cx_pct": 50.2,
+    "knuckle_merge_pct": 44.3,
+    "body_w": 245
+   },
+   "geometry_gate_pass": true,
+   "geometry_gate_fails": [],
+   "growth_vs_prev": {
+    "vs": "claw_gi1",
+    "w_ratio": 1.0154,
+    "h_ratio": 1.0169,
+    "area_ratio": 1.0326,
+    "solid_ratio": 1.0424,
+    "strict_w": true,
+    "strict_h": true,
+    "strict_solid": true
+   },
+   "framing_input": {
+    "prev_content_h": 886,
+    "input_content_h": 900,
+    "zoom": 1.0158
+   },
+   "detail_metrics": {
+    "sat_frac": 0.2002,
+    "bright_frac": 0.0489,
+    "glow_frac": 0.0,
+    "edge_density": 0.3616
+   },
+   "anchor_engine": {
+    "engine_slot": "claw / claw_off (claw_off = 같은 그림 flipX)",
+    "fx": 0.46471,
+    "fy": 0.6439,
+    "note": "피벗 = 손목 관절(장갑 손바닥 중심), 위에서 64.4%. 손목 고정 건틀릿 구조 — 피벗 위 강철 너클 플레이트+발톱 3개, 피벗 아래 가죽 브레이서. ",
+    "metric": "knuckle_merge_pct(발톱 3개가 너클 플레이트에서 하나로 합쳐지는 행) + 19.5 = pivot_est_pct; gi0 표본 44.7 → 64.2 (실제 64.7)"
+   },
+   "added_ko": "청동 너클 플레이트(스크롤 음각 테두리+청동 리벳 열) · 발톱 뿌리 계단식 청동 페룰+스터드 · 손등 옆 청동 사이드 가드 플레이트 · 2중 가죽 브레이서+청동 밴드+다이아 문장판 · 성형 청동 버클",
+   "description_en": "advanced claw gauntlet: shaped bronze-brown knuckle plate with light engraved scroll border and a row of bronze rivets, stepped bronze ferrules with studs at each claw root, bronze side guard plate on the glove, double-layer brown leather bracer with tan stitching, extra bronze band and small engraved diamond emblem plate, shaped bronze buckles — no gem, no gold, no glow",
+   "raw_sha256": "958b5b2896cecc198a5a800071d6462e38dbf27f6e4961b901e14d70112e5c5f",
+   "png_sha256": "81613a607cec370c0d0d41ac6212c4641ffd0b82ca2725744a7c92b2eae9e6ba",
+   "sha256": "81613a607cec370c0d0d41ac6212c4641ffd0b82ca2725744a7c92b2eae9e6ba",
+   "qa": {
+    "pass": true,
+    "leftover_bg_px": 0,
+    "chroma_spill_px": 0,
+    "key_fringe_px": 0,
+    "edge_key_tint_px": 1211,
+    "holes_total": 0,
+    "components_n": 1,
+    "border_opaque_frac": 0.0,
+    "pad5_max_alpha": 0,
+    "pad_px": 10,
+    "edge_bleed": true,
+    "ring_despill_px": 3296,
+    "edge_keyness_mean": -1.23,
+    "edge_keyness_p90": 5.0,
+    "outline_median_px": 4,
+    "outline_mean_px": 16.4
+   }
+  },
+  "claw_gi3": {
+   "raw": "claw/raw/claw_gi3.png",
+   "png": "claw/png/claw_gi3.png",
+   "species": "claw",
+   "gi": 3,
+   "gi_name_ko": "희귀",
+   "gi_name_en": "rare",
+   "key": "magenta #FF00FF",
+   "chroma_key_reason": "기본 키 #FF00FF (목재·가죽·강철·청동·빙청강철·은+푸른 보석·흑철+금·금백 — 진홍/보라/청록 번짐 없음)",
+   "raw_size": [
+    1024,
+    1024
+   ],
+   "png_size": [
+    363,
+    934
+   ],
+   "content_size": [
+    343,
+    914
+   ],
+   "content_pct_of_canvas": [
+    33.5,
+    89.3
+   ],
+   "trim_box_raw": [
+    329,
+    45,
+    692,
+    979
+   ],
+   "bbox_raw": [
+    339,
+    55,
+    682,
+    969
+   ],
+   "content_bbox_in_trim": [
+    10,
+    10,
+    353,
+    924
+   ],
+   "pad_px": 10,
+   "solid_px": 187310,
+   "leftover_bg_px": 0,
+   "border_opaque_frac": 0.0,
+   "edge_px": 15727,
+   "edge_keyness_mean": -9.34,
+   "edge_keyness_p90": 1.0,
+   "edge_keyness_mean_legacy_unmix": -51.77,
+   "edge_bleed": true,
+   "ring_despill_px": 4211,
+   "edge_green_artifact_px": 17,
+   "edge_magenta_artifact_px": 362,
+   "chroma_spill_px": 0,
+   "key_fringe_px": 0,
+   "edge_key_tint_px": 362,
+   "pad5_max_alpha": 0,
+   "holes_total": 0,
+   "components_n": 1,
+   "components_top_px": [
+    187310
+   ],
+   "outline_median_px": 5,
+   "outline_mean_px": 14.4,
+   "geometry": {
+    "species": "claw",
+    "content_w": 343,
+    "content_h": 914,
+    "aspect": 0.3753,
+    "solid_px": 187310,
+    "canvas_pct": [
+     94.5,
+     97.9
+    ],
+    "prong_first_pct": 4.8,
+    "prong_last_pct": 44.1,
+    "prong_span_pct": 39.3,
+    "prong_rows_n": 360,
+    "max_runs": 3,
+    "pivot_est_pct": 63.7,
+    "pivot_row_center_pct": 53.2,
+    "body_cx_pct": 50.5,
+    "knuckle_merge_pct": 44.2,
+    "body_w": 249
+   },
+   "geometry_gate_pass": true,
+   "geometry_gate_fails": [],
+   "growth_vs_prev": {
+    "vs": "claw_gi2",
+    "w_ratio": 1.0394,
+    "h_ratio": 1.0144,
+    "area_ratio": 1.0544,
+    "solid_ratio": 1.0461,
+    "strict_w": true,
+    "strict_h": true,
+    "strict_solid": true
+   },
+   "framing_input": {
+    "prev_content_h": 901,
+    "input_content_h": 913,
+    "zoom": 1.0133
+   },
+   "detail_metrics": {
+    "sat_frac": 0.1359,
+    "bright_frac": 0.0925,
+    "glow_frac": 0.0,
+    "edge_density": 0.379
+   },
+   "anchor_engine": {
+    "engine_slot": "claw / claw_off (claw_off = 같은 그림 flipX)",
+    "fx": 0.46471,
+    "fy": 0.6439,
+    "note": "피벗 = 손목 관절(장갑 손바닥 중심), 위에서 64.4%. 손목 고정 건틀릿 구조 — 피벗 위 강철 너클 플레이트+발톱 3개, 피벗 아래 가죽 브레이서. ",
+    "metric": "knuckle_merge_pct(발톱 3개가 너클 플레이트에서 하나로 합쳐지는 행) + 19.5 = pivot_est_pct; gi0 표본 44.7 → 64.2 (실제 64.7)"
+   },
+   "added_ko": "빙청색 강철 발톱+입체 베벨 패싯 리지 · 청강철 상부 너클 가드 바(양옆 스파이크) · 청강철 브레이서 전면 플레이트+손목 밴드 · 네이비 가죽 · 청강철 발톱 칼라 (보석 0)",
+   "description_en": "rare blue-steel claw gauntlet: bright ice-blue steel claws with sculpted 3D bevel facet ridges, secondary blue-steel upper knuckle guard bar with stepped ends and side spikes above the bronze knuckle plate, pointed blue-steel bracer front plate with bronze rivets, blue-steel wrist band, deep navy leather glove and bracer with bronze rings, pointed blue-steel claw root collars — no gem, no gold, no glow",
+   "raw_sha256": "f5d6a1cde1e91cbbceca9f51afc4a0f0e1b338513e31b4ba67b89cda7f8edc57",
+   "png_sha256": "8f8a8d4c06bd4ec7ca8c786d74ae6f490ed94738368f4781665e2701891d9096",
+   "sha256": "8f8a8d4c06bd4ec7ca8c786d74ae6f490ed94738368f4781665e2701891d9096",
+   "qa": {
+    "pass": true,
+    "leftover_bg_px": 0,
+    "chroma_spill_px": 0,
+    "key_fringe_px": 0,
+    "edge_key_tint_px": 362,
+    "holes_total": 0,
+    "components_n": 1,
+    "border_opaque_frac": 0.0,
+    "pad5_max_alpha": 0,
+    "pad_px": 10,
+    "edge_bleed": true,
+    "ring_despill_px": 4211,
+    "edge_keyness_mean": -9.34,
+    "edge_keyness_p90": 1.0,
+    "outline_median_px": 5,
+    "outline_mean_px": 14.4
+   }
+  },
+  "claw_gi4": {
+   "raw": "claw/raw/claw_gi4.png",
+   "png": "claw/png/claw_gi4.png",
+   "species": "claw",
+   "gi": 4,
+   "gi_name_ko": "영웅",
+   "gi_name_en": "hero",
+   "key": "magenta #FF00FF",
+   "chroma_key_reason": "기본 키 #FF00FF (목재·가죽·강철·청동·빙청강철·은+푸른 보석·흑철+금·금백 — 진홍/보라/청록 번짐 없음)",
+   "raw_size": [
+    1024,
+    1024
+   ],
+   "png_size": [
+    369,
+    948
+   ],
+   "content_size": [
+    349,
+    928
+   ],
+   "content_pct_of_canvas": [
+    34.1,
+    90.6
+   ],
+   "trim_box_raw": [
+    327,
+    37,
+    696,
+    985
+   ],
+   "bbox_raw": [
+    337,
+    47,
+    686,
+    975
+   ],
+   "content_bbox_in_trim": [
+    10,
+    10,
+    359,
+    938
+   ],
+   "pad_px": 10,
+   "solid_px": 195106,
+   "leftover_bg_px": 0,
+   "border_opaque_frac": 0.0,
+   "edge_px": 17218,
+   "edge_keyness_mean": -8.21,
+   "edge_keyness_p90": 1.0,
+   "edge_keyness_mean_legacy_unmix": -41.14,
+   "edge_bleed": true,
+   "ring_despill_px": 4309,
+   "edge_green_artifact_px": 0,
+   "edge_magenta_artifact_px": 275,
+   "chroma_spill_px": 0,
+   "key_fringe_px": 0,
+   "edge_key_tint_px": 275,
+   "pad5_max_alpha": 0,
+   "holes_total": 0,
+   "components_n": 1,
+   "components_top_px": [
+    195106
+   ],
+   "outline_median_px": 5,
+   "outline_mean_px": 12.8,
+   "geometry": {
+    "species": "claw",
+    "content_w": 349,
+    "content_h": 928,
+    "aspect": 0.3761,
+    "solid_px": 195106,
+    "canvas_pct": [
+     94.6,
+     97.9
+    ],
+    "prong_first_pct": 5.0,
+    "prong_last_pct": 44.2,
+    "prong_span_pct": 39.2,
+    "prong_rows_n": 365,
+    "max_runs": 6,
+    "pivot_est_pct": 63.8,
+    "pivot_row_center_pct": 53.2,
+    "body_cx_pct": 50.0,
+    "knuckle_merge_pct": 44.3,
+    "body_w": 251
+   },
+   "geometry_gate_pass": true,
+   "geometry_gate_fails": [],
+   "growth_vs_prev": {
+    "vs": "claw_gi3",
+    "w_ratio": 1.0175,
+    "h_ratio": 1.0153,
+    "area_ratio": 1.0331,
+    "solid_ratio": 1.0416,
+    "strict_w": true,
+    "strict_h": true,
+    "strict_solid": true
+   },
+   "framing_input": {
+    "prev_content_h": 914,
+    "input_content_h": 928,
+    "zoom": 1.0153
+   },
+   "detail_metrics": {
+    "sat_frac": 0.0352,
+    "bright_frac": 0.1052,
+    "glow_frac": 0.0006,
+    "edge_density": 0.4004
+   },
+   "anchor_engine": {
+    "engine_slot": "claw / claw_off (claw_off = 같은 그림 flipX)",
+    "fx": 0.46471,
+    "fy": 0.6439,
+    "note": "피벗 = 손목 관절(장갑 손바닥 중심), 위에서 64.4%. 손목 고정 건틀릿 구조 — 피벗 위 강철 너클 플레이트+발톱 3개, 피벗 아래 가죽 브레이서. ",
+    "metric": "knuckle_merge_pct(발톱 3개가 너클 플레이트에서 하나로 합쳐지는 행) + 19.5 = pivot_est_pct; gi0 표본 44.7 → 64.2 (실제 64.7)"
+   },
+   "added_ko": "은장 이중 너클 플레이트 + 위로 말린 사이드 훅 · 너클 중앙 푸른 보석 1개(은 세팅) · 은강철 패싯 발톱 · 은사 엮은 네이비 가죽+은 링 · 은 스파이크 브레이서 플레이트 · 은 발톱 칼라(날개 리지)",
+   "description_en": "hero silver-steel claw gauntlet: silver double knuckle plate with sharp upward-curving side hooks, one faceted light-blue diamond gem in a silver setting at the back of the hand, polished silver-steel claws with central facet and bright bevels, navy leather glove and bracer with silver wire wrap and silver rings, silver pointed bracer guard plate with spike, silver claw root collars with tiny wing ridge — single blue gem, no gold, no glow",
+   "raw_sha256": "8b5b41f53e890da3387a44a82c73ec500859dc908da16084fa7af51e263428f2",
+   "png_sha256": "639d06ea3a6b277b22be83f1b44323bcb0923d51d99b991bce58967bdc7978a0",
+   "sha256": "639d06ea3a6b277b22be83f1b44323bcb0923d51d99b991bce58967bdc7978a0",
+   "qa": {
+    "pass": true,
+    "leftover_bg_px": 0,
+    "chroma_spill_px": 0,
+    "key_fringe_px": 0,
+    "edge_key_tint_px": 275,
+    "holes_total": 0,
+    "components_n": 1,
+    "border_opaque_frac": 0.0,
+    "pad5_max_alpha": 0,
+    "pad_px": 10,
+    "edge_bleed": true,
+    "ring_despill_px": 4309,
+    "edge_keyness_mean": -8.21,
+    "edge_keyness_p90": 1.0,
+    "outline_median_px": 5,
+    "outline_mean_px": 12.8
+   }
+  },
+  "claw_gi5": {
+   "raw": "claw/raw/claw_gi5.png",
+   "png": "claw/png/claw_gi5.png",
+   "species": "claw",
+   "gi": 5,
+   "gi_name_ko": "고대",
+   "gi_name_en": "ancient",
+   "key": "magenta #FF00FF",
+   "chroma_key_reason": "기본 키 #FF00FF (목재·가죽·강철·청동·빙청강철·은+푸른 보석·흑철+금·금백 — 진홍/보라/청록 번짐 없음)",
+   "raw_size": [
+    1024,
+    1024
+   ],
+   "png_size": [
+    373,
+    962
+   ],
+   "content_size": [
+    353,
+    942
+   ],
+   "content_pct_of_canvas": [
+    34.5,
+    92.0
+   ],
+   "trim_box_raw": [
+    325,
+    31,
+    698,
+    993
+   ],
+   "bbox_raw": [
+    335,
+    41,
+    688,
+    983
+   ],
+   "content_bbox_in_trim": [
+    10,
+    10,
+    363,
+    952
+   ],
+   "pad_px": 10,
+   "solid_px": 201006,
+   "leftover_bg_px": 0,
+   "border_opaque_frac": 0.0,
+   "edge_px": 19601,
+   "edge_keyness_mean": -1.03,
+   "edge_keyness_p90": 3.0,
+   "edge_keyness_mean_legacy_unmix": -33.28,
+   "edge_bleed": true,
+   "ring_despill_px": 3619,
+   "edge_green_artifact_px": 58,
+   "edge_magenta_artifact_px": 1016,
+   "chroma_spill_px": 0,
+   "key_fringe_px": 0,
+   "edge_key_tint_px": 1016,
+   "pad5_max_alpha": 0,
+   "holes_total": 0,
+   "components_n": 1,
+   "components_top_px": [
+    201006
+   ],
+   "outline_median_px": 5,
+   "outline_mean_px": 16.0,
+   "geometry": {
+    "species": "claw",
+    "content_w": 353,
+    "content_h": 942,
+    "aspect": 0.3747,
+    "solid_px": 201006,
+    "canvas_pct": [
+     94.6,
+     97.9
+    ],
+    "prong_first_pct": 5.0,
+    "prong_last_pct": 44.2,
+    "prong_span_pct": 39.2,
+    "prong_rows_n": 370,
+    "max_runs": 6,
+    "pivot_est_pct": 63.8,
+    "pivot_row_center_pct": 53.3,
+    "body_cx_pct": 50.0,
+    "knuckle_merge_pct": 44.3,
+    "body_w": 255
+   },
+   "geometry_gate_pass": true,
+   "geometry_gate_fails": [],
+   "growth_vs_prev": {
+    "vs": "claw_gi4",
+    "w_ratio": 1.0115,
+    "h_ratio": 1.0151,
+    "area_ratio": 1.0267,
+    "solid_ratio": 1.0302,
+    "strict_w": true,
+    "strict_h": true,
+    "strict_solid": true
+   },
+   "framing_input": {
+    "prev_content_h": 928,
+    "input_content_h": 942,
+    "zoom": 1.0151
+   },
+   "detail_metrics": {
+    "sat_frac": 0.0649,
+    "bright_frac": 0.0479,
+    "glow_frac": 0.0012,
+    "edge_density": 0.4165
+   },
+   "anchor_engine": {
+    "engine_slot": "claw / claw_off (claw_off = 같은 그림 flipX)",
+    "fx": 0.46471,
+    "fy": 0.6439,
+    "note": "피벗 = 손목 관절(장갑 손바닥 중심), 위에서 64.4%. 손목 고정 건틀릿 구조 — 피벗 위 강철 너클 플레이트+발톱 3개, 피벗 아래 가죽 브레이서. ",
+    "metric": "knuckle_merge_pct(발톱 3개가 너클 플레이트에서 하나로 합쳐지는 행) + 19.5 = pivot_est_pct; gi0 표본 44.7 → 64.2 (실제 64.7)"
+   },
+   "added_ko": "흑철 발톱+은 베벨 · 금 인레이 선+발톱 뿌리 금 각인 룬 시작 · 흑철+금 테두리 너클 가드(사이드 훅 유지)+금 필리그리 · 금 세팅 호박금 보석 1개 · 금 밴드 흑철 가죽 · 금 캡 브레이서 플레이트",
+   "description_en": "ancient black-iron claw gauntlet: dark charcoal black-iron claws with bright silver bevels, thin gold inlay line and first engraved gold angular rune columns at each claw base, black-iron double knuckle guard with gold trim edges, upward side hooks and gold filigree, one faceted amber-gold gem in a gold setting, dark charcoal leather glove and bracer with gold bands and gold cross-wrapping, black-iron bracer plate with gold cap and finial spike — black iron + gold only",
+   "raw_sha256": "20bcaf1a6395fe691e0128d0422f94935aab6a3c8a731c2f28f95aced570f432",
+   "png_sha256": "652059eb25faf6a7b120f21d8f64fa2cd6ef4e0f704b960b74beb4f84f96b9f2",
+   "sha256": "652059eb25faf6a7b120f21d8f64fa2cd6ef4e0f704b960b74beb4f84f96b9f2",
+   "qa": {
+    "pass": true,
+    "leftover_bg_px": 0,
+    "chroma_spill_px": 0,
+    "key_fringe_px": 0,
+    "edge_key_tint_px": 1016,
+    "holes_total": 0,
+    "components_n": 1,
+    "border_opaque_frac": 0.0,
+    "pad5_max_alpha": 0,
+    "pad_px": 10,
+    "edge_bleed": true,
+    "ring_despill_px": 3619,
+    "edge_keyness_mean": -1.03,
+    "edge_keyness_p90": 3.0,
+    "outline_median_px": 5,
+    "outline_mean_px": 16.0
+   }
+  },
+  "claw_gi6": {
+   "raw": "claw/raw/claw_gi6.png",
+   "png": "claw/png/claw_gi6.png",
+   "species": "claw",
+   "gi": 6,
+   "gi_name_ko": "전설",
+   "gi_name_en": "legendary",
+   "key": "green #00FF00",
+   "chroma_key_reason": "예외 키 #00FF00 — 진홍 발광 룬(gi6) / 진홍·금 2단 날개(gi7) / 심연 보라·청록 균열(gi9)은 magenta 키의 keyness(min(r,b)-g)가 하이라이트를 투명으로 먹으므로 green 키 사용",
+   "raw_size": [
+    1024,
+    1024
+   ],
+   "png_size": [
+    397,
+    982
+   ],
+   "content_size": [
+    377,
+    962
+   ],
+   "content_pct_of_canvas": [
+    36.8,
+    93.9
+   ],
+   "trim_box_raw": [
+    306,
+    18,
+    703,
+    1000
+   ],
+   "bbox_raw": [
+    316,
+    28,
+    693,
+    990
+   ],
+   "content_bbox_in_trim": [
+    10,
+    10,
+    387,
+    972
+   ],
+   "pad_px": 10,
+   "solid_px": 213180,
+   "leftover_bg_px": 0,
+   "border_opaque_frac": 0.0,
+   "edge_px": 15604,
+   "edge_keyness_mean": -13.85,
+   "edge_keyness_p90": -3.0,
+   "edge_keyness_mean_legacy_unmix": -61.07,
+   "edge_bleed": true,
+   "ring_despill_px": 4711,
+   "edge_green_artifact_px": 0,
+   "edge_magenta_artifact_px": 70,
+   "chroma_spill_px": 0,
+   "key_fringe_px": 0,
+   "edge_key_tint_px": 0,
+   "pad5_max_alpha": 0,
+   "holes_total": 0,
+   "components_n": 1,
+   "components_top_px": [
+    213180
+   ],
+   "outline_median_px": 6,
+   "outline_mean_px": 15.6,
+   "geometry": {
+    "species": "claw",
+    "content_w": 377,
+    "content_h": 962,
+    "aspect": 0.3919,
+    "solid_px": 213180,
+    "canvas_pct": [
+     95.0,
+     98.0
+    ],
+    "prong_first_pct": 4.8,
+    "prong_last_pct": 47.9,
+    "prong_span_pct": 43.1,
+    "prong_rows_n": 409,
+    "max_runs": 6,
+    "pivot_est_pct": 64.0,
+    "pivot_row_center_pct": 56.8,
+    "body_cx_pct": 51.5,
+    "knuckle_merge_pct": 44.5,
+    "body_w": 263
+   },
+   "geometry_gate_pass": true,
+   "geometry_gate_fails": [],
+   "growth_vs_prev": {
+    "vs": "claw_gi5",
+    "w_ratio": 1.068,
+    "h_ratio": 1.0212,
+    "area_ratio": 1.0907,
+    "solid_ratio": 1.0606,
+    "strict_w": true,
+    "strict_h": true,
+    "strict_solid": true
+   },
+   "framing_input": {
+    "prev_content_h": 942,
+    "input_content_h": 955,
+    "zoom": 1.0138
+   },
+   "detail_metrics": {
+    "sat_frac": 0.1834,
+    "bright_frac": 0.0685,
+    "glow_frac": 0.0025,
+    "edge_density": 0.4335
+   },
+   "anchor_engine": {
+    "engine_slot": "claw / claw_off (claw_off = 같은 그림 flipX)",
+    "fx": 0.46471,
+    "fy": 0.6439,
+    "note": "피벗 = 손목 관절(장갑 손바닥 중심), 위에서 64.4%. 손목 고정 건틀릿 구조 — 피벗 위 강철 너클 플레이트+발톱 3개, 피벗 아래 가죽 브레이서. ",
+    "metric": "knuckle_merge_pct(발톱 3개가 너클 플레이트에서 하나로 합쳐지는 행) + 19.5 = pivot_est_pct; gi0 표본 44.7 → 64.2 (실제 64.7)"
+   },
+   "added_ko": "진홍 발광 룬 열(금 프레임)+발톱 뿌리 룬 · 금 날개 스파이크 이중 너클 가드+금 필리그리+대형 진홍 보석+보석 스터드 · 발톱 연장·진홍 엣지 광 · 진홍 가죽+금사 그립 · 금 브레이서 플레이트(진홍 보석+날개 갈퀴)",
+   "description_en": "legendary crimson-gold claw gauntlet: dark charcoal claws each with a glowing crimson-red rune column framed by gold inlay lines and small crimson glyphs at the base, lavish gold double knuckle guard with upswept wing-like gold spikes, gold filigree scrolls, a large faceted crimson-red gem and red gem studs on the ends, longer needle-sharp claws with glowing crimson edge highlight, deep crimson leather glove and bracer laced with gold wire and gold filigree bands, larger gold bracer plate with crimson gem and small gold wing prongs",
+   "raw_sha256": "f77b58d7b8a842c71aeba8f2d13e3f29afcacc09888eeadc09070c89f685be0c",
+   "png_sha256": "8b428b4c32e11ef57cf6da6c8878c6ed3210053bab2fda4f791efbfbdd62151b",
+   "sha256": "8b428b4c32e11ef57cf6da6c8878c6ed3210053bab2fda4f791efbfbdd62151b",
+   "qa": {
+    "pass": true,
+    "leftover_bg_px": 0,
+    "chroma_spill_px": 0,
+    "key_fringe_px": 0,
+    "edge_key_tint_px": 0,
+    "holes_total": 0,
+    "components_n": 1,
+    "border_opaque_frac": 0.0,
+    "pad5_max_alpha": 0,
+    "pad_px": 10,
+    "edge_bleed": true,
+    "ring_despill_px": 4711,
+    "edge_keyness_mean": -13.85,
+    "edge_keyness_p90": -3.0,
+    "outline_median_px": 6,
+    "outline_mean_px": 15.6
+   }
+  },
+  "claw_gi7": {
+   "raw": "claw/raw/claw_gi7.png",
+   "png": "claw/png/claw_gi7.png",
+   "species": "claw",
+   "gi": 7,
+   "gi_name_ko": "신화",
+   "gi_name_en": "mythic",
+   "key": "green #00FF00",
+   "chroma_key_reason": "예외 키 #00FF00 — 진홍 발광 룬(gi6) / 진홍·금 2단 날개(gi7) / 심연 보라·청록 균열(gi9)은 magenta 키의 keyness(min(r,b)-g)가 하이라이트를 투명으로 먹으므로 green 키 사용",
+   "raw_size": [
+    1024,
+    1024
+   ],
+   "png_size": [
+    401,
+    990
+   ],
+   "content_size": [
+    381,
+    970
+   ],
+   "content_pct_of_canvas": [
+    37.2,
+    94.7
+   ],
+   "trim_box_raw": [
+    311,
+    17,
+    712,
+    1007
+   ],
+   "bbox_raw": [
+    321,
+    27,
+    702,
+    997
+   ],
+   "content_bbox_in_trim": [
+    10,
+    10,
+    391,
+    980
+   ],
+   "pad_px": 10,
+   "solid_px": 217902,
+   "leftover_bg_px": 0,
+   "border_opaque_frac": 0.0,
+   "edge_px": 13877,
+   "edge_keyness_mean": -19.91,
+   "edge_keyness_p90": -3.0,
+   "edge_keyness_mean_legacy_unmix": -59.22,
+   "edge_bleed": true,
+   "ring_despill_px": 4930,
+   "edge_green_artifact_px": 0,
+   "edge_magenta_artifact_px": 308,
+   "chroma_spill_px": 0,
+   "key_fringe_px": 0,
+   "edge_key_tint_px": 0,
+   "pad5_max_alpha": 0,
+   "holes_total": 0,
+   "components_n": 1,
+   "components_top_px": [
+    217902
+   ],
+   "outline_median_px": 6,
+   "outline_mean_px": 13.9,
+   "geometry": {
+    "species": "claw",
+    "content_w": 381,
+    "content_h": 970,
+    "aspect": 0.3928,
+    "solid_px": 217902,
+    "canvas_pct": [
+     95.0,
+     98.0
+    ],
+    "prong_first_pct": 4.6,
+    "prong_last_pct": 47.9,
+    "prong_span_pct": 43.3,
+    "prong_rows_n": 412,
+    "max_runs": 6,
+    "pivot_est_pct": 63.9,
+    "pivot_row_center_pct": 56.7,
+    "body_cx_pct": 51.5,
+    "knuckle_merge_pct": 44.4,
+    "body_w": 266
+   },
+   "geometry_gate_pass": true,
+   "geometry_gate_fails": [],
+   "growth_vs_prev": {
+    "vs": "claw_gi6",
+    "w_ratio": 1.0106,
+    "h_ratio": 1.0083,
+    "area_ratio": 1.019,
+    "solid_ratio": 1.0222,
+    "strict_w": true,
+    "strict_h": true,
+    "strict_solid": true
+   },
+   "framing_input": {
+    "prev_content_h": 962,
+    "input_content_h": 970,
+    "zoom": 1.0083
+   },
+   "detail_metrics": {
+    "sat_frac": 0.2084,
+    "bright_frac": 0.085,
+    "glow_frac": 0.0058,
+    "edge_density": 0.4689
+   },
+   "anchor_engine": {
+    "engine_slot": "claw / claw_off (claw_off = 같은 그림 flipX)",
+    "fx": 0.46471,
+    "fy": 0.6439,
+    "note": "피벗 = 손목 관절(장갑 손바닥 중심), 위에서 64.4%. 손목 고정 건틀릿 구조 — 피벗 위 강철 너클 플레이트+발톱 3개, 피벗 아래 가죽 브레이서. ",
+    "metric": "knuckle_merge_pct(발톱 3개가 너클 플레이트에서 하나로 합쳐지는 행) + 19.5 = pivot_est_pct; gi0 표본 44.7 → 64.2 (실제 64.7)"
+   },
+   "added_ko": "다층 룬 각인(중앙 진홍 열 + 금 프레임 + 양옆 보조 룬 열 + 발톱 뿌리 룬) · 2단 날개 스파이크 대형 금 너클 가드 · 더 큰 진홍 보석+스터드 · 더 길고 뾰족한 발톱+강한 진홍 엣지 광 · 금 필리그리 밴드 추가 · 대형 금 브레이서 플레이트",
+   "description_en": "mythic crimson-gold claw gauntlet: multi-layered rune engraving — glowing crimson column framed by gold lines + second outer column of smaller glyphs on each side of every claw + crimson runes at the bases, larger gold knuckle guard with longer two-tiered wing-like upward spikes, denser gold filigree, larger faceted crimson-red gem, more red gem studs, longer needle-sharp claws with brighter crimson edge glow, ornate crimson glove and bracer with extra gold filigree bands/rings/crossed wire, larger gold bracer plate with big crimson gem and longer wing prongs",
+   "raw_sha256": "4d5ff0c681a9cb1d1b89e0bf8d96d4e2f918d07ec8e553b6cf895a9b8deaf6ab",
+   "png_sha256": "4054c34d12ce331c1c4dede29c33a79ef2c12f8b8f15317e979624de5a741975",
+   "sha256": "4054c34d12ce331c1c4dede29c33a79ef2c12f8b8f15317e979624de5a741975",
+   "qa": {
+    "pass": true,
+    "leftover_bg_px": 0,
+    "chroma_spill_px": 0,
+    "key_fringe_px": 0,
+    "edge_key_tint_px": 0,
+    "holes_total": 0,
+    "components_n": 1,
+    "border_opaque_frac": 0.0,
+    "pad5_max_alpha": 0,
+    "pad_px": 10,
+    "edge_bleed": true,
+    "ring_despill_px": 4930,
+    "edge_keyness_mean": -19.91,
+    "edge_keyness_p90": -3.0,
+    "outline_median_px": 6,
+    "outline_mean_px": 13.9
+   }
+  },
+  "claw_gi8": {
+   "raw": "claw/raw/claw_gi8.png",
+   "png": "claw/png/claw_gi8.png",
+   "species": "claw",
+   "gi": 8,
+   "gi_name_ko": "태초",
+   "gi_name_en": "primordial",
+   "key": "magenta #FF00FF",
+   "chroma_key_reason": "기본 키 #FF00FF (목재·가죽·강철·청동·빙청강철·은+푸른 보석·흑철+금·금백 — 진홍/보라/청록 번짐 없음)",
+   "raw_size": [
+    1024,
+    1024
+   ],
+   "png_size": [
+    671,
+    1004
+   ],
+   "content_size": [
+    651,
+    984
+   ],
+   "content_pct_of_canvas": [
+    63.6,
+    96.1
+   ],
+   "trim_box_raw": [
+    178,
+    10,
+    849,
+    1014
+   ],
+   "bbox_raw": [
+    188,
+    20,
+    839,
+    1004
+   ],
+   "content_bbox_in_trim": [
+    10,
+    10,
+    661,
+    994
+   ],
+   "pad_px": 10,
+   "solid_px": 289068,
+   "leftover_bg_px": 0,
+   "border_opaque_frac": 0.0,
+   "edge_px": 22413,
+   "edge_keyness_mean": -27.22,
+   "edge_keyness_p90": -12.0,
+   "edge_keyness_mean_legacy_unmix": -59.14,
+   "edge_bleed": true,
+   "ring_despill_px": 8194,
+   "edge_green_artifact_px": 0,
+   "edge_magenta_artifact_px": 0,
+   "chroma_spill_px": 0,
+   "key_fringe_px": 0,
+   "edge_key_tint_px": 0,
+   "pad5_max_alpha": 0,
+   "holes_total": 0,
+   "components_n": 1,
+   "components_top_px": [
+    289068
+   ],
+   "outline_median_px": 5,
+   "outline_mean_px": 5.4,
+   "geometry": {
+    "species": "claw",
+    "content_w": 651,
+    "content_h": 984,
+    "aspect": 0.6616,
+    "solid_px": 289068,
+    "canvas_pct": [
+     97.0,
+     98.0
+    ],
+    "prong_first_pct": 4.7,
+    "prong_last_pct": 61.3,
+    "prong_span_pct": 56.6,
+    "prong_rows_n": 445,
+    "max_runs": 8,
+    "pivot_est_pct": 63.9,
+    "pivot_row_center_pct": 48.9,
+    "body_cx_pct": 50.1,
+    "knuckle_merge_pct": 44.4,
+    "body_w": 269
+   },
+   "geometry_gate_pass": true,
+   "geometry_gate_fails": [],
+   "growth_vs_prev": {
+    "vs": "claw_gi7",
+    "w_ratio": 1.7087,
+    "h_ratio": 1.0144,
+    "area_ratio": 1.7333,
+    "solid_ratio": 1.3266,
+    "strict_w": true,
+    "strict_h": true,
+    "strict_solid": true
+   },
+   "framing_input": {
+    "prev_content_h": 970,
+    "input_content_h": 984,
+    "zoom": 1.0144
+   },
+   "detail_metrics": {
+    "sat_frac": 0.2981,
+    "bright_frac": 0.3058,
+    "glow_frac": 0.0016,
+    "edge_density": 0.517
+   },
+   "anchor_engine": {
+    "engine_slot": "claw / claw_off (claw_off = 같은 그림 flipX)",
+    "fx": 0.46471,
+    "fy": 0.6439,
+    "note": "피벗 = 손목 관절(장갑 손바닥 중심), 위에서 64.4%. 손목 고정 건틀릿 구조 — 피벗 위 강철 너클 플레이트+발톱 3개, 피벗 아래 가죽 브레이서. ",
+    "metric": "knuckle_merge_pct(발톱 3개가 너클 플레이트에서 하나로 합쳐지는 행) + 19.5 = pivot_est_pct; gi0 표본 44.7 → 64.2 (실제 64.7)"
+   },
+   "added_ko": "금백 신광 발톱+금백 발광 룬+태양 광선 인레이 · 이중 날개(상단 큰 날개+하단 작은 날개) 금백 너클 가드 · 왕관형 금 크레스트+대형 금백 보석+소형 금 보석 2개 · 금백 가죽 · 왕관형 금 브레이서 플레이트",
+   "description_en": "primordial gold-white claw gauntlet: pale ivory-gold radiant claws with brilliant golden sheen, white-gold glowing edges, radiant gold-white runes and golden sun-ray inlay, double pair of layered golden-white wings (large upper pair + smaller lower pair) on the knuckle guard with gold filigree, crown-shaped golden crest behind the knuckle plate center, large glowing golden-white diamond gem in a gold crown setting flanked by two tiny gold gems, white-gold leather glove and bracer with gold rings and filigree, golden crown-like bracer finial with glowing gold-white gem and small wing prongs",
+   "raw_sha256": "0ac33c3f3ae5a33c8eec5430a575e7d8d01dbd48582b728ba05a5cbb5f6264d2",
+   "png_sha256": "27b98c6f69f358dc1a2cffed866d7544aa2781b3652c383139e0b6b0e26f7cdf",
+   "sha256": "27b98c6f69f358dc1a2cffed866d7544aa2781b3652c383139e0b6b0e26f7cdf",
+   "qa": {
+    "pass": true,
+    "leftover_bg_px": 0,
+    "chroma_spill_px": 0,
+    "key_fringe_px": 0,
+    "edge_key_tint_px": 0,
+    "holes_total": 0,
+    "components_n": 1,
+    "border_opaque_frac": 0.0,
+    "pad5_max_alpha": 0,
+    "pad_px": 10,
+    "edge_bleed": true,
+    "ring_despill_px": 8194,
+    "edge_keyness_mean": -27.22,
+    "edge_keyness_p90": -12.0,
+    "outline_median_px": 5,
+    "outline_mean_px": 5.4
+   }
+  },
+  "claw_gi9": {
+   "raw": "claw/raw/claw_gi9.png",
+   "png": "claw/png/claw_gi9.png",
+   "species": "claw",
+   "gi": 9,
+   "gi_name_ko": "심연",
+   "gi_name_en": "abyss",
+   "key": "green #00FF00",
+   "chroma_key_reason": "예외 키 #00FF00 — 진홍 발광 룬(gi6) / 진홍·금 2단 날개(gi7) / 심연 보라·청록 균열(gi9)은 magenta 키의 keyness(min(r,b)-g)가 하이라이트를 투명으로 먹으므로 green 키 사용",
+   "raw_size": [
+    1024,
+    1024
+   ],
+   "png_size": [
+    680,
+    1018
+   ],
+   "content_size": [
+    660,
+    998
+   ],
+   "content_pct_of_canvas": [
+    64.5,
+    97.5
+   ],
+   "trim_box_raw": [
+    172,
+    3,
+    852,
+    1021
+   ],
+   "bbox_raw": [
+    182,
+    13,
+    842,
+    1011
+   ],
+   "content_bbox_in_trim": [
+    10,
+    10,
+    670,
+    1008
+   ],
+   "pad_px": 10,
+   "solid_px": 297946,
+   "leftover_bg_px": 0,
+   "border_opaque_frac": 0.0,
+   "edge_px": 22928,
+   "edge_keyness_mean": -29.99,
+   "edge_keyness_p90": -18.0,
+   "edge_keyness_mean_legacy_unmix": -61.09,
+   "edge_bleed": true,
+   "ring_despill_px": 9091,
+   "edge_green_artifact_px": 76,
+   "edge_magenta_artifact_px": 3,
+   "chroma_spill_px": 0,
+   "key_fringe_px": 0,
+   "edge_key_tint_px": 76,
+   "pad5_max_alpha": 0,
+   "holes_total": 0,
+   "components_n": 1,
+   "components_top_px": [
+    297946
+   ],
+   "outline_median_px": 5,
+   "outline_mean_px": 5.6,
+   "geometry": {
+    "species": "claw",
+    "content_w": 660,
+    "content_h": 998,
+    "aspect": 0.6613,
+    "solid_px": 297946,
+    "canvas_pct": [
+     97.1,
+     98.0
+    ],
+    "prong_first_pct": 4.7,
+    "prong_last_pct": 61.3,
+    "prong_span_pct": 56.6,
+    "prong_rows_n": 449,
+    "max_runs": 8,
+    "pivot_est_pct": 63.9,
+    "pivot_row_center_pct": 48.9,
+    "body_cx_pct": 50.1,
+    "knuckle_merge_pct": 44.4,
+    "body_w": 272
+   },
+   "geometry_gate_pass": true,
+   "geometry_gate_fails": [],
+   "growth_vs_prev": {
+    "vs": "claw_gi8",
+    "w_ratio": 1.0138,
+    "h_ratio": 1.0142,
+    "area_ratio": 1.0282,
+    "solid_ratio": 1.0307,
+    "strict_w": true,
+    "strict_h": true,
+    "strict_solid": true
+   },
+   "framing_input": {
+    "prev_content_h": 984,
+    "input_content_h": 998,
+    "zoom": 1.0142
+   },
+   "detail_metrics": {
+    "sat_frac": 0.204,
+    "bright_frac": 0.2558,
+    "glow_frac": 0.0007,
+    "edge_density": 0.5444
+   },
+   "anchor_engine": {
+    "engine_slot": "claw / claw_off (claw_off = 같은 그림 flipX)",
+    "fx": 0.46471,
+    "fy": 0.6439,
+    "note": "피벗 = 손목 관절(장갑 손바닥 중심), 위에서 64.4%. 손목 고정 건틀릿 구조 — 피벗 위 강철 너클 플레이트+발톱 3개, 피벗 아래 가죽 브레이서. ",
+    "metric": "knuckle_merge_pct(발톱 3개가 너클 플레이트에서 하나로 합쳐지는 행) + 19.5 = pivot_est_pct; gi0 표본 44.7 → 64.2 (실제 64.7)"
+   },
+   "added_ko": "갈라진 심연 빛의 발톱(보라 균열+청록 핵+측면 빛 균열) · 이중 날개 금백 너클 가드(보라 내부 트림) · 대형 심연 보석(보라+청록 균열 핵)+청록 보석 2개 · 금·보라 실 가죽 · 보라 보석 브레이서 플레이트 — 최종 최대·최화려",
+   "description_en": "abyss supreme claw gauntlet: pale gold-white claws of split light with a glowing abyssal violet rift and bright teal-cyan core + branching violet light-cracks, radiant gold-white runes with violet glow, grand double-winged golden-white knuckle guard (large upper pair + smaller lower pair, abyssal-violet inner trim, gold filigree), large glowing abyssal gem (deep violet with bright teal-cyan cracked core) in a crown-shaped gold setting flanked by two small teal gems, white-gold glove and bracer laced with gold and violet thread, golden crown-like bracer plate with smaller violet gem and tiny wing prongs",
+   "raw_sha256": "3c411926bcb49d83a9d5b6ca68f23dd214908a51f53da7f5f848ce790a2b0d2f",
+   "png_sha256": "6fda2ff2501d42d5780f7d15bb19ed3ae4c2a074c0e39b5c2f0c4aa38acf629d",
+   "sha256": "6fda2ff2501d42d5780f7d15bb19ed3ae4c2a074c0e39b5c2f0c4aa38acf629d",
+   "qa": {
+    "pass": true,
+    "leftover_bg_px": 0,
+    "chroma_spill_px": 0,
+    "key_fringe_px": 0,
+    "edge_key_tint_px": 76,
+    "holes_total": 0,
+    "components_n": 1,
+    "border_opaque_frac": 0.0,
+    "pad5_max_alpha": 0,
+    "pad_px": 10,
+    "edge_bleed": true,
+    "ring_despill_px": 9091,
+    "edge_keyness_mean": -29.99,
+    "edge_keyness_p90": -18.0,
+    "outline_median_px": 5,
+    "outline_mean_px": 5.6
+   }
+  }
+ }
+}

@@ -1,0 +1,1831 @@
+{
+ "pack": "prod-parts/equip-linear-10/grimoire",
+ "title": "《심연의 파편 : 균열 키우기》 10등급(gi0→gi9) 1줄 순차 진화 — grimoire (마도서) 10장",
+ "generated": "2026-12-31",
+ "chain_rule": "gi0 = 승인된 gi0 샘플 PNG(.work-class4-samples/grimoire_gi0_sample.png)를 그대로 복사(원본 raw 는 샘플을 평면 magenta 1024×1024 캔버스에 중앙 재합성). gi1..gi9 는 매 단계 직전 gi(n-1) 의 raw 를 크로마키로 뽑아 다음 타깃 키 배경 위에 재합성한 1장만 --edit 입력으로 사용 (다른 레퍼런스 없음). 직전 단계 RGBA 를 목표 높이 비율로 중앙 확대 재합성(최소 1.004×, 최대 1016px) → 크기 단조 증가.",
+ "generator": "images CLI (1024×1024 RGB) → 자동 크로마키(키 자동 감지: magenta #FF00FF 기본 / green #00FF00 예외 gi6·gi7·gi9) → 언프리멀티플라이·디스필 → 엣지 링 키틴트 디스필(despill_boundary_ring) → bleed_edge_colors (.work-equip-linear-10/chromakey.py 로직 그대로) → 알파 bbox + 10px 패딩 트림 RGBA PNG",
+ "output_layout": "prod-parts/equip-linear-10/grimoire/{raw,png}/grimoire_gi{0..9}.png + manifest.json",
+ "shape_spec": "마도서(마법사 보조) — 두꺼운 가죽 표지 정면(약 3/4): 책등 왼쪽·걸쇠와 페이지 오른쪽·표지 중앙 다이아몬드 문장. 세로 3:4 비율. gi0 600×800(10px 패딩). 10등급 모두 같은 방향(좌우 반전 없음).",
+ "anchor_spec": {
+  "engine_slot": "grimoire",
+  "fx": 0.49667,
+  "fy": 0.5,
+  "note": "피벗 = 표지 중앙(이미지 중앙 50%). 표지 정면, 책등 왼쪽 · 걸쇠/페이지 오른쪽.",
+  "metric": "centroid_x_pct / centroid_y_pct (gi0 49.6 / 50.3) · aspect(w/h, gi0 0.744) · left_half_frac"
+ },
+ "chroma_key_table": {
+  "0": "magenta #FF00FF",
+  "1": "magenta #FF00FF",
+  "2": "magenta #FF00FF",
+  "3": "magenta #FF00FF",
+  "4": "magenta #FF00FF",
+  "5": "magenta #FF00FF",
+  "6": "green #00FF00",
+  "7": "green #00FF00",
+  "8": "magenta #FF00FF",
+  "9": "green #00FF00"
+ },
+ "chroma_key_note": "gi0~gi5 · gi8 = magenta #FF00FF (기본). gi6(진홍 발광 룬) · gi7(진홍·금 2단 날개) · gi9(심연 보라·청록 균열) = green #00FF00 예외. 전 10장 언프리멀티플라이+디스필+링 디스필+bleed_edge_colors → 잔여 BG 0 · 스필 0 · 프린지 0 · 구멍 0 · 단일 컴포넌트 · 10px 패딩.",
+ "ladder": {
+  "0": {
+   "ko": "낡음/일반",
+   "en": "worn common",
+   "added_ko": "기초 — 긁힌 갈색 가죽 표지 · 무광 철 모서리 브래킷 4개 · 중앙 철 다이아몬드 문장 · 오른쪽 철 걸쇠 · 책등 밴드 · 크림색 페이지 (장식·보석·발광 0)",
+   "key": "magenta #FF00FF"
+  },
+  "1": {
+   "ko": "튼튼",
+   "en": "sturdy",
+   "added_ko": "매끈한 갈색 가죽+박음질 테두리 · 광택 철 모서리 브래킷(청동 리벳) · 광택 철 다이아몬드 문장 · 청동 걸쇠+청동 책등 밴드 · 정돈된 페이지",
+   "key": "magenta #FF00FF"
+  },
+  "2": {
+   "ko": "고급",
+   "en": "advanced",
+   "added_ko": "청동 모서리 브래킷(스크롤 음각·리벳 추가) · 층진 청동 다이아몬드 문장+리벳 열 · 청동 테두리 프레임 선+코너 스터드 · 성형 청동 걸쇠(다이아 hasp) · 청동 책등 밴드 추가+가죽 기하 음각",
+   "key": "magenta #FF00FF"
+  },
+  "3": {
+   "ko": "희귀",
+   "en": "rare",
+   "added_ko": "빙청색 강철 모서리 브래킷(입체 베벨) · 청강철 패싯 다이아몬드 부조 · 청강철 베벨 테두리 프레임+코너 스파이크 · 네이비 가죽 · 청강철 걸쇠+청강철 책등 밴드 (보석 0)",
+   "key": "magenta #FF00FF"
+  },
+  "4": {
+   "ko": "영웅",
+   "en": "hero",
+   "added_ko": "은장 모서리 브래킷(위로 말린 사이드 훅+스크롤 부조) · 중앙 다이아몬드에 푸른 보석 1개(은 세팅) · 은강철 다이아몬드 문장 · 은 베벨 테두리 프레임 · 은 실 박음질 네이비 가죽·은 걸쇠·은 책등 밴드",
+   "key": "magenta #FF00FF"
+  },
+  "5": {
+   "ko": "고대",
+   "en": "ancient",
+   "added_ko": "흑철 가죽+금 실 박음질 · 흑철+금 테두리 모서리 브래킷(훅 유지)+금 필리그리 · 흑철+금 다이아몬드(호박금 보석)+주위 금 각인 룬 시작 · 흑철+금 프레임 · 금 장식 흑철 걸쇠·금 책등 밴드",
+   "key": "magenta #FF00FF"
+  },
+  "6": {
+   "ko": "전설",
+   "en": "legendary",
+   "added_ko": "진홍 발광 룬 링(금 프레임)+프레임 룬 · 금 날개 모서리 브래킷(날개 포인트+금 필리그리+보석 스터드) · 금 다이아몬드 세팅 대형 진홍 발광 보석 · 금 프레임+진홍 엣지 광 · 금 걸쇠(진홍 보석)·진홍 가죽",
+   "key": "green #00FF00"
+  },
+  "7": {
+   "ko": "신화",
+   "en": "mythic",
+   "added_ko": "다층 룬 각인(진홍 룬 링+금 프레임+바깥 보조 룬 링+프레임 룬) · 2단 날개 포인트 대형 금 모서리 브래킷 · 더 큰 진홍 발광 보석+보석 스터드 · 두꺼운 금 프레임+진홍 엣지 광 · 대형 금 걸쇠·금 책등 리브",
+   "key": "green #00FF00"
+  },
+  "8": {
+   "ko": "태초",
+   "en": "primordial",
+   "added_ko": "금백 신광 가죽 표지+금백 발광 룬 링+태양 광선 인레이 · 이중 날개 금백 모서리 브래킷 · 다이아몬드 위 왕관형 금 크레스트+대형 금백 보석+소형 금 보석 2개 · 금백 프레임·금백 걸쇠·금백 책등",
+   "key": "magenta #FF00FF"
+  },
+  "9": {
+   "ko": "심연",
+   "en": "abyss",
+   "added_ko": "갈라진 심연 빛의 표지(보라 균열+청록 핵+측면 빛 균열) · 이중 날개 금백 모서리 브래킷(보라 내부 트림) · 대형 심연 보석(보라+청록 균열 핵)+청록 보석 2개+금백 왕관 크레스트 · 금백 프레임·보라 실 걸쇠·보라 보석 책등 — 최종 최대·최화려",
+   "key": "green #00FF00"
+  }
+ },
+ "monotonic": {
+  "strict_w": true,
+  "strict_h": true,
+  "strict_solid": true,
+  "qa_all_pass": true,
+  "geometry_all_pass": true,
+  "strict_all": true
+ },
+ "monotonic_tiers": [
+  {
+   "name": "grimoire_gi0",
+   "gi": 0,
+   "gi_name_ko": "낡음/일반",
+   "content_size": [
+    580,
+    780
+   ],
+   "solid_px": 429352,
+   "area": 452400,
+   "growth": null,
+   "detail": {
+    "sat_frac": 0.0335,
+    "bright_frac": 0.0,
+    "glow_frac": 0.0,
+    "edge_density": 0.1501
+   },
+   "geometry": {
+    "species": "grimoire",
+    "content_w": 580,
+    "content_h": 780,
+    "aspect": 0.7436,
+    "solid_px": 429352,
+    "canvas_pct": [
+     96.7,
+     97.5
+    ],
+    "centroid_x_pct": 49.6,
+    "centroid_y_pct": 50.3,
+    "left_half_frac": 0.503
+   }
+  },
+  {
+   "name": "grimoire_gi1",
+   "gi": 1,
+   "gi_name_ko": "튼튼",
+   "content_size": [
+    599,
+    804
+   ],
+   "solid_px": 457064,
+   "area": 481596,
+   "growth": {
+    "vs": "grimoire_gi0",
+    "w_ratio": 1.0328,
+    "h_ratio": 1.0308,
+    "area_ratio": 1.0645,
+    "solid_ratio": 1.0645,
+    "strict_w": true,
+    "strict_h": true,
+    "strict_solid": true
+   },
+   "detail": {
+    "sat_frac": 0.3343,
+    "bright_frac": 0.0081,
+    "glow_frac": 0.0,
+    "edge_density": 0.18
+   },
+   "geometry": {
+    "species": "grimoire",
+    "content_w": 599,
+    "content_h": 804,
+    "aspect": 0.745,
+    "solid_px": 457064,
+    "canvas_pct": [
+     96.8,
+     97.6
+    ],
+    "centroid_x_pct": 49.6,
+    "centroid_y_pct": 50.4,
+    "left_half_frac": 0.502
+   }
+  },
+  {
+   "name": "grimoire_gi2",
+   "gi": 2,
+   "gi_name_ko": "고급",
+   "content_size": [
+    619,
+    829
+   ],
+   "solid_px": 486844,
+   "area": 513151,
+   "growth": {
+    "vs": "grimoire_gi1",
+    "w_ratio": 1.0334,
+    "h_ratio": 1.0311,
+    "area_ratio": 1.0655,
+    "solid_ratio": 1.0652,
+    "strict_w": true,
+    "strict_h": true,
+    "strict_solid": true
+   },
+   "detail": {
+    "sat_frac": 0.3681,
+    "bright_frac": 0.0197,
+    "glow_frac": 0.0001,
+    "edge_density": 0.2984
+   },
+   "geometry": {
+    "species": "grimoire",
+    "content_w": 619,
+    "content_h": 829,
+    "aspect": 0.7467,
+    "solid_px": 486844,
+    "canvas_pct": [
+     96.9,
+     97.6
+    ],
+    "centroid_x_pct": 49.6,
+    "centroid_y_pct": 50.4,
+    "left_half_frac": 0.502
+   }
+  },
+  {
+   "name": "grimoire_gi3",
+   "gi": 3,
+   "gi_name_ko": "희귀",
+   "content_size": [
+    636,
+    853
+   ],
+   "solid_px": 514782,
+   "area": 542508,
+   "growth": {
+    "vs": "grimoire_gi2",
+    "w_ratio": 1.0275,
+    "h_ratio": 1.029,
+    "area_ratio": 1.0572,
+    "solid_ratio": 1.0574,
+    "strict_w": true,
+    "strict_h": true,
+    "strict_solid": true
+   },
+   "detail": {
+    "sat_frac": 0.0462,
+    "bright_frac": 0.0276,
+    "glow_frac": 0.0,
+    "edge_density": 0.3117
+   },
+   "geometry": {
+    "species": "grimoire",
+    "content_w": 636,
+    "content_h": 853,
+    "aspect": 0.7456,
+    "solid_px": 514782,
+    "canvas_pct": [
+     97.0,
+     97.7
+    ],
+    "centroid_x_pct": 49.7,
+    "centroid_y_pct": 50.4,
+    "left_half_frac": 0.502
+   }
+  },
+  {
+   "name": "grimoire_gi4",
+   "gi": 4,
+   "gi_name_ko": "영웅",
+   "content_size": [
+    653,
+    877
+   ],
+   "solid_px": 543407,
+   "area": 572681,
+   "growth": {
+    "vs": "grimoire_gi3",
+    "w_ratio": 1.0267,
+    "h_ratio": 1.0281,
+    "area_ratio": 1.0556,
+    "solid_ratio": 1.0556,
+    "strict_w": true,
+    "strict_h": true,
+    "strict_solid": true
+   },
+   "detail": {
+    "sat_frac": 0.0168,
+    "bright_frac": 0.043,
+    "glow_frac": 0.0003,
+    "edge_density": 0.3253
+   },
+   "geometry": {
+    "species": "grimoire",
+    "content_w": 653,
+    "content_h": 877,
+    "aspect": 0.7446,
+    "solid_px": 543407,
+    "canvas_pct": [
+     97.0,
+     97.8
+    ],
+    "centroid_x_pct": 49.6,
+    "centroid_y_pct": 50.4,
+    "left_half_frac": 0.502
+   }
+  },
+  {
+   "name": "grimoire_gi5",
+   "gi": 5,
+   "gi_name_ko": "고대",
+   "content_size": [
+    671,
+    899
+   ],
+   "solid_px": 572969,
+   "area": 603229,
+   "growth": {
+    "vs": "grimoire_gi4",
+    "w_ratio": 1.0276,
+    "h_ratio": 1.0251,
+    "area_ratio": 1.0533,
+    "solid_ratio": 1.0544,
+    "strict_w": true,
+    "strict_h": true,
+    "strict_solid": true
+   },
+   "detail": {
+    "sat_frac": 0.0628,
+    "bright_frac": 0.039,
+    "glow_frac": 0.0039,
+    "edge_density": 0.3374
+   },
+   "geometry": {
+    "species": "grimoire",
+    "content_w": 671,
+    "content_h": 899,
+    "aspect": 0.7464,
+    "solid_px": 572969,
+    "canvas_pct": [
+     97.1,
+     97.8
+    ],
+    "centroid_x_pct": 49.6,
+    "centroid_y_pct": 50.3,
+    "left_half_frac": 0.503
+   }
+  },
+  {
+   "name": "grimoire_gi6",
+   "gi": 6,
+   "gi_name_ko": "전설",
+   "content_size": [
+    699,
+    926
+   ],
+   "solid_px": 607803,
+   "area": 647274,
+   "growth": {
+    "vs": "grimoire_gi5",
+    "w_ratio": 1.0417,
+    "h_ratio": 1.03,
+    "area_ratio": 1.073,
+    "solid_ratio": 1.0608,
+    "strict_w": true,
+    "strict_h": true,
+    "strict_solid": true
+   },
+   "detail": {
+    "sat_frac": 0.1676,
+    "bright_frac": 0.0655,
+    "glow_frac": 0.0061,
+    "edge_density": 0.375
+   },
+   "geometry": {
+    "species": "grimoire",
+    "content_w": 699,
+    "content_h": 926,
+    "aspect": 0.7549,
+    "solid_px": 607803,
+    "canvas_pct": [
+     97.2,
+     97.9
+    ],
+    "centroid_x_pct": 50.1,
+    "centroid_y_pct": 50.3,
+    "left_half_frac": 0.497
+   }
+  },
+  {
+   "name": "grimoire_gi7",
+   "gi": 7,
+   "gi_name_ko": "신화",
+   "content_size": [
+    724,
+    949
+   ],
+   "solid_px": 640257,
+   "area": 687076,
+   "growth": {
+    "vs": "grimoire_gi6",
+    "w_ratio": 1.0358,
+    "h_ratio": 1.0248,
+    "area_ratio": 1.0615,
+    "solid_ratio": 1.0534,
+    "strict_w": true,
+    "strict_h": true,
+    "strict_solid": true
+   },
+   "detail": {
+    "sat_frac": 0.1926,
+    "bright_frac": 0.0815,
+    "glow_frac": 0.0061,
+    "edge_density": 0.4326
+   },
+   "geometry": {
+    "species": "grimoire",
+    "content_w": 724,
+    "content_h": 949,
+    "aspect": 0.7629,
+    "solid_px": 640257,
+    "canvas_pct": [
+     97.3,
+     97.9
+    ],
+    "centroid_x_pct": 49.5,
+    "centroid_y_pct": 50.3,
+    "left_half_frac": 0.504
+   }
+  },
+  {
+   "name": "grimoire_gi8",
+   "gi": 8,
+   "gi_name_ko": "태초",
+   "content_size": [
+    742,
+    974
+   ],
+   "solid_px": 673740,
+   "area": 722708,
+   "growth": {
+    "vs": "grimoire_gi7",
+    "w_ratio": 1.0249,
+    "h_ratio": 1.0263,
+    "area_ratio": 1.0519,
+    "solid_ratio": 1.0523,
+    "strict_w": true,
+    "strict_h": true,
+    "strict_solid": true
+   },
+   "detail": {
+    "sat_frac": 0.3166,
+    "bright_frac": 0.2893,
+    "glow_frac": 0.0039,
+    "edge_density": 0.4792
+   },
+   "geometry": {
+    "species": "grimoire",
+    "content_w": 742,
+    "content_h": 974,
+    "aspect": 0.7618,
+    "solid_px": 673740,
+    "canvas_pct": [
+     97.4,
+     98.0
+    ],
+    "centroid_x_pct": 49.6,
+    "centroid_y_pct": 50.3,
+    "left_half_frac": 0.504
+   }
+  },
+  {
+   "name": "grimoire_gi9",
+   "gi": 9,
+   "gi_name_ko": "심연",
+   "content_size": [
+    760,
+    997
+   ],
+   "solid_px": 707160,
+   "area": 757720,
+   "growth": {
+    "vs": "grimoire_gi8",
+    "w_ratio": 1.0243,
+    "h_ratio": 1.0236,
+    "area_ratio": 1.0484,
+    "solid_ratio": 1.0496,
+    "strict_w": true,
+    "strict_h": true,
+    "strict_solid": true
+   },
+   "detail": {
+    "sat_frac": 0.2379,
+    "bright_frac": 0.2503,
+    "glow_frac": 0.001,
+    "edge_density": 0.508
+   },
+   "geometry": {
+    "species": "grimoire",
+    "content_w": 760,
+    "content_h": 997,
+    "aspect": 0.7623,
+    "solid_px": 707160,
+    "canvas_pct": [
+     97.4,
+     98.0
+    ],
+    "centroid_x_pct": 49.6,
+    "centroid_y_pct": 50.3,
+    "left_half_frac": 0.504
+   }
+  }
+ ],
+ "parts": {
+  "grimoire_gi0": {
+   "raw": "grimoire/raw/grimoire_gi0.png",
+   "png": "grimoire/png/grimoire_gi0.png",
+   "species": "grimoire",
+   "gi": 0,
+   "gi_name_ko": "낡음/일반",
+   "gi_name_en": "worn common",
+   "key": "magenta #FF00FF",
+   "chroma_key_reason": "기본 키 #FF00FF (목재·가죽·강철·청동·빙청강철·은+푸른 보석·흑철+금·금백 — 진홍/보라/청록 번짐 없음)",
+   "raw_size": [
+    600,
+    800
+   ],
+   "png_size": [
+    600,
+    800
+   ],
+   "content_size": [
+    580,
+    780
+   ],
+   "content_pct_of_canvas": [
+    56.6,
+    76.2
+   ],
+   "trim_box_raw": [
+    212,
+    112,
+    812,
+    911
+   ],
+   "bbox_raw": [
+    222,
+    122,
+    802,
+    901
+   ],
+   "content_bbox_in_trim": [
+    10,
+    10,
+    590,
+    789
+   ],
+   "pad_px": 10,
+   "solid_px": 429352,
+   "leftover_bg_px": 0,
+   "border_opaque_frac": 0.0,
+   "edge_px": 8971,
+   "edge_keyness_mean": -0.0,
+   "edge_keyness_p90": 0.0,
+   "edge_keyness_mean_legacy_unmix": -0.0,
+   "edge_bleed": true,
+   "ring_despill_px": 0,
+   "edge_green_artifact_px": 0,
+   "edge_magenta_artifact_px": 0,
+   "chroma_spill_px": 0,
+   "key_fringe_px": 0,
+   "edge_key_tint_px": 0,
+   "pad5_max_alpha": 0,
+   "holes_total": 0,
+   "components_n": 1,
+   "components_top_px": [
+    429352
+   ],
+   "outline_median_px": 38,
+   "outline_mean_px": 116.0,
+   "geometry": {
+    "species": "grimoire",
+    "content_w": 580,
+    "content_h": 780,
+    "aspect": 0.7436,
+    "solid_px": 429352,
+    "canvas_pct": [
+     96.7,
+     97.5
+    ],
+    "centroid_x_pct": 49.6,
+    "centroid_y_pct": 50.3,
+    "left_half_frac": 0.503
+   },
+   "geometry_gate_pass": true,
+   "geometry_gate_fails": [],
+   "growth_vs_prev": null,
+   "framing_input": null,
+   "detail_metrics": {
+    "sat_frac": 0.0335,
+    "bright_frac": 0.0,
+    "glow_frac": 0.0,
+    "edge_density": 0.1501
+   },
+   "anchor_engine": {
+    "engine_slot": "grimoire",
+    "fx": 0.49667,
+    "fy": 0.5,
+    "note": "피벗 = 표지 중앙(이미지 중앙 50%). 표지 정면, 책등 왼쪽 · 걸쇠/페이지 오른쪽.",
+    "metric": "centroid_x_pct / centroid_y_pct (gi0 49.6 / 50.3) · aspect(w/h, gi0 0.744) · left_half_frac"
+   },
+   "added_ko": "기초 — 긁힌 갈색 가죽 표지 · 무광 철 모서리 브래킷 4개 · 중앙 철 다이아몬드 문장 · 오른쪽 철 걸쇠 · 책등 밴드 · 크림색 페이지 (장식·보석·발광 0)",
+   "description_en": "worn basic leather grimoire: scuffed brown leather cover, four matte scratched iron corner brackets, plain iron diamond emblem at the center, iron clasp on the right edge, raised spine bands at the left, cream page block — zero ornament, no gem, no gold, no glow",
+   "raw_sha256": "e2cdb0886e617ae7def65e5b33f36099c94b49170302df53ba451c88bc293e1f",
+   "png_sha256": "eb9950d72e3dbadf88d8cd753db13641f44ff356c5ce1fd9c0aa9db72968d963",
+   "sha256": "eb9950d72e3dbadf88d8cd753db13641f44ff356c5ce1fd9c0aa9db72968d963",
+   "qa": {
+    "pass": true,
+    "leftover_bg_px": 0,
+    "chroma_spill_px": 0,
+    "key_fringe_px": 0,
+    "edge_key_tint_px": 0,
+    "holes_total": 0,
+    "components_n": 1,
+    "border_opaque_frac": 0.0,
+    "pad5_max_alpha": 0,
+    "pad_px": 10,
+    "edge_bleed": true,
+    "ring_despill_px": 0,
+    "edge_keyness_mean": -0.0,
+    "edge_keyness_p90": 0.0,
+    "outline_median_px": 38,
+    "outline_mean_px": 116.0
+   }
+  },
+  "grimoire_gi1": {
+   "raw": "grimoire/raw/grimoire_gi1.png",
+   "png": "grimoire/png/grimoire_gi1.png",
+   "species": "grimoire",
+   "gi": 1,
+   "gi_name_ko": "튼튼",
+   "gi_name_en": "sturdy",
+   "key": "magenta #FF00FF",
+   "chroma_key_reason": "기본 키 #FF00FF (목재·가죽·강철·청동·빙청강철·은+푸른 보석·흑철+금·금백 — 진홍/보라/청록 번짐 없음)",
+   "raw_size": [
+    1024,
+    1024
+   ],
+   "png_size": [
+    619,
+    824
+   ],
+   "content_size": [
+    599,
+    804
+   ],
+   "content_pct_of_canvas": [
+    58.5,
+    78.5
+   ],
+   "trim_box_raw": [
+    202,
+    100,
+    821,
+    924
+   ],
+   "bbox_raw": [
+    212,
+    110,
+    811,
+    914
+   ],
+   "content_bbox_in_trim": [
+    10,
+    10,
+    609,
+    814
+   ],
+   "pad_px": 10,
+   "solid_px": 457064,
+   "leftover_bg_px": 0,
+   "border_opaque_frac": 0.0,
+   "edge_px": 8811,
+   "edge_keyness_mean": -4.99,
+   "edge_keyness_p90": 0.0,
+   "edge_keyness_mean_legacy_unmix": -41.65,
+   "edge_bleed": true,
+   "ring_despill_px": 1720,
+   "edge_green_artifact_px": 0,
+   "edge_magenta_artifact_px": 11,
+   "chroma_spill_px": 0,
+   "key_fringe_px": 0,
+   "edge_key_tint_px": 11,
+   "pad5_max_alpha": 0,
+   "holes_total": 0,
+   "components_n": 1,
+   "components_top_px": [
+    457064
+   ],
+   "outline_median_px": 24,
+   "outline_mean_px": 56.3,
+   "geometry": {
+    "species": "grimoire",
+    "content_w": 599,
+    "content_h": 804,
+    "aspect": 0.745,
+    "solid_px": 457064,
+    "canvas_pct": [
+     96.8,
+     97.6
+    ],
+    "centroid_x_pct": 49.6,
+    "centroid_y_pct": 50.4,
+    "left_half_frac": 0.502
+   },
+   "geometry_gate_pass": true,
+   "geometry_gate_fails": [],
+   "growth_vs_prev": {
+    "vs": "grimoire_gi0",
+    "w_ratio": 1.0328,
+    "h_ratio": 1.0308,
+    "area_ratio": 1.0645,
+    "solid_ratio": 1.0645,
+    "strict_w": true,
+    "strict_h": true,
+    "strict_solid": true
+   },
+   "framing_input": {
+    "prev_content_h": 779,
+    "input_content_h": 803,
+    "zoom": 1.0308
+   },
+   "detail_metrics": {
+    "sat_frac": 0.3343,
+    "bright_frac": 0.0081,
+    "glow_frac": 0.0,
+    "edge_density": 0.18
+   },
+   "anchor_engine": {
+    "engine_slot": "grimoire",
+    "fx": 0.49667,
+    "fy": 0.5,
+    "note": "피벗 = 표지 중앙(이미지 중앙 50%). 표지 정면, 책등 왼쪽 · 걸쇠/페이지 오른쪽.",
+    "metric": "centroid_x_pct / centroid_y_pct (gi0 49.6 / 50.3) · aspect(w/h, gi0 0.744) · left_half_frac"
+   },
+   "added_ko": "매끈한 갈색 가죽+박음질 테두리 · 광택 철 모서리 브래킷(청동 리벳) · 광택 철 다이아몬드 문장 · 청동 걸쇠+청동 책등 밴드 · 정돈된 페이지",
+   "description_en": "sturdy grimoire: clean neat warm-brown leather cover with stitched tan border seam, polished plain steel corner brackets with beveled edge and bronze rivets, clean polished steel diamond emblem with beveled rim, neat bronze clasp with round rivet, bronze spine bands, tidy page edges — no gem, no gold, no glow",
+   "raw_sha256": "f0428a0ab16da573490880e7e0a53ec4b23d1f08d45007c4de84cfea0e27a8e2",
+   "png_sha256": "4153fc0b31a77f3864dfa46b293560ecfcffdc30165db27dd51628578f4d4ca8",
+   "sha256": "4153fc0b31a77f3864dfa46b293560ecfcffdc30165db27dd51628578f4d4ca8",
+   "qa": {
+    "pass": true,
+    "leftover_bg_px": 0,
+    "chroma_spill_px": 0,
+    "key_fringe_px": 0,
+    "edge_key_tint_px": 11,
+    "holes_total": 0,
+    "components_n": 1,
+    "border_opaque_frac": 0.0,
+    "pad5_max_alpha": 0,
+    "pad_px": 10,
+    "edge_bleed": true,
+    "ring_despill_px": 1720,
+    "edge_keyness_mean": -4.99,
+    "edge_keyness_p90": 0.0,
+    "outline_median_px": 24,
+    "outline_mean_px": 56.3
+   }
+  },
+  "grimoire_gi2": {
+   "raw": "grimoire/raw/grimoire_gi2.png",
+   "png": "grimoire/png/grimoire_gi2.png",
+   "species": "grimoire",
+   "gi": 2,
+   "gi_name_ko": "고급",
+   "gi_name_en": "advanced",
+   "key": "magenta #FF00FF",
+   "chroma_key_reason": "기본 키 #FF00FF (목재·가죽·강철·청동·빙청강철·은+푸른 보석·흑철+금·금백 — 진홍/보라/청록 번짐 없음)",
+   "raw_size": [
+    1024,
+    1024
+   ],
+   "png_size": [
+    639,
+    849
+   ],
+   "content_size": [
+    619,
+    829
+   ],
+   "content_pct_of_canvas": [
+    60.4,
+    81.0
+   ],
+   "trim_box_raw": [
+    192,
+    87,
+    831,
+    936
+   ],
+   "bbox_raw": [
+    202,
+    97,
+    821,
+    926
+   ],
+   "content_bbox_in_trim": [
+    10,
+    10,
+    629,
+    839
+   ],
+   "pad_px": 10,
+   "solid_px": 486844,
+   "leftover_bg_px": 0,
+   "border_opaque_frac": 0.0,
+   "edge_px": 10874,
+   "edge_keyness_mean": -6.34,
+   "edge_keyness_p90": -3.0,
+   "edge_keyness_mean_legacy_unmix": -39.89,
+   "edge_bleed": true,
+   "ring_despill_px": 2689,
+   "edge_green_artifact_px": 0,
+   "edge_magenta_artifact_px": 0,
+   "chroma_spill_px": 0,
+   "key_fringe_px": 0,
+   "edge_key_tint_px": 0,
+   "pad5_max_alpha": 0,
+   "holes_total": 0,
+   "components_n": 1,
+   "components_top_px": [
+    486844
+   ],
+   "outline_median_px": 24,
+   "outline_mean_px": 43.8,
+   "geometry": {
+    "species": "grimoire",
+    "content_w": 619,
+    "content_h": 829,
+    "aspect": 0.7467,
+    "solid_px": 486844,
+    "canvas_pct": [
+     96.9,
+     97.6
+    ],
+    "centroid_x_pct": 49.6,
+    "centroid_y_pct": 50.4,
+    "left_half_frac": 0.502
+   },
+   "geometry_gate_pass": true,
+   "geometry_gate_fails": [],
+   "growth_vs_prev": {
+    "vs": "grimoire_gi1",
+    "w_ratio": 1.0334,
+    "h_ratio": 1.0311,
+    "area_ratio": 1.0655,
+    "solid_ratio": 1.0652,
+    "strict_w": true,
+    "strict_h": true,
+    "strict_solid": true
+   },
+   "framing_input": {
+    "prev_content_h": 804,
+    "input_content_h": 828,
+    "zoom": 1.0299
+   },
+   "detail_metrics": {
+    "sat_frac": 0.3681,
+    "bright_frac": 0.0197,
+    "glow_frac": 0.0001,
+    "edge_density": 0.2984
+   },
+   "anchor_engine": {
+    "engine_slot": "grimoire",
+    "fx": 0.49667,
+    "fy": 0.5,
+    "note": "피벗 = 표지 중앙(이미지 중앙 50%). 표지 정면, 책등 왼쪽 · 걸쇠/페이지 오른쪽.",
+    "metric": "centroid_x_pct / centroid_y_pct (gi0 49.6 / 50.3) · aspect(w/h, gi0 0.744) · left_half_frac"
+   },
+   "added_ko": "청동 모서리 브래킷(스크롤 음각·리벳 추가) · 층진 청동 다이아몬드 문장+리벳 열 · 청동 테두리 프레임 선+코너 스터드 · 성형 청동 걸쇠(다이아 hasp) · 청동 책등 밴드 추가+가죽 기하 음각",
+   "description_en": "advanced grimoire: shaped bronze-brown corner brackets with light engraved scroll border and extra bronze rivet, layered bronze center diamond plate with raised inner diamond and a row of bronze rivets, thin bronze frame border line with small studs, longer ornate bronze clasp with diamond hasp and studs, extra bronze spine bands and small emblem plate, light tooled geometric border pattern on the leather — no gem, no gold, no glow",
+   "raw_sha256": "6e11ccc89c1c9ed5fe4f1c945bef9378fc2ddb2ce565334991abd01f29edda61",
+   "png_sha256": "f9e4a8fb7a2964650a377969f29893dfc444777a6388e4b8f061fdb9bfc6e27c",
+   "sha256": "f9e4a8fb7a2964650a377969f29893dfc444777a6388e4b8f061fdb9bfc6e27c",
+   "qa": {
+    "pass": true,
+    "leftover_bg_px": 0,
+    "chroma_spill_px": 0,
+    "key_fringe_px": 0,
+    "edge_key_tint_px": 0,
+    "holes_total": 0,
+    "components_n": 1,
+    "border_opaque_frac": 0.0,
+    "pad5_max_alpha": 0,
+    "pad_px": 10,
+    "edge_bleed": true,
+    "ring_despill_px": 2689,
+    "edge_keyness_mean": -6.34,
+    "edge_keyness_p90": -3.0,
+    "outline_median_px": 24,
+    "outline_mean_px": 43.8
+   }
+  },
+  "grimoire_gi3": {
+   "raw": "grimoire/raw/grimoire_gi3.png",
+   "png": "grimoire/png/grimoire_gi3.png",
+   "species": "grimoire",
+   "gi": 3,
+   "gi_name_ko": "희귀",
+   "gi_name_en": "rare",
+   "key": "magenta #FF00FF",
+   "chroma_key_reason": "기본 키 #FF00FF (목재·가죽·강철·청동·빙청강철·은+푸른 보석·흑철+금·금백 — 진홍/보라/청록 번짐 없음)",
+   "raw_size": [
+    1024,
+    1024
+   ],
+   "png_size": [
+    656,
+    873
+   ],
+   "content_size": [
+    636,
+    853
+   ],
+   "content_pct_of_canvas": [
+    62.1,
+    83.3
+   ],
+   "trim_box_raw": [
+    183,
+    75,
+    839,
+    948
+   ],
+   "bbox_raw": [
+    193,
+    85,
+    829,
+    938
+   ],
+   "content_bbox_in_trim": [
+    10,
+    10,
+    646,
+    863
+   ],
+   "pad_px": 10,
+   "solid_px": 514782,
+   "leftover_bg_px": 0,
+   "border_opaque_frac": 0.0,
+   "edge_px": 12594,
+   "edge_keyness_mean": 1.71,
+   "edge_keyness_p90": 6.0,
+   "edge_keyness_mean_legacy_unmix": -29.03,
+   "edge_bleed": true,
+   "ring_despill_px": 1818,
+   "edge_green_artifact_px": 288,
+   "edge_magenta_artifact_px": 3070,
+   "chroma_spill_px": 0,
+   "key_fringe_px": 0,
+   "edge_key_tint_px": 3070,
+   "pad5_max_alpha": 0,
+   "holes_total": 0,
+   "components_n": 1,
+   "components_top_px": [
+    514782
+   ],
+   "outline_median_px": 24,
+   "outline_mean_px": 35.3,
+   "geometry": {
+    "species": "grimoire",
+    "content_w": 636,
+    "content_h": 853,
+    "aspect": 0.7456,
+    "solid_px": 514782,
+    "canvas_pct": [
+     97.0,
+     97.7
+    ],
+    "centroid_x_pct": 49.7,
+    "centroid_y_pct": 50.4,
+    "left_half_frac": 0.502
+   },
+   "geometry_gate_pass": true,
+   "geometry_gate_fails": [],
+   "growth_vs_prev": {
+    "vs": "grimoire_gi2",
+    "w_ratio": 1.0275,
+    "h_ratio": 1.029,
+    "area_ratio": 1.0572,
+    "solid_ratio": 1.0574,
+    "strict_w": true,
+    "strict_h": true,
+    "strict_solid": true
+   },
+   "framing_input": {
+    "prev_content_h": 829,
+    "input_content_h": 852,
+    "zoom": 1.0277
+   },
+   "detail_metrics": {
+    "sat_frac": 0.0462,
+    "bright_frac": 0.0276,
+    "glow_frac": 0.0,
+    "edge_density": 0.3117
+   },
+   "anchor_engine": {
+    "engine_slot": "grimoire",
+    "fx": 0.49667,
+    "fy": 0.5,
+    "note": "피벗 = 표지 중앙(이미지 중앙 50%). 표지 정면, 책등 왼쪽 · 걸쇠/페이지 오른쪽.",
+    "metric": "centroid_x_pct / centroid_y_pct (gi0 49.6 / 50.3) · aspect(w/h, gi0 0.744) · left_half_frac"
+   },
+   "added_ko": "빙청색 강철 모서리 브래킷(입체 베벨) · 청강철 패싯 다이아몬드 부조 · 청강철 베벨 테두리 프레임+코너 스파이크 · 네이비 가죽 · 청강철 걸쇠+청강철 책등 밴드 (보석 0)",
+   "description_en": "rare blue-steel grimoire: bright ice-blue steel corner brackets with sculpted 3D bevel facets and stepped edges, pointed blue-steel faceted diamond relief with bronze corner rivets, beveled ice-blue steel frame border with small corner spikes, deep navy-blue leather cover with tan stitching, pointed blue-steel clasp with stepped hasp, blue-steel spine bands — no gem, no gold, no glow",
+   "raw_sha256": "51d29f6979c96f1f87e82cd374318099cf27ab16f9a7c76fb4040e754522dad8",
+   "png_sha256": "675b10414ade849202a2e1713870076a24c7fd6e916227dabba44a3204bbe908",
+   "sha256": "675b10414ade849202a2e1713870076a24c7fd6e916227dabba44a3204bbe908",
+   "qa": {
+    "pass": true,
+    "leftover_bg_px": 0,
+    "chroma_spill_px": 0,
+    "key_fringe_px": 0,
+    "edge_key_tint_px": 3070,
+    "holes_total": 0,
+    "components_n": 1,
+    "border_opaque_frac": 0.0,
+    "pad5_max_alpha": 0,
+    "pad_px": 10,
+    "edge_bleed": true,
+    "ring_despill_px": 1818,
+    "edge_keyness_mean": 1.71,
+    "edge_keyness_p90": 6.0,
+    "outline_median_px": 24,
+    "outline_mean_px": 35.3
+   }
+  },
+  "grimoire_gi4": {
+   "raw": "grimoire/raw/grimoire_gi4.png",
+   "png": "grimoire/png/grimoire_gi4.png",
+   "species": "grimoire",
+   "gi": 4,
+   "gi_name_ko": "영웅",
+   "gi_name_en": "hero",
+   "key": "magenta #FF00FF",
+   "chroma_key_reason": "기본 키 #FF00FF (목재·가죽·강철·청동·빙청강철·은+푸른 보석·흑철+금·금백 — 진홍/보라/청록 번짐 없음)",
+   "raw_size": [
+    1024,
+    1024
+   ],
+   "png_size": [
+    673,
+    897
+   ],
+   "content_size": [
+    653,
+    877
+   ],
+   "content_pct_of_canvas": [
+    63.8,
+    85.6
+   ],
+   "trim_box_raw": [
+    176,
+    63,
+    849,
+    960
+   ],
+   "bbox_raw": [
+    186,
+    73,
+    839,
+    950
+   ],
+   "content_bbox_in_trim": [
+    10,
+    10,
+    663,
+    887
+   ],
+   "pad_px": 10,
+   "solid_px": 543407,
+   "leftover_bg_px": 0,
+   "border_opaque_frac": 0.0,
+   "edge_px": 13992,
+   "edge_keyness_mean": 1.84,
+   "edge_keyness_p90": 6.0,
+   "edge_keyness_mean_legacy_unmix": -20.39,
+   "edge_bleed": true,
+   "ring_despill_px": 2062,
+   "edge_green_artifact_px": 54,
+   "edge_magenta_artifact_px": 3048,
+   "chroma_spill_px": 0,
+   "key_fringe_px": 0,
+   "edge_key_tint_px": 3048,
+   "pad5_max_alpha": 0,
+   "holes_total": 0,
+   "components_n": 1,
+   "components_top_px": [
+    543407
+   ],
+   "outline_median_px": 24,
+   "outline_mean_px": 31.2,
+   "geometry": {
+    "species": "grimoire",
+    "content_w": 653,
+    "content_h": 877,
+    "aspect": 0.7446,
+    "solid_px": 543407,
+    "canvas_pct": [
+     97.0,
+     97.8
+    ],
+    "centroid_x_pct": 49.6,
+    "centroid_y_pct": 50.4,
+    "left_half_frac": 0.502
+   },
+   "geometry_gate_pass": true,
+   "geometry_gate_fails": [],
+   "growth_vs_prev": {
+    "vs": "grimoire_gi3",
+    "w_ratio": 1.0267,
+    "h_ratio": 1.0281,
+    "area_ratio": 1.0556,
+    "solid_ratio": 1.0556,
+    "strict_w": true,
+    "strict_h": true,
+    "strict_solid": true
+   },
+   "framing_input": {
+    "prev_content_h": 853,
+    "input_content_h": 876,
+    "zoom": 1.027
+   },
+   "detail_metrics": {
+    "sat_frac": 0.0168,
+    "bright_frac": 0.043,
+    "glow_frac": 0.0003,
+    "edge_density": 0.3253
+   },
+   "anchor_engine": {
+    "engine_slot": "grimoire",
+    "fx": 0.49667,
+    "fy": 0.5,
+    "note": "피벗 = 표지 중앙(이미지 중앙 50%). 표지 정면, 책등 왼쪽 · 걸쇠/페이지 오른쪽.",
+    "metric": "centroid_x_pct / centroid_y_pct (gi0 49.6 / 50.3) · aspect(w/h, gi0 0.744) · left_half_frac"
+   },
+   "added_ko": "은장 모서리 브래킷(위로 말린 사이드 훅+스크롤 부조) · 중앙 다이아몬드에 푸른 보석 1개(은 세팅) · 은강철 다이아몬드 문장 · 은 베벨 테두리 프레임 · 은 실 박음질 네이비 가죽·은 걸쇠·은 책등 밴드",
+   "description_en": "hero silver-steel grimoire: ornate silver corner brackets with sharp upward-curving side hook and fine scroll relief, one faceted light-blue diamond gem in a silver setting at the center of the silver diamond emblem, bright polished silver diamond with crisp raised bevel, silver beveled frame border with rivets, navy leather cover with silver thread stitching, silver clasp with pointed hasp and small spike, silver spine bands — single blue gem, no gold, no glow",
+   "raw_sha256": "16bbf754c4a8d66bfc9ec6dc09e92d6caa8a76048037ee62109de60fe27853e6",
+   "png_sha256": "a1a11a91f9e83c2fb087f9962e8867124b72f893bfeae44a2fcc593bb45b0080",
+   "sha256": "a1a11a91f9e83c2fb087f9962e8867124b72f893bfeae44a2fcc593bb45b0080",
+   "qa": {
+    "pass": true,
+    "leftover_bg_px": 0,
+    "chroma_spill_px": 0,
+    "key_fringe_px": 0,
+    "edge_key_tint_px": 3048,
+    "holes_total": 0,
+    "components_n": 1,
+    "border_opaque_frac": 0.0,
+    "pad5_max_alpha": 0,
+    "pad_px": 10,
+    "edge_bleed": true,
+    "ring_despill_px": 2062,
+    "edge_keyness_mean": 1.84,
+    "edge_keyness_p90": 6.0,
+    "outline_median_px": 24,
+    "outline_mean_px": 31.2
+   }
+  },
+  "grimoire_gi5": {
+   "raw": "grimoire/raw/grimoire_gi5.png",
+   "png": "grimoire/png/grimoire_gi5.png",
+   "species": "grimoire",
+   "gi": 5,
+   "gi_name_ko": "고대",
+   "gi_name_en": "ancient",
+   "key": "magenta #FF00FF",
+   "chroma_key_reason": "기본 키 #FF00FF (목재·가죽·강철·청동·빙청강철·은+푸른 보석·흑철+금·금백 — 진홍/보라/청록 번짐 없음)",
+   "raw_size": [
+    1024,
+    1024
+   ],
+   "png_size": [
+    691,
+    919
+   ],
+   "content_size": [
+    671,
+    899
+   ],
+   "content_pct_of_canvas": [
+    65.5,
+    87.8
+   ],
+   "trim_box_raw": [
+    166,
+    52,
+    857,
+    971
+   ],
+   "bbox_raw": [
+    176,
+    62,
+    847,
+    961
+   ],
+   "content_bbox_in_trim": [
+    10,
+    10,
+    681,
+    909
+   ],
+   "pad_px": 10,
+   "solid_px": 572969,
+   "leftover_bg_px": 0,
+   "border_opaque_frac": 0.0,
+   "edge_px": 14119,
+   "edge_keyness_mean": -0.63,
+   "edge_keyness_p90": 2.0,
+   "edge_keyness_mean_legacy_unmix": -23.05,
+   "edge_bleed": true,
+   "ring_despill_px": 2815,
+   "edge_green_artifact_px": 0,
+   "edge_magenta_artifact_px": 474,
+   "chroma_spill_px": 0,
+   "key_fringe_px": 0,
+   "edge_key_tint_px": 474,
+   "pad5_max_alpha": 0,
+   "holes_total": 0,
+   "components_n": 1,
+   "components_top_px": [
+    572969
+   ],
+   "outline_median_px": 25,
+   "outline_mean_px": 38.2,
+   "geometry": {
+    "species": "grimoire",
+    "content_w": 671,
+    "content_h": 899,
+    "aspect": 0.7464,
+    "solid_px": 572969,
+    "canvas_pct": [
+     97.1,
+     97.8
+    ],
+    "centroid_x_pct": 49.6,
+    "centroid_y_pct": 50.3,
+    "left_half_frac": 0.503
+   },
+   "geometry_gate_pass": true,
+   "geometry_gate_fails": [],
+   "growth_vs_prev": {
+    "vs": "grimoire_gi4",
+    "w_ratio": 1.0276,
+    "h_ratio": 1.0251,
+    "area_ratio": 1.0533,
+    "solid_ratio": 1.0544,
+    "strict_w": true,
+    "strict_h": true,
+    "strict_solid": true
+   },
+   "framing_input": {
+    "prev_content_h": 877,
+    "input_content_h": 899,
+    "zoom": 1.0251
+   },
+   "detail_metrics": {
+    "sat_frac": 0.0628,
+    "bright_frac": 0.039,
+    "glow_frac": 0.0039,
+    "edge_density": 0.3374
+   },
+   "anchor_engine": {
+    "engine_slot": "grimoire",
+    "fx": 0.49667,
+    "fy": 0.5,
+    "note": "피벗 = 표지 중앙(이미지 중앙 50%). 표지 정면, 책등 왼쪽 · 걸쇠/페이지 오른쪽.",
+    "metric": "centroid_x_pct / centroid_y_pct (gi0 49.6 / 50.3) · aspect(w/h, gi0 0.744) · left_half_frac"
+   },
+   "added_ko": "흑철 가죽+금 실 박음질 · 흑철+금 테두리 모서리 브래킷(훅 유지)+금 필리그리 · 흑철+금 다이아몬드(호박금 보석)+주위 금 각인 룬 시작 · 흑철+금 프레임 · 금 장식 흑철 걸쇠·금 책등 밴드",
+   "description_en": "ancient black-iron grimoire: dark charcoal black leather cover with gold thread stitching, black-iron corner brackets with gold trim edges and gold filigree, black-iron diamond with gold-trimmed rim holding an amber-gold faceted gem in a gold setting, a ring of first engraved gold angular rune marks around the diamond, black-iron frame border with gold rims and gold corner studs, black-iron clasp with gold trim and gold spike, gold spine bands — black iron + gold only",
+   "raw_sha256": "da83c0c9a38b9fc8f85fda4c0e4b32cf75b93d41738b721ab876c592b0e3b8a6",
+   "png_sha256": "c3e53e4ed37697ea3eaeb6d42c6d8a1f39728f3ef74dce82fa5421b9bb47da04",
+   "sha256": "c3e53e4ed37697ea3eaeb6d42c6d8a1f39728f3ef74dce82fa5421b9bb47da04",
+   "qa": {
+    "pass": true,
+    "leftover_bg_px": 0,
+    "chroma_spill_px": 0,
+    "key_fringe_px": 0,
+    "edge_key_tint_px": 474,
+    "holes_total": 0,
+    "components_n": 1,
+    "border_opaque_frac": 0.0,
+    "pad5_max_alpha": 0,
+    "pad_px": 10,
+    "edge_bleed": true,
+    "ring_despill_px": 2815,
+    "edge_keyness_mean": -0.63,
+    "edge_keyness_p90": 2.0,
+    "outline_median_px": 25,
+    "outline_mean_px": 38.2
+   }
+  },
+  "grimoire_gi6": {
+   "raw": "grimoire/raw/grimoire_gi6.png",
+   "png": "grimoire/png/grimoire_gi6.png",
+   "species": "grimoire",
+   "gi": 6,
+   "gi_name_ko": "전설",
+   "gi_name_en": "legendary",
+   "key": "green #00FF00",
+   "chroma_key_reason": "예외 키 #00FF00 — 진홍 발광 룬(gi6) / 진홍·금 2단 날개(gi7) / 심연 보라·청록 균열(gi9)은 magenta 키의 keyness(min(r,b)-g)가 하이라이트를 투명으로 먹으므로 green 키 사용",
+   "raw_size": [
+    1024,
+    1024
+   ],
+   "png_size": [
+    719,
+    946
+   ],
+   "content_size": [
+    699,
+    926
+   ],
+   "content_pct_of_canvas": [
+    68.3,
+    90.4
+   ],
+   "trim_box_raw": [
+    148,
+    39,
+    867,
+    985
+   ],
+   "bbox_raw": [
+    158,
+    49,
+    857,
+    975
+   ],
+   "content_bbox_in_trim": [
+    10,
+    10,
+    709,
+    936
+   ],
+   "pad_px": 10,
+   "solid_px": 607803,
+   "leftover_bg_px": 0,
+   "border_opaque_frac": 0.0,
+   "edge_px": 13616,
+   "edge_keyness_mean": -9.39,
+   "edge_keyness_p90": -4.0,
+   "edge_keyness_mean_legacy_unmix": -38.99,
+   "edge_bleed": true,
+   "ring_despill_px": 3334,
+   "edge_green_artifact_px": 0,
+   "edge_magenta_artifact_px": 19,
+   "chroma_spill_px": 0,
+   "key_fringe_px": 0,
+   "edge_key_tint_px": 0,
+   "pad5_max_alpha": 0,
+   "holes_total": 0,
+   "components_n": 1,
+   "components_top_px": [
+    607803
+   ],
+   "outline_median_px": 21,
+   "outline_mean_px": 32.1,
+   "geometry": {
+    "species": "grimoire",
+    "content_w": 699,
+    "content_h": 926,
+    "aspect": 0.7549,
+    "solid_px": 607803,
+    "canvas_pct": [
+     97.2,
+     97.9
+    ],
+    "centroid_x_pct": 50.1,
+    "centroid_y_pct": 50.3,
+    "left_half_frac": 0.497
+   },
+   "geometry_gate_pass": true,
+   "geometry_gate_fails": [],
+   "growth_vs_prev": {
+    "vs": "grimoire_gi5",
+    "w_ratio": 1.0417,
+    "h_ratio": 1.03,
+    "area_ratio": 1.073,
+    "solid_ratio": 1.0608,
+    "strict_w": true,
+    "strict_h": true,
+    "strict_solid": true
+   },
+   "framing_input": {
+    "prev_content_h": 899,
+    "input_content_h": 924,
+    "zoom": 1.0278
+   },
+   "detail_metrics": {
+    "sat_frac": 0.1676,
+    "bright_frac": 0.0655,
+    "glow_frac": 0.0061,
+    "edge_density": 0.375
+   },
+   "anchor_engine": {
+    "engine_slot": "grimoire",
+    "fx": 0.49667,
+    "fy": 0.5,
+    "note": "피벗 = 표지 중앙(이미지 중앙 50%). 표지 정면, 책등 왼쪽 · 걸쇠/페이지 오른쪽.",
+    "metric": "centroid_x_pct / centroid_y_pct (gi0 49.6 / 50.3) · aspect(w/h, gi0 0.744) · left_half_frac"
+   },
+   "added_ko": "진홍 발광 룬 링(금 프레임)+프레임 룬 · 금 날개 모서리 브래킷(날개 포인트+금 필리그리+보석 스터드) · 금 다이아몬드 세팅 대형 진홍 발광 보석 · 금 프레임+진홍 엣지 광 · 금 걸쇠(진홍 보석)·진홍 가죽",
+   "description_en": "legendary crimson-gold grimoire: dark charcoal leather cover with a glowing crimson-red rune ring around the center diamond framed by gold lines and crimson glyphs at the frame corners, lavish gold winged corner brackets with upswept wing-like points, gold filigree and red gem studs, gold diamond setting holding a large faceted glowing crimson-red gem, rich gold frame border with filigree and crimson edge highlight, larger gold clasp with crimson gem, gold spine bands with small red gems, deep crimson leather edges",
+   "raw_sha256": "568282c9b5b1110d3b2084e136f201fd25386939758dcf19a3e48543935cfa4c",
+   "png_sha256": "93550e60e78f061472f003b3af65b9523e8f09f57e449aaacad2094493347f76",
+   "sha256": "93550e60e78f061472f003b3af65b9523e8f09f57e449aaacad2094493347f76",
+   "qa": {
+    "pass": true,
+    "leftover_bg_px": 0,
+    "chroma_spill_px": 0,
+    "key_fringe_px": 0,
+    "edge_key_tint_px": 0,
+    "holes_total": 0,
+    "components_n": 1,
+    "border_opaque_frac": 0.0,
+    "pad5_max_alpha": 0,
+    "pad_px": 10,
+    "edge_bleed": true,
+    "ring_despill_px": 3334,
+    "edge_keyness_mean": -9.39,
+    "edge_keyness_p90": -4.0,
+    "outline_median_px": 21,
+    "outline_mean_px": 32.1
+   }
+  },
+  "grimoire_gi7": {
+   "raw": "grimoire/raw/grimoire_gi7.png",
+   "png": "grimoire/png/grimoire_gi7.png",
+   "species": "grimoire",
+   "gi": 7,
+   "gi_name_ko": "신화",
+   "gi_name_en": "mythic",
+   "key": "green #00FF00",
+   "chroma_key_reason": "예외 키 #00FF00 — 진홍 발광 룬(gi6) / 진홍·금 2단 날개(gi7) / 심연 보라·청록 균열(gi9)은 magenta 키의 keyness(min(r,b)-g)가 하이라이트를 투명으로 먹으므로 green 키 사용",
+   "raw_size": [
+    1024,
+    1024
+   ],
+   "png_size": [
+    744,
+    969
+   ],
+   "content_size": [
+    724,
+    949
+   ],
+   "content_pct_of_canvas": [
+    70.7,
+    92.7
+   ],
+   "trim_box_raw": [
+    144,
+    28,
+    888,
+    997
+   ],
+   "bbox_raw": [
+    154,
+    38,
+    878,
+    987
+   ],
+   "content_bbox_in_trim": [
+    10,
+    10,
+    734,
+    959
+   ],
+   "pad_px": 10,
+   "solid_px": 640257,
+   "leftover_bg_px": 0,
+   "border_opaque_frac": 0.0,
+   "edge_px": 12760,
+   "edge_keyness_mean": -6.96,
+   "edge_keyness_p90": -2.0,
+   "edge_keyness_mean_legacy_unmix": -58.36,
+   "edge_bleed": true,
+   "ring_despill_px": 3460,
+   "edge_green_artifact_px": 4,
+   "edge_magenta_artifact_px": 0,
+   "chroma_spill_px": 0,
+   "key_fringe_px": 0,
+   "edge_key_tint_px": 4,
+   "pad5_max_alpha": 0,
+   "holes_total": 0,
+   "components_n": 1,
+   "components_top_px": [
+    640257
+   ],
+   "outline_median_px": 15,
+   "outline_mean_px": 26.7,
+   "geometry": {
+    "species": "grimoire",
+    "content_w": 724,
+    "content_h": 949,
+    "aspect": 0.7629,
+    "solid_px": 640257,
+    "canvas_pct": [
+     97.3,
+     97.9
+    ],
+    "centroid_x_pct": 49.5,
+    "centroid_y_pct": 50.3,
+    "left_half_frac": 0.504
+   },
+   "geometry_gate_pass": true,
+   "geometry_gate_fails": [],
+   "growth_vs_prev": {
+    "vs": "grimoire_gi6",
+    "w_ratio": 1.0358,
+    "h_ratio": 1.0248,
+    "area_ratio": 1.0615,
+    "solid_ratio": 1.0534,
+    "strict_w": true,
+    "strict_h": true,
+    "strict_solid": true
+   },
+   "framing_input": {
+    "prev_content_h": 926,
+    "input_content_h": 948,
+    "zoom": 1.0238
+   },
+   "detail_metrics": {
+    "sat_frac": 0.1926,
+    "bright_frac": 0.0815,
+    "glow_frac": 0.0061,
+    "edge_density": 0.4326
+   },
+   "anchor_engine": {
+    "engine_slot": "grimoire",
+    "fx": 0.49667,
+    "fy": 0.5,
+    "note": "피벗 = 표지 중앙(이미지 중앙 50%). 표지 정면, 책등 왼쪽 · 걸쇠/페이지 오른쪽.",
+    "metric": "centroid_x_pct / centroid_y_pct (gi0 49.6 / 50.3) · aspect(w/h, gi0 0.744) · left_half_frac"
+   },
+   "added_ko": "다층 룬 각인(진홍 룬 링+금 프레임+바깥 보조 룬 링+프레임 룬) · 2단 날개 포인트 대형 금 모서리 브래킷 · 더 큰 진홍 발광 보석+보석 스터드 · 두꺼운 금 프레임+진홍 엣지 광 · 대형 금 걸쇠·금 책등 리브",
+   "description_en": "mythic crimson-gold grimoire: multi-layered rune engraving — glowing crimson rune ring framed by gold lines + second outer ring of smaller crimson glyphs + crimson runes on the frame border, larger gold corner brackets with longer two-tiered wing-like points and denser gold filigree, larger faceted glowing crimson-red center gem with more red gem studs, thicker gold frame border with filigree and crimson edge highlight, larger gold clasp with big crimson gem and longer prongs, extra gold spine ribs with red gems",
+   "raw_sha256": "edce562476bd21ccd48b30c63d3964889d0e69145e78f0a9c20ea85856ae28b3",
+   "png_sha256": "2e7beca07fda99778c55dbecba50341067fd1221c03271e362d75f6c5d65e7a7",
+   "sha256": "2e7beca07fda99778c55dbecba50341067fd1221c03271e362d75f6c5d65e7a7",
+   "qa": {
+    "pass": true,
+    "leftover_bg_px": 0,
+    "chroma_spill_px": 0,
+    "key_fringe_px": 0,
+    "edge_key_tint_px": 4,
+    "holes_total": 0,
+    "components_n": 1,
+    "border_opaque_frac": 0.0,
+    "pad5_max_alpha": 0,
+    "pad_px": 10,
+    "edge_bleed": true,
+    "ring_despill_px": 3460,
+    "edge_keyness_mean": -6.96,
+    "edge_keyness_p90": -2.0,
+    "outline_median_px": 15,
+    "outline_mean_px": 26.7
+   }
+  },
+  "grimoire_gi8": {
+   "raw": "grimoire/raw/grimoire_gi8.png",
+   "png": "grimoire/png/grimoire_gi8.png",
+   "species": "grimoire",
+   "gi": 8,
+   "gi_name_ko": "태초",
+   "gi_name_en": "primordial",
+   "key": "magenta #FF00FF",
+   "chroma_key_reason": "기본 키 #FF00FF (목재·가죽·강철·청동·빙청강철·은+푸른 보석·흑철+금·금백 — 진홍/보라/청록 번짐 없음)",
+   "raw_size": [
+    1024,
+    1024
+   ],
+   "png_size": [
+    762,
+    994
+   ],
+   "content_size": [
+    742,
+    974
+   ],
+   "content_pct_of_canvas": [
+    72.5,
+    95.1
+   ],
+   "trim_box_raw": [
+    130,
+    15,
+    892,
+    1009
+   ],
+   "bbox_raw": [
+    140,
+    25,
+    882,
+    999
+   ],
+   "content_bbox_in_trim": [
+    10,
+    10,
+    752,
+    984
+   ],
+   "pad_px": 10,
+   "solid_px": 673740,
+   "leftover_bg_px": 0,
+   "border_opaque_frac": 0.0,
+   "edge_px": 12341,
+   "edge_keyness_mean": -13.69,
+   "edge_keyness_p90": -8.0,
+   "edge_keyness_mean_legacy_unmix": -52.83,
+   "edge_bleed": true,
+   "ring_despill_px": 3556,
+   "edge_green_artifact_px": 0,
+   "edge_magenta_artifact_px": 0,
+   "chroma_spill_px": 0,
+   "key_fringe_px": 0,
+   "edge_key_tint_px": 0,
+   "pad5_max_alpha": 0,
+   "holes_total": 0,
+   "components_n": 1,
+   "components_top_px": [
+    673740
+   ],
+   "outline_median_px": 5,
+   "outline_mean_px": 7.9,
+   "geometry": {
+    "species": "grimoire",
+    "content_w": 742,
+    "content_h": 974,
+    "aspect": 0.7618,
+    "solid_px": 673740,
+    "canvas_pct": [
+     97.4,
+     98.0
+    ],
+    "centroid_x_pct": 49.6,
+    "centroid_y_pct": 50.3,
+    "left_half_frac": 0.504
+   },
+   "geometry_gate_pass": true,
+   "geometry_gate_fails": [],
+   "growth_vs_prev": {
+    "vs": "grimoire_gi7",
+    "w_ratio": 1.0249,
+    "h_ratio": 1.0263,
+    "area_ratio": 1.0519,
+    "solid_ratio": 1.0523,
+    "strict_w": true,
+    "strict_h": true,
+    "strict_solid": true
+   },
+   "framing_input": {
+    "prev_content_h": 949,
+    "input_content_h": 973,
+    "zoom": 1.0253
+   },
+   "detail_metrics": {
+    "sat_frac": 0.3166,
+    "bright_frac": 0.2893,
+    "glow_frac": 0.0039,
+    "edge_density": 0.4792
+   },
+   "anchor_engine": {
+    "engine_slot": "grimoire",
+    "fx": 0.49667,
+    "fy": 0.5,
+    "note": "피벗 = 표지 중앙(이미지 중앙 50%). 표지 정면, 책등 왼쪽 · 걸쇠/페이지 오른쪽.",
+    "metric": "centroid_x_pct / centroid_y_pct (gi0 49.6 / 50.3) · aspect(w/h, gi0 0.744) · left_half_frac"
+   },
+   "added_ko": "금백 신광 가죽 표지+금백 발광 룬 링+태양 광선 인레이 · 이중 날개 금백 모서리 브래킷 · 다이아몬드 위 왕관형 금 크레스트+대형 금백 보석+소형 금 보석 2개 · 금백 프레임·금백 걸쇠·금백 책등",
+   "description_en": "primordial gold-white grimoire: pale ivory-gold radiant leather cover with brilliant golden sheen, radiant gold-white glowing rune ring and golden sun-ray inlay around the center diamond, double pair of layered golden-white wing corner brackets (large upper pair + smaller lower pair) with gold filigree, crown-shaped golden crest above the diamond, large glowing golden-white diamond gem in a gold crown setting flanked by two tiny gold gems, bright gold-white frame border with wing points, white-gold clasp with filigree, white-gold spine with gold ribs",
+   "raw_sha256": "f12711281eb3c7e41363c36ec8498204ac39cf75af15ca797d2f25212f44f07b",
+   "png_sha256": "17a1c5ba809b1bc7551c584cf40f7bdc60b3936a89bb2e64fa99b577907297a8",
+   "sha256": "17a1c5ba809b1bc7551c584cf40f7bdc60b3936a89bb2e64fa99b577907297a8",
+   "qa": {
+    "pass": true,
+    "leftover_bg_px": 0,
+    "chroma_spill_px": 0,
+    "key_fringe_px": 0,
+    "edge_key_tint_px": 0,
+    "holes_total": 0,
+    "components_n": 1,
+    "border_opaque_frac": 0.0,
+    "pad5_max_alpha": 0,
+    "pad_px": 10,
+    "edge_bleed": true,
+    "ring_despill_px": 3556,
+    "edge_keyness_mean": -13.69,
+    "edge_keyness_p90": -8.0,
+    "outline_median_px": 5,
+    "outline_mean_px": 7.9
+   }
+  },
+  "grimoire_gi9": {
+   "raw": "grimoire/raw/grimoire_gi9.png",
+   "png": "grimoire/png/grimoire_gi9.png",
+   "species": "grimoire",
+   "gi": 9,
+   "gi_name_ko": "심연",
+   "gi_name_en": "abyss",
+   "key": "green #00FF00",
+   "chroma_key_reason": "예외 키 #00FF00 — 진홍 발광 룬(gi6) / 진홍·금 2단 날개(gi7) / 심연 보라·청록 균열(gi9)은 magenta 키의 keyness(min(r,b)-g)가 하이라이트를 투명으로 먹으므로 green 키 사용",
+   "raw_size": [
+    1024,
+    1024
+   ],
+   "png_size": [
+    780,
+    1017
+   ],
+   "content_size": [
+    760,
+    997
+   ],
+   "content_pct_of_canvas": [
+    74.2,
+    97.4
+   ],
+   "trim_box_raw": [
+    122,
+    3,
+    902,
+    1020
+   ],
+   "bbox_raw": [
+    132,
+    13,
+    892,
+    1010
+   ],
+   "content_bbox_in_trim": [
+    10,
+    10,
+    770,
+    1007
+   ],
+   "pad_px": 10,
+   "solid_px": 707160,
+   "leftover_bg_px": 0,
+   "border_opaque_frac": 0.0,
+   "edge_px": 12475,
+   "edge_keyness_mean": -25.02,
+   "edge_keyness_p90": -15.0,
+   "edge_keyness_mean_legacy_unmix": -51.58,
+   "edge_bleed": true,
+   "ring_despill_px": 4438,
+   "edge_green_artifact_px": 167,
+   "edge_magenta_artifact_px": 48,
+   "chroma_spill_px": 0,
+   "key_fringe_px": 0,
+   "edge_key_tint_px": 167,
+   "pad5_max_alpha": 0,
+   "holes_total": 0,
+   "components_n": 1,
+   "components_top_px": [
+    707160
+   ],
+   "outline_median_px": 5,
+   "outline_mean_px": 8.3,
+   "geometry": {
+    "species": "grimoire",
+    "content_w": 760,
+    "content_h": 997,
+    "aspect": 0.7623,
+    "solid_px": 707160,
+    "canvas_pct": [
+     97.4,
+     98.0
+    ],
+    "centroid_x_pct": 49.6,
+    "centroid_y_pct": 50.3,
+    "left_half_frac": 0.504
+   },
+   "geometry_gate_pass": true,
+   "geometry_gate_fails": [],
+   "growth_vs_prev": {
+    "vs": "grimoire_gi8",
+    "w_ratio": 1.0243,
+    "h_ratio": 1.0236,
+    "area_ratio": 1.0484,
+    "solid_ratio": 1.0496,
+    "strict_w": true,
+    "strict_h": true,
+    "strict_solid": true
+   },
+   "framing_input": {
+    "prev_content_h": 974,
+    "input_content_h": 996,
+    "zoom": 1.0226
+   },
+   "detail_metrics": {
+    "sat_frac": 0.2379,
+    "bright_frac": 0.2503,
+    "glow_frac": 0.001,
+    "edge_density": 0.508
+   },
+   "anchor_engine": {
+    "engine_slot": "grimoire",
+    "fx": 0.49667,
+    "fy": 0.5,
+    "note": "피벗 = 표지 중앙(이미지 중앙 50%). 표지 정면, 책등 왼쪽 · 걸쇠/페이지 오른쪽.",
+    "metric": "centroid_x_pct / centroid_y_pct (gi0 49.6 / 50.3) · aspect(w/h, gi0 0.744) · left_half_frac"
+   },
+   "added_ko": "갈라진 심연 빛의 표지(보라 균열+청록 핵+측면 빛 균열) · 이중 날개 금백 모서리 브래킷(보라 내부 트림) · 대형 심연 보석(보라+청록 균열 핵)+청록 보석 2개+금백 왕관 크레스트 · 금백 프레임·보라 실 걸쇠·보라 보석 책등 — 최종 최대·최화려",
+   "description_en": "abyss supreme grimoire: pale gold-white cover of split light with a glowing abyssal violet rift and bright teal-cyan core + branching violet light-cracks, radiant gold-white runes with violet glow, grand double-winged golden-white corner brackets (large upper pair + smaller lower pair, abyssal-violet inner trim, gold filigree), large glowing abyssal gem (deep violet with bright teal-cyan cracked core) in a crown-shaped gold setting at the diamond center flanked by two small teal gems with a golden-white crown crest above, gold-white frame border with violet inner trim, white-gold clasp laced with violet thread and small violet gem, white-gold spine with violet gems",
+   "raw_sha256": "864bb4b74ba682bbf786a2c9edea310ef0342a1720ca5c6eb35cee7938527a6a",
+   "png_sha256": "736ee7f661cd8f9b38be5201b3cf7b83e6cff6e65dc9a39e5a31cefae14f819c",
+   "sha256": "736ee7f661cd8f9b38be5201b3cf7b83e6cff6e65dc9a39e5a31cefae14f819c",
+   "qa": {
+    "pass": true,
+    "leftover_bg_px": 0,
+    "chroma_spill_px": 0,
+    "key_fringe_px": 0,
+    "edge_key_tint_px": 167,
+    "holes_total": 0,
+    "components_n": 1,
+    "border_opaque_frac": 0.0,
+    "pad5_max_alpha": 0,
+    "pad_px": 10,
+    "edge_bleed": true,
+    "ring_despill_px": 4438,
+    "edge_keyness_mean": -25.02,
+    "edge_keyness_p90": -15.0,
+    "outline_median_px": 5,
+    "outline_mean_px": 8.3
+   }
+  }
+ }
+}
