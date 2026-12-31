@@ -1,0 +1,328 @@
+{
+  "pack": "tier10-vfx-mage-archer",
+  "game": "심연의 파편 : 균열 키우기",
+  "version": "v1.0.22",
+  "frame_w": 512,
+  "frame_h": 512,
+  "frames": 10,
+  "fps": 20,
+  "fps_range": "18~20 (per skill)",
+  "sheet_layout": "10x1 horizontal, 5120x512, equal 512px cells",
+  "frame_order": [
+    "f0 telegraph0",
+    "f1 telegraph1",
+    "f2 telegraph2(charge)",
+    "f3 release0",
+    "f4 release1",
+    "f5 release2(break)",
+    "f6 climax0",
+    "f7 climax1(peak)",
+    "f8 aftermath0",
+    "f9 aftermath1(fade)"
+  ],
+  "phases": {
+    "telegraph": [
+      0,
+      1,
+      2
+    ],
+    "release": [
+      3,
+      4,
+      5
+    ],
+    "climax": [
+      6,
+      7
+    ],
+    "aftermath": [
+      8,
+      9
+    ]
+  },
+  "alpha": "straight RGBA, authored directly in alpha (no chroma-key background)",
+  "sheets": {
+    "vfx_m_twin_tidal_wall": {
+      "file": "sheets/vfx_m_twin_tidal_wall.png",
+      "size": [
+        5120,
+        512
+      ],
+      "sha256": "c227c9e0dcafd0ebb88df8004e5dec6535cf2c73888f99c49c90bcf50dcfaeb0"
+    },
+    "vfx_m_supernova_meteor": {
+      "file": "sheets/vfx_m_supernova_meteor.png",
+      "size": [
+        5120,
+        512
+      ],
+      "sha256": "8baaa98dc7333cce38bb8b403a94a978e0cd1daa59669ba9892aa6493433790b"
+    },
+    "vfx_m_thunderstorm_array": {
+      "file": "sheets/vfx_m_thunderstorm_array.png",
+      "size": [
+        5120,
+        512
+      ],
+      "sha256": "83cd8feaf1bf557e5fa00570ab61462f358146d612eba3ff331f94153bf55143"
+    },
+    "vfx_a_celestial_arrow_rain": {
+      "file": "sheets/vfx_a_celestial_arrow_rain.png",
+      "size": [
+        5120,
+        512
+      ],
+      "sha256": "efdc74601fc7d197bc359478a3d4d19b3a20e9d594f43fa0c3a2231ef0ba3236"
+    },
+    "vfx_a_holy_bolt_pierce": {
+      "file": "sheets/vfx_a_holy_bolt_pierce.png",
+      "size": [
+        5120,
+        512
+      ],
+      "sha256": "b4db3e259fd41163c2ebff277bc8eb8d30d0e29a02e9f699bc553802fea0a4f5"
+    },
+    "vfx_a_frostfire_barrage": {
+      "file": "sheets/vfx_a_frostfire_barrage.png",
+      "size": [
+        5120,
+        512
+      ],
+      "sha256": "7fa02c221f938c0a09e7ade87eaec1ba6c744c14ca969ca9d1471e8fd2f88caf"
+    }
+  },
+  "skills": [
+    {
+      "id": "vfx_m_twin_tidal_wall",
+      "class": "마법사",
+      "element": "빙결/수",
+      "name": "양쪽 거대 파도 벽",
+      "color": "#38bdf8",
+      "color2": "#e0f2fe",
+      "fps": 18,
+      "blend_hint": "add",
+      "frames": 10,
+      "frame_files": [
+        "frames/vfx_m_twin_tidal_wall_f0.png",
+        "frames/vfx_m_twin_tidal_wall_f1.png",
+        "frames/vfx_m_twin_tidal_wall_f2.png",
+        "frames/vfx_m_twin_tidal_wall_f3.png",
+        "frames/vfx_m_twin_tidal_wall_f4.png",
+        "frames/vfx_m_twin_tidal_wall_f5.png",
+        "frames/vfx_m_twin_tidal_wall_f6.png",
+        "frames/vfx_m_twin_tidal_wall_f7.png",
+        "frames/vfx_m_twin_tidal_wall_f8.png",
+        "frames/vfx_m_twin_tidal_wall_f9.png"
+      ],
+      "frames_sha256": [
+        "ac04c30de92121858bfedb58a85530720d7814bbeb5060cfa360c96f1930ddff",
+        "2ea154845a4b21de3efda7fd620814502a40c86fb98dc4df1b89362c63049bb4",
+        "767ae0e7175f2121002b2c7e6c98207a9bc1014fefd4419c5c9aa19e82370bc2",
+        "5cdf4ee23c1cf929fd3d0ca2242d9207fcdf1fb6d703875817a9b57fdffec6b0",
+        "01173a88e37544f4c5d849fdef76753c0f5b60f6d6a677671b67091627ef3631",
+        "a747743b9916d299b9de52c0a86a879fd0588bfd0fb4d6500413352b2e307a90",
+        "911d33feb078a286fbddd5a46997532a34dd81690e135b8f4d562cc901cabf6b",
+        "f5c22f17aa835bc92d5b30b1d81e3b0e37559db5835bb2684380546b4b5faabc",
+        "85c957153a1cacd3cfe809adf230ca342bcf4e0048202c2a7bcb893f700a4887",
+        "3f500b9daf93aaf2a95c9c3b0cd8da97271a6f8c010d1b5ab0031bd586b80fb8"
+      ],
+      "sheet": "sheets/vfx_m_twin_tidal_wall.png",
+      "sheet_sha256": "c227c9e0dcafd0ebb88df8004e5dec6535cf2c73888f99c49c90bcf50dcfaeb0"
+    },
+    {
+      "id": "vfx_m_supernova_meteor",
+      "class": "마법사",
+      "element": "화염/암흑",
+      "name": "초신성 메테오",
+      "color": "#fb7185",
+      "color2": "#fbbf24",
+      "fps": 18,
+      "blend_hint": "normal",
+      "frames": 10,
+      "frame_files": [
+        "frames/vfx_m_supernova_meteor_f0.png",
+        "frames/vfx_m_supernova_meteor_f1.png",
+        "frames/vfx_m_supernova_meteor_f2.png",
+        "frames/vfx_m_supernova_meteor_f3.png",
+        "frames/vfx_m_supernova_meteor_f4.png",
+        "frames/vfx_m_supernova_meteor_f5.png",
+        "frames/vfx_m_supernova_meteor_f6.png",
+        "frames/vfx_m_supernova_meteor_f7.png",
+        "frames/vfx_m_supernova_meteor_f8.png",
+        "frames/vfx_m_supernova_meteor_f9.png"
+      ],
+      "frames_sha256": [
+        "806ca888ae3c00377cf8ea3983c7749e82b0a3667cbc0becef6de27fc44b8c7d",
+        "5cb098f6e03a2a96fbf7985a8a1e49ce466015501c5a4552ccfb41d0b1b15c82",
+        "26872c9c57cac39733c0a531bdd6b9bfa2d23c97def0fe36328668d5f12a5154",
+        "f549c8eafe7c3834db9ade660a2b573d9ec432635c33afad9ae32e77b6156159",
+        "25ebfa926e318663501edb5729551062d6b4f2fbaafc787b524f113c0601be67",
+        "75a6c835a4714cd9aaa7cd06eb4df65f1545d51e83c647ea17f548d168497126",
+        "0aedb0e9cc17c605aa6ad51517c42b59b6db92871b8535e4c5d016ede9aa01d6",
+        "61c2febc6145b828d9dfd3a9803a63009c4ea5adca5b096bce1e4c8e58aa7fde",
+        "d2d56f31ad3548c39a1ef7272f048d62915204430151a7f5c26d645fd553ac2b",
+        "4d2ae24aaab51c06a3ef105b1439c207de8976402ba6f0619ea600c0c46bc850"
+      ],
+      "sheet": "sheets/vfx_m_supernova_meteor.png",
+      "sheet_sha256": "8baaa98dc7333cce38bb8b403a94a978e0cd1daa59669ba9892aa6493433790b"
+    },
+    {
+      "id": "vfx_m_thunderstorm_array",
+      "class": "마법사",
+      "element": "번개",
+      "name": "낙뢰 폭풍",
+      "color": "#a855f7",
+      "color2": "#fef08a",
+      "fps": 20,
+      "blend_hint": "add",
+      "frames": 10,
+      "frame_files": [
+        "frames/vfx_m_thunderstorm_array_f0.png",
+        "frames/vfx_m_thunderstorm_array_f1.png",
+        "frames/vfx_m_thunderstorm_array_f2.png",
+        "frames/vfx_m_thunderstorm_array_f3.png",
+        "frames/vfx_m_thunderstorm_array_f4.png",
+        "frames/vfx_m_thunderstorm_array_f5.png",
+        "frames/vfx_m_thunderstorm_array_f6.png",
+        "frames/vfx_m_thunderstorm_array_f7.png",
+        "frames/vfx_m_thunderstorm_array_f8.png",
+        "frames/vfx_m_thunderstorm_array_f9.png"
+      ],
+      "frames_sha256": [
+        "3a076c299d72eda66ddfccbb331c3932cd5b2eb581b99cf551ad6bcb131f3310",
+        "b74af90c09adb4b500b18274e36b69643ecde2cfb76b621b024cb1701097ca58",
+        "bc69ead31b9c2594d40120fcfffbe5c939330417ab8a2dcf98a08965755a2f08",
+        "db0c3baa0555d7cd147b9603e08e6315fa66c124a23b13eb847a7ec757c68c44",
+        "9e0e2c598244b746e65515ffb1123ae9cd2f80188e61ca2c694a868725d2a95b",
+        "ca201f2016e15220e15f086ead2aee8d30029c068cddf8d035f649bfaec86367",
+        "73a4ebd86b8baa4b1c2836df7130ea25ef45172f7836565cbda405cfa3b04cb4",
+        "790b2d9db0bfcca744b3058b695fc90160ffbd25757bc08fd26b1ebcf49810fa",
+        "21ad6fa7c2dbfdf37e4fe0a911b27b57435f518bbba75fb79578f7e636315961",
+        "85d20368a3d6366c433f3d67409ac03a2191e4904ec3d78560d4faf95a3dd5b6"
+      ],
+      "sheet": "sheets/vfx_m_thunderstorm_array.png",
+      "sheet_sha256": "83cd8feaf1bf557e5fa00570ab61462f358146d612eba3ff331f94153bf55143"
+    },
+    {
+      "id": "vfx_a_celestial_arrow_rain",
+      "class": "궁수",
+      "element": "바람/빙결",
+      "name": "천공의 유성 화살비",
+      "color": "#7dd3fc",
+      "color2": "#fef9c3",
+      "fps": 20,
+      "blend_hint": "add",
+      "frames": 10,
+      "frame_files": [
+        "frames/vfx_a_celestial_arrow_rain_f0.png",
+        "frames/vfx_a_celestial_arrow_rain_f1.png",
+        "frames/vfx_a_celestial_arrow_rain_f2.png",
+        "frames/vfx_a_celestial_arrow_rain_f3.png",
+        "frames/vfx_a_celestial_arrow_rain_f4.png",
+        "frames/vfx_a_celestial_arrow_rain_f5.png",
+        "frames/vfx_a_celestial_arrow_rain_f6.png",
+        "frames/vfx_a_celestial_arrow_rain_f7.png",
+        "frames/vfx_a_celestial_arrow_rain_f8.png",
+        "frames/vfx_a_celestial_arrow_rain_f9.png"
+      ],
+      "frames_sha256": [
+        "bd33aeba2212beaef62b3b10b90177bb8d30a942228f8964577329f03af0d4be",
+        "e0045285e762b47834b7a305b8a40533f716f2de7ec59e3651697f207c9b5786",
+        "29529e67391766389aff18a9c357aff486068873a79b14d524dbb1cd724361b6",
+        "e4b09e498054f5ddeea811ec0e1adda7027c0cc1b43879344a6c3f657783e74e",
+        "8f8e8e6f584da42fe68da3b98bad4aad5e19028c09498121d8e9fde5e098c396",
+        "eead474cbfeeae777fb40ce18a686a7fc6de7668358561d6646b999391dfeeeb",
+        "166fc8791b73dbd1183796a42ad3197c30235fe99cf20e4de252d324ff103972",
+        "eb23cb29ac41e7a766262b61fff8064bccd905c9462169c68c466dbcb48f3d22",
+        "c43786fdc672aa4d166b7594ced880145fe500fc5b1e79142359b33858417509",
+        "6cacfbd52926ba594a8ef76c44a93ffbcacb1cd9aa2752f63c46eca4006324b5"
+      ],
+      "sheet": "sheets/vfx_a_celestial_arrow_rain.png",
+      "sheet_sha256": "efdc74601fc7d197bc359478a3d4d19b3a20e9d594f43fa0c3a2231ef0ba3236"
+    },
+    {
+      "id": "vfx_a_holy_bolt_pierce",
+      "class": "궁수",
+      "element": "성광",
+      "name": "성광 볼트 관통",
+      "color": "#fde047",
+      "color2": "#ffffff",
+      "fps": 20,
+      "blend_hint": "add",
+      "frames": 10,
+      "frame_files": [
+        "frames/vfx_a_holy_bolt_pierce_f0.png",
+        "frames/vfx_a_holy_bolt_pierce_f1.png",
+        "frames/vfx_a_holy_bolt_pierce_f2.png",
+        "frames/vfx_a_holy_bolt_pierce_f3.png",
+        "frames/vfx_a_holy_bolt_pierce_f4.png",
+        "frames/vfx_a_holy_bolt_pierce_f5.png",
+        "frames/vfx_a_holy_bolt_pierce_f6.png",
+        "frames/vfx_a_holy_bolt_pierce_f7.png",
+        "frames/vfx_a_holy_bolt_pierce_f8.png",
+        "frames/vfx_a_holy_bolt_pierce_f9.png"
+      ],
+      "frames_sha256": [
+        "3dbe1a78e073b1a7c44ea010e602517941c75ab747e548aebcd4c3cb8ba65fce",
+        "336fd039781e4a34343c056938e219537fbb65be194a60ba3293413959bb53f5",
+        "ad74093f66109b962c5b2bd59c766095d82ce84d3b67e33ed59bf5debf2de84b",
+        "431b285028db350790adb6abf090feb7a2aa7d095fefcbfadb96537d585aa7f9",
+        "e36ac539c569c7b8da16ff257aa599d0bb957e66b90b74669d77978a946b392a",
+        "74634a7f992c26f80770219e4c5a12245f05958ac3d61b975420c8d811b4d898",
+        "b78d186d97cb270b8a0efa4eb52b9ca3e0cf8775914896ea55757cc13c875750",
+        "166974f9c6606a773bd338eacfdb2f4458c3e35b5fe5de3ff46f48da35ee8cec",
+        "924a4cc597e941b99e70fc182be8de63dbcefb4890c67324c29a1032028d26f2",
+        "c043d11fa0ed1f41746f78229e765cd7901111ccc1b114f11206e46e564ff62a"
+      ],
+      "sheet": "sheets/vfx_a_holy_bolt_pierce.png",
+      "sheet_sha256": "b4db3e259fd41163c2ebff277bc8eb8d30d0e29a02e9f699bc553802fea0a4f5"
+    },
+    {
+      "id": "vfx_a_frostfire_barrage",
+      "class": "궁수",
+      "element": "화염/빙결",
+      "name": "빙염 폭격 사격",
+      "color": "#f97316",
+      "color2": "#38bdf8",
+      "fps": 18,
+      "blend_hint": "add",
+      "frames": 10,
+      "frame_files": [
+        "frames/vfx_a_frostfire_barrage_f0.png",
+        "frames/vfx_a_frostfire_barrage_f1.png",
+        "frames/vfx_a_frostfire_barrage_f2.png",
+        "frames/vfx_a_frostfire_barrage_f3.png",
+        "frames/vfx_a_frostfire_barrage_f4.png",
+        "frames/vfx_a_frostfire_barrage_f5.png",
+        "frames/vfx_a_frostfire_barrage_f6.png",
+        "frames/vfx_a_frostfire_barrage_f7.png",
+        "frames/vfx_a_frostfire_barrage_f8.png",
+        "frames/vfx_a_frostfire_barrage_f9.png"
+      ],
+      "frames_sha256": [
+        "583687911c33d5a2df241e14ee436d3fbcd082d503ada685ff21ccbec4b03adb",
+        "c3d9b84f9e89da2fd83555b839c9efd9a10ae278ab368b0e82ad20e211c1aeee",
+        "913f4873087a30346d6aa6f555f4e5a70a224a462689b6c74a5bb7b7799f8af7",
+        "b822ca29f6711cb632e5f15112f555bb76a2978e6c05d7a627cad1b115d5997b",
+        "84a7896eb50a5c02319129679d3c627c64c720b1fb9a908eedd5272692d3ddf6",
+        "94f7e4b02db27f263abfec6ec01f0752aa2b78566ae8f2a4b525def64498d54d",
+        "0c4bb6c1e7d2c09de9bc79dd387f81a1f9548229f019020b00d58efc2d592467",
+        "5f8431fd81840b95b918ad1c2865e5ce64ccccd06f69e1a87849b83af2fab69d",
+        "8657bfe3dc72e1b4edd51bed7ced562ea994e71dc091a464b36e90f9b3066279",
+        "f736ead757c28282bf5e5bac99b9f691534e3f8d6dd0f640e7bc7f764038cf0f"
+      ],
+      "sheet": "sheets/vfx_a_frostfire_barrage.png",
+      "sheet_sha256": "7fa02c221f938c0a09e7ade87eaec1ba6c744c14ca969ca9d1471e8fd2f88caf"
+    }
+  ],
+  "blend_hint": {
+    "vfx_m_twin_tidal_wall": "add",
+    "vfx_m_supernova_meteor": "normal",
+    "vfx_m_thunderstorm_array": "add",
+    "vfx_a_celestial_arrow_rain": "add",
+    "vfx_a_holy_bolt_pierce": "add",
+    "vfx_a_frostfire_barrage": "add"
+  },
+  "blend_hint_note": "add = additive/screen glow-style VFX (water, lightning, light arrows, holy light, frostfire); normal = straight alpha blend (supernova meteor: dark obsidian meteor head, smoke nebula)",
+  "sha256": "per frame in skills[].frames_sha256, per sheet in skills[].sheet_sha256 / sheets[]"
+}
