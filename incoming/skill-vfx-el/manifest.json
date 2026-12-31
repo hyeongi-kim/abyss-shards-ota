@@ -1,0 +1,298 @@
+{
+  "pack": "skill-vfx-el",
+  "game": "심연의 파편 : 균열 키우기",
+  "batch": 2,
+  "frame_w": 256,
+  "frame_h": 256,
+  "frames": 4,
+  "fps": 12,
+  "sheet_layout": "4x1 horizontal, 1024x256, equal 256px cells",
+  "frame_order": [
+    "telegraph(전조)",
+    "release(발생)",
+    "climax(절정)",
+    "aftermath(잔향)"
+  ],
+  "alpha": "straight RGBA, authored directly in alpha (no chroma-key background)",
+  "skills": [
+    {
+      "id": "vfx_meteor_burst",
+      "tier": "E",
+      "enemy_id": "al11",
+      "enemy": "화염 마법사",
+      "name": "메테오 폭발",
+      "color": "#fb923c",
+      "fps": 12,
+      "blend_hint": "normal",
+      "frame_files": [
+        "frames/vfx_meteor_burst_f0.png",
+        "frames/vfx_meteor_burst_f1.png",
+        "frames/vfx_meteor_burst_f2.png",
+        "frames/vfx_meteor_burst_f3.png"
+      ],
+      "frames_sha256": [
+        "db33759e1b1407fe7c301de1b22d712a5e734864578fe345213f851ca308dc6b",
+        "f106a481fdf52071bc7a9631fa5b2f1f2312c5e0f96ea73e6c992580a9d0e09a",
+        "534e55ce58ac3fc4f66e1f1333afa2d8e827e314720cd942c4ec878a311820f9",
+        "f1344f17b40a0a5865f7d8b582f8c82ed481ae41bd181036261744a7ee01522c"
+      ],
+      "sheet": "sheets/vfx_meteor_burst.png",
+      "sheet_sha256": "f624167e7202542e084e860494e87ef693163c20da9f066f920956b75d00c55d"
+    },
+    {
+      "id": "vfx_area_heal",
+      "tier": "E",
+      "enemy_id": "al12",
+      "enemy": "치유 성직자",
+      "name": "범위 치유",
+      "color": "#6ee7b7",
+      "fps": 12,
+      "blend_hint": "add",
+      "frame_files": [
+        "frames/vfx_area_heal_f0.png",
+        "frames/vfx_area_heal_f1.png",
+        "frames/vfx_area_heal_f2.png",
+        "frames/vfx_area_heal_f3.png"
+      ],
+      "frames_sha256": [
+        "5f41ccb7edf78f158a960cdb3bd91fe73a13e0e6c670afdd47761e9cc4760d3c",
+        "e357e4ca2ffd3f9ee44d89fce8b1ce93422d0b5bc06de071f001bda468abb858",
+        "90f5496f2b647cd61b4e3d6293a5385276a90b1a507c951bd7913a2d187eb3e5",
+        "e3f216157f849eb68359791984780978b665d13bc941b793f8f410439896a7bb"
+      ],
+      "sheet": "sheets/vfx_area_heal.png",
+      "sheet_sha256": "5c29ddf22e5307ebf3aed4316b5776b9f9697e5fa1aec5ee577458cd7112b803"
+    },
+    {
+      "id": "vfx_armor_pierce",
+      "tier": "E",
+      "enemy_id": "al13",
+      "enemy": "창기사",
+      "name": "갑옷 관통창",
+      "color": "#60a5fa",
+      "fps": 12,
+      "blend_hint": "normal",
+      "frame_files": [
+        "frames/vfx_armor_pierce_f0.png",
+        "frames/vfx_armor_pierce_f1.png",
+        "frames/vfx_armor_pierce_f2.png",
+        "frames/vfx_armor_pierce_f3.png"
+      ],
+      "frames_sha256": [
+        "0a1a35724e76aff9e66b44cf3e29445e7fb73613371eb321109368b5e7b88bb4",
+        "4ff122daf5c5ecf11542ad891e1d6a33ec3d2b21707e4fe68685576deeaed209",
+        "8a9541f6035a56b7f43046976593bf7dbf8deabeadd7475750faebacd7b43d0c",
+        "6ca6934da77869ce0584555410bd9dab087cbd0fc7680ca523a330c222497502"
+      ],
+      "sheet": "sheets/vfx_armor_pierce.png",
+      "sheet_sha256": "831dc4739e78667500b2d797285f4dbdf5671b3c5d33d63d2611407dc83bca4c"
+    },
+    {
+      "id": "vfx_heal_curse",
+      "tier": "E",
+      "enemy_id": "al14",
+      "enemy": "주술사",
+      "name": "회복 차단 저주",
+      "color": "#c084fc",
+      "fps": 12,
+      "blend_hint": "normal",
+      "frame_files": [
+        "frames/vfx_heal_curse_f0.png",
+        "frames/vfx_heal_curse_f1.png",
+        "frames/vfx_heal_curse_f2.png",
+        "frames/vfx_heal_curse_f3.png"
+      ],
+      "frames_sha256": [
+        "34d4108fa27686330419d5692321355c0cd4bf7b51d97dd85846895d23815377",
+        "ac789aa59a1fc637902d7a7c82dcaf6d35329e6fe2f2b96038b4a5beb2492cb6",
+        "abbce61c47264f3bd1bdf51b39381c5e367de2811f5ad9269376527148d93ae4",
+        "49880e4a8ebb5906d38216b55fea5d8a9ffaa597218a018835659f7913e5e520"
+      ],
+      "sheet": "sheets/vfx_heal_curse.png",
+      "sheet_sha256": "9f3587cc8b9102b1750b5b0172f32a7b12afe02a35df55f56c409a82bd996f6d"
+    },
+    {
+      "id": "vfx_shadow_stun",
+      "tier": "E",
+      "enemy_id": "al15",
+      "enemy": "그림자 암살자",
+      "name": "후방 침투 기절",
+      "color": "#a855f7",
+      "fps": 12,
+      "blend_hint": "normal",
+      "frame_files": [
+        "frames/vfx_shadow_stun_f0.png",
+        "frames/vfx_shadow_stun_f1.png",
+        "frames/vfx_shadow_stun_f2.png",
+        "frames/vfx_shadow_stun_f3.png"
+      ],
+      "frames_sha256": [
+        "182dbfb2c8a23f00a05613d3a63eb6ba4b67b28fa0eb040fe545fc32e445867a",
+        "9c8c9c9a1067eb6f8907ba990857dc5be165d8426f898c560425f0dec4f375ec",
+        "c28279451fbaf65f52036a685137422c515daf94ca159309bb7f58007bc5abc4",
+        "bfb97bd3a2ce1afee41a9e0f5cafecfca68afe8839651119c5c6fd2322c2b4f2"
+      ],
+      "sheet": "sheets/vfx_shadow_stun.png",
+      "sheet_sha256": "ce028d16855e6d599154ab70f1bbf33d2cbb2edbaae974344eab9cc6b5f02d19"
+    },
+    {
+      "id": "vfx_acid_flask",
+      "tier": "E",
+      "enemy_id": "al16",
+      "enemy": "황금 연금술사",
+      "name": "산성 물약",
+      "color": "#facc15",
+      "fps": 12,
+      "blend_hint": "normal",
+      "frame_files": [
+        "frames/vfx_acid_flask_f0.png",
+        "frames/vfx_acid_flask_f1.png",
+        "frames/vfx_acid_flask_f2.png",
+        "frames/vfx_acid_flask_f3.png"
+      ],
+      "frames_sha256": [
+        "f88e4890f917199636fb671ec85f1969aba75b71a4532f25c0b9a350302b43c7",
+        "243e2da19ec82dd8c9ae82d7b5eb1734ec91ccdff9bb7079ff0688d9bbb59834",
+        "b04f63544b2fde0fcf1ec94b2030d01bee4cdeb8a12d36df80b8812ac6c9cfae",
+        "e0a557a948b224dcd5978fa809472354fa1b212f4e590abbe2df461949bc0e13"
+      ],
+      "sheet": "sheets/vfx_acid_flask.png",
+      "sheet_sha256": "b79e0a6a163aac78d762ffc7727fe9941a4612b96d521ba623b88039c82d3344"
+    },
+    {
+      "id": "vfx_chain_thunder",
+      "tier": "L",
+      "enemy_id": "al17",
+      "enemy": "번개 정령",
+      "name": "연쇄 썬더스톰",
+      "color": "#fde047",
+      "fps": 12,
+      "blend_hint": "add",
+      "frame_files": [
+        "frames/vfx_chain_thunder_f0.png",
+        "frames/vfx_chain_thunder_f1.png",
+        "frames/vfx_chain_thunder_f2.png",
+        "frames/vfx_chain_thunder_f3.png"
+      ],
+      "frames_sha256": [
+        "b54b8ca2ec59cc046953a3451507d65b72e5e02ae5488bb64cdbfcef5d256333",
+        "dcd2806dd9fe9e8953fb2c5c9689098a5cabd93e4032ab3eb84d057cbd36792e",
+        "4d78dcf8720dd5b0a778aabddccd704a5a089216eac2f53a1da3de3e854637cf",
+        "742e106880d0cfb684cd62c5e891e3edec4c82e234e52fd890b34e8c0f02f6c1"
+      ],
+      "sheet": "sheets/vfx_chain_thunder.png",
+      "sheet_sha256": "f037939f3f50fe60c02483953f82dca4ec95cb787143cddb89d76d0fb73c0f27"
+    },
+    {
+      "id": "vfx_dark_slash",
+      "tier": "L",
+      "enemy_id": "al18",
+      "enemy": "심연 흑기사",
+      "name": "암흑 참격",
+      "color": "#7c3aed",
+      "fps": 12,
+      "blend_hint": "normal",
+      "frame_files": [
+        "frames/vfx_dark_slash_f0.png",
+        "frames/vfx_dark_slash_f1.png",
+        "frames/vfx_dark_slash_f2.png",
+        "frames/vfx_dark_slash_f3.png"
+      ],
+      "frames_sha256": [
+        "e22d775c51fbe3573265267332e4914d10473234a2181e2977a605e68b649353",
+        "f266288b4c1c9e1d60a0bc3f1d04dcd738447921a46512b59ac9bac0bdc000b2",
+        "b46fb75c57825d77e3de4f3b81aab6c11cf2e0b7c734bccf658dd86e6b0b696e",
+        "246b970e03e4e7f7e7991203eef922ec6e392d7880a0d1faf4f3a41e92018694"
+      ],
+      "sheet": "sheets/vfx_dark_slash.png",
+      "sheet_sha256": "1ebbae90bca53b5485acc63f68d1c1fce574ce9c867f8e9e3f8568a4e3e8794a"
+    },
+    {
+      "id": "vfx_frost_shield",
+      "tier": "L",
+      "enemy_id": "al19",
+      "enemy": "서리 발키리",
+      "name": "빙결 보호막",
+      "color": "#93c5fd",
+      "fps": 12,
+      "blend_hint": "normal",
+      "frame_files": [
+        "frames/vfx_frost_shield_f0.png",
+        "frames/vfx_frost_shield_f1.png",
+        "frames/vfx_frost_shield_f2.png",
+        "frames/vfx_frost_shield_f3.png"
+      ],
+      "frames_sha256": [
+        "c88bde2a5dd0bb80b72b2ff12d8332a285ccecd192d501a0f308cdcf3a87f1ff",
+        "4d2481ef438fc1c4455ceb3009a9bafff57283ae31794784b19a04c648b64879",
+        "a368f82e51a9accca6fe6237ab76d2c982ef39fc6bb3dfa3a9b3ba1c08381c94",
+        "3a425b9fc2c08a4d5ebd9935b17d698c3ee657f39a93f7edaf9240b6af105cfb"
+      ],
+      "sheet": "sheets/vfx_frost_shield.png",
+      "sheet_sha256": "ae362f94a93b730823dfa5f16448345c90f89d7979a2cb06a407690a35ea3fa6"
+    },
+    {
+      "id": "vfx_champ_charge",
+      "tier": "L",
+      "enemy_id": "al20",
+      "enemy": "투기장 챔피언",
+      "name": "보호막 파괴 돌진",
+      "color": "#f472b6",
+      "fps": 12,
+      "blend_hint": "add",
+      "frame_files": [
+        "frames/vfx_champ_charge_f0.png",
+        "frames/vfx_champ_charge_f1.png",
+        "frames/vfx_champ_charge_f2.png",
+        "frames/vfx_champ_charge_f3.png"
+      ],
+      "frames_sha256": [
+        "0b73d4a322c39d001bbf610758cac0a5861be8137625d9f462f4a72ccad91cb0",
+        "c8a9f8800934f04137213eedf4fd0f5a93c40896da781ff8604d4b4b9ecb1e63",
+        "830bd4465f48df4992eb66f9735a3b08a7437b02fe2dce51244e2ba156cdd29a",
+        "cd87b8506722158f0fd13d65c8b2edeca3ba6f4584e57286e838c2f0e4fc11e3"
+      ],
+      "sheet": "sheets/vfx_champ_charge.png",
+      "sheet_sha256": "0fa80a814822f2ea2d9f07b269aa76124f471cbb4669784f33396c64646bfcb6"
+    },
+    {
+      "id": "vfx_dragon_breath",
+      "tier": "L",
+      "enemy_id": "al21",
+      "enemy": "드래곤 테이머",
+      "name": "화룡 소환 브레스",
+      "color": "#f97316",
+      "fps": 12,
+      "blend_hint": "add",
+      "frame_files": [
+        "frames/vfx_dragon_breath_f0.png",
+        "frames/vfx_dragon_breath_f1.png",
+        "frames/vfx_dragon_breath_f2.png",
+        "frames/vfx_dragon_breath_f3.png"
+      ],
+      "frames_sha256": [
+        "fcc2b0028ca02e58781f805cbc5e0d716bcea427c97471b949a61e45d54163da",
+        "fc7d8bd20c5307e640f53307b26c6ee81d6ddc54141fbbffc0c8b0dfaadb2d19",
+        "5619fde908457758f366e0b19ee6d975d1f860e2c8fad11ab5f4e7f0f2d12992",
+        "a4947a60561854612648a8ea33ba916226169ddf194bcf78a19bbca4389343a4"
+      ],
+      "sheet": "sheets/vfx_dragon_breath.png",
+      "sheet_sha256": "dc6d0e8903e78d9a70b7095d57fb1cc72b82069f6b6e02d9d74c29ecde493a9b"
+    }
+  ],
+  "blend_hint": {
+    "vfx_meteor_burst": "normal",
+    "vfx_area_heal": "add",
+    "vfx_armor_pierce": "normal",
+    "vfx_heal_curse": "normal",
+    "vfx_shadow_stun": "normal",
+    "vfx_acid_flask": "normal",
+    "vfx_chain_thunder": "add",
+    "vfx_dark_slash": "normal",
+    "vfx_frost_shield": "normal",
+    "vfx_champ_charge": "add",
+    "vfx_dragon_breath": "add"
+  },
+  "blend_hint_note": "add = additive/screen glow-style VFX (energy, light, slashes, fire, heal); normal = straight alpha blend (solid or dark bodies: rock, steel/glass shards, curse mist/chains, shadow slashes, void crescent, ice dome)",
+  "sha256": "per frame in skills[].frames_sha256, per sheet in skills[].sheet_sha256"
+}
