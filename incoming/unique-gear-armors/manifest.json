@@ -1,0 +1,853 @@
+{
+  "pack": "unique-gear-armors",
+  "title": "《심연의 파편 : 균열 키우기》 4직업 고유 갑옷·투구 8세트 (Unique)",
+  "version": "1.0.0",
+  "created": "2026-12-31",
+  "parts_total": 16,
+  "hero_rig": {
+    "canvas": {
+      "torso": [
+        183,
+        230
+      ],
+      "helm": [
+        306,
+        314
+      ]
+    },
+    "pivot": {
+      "torso_origin": [
+        91.5,
+        213.4
+      ],
+      "helm_open": [
+        186.0,
+        240.0
+      ],
+      "helm_face_off": [
+        -4.0,
+        -57.0
+      ]
+    },
+    "face_asset": "mini-apps/spine-demo/assets/face_idle.png",
+    "note": "torso/helm same canvas & pivot as HERO_RIG v6.4 (identical to allies-parts / rig torso.png · helm.png)"
+  },
+  "rules": {
+    "chroma": "#00FF00 for green-key sets / #FF00FF for magenta-key sets (raw 1024)",
+    "pipeline": "key_rgba → despill_boundary_ring → cleanup_components → fill_large_holes(dark outline) → rig fit → bleed_edge_colors",
+    "limits": {
+      "residual_chroma_px": 0,
+      "spill_px": 0,
+      "holes_total": 0,
+      "components_n": 1,
+      "border_clip_px": 0,
+      "open_core_transparent_frac_min": 0.9
+    },
+    "no_aura_or_particles": true,
+    "standalone_parts_only": true
+  },
+  "sets": [
+    {
+      "set_id": "u_a_warrior_flamelord",
+      "name_ko": "화염군주",
+      "theme": "흑철 갑주 + 용암 균열 각인 + 뿔 달린 화염군주 투구",
+      "cls": "전사",
+      "key": "green",
+      "key_hex": "#00FF00",
+      "parts": {
+        "torso": {
+          "file": "u_a_warrior_flamelord/torso.png",
+          "size": [
+            183,
+            230
+          ],
+          "bbox": [
+            1,
+            1,
+            182,
+            229
+          ],
+          "solid_px": 28749,
+          "sha256": "9cdd785b4d76e9bd2698ffecbe1233797fafa02155c5c7b449a146bf3ea38a88",
+          "qa": {
+            "residual_chroma_px": 0,
+            "spill_px": 0,
+            "leftover_bg_px": 0,
+            "holes_total": 0,
+            "components_n": 1,
+            "border_clip_px": 0,
+            "edge_keyness_max": -6.0,
+            "raw_residual_chroma_px": 0,
+            "raw_spill_px": 0,
+            "raw_holes_filled_dark": 0
+          },
+          "silhouette_iou_vs_rig_torso": 0.7827,
+          "fit": {
+            "src_content": [
+              714,
+              798
+            ],
+            "scale": [
+              0.2535,
+              0.2857
+            ]
+          },
+          "pass": true
+        },
+        "helm": {
+          "file": "u_a_warrior_flamelord/helm.png",
+          "size": [
+            306,
+            314
+          ],
+          "bbox": [
+            4,
+            8,
+            305,
+            305
+          ],
+          "solid_px": 45779,
+          "sha256": "162f2bf5cbf10d74049c556cef047fd689e436e96fb37cdc565eb2527a47dcb0",
+          "qa": {
+            "residual_chroma_px": 0,
+            "spill_px": 0,
+            "leftover_bg_px": 0,
+            "holes_total": 0,
+            "components_n": 1,
+            "border_clip_px": 0,
+            "edge_keyness_max": -4.0,
+            "raw_residual_chroma_px": 0,
+            "raw_spill_px": 0,
+            "raw_holes_filled_dark": 0
+          },
+          "silhouette_iou_vs_rig_helm": 0.6338,
+          "open_core_transparent_frac": 0.9815,
+          "open_core_px": 10153,
+          "border_clip_px": 0,
+          "fit": {
+            "adj": {
+              "k": 0.9025,
+              "dx": -1.12,
+              "dy": -10.29
+            },
+            "bbox": [
+              4,
+              8,
+              305,
+              304
+            ],
+            "auto": {
+              "k": 0.8975,
+              "dx": -3.62,
+              "dy": -10.79
+            }
+          },
+          "pass": true
+        }
+      },
+      "pass_all": true
+    },
+    {
+      "set_id": "u_a_warrior_holylight",
+      "name_ko": "성광 용기사",
+      "theme": "금백색 천사 날개 견갑 갑옷 + 날개 장식 성광 투구",
+      "cls": "전사",
+      "key": "magenta",
+      "key_hex": "#FF00FF",
+      "parts": {
+        "torso": {
+          "file": "u_a_warrior_holylight/torso.png",
+          "size": [
+            183,
+            230
+          ],
+          "bbox": [
+            1,
+            1,
+            182,
+            229
+          ],
+          "solid_px": 29103,
+          "sha256": "e8b62da73ee2b584f02ad2bd4e31117837492d8fcc3165754d44ca4436852272",
+          "qa": {
+            "residual_chroma_px": 0,
+            "spill_px": 0,
+            "leftover_bg_px": 0,
+            "holes_total": 0,
+            "components_n": 1,
+            "border_clip_px": 0,
+            "edge_keyness_max": -2.0,
+            "raw_residual_chroma_px": 0,
+            "raw_spill_px": 0,
+            "raw_holes_filled_dark": 0
+          },
+          "silhouette_iou_vs_rig_torso": 0.7938,
+          "fit": {
+            "src_content": [
+              652,
+              838
+            ],
+            "scale": [
+              0.2776,
+              0.2721
+            ]
+          },
+          "pass": true
+        },
+        "helm": {
+          "file": "u_a_warrior_holylight/helm.png",
+          "size": [
+            306,
+            314
+          ],
+          "bbox": [
+            1,
+            11,
+            303,
+            308
+          ],
+          "solid_px": 51271,
+          "sha256": "2d5cd8c7e8771ef7229e255875aed6eb711fa7f885bcc9db47295d638dd86817",
+          "qa": {
+            "residual_chroma_px": 0,
+            "spill_px": 0,
+            "leftover_bg_px": 0,
+            "holes_total": 0,
+            "components_n": 1,
+            "border_clip_px": 0,
+            "edge_keyness_max": -4.0,
+            "raw_residual_chroma_px": 0,
+            "raw_spill_px": 0,
+            "raw_holes_filled_dark": 4
+          },
+          "silhouette_iou_vs_rig_helm": 0.7344,
+          "open_core_transparent_frac": 1.0,
+          "open_core_px": 10153,
+          "border_clip_px": 0,
+          "fit": {
+            "adj": {
+              "k": 0.9591,
+              "dx": 3.38,
+              "dy": -1.64
+            },
+            "bbox": [
+              1,
+              11,
+              303,
+              308
+            ],
+            "auto": {
+              "k": 0.9541,
+              "dx": 3.38,
+              "dy": -5.64
+            }
+          },
+          "pass": true
+        }
+      },
+      "pass_all": true
+    },
+    {
+      "set_id": "u_a_rogue_bloodmoon",
+      "name_ko": "혈월의 추적자",
+      "theme": "검붉은 초승달 문양 암살자 경갑 + 후드형 투구",
+      "cls": "도적",
+      "key": "green",
+      "key_hex": "#00FF00",
+      "parts": {
+        "torso": {
+          "file": "u_a_rogue_bloodmoon/torso.png",
+          "size": [
+            183,
+            230
+          ],
+          "bbox": [
+            1,
+            1,
+            182,
+            229
+          ],
+          "solid_px": 32715,
+          "sha256": "bbc6525e456cc5c313f8ef61ed84da3547ed206ab534873f96e1a5a1b943d30a",
+          "qa": {
+            "residual_chroma_px": 0,
+            "spill_px": 0,
+            "leftover_bg_px": 0,
+            "holes_total": 0,
+            "components_n": 1,
+            "border_clip_px": 0,
+            "edge_keyness_max": -4.0,
+            "raw_residual_chroma_px": 0,
+            "raw_spill_px": 0,
+            "raw_holes_filled_dark": 0
+          },
+          "silhouette_iou_vs_rig_torso": 0.8546,
+          "fit": {
+            "src_content": [
+              626,
+              763
+            ],
+            "scale": [
+              0.2891,
+              0.2988
+            ]
+          },
+          "pass": true
+        },
+        "helm": {
+          "file": "u_a_rogue_bloodmoon/helm.png",
+          "size": [
+            306,
+            314
+          ],
+          "bbox": [
+            29,
+            46,
+            298,
+            290
+          ],
+          "solid_px": 31423,
+          "sha256": "ecf75a7a641dcb9cb3be40fde8f81a429211e0569fa45427f7da1be13cb4e694",
+          "qa": {
+            "residual_chroma_px": 0,
+            "spill_px": 0,
+            "leftover_bg_px": 0,
+            "holes_total": 0,
+            "components_n": 1,
+            "border_clip_px": 0,
+            "edge_keyness_max": 2.0,
+            "raw_residual_chroma_px": 0,
+            "raw_spill_px": 0,
+            "raw_holes_filled_dark": 0
+          },
+          "silhouette_iou_vs_rig_helm": 0.5398,
+          "open_core_transparent_frac": 1.0,
+          "open_core_px": 10153,
+          "border_clip_px": 0,
+          "fit": {
+            "adj": {
+              "k": 1.0,
+              "dx": 11.53,
+              "dy": 28.61
+            },
+            "bbox": [
+              29,
+              46,
+              298,
+              290
+            ],
+            "auto": {
+              "k": 1.0,
+              "dx": 0.03,
+              "dy": 16.61
+            }
+          },
+          "pass": true
+        }
+      },
+      "pass_all": true
+    },
+    {
+      "set_id": "u_a_rogue_thunder",
+      "name_ko": "뇌전의 그림자",
+      "theme": "감청·황금 번개 문양 가죽갑옷 + 번개 깃털 마스크/후드",
+      "cls": "도적",
+      "key": "magenta",
+      "key_hex": "#FF00FF",
+      "parts": {
+        "torso": {
+          "file": "u_a_rogue_thunder/torso.png",
+          "size": [
+            183,
+            230
+          ],
+          "bbox": [
+            1,
+            1,
+            182,
+            229
+          ],
+          "solid_px": 31543,
+          "sha256": "9024ff82668b492c2c137ae19ad033c6ddba09417c249d91c6ff61b846985500",
+          "qa": {
+            "residual_chroma_px": 0,
+            "spill_px": 0,
+            "leftover_bg_px": 0,
+            "holes_total": 0,
+            "components_n": 1,
+            "border_clip_px": 0,
+            "edge_keyness_max": 6.0,
+            "raw_residual_chroma_px": 0,
+            "raw_spill_px": 0,
+            "raw_holes_filled_dark": 0
+          },
+          "silhouette_iou_vs_rig_torso": 0.843,
+          "fit": {
+            "src_content": [
+              639,
+              771
+            ],
+            "scale": [
+              0.2833,
+              0.2957
+            ]
+          },
+          "pass": true
+        },
+        "helm": {
+          "file": "u_a_rogue_thunder/helm.png",
+          "size": [
+            306,
+            314
+          ],
+          "bbox": [
+            33,
+            26,
+            297,
+            313
+          ],
+          "solid_px": 30321,
+          "sha256": "e87f5b7b92fc4bddee209125b4d0ac1ae32db3fe986cece2215dc85888cf045f",
+          "qa": {
+            "residual_chroma_px": 0,
+            "spill_px": 0,
+            "leftover_bg_px": 0,
+            "holes_total": 0,
+            "components_n": 1,
+            "border_clip_px": 0,
+            "edge_keyness_max": 6.0,
+            "raw_residual_chroma_px": 0,
+            "raw_spill_px": 0,
+            "raw_holes_filled_dark": 0
+          },
+          "silhouette_iou_vs_rig_helm": 0.4863,
+          "open_core_transparent_frac": 0.9826,
+          "open_core_px": 10153,
+          "border_clip_px": 0,
+          "fit": {
+            "adj": {
+              "k": 0.97,
+              "dx": 13.75,
+              "dy": 2.0
+            },
+            "bbox": [
+              33,
+              26,
+              297,
+              313
+            ],
+            "auto": {
+              "k": 1.0,
+              "dx": 1.75,
+              "dy": -9.5
+            }
+          },
+          "pass": true
+        }
+      },
+      "pass_all": true
+    },
+    {
+      "set_id": "u_a_mage_supernova",
+      "name_ko": "초신성 대현자",
+      "theme": "황금 태양 엠블럼 백금 로브 + 태양 관/모자",
+      "cls": "마법사",
+      "key": "magenta",
+      "key_hex": "#FF00FF",
+      "parts": {
+        "torso": {
+          "file": "u_a_mage_supernova/torso.png",
+          "size": [
+            183,
+            230
+          ],
+          "bbox": [
+            1,
+            1,
+            182,
+            229
+          ],
+          "solid_px": 33057,
+          "sha256": "96ed12c91ee3887919b7143ff2021c157bb1e9a7c92a29a9f403479142d2555a",
+          "qa": {
+            "residual_chroma_px": 0,
+            "spill_px": 0,
+            "leftover_bg_px": 0,
+            "holes_total": 0,
+            "components_n": 1,
+            "border_clip_px": 0,
+            "edge_keyness_max": -1.0,
+            "raw_residual_chroma_px": 0,
+            "raw_spill_px": 0,
+            "raw_holes_filled_dark": 0
+          },
+          "silhouette_iou_vs_rig_torso": 0.891,
+          "fit": {
+            "src_content": [
+              597,
+              758
+            ],
+            "scale": [
+              0.3032,
+              0.3008
+            ]
+          },
+          "pass": true
+        },
+        "helm": {
+          "file": "u_a_mage_supernova/helm.png",
+          "size": [
+            306,
+            314
+          ],
+          "bbox": [
+            11,
+            37,
+            305,
+            254
+          ],
+          "solid_px": 25348,
+          "sha256": "402f2d3a9aac1aa8136f16a78d73ff51f409003817fdec603b0ab10c9e3aed46",
+          "qa": {
+            "residual_chroma_px": 0,
+            "spill_px": 0,
+            "leftover_bg_px": 0,
+            "holes_total": 0,
+            "components_n": 1,
+            "border_clip_px": 0,
+            "edge_keyness_max": -1.0,
+            "raw_residual_chroma_px": 0,
+            "raw_spill_px": 0,
+            "raw_holes_filled_dark": 0
+          },
+          "silhouette_iou_vs_rig_helm": 0.444,
+          "open_core_transparent_frac": 0.9877,
+          "open_core_px": 10153,
+          "border_clip_px": 0,
+          "fit": {
+            "adj": {
+              "k": 0.7874,
+              "dx": -1.02,
+              "dy": -27.64
+            },
+            "bbox": [
+              11,
+              37,
+              305,
+              254
+            ],
+            "auto": {
+              "k": 0.8024,
+              "dx": -6.52,
+              "dy": -15.64
+            }
+          },
+          "pass": true
+        }
+      },
+      "pass_all": true
+    },
+    {
+      "set_id": "u_a_mage_frostocean",
+      "name_ko": "빙해의 지배자",
+      "theme": "산호·청백 빙정 로브 + 얼음 결정 왕관 모자",
+      "cls": "마법사",
+      "key": "magenta",
+      "key_hex": "#FF00FF",
+      "parts": {
+        "torso": {
+          "file": "u_a_mage_frostocean/torso.png",
+          "size": [
+            183,
+            230
+          ],
+          "bbox": [
+            1,
+            1,
+            182,
+            229
+          ],
+          "solid_px": 30809,
+          "sha256": "2fc18d38b6e52de0771f9125e3a800a6f1c66ea25d8a5d26ff3f36f34d8afeba",
+          "qa": {
+            "residual_chroma_px": 0,
+            "spill_px": 0,
+            "leftover_bg_px": 0,
+            "holes_total": 0,
+            "components_n": 1,
+            "border_clip_px": 0,
+            "edge_keyness_max": 6.0,
+            "raw_residual_chroma_px": 0,
+            "raw_spill_px": 0,
+            "raw_holes_filled_dark": 0
+          },
+          "silhouette_iou_vs_rig_torso": 0.8241,
+          "fit": {
+            "src_content": [
+              595,
+              851
+            ],
+            "scale": [
+              0.3042,
+              0.2679
+            ]
+          },
+          "pass": true
+        },
+        "helm": {
+          "file": "u_a_mage_frostocean/helm.png",
+          "size": [
+            306,
+            314
+          ],
+          "bbox": [
+            17,
+            53,
+            305,
+            241
+          ],
+          "solid_px": 24492,
+          "sha256": "6794a47eb936ee095c8b20778bd0a1c9fe943d39fc1d718821971cf54f238f8f",
+          "qa": {
+            "residual_chroma_px": 0,
+            "spill_px": 0,
+            "leftover_bg_px": 0,
+            "holes_total": 0,
+            "components_n": 1,
+            "border_clip_px": 0,
+            "edge_keyness_max": 7.0,
+            "raw_residual_chroma_px": 0,
+            "raw_spill_px": 0,
+            "raw_holes_filled_dark": 0
+          },
+          "silhouette_iou_vs_rig_helm": 0.428,
+          "open_core_transparent_frac": 0.963,
+          "open_core_px": 10153,
+          "border_clip_px": 0,
+          "fit": {
+            "adj": {
+              "k": 0.7716,
+              "dx": 1.3,
+              "dy": -15.34
+            },
+            "bbox": [
+              17,
+              53,
+              305,
+              241
+            ],
+            "auto": {
+              "k": 0.8016,
+              "dx": -6.7,
+              "dy": -3.34
+            }
+          },
+          "pass": true
+        }
+      },
+      "pass_all": true
+    },
+    {
+      "set_id": "u_a_archer_storm",
+      "name_ko": "폭풍우 사수",
+      "theme": "청금색 번개 깃털 경갑 + 바람 날개 사수 투구",
+      "cls": "궁수",
+      "key": "magenta",
+      "key_hex": "#FF00FF",
+      "parts": {
+        "torso": {
+          "file": "u_a_archer_storm/torso.png",
+          "size": [
+            183,
+            230
+          ],
+          "bbox": [
+            1,
+            1,
+            182,
+            229
+          ],
+          "solid_px": 27489,
+          "sha256": "76a6ce08abc87b47b937fbb0e78ee4f83b3467523a0bd5ec891b82b9e1365092",
+          "qa": {
+            "residual_chroma_px": 0,
+            "spill_px": 0,
+            "leftover_bg_px": 0,
+            "holes_total": 0,
+            "components_n": 1,
+            "border_clip_px": 0,
+            "edge_keyness_max": 6.0,
+            "raw_residual_chroma_px": 0,
+            "raw_spill_px": 0,
+            "raw_holes_filled_dark": 0
+          },
+          "silhouette_iou_vs_rig_torso": 0.7469,
+          "fit": {
+            "src_content": [
+              771,
+              758
+            ],
+            "scale": [
+              0.2348,
+              0.3008
+            ]
+          },
+          "pass": true
+        },
+        "helm": {
+          "file": "u_a_archer_storm/helm.png",
+          "size": [
+            306,
+            314
+          ],
+          "bbox": [
+            3,
+            1,
+            304,
+            309
+          ],
+          "solid_px": 47550,
+          "sha256": "d002b52bf77cab0765f73be37a957ff4884dcb976c4d4da22b2257116cb56f4c",
+          "qa": {
+            "residual_chroma_px": 0,
+            "spill_px": 0,
+            "leftover_bg_px": 0,
+            "holes_total": 0,
+            "components_n": 1,
+            "border_clip_px": 0,
+            "edge_keyness_max": 1.0,
+            "raw_residual_chroma_px": 0,
+            "raw_spill_px": 0,
+            "raw_holes_filled_dark": 0
+          },
+          "silhouette_iou_vs_rig_helm": 0.7091,
+          "open_core_transparent_frac": 0.9929,
+          "open_core_px": 10153,
+          "border_clip_px": 0,
+          "fit": {
+            "adj": {
+              "k": 0.9914,
+              "dx": 1.07,
+              "dy": -3.81
+            },
+            "bbox": [
+              3,
+              1,
+              304,
+              309
+            ],
+            "auto": {
+              "k": 0.9864,
+              "dx": -0.43,
+              "dy": -2.81
+            }
+          },
+          "pass": true
+        }
+      },
+      "pass_all": true
+    },
+    {
+      "set_id": "u_a_archer_firehawk",
+      "name_ko": "화염매 명사수",
+      "theme": "붉은 불꽃 깃털 가죽갑옷 + 황금 깃털 매 투구",
+      "cls": "궁수",
+      "key": "green",
+      "key_hex": "#00FF00",
+      "parts": {
+        "torso": {
+          "file": "u_a_archer_firehawk/torso.png",
+          "size": [
+            183,
+            230
+          ],
+          "bbox": [
+            1,
+            1,
+            182,
+            229
+          ],
+          "solid_px": 28418,
+          "sha256": "26f50afd2990d59c7871b560d29eae09b4896d5bc464259397bcb42b5073ad41",
+          "qa": {
+            "residual_chroma_px": 0,
+            "spill_px": 0,
+            "leftover_bg_px": 0,
+            "holes_total": 0,
+            "components_n": 1,
+            "border_clip_px": 0,
+            "edge_keyness_max": -18.0,
+            "raw_residual_chroma_px": 0,
+            "raw_spill_px": 0,
+            "raw_holes_filled_dark": 0
+          },
+          "silhouette_iou_vs_rig_torso": 0.7582,
+          "fit": {
+            "src_content": [
+              724,
+              759
+            ],
+            "scale": [
+              0.25,
+              0.3004
+            ]
+          },
+          "pass": true
+        },
+        "helm": {
+          "file": "u_a_archer_firehawk/helm.png",
+          "size": [
+            306,
+            314
+          ],
+          "bbox": [
+            19,
+            1,
+            300,
+            297
+          ],
+          "solid_px": 42910,
+          "sha256": "8513a9e1d2d36af79b164e30245dcf625fef3e73a825b5a9aa707b37ea1f141e",
+          "qa": {
+            "residual_chroma_px": 0,
+            "spill_px": 0,
+            "leftover_bg_px": 0,
+            "holes_total": 0,
+            "components_n": 1,
+            "border_clip_px": 0,
+            "edge_keyness_max": -18.0,
+            "raw_residual_chroma_px": 0,
+            "raw_spill_px": 0,
+            "raw_holes_filled_dark": 1
+          },
+          "silhouette_iou_vs_rig_helm": 0.6913,
+          "open_core_transparent_frac": 0.9884,
+          "open_core_px": 10153,
+          "border_clip_px": 0,
+          "fit": {
+            "adj": {
+              "k": 0.9351,
+              "dx": 6.63,
+              "dy": -10.26
+            },
+            "bbox": [
+              19,
+              1,
+              300,
+              297
+            ],
+            "auto": {
+              "k": 0.9701,
+              "dx": 0.13,
+              "dy": -0.26
+            }
+          },
+          "pass": true
+        }
+      },
+      "pass_all": true
+    }
+  ],
+  "sets_total": 8,
+  "parts_pass": 16
+}
