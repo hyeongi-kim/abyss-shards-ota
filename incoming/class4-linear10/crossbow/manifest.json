@@ -1,0 +1,1761 @@
+{
+ "pack": "prod-parts/equip-linear-10/crossbow",
+ "title": "《심연의 파편 : 균열 키우기》 10등급(gi0→gi9) 1줄 순차 진화 — crossbow 10장 (4직업 확장 · 궁수)",
+ "generated": "2026-12-31",
+ "chain_rule": "gi0 = 승인된 4직업 샘플 .work-class4-samples/crossbow_gi0_sample.png 의 그림을 바꾸지 않고(리샘플만) 1024×1024 magenta 키 캔버스 중앙에 긴 변 800 px(78.1%)로 합성 (이미지 모델 미사용). gi1..gi9 는 매 단계 직전 gi(n-1) 의 raw 를 크로마키로 뽑아 다음 타깃 키 배경 위에 재합성한 1장만 --edit 입력으로 사용 (다른 레퍼런스 없음). 직전 단계 RGBA 를 목표 가로 비율(83.0→94.4% of 1024, 단계마다 최소 +1.2% 강제, 최대 1004px)로 중앙 확대 재합성 → 크기 단조 증가 보장 (가로로 긴 석궁이 1024 캔버스 한계에 닿지 않도록 완만한 일정).",
+ "generator": "images CLI (1024x1024 RGB) → 자동 크로마키(키 자동 감지: magenta #FF00FF 기본 / green #00FF00 예외 gi6·gi7·gi9) → 언프리멀티플라이·디스필 → 엣지 링 키틴트 디스필(despill_boundary_ring) → bleed_edge_colors (.work-equip-linear-10/chromakey.py 함수 그대로 재사용) → 알파 bbox + 10px 패딩 트림 RGBA PNG",
+ "output_layout": "prod-parts/equip-linear-10/crossbow/{raw,png}/crossbow_gi{0..9}.png + manifest.json",
+ "shape_spec": "crossbow 10장 전부 가로 수평(너비 > 높이×1.05) 오른쪽(+x) 방향 — 왼쪽에 목재 개머리판(버트), 위쪽에 배럴/레일, 오른쪽 끝에 위아래로 벌어진 리커브 활채 2개 (오른쪽 25% 구간의 세로 스팬 > 왼쪽 15% 구간의 1.5배). **bolt_baked = false · string_baked = false — 전 등급 gi0~gi9 10장 모두 시위(줄)와 볼트(화살) 없음**: 활채 끝을 잇는 시위·케이블 없음, 레일 위 홈은 비어 있음 (엔진이 활과 동일하게 시위·볼트를 동적으로 그림). 추가 정합 근거: 전 10장 holes_total == 1(방아쇠울 구멍, gi0 샘플과 동일) — 활채 끝과 시위가 닫힌 고리를 이루지 않음.",
+ "chroma_key_table": {
+  "0": "magenta #FF00FF",
+  "1": "magenta #FF00FF",
+  "2": "magenta #FF00FF",
+  "3": "magenta #FF00FF",
+  "4": "magenta #FF00FF",
+  "5": "magenta #FF00FF",
+  "6": "green #00FF00",
+  "7": "green #00FF00",
+  "8": "magenta #FF00FF",
+  "9": "green #00FF00"
+ },
+ "chroma_key_note": "gi0~gi5 · gi8 = magenta #FF00FF (기본). gi6(진홍 룬·광택) · gi7(진홍·금 날개) · gi9(심연 보라·청록) = green #00FF00 예외 — magenta 키의 keyness(min(r,b)-g)가 진홍·보라·청록 하이라이트를 투명으로 먹기 때문. 전 20장 언프리멀티플라이+디스필+링 디스필+bleed_edge_colors → 다크 배경 키 색 엣지 0px.",
+ "enclosed_window_note": "내부 투명 창(holes_total)은 키 잔여물이 아니라 구조적으로 뚫려 있는 실제 투명 여백이다 — alpha=0 으로 완전히 키잉되어 잔여 크로마 픽셀 0, 경계 디스필 완료. crossbow 전 등급(gi0~gi9) 정확히 1곳 = 방아쇠울 안쪽(1.6~2.2k px) — 승인 샘플 crossbow_gi0 과 같은 구조이며, 그 외 새로 생긴 투명 창은 없다 (활채 끝을 시위가 가로지르면 생겼을 닫힌 창이 0개 → 시위 없음의 구조적 증거).",
+ "ladder": {
+  "0": {
+   "ko": "낡음/일반",
+   "en": "worn common",
+   "quiver_added_ko": "기초(승인 샘플 그대로) — 무광 낡은 갈색 가죽 통 · 무광 회철 입구 테두리 링·바닥 캡 · 3자루 화살(회철 화살촉·갈색 깃) · 오른쪽 가죽 끈 고리 · 박음질 솔기 (보석·발광 0)",
+   "crossbow_added_ko": "기초(승인 샘플 그대로) — 무광 목재 개머리판·총신 + 회철 배럴/레일·방아쇠울·리커브 활채 · 시위·볼트 없음 (장식·보석·발광 0)",
+   "key": "magenta #FF00FF"
+  },
+  "1": {
+   "ko": "튼튼",
+   "en": "sturdy",
+   "quiver_added_ko": "깔끔한 기본 가죽 통(십자 박음질) · 청동 입구 림 링 + 청동 리벳 열 · 청동 바닥 캡 + 청동 밴드·리벳 2개 · 끈 청동 버클·링 · 화살촉 아래 청동 칼라 + 가지런한 깃 (보석·발광 0)",
+   "crossbow_added_ko": "깔끔한 기본 목재 개머리판(베벨 엣지) · 배럴/레일 청동 칼라 밴드 + 청동 리벳 2개 · 청동 방아쇠울·방아쇠 · 청동 버트 플레이트 · 활채 강철 + 청동 엣지 밴드·둥근 청동 팁 캡 · 청동 스터드 (시위·볼트 없음, 보석·발광 0)",
+   "key": "magenta #FF00FF"
+  },
+  "2": {
+   "ko": "고급",
+   "en": "advanced",
+   "quiver_added_ko": "진한 금갈색 가죽 + 음각 스크롤 문양 · 계단식 이중 청동 림 밴드 + 입구 양옆 청동 코너 플레이트 · 계단식 청동 바닥 캡 + 스크롤 피니얼 · 끈 이중 청동 버클·스터드 · 화살 청동 칼라·강철 화살촉 확대 (보석·발광 0)",
+   "crossbow_added_ko": "진한 금갈색 목재 + 개머리판 음각 스크롤 문양 · 배럴/레일 청동 사이드 플레이트 + 스크롤 음각·리벳 열 · 이중 청동 밴드 · 계단식 청동 팁 캡(스크롤 피니얼) · 계단식 청동 버트 플레이트 · 방아쇠울 스크롤 컬 · 청동 스터드 열 (시위·볼트 없음, 보석 0)",
+   "key": "magenta #FF00FF"
+  },
+  "3": {
+   "ko": "희귀",
+   "en": "rare",
+   "quiver_added_ko": "빙청색 강철 림·바닥 캡(입체 베벨 패싯) + 뾰족한 청강철 입구 블레이드 가드 · 앞면 청강철 스파인 플레이트·스터드 · 네이비 가죽 + 청동 링 · 청강철 버클 · 뾰족한 청강철 화살촉 + 네이비 깃 (보석·발광 0)",
+   "crossbow_added_ko": "빙청색 강철 배럴/레일(입체 베벨 패싯) · 청강철 활채 + 뾰족한 블레이드 팁 + 보조 플레이트 · 청강철 버트 플레이트·사이드 플레이트·스터드 · 네이비 가죽 그립 랩 + 청동 링 · 청강철 방아쇠울·칼라 (시위·볼트 없음, 보석 0)",
+   "key": "magenta #FF00FF"
+  },
+  "4": {
+   "ko": "영웅",
+   "en": "hero",
+   "quiver_added_ko": "은강철 림·바닥 캡 + 입구 양옆 은 날개 크레스트 · 앞면 은 메달리온(은 세팅 푸른 보석 1개) · 은사 박음질 네이비 가죽 + 은 링 · 끈 은 버클·스터드 · 은 화살촉 + 은사 깃 (보석 1개, 발광 0)",
+   "crossbow_added_ko": "은강철 배럴/레일·활채·버트·사이드 플레이트 · 활채 끝 은 날개 팁 캡(위아래로 말린 훅) · 중앙 은 가드 칼라(위아래 사이드 훅) + 푸른 보석 1개(은 세팅) · 은사 네이비 그립 + 은 링 · 은 스터드 (시위·볼트 없음, 보석 1개)",
+   "key": "magenta #FF00FF"
+  },
+  "5": {
+   "ko": "고대",
+   "en": "ancient",
+   "quiver_added_ko": "흑철 림·바닥 캡·스파인·날개 크레스트 + 금 테두리·금 필리그리 · 앞면 금 인레이 선 + 금 각인 룬 열 시작 · 흑철+금 메달리온 + 호박금 보석 1개 · 금 밴드 흑탄 가죽·끈 · 흑철 화살촉 + 금사 깃 (보석 1개, 발광 0)",
+   "crossbow_added_ko": "흑철 배럴/레일·활채·버트·사이드 플레이트 + 금 인레이 선 · 개머리판 금 각인 룬 열 시작 · 흑철+금 날개 팁 캡 + 금 필리그리 · 흑철+금 중앙 가드(사이드 훅 4개) + 금 세팅 호박금 보석 1개 · 흑탄 목재 + 금 밴드 · 금 밴드 흑탄 가죽 그립 (시위·볼트 없음)",
+   "key": "magenta #FF00FF"
+  },
+  "6": {
+   "ko": "전설",
+   "en": "legendary",
+   "quiver_added_ko": "진홍 가죽 + 금사 엮음 · 진홍 발광 룬 열(금 프레임) + 림 주변 룬 · 금 날개 스파이크 림 크레스트 + 금 필리그리 + 붉은 보석 스터드 · 금 날개 메달리온 + 대형 진홍 보석 · 금 날개 바닥 캡 + 진홍 엣지 광 · 진홍 화살 깃 + 금 칼라 (보석 다수, 발광 진홍)",
+   "crossbow_added_ko": "진홍 발광 룬 열(개머리판, 금 프레임) + 배럴 룬 · 금 날개 블레이드 활채 팁 + 금 필리그리 + 붉은 보석 스터드 · 금 날개 스파이크 중앙 가드 + 대형 진홍 보석 · 금 날개 버트 플레이트 · 진홍 엣지 광 · 진홍 가죽+금사 그립 (시위·볼트 없음)",
+   "key": "green #00FF00"
+  },
+  "7": {
+   "ko": "신화",
+   "en": "mythic",
+   "quiver_added_ko": "다층 룬 각인(중앙 룬 열 + 양옆 보조 룬 열 + 림 룬) · 2단 날개 스파이크 대형 금 림 크레스트 · 2단 날개 금 메달리온 + 더 큰 진홍 보석 + 붉은 보석 스터드 · 2단 날개 금 바닥 캡 · 강한 진홍 엣지 광 · 길어진 화살(진홍 룬 밴드) + 진홍·금 깃",
+   "crossbow_added_ko": "다층 룬 각인(중앙 룬 열 + 양옆 보조 룬 열 + 배럴 룬) · 2단 날개 스파이크 대형 금 활채 팁 · 더 큰 진홍 보석 + 보석 스터드 · 길고 굽은 활채·강한 진홍 엣지 광 · 2단 날개 금 버트 플레이트 · 금 필리그리 밴드 추가 그립 (시위·볼트 없음)",
+   "key": "green #00FF00"
+  },
+  "8": {
+   "ko": "태초",
+   "en": "primordial",
+   "quiver_added_ko": "금백 신광 몸체 + 금백 발광 룬 + 태양 광선 인레이 · 이중 날개(상단 큰 날개 + 하단 작은 날개) 금백 림 크레스트 · 림 위 왕관형 금 크레스트 · 왕관 세팅 메달리온 + 대형 금백 보석 + 소형 금 보석 2개 · 이중 날개 메달리온·바닥 캡 · 금백 화살·깃",
+   "crossbow_added_ko": "금백 신광 배럴/활채 + 금백 발광 룬 + 태양 광선 인레이 · 이중 날개(상단 큰 날개 + 하단 작은 날개) 금백 활채 팁 · 중앙 가드 왕관형 금 크레스트 + 대형 금백 보석 + 소형 금 보석 2개 · 이중 날개 가드 · 금백 그립 · 금백 날개 버트 플레이트 (시위·볼트 없음)",
+   "key": "magenta #FF00FF"
+  },
+  "9": {
+   "ko": "심연",
+   "en": "abyss",
+   "quiver_added_ko": "갈라진 심연 빛의 몸체(보라 균열 + 청록 핵 + 측면 빛 균열) · 이중 날개 금백 림 크레스트(보라 내부 트림) · 높아진 보라 끝 왕관 크레스트 · 이중 날개 금백 메달리온 + 대형 심연 보석(보라+청록 균열 핵) + 청록 보석 2개 · 이중 날개 금백 바닥 캡 · 금·보라 실 끈 · 보라 룬 밴드 화살 — 최종 최대·최화려",
+   "crossbow_added_ko": "갈라진 심연 빛의 배럴·개머리판(보라 균열 + 청록 핵 + 측면 빛 균열) · 이중 날개 금백 활채 팁(보라 내부 트림) · 이중 날개 금백 중앙 가드 + 높은 보라 끝 왕관 크레스트 + 대형 심연 보석(보라+청록 균열 핵) + 청록 보석 2개 · 금·보라 실 그립 · 이중 날개 금백 버트 플레이트 — 최종 최대·최화려 (시위·볼트 없음)",
+   "key": "green #00FF00"
+  }
+ },
+ "monotonic": {
+  "strict_w": true,
+  "strict_h": true,
+  "strict_solid": true,
+  "qa_core_all_pass": true,
+  "strict_all": true
+ },
+ "tiers": [
+  {
+   "name": "crossbow_gi0",
+   "gi": 0,
+   "gi_name_ko": "낡음/일반",
+   "content_size": [
+    800,
+    444
+   ],
+   "solid_px": 90367,
+   "area": 355200,
+   "growth": null,
+   "detail": {
+    "sat_frac": 0.3456,
+    "bright_frac": 0.002,
+    "glow_frac": 0.0,
+    "edge_density": 0.2859
+   }
+  },
+  {
+   "name": "crossbow_gi1",
+   "gi": 1,
+   "gi_name_ko": "튼튼",
+   "content_size": [
+    850,
+    478
+   ],
+   "solid_px": 102256,
+   "area": 406300,
+   "growth": {
+    "vs": "crossbow_gi0",
+    "w_ratio": 1.0625,
+    "h_ratio": 1.0766,
+    "area_ratio": 1.1439,
+    "solid_ratio": 1.1316,
+    "strict_w": true,
+    "strict_h": true,
+    "strict_solid": true
+   },
+   "detail": {
+    "sat_frac": 0.3911,
+    "bright_frac": 0.0208,
+    "glow_frac": 0.0001,
+    "edge_density": 0.3286
+   }
+  },
+  {
+   "name": "crossbow_gi2",
+   "gi": 2,
+   "gi_name_ko": "고급",
+   "content_size": [
+    876,
+    496
+   ],
+   "solid_px": 109744,
+   "area": 434496,
+   "growth": {
+    "vs": "crossbow_gi1",
+    "w_ratio": 1.0306,
+    "h_ratio": 1.0377,
+    "area_ratio": 1.0694,
+    "solid_ratio": 1.0732,
+    "strict_w": true,
+    "strict_h": true,
+    "strict_solid": true
+   },
+   "detail": {
+    "sat_frac": 0.3769,
+    "bright_frac": 0.0341,
+    "glow_frac": 0.0,
+    "edge_density": 0.4379
+   }
+  },
+  {
+   "name": "crossbow_gi3",
+   "gi": 3,
+   "gi_name_ko": "희귀",
+   "content_size": [
+    887,
+    534
+   ],
+   "solid_px": 118684,
+   "area": 473658,
+   "growth": {
+    "vs": "crossbow_gi2",
+    "w_ratio": 1.0126,
+    "h_ratio": 1.0766,
+    "area_ratio": 1.0901,
+    "solid_ratio": 1.0815,
+    "strict_w": true,
+    "strict_h": true,
+    "strict_solid": true
+   },
+   "detail": {
+    "sat_frac": 0.3151,
+    "bright_frac": 0.0679,
+    "glow_frac": 0.0,
+    "edge_density": 0.4628
+   }
+  },
+  {
+   "name": "crossbow_gi4",
+   "gi": 4,
+   "gi_name_ko": "영웅",
+   "content_size": [
+    912,
+    569
+   ],
+   "solid_px": 129871,
+   "area": 518928,
+   "growth": {
+    "vs": "crossbow_gi3",
+    "w_ratio": 1.0282,
+    "h_ratio": 1.0655,
+    "area_ratio": 1.0956,
+    "solid_ratio": 1.0943,
+    "strict_w": true,
+    "strict_h": true,
+    "strict_solid": true
+   },
+   "detail": {
+    "sat_frac": 0.1939,
+    "bright_frac": 0.1002,
+    "glow_frac": 0.0007,
+    "edge_density": 0.505
+   }
+  },
+  {
+   "name": "crossbow_gi5",
+   "gi": 5,
+   "gi_name_ko": "고대",
+   "content_size": [
+    923,
+    574
+   ],
+   "solid_px": 132302,
+   "area": 529802,
+   "growth": {
+    "vs": "crossbow_gi4",
+    "w_ratio": 1.0121,
+    "h_ratio": 1.0088,
+    "area_ratio": 1.021,
+    "solid_ratio": 1.0187,
+    "strict_w": true,
+    "strict_h": true,
+    "strict_solid": true
+   },
+   "detail": {
+    "sat_frac": 0.0624,
+    "bright_frac": 0.0586,
+    "glow_frac": 0.001,
+    "edge_density": 0.4916
+   }
+  },
+  {
+   "name": "crossbow_gi6",
+   "gi": 6,
+   "gi_name_ko": "전설",
+   "content_size": [
+    937,
+    591
+   ],
+   "solid_px": 144611,
+   "area": 553767,
+   "growth": {
+    "vs": "crossbow_gi5",
+    "w_ratio": 1.0152,
+    "h_ratio": 1.0296,
+    "area_ratio": 1.0452,
+    "solid_ratio": 1.093,
+    "strict_w": true,
+    "strict_h": true,
+    "strict_solid": true
+   },
+   "detail": {
+    "sat_frac": 0.224,
+    "bright_frac": 0.0782,
+    "glow_frac": 0.0008,
+    "edge_density": 0.5566
+   }
+  },
+  {
+   "name": "crossbow_gi7",
+   "gi": 7,
+   "gi_name_ko": "신화",
+   "content_size": [
+    955,
+    662
+   ],
+   "solid_px": 165969,
+   "area": 632210,
+   "growth": {
+    "vs": "crossbow_gi6",
+    "w_ratio": 1.0192,
+    "h_ratio": 1.1201,
+    "area_ratio": 1.1417,
+    "solid_ratio": 1.1477,
+    "strict_w": true,
+    "strict_h": true,
+    "strict_solid": true
+   },
+   "detail": {
+    "sat_frac": 0.2666,
+    "bright_frac": 0.0982,
+    "glow_frac": 0.004,
+    "edge_density": 0.592
+   }
+  },
+  {
+   "name": "crossbow_gi8",
+   "gi": 8,
+   "gi_name_ko": "태초",
+   "content_size": [
+    967,
+    670
+   ],
+   "solid_px": 177588,
+   "area": 647890,
+   "growth": {
+    "vs": "crossbow_gi7",
+    "w_ratio": 1.0126,
+    "h_ratio": 1.0121,
+    "area_ratio": 1.0248,
+    "solid_ratio": 1.07,
+    "strict_w": true,
+    "strict_h": true,
+    "strict_solid": true
+   },
+   "detail": {
+    "sat_frac": 0.33,
+    "bright_frac": 0.2859,
+    "glow_frac": 0.0012,
+    "edge_density": 0.6281
+   }
+  },
+  {
+   "name": "crossbow_gi9",
+   "gi": 9,
+   "gi_name_ko": "심연",
+   "content_size": [
+    979,
+    821
+   ],
+   "solid_px": 216947,
+   "area": 803759,
+   "growth": {
+    "vs": "crossbow_gi8",
+    "w_ratio": 1.0124,
+    "h_ratio": 1.2254,
+    "area_ratio": 1.2406,
+    "solid_ratio": 1.2216,
+    "strict_w": true,
+    "strict_h": true,
+    "strict_solid": true
+   },
+   "detail": {
+    "sat_frac": 0.2148,
+    "bright_frac": 0.2614,
+    "glow_frac": 0.0004,
+    "edge_density": 0.6304
+   }
+  }
+ ],
+ "parts": {
+  "crossbow_gi0": {
+   "raw": "crossbow/raw/crossbow_gi0.png",
+   "png": "crossbow/png/crossbow_gi0.png",
+   "species": "crossbow",
+   "gi": 0,
+   "gi_name_ko": "낡음/일반",
+   "gi_name_en": "worn common",
+   "key": "magenta #FF00FF",
+   "chroma_key_reason": "기본 키 #FF00FF (가죽·목재·청강철·흑철+금·금백 — 진홍/보라/청록 번짐 없음)",
+   "raw_size": [
+    1024,
+    1024
+   ],
+   "png_size": [
+    820,
+    464
+   ],
+   "content_size": [
+    800,
+    444
+   ],
+   "content_pct_of_canvas": [
+    78.1,
+    43.4
+   ],
+   "trim_box_raw": [
+    102,
+    280,
+    922,
+    744
+   ],
+   "bbox_raw": [
+    112,
+    290,
+    912,
+    734
+   ],
+   "content_bbox_in_trim": [
+    10,
+    10,
+    810,
+    454
+   ],
+   "pad_px": 10,
+   "solid_px": 90367,
+   "leftover_bg_px": 0,
+   "border_opaque_frac": 0.0,
+   "edge_px": 7383,
+   "edge_keyness_mean": -4.78,
+   "edge_keyness_p90": 1.0,
+   "edge_keyness_mean_legacy_unmix": -58.02,
+   "edge_bleed": true,
+   "ring_despill_px": 2379,
+   "edge_green_artifact_px": 0,
+   "edge_magenta_artifact_px": 35,
+   "chroma_spill_px": 0,
+   "key_fringe_px": 0,
+   "edge_key_tint_px": 35,
+   "pad5_max_alpha": 0,
+   "holes_total": 1,
+   "holes": [
+    {
+     "area": 1650,
+     "cx": 498,
+     "cy": 560,
+     "w": 71,
+     "h": 33
+    }
+   ],
+   "components_n": 1,
+   "components_top_px": [
+    90367
+   ],
+   "outline_median_px": 13,
+   "outline_mean_px": 35.5,
+   "growth_vs_prev": null,
+   "framing_input": null,
+   "shape_check": {
+    "aspect_w_over_h": 1.807,
+    "horizontal": true,
+    "left_butt_span_px": 154,
+    "right_limbs_span_px": 441,
+    "limbs_at_right": true,
+    "trigger_guard_window_px": 1650,
+    "windows_total": 1,
+    "string_baked": false,
+    "bolt_baked": false,
+    "top_rail_groove_empty": true
+   },
+   "detail_metrics": {
+    "sat_frac": 0.3456,
+    "bright_frac": 0.002,
+    "glow_frac": 0.0,
+    "edge_density": 0.2859
+   },
+   "added_ko": "기초(승인 샘플 그대로) — 무광 목재 개머리판·총신 + 회철 배럴/레일·방아쇠울·리커브 활채 · 시위·볼트 없음 (장식·보석·발광 0)",
+   "description_en": "worn plain wooden crossbow (approved class4 gi0 sample), horizontal pointing right, stringless and boltless: dull matte weathered mid-brown wooden buttstock and body with wood grain and scratches, plain dull grey iron barrel / rail on top, grey iron trigger guard and trigger, two recurve grey steel bow limbs at the right end with rounded tips, plain iron band at the limb mount — zero ornament, no string, no bolt, no gem, no glow",
+   "raw_sha256": "982c3ccf58c3b05dae3bb0cba3cdeb87ac12e4b4b1df25dfb9448349405bd08b",
+   "png_sha256": "6efb998dc30aacde2d3a9a2e4be48db4d2af2d7a15a216991a9f0f105d62e5e0",
+   "sha256": "6efb998dc30aacde2d3a9a2e4be48db4d2af2d7a15a216991a9f0f105d62e5e0",
+   "qa": {
+    "pass": true,
+    "leftover_bg_px": 0,
+    "chroma_spill_px": 0,
+    "key_fringe_px": 0,
+    "edge_key_tint_px": 35,
+    "holes_total": 1,
+    "components_n": 1,
+    "border_opaque_frac": 0.0,
+    "pad5_max_alpha": 0,
+    "pad_px": 10,
+    "edge_bleed": true,
+    "ring_despill_px": 2379,
+    "edge_keyness_mean": -4.78,
+    "edge_keyness_p90": 1.0,
+    "outline_median_px": 13,
+    "outline_mean_px": 35.5
+   },
+   "bolt_baked": false,
+   "string_baked": false,
+   "gi0_source": ".work-class4-samples/crossbow_gi0_sample.png (approved sample; unchanged art, long side 800 px on the 1024 magenta canvas)"
+  },
+  "crossbow_gi1": {
+   "raw": "crossbow/raw/crossbow_gi1.png",
+   "png": "crossbow/png/crossbow_gi1.png",
+   "species": "crossbow",
+   "gi": 1,
+   "gi_name_ko": "튼튼",
+   "gi_name_en": "sturdy",
+   "key": "magenta #FF00FF",
+   "chroma_key_reason": "기본 키 #FF00FF (가죽·목재·청강철·흑철+금·금백 — 진홍/보라/청록 번짐 없음)",
+   "raw_size": [
+    1024,
+    1024
+   ],
+   "png_size": [
+    870,
+    498
+   ],
+   "content_size": [
+    850,
+    478
+   ],
+   "content_pct_of_canvas": [
+    83.0,
+    46.7
+   ],
+   "trim_box_raw": [
+    76,
+    263,
+    946,
+    761
+   ],
+   "bbox_raw": [
+    86,
+    273,
+    936,
+    751
+   ],
+   "content_bbox_in_trim": [
+    10,
+    10,
+    860,
+    488
+   ],
+   "pad_px": 10,
+   "solid_px": 102256,
+   "leftover_bg_px": 0,
+   "border_opaque_frac": 0.0,
+   "edge_px": 12374,
+   "edge_keyness_mean": -6.35,
+   "edge_keyness_p90": 3.0,
+   "edge_keyness_mean_legacy_unmix": -46.47,
+   "edge_bleed": true,
+   "ring_despill_px": 3121,
+   "edge_green_artifact_px": 0,
+   "edge_magenta_artifact_px": 681,
+   "chroma_spill_px": 0,
+   "key_fringe_px": 0,
+   "edge_key_tint_px": 681,
+   "pad5_max_alpha": 0,
+   "holes_total": 1,
+   "holes": [
+    {
+     "area": 1897,
+     "cx": 497,
+     "cy": 564,
+     "w": 76,
+     "h": 34
+    }
+   ],
+   "components_n": 1,
+   "components_top_px": [
+    102256
+   ],
+   "outline_median_px": 8,
+   "outline_mean_px": 29.7,
+   "growth_vs_prev": {
+    "vs": "crossbow_gi0",
+    "w_ratio": 1.0625,
+    "h_ratio": 1.0766,
+    "area_ratio": 1.1439,
+    "solid_ratio": 1.1316,
+    "strict_w": true,
+    "strict_h": true,
+    "strict_solid": true
+   },
+   "framing_input": {
+    "prev_content_size": [
+     800,
+     444
+    ],
+    "input_content_size": [
+     848,
+     470
+    ],
+    "zoom_long": 1.06,
+    "zoom_h": 1.0586
+   },
+   "shape_check": {
+    "aspect_w_over_h": 1.785,
+    "horizontal": true,
+    "left_butt_span_px": 167,
+    "right_limbs_span_px": 474,
+    "limbs_at_right": true,
+    "trigger_guard_window_px": 1897,
+    "windows_total": 1,
+    "string_baked": false,
+    "bolt_baked": false,
+    "top_rail_groove_empty": true
+   },
+   "detail_metrics": {
+    "sat_frac": 0.3911,
+    "bright_frac": 0.0208,
+    "glow_frac": 0.0001,
+    "edge_density": 0.3286
+   },
+   "added_ko": "깔끔한 기본 목재 개머리판(베벨 엣지) · 배럴/레일 청동 칼라 밴드 + 청동 리벳 2개 · 청동 방아쇠울·방아쇠 · 청동 버트 플레이트 · 활채 강철 + 청동 엣지 밴드·둥근 청동 팁 캡 · 청동 스터드 (시위·볼트 없음, 보석·발광 0)",
+   "description_en": "sturdy clean wooden crossbow, horizontal pointing right, stringless and boltless: neat smooth warm-brown polished wooden buttstock with crisp bevel and clean grain, clean bronze collar bands with two round bronze rivets on the barrel / rail, bronze trigger guard and trigger, plain bronze butt plate with thin bronze edge, clean spring-steel recurve bow limbs with thin bronze edge band and rounded bronze tip caps, small bronze stud on the stock — no string, no bolt, no gem, no glow",
+   "raw_sha256": "7b88426e1e3a82893ffd43ef93509c73657d9fea6a162d9312a648048d25f0db",
+   "png_sha256": "4c1780d13b13138040d56c27125404f4ae7544250698a0b58226fe500bfb1a81",
+   "sha256": "4c1780d13b13138040d56c27125404f4ae7544250698a0b58226fe500bfb1a81",
+   "qa": {
+    "pass": true,
+    "leftover_bg_px": 0,
+    "chroma_spill_px": 0,
+    "key_fringe_px": 0,
+    "edge_key_tint_px": 681,
+    "holes_total": 1,
+    "components_n": 1,
+    "border_opaque_frac": 0.0,
+    "pad5_max_alpha": 0,
+    "pad_px": 10,
+    "edge_bleed": true,
+    "ring_despill_px": 3121,
+    "edge_keyness_mean": -6.35,
+    "edge_keyness_p90": 3.0,
+    "outline_median_px": 8,
+    "outline_mean_px": 29.7
+   },
+   "bolt_baked": false,
+   "string_baked": false
+  },
+  "crossbow_gi2": {
+   "raw": "crossbow/raw/crossbow_gi2.png",
+   "png": "crossbow/png/crossbow_gi2.png",
+   "species": "crossbow",
+   "gi": 2,
+   "gi_name_ko": "고급",
+   "gi_name_en": "advanced",
+   "key": "magenta #FF00FF",
+   "chroma_key_reason": "기본 키 #FF00FF (가죽·목재·청강철·흑철+금·금백 — 진홍/보라/청록 번짐 없음)",
+   "raw_size": [
+    1024,
+    1024
+   ],
+   "png_size": [
+    896,
+    516
+   ],
+   "content_size": [
+    876,
+    496
+   ],
+   "content_pct_of_canvas": [
+    85.5,
+    48.4
+   ],
+   "trim_box_raw": [
+    59,
+    254,
+    955,
+    770
+   ],
+   "bbox_raw": [
+    69,
+    264,
+    945,
+    760
+   ],
+   "content_bbox_in_trim": [
+    10,
+    10,
+    886,
+    506
+   ],
+   "pad_px": 10,
+   "solid_px": 109744,
+   "leftover_bg_px": 0,
+   "border_opaque_frac": 0.0,
+   "edge_px": 12987,
+   "edge_keyness_mean": -5.3,
+   "edge_keyness_p90": 3.0,
+   "edge_keyness_mean_legacy_unmix": -41.94,
+   "edge_bleed": true,
+   "ring_despill_px": 3689,
+   "edge_green_artifact_px": 0,
+   "edge_magenta_artifact_px": 566,
+   "chroma_spill_px": 0,
+   "key_fringe_px": 0,
+   "edge_key_tint_px": 566,
+   "pad5_max_alpha": 0,
+   "holes_total": 1,
+   "holes": [
+    {
+     "area": 1954,
+     "cx": 498,
+     "cy": 565,
+     "w": 76,
+     "h": 36
+    }
+   ],
+   "components_n": 1,
+   "components_top_px": [
+    109744
+   ],
+   "outline_median_px": 9,
+   "outline_mean_px": 22.2,
+   "growth_vs_prev": {
+    "vs": "crossbow_gi1",
+    "w_ratio": 1.0306,
+    "h_ratio": 1.0377,
+    "area_ratio": 1.0694,
+    "solid_ratio": 1.0732,
+    "strict_w": true,
+    "strict_h": true,
+    "strict_solid": true
+   },
+   "framing_input": {
+    "prev_content_size": [
+     850,
+     478
+    ],
+    "input_content_size": [
+     864,
+     484
+    ],
+    "zoom_long": 1.0165,
+    "zoom_h": 1.0126
+   },
+   "shape_check": {
+    "aspect_w_over_h": 1.774,
+    "horizontal": true,
+    "left_butt_span_px": 196,
+    "right_limbs_span_px": 492,
+    "limbs_at_right": true,
+    "trigger_guard_window_px": 1954,
+    "windows_total": 1,
+    "string_baked": false,
+    "bolt_baked": false,
+    "top_rail_groove_empty": true
+   },
+   "detail_metrics": {
+    "sat_frac": 0.3769,
+    "bright_frac": 0.0341,
+    "glow_frac": 0.0,
+    "edge_density": 0.4379
+   },
+   "added_ko": "진한 금갈색 목재 + 개머리판 음각 스크롤 문양 · 배럴/레일 청동 사이드 플레이트 + 스크롤 음각·리벳 열 · 이중 청동 밴드 · 계단식 청동 팁 캡(스크롤 피니얼) · 계단식 청동 버트 플레이트 · 방아쇠울 스크롤 컬 · 청동 스터드 열 (시위·볼트 없음, 보석 0)",
+   "description_en": "advanced wooden-and-bronze crossbow, horizontal pointing right, stringless and boltless: richer golden-brown stained wood buttstock with light engraved scroll border, shaped bronze side plates with light scroll engraving and a rivet row on the barrel / rail, double thin bronze collar bands, shaped stepped bronze limb tip caps with small scroll finials, double bronze limb mount band with rivets, shaped stepped bronze butt plate with scroll finial, bronze trigger guard with a small scroll curl, row of bronze studs along the stock — no string, no bolt, no gem, no glow",
+   "raw_sha256": "0b15d084cc2afb8b9c658f68b9fbd39137699082323f0b97dcb67ae3639a3809",
+   "png_sha256": "c3f985aa4c357cc62127453375168176cdfa18079d988bd770664521b6c35cf6",
+   "sha256": "c3f985aa4c357cc62127453375168176cdfa18079d988bd770664521b6c35cf6",
+   "qa": {
+    "pass": true,
+    "leftover_bg_px": 0,
+    "chroma_spill_px": 0,
+    "key_fringe_px": 0,
+    "edge_key_tint_px": 566,
+    "holes_total": 1,
+    "components_n": 1,
+    "border_opaque_frac": 0.0,
+    "pad5_max_alpha": 0,
+    "pad_px": 10,
+    "edge_bleed": true,
+    "ring_despill_px": 3689,
+    "edge_keyness_mean": -5.3,
+    "edge_keyness_p90": 3.0,
+    "outline_median_px": 9,
+    "outline_mean_px": 22.2
+   },
+   "bolt_baked": false,
+   "string_baked": false
+  },
+  "crossbow_gi3": {
+   "raw": "crossbow/raw/crossbow_gi3.png",
+   "png": "crossbow/png/crossbow_gi3.png",
+   "species": "crossbow",
+   "gi": 3,
+   "gi_name_ko": "희귀",
+   "gi_name_en": "rare",
+   "key": "magenta #FF00FF",
+   "chroma_key_reason": "기본 키 #FF00FF (가죽·목재·청강철·흑철+금·금백 — 진홍/보라/청록 번짐 없음)",
+   "raw_size": [
+    1024,
+    1024
+   ],
+   "png_size": [
+    907,
+    554
+   ],
+   "content_size": [
+    887,
+    534
+   ],
+   "content_pct_of_canvas": [
+    86.6,
+    52.1
+   ],
+   "trim_box_raw": [
+    58,
+    235,
+    965,
+    789
+   ],
+   "bbox_raw": [
+    68,
+    245,
+    955,
+    779
+   ],
+   "content_bbox_in_trim": [
+    10,
+    10,
+    897,
+    544
+   ],
+   "pad_px": 10,
+   "solid_px": 118684,
+   "leftover_bg_px": 0,
+   "border_opaque_frac": 0.0,
+   "edge_px": 11489,
+   "edge_keyness_mean": -14.88,
+   "edge_keyness_p90": -2.0,
+   "edge_keyness_mean_legacy_unmix": -57.99,
+   "edge_bleed": true,
+   "ring_despill_px": 4390,
+   "edge_green_artifact_px": 48,
+   "edge_magenta_artifact_px": 17,
+   "chroma_spill_px": 0,
+   "key_fringe_px": 0,
+   "edge_key_tint_px": 17,
+   "pad5_max_alpha": 0,
+   "holes_total": 1,
+   "holes": [
+    {
+     "area": 1976,
+     "cx": 503,
+     "cy": 565,
+     "w": 77,
+     "h": 35
+    }
+   ],
+   "components_n": 1,
+   "components_top_px": [
+    118684
+   ],
+   "outline_median_px": 6,
+   "outline_mean_px": 15.7,
+   "growth_vs_prev": {
+    "vs": "crossbow_gi2",
+    "w_ratio": 1.0126,
+    "h_ratio": 1.0766,
+    "area_ratio": 1.0901,
+    "solid_ratio": 1.0815,
+    "strict_w": true,
+    "strict_h": true,
+    "strict_solid": true
+   },
+   "framing_input": {
+    "prev_content_size": [
+     876,
+     496
+    ],
+    "input_content_size": [
+     886,
+     502
+    ],
+    "zoom_long": 1.0114,
+    "zoom_h": 1.0121
+   },
+   "shape_check": {
+    "aspect_w_over_h": 1.664,
+    "horizontal": true,
+    "left_butt_span_px": 203,
+    "right_limbs_span_px": 532,
+    "limbs_at_right": true,
+    "trigger_guard_window_px": 1976,
+    "windows_total": 1,
+    "string_baked": false,
+    "bolt_baked": false,
+    "top_rail_groove_empty": true
+   },
+   "detail_metrics": {
+    "sat_frac": 0.3151,
+    "bright_frac": 0.0679,
+    "glow_frac": 0.0,
+    "edge_density": 0.4628
+   },
+   "added_ko": "빙청색 강철 배럴/레일(입체 베벨 패싯) · 청강철 활채 + 뾰족한 블레이드 팁 + 보조 플레이트 · 청강철 버트 플레이트·사이드 플레이트·스터드 · 네이비 가죽 그립 랩 + 청동 링 · 청강철 방아쇠울·칼라 (시위·볼트 없음, 보석 0)",
+   "description_en": "rare blue-steel crossbow, horizontal pointing right, stringless and boltless: bright ice-blue steel barrel / rail with sculpted 3D bevel facet ridges and empty top groove, bright ice-blue steel recurve bow limbs with sharp pointed blue-steel blade tips and secondary plates, pointed blue-steel butt plate, blue-steel side plate with pointed studs along the stock, deep navy leather wrap on the grip area behind the trigger with tan stitching and bronze rings, blue-steel trigger guard, blue-steel limb mount collar with bronze rivets — no string, no bolt, no gem, no glow",
+   "raw_sha256": "684661c1e2af4afa688a12f9181768dabf0d0ba6b21817d7f8c6a44e3db18d2e",
+   "png_sha256": "da81d60f41cc47e6c2ec6ece8b0b95af6d8fc42546817cfafcbd0c16df989b38",
+   "sha256": "da81d60f41cc47e6c2ec6ece8b0b95af6d8fc42546817cfafcbd0c16df989b38",
+   "qa": {
+    "pass": true,
+    "leftover_bg_px": 0,
+    "chroma_spill_px": 0,
+    "key_fringe_px": 0,
+    "edge_key_tint_px": 17,
+    "holes_total": 1,
+    "components_n": 1,
+    "border_opaque_frac": 0.0,
+    "pad5_max_alpha": 0,
+    "pad_px": 10,
+    "edge_bleed": true,
+    "ring_despill_px": 4390,
+    "edge_keyness_mean": -14.88,
+    "edge_keyness_p90": -2.0,
+    "outline_median_px": 6,
+    "outline_mean_px": 15.7
+   },
+   "bolt_baked": false,
+   "string_baked": false
+  },
+  "crossbow_gi4": {
+   "raw": "crossbow/raw/crossbow_gi4.png",
+   "png": "crossbow/png/crossbow_gi4.png",
+   "species": "crossbow",
+   "gi": 4,
+   "gi_name_ko": "영웅",
+   "gi_name_en": "hero",
+   "key": "magenta #FF00FF",
+   "chroma_key_reason": "기본 키 #FF00FF (가죽·목재·청강철·흑철+금·금백 — 진홍/보라/청록 번짐 없음)",
+   "raw_size": [
+    1024,
+    1024
+   ],
+   "png_size": [
+    932,
+    589
+   ],
+   "content_size": [
+    912,
+    569
+   ],
+   "content_pct_of_canvas": [
+    89.1,
+    55.6
+   ],
+   "trim_box_raw": [
+    39,
+    217,
+    971,
+    806
+   ],
+   "bbox_raw": [
+    49,
+    227,
+    961,
+    796
+   ],
+   "content_bbox_in_trim": [
+    10,
+    10,
+    922,
+    579
+   ],
+   "pad_px": 10,
+   "solid_px": 129871,
+   "leftover_bg_px": 0,
+   "border_opaque_frac": 0.0,
+   "edge_px": 16098,
+   "edge_keyness_mean": -11.22,
+   "edge_keyness_p90": -2.0,
+   "edge_keyness_mean_legacy_unmix": -52.55,
+   "edge_bleed": true,
+   "ring_despill_px": 5069,
+   "edge_green_artifact_px": 0,
+   "edge_magenta_artifact_px": 8,
+   "chroma_spill_px": 0,
+   "key_fringe_px": 0,
+   "edge_key_tint_px": 8,
+   "pad5_max_alpha": 0,
+   "holes_total": 1,
+   "holes": [
+    {
+     "area": 2051,
+     "cx": 503,
+     "cy": 566,
+     "w": 78,
+     "h": 36
+    }
+   ],
+   "components_n": 1,
+   "components_top_px": [
+    129871
+   ],
+   "outline_median_px": 4,
+   "outline_mean_px": 9.7,
+   "growth_vs_prev": {
+    "vs": "crossbow_gi3",
+    "w_ratio": 1.0282,
+    "h_ratio": 1.0655,
+    "area_ratio": 1.0956,
+    "solid_ratio": 1.0943,
+    "strict_w": true,
+    "strict_h": true,
+    "strict_solid": true
+   },
+   "framing_input": {
+    "prev_content_size": [
+     887,
+     534
+    ],
+    "input_content_size": [
+     898,
+     540
+    ],
+    "zoom_long": 1.0124,
+    "zoom_h": 1.0112
+   },
+   "shape_check": {
+    "aspect_w_over_h": 1.609,
+    "horizontal": true,
+    "left_butt_span_px": 240,
+    "right_limbs_span_px": 565,
+    "limbs_at_right": true,
+    "trigger_guard_window_px": 2051,
+    "windows_total": 1,
+    "string_baked": false,
+    "bolt_baked": false,
+    "top_rail_groove_empty": true
+   },
+   "detail_metrics": {
+    "sat_frac": 0.1939,
+    "bright_frac": 0.1002,
+    "glow_frac": 0.0007,
+    "edge_density": 0.505
+   },
+   "added_ko": "은강철 배럴/레일·활채·버트·사이드 플레이트 · 활채 끝 은 날개 팁 캡(위아래로 말린 훅) · 중앙 은 가드 칼라(위아래 사이드 훅) + 푸른 보석 1개(은 세팅) · 은사 네이비 그립 + 은 링 · 은 스터드 (시위·볼트 없음, 보석 1개)",
+   "description_en": "hero silver-steel crossbow, horizontal pointing right, stringless and boltless: bright polished silver-steel barrel / rail with empty top groove, limbs, butt plate, side plate and trigger guard with crisp bevels, silver winged tip caps on the bow limb tips (wing-like silver hooks sweeping up/out and down/out), silver guard collar at the center where barrel meets stock with upward-curving and downward-curving side hooks and one faceted light-blue diamond gem in a silver setting at the guard center, navy leather grip with silver wire wrap and silver rings, silver pointed studs on the side plate, silver winged butt plate — single blue gem, no string, no bolt, no gold, no glow",
+   "raw_sha256": "73f516e28f0240d26420efb055383a9837a6a1d71829df1c26e9603d985d1565",
+   "png_sha256": "e0c2e471cff05c2c3444bdfcf274b89f7d8bb81b4d9b0889a44b5a2591300d8b",
+   "sha256": "e0c2e471cff05c2c3444bdfcf274b89f7d8bb81b4d9b0889a44b5a2591300d8b",
+   "qa": {
+    "pass": true,
+    "leftover_bg_px": 0,
+    "chroma_spill_px": 0,
+    "key_fringe_px": 0,
+    "edge_key_tint_px": 8,
+    "holes_total": 1,
+    "components_n": 1,
+    "border_opaque_frac": 0.0,
+    "pad5_max_alpha": 0,
+    "pad_px": 10,
+    "edge_bleed": true,
+    "ring_despill_px": 5069,
+    "edge_keyness_mean": -11.22,
+    "edge_keyness_p90": -2.0,
+    "outline_median_px": 4,
+    "outline_mean_px": 9.7
+   },
+   "bolt_baked": false,
+   "string_baked": false
+  },
+  "crossbow_gi5": {
+   "raw": "crossbow/raw/crossbow_gi5.png",
+   "png": "crossbow/png/crossbow_gi5.png",
+   "species": "crossbow",
+   "gi": 5,
+   "gi_name_ko": "고대",
+   "gi_name_en": "ancient",
+   "key": "magenta #FF00FF",
+   "chroma_key_reason": "기본 키 #FF00FF (가죽·목재·청강철·흑철+금·금백 — 진홍/보라/청록 번짐 없음)",
+   "raw_size": [
+    1024,
+    1024
+   ],
+   "png_size": [
+    943,
+    594
+   ],
+   "content_size": [
+    923,
+    574
+   ],
+   "content_pct_of_canvas": [
+    90.1,
+    56.1
+   ],
+   "trim_box_raw": [
+    40,
+    215,
+    983,
+    809
+   ],
+   "bbox_raw": [
+    50,
+    225,
+    973,
+    799
+   ],
+   "content_bbox_in_trim": [
+    10,
+    10,
+    933,
+    584
+   ],
+   "pad_px": 10,
+   "solid_px": 132302,
+   "leftover_bg_px": 0,
+   "border_opaque_frac": 0.0,
+   "edge_px": 18620,
+   "edge_keyness_mean": -5.45,
+   "edge_keyness_p90": 2.0,
+   "edge_keyness_mean_legacy_unmix": -43.84,
+   "edge_bleed": true,
+   "ring_despill_px": 4563,
+   "edge_green_artifact_px": 282,
+   "edge_magenta_artifact_px": 174,
+   "chroma_spill_px": 0,
+   "key_fringe_px": 0,
+   "edge_key_tint_px": 174,
+   "pad5_max_alpha": 0,
+   "holes_total": 1,
+   "holes": [
+    {
+     "area": 2157,
+     "cx": 509,
+     "cy": 567,
+     "w": 80,
+     "h": 37
+    }
+   ],
+   "components_n": 1,
+   "components_top_px": [
+    132302
+   ],
+   "outline_median_px": 7,
+   "outline_mean_px": 17.3,
+   "growth_vs_prev": {
+    "vs": "crossbow_gi4",
+    "w_ratio": 1.0121,
+    "h_ratio": 1.0088,
+    "area_ratio": 1.021,
+    "solid_ratio": 1.0187,
+    "strict_w": true,
+    "strict_h": true,
+    "strict_solid": true
+   },
+   "framing_input": {
+    "prev_content_size": [
+     912,
+     569
+    ],
+    "input_content_size": [
+     922,
+     575
+    ],
+    "zoom_long": 1.011,
+    "zoom_h": 1.0105
+   },
+   "shape_check": {
+    "aspect_w_over_h": 1.612,
+    "horizontal": true,
+    "left_butt_span_px": 242,
+    "right_limbs_span_px": 570,
+    "limbs_at_right": true,
+    "trigger_guard_window_px": 2157,
+    "windows_total": 1,
+    "string_baked": false,
+    "bolt_baked": false,
+    "top_rail_groove_empty": true
+   },
+   "detail_metrics": {
+    "sat_frac": 0.0624,
+    "bright_frac": 0.0586,
+    "glow_frac": 0.001,
+    "edge_density": 0.4916
+   },
+   "added_ko": "흑철 배럴/레일·활채·버트·사이드 플레이트 + 금 인레이 선 · 개머리판 금 각인 룬 열 시작 · 흑철+금 날개 팁 캡 + 금 필리그리 · 흑철+금 중앙 가드(사이드 훅 4개) + 금 세팅 호박금 보석 1개 · 흑탄 목재 + 금 밴드 · 금 밴드 흑탄 가죽 그립 (시위·볼트 없음)",
+   "description_en": "ancient black-iron and gold crossbow, horizontal pointing right, stringless and boltless: dark charcoal black-iron barrel / rail with bright silver bevels and an empty top groove, thin gold inlay lines along the rail and along both recurve bow limbs, first column of engraved angular ancient gold rune glyphs along the buttstock side, black-iron winged limb tip caps with gold trim edges and gold filigree, black-iron center guard collar with gold trim, four gold-outlined side hooks and gold filigree holding one faceted amber-gold gem in a gold setting, dark charcoal-blackened wood stock with gold trim bands, dark charcoal leather grip with gold bands and gold cross-wrapping, black-iron butt plate with gold trim — black iron + gold only, no string, no bolt",
+   "raw_sha256": "8c6799c925caf75d17a573113d0ddedb4fa72a1551c85cd7e44cf79c57c79039",
+   "png_sha256": "91d73f85078ab65912bbf683993116b4fb81d40f936fa80d8ea47bd0e2fabc9f",
+   "sha256": "91d73f85078ab65912bbf683993116b4fb81d40f936fa80d8ea47bd0e2fabc9f",
+   "qa": {
+    "pass": true,
+    "leftover_bg_px": 0,
+    "chroma_spill_px": 0,
+    "key_fringe_px": 0,
+    "edge_key_tint_px": 174,
+    "holes_total": 1,
+    "components_n": 1,
+    "border_opaque_frac": 0.0,
+    "pad5_max_alpha": 0,
+    "pad_px": 10,
+    "edge_bleed": true,
+    "ring_despill_px": 4563,
+    "edge_keyness_mean": -5.45,
+    "edge_keyness_p90": 2.0,
+    "outline_median_px": 7,
+    "outline_mean_px": 17.3
+   },
+   "bolt_baked": false,
+   "string_baked": false
+  },
+  "crossbow_gi6": {
+   "raw": "crossbow/raw/crossbow_gi6.png",
+   "png": "crossbow/png/crossbow_gi6.png",
+   "species": "crossbow",
+   "gi": 6,
+   "gi_name_ko": "전설",
+   "gi_name_en": "legendary",
+   "key": "green #00FF00",
+   "chroma_key_reason": "예외 키 #00FF00 — 진홍 룬·광택(gi6) / 진홍·금 날개(gi7) / 심연 보라·청록 균열(gi9)은 magenta 키의 keyness(min(r,b)-g)가 하이라이트를 투명으로 먹으므로 green 키 사용",
+   "raw_size": [
+    1024,
+    1024
+   ],
+   "png_size": [
+    957,
+    611
+   ],
+   "content_size": [
+    937,
+    591
+   ],
+   "content_pct_of_canvas": [
+    91.5,
+    57.7
+   ],
+   "trim_box_raw": [
+    33,
+    206,
+    990,
+    817
+   ],
+   "bbox_raw": [
+    43,
+    216,
+    980,
+    807
+   ],
+   "content_bbox_in_trim": [
+    10,
+    10,
+    947,
+    601
+   ],
+   "pad_px": 10,
+   "solid_px": 144611,
+   "leftover_bg_px": 0,
+   "border_opaque_frac": 0.0,
+   "edge_px": 14577,
+   "edge_keyness_mean": -24.83,
+   "edge_keyness_p90": -9.0,
+   "edge_keyness_mean_legacy_unmix": -64.1,
+   "edge_bleed": true,
+   "ring_despill_px": 5424,
+   "edge_green_artifact_px": 0,
+   "edge_magenta_artifact_px": 250,
+   "chroma_spill_px": 0,
+   "key_fringe_px": 0,
+   "edge_key_tint_px": 0,
+   "pad5_max_alpha": 0,
+   "holes_total": 1,
+   "holes": [
+    {
+     "area": 2011,
+     "cx": 510,
+     "cy": 567,
+     "w": 78,
+     "h": 36
+    }
+   ],
+   "components_n": 1,
+   "components_top_px": [
+    144611
+   ],
+   "outline_median_px": 6,
+   "outline_mean_px": 13.6,
+   "growth_vs_prev": {
+    "vs": "crossbow_gi5",
+    "w_ratio": 1.0152,
+    "h_ratio": 1.0296,
+    "area_ratio": 1.0452,
+    "solid_ratio": 1.093,
+    "strict_w": true,
+    "strict_h": true,
+    "strict_solid": true
+   },
+   "framing_input": {
+    "prev_content_size": [
+     923,
+     574
+    ],
+    "input_content_size": [
+     932,
+     580
+    ],
+    "zoom_long": 1.0098,
+    "zoom_h": 1.0105
+   },
+   "shape_check": {
+    "aspect_w_over_h": 1.586,
+    "horizontal": true,
+    "left_butt_span_px": 258,
+    "right_limbs_span_px": 589,
+    "limbs_at_right": true,
+    "trigger_guard_window_px": 2011,
+    "windows_total": 1,
+    "string_baked": false,
+    "bolt_baked": false,
+    "top_rail_groove_empty": true
+   },
+   "detail_metrics": {
+    "sat_frac": 0.224,
+    "bright_frac": 0.0782,
+    "glow_frac": 0.0008,
+    "edge_density": 0.5566
+   },
+   "added_ko": "진홍 발광 룬 열(개머리판, 금 프레임) + 배럴 룬 · 금 날개 블레이드 활채 팁 + 금 필리그리 + 붉은 보석 스터드 · 금 날개 스파이크 중앙 가드 + 대형 진홍 보석 · 금 날개 버트 플레이트 · 진홍 엣지 광 · 진홍 가죽+금사 그립 (시위·볼트 없음)",
+   "description_en": "legendary crimson-gold crossbow, horizontal pointing right, stringless and boltless: dark charcoal steel barrel / rail and limbs with a glowing crimson-red rune column along the buttstock side framed by gold inlay lines plus small crimson glyphs on the barrel shoulder and an empty top groove, lavish gold wing-blade limb tip caps with upswept wing-like gold spikes, gold filigree and red gem studs, lavish gold center guard with wing-like upswept gold spikes at both ends, gold filigree and a large faceted crimson-red gem, glowing crimson edge highlights along the rail, limbs and butt plate, lavish gold winged butt plate, deep crimson leather grip laced with gold wire and gold filigree bands — no string, no bolt",
+   "raw_sha256": "016baec78a2588d0eead0a1ea77579246a1dc5fba4eaaeb0ce3bbdb18a6aaa8d",
+   "png_sha256": "5928cbcb3b85656e205fb1c5079317219e972f76e47e9210b5c9182dee39fe53",
+   "sha256": "5928cbcb3b85656e205fb1c5079317219e972f76e47e9210b5c9182dee39fe53",
+   "qa": {
+    "pass": true,
+    "leftover_bg_px": 0,
+    "chroma_spill_px": 0,
+    "key_fringe_px": 0,
+    "edge_key_tint_px": 0,
+    "holes_total": 1,
+    "components_n": 1,
+    "border_opaque_frac": 0.0,
+    "pad5_max_alpha": 0,
+    "pad_px": 10,
+    "edge_bleed": true,
+    "ring_despill_px": 5424,
+    "edge_keyness_mean": -24.83,
+    "edge_keyness_p90": -9.0,
+    "outline_median_px": 6,
+    "outline_mean_px": 13.6
+   },
+   "bolt_baked": false,
+   "string_baked": false
+  },
+  "crossbow_gi7": {
+   "raw": "crossbow/raw/crossbow_gi7.png",
+   "png": "crossbow/png/crossbow_gi7.png",
+   "species": "crossbow",
+   "gi": 7,
+   "gi_name_ko": "신화",
+   "gi_name_en": "mythic",
+   "key": "green #00FF00",
+   "chroma_key_reason": "예외 키 #00FF00 — 진홍 룬·광택(gi6) / 진홍·금 날개(gi7) / 심연 보라·청록 균열(gi9)은 magenta 키의 keyness(min(r,b)-g)가 하이라이트를 투명으로 먹으므로 green 키 사용",
+   "raw_size": [
+    1024,
+    1024
+   ],
+   "png_size": [
+    975,
+    682
+   ],
+   "content_size": [
+    955,
+    662
+   ],
+   "content_pct_of_canvas": [
+    93.3,
+    64.6
+   ],
+   "trim_box_raw": [
+    25,
+    171,
+    1000,
+    853
+   ],
+   "bbox_raw": [
+    35,
+    181,
+    990,
+    843
+   ],
+   "content_bbox_in_trim": [
+    10,
+    10,
+    965,
+    672
+   ],
+   "pad_px": 10,
+   "solid_px": 165969,
+   "leftover_bg_px": 0,
+   "border_opaque_frac": 0.0,
+   "edge_px": 19526,
+   "edge_keyness_mean": -23.16,
+   "edge_keyness_p90": -8.0,
+   "edge_keyness_mean_legacy_unmix": -65.39,
+   "edge_bleed": true,
+   "ring_despill_px": 6337,
+   "edge_green_artifact_px": 0,
+   "edge_magenta_artifact_px": 5,
+   "chroma_spill_px": 0,
+   "key_fringe_px": 0,
+   "edge_key_tint_px": 0,
+   "pad5_max_alpha": 0,
+   "holes_total": 1,
+   "holes": [
+    {
+     "area": 1981,
+     "cx": 509,
+     "cy": 569,
+     "w": 78,
+     "h": 37
+    }
+   ],
+   "components_n": 1,
+   "components_top_px": [
+    165969
+   ],
+   "outline_median_px": 5,
+   "outline_mean_px": 11.6,
+   "growth_vs_prev": {
+    "vs": "crossbow_gi6",
+    "w_ratio": 1.0192,
+    "h_ratio": 1.1201,
+    "area_ratio": 1.1417,
+    "solid_ratio": 1.1477,
+    "strict_w": true,
+    "strict_h": true,
+    "strict_solid": true
+   },
+   "framing_input": {
+    "prev_content_size": [
+     937,
+     591
+    ],
+    "input_content_size": [
+     947,
+     597
+    ],
+    "zoom_long": 1.0107,
+    "zoom_h": 1.0102
+   },
+   "shape_check": {
+    "aspect_w_over_h": 1.443,
+    "horizontal": true,
+    "left_butt_span_px": 275,
+    "right_limbs_span_px": 659,
+    "limbs_at_right": true,
+    "trigger_guard_window_px": 1981,
+    "windows_total": 1,
+    "string_baked": false,
+    "bolt_baked": false,
+    "top_rail_groove_empty": true
+   },
+   "detail_metrics": {
+    "sat_frac": 0.2666,
+    "bright_frac": 0.0982,
+    "glow_frac": 0.004,
+    "edge_density": 0.592
+   },
+   "added_ko": "다층 룬 각인(중앙 룬 열 + 양옆 보조 룬 열 + 배럴 룬) · 2단 날개 스파이크 대형 금 활채 팁 · 더 큰 진홍 보석 + 보석 스터드 · 길고 굽은 활채·강한 진홍 엣지 광 · 2단 날개 금 버트 플레이트 · 금 필리그리 밴드 추가 그립 (시위·볼트 없음)",
+   "description_en": "mythic crimson-gold crossbow, horizontal pointing right, stringless and boltless: multi-layered rune engraving — central glowing crimson rune column framed by gold lines + outer columns of smaller crimson glyphs on each side + crimson runes on the barrel shoulder, empty top groove, larger gold wing-blade limb tip caps with longer two-tiered wing-like spikes, denser gold filigree and more red gem studs, larger gold center guard with longer two-tiered wing spikes, denser filigree, larger faceted crimson-red gem and more red gem studs, longer more curved limbs with brighter crimson edge glow, larger gold winged butt plate with two-tiered wing spikes, ornate deep crimson grip with extra gold filigree bands, gold rings and crossed gold wire — no string, no bolt",
+   "raw_sha256": "8e24c3ecb8df1c5c0166a6cbc180d7f95da31e10b642e65e7f37f0e54cc35d7a",
+   "png_sha256": "e73e29291a45247bbb5c8513ff02bf0aff041cd69055b014930abeaa7280c34c",
+   "sha256": "e73e29291a45247bbb5c8513ff02bf0aff041cd69055b014930abeaa7280c34c",
+   "qa": {
+    "pass": true,
+    "leftover_bg_px": 0,
+    "chroma_spill_px": 0,
+    "key_fringe_px": 0,
+    "edge_key_tint_px": 0,
+    "holes_total": 1,
+    "components_n": 1,
+    "border_opaque_frac": 0.0,
+    "pad5_max_alpha": 0,
+    "pad_px": 10,
+    "edge_bleed": true,
+    "ring_despill_px": 6337,
+    "edge_keyness_mean": -23.16,
+    "edge_keyness_p90": -8.0,
+    "outline_median_px": 5,
+    "outline_mean_px": 11.6
+   },
+   "bolt_baked": false,
+   "string_baked": false
+  },
+  "crossbow_gi8": {
+   "raw": "crossbow/raw/crossbow_gi8.png",
+   "png": "crossbow/png/crossbow_gi8.png",
+   "species": "crossbow",
+   "gi": 8,
+   "gi_name_ko": "태초",
+   "gi_name_en": "primordial",
+   "key": "magenta #FF00FF",
+   "chroma_key_reason": "기본 키 #FF00FF (가죽·목재·청강철·흑철+금·금백 — 진홍/보라/청록 번짐 없음)",
+   "raw_size": [
+    1024,
+    1024
+   ],
+   "png_size": [
+    987,
+    690
+   ],
+   "content_size": [
+    967,
+    670
+   ],
+   "content_pct_of_canvas": [
+    94.4,
+    65.4
+   ],
+   "trim_box_raw": [
+    18,
+    167,
+    1005,
+    857
+   ],
+   "bbox_raw": [
+    28,
+    177,
+    995,
+    847
+   ],
+   "content_bbox_in_trim": [
+    10,
+    10,
+    977,
+    680
+   ],
+   "pad_px": 10,
+   "solid_px": 177588,
+   "leftover_bg_px": 0,
+   "border_opaque_frac": 0.0,
+   "edge_px": 21898,
+   "edge_keyness_mean": -20.53,
+   "edge_keyness_p90": -9.0,
+   "edge_keyness_mean_legacy_unmix": -66.11,
+   "edge_bleed": true,
+   "ring_despill_px": 6851,
+   "edge_green_artifact_px": 12,
+   "edge_magenta_artifact_px": 0,
+   "chroma_spill_px": 0,
+   "key_fringe_px": 0,
+   "edge_key_tint_px": 0,
+   "pad5_max_alpha": 0,
+   "holes_total": 1,
+   "holes": [
+    {
+     "area": 2064,
+     "cx": 509,
+     "cy": 570,
+     "w": 80,
+     "h": 37
+    }
+   ],
+   "components_n": 1,
+   "components_top_px": [
+    177588
+   ],
+   "outline_median_px": 5,
+   "outline_mean_px": 6.8,
+   "growth_vs_prev": {
+    "vs": "crossbow_gi7",
+    "w_ratio": 1.0126,
+    "h_ratio": 1.0121,
+    "area_ratio": 1.0248,
+    "solid_ratio": 1.07,
+    "strict_w": true,
+    "strict_h": true,
+    "strict_solid": true
+   },
+   "framing_input": {
+    "prev_content_size": [
+     955,
+     662
+    ],
+    "input_content_size": [
+     965,
+     669
+    ],
+    "zoom_long": 1.0105,
+    "zoom_h": 1.0106
+   },
+   "shape_check": {
+    "aspect_w_over_h": 1.446,
+    "horizontal": true,
+    "left_butt_span_px": 277,
+    "right_limbs_span_px": 666,
+    "limbs_at_right": true,
+    "trigger_guard_window_px": 2064,
+    "windows_total": 1,
+    "string_baked": false,
+    "bolt_baked": false,
+    "top_rail_groove_empty": true
+   },
+   "detail_metrics": {
+    "sat_frac": 0.33,
+    "bright_frac": 0.2859,
+    "glow_frac": 0.0012,
+    "edge_density": 0.6281
+   },
+   "added_ko": "금백 신광 배럴/활채 + 금백 발광 룬 + 태양 광선 인레이 · 이중 날개(상단 큰 날개 + 하단 작은 날개) 금백 활채 팁 · 중앙 가드 왕관형 금 크레스트 + 대형 금백 보석 + 소형 금 보석 2개 · 이중 날개 가드 · 금백 그립 · 금백 날개 버트 플레이트 (시위·볼트 없음)",
+   "description_en": "primordial gold-white crossbow, horizontal pointing right, stringless and boltless: pale ivory-gold radiant metal barrel / rail and limbs with brilliant golden sheen and white-gold glowing edge, pale ivory-gold radiant wood buttstock, radiant gold-white runes and golden sun-ray inlay along the buttstock side, empty top groove, double pair of layered golden-white wing limb tip caps (large upper pair + smaller lower pair), crown-shaped golden crest on top of the center guard collar with a large glowing golden-white diamond gem in a gold crown setting flanked by two tiny gold gems, double-pair winged golden-white guard, white-gold wrapped grip with gold rings and filigree, golden-white winged crown-like butt plate, golden crown-like stock stud — no string, no bolt",
+   "raw_sha256": "a9b04061fcf519e0f17d44a3df8e69fa611a355b5e35119422bf78970cf783b3",
+   "png_sha256": "8433991fedc1574d8b537dfad0c77cbd825613ccded79b82383474613f8016bc",
+   "sha256": "8433991fedc1574d8b537dfad0c77cbd825613ccded79b82383474613f8016bc",
+   "qa": {
+    "pass": true,
+    "leftover_bg_px": 0,
+    "chroma_spill_px": 0,
+    "key_fringe_px": 0,
+    "edge_key_tint_px": 0,
+    "holes_total": 1,
+    "components_n": 1,
+    "border_opaque_frac": 0.0,
+    "pad5_max_alpha": 0,
+    "pad_px": 10,
+    "edge_bleed": true,
+    "ring_despill_px": 6851,
+    "edge_keyness_mean": -20.53,
+    "edge_keyness_p90": -9.0,
+    "outline_median_px": 5,
+    "outline_mean_px": 6.8
+   },
+   "bolt_baked": false,
+   "string_baked": false
+  },
+  "crossbow_gi9": {
+   "raw": "crossbow/raw/crossbow_gi9.png",
+   "png": "crossbow/png/crossbow_gi9.png",
+   "species": "crossbow",
+   "gi": 9,
+   "gi_name_ko": "심연",
+   "gi_name_en": "abyss",
+   "key": "green #00FF00",
+   "chroma_key_reason": "예외 키 #00FF00 — 진홍 룬·광택(gi6) / 진홍·금 날개(gi7) / 심연 보라·청록 균열(gi9)은 magenta 키의 keyness(min(r,b)-g)가 하이라이트를 투명으로 먹으므로 green 키 사용",
+   "raw_size": [
+    1024,
+    1024
+   ],
+   "png_size": [
+    999,
+    841
+   ],
+   "content_size": [
+    979,
+    821
+   ],
+   "content_pct_of_canvas": [
+    95.6,
+    80.2
+   ],
+   "trim_box_raw": [
+    12,
+    93,
+    1011,
+    934
+   ],
+   "bbox_raw": [
+    22,
+    103,
+    1001,
+    924
+   ],
+   "content_bbox_in_trim": [
+    10,
+    10,
+    989,
+    831
+   ],
+   "pad_px": 10,
+   "solid_px": 216947,
+   "leftover_bg_px": 0,
+   "border_opaque_frac": 0.0,
+   "edge_px": 24990,
+   "edge_keyness_mean": -23.71,
+   "edge_keyness_p90": -13.0,
+   "edge_keyness_mean_legacy_unmix": -65.69,
+   "edge_bleed": true,
+   "ring_despill_px": 8578,
+   "edge_green_artifact_px": 56,
+   "edge_magenta_artifact_px": 1039,
+   "chroma_spill_px": 0,
+   "key_fringe_px": 0,
+   "edge_key_tint_px": 56,
+   "pad5_max_alpha": 0,
+   "holes_total": 1,
+   "holes": [
+    {
+     "area": 2139,
+     "cx": 509,
+     "cy": 570,
+     "w": 81,
+     "h": 38
+    }
+   ],
+   "components_n": 1,
+   "components_top_px": [
+    216947
+   ],
+   "outline_median_px": 4,
+   "outline_mean_px": 6.6,
+   "growth_vs_prev": {
+    "vs": "crossbow_gi8",
+    "w_ratio": 1.0124,
+    "h_ratio": 1.2254,
+    "area_ratio": 1.2406,
+    "solid_ratio": 1.2216,
+    "strict_w": true,
+    "strict_h": true,
+    "strict_solid": true
+   },
+   "framing_input": {
+    "prev_content_size": [
+     967,
+     670
+    ],
+    "input_content_size": [
+     978,
+     676
+    ],
+    "zoom_long": 1.0114,
+    "zoom_h": 1.009
+   },
+   "shape_check": {
+    "aspect_w_over_h": 1.193,
+    "horizontal": true,
+    "left_butt_span_px": 279,
+    "right_limbs_span_px": 673,
+    "limbs_at_right": true,
+    "trigger_guard_window_px": 2139,
+    "windows_total": 1,
+    "string_baked": false,
+    "bolt_baked": false,
+    "top_rail_groove_empty": true
+   },
+   "detail_metrics": {
+    "sat_frac": 0.2148,
+    "bright_frac": 0.2614,
+    "glow_frac": 0.0004,
+    "edge_density": 0.6304
+   },
+   "added_ko": "갈라진 심연 빛의 배럴·개머리판(보라 균열 + 청록 핵 + 측면 빛 균열) · 이중 날개 금백 활채 팁(보라 내부 트림) · 이중 날개 금백 중앙 가드 + 높은 보라 끝 왕관 크레스트 + 대형 심연 보석(보라+청록 균열 핵) + 청록 보석 2개 · 금·보라 실 그립 · 이중 날개 금백 버트 플레이트 — 최종 최대·최화려 (시위·볼트 없음)",
+   "description_en": "abyss supreme crossbow, horizontal pointing right, stringless and boltless: pale gold-white barrel / rail, stock and limbs of split light with a glowing abyssal violet rift and bright teal-cyan core + branching violet light-cracks, gold-white runes with violet glow, empty top groove, grand double-winged golden-white limb tip caps (two layered pairs, abyssal-violet inner trim, gold filigree), grand double-winged golden-white center guard with taller violet-tipped crown crest and a large glowing abyssal gem (deep violet with bright teal-cyan cracked core) in a crown-shaped gold setting flanked by two small teal gems, white-gold grip laced with gold and violet thread, grand double-winged butt plate with violet trim, golden crown studs with small violet gems — no string, no bolt",
+   "raw_sha256": "9d65f2cb0eb69bb382d1183348204eeacc37d4f067d92cab9e08f21de7217d8b",
+   "png_sha256": "54f60b37109bca4f12224ecf688f0deb82e8dc7a6139f849d6a4f2f45a3a376b",
+   "sha256": "54f60b37109bca4f12224ecf688f0deb82e8dc7a6139f849d6a4f2f45a3a376b",
+   "qa": {
+    "pass": true,
+    "leftover_bg_px": 0,
+    "chroma_spill_px": 0,
+    "key_fringe_px": 0,
+    "edge_key_tint_px": 56,
+    "holes_total": 1,
+    "components_n": 1,
+    "border_opaque_frac": 0.0,
+    "pad5_max_alpha": 0,
+    "pad_px": 10,
+    "edge_bleed": true,
+    "ring_despill_px": 8578,
+    "edge_keyness_mean": -23.71,
+    "edge_keyness_p90": -13.0,
+    "outline_median_px": 4,
+    "outline_mean_px": 6.6
+   },
+   "bolt_baked": false,
+   "string_baked": false
+  }
+ },
+ "bolt_baked": false,
+ "string_baked": false,
+ "bolt_string_note": "석궁 10장 gi0~gi9 전부 시위·볼트 베이크 없음. gi0 = 승인 샘플(crossbow_gi0_sample.png, 이미 민짜 빈 레일) 그대로이고, gi1~gi9 18개 프롬프트 전부에 \"STRINGLESS, BOLT-LESS crossbow … NO bowstring, NO string, NO cable, NO bolt, NO arrow, NO projectile … rail groove stays empty\" 를 명시. 전 10장 실물 확인: 활채 끝을 잇는 줄 없음, 레일 위 홈 비어 있음, holes_total == 1(방아쇠울) 뿐."
+}

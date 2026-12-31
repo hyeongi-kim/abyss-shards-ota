@@ -1,0 +1,1937 @@
+{
+ "pack": "prod-parts/equip-linear-10/quiver",
+ "title": "《심연의 파편 : 균열 키우기》 10등급(gi0→gi9) 1줄 순차 진화 — quiver 10장 (4직업 확장 · 궁수)",
+ "generated": "2026-12-31",
+ "chain_rule": "gi0 = 승인된 4직업 샘플 .work-class4-samples/quiver_gi0_sample.png 의 그림을 바꾸지 않고(리샘플만) 1024×1024 magenta 키 캔버스 중앙에 긴 변 800 px(78.1%)로 합성 (이미지 모델 미사용). gi1..gi9 는 매 단계 직전 gi(n-1) 의 raw 를 크로마키로 뽑아 다음 타깃 키 배경 위에 재합성한 1장만 --edit 입력으로 사용 (다른 레퍼런스 없음). 직전 단계 RGBA 를 목표 높이 비율(83→97% of 1024, 최소 1.004×, 최대 1004px)로 중앙 확대 재합성 → 크기 단조 증가 보장.",
+ "generator": "images CLI (1024x1024 RGB) → 자동 크로마키(키 자동 감지: magenta #FF00FF 기본 / green #00FF00 예외 gi6·gi7·gi9) → 언프리멀티플라이·디스필 → 엣지 링 키틴트 디스필(despill_boundary_ring) → bleed_edge_colors (.work-equip-linear-10/chromakey.py 함수 그대로 재사용) → 알파 bbox + 10px 패딩 트림 RGBA PNG",
+ "output_layout": "prod-parts/equip-linear-10/quiver/{raw,png}/quiver_gi{0..9}.png + manifest.json",
+ "shape_spec": "quiver 10장 전부 세로 화살통(높이 > 너비×1.15), 화살촉이 위(상단 첫 행에 화살촉 클러스터), 나뭇결·가죽 통 + 오른쪽 가죽 끈 고리, 화살 3자루가 입구에서 위로 — 승인 샘플 gi0 과 같은 방향·구도. 손·시위·화살 발사 이펙트 없음.",
+ "chroma_key_table": {
+  "0": "magenta #FF00FF",
+  "1": "magenta #FF00FF",
+  "2": "magenta #FF00FF",
+  "3": "magenta #FF00FF",
+  "4": "magenta #FF00FF",
+  "5": "magenta #FF00FF",
+  "6": "green #00FF00",
+  "7": "green #00FF00",
+  "8": "magenta #FF00FF",
+  "9": "green #00FF00"
+ },
+ "chroma_key_note": "gi0~gi5 · gi8 = magenta #FF00FF (기본). gi6(진홍 룬·광택) · gi7(진홍·금 날개) · gi9(심연 보라·청록) = green #00FF00 예외 — magenta 키의 keyness(min(r,b)-g)가 진홍·보라·청록 하이라이트를 투명으로 먹기 때문. 전 20장 언프리멀티플라이+디스필+링 디스필+bleed_edge_colors → 다크 배경 키 색 엣지 0px.",
+ "enclosed_window_note": "내부 투명 창(holes_total)은 키 잔여물이 아니라 구조적으로 뚫려 있는 실제 투명 여백이다 — alpha=0 으로 완전히 키잉되어 잔여 크로마 픽셀 0, 경계 디스필 완료. 승인 샘플 quiver_gi0 자체가 5곳(끈 고리 15,920px, 화살 사이 1,996px 등)의 투명 틈을 가지며 class4-rig-spec §2 가 \"투명 유지(메우지 않음)\"로 규정한다. quiver: 전 등급 3~4곳 = 가죽 끈 고리(13~19k px, 몸통 오른쪽) + 화살대·깃 사이 틈(1.7~2.3k px) + 자잘한 실틈(32~62 px, 1~2곳). crossbow: 전 등급 정확히 1곳 = 방아쇠울 안쪽(1.6~2.2k px, gi0 샘플과 동일). 그 외 새로 생긴 투명 창은 없다.",
+ "ladder": {
+  "0": {
+   "ko": "낡음/일반",
+   "en": "worn common",
+   "quiver_added_ko": "기초(승인 샘플 그대로) — 무광 낡은 갈색 가죽 통 · 무광 회철 입구 테두리 링·바닥 캡 · 3자루 화살(회철 화살촉·갈색 깃) · 오른쪽 가죽 끈 고리 · 박음질 솔기 (보석·발광 0)",
+   "crossbow_added_ko": "기초(승인 샘플 그대로) — 무광 목재 개머리판·총신 + 회철 배럴/레일·방아쇠울·리커브 활채 · 시위·볼트 없음 (장식·보석·발광 0)",
+   "key": "magenta #FF00FF"
+  },
+  "1": {
+   "ko": "튼튼",
+   "en": "sturdy",
+   "quiver_added_ko": "깔끔한 기본 가죽 통(십자 박음질) · 청동 입구 림 링 + 청동 리벳 열 · 청동 바닥 캡 + 청동 밴드·리벳 2개 · 끈 청동 버클·링 · 화살촉 아래 청동 칼라 + 가지런한 깃 (보석·발광 0)",
+   "crossbow_added_ko": "깔끔한 기본 목재 개머리판(베벨 엣지) · 배럴/레일 청동 칼라 밴드 + 청동 리벳 2개 · 청동 방아쇠울·방아쇠 · 청동 버트 플레이트 · 활채 강철 + 청동 엣지 밴드·둥근 청동 팁 캡 · 청동 스터드 (시위·볼트 없음, 보석·발광 0)",
+   "key": "magenta #FF00FF"
+  },
+  "2": {
+   "ko": "고급",
+   "en": "advanced",
+   "quiver_added_ko": "진한 금갈색 가죽 + 음각 스크롤 문양 · 계단식 이중 청동 림 밴드 + 입구 양옆 청동 코너 플레이트 · 계단식 청동 바닥 캡 + 스크롤 피니얼 · 끈 이중 청동 버클·스터드 · 화살 청동 칼라·강철 화살촉 확대 (보석·발광 0)",
+   "crossbow_added_ko": "진한 금갈색 목재 + 개머리판 음각 스크롤 문양 · 배럴/레일 청동 사이드 플레이트 + 스크롤 음각·리벳 열 · 이중 청동 밴드 · 계단식 청동 팁 캡(스크롤 피니얼) · 계단식 청동 버트 플레이트 · 방아쇠울 스크롤 컬 · 청동 스터드 열 (시위·볼트 없음, 보석 0)",
+   "key": "magenta #FF00FF"
+  },
+  "3": {
+   "ko": "희귀",
+   "en": "rare",
+   "quiver_added_ko": "빙청색 강철 림·바닥 캡(입체 베벨 패싯) + 뾰족한 청강철 입구 블레이드 가드 · 앞면 청강철 스파인 플레이트·스터드 · 네이비 가죽 + 청동 링 · 청강철 버클 · 뾰족한 청강철 화살촉 + 네이비 깃 (보석·발광 0)",
+   "crossbow_added_ko": "빙청색 강철 배럴/레일(입체 베벨 패싯) · 청강철 활채 + 뾰족한 블레이드 팁 + 보조 플레이트 · 청강철 버트 플레이트·사이드 플레이트·스터드 · 네이비 가죽 그립 랩 + 청동 링 · 청강철 방아쇠울·칼라 (시위·볼트 없음, 보석 0)",
+   "key": "magenta #FF00FF"
+  },
+  "4": {
+   "ko": "영웅",
+   "en": "hero",
+   "quiver_added_ko": "은강철 림·바닥 캡 + 입구 양옆 은 날개 크레스트 · 앞면 은 메달리온(은 세팅 푸른 보석 1개) · 은사 박음질 네이비 가죽 + 은 링 · 끈 은 버클·스터드 · 은 화살촉 + 은사 깃 (보석 1개, 발광 0)",
+   "crossbow_added_ko": "은강철 배럴/레일·활채·버트·사이드 플레이트 · 활채 끝 은 날개 팁 캡(위아래로 말린 훅) · 중앙 은 가드 칼라(위아래 사이드 훅) + 푸른 보석 1개(은 세팅) · 은사 네이비 그립 + 은 링 · 은 스터드 (시위·볼트 없음, 보석 1개)",
+   "key": "magenta #FF00FF"
+  },
+  "5": {
+   "ko": "고대",
+   "en": "ancient",
+   "quiver_added_ko": "흑철 림·바닥 캡·스파인·날개 크레스트 + 금 테두리·금 필리그리 · 앞면 금 인레이 선 + 금 각인 룬 열 시작 · 흑철+금 메달리온 + 호박금 보석 1개 · 금 밴드 흑탄 가죽·끈 · 흑철 화살촉 + 금사 깃 (보석 1개, 발광 0)",
+   "crossbow_added_ko": "흑철 배럴/레일·활채·버트·사이드 플레이트 + 금 인레이 선 · 개머리판 금 각인 룬 열 시작 · 흑철+금 날개 팁 캡 + 금 필리그리 · 흑철+금 중앙 가드(사이드 훅 4개) + 금 세팅 호박금 보석 1개 · 흑탄 목재 + 금 밴드 · 금 밴드 흑탄 가죽 그립 (시위·볼트 없음)",
+   "key": "magenta #FF00FF"
+  },
+  "6": {
+   "ko": "전설",
+   "en": "legendary",
+   "quiver_added_ko": "진홍 가죽 + 금사 엮음 · 진홍 발광 룬 열(금 프레임) + 림 주변 룬 · 금 날개 스파이크 림 크레스트 + 금 필리그리 + 붉은 보석 스터드 · 금 날개 메달리온 + 대형 진홍 보석 · 금 날개 바닥 캡 + 진홍 엣지 광 · 진홍 화살 깃 + 금 칼라 (보석 다수, 발광 진홍)",
+   "crossbow_added_ko": "진홍 발광 룬 열(개머리판, 금 프레임) + 배럴 룬 · 금 날개 블레이드 활채 팁 + 금 필리그리 + 붉은 보석 스터드 · 금 날개 스파이크 중앙 가드 + 대형 진홍 보석 · 금 날개 버트 플레이트 · 진홍 엣지 광 · 진홍 가죽+금사 그립 (시위·볼트 없음)",
+   "key": "green #00FF00"
+  },
+  "7": {
+   "ko": "신화",
+   "en": "mythic",
+   "quiver_added_ko": "다층 룬 각인(중앙 룬 열 + 양옆 보조 룬 열 + 림 룬) · 2단 날개 스파이크 대형 금 림 크레스트 · 2단 날개 금 메달리온 + 더 큰 진홍 보석 + 붉은 보석 스터드 · 2단 날개 금 바닥 캡 · 강한 진홍 엣지 광 · 길어진 화살(진홍 룬 밴드) + 진홍·금 깃",
+   "crossbow_added_ko": "다층 룬 각인(중앙 룬 열 + 양옆 보조 룬 열 + 배럴 룬) · 2단 날개 스파이크 대형 금 활채 팁 · 더 큰 진홍 보석 + 보석 스터드 · 길고 굽은 활채·강한 진홍 엣지 광 · 2단 날개 금 버트 플레이트 · 금 필리그리 밴드 추가 그립 (시위·볼트 없음)",
+   "key": "green #00FF00"
+  },
+  "8": {
+   "ko": "태초",
+   "en": "primordial",
+   "quiver_added_ko": "금백 신광 몸체 + 금백 발광 룬 + 태양 광선 인레이 · 이중 날개(상단 큰 날개 + 하단 작은 날개) 금백 림 크레스트 · 림 위 왕관형 금 크레스트 · 왕관 세팅 메달리온 + 대형 금백 보석 + 소형 금 보석 2개 · 이중 날개 메달리온·바닥 캡 · 금백 화살·깃",
+   "crossbow_added_ko": "금백 신광 배럴/활채 + 금백 발광 룬 + 태양 광선 인레이 · 이중 날개(상단 큰 날개 + 하단 작은 날개) 금백 활채 팁 · 중앙 가드 왕관형 금 크레스트 + 대형 금백 보석 + 소형 금 보석 2개 · 이중 날개 가드 · 금백 그립 · 금백 날개 버트 플레이트 (시위·볼트 없음)",
+   "key": "magenta #FF00FF"
+  },
+  "9": {
+   "ko": "심연",
+   "en": "abyss",
+   "quiver_added_ko": "갈라진 심연 빛의 몸체(보라 균열 + 청록 핵 + 측면 빛 균열) · 이중 날개 금백 림 크레스트(보라 내부 트림) · 높아진 보라 끝 왕관 크레스트 · 이중 날개 금백 메달리온 + 대형 심연 보석(보라+청록 균열 핵) + 청록 보석 2개 · 이중 날개 금백 바닥 캡 · 금·보라 실 끈 · 보라 룬 밴드 화살 — 최종 최대·최화려",
+   "crossbow_added_ko": "갈라진 심연 빛의 배럴·개머리판(보라 균열 + 청록 핵 + 측면 빛 균열) · 이중 날개 금백 활채 팁(보라 내부 트림) · 이중 날개 금백 중앙 가드 + 높은 보라 끝 왕관 크레스트 + 대형 심연 보석(보라+청록 균열 핵) + 청록 보석 2개 · 금·보라 실 그립 · 이중 날개 금백 버트 플레이트 — 최종 최대·최화려 (시위·볼트 없음)",
+   "key": "green #00FF00"
+  }
+ },
+ "monotonic": {
+  "strict_w": true,
+  "strict_h": true,
+  "strict_solid": true,
+  "qa_core_all_pass": true,
+  "strict_all": true
+ },
+ "tiers": [
+  {
+   "name": "quiver_gi0",
+   "gi": 0,
+   "gi_name_ko": "낡음/일반",
+   "content_size": [
+    316,
+    800
+   ],
+   "solid_px": 142838,
+   "area": 252800,
+   "growth": null,
+   "detail": {
+    "sat_frac": 0.2401,
+    "bright_frac": 0.0,
+    "glow_frac": 0.0,
+    "edge_density": 0.2235
+   }
+  },
+  {
+   "name": "quiver_gi1",
+   "gi": 1,
+   "gi_name_ko": "튼튼",
+   "content_size": [
+    338,
+    849
+   ],
+   "solid_px": 162224,
+   "area": 286962,
+   "growth": {
+    "vs": "quiver_gi0",
+    "w_ratio": 1.0696,
+    "h_ratio": 1.0613,
+    "area_ratio": 1.1351,
+    "solid_ratio": 1.1357,
+    "strict_w": true,
+    "strict_h": true,
+    "strict_solid": true
+   },
+   "detail": {
+    "sat_frac": 0.4915,
+    "bright_frac": 0.0211,
+    "glow_frac": 0.0001,
+    "edge_density": 0.2797
+   }
+  },
+  {
+   "name": "quiver_gi2",
+   "gi": 2,
+   "gi_name_ko": "고급",
+   "content_size": [
+    346,
+    877
+   ],
+   "solid_px": 172900,
+   "area": 303442,
+   "growth": {
+    "vs": "quiver_gi1",
+    "w_ratio": 1.0237,
+    "h_ratio": 1.033,
+    "area_ratio": 1.0574,
+    "solid_ratio": 1.0658,
+    "strict_w": true,
+    "strict_h": true,
+    "strict_solid": true
+   },
+   "detail": {
+    "sat_frac": 0.4274,
+    "bright_frac": 0.0253,
+    "glow_frac": 0.0003,
+    "edge_density": 0.3938
+   }
+  },
+  {
+   "name": "quiver_gi3",
+   "gi": 3,
+   "gi_name_ko": "희귀",
+   "content_size": [
+    355,
+    899
+   ],
+   "solid_px": 180136,
+   "area": 319145,
+   "growth": {
+    "vs": "quiver_gi2",
+    "w_ratio": 1.026,
+    "h_ratio": 1.0251,
+    "area_ratio": 1.0517,
+    "solid_ratio": 1.0419,
+    "strict_w": true,
+    "strict_h": true,
+    "strict_solid": true
+   },
+   "detail": {
+    "sat_frac": 0.0963,
+    "bright_frac": 0.033,
+    "glow_frac": 0.0,
+    "edge_density": 0.444
+   }
+  },
+  {
+   "name": "quiver_gi4",
+   "gi": 4,
+   "gi_name_ko": "영웅",
+   "content_size": [
+    415,
+    915
+   ],
+   "solid_px": 201927,
+   "area": 379725,
+   "growth": {
+    "vs": "quiver_gi3",
+    "w_ratio": 1.169,
+    "h_ratio": 1.0178,
+    "area_ratio": 1.1898,
+    "solid_ratio": 1.121,
+    "strict_w": true,
+    "strict_h": true,
+    "strict_solid": true
+   },
+   "detail": {
+    "sat_frac": 0.0636,
+    "bright_frac": 0.0631,
+    "glow_frac": 0.0004,
+    "edge_density": 0.5006
+   }
+  },
+  {
+   "name": "quiver_gi5",
+   "gi": 5,
+   "gi_name_ko": "고대",
+   "content_size": [
+    423,
+    932
+   ],
+   "solid_px": 209360,
+   "area": 394236,
+   "growth": {
+    "vs": "quiver_gi4",
+    "w_ratio": 1.0193,
+    "h_ratio": 1.0186,
+    "area_ratio": 1.0382,
+    "solid_ratio": 1.0368,
+    "strict_w": true,
+    "strict_h": true,
+    "strict_solid": true
+   },
+   "detail": {
+    "sat_frac": 0.0835,
+    "bright_frac": 0.0566,
+    "glow_frac": 0.002,
+    "edge_density": 0.4749
+   }
+  },
+  {
+   "name": "quiver_gi6",
+   "gi": 6,
+   "gi_name_ko": "전설",
+   "content_size": [
+    430,
+    945
+   ],
+   "solid_px": 217898,
+   "area": 406350,
+   "growth": {
+    "vs": "quiver_gi5",
+    "w_ratio": 1.0165,
+    "h_ratio": 1.0139,
+    "area_ratio": 1.0307,
+    "solid_ratio": 1.0408,
+    "strict_w": true,
+    "strict_h": true,
+    "strict_solid": true
+   },
+   "detail": {
+    "sat_frac": 0.3256,
+    "bright_frac": 0.0902,
+    "glow_frac": 0.0095,
+    "edge_density": 0.4828
+   }
+  },
+  {
+   "name": "quiver_gi7",
+   "gi": 7,
+   "gi_name_ko": "신화",
+   "content_size": [
+    460,
+    963
+   ],
+   "solid_px": 233061,
+   "area": 442980,
+   "growth": {
+    "vs": "quiver_gi6",
+    "w_ratio": 1.0698,
+    "h_ratio": 1.019,
+    "area_ratio": 1.0901,
+    "solid_ratio": 1.0696,
+    "strict_w": true,
+    "strict_h": true,
+    "strict_solid": true
+   },
+   "detail": {
+    "sat_frac": 0.34,
+    "bright_frac": 0.1027,
+    "glow_frac": 0.0114,
+    "edge_density": 0.5275
+   }
+  },
+  {
+   "name": "quiver_gi8",
+   "gi": 8,
+   "gi_name_ko": "태초",
+   "content_size": [
+    654,
+    978
+   ],
+   "solid_px": 293368,
+   "area": 639612,
+   "growth": {
+    "vs": "quiver_gi7",
+    "w_ratio": 1.4217,
+    "h_ratio": 1.0156,
+    "area_ratio": 1.4439,
+    "solid_ratio": 1.2588,
+    "strict_w": true,
+    "strict_h": true,
+    "strict_solid": true
+   },
+   "detail": {
+    "sat_frac": 0.3364,
+    "bright_frac": 0.3227,
+    "glow_frac": 0.0025,
+    "edge_density": 0.5675
+   }
+  },
+  {
+   "name": "quiver_gi9",
+   "gi": 9,
+   "gi_name_ko": "심연",
+   "content_size": [
+    664,
+    992
+   ],
+   "solid_px": 305475,
+   "area": 658688,
+   "growth": {
+    "vs": "quiver_gi8",
+    "w_ratio": 1.0153,
+    "h_ratio": 1.0143,
+    "area_ratio": 1.0298,
+    "solid_ratio": 1.0413,
+    "strict_w": true,
+    "strict_h": true,
+    "strict_solid": true
+   },
+   "detail": {
+    "sat_frac": 0.2447,
+    "bright_frac": 0.2513,
+    "glow_frac": 0.001,
+    "edge_density": 0.5858
+   }
+  }
+ ],
+ "parts": {
+  "quiver_gi0": {
+   "raw": "quiver/raw/quiver_gi0.png",
+   "png": "quiver/png/quiver_gi0.png",
+   "species": "quiver",
+   "gi": 0,
+   "gi_name_ko": "낡음/일반",
+   "gi_name_en": "worn common",
+   "key": "magenta #FF00FF",
+   "chroma_key_reason": "기본 키 #FF00FF (가죽·목재·청강철·흑철+금·금백 — 진홍/보라/청록 번짐 없음)",
+   "raw_size": [
+    1024,
+    1024
+   ],
+   "png_size": [
+    336,
+    820
+   ],
+   "content_size": [
+    316,
+    800
+   ],
+   "content_pct_of_canvas": [
+    30.9,
+    78.1
+   ],
+   "trim_box_raw": [
+    343,
+    102,
+    679,
+    922
+   ],
+   "bbox_raw": [
+    353,
+    112,
+    669,
+    912
+   ],
+   "content_bbox_in_trim": [
+    10,
+    10,
+    326,
+    810
+   ],
+   "pad_px": 10,
+   "solid_px": 142838,
+   "leftover_bg_px": 0,
+   "border_opaque_frac": 0.0,
+   "edge_px": 9764,
+   "edge_keyness_mean": -8.47,
+   "edge_keyness_p90": -4.0,
+   "edge_keyness_mean_legacy_unmix": -57.27,
+   "edge_bleed": true,
+   "ring_despill_px": 3298,
+   "edge_green_artifact_px": 0,
+   "edge_magenta_artifact_px": 6,
+   "chroma_spill_px": 0,
+   "key_fringe_px": 0,
+   "edge_key_tint_px": 6,
+   "pad5_max_alpha": 0,
+   "holes_total": 3,
+   "holes": [
+    {
+     "area": 13435,
+     "cx": 578,
+     "cy": 727,
+     "w": 104,
+     "h": 276
+    },
+    {
+     "area": 1696,
+     "cx": 554,
+     "cy": 320,
+     "w": 36,
+     "h": 77
+    },
+    {
+     "area": 37,
+     "cx": 577,
+     "cy": 503,
+     "w": 6,
+     "h": 10
+    }
+   ],
+   "components_n": 1,
+   "components_top_px": [
+    142838
+   ],
+   "outline_median_px": 8,
+   "outline_mean_px": 27.2,
+   "growth_vs_prev": null,
+   "framing_input": null,
+   "shape_check": {
+    "aspect_h_over_w": 2.543,
+    "vertical": true,
+    "tip_clusters_at_top_row": 2,
+    "mid_row_runs": 1,
+    "body_x": [
+     47,
+     257
+    ],
+    "largest_window_px": 13435,
+    "largest_window_cx": 578,
+    "strap_loop_on_right": true
+   },
+   "detail_metrics": {
+    "sat_frac": 0.2401,
+    "bright_frac": 0.0,
+    "glow_frac": 0.0,
+    "edge_density": 0.2235
+   },
+   "added_ko": "기초(승인 샘플 그대로) — 무광 낡은 갈색 가죽 통 · 무광 회철 입구 테두리 링·바닥 캡 · 3자루 화살(회철 화살촉·갈색 깃) · 오른쪽 가죽 끈 고리 · 박음질 솔기 (보석·발광 0)",
+   "description_en": "worn plain brown leather quiver (approved class4 gi0 sample), vertical: dull matte weathered mid-brown leather tube with scratches, plain dull grey iron rim ring at the top opening and grey iron bottom cap, hand-stitched seam down the front-right, plain brown leather carrying strap looping down the right side, three arrows with wooden shafts, grey iron broadhead tips and brown-grey feather fletching — zero ornament, no gem, no glow",
+   "raw_sha256": "2d763bb36d20f5deae02fc2f4aaa82fc5f97d54af01350e0b4ab321b0b4a004b",
+   "png_sha256": "1f8292637c4bd2f5dcdb5e55e642f40d8b533b934c5c2bf8a460668fa2cb81c0",
+   "sha256": "1f8292637c4bd2f5dcdb5e55e642f40d8b533b934c5c2bf8a460668fa2cb81c0",
+   "qa": {
+    "pass": true,
+    "leftover_bg_px": 0,
+    "chroma_spill_px": 0,
+    "key_fringe_px": 0,
+    "edge_key_tint_px": 6,
+    "holes_total": 3,
+    "components_n": 1,
+    "border_opaque_frac": 0.0,
+    "pad5_max_alpha": 0,
+    "pad_px": 10,
+    "edge_bleed": true,
+    "ring_despill_px": 3298,
+    "edge_keyness_mean": -8.47,
+    "edge_keyness_p90": -4.0,
+    "outline_median_px": 8,
+    "outline_mean_px": 27.2
+   },
+   "gi0_source": ".work-class4-samples/quiver_gi0_sample.png (approved sample; unchanged art, long side 800 px on the 1024 magenta canvas)"
+  },
+  "quiver_gi1": {
+   "raw": "quiver/raw/quiver_gi1.png",
+   "png": "quiver/png/quiver_gi1.png",
+   "species": "quiver",
+   "gi": 1,
+   "gi_name_ko": "튼튼",
+   "gi_name_en": "sturdy",
+   "key": "magenta #FF00FF",
+   "chroma_key_reason": "기본 키 #FF00FF (가죽·목재·청강철·흑철+금·금백 — 진홍/보라/청록 번짐 없음)",
+   "raw_size": [
+    1024,
+    1024
+   ],
+   "png_size": [
+    358,
+    869
+   ],
+   "content_size": [
+    338,
+    849
+   ],
+   "content_pct_of_canvas": [
+    33.0,
+    82.9
+   ],
+   "trim_box_raw": [
+    333,
+    78,
+    691,
+    947
+   ],
+   "bbox_raw": [
+    343,
+    88,
+    681,
+    937
+   ],
+   "content_bbox_in_trim": [
+    10,
+    10,
+    348,
+    859
+   ],
+   "pad_px": 10,
+   "solid_px": 162224,
+   "leftover_bg_px": 0,
+   "border_opaque_frac": 0.0,
+   "edge_px": 12454,
+   "edge_keyness_mean": -10.45,
+   "edge_keyness_p90": -2.0,
+   "edge_keyness_mean_legacy_unmix": -47.49,
+   "edge_bleed": true,
+   "ring_despill_px": 4105,
+   "edge_green_artifact_px": 0,
+   "edge_magenta_artifact_px": 208,
+   "chroma_spill_px": 0,
+   "key_fringe_px": 0,
+   "edge_key_tint_px": 208,
+   "pad5_max_alpha": 0,
+   "holes_total": 4,
+   "holes": [
+    {
+     "area": 14952,
+     "cx": 582,
+     "cy": 740,
+     "w": 110,
+     "h": 292
+    },
+    {
+     "area": 1936,
+     "cx": 558,
+     "cy": 309,
+     "w": 39,
+     "h": 82
+    },
+    {
+     "area": 55,
+     "cx": 531,
+     "cy": 792,
+     "w": 8,
+     "h": 19
+    },
+    {
+     "area": 44,
+     "cx": 582,
+     "cy": 502,
+     "w": 6,
+     "h": 11
+    }
+   ],
+   "components_n": 1,
+   "components_top_px": [
+    162224
+   ],
+   "outline_median_px": 5,
+   "outline_mean_px": 14.8,
+   "growth_vs_prev": {
+    "vs": "quiver_gi0",
+    "w_ratio": 1.0696,
+    "h_ratio": 1.0613,
+    "area_ratio": 1.1351,
+    "solid_ratio": 1.1357,
+    "strict_w": true,
+    "strict_h": true,
+    "strict_solid": true
+   },
+   "framing_input": {
+    "prev_content_size": [
+     316,
+     800
+    ],
+    "input_content_size": [
+     335,
+     848
+    ],
+    "zoom_long": 1.06,
+    "zoom_h": 1.06
+   },
+   "shape_check": {
+    "aspect_h_over_w": 2.528,
+    "vertical": true,
+    "tip_clusters_at_top_row": 2,
+    "mid_row_runs": 1,
+    "body_x": [
+     51,
+     274
+    ],
+    "largest_window_px": 14952,
+    "largest_window_cx": 582,
+    "strap_loop_on_right": true
+   },
+   "detail_metrics": {
+    "sat_frac": 0.4915,
+    "bright_frac": 0.0211,
+    "glow_frac": 0.0001,
+    "edge_density": 0.2797
+   },
+   "added_ko": "깔끔한 기본 가죽 통(십자 박음질) · 청동 입구 림 링 + 청동 리벳 열 · 청동 바닥 캡 + 청동 밴드·리벳 2개 · 끈 청동 버클·링 · 화살촉 아래 청동 칼라 + 가지런한 깃 (보석·발광 0)",
+   "description_en": "sturdy clean leather quiver, vertical: smooth warm tan-brown leather tube with neat tan cross-stitch seam, clean solid bronze rim ring with raised edge and round bronze rivets, simple bronze bottom cap with thin bronze band and two rivets, carrying strap with small plain bronze buckle and bronze ring, three arrows with smooth wooden shafts, small bronze collar bands, tidy grey-steel broadheads and neat brown-cream fletching bound with bronze thread — no gem, no glow",
+   "raw_sha256": "9f9695bdbbc9b1d5dbf7c94fa4a94ce6d2a52ba9a323ecb1de9079d5feebe164",
+   "png_sha256": "9deb28e616e4fb095e0f720fc615da2631fc206842c6914b03bb1b98717c2b0a",
+   "sha256": "9deb28e616e4fb095e0f720fc615da2631fc206842c6914b03bb1b98717c2b0a",
+   "qa": {
+    "pass": true,
+    "leftover_bg_px": 0,
+    "chroma_spill_px": 0,
+    "key_fringe_px": 0,
+    "edge_key_tint_px": 208,
+    "holes_total": 4,
+    "components_n": 1,
+    "border_opaque_frac": 0.0,
+    "pad5_max_alpha": 0,
+    "pad_px": 10,
+    "edge_bleed": true,
+    "ring_despill_px": 4105,
+    "edge_keyness_mean": -10.45,
+    "edge_keyness_p90": -2.0,
+    "outline_median_px": 5,
+    "outline_mean_px": 14.8
+   }
+  },
+  "quiver_gi2": {
+   "raw": "quiver/raw/quiver_gi2.png",
+   "png": "quiver/png/quiver_gi2.png",
+   "species": "quiver",
+   "gi": 2,
+   "gi_name_ko": "고급",
+   "gi_name_en": "advanced",
+   "key": "magenta #FF00FF",
+   "chroma_key_reason": "기본 키 #FF00FF (가죽·목재·청강철·흑철+금·금백 — 진홍/보라/청록 번짐 없음)",
+   "raw_size": [
+    1024,
+    1024
+   ],
+   "png_size": [
+    366,
+    897
+   ],
+   "content_size": [
+    346,
+    877
+   ],
+   "content_pct_of_canvas": [
+    33.8,
+    85.6
+   ],
+   "trim_box_raw": [
+    329,
+    61,
+    695,
+    958
+   ],
+   "bbox_raw": [
+    339,
+    71,
+    685,
+    948
+   ],
+   "content_bbox_in_trim": [
+    10,
+    10,
+    356,
+    887
+   ],
+   "pad_px": 10,
+   "solid_px": 172900,
+   "leftover_bg_px": 0,
+   "border_opaque_frac": 0.0,
+   "edge_px": 13763,
+   "edge_keyness_mean": -8.94,
+   "edge_keyness_p90": 0.0,
+   "edge_keyness_mean_legacy_unmix": -47.31,
+   "edge_bleed": true,
+   "ring_despill_px": 4547,
+   "edge_green_artifact_px": 0,
+   "edge_magenta_artifact_px": 324,
+   "chroma_spill_px": 0,
+   "key_fringe_px": 0,
+   "edge_key_tint_px": 324,
+   "pad5_max_alpha": 0,
+   "holes_total": 4,
+   "holes": [
+    {
+     "area": 15294,
+     "cx": 584,
+     "cy": 745,
+     "w": 113,
+     "h": 298
+    },
+    {
+     "area": 1911,
+     "cx": 558,
+     "cy": 304,
+     "w": 38,
+     "h": 81
+    },
+    {
+     "area": 47,
+     "cx": 532,
+     "cy": 797,
+     "w": 6,
+     "h": 15
+    },
+    {
+     "area": 46,
+     "cx": 584,
+     "cy": 501,
+     "w": 6,
+     "h": 11
+    }
+   ],
+   "components_n": 1,
+   "components_top_px": [
+    172900
+   ],
+   "outline_median_px": 5,
+   "outline_mean_px": 13.8,
+   "growth_vs_prev": {
+    "vs": "quiver_gi1",
+    "w_ratio": 1.0237,
+    "h_ratio": 1.033,
+    "area_ratio": 1.0574,
+    "solid_ratio": 1.0658,
+    "strict_w": true,
+    "strict_h": true,
+    "strict_solid": true
+   },
+   "framing_input": {
+    "prev_content_size": [
+     338,
+     849
+    ],
+    "input_content_size": [
+     344,
+     870
+    ],
+    "zoom_long": 1.0247,
+    "zoom_h": 1.0247
+   },
+   "shape_check": {
+    "aspect_h_over_w": 2.545,
+    "vertical": true,
+    "tip_clusters_at_top_row": 2,
+    "mid_row_runs": 1,
+    "body_x": [
+     52,
+     285
+    ],
+    "largest_window_px": 15294,
+    "largest_window_cx": 584,
+    "strap_loop_on_right": true
+   },
+   "detail_metrics": {
+    "sat_frac": 0.4274,
+    "bright_frac": 0.0253,
+    "glow_frac": 0.0003,
+    "edge_density": 0.3938
+   },
+   "added_ko": "진한 금갈색 가죽 + 음각 스크롤 문양 · 계단식 이중 청동 림 밴드 + 입구 양옆 청동 코너 플레이트 · 계단식 청동 바닥 캡 + 스크롤 피니얼 · 끈 이중 청동 버클·스터드 · 화살 청동 칼라·강철 화살촉 확대 (보석·발광 0)",
+   "description_en": "advanced leather-and-bronze quiver, vertical: richer golden-brown stained leather with light engraved scroll border down the front, shaped stepped double bronze rim band with scroll lines, full rivet row and stepped bronze corner plates curving down both sides of the mouth, shaped stepped bronze bottom cap with scroll finial and extra band, carrying strap with a second bronze buckle and studs, arrows with larger scroll-tipped bronze collars, polished steel broadheads and fuller fletching with bronze trim — no gem, no glow",
+   "raw_sha256": "e04689bb127b0fd22b6352776e7f15b57c55913e6a90c50c709bf21ebec50ea2",
+   "png_sha256": "8334b466c8361b1bd15bbcadc290ad6254b1af025947604a841baadf3eae9a55",
+   "sha256": "8334b466c8361b1bd15bbcadc290ad6254b1af025947604a841baadf3eae9a55",
+   "qa": {
+    "pass": true,
+    "leftover_bg_px": 0,
+    "chroma_spill_px": 0,
+    "key_fringe_px": 0,
+    "edge_key_tint_px": 324,
+    "holes_total": 4,
+    "components_n": 1,
+    "border_opaque_frac": 0.0,
+    "pad5_max_alpha": 0,
+    "pad_px": 10,
+    "edge_bleed": true,
+    "ring_despill_px": 4547,
+    "edge_keyness_mean": -8.94,
+    "edge_keyness_p90": 0.0,
+    "outline_median_px": 5,
+    "outline_mean_px": 13.8
+   }
+  },
+  "quiver_gi3": {
+   "raw": "quiver/raw/quiver_gi3.png",
+   "png": "quiver/png/quiver_gi3.png",
+   "species": "quiver",
+   "gi": 3,
+   "gi_name_ko": "희귀",
+   "gi_name_en": "rare",
+   "key": "magenta #FF00FF",
+   "chroma_key_reason": "기본 키 #FF00FF (가죽·목재·청강철·흑철+금·금백 — 진홍/보라/청록 번짐 없음)",
+   "raw_size": [
+    1024,
+    1024
+   ],
+   "png_size": [
+    375,
+    919
+   ],
+   "content_size": [
+    355,
+    899
+   ],
+   "content_pct_of_canvas": [
+    34.7,
+    87.8
+   ],
+   "trim_box_raw": [
+    323,
+    48,
+    698,
+    967
+   ],
+   "bbox_raw": [
+    333,
+    58,
+    688,
+    957
+   ],
+   "content_bbox_in_trim": [
+    10,
+    10,
+    365,
+    909
+   ],
+   "pad_px": 10,
+   "solid_px": 180136,
+   "leftover_bg_px": 0,
+   "border_opaque_frac": 0.0,
+   "edge_px": 17790,
+   "edge_keyness_mean": -7.3,
+   "edge_keyness_p90": -1.0,
+   "edge_keyness_mean_legacy_unmix": -43.88,
+   "edge_bleed": true,
+   "ring_despill_px": 5176,
+   "edge_green_artifact_px": 0,
+   "edge_magenta_artifact_px": 74,
+   "chroma_spill_px": 0,
+   "key_fringe_px": 0,
+   "edge_key_tint_px": 74,
+   "pad5_max_alpha": 0,
+   "holes_total": 4,
+   "holes": [
+    {
+     "area": 15947,
+     "cx": 585,
+     "cy": 751,
+     "w": 115,
+     "h": 303
+    },
+    {
+     "area": 2008,
+     "cx": 559,
+     "cy": 303,
+     "w": 39,
+     "h": 82
+    },
+    {
+     "area": 50,
+     "cx": 585,
+     "cy": 503,
+     "w": 6,
+     "h": 11
+    },
+    {
+     "area": 40,
+     "cx": 532,
+     "cy": 803,
+     "w": 6,
+     "h": 12
+    }
+   ],
+   "components_n": 1,
+   "components_top_px": [
+    180136
+   ],
+   "outline_median_px": 8,
+   "outline_mean_px": 16.3,
+   "growth_vs_prev": {
+    "vs": "quiver_gi2",
+    "w_ratio": 1.026,
+    "h_ratio": 1.0251,
+    "area_ratio": 1.0517,
+    "solid_ratio": 1.0419,
+    "strict_w": true,
+    "strict_h": true,
+    "strict_solid": true
+   },
+   "framing_input": {
+    "prev_content_size": [
+     346,
+     877
+    ],
+    "input_content_size": [
+     351,
+     889
+    ],
+    "zoom_long": 1.0137,
+    "zoom_h": 1.0137
+   },
+   "shape_check": {
+    "aspect_h_over_w": 2.543,
+    "vertical": true,
+    "tip_clusters_at_top_row": 2,
+    "mid_row_runs": 1,
+    "body_x": [
+     56,
+     292
+    ],
+    "largest_window_px": 15947,
+    "largest_window_cx": 585,
+    "strap_loop_on_right": true
+   },
+   "detail_metrics": {
+    "sat_frac": 0.0963,
+    "bright_frac": 0.033,
+    "glow_frac": 0.0,
+    "edge_density": 0.444
+   },
+   "added_ko": "빙청색 강철 림·바닥 캡(입체 베벨 패싯) + 뾰족한 청강철 입구 블레이드 가드 · 앞면 청강철 스파인 플레이트·스터드 · 네이비 가죽 + 청동 링 · 청강철 버클 · 뾰족한 청강철 화살촉 + 네이비 깃 (보석·발광 0)",
+   "description_en": "rare blue-steel quiver, vertical: bright ice-blue steel rim ring and bottom cap with sculpted 3D bevel facet ridges, sharp pointed blue-steel blade guards at the mouth corners, blue-steel spine plate with pointed studs down the front, deep navy wrapped leather with tan stitching and bronze rings, carrying strap with pointed blue-steel buckle and ring, sharp pointed blue-steel broadhead arrowheads and deep navy feather fletching — no gem, no glow",
+   "raw_sha256": "b7c1165ae8d62979da4146fe9b796ac28093c02d798d52862533a5b9bc98d216",
+   "png_sha256": "3a82f431cfd2cf7b941409e372b2735d5ef337c7e929885307edc8f489999007",
+   "sha256": "3a82f431cfd2cf7b941409e372b2735d5ef337c7e929885307edc8f489999007",
+   "qa": {
+    "pass": true,
+    "leftover_bg_px": 0,
+    "chroma_spill_px": 0,
+    "key_fringe_px": 0,
+    "edge_key_tint_px": 74,
+    "holes_total": 4,
+    "components_n": 1,
+    "border_opaque_frac": 0.0,
+    "pad5_max_alpha": 0,
+    "pad_px": 10,
+    "edge_bleed": true,
+    "ring_despill_px": 5176,
+    "edge_keyness_mean": -7.3,
+    "edge_keyness_p90": -1.0,
+    "outline_median_px": 8,
+    "outline_mean_px": 16.3
+   }
+  },
+  "quiver_gi4": {
+   "raw": "quiver/raw/quiver_gi4.png",
+   "png": "quiver/png/quiver_gi4.png",
+   "species": "quiver",
+   "gi": 4,
+   "gi_name_ko": "영웅",
+   "gi_name_en": "hero",
+   "key": "magenta #FF00FF",
+   "chroma_key_reason": "기본 키 #FF00FF (가죽·목재·청강철·흑철+금·금백 — 진홍/보라/청록 번짐 없음)",
+   "raw_size": [
+    1024,
+    1024
+   ],
+   "png_size": [
+    435,
+    935
+   ],
+   "content_size": [
+    415,
+    915
+   ],
+   "content_pct_of_canvas": [
+    40.5,
+    89.4
+   ],
+   "trim_box_raw": [
+    312,
+    42,
+    747,
+    977
+   ],
+   "bbox_raw": [
+    322,
+    52,
+    737,
+    967
+   ],
+   "content_bbox_in_trim": [
+    10,
+    10,
+    425,
+    925
+   ],
+   "pad_px": 10,
+   "solid_px": 201927,
+   "leftover_bg_px": 0,
+   "border_opaque_frac": 0.0,
+   "edge_px": 22179,
+   "edge_keyness_mean": -5.03,
+   "edge_keyness_p90": 0.0,
+   "edge_keyness_mean_legacy_unmix": -38.98,
+   "edge_bleed": true,
+   "ring_despill_px": 5923,
+   "edge_green_artifact_px": 0,
+   "edge_magenta_artifact_px": 147,
+   "chroma_spill_px": 0,
+   "key_fringe_px": 0,
+   "edge_key_tint_px": 147,
+   "pad5_max_alpha": 0,
+   "holes_total": 4,
+   "holes": [
+    {
+     "area": 16546,
+     "cx": 588,
+     "cy": 758,
+     "w": 117,
+     "h": 306
+    },
+    {
+     "area": 2095,
+     "cx": 561,
+     "cy": 304,
+     "w": 40,
+     "h": 83
+    },
+    {
+     "area": 52,
+     "cx": 587,
+     "cy": 507,
+     "w": 7,
+     "h": 10
+    },
+    {
+     "area": 35,
+     "cx": 534,
+     "cy": 810,
+     "w": 5,
+     "h": 10
+    }
+   ],
+   "components_n": 1,
+   "components_top_px": [
+    201927
+   ],
+   "outline_median_px": 5,
+   "outline_mean_px": 13.1,
+   "growth_vs_prev": {
+    "vs": "quiver_gi3",
+    "w_ratio": 1.169,
+    "h_ratio": 1.0178,
+    "area_ratio": 1.1898,
+    "solid_ratio": 1.121,
+    "strict_w": true,
+    "strict_h": true,
+    "strict_solid": true
+   },
+   "framing_input": {
+    "prev_content_size": [
+     355,
+     899
+    ],
+    "input_content_size": [
+     359,
+     909
+    ],
+    "zoom_long": 1.0111,
+    "zoom_h": 1.0111
+   },
+   "shape_check": {
+    "aspect_h_over_w": 2.211,
+    "vertical": true,
+    "tip_clusters_at_top_row": 2,
+    "mid_row_runs": 1,
+    "body_x": [
+     67,
+     305
+    ],
+    "largest_window_px": 16546,
+    "largest_window_cx": 588,
+    "strap_loop_on_right": true
+   },
+   "detail_metrics": {
+    "sat_frac": 0.0636,
+    "bright_frac": 0.0631,
+    "glow_frac": 0.0004,
+    "edge_density": 0.5006
+   },
+   "added_ko": "은강철 림·바닥 캡 + 입구 양옆 은 날개 크레스트 · 앞면 은 메달리온(은 세팅 푸른 보석 1개) · 은사 박음질 네이비 가죽 + 은 링 · 끈 은 버클·스터드 · 은 화살촉 + 은사 깃 (보석 1개, 발광 0)",
+   "description_en": "hero silver-steel quiver, vertical: bright polished silver-steel rim ring, bottom cap and spine plate with crisp bevels, graceful silver winged side crests sweeping out from both sides of the mouth, silver shield-shaped medallion on the front below the rim holding one faceted light-blue diamond gem in a silver setting, navy leather with silver wire stitching and silver rings, carrying strap with silver buckle and studs, silver broadhead arrowheads and navy fletching with silver thread bands — single blue gem, no gold, no glow",
+   "raw_sha256": "62a2e7ac5bb7d321f9201ebcc2198bde0bacf79d0091a50e25c4579c1cf0ff2d",
+   "png_sha256": "d86926518aadb5925d27210666d59ee7c78d656ff41021af289a69565fb13dac",
+   "sha256": "d86926518aadb5925d27210666d59ee7c78d656ff41021af289a69565fb13dac",
+   "qa": {
+    "pass": true,
+    "leftover_bg_px": 0,
+    "chroma_spill_px": 0,
+    "key_fringe_px": 0,
+    "edge_key_tint_px": 147,
+    "holes_total": 4,
+    "components_n": 1,
+    "border_opaque_frac": 0.0,
+    "pad5_max_alpha": 0,
+    "pad_px": 10,
+    "edge_bleed": true,
+    "ring_despill_px": 5923,
+    "edge_keyness_mean": -5.03,
+    "edge_keyness_p90": 0.0,
+    "outline_median_px": 5,
+    "outline_mean_px": 13.1
+   }
+  },
+  "quiver_gi5": {
+   "raw": "quiver/raw/quiver_gi5.png",
+   "png": "quiver/png/quiver_gi5.png",
+   "species": "quiver",
+   "gi": 5,
+   "gi_name_ko": "고대",
+   "gi_name_en": "ancient",
+   "key": "magenta #FF00FF",
+   "chroma_key_reason": "기본 키 #FF00FF (가죽·목재·청강철·흑철+금·금백 — 진홍/보라/청록 번짐 없음)",
+   "raw_size": [
+    1024,
+    1024
+   ],
+   "png_size": [
+    443,
+    952
+   ],
+   "content_size": [
+    423,
+    932
+   ],
+   "content_pct_of_canvas": [
+    41.3,
+    91.0
+   ],
+   "trim_box_raw": [
+    290,
+    36,
+    733,
+    988
+   ],
+   "bbox_raw": [
+    300,
+    46,
+    723,
+    978
+   ],
+   "content_bbox_in_trim": [
+    10,
+    10,
+    433,
+    942
+   ],
+   "pad_px": 10,
+   "solid_px": 209360,
+   "leftover_bg_px": 0,
+   "border_opaque_frac": 0.0,
+   "edge_px": 23487,
+   "edge_keyness_mean": -4.25,
+   "edge_keyness_p90": 3.0,
+   "edge_keyness_mean_legacy_unmix": -34.88,
+   "edge_bleed": true,
+   "ring_despill_px": 5404,
+   "edge_green_artifact_px": 0,
+   "edge_magenta_artifact_px": 746,
+   "chroma_spill_px": 0,
+   "key_fringe_px": 0,
+   "edge_key_tint_px": 746,
+   "pad5_max_alpha": 0,
+   "holes_total": 4,
+   "holes": [
+    {
+     "area": 17259,
+     "cx": 571,
+     "cy": 765,
+     "w": 119,
+     "h": 312
+    },
+    {
+     "area": 2193,
+     "cx": 544,
+     "cy": 303,
+     "w": 41,
+     "h": 84
+    },
+    {
+     "area": 57,
+     "cx": 570,
+     "cy": 509,
+     "w": 7,
+     "h": 10
+    },
+    {
+     "area": 32,
+     "cx": 516,
+     "cy": 818,
+     "w": 5,
+     "h": 8
+    }
+   ],
+   "components_n": 1,
+   "components_top_px": [
+    209360
+   ],
+   "outline_median_px": 8,
+   "outline_mean_px": 15.1,
+   "growth_vs_prev": {
+    "vs": "quiver_gi4",
+    "w_ratio": 1.0193,
+    "h_ratio": 1.0186,
+    "area_ratio": 1.0382,
+    "solid_ratio": 1.0368,
+    "strict_w": true,
+    "strict_h": true,
+    "strict_solid": true
+   },
+   "framing_input": {
+    "prev_content_size": [
+     415,
+     915
+    ],
+    "input_content_size": [
+     422,
+     930
+    ],
+    "zoom_long": 1.0164,
+    "zoom_h": 1.0164
+   },
+   "shape_check": {
+    "aspect_h_over_w": 2.205,
+    "vertical": true,
+    "tip_clusters_at_top_row": 2,
+    "mid_row_runs": 1,
+    "body_x": [
+     68,
+     311
+    ],
+    "largest_window_px": 17259,
+    "largest_window_cx": 571,
+    "strap_loop_on_right": true
+   },
+   "detail_metrics": {
+    "sat_frac": 0.0835,
+    "bright_frac": 0.0566,
+    "glow_frac": 0.002,
+    "edge_density": 0.4749
+   },
+   "added_ko": "흑철 림·바닥 캡·스파인·날개 크레스트 + 금 테두리·금 필리그리 · 앞면 금 인레이 선 + 금 각인 룬 열 시작 · 흑철+금 메달리온 + 호박금 보석 1개 · 금 밴드 흑탄 가죽·끈 · 흑철 화살촉 + 금사 깃 (보석 1개, 발광 0)",
+   "description_en": "ancient black-iron and gold quiver, vertical: dark charcoal black-iron rim ring, bottom cap, spine plate and winged side crests with bright silver bevels, gold trim edges and gold filigree, thin gold inlay line down the front, first column of engraved angular ancient gold rune glyphs down the front face, black-iron medallion with gold trim holding one faceted amber-gold gem in a gold setting, dark charcoal leather with gold bands and gold cross-wrapping, charcoal strap with gold buckle and studs, black-iron arrowheads with gold inlay edges and charcoal feathers with gold thread bands — black iron + gold only",
+   "raw_sha256": "fc8d7bab7f5d29e131c1f7bfeee8fe01d0f47381c9eb25f7ae33dd07c00fc43a",
+   "png_sha256": "680fe2141ec59fbd75a057574471b8bd5489b8bb0828b36e1b6f75bff40bd44d",
+   "sha256": "680fe2141ec59fbd75a057574471b8bd5489b8bb0828b36e1b6f75bff40bd44d",
+   "qa": {
+    "pass": true,
+    "leftover_bg_px": 0,
+    "chroma_spill_px": 0,
+    "key_fringe_px": 0,
+    "edge_key_tint_px": 746,
+    "holes_total": 4,
+    "components_n": 1,
+    "border_opaque_frac": 0.0,
+    "pad5_max_alpha": 0,
+    "pad_px": 10,
+    "edge_bleed": true,
+    "ring_despill_px": 5404,
+    "edge_keyness_mean": -4.25,
+    "edge_keyness_p90": 3.0,
+    "outline_median_px": 8,
+    "outline_mean_px": 15.1
+   }
+  },
+  "quiver_gi6": {
+   "raw": "quiver/raw/quiver_gi6.png",
+   "png": "quiver/png/quiver_gi6.png",
+   "species": "quiver",
+   "gi": 6,
+   "gi_name_ko": "전설",
+   "gi_name_en": "legendary",
+   "key": "green #00FF00",
+   "chroma_key_reason": "예외 키 #00FF00 — 진홍 룬·광택(gi6) / 진홍·금 날개(gi7) / 심연 보라·청록 균열(gi9)은 magenta 키의 keyness(min(r,b)-g)가 하이라이트를 투명으로 먹으므로 green 키 사용",
+   "raw_size": [
+    1024,
+    1024
+   ],
+   "png_size": [
+    450,
+    965
+   ],
+   "content_size": [
+    430,
+    945
+   ],
+   "content_pct_of_canvas": [
+    42.0,
+    92.3
+   ],
+   "trim_box_raw": [
+    287,
+    29,
+    737,
+    994
+   ],
+   "bbox_raw": [
+    297,
+    39,
+    727,
+    984
+   ],
+   "content_bbox_in_trim": [
+    10,
+    10,
+    440,
+    955
+   ],
+   "pad_px": 10,
+   "solid_px": 217898,
+   "leftover_bg_px": 0,
+   "border_opaque_frac": 0.0,
+   "edge_px": 15829,
+   "edge_keyness_mean": -25.99,
+   "edge_keyness_p90": -14.0,
+   "edge_keyness_mean_legacy_unmix": -64.04,
+   "edge_bleed": true,
+   "ring_despill_px": 6552,
+   "edge_green_artifact_px": 0,
+   "edge_magenta_artifact_px": 435,
+   "chroma_spill_px": 0,
+   "key_fringe_px": 0,
+   "edge_key_tint_px": 0,
+   "pad5_max_alpha": 0,
+   "holes_total": 4,
+   "holes": [
+    {
+     "area": 17723,
+     "cx": 572,
+     "cy": 768,
+     "w": 120,
+     "h": 318
+    },
+    {
+     "area": 2239,
+     "cx": 545,
+     "cy": 299,
+     "w": 41,
+     "h": 87
+    },
+    {
+     "area": 62,
+     "cx": 572,
+     "cy": 509,
+     "w": 7,
+     "h": 11
+    },
+    {
+     "area": 50,
+     "cx": 516,
+     "cy": 825,
+     "w": 7,
+     "h": 17
+    }
+   ],
+   "components_n": 1,
+   "components_top_px": [
+    217898
+   ],
+   "outline_median_px": 8,
+   "outline_mean_px": 15.8,
+   "growth_vs_prev": {
+    "vs": "quiver_gi5",
+    "w_ratio": 1.0165,
+    "h_ratio": 1.0139,
+    "area_ratio": 1.0307,
+    "solid_ratio": 1.0408,
+    "strict_w": true,
+    "strict_h": true,
+    "strict_solid": true
+   },
+   "framing_input": {
+    "prev_content_size": [
+     423,
+     932
+    ],
+    "input_content_size": [
+     428,
+     944
+    ],
+    "zoom_long": 1.0129,
+    "zoom_h": 1.0129
+   },
+   "shape_check": {
+    "aspect_h_over_w": 2.201,
+    "vertical": true,
+    "tip_clusters_at_top_row": 2,
+    "mid_row_runs": 1,
+    "body_x": [
+     69,
+     316
+    ],
+    "largest_window_px": 17723,
+    "largest_window_cx": 572,
+    "strap_loop_on_right": true
+   },
+   "detail_metrics": {
+    "sat_frac": 0.3256,
+    "bright_frac": 0.0902,
+    "glow_frac": 0.0095,
+    "edge_density": 0.4828
+   },
+   "added_ko": "진홍 가죽 + 금사 엮음 · 진홍 발광 룬 열(금 프레임) + 림 주변 룬 · 금 날개 스파이크 림 크레스트 + 금 필리그리 + 붉은 보석 스터드 · 금 날개 메달리온 + 대형 진홍 보석 · 금 날개 바닥 캡 + 진홍 엣지 광 · 진홍 화살 깃 + 금 칼라 (보석 다수, 발광 진홍)",
+   "description_en": "legendary crimson-gold quiver, vertical: deep crimson leather body laced with gold wire, glowing crimson-red rune column framed by gold inlay lines down the front plus small glowing crimson glyphs near the rim, lavish gold rim ring with up-sweeping wing-like gold spikes flaring out from both sides of the mouth, gold filigree and red gem studs, lavish gold winged front medallion with upswept gold spikes and a large faceted crimson-red gem flanked by red gem studs, lavish gold winged bottom cap with gold filigree, glowing crimson edge highlights on the rim, crests and cap, charcoal steel arrowheads with glowing crimson edges and deep crimson fletching laced with gold thread",
+   "raw_sha256": "f2b66e8631ad66c5e2f996119e4cb9bb6cf557fa0f7d1898f4790baa945ea3bf",
+   "png_sha256": "ba13e86321d4b060a28e961f3b0257a7d6217d451bd5d61ca85ee5ef27c81fa6",
+   "sha256": "ba13e86321d4b060a28e961f3b0257a7d6217d451bd5d61ca85ee5ef27c81fa6",
+   "qa": {
+    "pass": true,
+    "leftover_bg_px": 0,
+    "chroma_spill_px": 0,
+    "key_fringe_px": 0,
+    "edge_key_tint_px": 0,
+    "holes_total": 4,
+    "components_n": 1,
+    "border_opaque_frac": 0.0,
+    "pad5_max_alpha": 0,
+    "pad_px": 10,
+    "edge_bleed": true,
+    "ring_despill_px": 6552,
+    "edge_keyness_mean": -25.99,
+    "edge_keyness_p90": -14.0,
+    "outline_median_px": 8,
+    "outline_mean_px": 15.8
+   }
+  },
+  "quiver_gi7": {
+   "raw": "quiver/raw/quiver_gi7.png",
+   "png": "quiver/png/quiver_gi7.png",
+   "species": "quiver",
+   "gi": 7,
+   "gi_name_ko": "신화",
+   "gi_name_en": "mythic",
+   "key": "green #00FF00",
+   "chroma_key_reason": "예외 키 #00FF00 — 진홍 룬·광택(gi6) / 진홍·금 날개(gi7) / 심연 보라·청록 균열(gi9)은 magenta 키의 keyness(min(r,b)-g)가 하이라이트를 투명으로 먹으므로 green 키 사용",
+   "raw_size": [
+    1024,
+    1024
+   ],
+   "png_size": [
+    480,
+    983
+   ],
+   "content_size": [
+    460,
+    963
+   ],
+   "content_pct_of_canvas": [
+    44.9,
+    94.0
+   ],
+   "trim_box_raw": [
+    273,
+    20,
+    753,
+    1003
+   ],
+   "bbox_raw": [
+    283,
+    30,
+    743,
+    993
+   ],
+   "content_bbox_in_trim": [
+    10,
+    10,
+    470,
+    973
+   ],
+   "pad_px": 10,
+   "solid_px": 233061,
+   "leftover_bg_px": 0,
+   "border_opaque_frac": 0.0,
+   "edge_px": 16619,
+   "edge_keyness_mean": -22.19,
+   "edge_keyness_p90": -11.0,
+   "edge_keyness_mean_legacy_unmix": -68.17,
+   "edge_bleed": true,
+   "ring_despill_px": 6889,
+   "edge_green_artifact_px": 0,
+   "edge_magenta_artifact_px": 40,
+   "chroma_spill_px": 0,
+   "key_fringe_px": 0,
+   "edge_key_tint_px": 0,
+   "pad5_max_alpha": 0,
+   "holes_total": 4,
+   "holes": [
+    {
+     "area": 18291,
+     "cx": 573,
+     "cy": 773,
+     "w": 122,
+     "h": 323
+    },
+    {
+     "area": 2296,
+     "cx": 545,
+     "cy": 295,
+     "w": 42,
+     "h": 88
+    },
+    {
+     "area": 62,
+     "cx": 573,
+     "cy": 509,
+     "w": 7,
+     "h": 11
+    },
+    {
+     "area": 40,
+     "cx": 517,
+     "cy": 830,
+     "w": 6,
+     "h": 14
+    }
+   ],
+   "components_n": 1,
+   "components_top_px": [
+    233061
+   ],
+   "outline_median_px": 7,
+   "outline_mean_px": 13.4,
+   "growth_vs_prev": {
+    "vs": "quiver_gi6",
+    "w_ratio": 1.0698,
+    "h_ratio": 1.019,
+    "area_ratio": 1.0901,
+    "solid_ratio": 1.0696,
+    "strict_w": true,
+    "strict_h": true,
+    "strict_solid": true
+   },
+   "framing_input": {
+    "prev_content_size": [
+     430,
+     945
+    ],
+    "input_content_size": [
+     436,
+     961
+    ],
+    "zoom_long": 1.0169,
+    "zoom_h": 1.0169
+   },
+   "shape_check": {
+    "aspect_h_over_w": 2.096,
+    "vertical": true,
+    "tip_clusters_at_top_row": 2,
+    "mid_row_runs": 1,
+    "body_x": [
+     79,
+     332
+    ],
+    "largest_window_px": 18291,
+    "largest_window_cx": 573,
+    "strap_loop_on_right": true
+   },
+   "detail_metrics": {
+    "sat_frac": 0.34,
+    "bright_frac": 0.1027,
+    "glow_frac": 0.0114,
+    "edge_density": 0.5275
+   },
+   "added_ko": "다층 룬 각인(중앙 룬 열 + 양옆 보조 룬 열 + 림 룬) · 2단 날개 스파이크 대형 금 림 크레스트 · 2단 날개 금 메달리온 + 더 큰 진홍 보석 + 붉은 보석 스터드 · 2단 날개 금 바닥 캡 · 강한 진홍 엣지 광 · 길어진 화살(진홍 룬 밴드) + 진홍·금 깃",
+   "description_en": "mythic crimson-gold quiver, vertical: multi-layered rune engraving — central glowing crimson rune column framed by gold lines + outer columns of smaller crimson glyphs on each side + crimson runes around the rim, larger gold rim wing ornaments with longer two-tiered wing-like spikes on each side, denser gold filigree and more red gem studs, larger gold front medallion with longer two-tiered wing spikes, denser filigree, larger faceted crimson-red gem and more red gem studs, larger gold bottom cap with two-tiered wing spikes and denser filigree, brighter crimson edge glow, ornate deep crimson leather with extra gold filigree bands, rings and crossed gold wire, longer arrows with glowing crimson rune bands and fuller crimson fletching laced with gold",
+   "raw_sha256": "2aa56194749ef2141b349d2a01c0cb51e9485b4d683523b367b783e451e7c42a",
+   "png_sha256": "2bd75a3156e194f48826db3b3d33face8f06f63a3733d7212137e17b32bed329",
+   "sha256": "2bd75a3156e194f48826db3b3d33face8f06f63a3733d7212137e17b32bed329",
+   "qa": {
+    "pass": true,
+    "leftover_bg_px": 0,
+    "chroma_spill_px": 0,
+    "key_fringe_px": 0,
+    "edge_key_tint_px": 0,
+    "holes_total": 4,
+    "components_n": 1,
+    "border_opaque_frac": 0.0,
+    "pad5_max_alpha": 0,
+    "pad_px": 10,
+    "edge_bleed": true,
+    "ring_despill_px": 6889,
+    "edge_keyness_mean": -22.19,
+    "edge_keyness_p90": -11.0,
+    "outline_median_px": 7,
+    "outline_mean_px": 13.4
+   }
+  },
+  "quiver_gi8": {
+   "raw": "quiver/raw/quiver_gi8.png",
+   "png": "quiver/png/quiver_gi8.png",
+   "species": "quiver",
+   "gi": 8,
+   "gi_name_ko": "태초",
+   "gi_name_en": "primordial",
+   "key": "magenta #FF00FF",
+   "chroma_key_reason": "기본 키 #FF00FF (가죽·목재·청강철·흑철+금·금백 — 진홍/보라/청록 번짐 없음)",
+   "raw_size": [
+    1024,
+    1024
+   ],
+   "png_size": [
+    674,
+    998
+   ],
+   "content_size": [
+    654,
+    978
+   ],
+   "content_pct_of_canvas": [
+    63.9,
+    95.5
+   ],
+   "trim_box_raw": [
+    177,
+    13,
+    851,
+    1011
+   ],
+   "bbox_raw": [
+    187,
+    23,
+    841,
+    1001
+   ],
+   "content_bbox_in_trim": [
+    10,
+    10,
+    664,
+    988
+   ],
+   "pad_px": 10,
+   "solid_px": 293368,
+   "leftover_bg_px": 0,
+   "border_opaque_frac": 0.0,
+   "edge_px": 22899,
+   "edge_keyness_mean": -24.11,
+   "edge_keyness_p90": -14.0,
+   "edge_keyness_mean_legacy_unmix": -62.26,
+   "edge_bleed": true,
+   "ring_despill_px": 9025,
+   "edge_green_artifact_px": 0,
+   "edge_magenta_artifact_px": 0,
+   "chroma_spill_px": 0,
+   "key_fringe_px": 0,
+   "edge_key_tint_px": 0,
+   "pad5_max_alpha": 0,
+   "holes_total": 3,
+   "holes": [
+    {
+     "area": 18858,
+     "cx": 572,
+     "cy": 778,
+     "w": 124,
+     "h": 329
+    },
+    {
+     "area": 2330,
+     "cx": 545,
+     "cy": 292,
+     "w": 43,
+     "h": 90
+    },
+    {
+     "area": 58,
+     "cx": 515,
+     "cy": 836,
+     "w": 8,
+     "h": 17
+    }
+   ],
+   "components_n": 1,
+   "components_top_px": [
+    293368
+   ],
+   "outline_median_px": 5,
+   "outline_mean_px": 5.5,
+   "growth_vs_prev": {
+    "vs": "quiver_gi7",
+    "w_ratio": 1.4217,
+    "h_ratio": 1.0156,
+    "area_ratio": 1.4439,
+    "solid_ratio": 1.2588,
+    "strict_w": true,
+    "strict_h": true,
+    "strict_solid": true
+   },
+   "framing_input": {
+    "prev_content_size": [
+     460,
+     963
+    ],
+    "input_content_size": [
+     466,
+     977
+    ],
+    "zoom_long": 1.0145,
+    "zoom_h": 1.0145
+   },
+   "shape_check": {
+    "aspect_h_over_w": 1.498,
+    "vertical": true,
+    "tip_clusters_at_top_row": 2,
+    "mid_row_runs": 4,
+    "body_x": [
+     170,
+     533
+    ],
+    "largest_window_px": 18858,
+    "largest_window_cx": 572,
+    "strap_loop_on_right": true
+   },
+   "detail_metrics": {
+    "sat_frac": 0.3364,
+    "bright_frac": 0.3227,
+    "glow_frac": 0.0025,
+    "edge_density": 0.5675
+   },
+   "added_ko": "금백 신광 몸체 + 금백 발광 룬 + 태양 광선 인레이 · 이중 날개(상단 큰 날개 + 하단 작은 날개) 금백 림 크레스트 · 림 위 왕관형 금 크레스트 · 왕관 세팅 메달리온 + 대형 금백 보석 + 소형 금 보석 2개 · 이중 날개 메달리온·바닥 캡 · 금백 화살·깃",
+   "description_en": "primordial gold-white quiver, vertical: pale ivory-gold radiant body with brilliant golden sheen, radiant gold-white glowing runes and golden sun-ray inlay down the front, double pair of layered golden-white wing ornaments at the mouth (large upper pair + smaller lower pair) with gold filigree, crown-shaped golden crest rising above the rim at the center with pointed peaks, gold crown-setting medallion holding a large glowing golden-white diamond gem flanked by two tiny gold gems with double-pair golden-white wings, crown-shaped golden-white winged bottom cap, white-gold stitches and strap with gold rings, radiant golden-white arrowheads, gold-white rune bands on the shafts and golden-white fletching with gold thread",
+   "raw_sha256": "f46ae0642eb32d3dfcda1a3afcb569f71a17ec27cbf09ea76277ca39e8f11fce",
+   "png_sha256": "b77bd44198a4357dd3b0c57ffa70314e472becb804d3312d0a24b98498d843c3",
+   "sha256": "b77bd44198a4357dd3b0c57ffa70314e472becb804d3312d0a24b98498d843c3",
+   "qa": {
+    "pass": true,
+    "leftover_bg_px": 0,
+    "chroma_spill_px": 0,
+    "key_fringe_px": 0,
+    "edge_key_tint_px": 0,
+    "holes_total": 3,
+    "components_n": 1,
+    "border_opaque_frac": 0.0,
+    "pad5_max_alpha": 0,
+    "pad_px": 10,
+    "edge_bleed": true,
+    "ring_despill_px": 9025,
+    "edge_keyness_mean": -24.11,
+    "edge_keyness_p90": -14.0,
+    "outline_median_px": 5,
+    "outline_mean_px": 5.5
+   }
+  },
+  "quiver_gi9": {
+   "raw": "quiver/raw/quiver_gi9.png",
+   "png": "quiver/png/quiver_gi9.png",
+   "species": "quiver",
+   "gi": 9,
+   "gi_name_ko": "심연",
+   "gi_name_en": "abyss",
+   "key": "green #00FF00",
+   "chroma_key_reason": "예외 키 #00FF00 — 진홍 룬·광택(gi6) / 진홍·금 날개(gi7) / 심연 보라·청록 균열(gi9)은 magenta 키의 keyness(min(r,b)-g)가 하이라이트를 투명으로 먹으므로 green 키 사용",
+   "raw_size": [
+    1024,
+    1024
+   ],
+   "png_size": [
+    684,
+    1012
+   ],
+   "content_size": [
+    664,
+    992
+   ],
+   "content_pct_of_canvas": [
+    64.8,
+    96.9
+   ],
+   "trim_box_raw": [
+    170,
+    6,
+    854,
+    1018
+   ],
+   "bbox_raw": [
+    180,
+    16,
+    844,
+    1008
+   ],
+   "content_bbox_in_trim": [
+    10,
+    10,
+    674,
+    1002
+   ],
+   "pad_px": 10,
+   "solid_px": 305475,
+   "leftover_bg_px": 0,
+   "border_opaque_frac": 0.0,
+   "edge_px": 23884,
+   "edge_keyness_mean": -31.55,
+   "edge_keyness_p90": -22.0,
+   "edge_keyness_mean_legacy_unmix": -68.99,
+   "edge_bleed": true,
+   "ring_despill_px": 10093,
+   "edge_green_artifact_px": 60,
+   "edge_magenta_artifact_px": 1339,
+   "chroma_spill_px": 0,
+   "key_fringe_px": 0,
+   "edge_key_tint_px": 60,
+   "pad5_max_alpha": 0,
+   "holes_total": 3,
+   "holes": [
+    {
+     "area": 19405,
+     "cx": 571,
+     "cy": 782,
+     "w": 126,
+     "h": 334
+    },
+    {
+     "area": 1906,
+     "cx": 544,
+     "cy": 282,
+     "w": 43,
+     "h": 90
+    },
+    {
+     "area": 45,
+     "cx": 513,
+     "cy": 840,
+     "w": 7,
+     "h": 14
+    }
+   ],
+   "components_n": 1,
+   "components_top_px": [
+    305475
+   ],
+   "outline_median_px": 5,
+   "outline_mean_px": 5.8,
+   "growth_vs_prev": {
+    "vs": "quiver_gi8",
+    "w_ratio": 1.0153,
+    "h_ratio": 1.0143,
+    "area_ratio": 1.0298,
+    "solid_ratio": 1.0413,
+    "strict_w": true,
+    "strict_h": true,
+    "strict_solid": true
+   },
+   "framing_input": {
+    "prev_content_size": [
+     654,
+     978
+    ],
+    "input_content_size": [
+     663,
+     992
+    ],
+    "zoom_long": 1.0143,
+    "zoom_h": 1.0143
+   },
+   "shape_check": {
+    "aspect_h_over_w": 1.496,
+    "vertical": true,
+    "tip_clusters_at_top_row": 2,
+    "mid_row_runs": 4,
+    "body_x": [
+     172,
+     541
+    ],
+    "largest_window_px": 19405,
+    "largest_window_cx": 571,
+    "strap_loop_on_right": true
+   },
+   "detail_metrics": {
+    "sat_frac": 0.2447,
+    "bright_frac": 0.2513,
+    "glow_frac": 0.001,
+    "edge_density": 0.5858
+   },
+   "added_ko": "갈라진 심연 빛의 몸체(보라 균열 + 청록 핵 + 측면 빛 균열) · 이중 날개 금백 림 크레스트(보라 내부 트림) · 높아진 보라 끝 왕관 크레스트 · 이중 날개 금백 메달리온 + 대형 심연 보석(보라+청록 균열 핵) + 청록 보석 2개 · 이중 날개 금백 바닥 캡 · 금·보라 실 끈 · 보라 룬 밴드 화살 — 최종 최대·최화려",
+   "description_en": "abyss supreme quiver, vertical: pale gold-white body of split light with a glowing abyssal violet rift and bright teal-cyan core down the front + branching violet light-cracks, gold-white runes with violet glow, grand double-winged golden-white rim ornaments (two layered pairs, abyssal-violet inner trim, gold filigree), taller crown-shaped crest above the rim with violet-tipped peaks, grand double-winged golden-white front medallion holding a large glowing abyssal gem (deep violet with bright teal-cyan cracked core) in a crown-shaped gold setting flanked by two small teal gems, white-gold body and strap laced with gold and violet thread, grand double-winged bottom cap with violet trim, golden crown studs with small violet gems, radiant golden-white arrows with violet rune bands and golden-white fletching tipped in violet",
+   "raw_sha256": "012700d32a6885bf37db5edfef46c5495a773e7aee8da90c98f9c7ba0b4273ee",
+   "png_sha256": "ce6babbd935cc0fb532a618dd769fed14c255ce0632186415e866f41076d08c4",
+   "sha256": "ce6babbd935cc0fb532a618dd769fed14c255ce0632186415e866f41076d08c4",
+   "qa": {
+    "pass": true,
+    "leftover_bg_px": 0,
+    "chroma_spill_px": 0,
+    "key_fringe_px": 0,
+    "edge_key_tint_px": 60,
+    "holes_total": 3,
+    "components_n": 1,
+    "border_opaque_frac": 0.0,
+    "pad5_max_alpha": 0,
+    "pad_px": 10,
+    "edge_bleed": true,
+    "ring_despill_px": 10093,
+    "edge_keyness_mean": -31.55,
+    "edge_keyness_p90": -22.0,
+    "outline_median_px": 5,
+    "outline_mean_px": 5.8
+   }
+  }
+ }
+}
