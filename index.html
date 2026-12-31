@@ -1760,6 +1760,10 @@ html, body { touch-action: manipulation; }
     <div class="subtab-row" id="salonTabRow">
       <button class="chip on" data-salontab="helm"> 투구</button>
       <button class="chip" data-salontab="armor"> 갑옷</button>
+      <button class="chip" data-salontab="belt"> 허리띠</button>
+      <button class="chip" data-salontab="gloves"> 장갑</button>
+      <button class="chip" data-salontab="pants"> 하의</button>
+      <button class="chip" data-salontab="boots"> 신발</button>
       <button class="chip" data-salontab="weapon"> 무기</button>
       <button class="chip" data-salontab="hair"> 헤어</button>
       <button class="chip" data-salontab="face"> 표정</button>
@@ -2890,6 +2894,12 @@ html, body { touch-action: manipulation; }
 .auto-salv-chips .chip.gchip[disabled] { opacity: .45; }
 </style>
 
+/* v1.0.23.0 옵션 도움말 — 8부위 역할/옵션 표 */
+.guide-parttbl { display: flex; flex-direction: column; gap: 3px; }
+.guide-parttbl .gp-row { display: grid; grid-template-columns: 44px 116px 1fr; gap: 4px; align-items: start; padding: 3px 4px; border: 1px solid #3a3324; border-radius: 3px; background: rgba(12,10,8,0.65); font-size: 8px; line-height: 1.4; }
+.guide-parttbl .gp-nm { color: #f6e2a2; font-weight: 900; }
+.guide-parttbl .gp-role { color: #e8d7a6; }
+.guide-parttbl .gp-opt { color: #a9b6c9; }
 </style>
 
 <script id="hero-rig-engine">
@@ -2919,13 +2929,18 @@ window.HERO_RIG = (function () {
   function deg(v) { return v * 180 / Math.PI; }
 
   // ------------------------------------------------------------ rig constants
-  const SHOULDER_B = local('torso', 'shoulderB'), SHOULDER_F = local('torso', 'shoulderF'), NECK = local('torso', 'neck');
-  const HEAD_ATTACH = [r2(NECK[0]), r2(NECK[1] + 5.5)];
+  // v1.0.23.0 5부위 비율 재조정(머리·팔·몸통·다리·발) — 파츠 아트·관절 길이·접지점·골반 높이를 같은 배율로 스케일해 앵커/IK 정합 100% 유지
+  const RATIO = { torso: 0.90, head: 0.87, arm: 0.94, leg: 1.16 };
+  const kT = RATIO.torso, kH = RATIO.head, kA = RATIO.arm, kL = RATIO.leg;
+  const PELVIS_LIFT = (kL - 1) * 159.7;   // 다리 길이 증가분만큼 골반을 올려 발바닥 접지선 y=0 유지
+  const _sclP = (p, k) => [p[0] * k, p[1] * k];
+  const SHOULDER_B = _sclP(local('torso', 'shoulderB'), kT), SHOULDER_F = _sclP(local('torso', 'shoulderF'), kT), NECK = _sclP(local('torso', 'neck'), kT);
+  const HEAD_ATTACH = [r2(NECK[0]), r2(NECK[1] + 5.5 * kT)];
   const TORSO_ATTACH = C.torsoAttach;
   const HIP_B = local('pelvis', 'hipB'), HIP_F = local('pelvis', 'hipF');
-  const LU = local('upper_arm', 'elbow')[1], LF = local('forearm', 'grip')[1];
-  const L1 = local('thigh', 'knee')[1], ANKLE = local('shin', 'ankle'), L2 = ANKLE[1];
-  const BOOT_SOLE_PTS = RIG.boot.solePts;
+  const LU = local('upper_arm', 'elbow')[1] * kA, LF = local('forearm', 'grip')[1] * kA;
+  const L1 = local('thigh', 'knee')[1] * kL, ANKLE = local('shin', 'ankle'), L2 = ANKLE[1] * kL;
+  const BOOT_SOLE_PTS = RIG.boot.solePts.map(p => [p[0] * kL, p[1] * kL]);
   const SWORD_TIP = {};
   for (const k in RIG) if (RIG[k].tip) SWORD_TIP[k] = local(k, 'tip');
   const HELM_OPEN = local('helm', 'open'), HELM_FACE_OFF = C.helmFaceOff;
@@ -3022,7 +3037,7 @@ window.HERO_RIG = (function () {
   }
 
   // ---- v2.3 WALK rolling support (mirror of rig.py boot_support / stance_w / stance_roll)
-  const P_HEEL = C.pHeel, P_BALL = C.pBall, FLAT_SUP = C.flatSup;
+  const P_HEEL = _sclP(C.pHeel, kL), P_BALL = _sclP(C.pBall, kL), FLAT_SUP = _sclP(C.flatSup, kL);
   function hipOff(hl, hi) { return hi ? [hl[0] - (hl[0] > 0 ? hi : -hi), hl[1]] : hl; }
   function bootSupport(pitch) {
     const piv = pitch >= C.pFlat ? P_BALL : P_HEEL;
@@ -3152,8 +3167,8 @@ window.HERO_RIG = (function () {
 
   // v1.0.20.1: 투구 피벗(머리 로컬). 핏 테이블이 있으면 피벗=얼굴 중심(helmFaceOff) 자체, 없으면(rig helm.png 폴백) 기존 open 오프셋.
   function helmPivotOff() {
-    if (HELM_FIT[state.helmSet || 'helm']) return [HELM_FACE_OFF[0], HELM_FACE_OFF[1]];
-    return [HELM_FACE_OFF[0] - HELM_OPEN[0], HELM_FACE_OFF[1] - HELM_OPEN[1]];
+    if (HELM_FIT[state.helmSet || 'helm']) return [HELM_FACE_OFF[0] * kH, HELM_FACE_OFF[1] * kH];
+    return [(HELM_FACE_OFF[0] - HELM_OPEN[0]) * kH, (HELM_FACE_OFF[1] - HELM_OPEN[1]) * kH];
   }
 
   function contactPoints(F) {
@@ -3349,7 +3364,7 @@ window.HERO_RIG = (function () {
     const s = sin(TAU * phi), br = 0.5 - 0.5 * cos(TAU * phi);
     const pose = Object.assign({}, BASE);
     Object.assign(pose, {
-      rootX: 0, rootY: a.rootY - a.bobUp * s + a.bobDn * br,
+      rootX: 0, rootY: a.rootY - PELVIS_LIFT - a.bobUp * s + a.bobDn * br,
       // v1.0.20.1: 호흡 리듬 — 골반·상체에 미세한 위상차(상체가 살짝 늦게 따라오는 코일) + 머리 연동
       pelvis: a.pelA * sin(TAU * phi - (a.pelPh || 0)), torso: a.torso + a.torsoA * sin(TAU * phi - (a.torsoPh || 0)),
       head: a.head - a.headA * sin(TAU * phi - a.headPh),
@@ -3370,23 +3385,33 @@ window.HERO_RIG = (function () {
 
   function evalKeys(anim, ta) { return evalKeysArr(anim.keys, ta); }
   function evalKeysArr(keys, ta) {
-    if (ta <= keys[0][0]) return Object.assign({}, BASE, keys[0][2]);
-    for (let i = 0; i < keys.length - 1; i++) {
-      const t0 = keys[i][0], p0 = keys[i][2];
-      const t1 = keys[i + 1][0], e1 = keys[i + 1][1], p1 = keys[i + 1][2];
-      if (t0 <= ta && ta <= t1) {
-        const u = t1 === t0 ? 0 : (ta - t0) / (t1 - t0);
-        const e = easeFn(e1, u);
-        const p = Object.assign({}, BASE);
-        for (const k in p0) {
-          const a0 = p0[k], b0 = (p1[k] !== undefined ? p1[k] : a0);
-          p[k] = a0 + (b0 - a0) * e;
+    // v1.0.23.0: 키프레임 골반(rootY)에 비율 보정 PELVIS_LIFT 를 일괄 적용(모든 키 모션 동일)
+    let p;
+    if (ta <= keys[0][0]) p = Object.assign({}, BASE, keys[0][2]);
+    else {
+      let done = false;
+      for (let i = 0; i < keys.length - 1; i++) {
+        const t0 = keys[i][0], p0 = keys[i][2];
+        const t1 = keys[i + 1][0], e1 = keys[i + 1][1], p1 = keys[i + 1][2];
+        if (t0 <= ta && ta <= t1) {
+          const u = t1 === t0 ? 0 : (ta - t0) / (t1 - t0);
+          const e = easeFn(e1, u);
+          p = Object.assign({}, BASE);
+          for (const k in p0) {
+            const a0 = p0[k], b0 = (p1[k] !== undefined ? p1[k] : a0);
+            p[k] = a0 + (b0 - a0) * e;
+          }
+          for (const k in p1) if (!(k in p0)) p[k] = p1[k];
+          done = true; break;
         }
-        for (const k in p1) if (!(k in p0)) p[k] = p1[k];
-        return p;
       }
+      if (!done) p = Object.assign({}, BASE, keys[keys.length - 1][2]);
     }
-    return Object.assign({}, BASE, keys[keys.length - 1][2]);
+    if (typeof p.rootY === 'number') p.rootY -= PELVIS_LIFT;
+    // 자유(스윙) 발 목표도 같은 lift 만큼 함께 올려 몸에 대한 다리 자세를 원본 그대로 유지 (접지 stance 는 지면 y=0 유지)
+    if (typeof p.fF_ay === 'number') p.fF_ay -= PELVIS_LIFT;
+    if (typeof p.fB_ay === 'number') p.fB_ay -= PELVIS_LIFT;
+    return p;
   }
 
   function animTa(anim, tl) {
@@ -3948,7 +3973,7 @@ window.HERO_RIG = (function () {
   // ======================= v1.0.19 GAME INTEGRATION: images + equipment slots =======================
   let ctx = null;
   let C0X = 0, C0Y = 0, S = 0.28, GA = 1, GX = 0;
-  const state = { weapon: 'sword_c', off: null, shield: true, helm: false, quiver: false, unarmed: false, armorSet: null, helmSet: null, gender: 'M' };
+  const state = { weapon: 'sword_c', off: null, shield: true, helm: false, quiver: false, unarmed: false, armorSet: null, helmSet: null, gender: 'M', classId: 'warrior', armorCls: 'warrior', belt: false, beltCls: 'warrior', gloves: false, glovesCls: 'warrior', pants: false, pantsCls: 'warrior', boots: false, bootsCls: 'warrior' };
   // ── v1.0.21: 동료 리깅 외형 오버라이드 — 인간형 동료 27종 전용 파츠(v2/allies/rig/<al>/{torso,helm,weapon[,shield]}.png) ──
   //   · o.ally = { id:'al1', shield:false, off:false } 이면 torso·helm·shield·무기 슬롯을 동료 파츠로 교체하고
   //     팔·다리·발·손은 v2/hero/rig 마네킹을 그대로 사용한다(동일 캔버스·피벗·좌표계 = 파츠가 1:1로 얹힘).
@@ -3973,17 +3998,75 @@ window.HERO_RIG = (function () {
   }
   function allyOvr(name) {
     const A = ALLY; if (!A) return null;
-    if (name === 'torso') { const im = allyImg(A.id, 'torso'); return im ? allyFitOvr(im, 230, 0.5, 0.92783, 0, 1) : 'skip'; }
-    if (name === 'helm') { const im = allyImg(A.id, 'helm'); return im ? allyFitOvr(im, 314, 0.60784, 0.76433, 0, 1) : 'skip'; }
-    if (name === 'shield') { if (!A.shield) return 'skip'; const im = allyImg(A.id, 'shield'); return im ? allyFitOvr(im, 236, 0.50154, 0.45763, 0, 1) : 'skip'; }
+    if (name === 'torso') { const im = allyImg(A.id, 'torso'); return im ? allyFitOvr(im, 230 * kT, 0.5, 0.92783, 0, 1) : 'skip'; }
+    if (name === 'helm') { const im = allyImg(A.id, 'helm'); return im ? allyFitOvr(im, 314 * kH, 0.60784, 0.76433, 0, 1) : 'skip'; }
+    if (name === 'shield') { if (!A.shield) return 'skip'; const im = allyImg(A.id, 'shield'); return im ? allyFitOvr(im, 236 * 0.90, 0.50154, 0.45763, 0, 1) : 'skip'; }
     if (name === 'shield_back') return 'skip';
     if (name === A.weapon) { const im = allyImg(A.id, 'weapon'); if (!im) return 'skip'; const f = ALLY_WFIT[name] || SLOT[name]; return f ? allyFitOvr(im, f.H, f.fx, f.fy, f.rot || 0, f.sx || 1) : 'skip'; }
     if (name === 'dagger_o' && A.off) { const im = allyImg(A.id, 'weapon'); if (!im) return 'skip'; const f = SLOT.dagger_o; return allyFitOvr(im, f.H, f.fx, f.fy, f.rot || 0, 1); }
     return null;
   }
-  let GI = { weapon: 0, armor: 0, helm: 0, shield: 0 };
+  let GI = { weapon: 0, armor: 0, helm: 0, shield: 0, belt: 0, gloves: 0, pants: 0, boots: 0 };
   let ON = { armor: false };
-  const RIG_DIR = 'v2/hero/rig/', LIN_DIR = 'v2/hero/linear10/';
+  const RIG_DIR = 'v2/hero/rig/', LIN_DIR = 'v2/hero/linear10/', PRT_DIR = 'v2/hero/parts/';
+  // ── v1.0.23.0 8부위 완전 분리 파츠(v2/hero/parts) — armor-no-belt·belt·gloves·pants·boots : 리그 원본과 동일 캔버스/피벗 1:1 ──
+  const prtImgs = {}, prtOrder = [];
+  function prtFileOf(kind, cls, gi) {
+    if (kind === 'armor') return 'armor_' + cls + '_gi' + gi + '.png';
+    if (kind === 'belt') return 'belt_' + cls + '_gi' + gi + '_wear.png';
+    const kp = kind.split('_');
+    return kp[0] + '_' + cls + '_gi' + gi + '_' + kp[1] + '.png';
+  }
+  function prtReq(kind, cls, gi) {
+    gi = linInt(gi);
+    const key = kind + ':' + cls + gi;
+    let im = prtImgs[key];
+    if (!im) {
+      im = new Image(); im.src = PRT_DIR + prtFileOf(kind, cls, gi);
+      prtImgs[key] = im; prtOrder.push(key);
+    } else {
+      const at = prtOrder.indexOf(key);
+      if (at >= 0 && at !== prtOrder.length - 1) { prtOrder.splice(at, 1); prtOrder.push(key); }
+    }
+    while (prtOrder.length > 48) { const oldk = prtOrder.shift(); if (oldk !== key) delete prtImgs[oldk]; }
+    return imgOk(im) ? im : null;
+  }
+  // 리그 슬롯 이름 → 신규 파츠 종류/장착플래그/클래스필드 (뒤쪽 _b 파츠는 후면 톤 0.744 감쇠)
+  const PART_OVR = {
+    pelvis:         { kind: 'pants_pelvis',  on: 'pants',  cls: 'pantsCls' },
+    thigh:          { kind: 'pants_thigh',   on: 'pants',  cls: 'pantsCls' },
+    thigh_b:        { kind: 'pants_thigh',   on: 'pants',  cls: 'pantsCls', dark: true },
+    shin:           { kind: 'boots_shin',    on: 'boots',  cls: 'bootsCls' },
+    shin_b:         { kind: 'boots_shin',    on: 'boots',  cls: 'bootsCls', dark: true },
+    boot:           { kind: 'boots_boot',    on: 'boots',  cls: 'bootsCls' },
+    boot_b:         { kind: 'boots_boot',    on: 'boots',  cls: 'bootsCls', dark: true },
+    upper_arm:      { kind: 'gloves_upper',  on: 'gloves', cls: 'glovesCls' },
+    upper_arm_b:    { kind: 'gloves_upper',  on: 'gloves', cls: 'glovesCls', dark: true },
+    forearm:        { kind: 'gloves_forearm', on: 'gloves', cls: 'glovesCls' },
+    forearm_b:      { kind: 'gloves_forearm', on: 'gloves', cls: 'glovesCls', dark: true },
+    hand_palm:      { kind: 'gloves_palm',   on: 'gloves', cls: 'glovesCls' },
+    hand_palm_b:    { kind: 'gloves_palm',   on: 'gloves', cls: 'glovesCls', dark: true },
+    hand_fingers:   { kind: 'gloves_hand',   on: 'gloves', cls: 'glovesCls' },
+    hand_fingers_b: { kind: 'gloves_hand',   on: 'gloves', cls: 'glovesCls', dark: true },
+  };
+  function partOvrFor(name) {
+    const PO = PART_OVR[name]; if (!PO) return null;
+    if (!state[PO.on]) return null;
+    const cls = state[PO.cls] || state.classId || 'warrior';
+    const im = prtReq(PO.kind, cls, GI[PO.on]); if (!im) return null;
+    const m = mipOf(im); if (!m) return null;
+    const r = RIG[name]; if (!r) return null;
+    // 캔버스 해상도가 다른 파츠(마법사 pants = 4× 캔버스)도 앵커 비율(anchor_frac) 그대로 리그 월드 크기로 정규화
+    const rw = r.w || m.w, rh = r.h || m.h;
+    const c = rw / (m.w || 1);
+    return { img: m, c: c, ox: (r.origin[0] / rw) * m.w, oy: (r.origin[1] / rh) * m.h, rot: 0, flipX: false, sx: 1, dark: !!PO.dark };
+  }
+  // 부위별 기본 배율(비율 재조정) — 파츠 override 와 리그 원본 모두 같은 배율로 그려 앵커·관절 1:1 유지
+  const PART_SCALE = { torso: kT, thigh: kL, thigh_b: kL, shin: kL, shin_b: kL, boot: kL, boot_b: kL, upper_arm: kA, upper_arm_b: kA, forearm: kA, forearm_b: kA,
+    hair_back: kH, face_idle: kH, face_attack: kH, face_hit: kH, hair_front: kH, head_helm_idle: kH, head_helm_attack: kH, head_helm_hit: kH,
+    f_hair_back: kH, f_face_idle: kH, f_face_attack: kH, f_face_hit: kH, f_hair_front: kH, f_head_helm_idle: kH, f_head_helm_attack: kH, f_head_helm_hit: kH };
+  // v1.0.23.0 허리띠 wear 정렬 — belt-v1 manifest armor_fit.engine 실측(armor H=230 world px 기준): [beltW, beltH, dx(from torso anchor), dy]
+  const BELT_FIT = {"warrior":[[138.36,25.94,1.07,-61.49],[139.7,26.19,1.02,-60.75],[138.78,26.02,0.98,-60.94],[139.74,26.2,9.18,-60.9],[136.08,25.52,8.87,-60.75],[135.75,25.45,8.79,-60.93],[133.41,25.01,8.4,-60.78],[129.28,24.24,9.36,-60.72],[120.79,22.65,9.69,-60.46],[118.97,22.31,9.58,-60.54]],"rogue":[[150.48,28.22,5.35,-61.14],[158.55,29.73,1.7,-60.97],[158.33,29.69,1.47,-60.94],[158.75,29.77,9.53,-60.9],[158.5,29.72,9.38,-60.86],[158.72,29.76,9.38,-60.74],[145.22,27.23,9.53,-60.65],[144.81,27.15,11.18,-60.9],[138.05,25.88,8.67,-60.62],[138.09,25.89,8.76,-60.62]],"archer":[[138.71,26.01,0.89,-61.14],[138.68,26.0,0.85,-61.09],[138.78,26.02,7.49,-60.94],[138.44,25.96,7.81,-60.9],[139.67,26.19,6.88,-60.87],[139.67,26.19,6.93,-61.03],[141.37,26.51,6.12,-60.88],[137.5,25.78,5.88,-60.65],[124.92,23.42,7.08,-60.62],[122.93,23.05,7.0,-60.61]],"mage":[[138.36,25.94,1.07,-61.14],[139.02,26.07,1.02,-60.75],[138.65,26.0,1.3,-61.05],[131.64,24.68,1.51,-60.87],[132.67,24.88,6.14,-60.97],[133.2,24.98,6.36,-60.84],[125.45,23.52,5.85,-60.81],[125.45,23.52,8.24,-60.89],[116.75,21.89,9.48,-60.61],[114.77,21.52,9.35,-60.76]]};
   // v1.0.20.3: 여성용 리깅 머리·얼굴·헤어 8장 (art/hero-rig-female-head @0b89508) — 남성용과 동일 캔버스 264×269 · origin [136.12, 252.96]
   //   f_face_{idle,attack,hit} · f_hair_{front,back} · f_head_helm_{idle,attack,hit} — HELM_FIT 4직업(helm/rogue/archer/mage) 0px 삐져나옴 검증본
   RIG.f_face_idle = { file: 'f_face_idle.png', w: 264, h: 269, origin: [136.12, 252.96] };
@@ -4100,20 +4183,27 @@ window.HERO_RIG = (function () {
     if (ALLY) { const ao = allyOvr(name); if (ao) return ao; }   // v1.0.21 동료 파츠(없는 부위는 null → 마네킹 rig 원본)
     // v1.0.22: 고유 장비(Unique) 외형 — 고유 무기/갑옷·투구 1:1 매칭 (same canvas/pivot = linear10 SLOT/ally fit)
     if (!ALLY) {
-      if (name === 'torso' && state.uniqueA) { const im = uniqImg('u_a_' + state.uniqueA + '_torso'); if (im) return allyFitOvr(im, 230, 0.5, 0.92783, 0, 1); }
-      if (name === 'helm' && state.uniqueH) { const im = uniqImg('u_a_' + state.uniqueH + '_helm'); if (im) return allyFitOvr(im, 314, 0.60784, 0.76433, 0, 1); }
+      if (name === 'torso' && state.uniqueA) { const im = uniqImg('u_a_' + state.uniqueA + '_torso'); if (im) return allyFitOvr(im, 230 * kT, 0.5, 0.92783, 0, 1); }
+      if (name === 'helm' && state.uniqueH) { const im = uniqImg('u_a_' + state.uniqueH + '_helm'); if (im) return allyFitOvr(im, 314 * kH, 0.60784, 0.76433, 0, 1); }
       if (state.uniqueW) {
         const uw = state.uniqueW;
         if (uw.slot === 'claw' && (name === 'claw' || name === 'claw_off')) { const im = uniqImg(uw.id); if (im) { const f = SLOT.claw; const ov = allyFitOvr(im, f.H, f.fx, f.fy, f.rot || 0, 1); if (ov && ov !== 'skip' && name === 'claw_off') ov.flipX = true; return ov; } }
         else if (name === uw.slot) { const im = uniqImg(uw.id); if (im) { const f = (uw.slot === 'bow' ? ALLY_WFIT.bow : SLOT[uw.slot]); if (f) return allyFitOvr(im, f.H, f.fx, f.fy, f.rot || 0, f.sx || 1); } }
       }
     }
+    const _po = partOvrFor(name); if (_po) return _po;   // v1.0.23.0 하의·신발·장갑 파츠(리그 원본 슬롯 대체)
     const sl = SLOT[name]; if (!sl) return null;
     if (sl.skip) return 'skip';
     if (sl.on) {
       if (sl.on === 'armor') { if (!ON.armor) return null; }
       else if (sl.on === 'helm') { if (!state.helm) return null; }
       else if (sl.on === 'shield') { if (!state.shield) return null; }
+    }
+    // v1.0.23.0: 갑옷 = 허리띠 제거 순수 상의 리터칭본(v2/hero/parts/armor_<cls>_giN) — 이중 벨트 0
+    if (sl.eq === 'armor' && !ALLY) {
+      const imA = prtReq('armor', state.armorCls || 'warrior', GI.armor); if (!imA) return null;
+      const mA = mipOf(imA); if (!mA) return null;
+      return { img: mA, c: (230 * kT) / (mA.h || 1), ox: 0.5 * mA.w, oy: 0.92783 * mA.h, rot: 0, flipX: false, sx: 1 };
     }
     // v1.0.20: 직업별 갑옷·투구 세트 — 전사=armor/helm(기존), 도적=armor_rogue/helm_rogue, 궁수=armor_archer/helm_archer, 마법사=armor_mage/helm_mage
     let eqn = sl.eq;
@@ -4127,14 +4217,28 @@ window.HERO_RIG = (function () {
     // v1.0.20.1: 투구·모자는 직업별 핏 테이블(HELM_FIT) 사용 — 이미지마다 다른 비율(마법사 모자 786×520 등)에 맞춘 H/피벗
     if (sl.eq === 'helm' && HELM_FIT[eqn]) {
       const hf = HELM_FIT[eqn];
-      return { img: m, c: hf.H / (m.h || 1), ox: hf.ax * m.w, oy: hf.ay * m.h, rot: sl.rot || 0, flipX: !!sl.flipX, sx: sl.sx || 1 };
+      return { img: m, c: (hf.H * kH) / (m.h || 1), ox: hf.ax * m.w, oy: hf.ay * m.h, rot: sl.rot || 0, flipX: !!sl.flipX, sx: sl.sx || 1 };
     }
-    return { img: m, c: sl.H / (m.h || 1), ox: sl.fx * m.w, oy: sl.fy * m.h, rot: sl.rot || 0, flipX: !!sl.flipX, sx: sl.sx || 1 };
+    const _ek = (sl.eq === 'shield') ? 0.90 : ((sl.eq === 'quiver') ? kT : 1);   // v1.0.23.0: 비율 재조정에 맞춘 방패·화살통 스케일
+    return { img: m, c: (sl.H * _ek) / (m.h || 1), ox: sl.fx * m.w, oy: sl.fy * m.h, rot: sl.rot || 0, flipX: !!sl.flipX, sx: sl.sx || 1 };
+  }
+  // v1.0.23.0 허리띠 wear 오버레이 — torso(armor) 위, 머리/앞팔 아래. belt-v1 실측 좌표(armor H=230 기준)를 torso 배율 kT 로 반영
+  function drawBelt(F) {
+    try {
+      const bcls = state.beltCls || state.armorCls || 'warrior';
+      const fcls = ON.armor ? (state.armorCls || bcls) : bcls;
+      const im = prtReq('belt', bcls, GI.belt); if (!im) return;
+      const m = mipOf(im); if (!m) return;
+      const fit = (BELT_FIT[fcls] && BELT_FIT[fcls][linInt(GI.belt)]) || null; if (!fit) return;
+      const c = (fit[1] * kT) / (m.h || 1);
+      const pos = add(F.torso.p, rot([fit[2] * kT, fit[3] * kT], F.torso.ang));
+      drawPartRaw(m, [m.w * 0.5, m.h * 0.5], pos, F.torso.ang, c, undefined, false, 1, false);
+    } catch (_) {}
   }
   // surf: { src, w, h, nw, nh } 미맵 캐시 캔버스(또는 원본 Image 폴백) · origin: 표면 픽셀 기준 피벗
   //   nw/nh 는 원본 자연 크기. 미맵은 정수 픽셀 반올림으로 rx=w/nw · ry=h/nh 가 아주 조금 어긋나므로
   //   x축 스케일만 ry/rx 로 보정해 원본 Image 렌더와 같은 리그 월드 폭·피벗을 정확히 유지한다.
-  function drawPartRaw(surf, origin, p, ang, extra, alpha, flipX, sx) {
+  function drawPartRaw(surf, origin, p, ang, extra, alpha, flipX, sx, dark) {
     if (!surf || !surf.src) return;
     const k = S * (extra || 1);
     const rx = surf.w / (surf.nw || surf.w), ry = surf.h / (surf.nh || surf.h);
@@ -4145,6 +4249,8 @@ window.HERO_RIG = (function () {
     ctx.scale((flipX ? -1 : 1) * k * (ry / rx) * (sx || 1), k);
     const aa = (alpha === undefined ? 1 : alpha) * GA;
     if (aa < 1) ctx.globalAlpha = aa;
+    // v1.0.23.0: 후면(_b) 파츠 톤 감쇠 — 리그 원본 _b 파츠와 같은 명도(×0.744). 미지원 브라우저는 무시.
+    if (dark) { try { if (typeof ctx.filter === 'string') ctx.filter = 'brightness(0.744)'; } catch (_) {} }
     ctx.drawImage(surf.src, flipX ? -(surf.w - origin[0]) : -origin[0], -origin[1], surf.w, surf.h);
     ctx.restore();
   }
@@ -4158,19 +4264,20 @@ window.HERO_RIG = (function () {
   function drawSlot(name, p, ang, extra, alpha) {
     const ov = ovrFor(name);
     if (ov === 'skip') return;
+    const ex = (extra || 1) * (PART_SCALE[name] || 1);   // v1.0.23.0 비율 재조정 배율(부위별)
     if (_smearStretchK > 1 && SMEAR_STRETCH[name]) {
       // v1.0.20.1 스미어 스트레치: 피벗(p) 기준 파츠 축(로컬 y) 방향으로만 늘려 그린다(색·알파 그대로, clip 없음)
       ctx.save();
       ctx.translate(C0X + S * (p[0] + GX), C0Y + S * p[1]); ctx.rotate(rad(ang)); ctx.scale(1, _smearStretchK);
       ctx.rotate(-rad(ang)); ctx.translate(-(C0X + S * (p[0] + GX)), -(C0Y + S * p[1]));
-      if (ov) drawPartRaw(ov.img, [ov.ox, ov.oy], p, ang + ov.rot, (extra || 1) * ov.c, alpha, ov.flipX, ov.sx);
-      else { const mm = RIG[name]; if (mm) drawRigRaw(imgsByName(mm.file), mm.origin, p, ang, extra, alpha); }
+      if (ov) drawPartRaw(ov.img, [ov.ox, ov.oy], p, ang + ov.rot, ex * ov.c, alpha, ov.flipX, ov.sx, ov.dark);
+      else { const mm = RIG[name]; if (mm) drawRigRaw(imgsByName(mm.file), mm.origin, p, ang, ex, alpha); }
       ctx.restore();
       return;
     }
-    if (ov) { drawPartRaw(ov.img, [ov.ox, ov.oy], p, ang + ov.rot, (extra || 1) * ov.c, alpha, ov.flipX, ov.sx); return; }
+    if (ov) { drawPartRaw(ov.img, [ov.ox, ov.oy], p, ang + ov.rot, ex * ov.c, alpha, ov.flipX, ov.sx, ov.dark); return; }
     const mm = RIG[name]; if (!mm) return;
-    drawRigRaw(imgsByName(mm.file), mm.origin, p, ang, extra, alpha);
+    drawRigRaw(imgsByName(mm.file), mm.origin, p, ang, ex, alpha);
   }
 
   // ── v1.0.20: 석궁(crossbow) 동적 시위 ──────────────────────────────────────────
@@ -4298,19 +4405,24 @@ window.HERO_RIG = (function () {
     // v1.0.20: 화살통(quiver) — 몸통·팔·머리 뒤 레이어. torso-local attach 앵커에 그린다.
     if (equip.quiver && SLOT.quiver && !_om) {
       const qa = SLOT.quiver.attach || [-52, -118];
-      drawSlot('quiver', add(F.torso.p, rot(qa, F.torso.ang)), F.torso.ang);
+      drawSlot('quiver', add(F.torso.p, rot([qa[0] * kT, qa[1] * kT], F.torso.ang)), F.torso.ang);
     }
     const P = (name, p, ang, extra) => { if (_om === 'move' && !SMEAR_PART[name]) return; drawSlot(name, p, ang, extra); };
-    // v1.0.20(2026-12-30): 모든 손은 그립 앵커(손목) 중심으로 HAND_FLIP(180°) 정방향 — 검지·엄지 쪽이 무기 끝을 향한다.
-    // v6.4.4(2026-12-30): 손 각도는 fistAngles() 가 쥔 무기 축(F.sword.ang / F.swordB.ang)에 1:1 고정해 돌려준다
-    //   (pose.handF_rot / handB_rot 는 빈손·방패·마도서·활 시위 손에서만 쓰인다).
+    // v1.0.23.0: 손(hand_palm/hand_fingers) — 장갑 파츠(gloves) 장착 시 장갑 파츠로 교체, 팔과 같은 배율 kA
     const FA = fistAngles(pose, F, equip);
     const PH = (name, side) => {
       if (_om === 'move' && !SMEAR_PART[name]) return;
       const m = RIG[name]; if (!m) return;
       const gr = m.grip || m.origin;
-      if (side === 'F') drawRigRaw(imgsByName(m.file), gr, F.gripF, FA.handF);
-      else drawRigRaw(imgsByName(m.file), gr, F.gripB, FA.handB);
+      const p = (side === 'F') ? F.gripF : F.gripB;
+      const a = (side === 'F') ? FA.handF : FA.handB;
+      const po = partOvrFor(name);
+      if (po) {
+        const rw = m.w || po.img.w, rh = m.h || po.img.h;
+        drawPartRaw(po.img, [(gr[0] / rw) * po.img.w, (gr[1] / rh) * po.img.h], p, a, kA * po.c, undefined, po.flipX, po.sx, po.dark);
+        return;
+      }
+      drawRigRaw(imgsByName(m.file), gr, p, a, kA, undefined);
     };
     const weaponBack = (!!equip.weapon_back || (pose.wpn_back || 0) > 0.5);
     const wp = equip.weapon, off = equip.off;
@@ -4320,69 +4432,63 @@ window.HERO_RIG = (function () {
       if (RIG[wp + '_blade']) P(wp + '_blade', F.sword.p, F.sword.ang);
       else P(wp, F.sword.p, F.sword.ang);
     }
-    // far arm (armF, shoulderF): upper arm + forearm stay behind the torso
-    // v6.4 3-layer hand: hand_palm -> weapon -> hand_fingers (empty / weapon-back: palm -> [hilt] -> fingers)
-    P('upper_arm', F.upper_arm_F.p, F.upper_arm_F.ang);
-    P('forearm', F.forearm_F.p, F.forearm_F.ang);
+    // ── v1.0.23.0 뒤→앞 고정 레이어 순서 (전 직업·전 모션 공통) ──────────────────────────────
+    //  ① 뒷팔(_b = 뒷어깨 armB: 보조무기·방패·마도서)  →  ② 뒷다리(thigh_b → shin_b → boot_b, 후면 톤)
+    //  → ③ pelvis(하의 속판)  →  ④ 앞다리(thigh → shin → boot)  →  ⑤ armor(순수 상의)  →  ⑥ belt(허리띠)
+    //  → ⑦ 머리(hair_back → face → hair_front → helm)  →  ⑧ 앞팔(armF: upper_arm → forearm → 손 → 무기 → 손)
+    // ① 뒷팔 (뒷어깨) — 몸통·머리·다리 뒤
+    P('upper_arm_b', F.upper_arm_B.p, F.upper_arm_B.ang);
+    P('forearm_b', F.forearm_B.p, F.forearm_B.ang);
     if (!twoHand) {
-      if (clawF) {
-        // v1.0.20: 클로는 주먹을 숨기고 손목 관절(F.gripF)에 전완 축으로 고정한 건틀릿으로 그린다
-        P('claw', F.gripF, F.forearm_F.ang + 180);
+      if (clawB) {
+        P(off === 'claw' ? 'claw_off' : off, F.gripB, F.forearm_B.ang + 180);
       } else {
-        PH('hand_palm', 'F');
-        if (wp && RIG[wp] && !weaponBack) {
-          P(wp, F.sword.p, F.sword.ang);
-          if (wp === 'crossbow') drawCrossbowString(F, F.sword.ang, _cbDrawK);   // v1.0.20 동적 시위
+        PH('hand_palm_b', 'B');
+        if (off && RIG[off]) {
+          if (off === 'grimoire') P('grimoire', F.shield.p, F.shield.ang);
+          else P(off, F.swordB.p, F.swordB.ang);
+        } else if (equip.shield) {
+          P('shield', F.shield.p, F.shield.ang);
         }
-        else if (weaponBack && wp && RIG[wp + '_hilt']) P(wp + '_hilt', F.sword.p, F.sword.ang);
-        PH('hand_fingers', 'F');
+        PH('hand_fingers_b', 'B');
       }
     }
+    // ② 뒷다리 — thigh_b 가 shin_b·boot_b 뒤에서 이어진다(무릎 끝선 잘림 0)
     const lb = F.legB, lf = F.legF;
-    // leg order: shin+boot first, then the thigh/shorts over the knee joint
-    P('shin_b', lb.knee, lb.shin); P('boot_b', lb.ankle, lb.boot); P('thigh_b', lb.hip, lb.thigh);
-    P('shin', lf.knee, lf.shin); P('boot', lf.ankle, lf.boot); P('thigh', lf.hip, lf.thigh);
-    P('torso', F.torso.p, F.torso.ang);
-    // v1.0.22.2: 달리기 중 하의(골반 천 자락) — 골반 회전(11~13°)을 그대로 먹이면 뒤 자락이 위로 들려 다리와 따로 논다.
-    //   WALK 에서는 골반 각도의 18% + 미세 뒤채임(1.6°)만 주어 천이 다리 위로 자연스럽게 늘어지게 그린다.
+    P('thigh_b', lb.hip, lb.thigh); P('shin_b', lb.knee, lb.shin); P('boot_b', lb.ankle, lb.boot);
+    // ③ pelvis — 하의(pants) 장착 시 하의 속판, 맨몸 마네킹일 때만 기본 천 자락
     const _pelAng = _walkHangK > 0 ? (F.pelvis.ang * 0.42 + 2.2) : F.pelvis.ang;
-    // v1.0.22.6 [근본 원인 수정]: pelvis.png 는 마네킹 기본 흰 천 자락(허리끈 치마)이다.
-    //   장착 갑옷(linear10 armor_*/armor_mage·rogue·archer/unique)과 동료 torso 아트는 이미 벨트·자락까지 한 몸체로 그려진 torso 파츠라,
-    //   그 위에 기본 pelvis 를 덮어 그리면 갑옷 위에 크림색 치마가 겹쳐 '오버사이즈 치마 + 다리와 따로 노는' 현상이 생겼다(전 4직업 공통).
-    //   → torso 가 갑옷/동료 아트로 대체될 때는 pelvis 를 그리지 않고, 맨몸 마네킹(torso.png)일 때만 기본 자락을 그린다.
-    if (!ON.armor && !(ALLY && allyImg(ALLY.id, 'torso'))) P('pelvis', [F.pelvis.p[0], F.pelvis.p[1] - 2.5], _pelAng, 0.80);
-    // head: hair_back -> face expression -> hair_front   (helm on: head_helm_<face> clipped to the helmet + helm)
+    if (state.pants) {
+      if (_om !== 'move') P('pelvis', F.pelvis.p, F.pelvis.ang);
+    } else if (!ON.armor && !(ALLY && allyImg(ALLY.id, 'torso'))) P('pelvis', [F.pelvis.p[0], F.pelvis.p[1] - 2.5], _pelAng, 0.80);
+    // ④ 앞다리 — thigh → shin → boot 순 (허벅지가 정강이·부츠 위로 튀어나오지 않는다)
+    P('thigh', lf.hip, lf.thigh); P('shin', lf.knee, lf.shin); P('boot', lf.ankle, lf.boot);
+    // ⑤ armor(순수 상의) · ⑥ belt(허리띠 wear 오버레이)
+    P('torso', F.torso.p, F.torso.ang);
+    if (state.belt && !state.uniqueA && _om !== 'move') drawBelt(F);
+    // ⑦ 머리: hair_back -> face expression -> hair_front   (helm on: head_helm_<face> + helm)
     const face = (equip.face && RIG[equip.face]) ? equip.face : 'face_idle';
-    // v1.0.20 스미어 절대 규칙: 얼굴·머리(hair_back, face_*, hair_front, helm)는 스미어/변형 없음 —
-    //   스미어 잔상 패스(ghost.noHead)에서는 머리 파츠를 아예 그리지 않는다.
     if (ghost && ghost.noHead) {
       /* head skipped for smear ghost */
     } else if (!equip.helm) {
-      // v1.0.20.3: 성별 분기 — 여성(F)은 f_hair_back / f_face_* / f_hair_front
       P(headTok('hair_back'), F.head.p, F.head.ang);
       P(headTok(face), F.head.p, F.head.ang);
       P(headTok('hair_front'), F.head.p, F.head.ang);
     } else {
-      // v1.0.20.1: 투구/모자 착용 중 머리카락 삐져나옴 제거 —
-      //   · 모자 세트(hair:false, 마법사 모자)는 머리카락 없는 맨얼굴(face_<표정>)만 그린다.
-      //   · 그 외(철갑·가죽·경갑)는 앞머리만 있는 head_helm_<표정> (뒷머리 hair_back/hair_front 없음).
       const hset = state.helmSet || 'helm';
       const hf = HELM_FIT[hset];
       if (hf && hf.hair === false) P(headTok(face), F.head.p, F.head.ang);
       else P(headTok('head_helm_' + face.split('_')[1]), F.head.p, F.head.ang);
       P('helm', F.helm.p, F.helm.ang);
     }
-    // v6.4 near arm (armB, shoulderB) in front of the torso.
-    // two_hand: near arm arm-part -> hand_palm(F)+hand_palm_b(B) -> weapon -> hand_fingers(F)+hand_fingers_b(B)
-    // two_hand + weaponBack (SLASH_2H backswing): great_blade was laid behind the head above; the hilt and
-    //   both hands stay in front of the head -> hand_palm(F) -> hilt -> hand_fingers(F) -> palm_b -> fingers_b
-    // otherwise: near arm arm-part -> hand_palm_b -> [off weapon | shield | nothing] -> hand_fingers_b
-    P('upper_arm_b', F.upper_arm_B.p, F.upper_arm_B.ang);
-    P('forearm_b', F.forearm_B.p, F.forearm_B.ang);
+    // ⑧ 앞팔 (앞어깨 armF) — 주무기·양손 무기 모두 몸통·머리 앞
+    P('upper_arm', F.upper_arm_F.p, F.upper_arm_F.ang);
+    P('forearm', F.forearm_F.p, F.forearm_F.ang);
     if (twoHand && wp && RIG[wp] && !weaponBack) {
       PH('hand_palm', 'F');
       PH('hand_palm_b', 'B');
       P(wp, F.sword.p, F.sword.ang);
+      if (wp === 'crossbow') drawCrossbowString(F, F.sword.ang, _cbDrawK);
       PH('hand_fingers', 'F');
       PH('hand_fingers_b', 'B');
     } else if (twoHand && wp && RIG[wp] && weaponBack) {
@@ -4391,22 +4497,15 @@ window.HERO_RIG = (function () {
       PH('hand_fingers', 'F');
       PH('hand_palm_b', 'B');
       PH('hand_fingers_b', 'B');
-    } else if (clawB) {
-      // v1.0.20: 보조 클로도 주먹 없이 손목 관절(F.gripB)에 전완 축으로 고정(flipX)
-      P(off === 'claw' ? 'claw_off' : off, F.gripB, F.forearm_B.ang + 180);
+    } else if (clawF) {
+      P('claw', F.gripF, F.forearm_F.ang + 180);
     } else {
-      PH('hand_palm_b', 'B');
-      if (off && RIG[off]) {
-        // v1.0.20: 마도서(grimoire)는 단검형 손목 축이 아니라 방패와 같은 왼손 고정 앵커(F.shield)로 든다
-        if (off === 'grimoire') P('grimoire', F.shield.p, F.shield.ang);
-        else P(off, F.swordB.p, F.swordB.ang);   // v6.4.10: 회전은 SLOT[off].rot(dagger_o=180) 한 곳에서만
-        PH('hand_fingers_b', 'B');
-      } else if (equip.shield) {
-        PH('hand_fingers_b', 'B');
-        P('shield', F.shield.p, F.shield.ang);
-      } else {
-        PH('hand_fingers_b', 'B');
-      }
+      PH('hand_palm', 'F');
+      if (wp && RIG[wp] && !weaponBack) {
+        P(wp, F.sword.p, F.sword.ang);
+        if (wp === 'crossbow') drawCrossbowString(F, F.sword.ang, _cbDrawK);
+      } else if (weaponBack && wp && RIG[wp + '_hilt']) P(wp + '_hilt', F.sword.p, F.sword.ang);
+      PH('hand_fingers', 'F');
     }
     GA = sA; GX = sX;
   }
@@ -4672,6 +4771,7 @@ window.HERO_RIG = (function () {
   function pendingLoads() {
     let n = 0;
     for (const k in linImgs) { const im = linImgs[k]; if (im && !imgOk(im)) n++; }
+    for (const k in prtImgs) { const im = prtImgs[k]; if (im && !imgOk(im)) n++; }
     return n;
   }
   function coreReady() {
@@ -4723,6 +4823,13 @@ window.HERO_RIG = (function () {
     state.uniqueW = o.uniqueW || null;     // v1.0.22 고유 무기 외형 { id, slot }
     state.uniqueH = o.uniqueH || null;     // v1.0.22 고유 투구 세트 id
     state.uniqueA = o.uniqueA || null;     // v1.0.22 고유 갑옷 세트 id
+    // v1.0.23.0 8부위 완전 분리 — 갑옷(순수 상의)·허리띠·장갑·하의·신발
+    const _ac = o.armorCls || ((o.armorSet === 'armor_rogue') ? 'rogue' : (o.armorSet === 'armor_archer') ? 'archer' : (o.armorSet === 'armor_mage') ? 'mage' : 'warrior');
+    state.armorCls = _ac; state.classId = o.classId || _ac;
+    state.belt = !!o.belt; state.beltCls = o.beltCls || _ac;
+    state.gloves = !!o.gloves; state.glovesCls = o.glovesCls || _ac;
+    state.pants = !!o.pants; state.pantsCls = o.pantsCls || _ac;
+    state.boots = !!o.boots; state.bootsCls = o.bootsCls || _ac;
     state.unarmed = !o.armed;
     // v1.0.20.3: 성별 분기 — 'F'/'f'/'female' 이면 여성용 머리 8장 사용, 그 외 남성
     state.gender = (o.gender === 'F' || o.gender === 'f' || o.gender === 'female') ? 'F' : 'M';
@@ -5071,7 +5178,7 @@ window.HERO_RIG = (function () {
     };
   }
   return {
-    version: '6.4.16-class4/v1.0.21',
+    version: '6.4.17-class4/v1.0.23.0',
     _dbgPose: _dbgPose,
     _resetLive: _resetLive,
     muzzleTip: function () { return _liveTip; },
@@ -6194,8 +6301,8 @@ window.HERO_RIG = (function () {
     const idx = Number(v) || 0;
     return DYES[idx] || DYES[0];
   }
-  const WARDROBE_SLOTS = ['helm', 'armor', 'weapon', 'shield'];   // v1.0.20: 망토 폐기
-  const WARDROBE_SLOT_LABEL = { helm: '투구', armor: '갑옷', weapon: '무기', shield: '방패' };   // v1.0.22.4: 폐기 망토(cape) 문구 제거
+  const WARDROBE_SLOTS = ['helm', 'armor', 'belt', 'gloves', 'pants', 'boots', 'weapon', 'shield'];   // v1.0.23.0: 8부위 완전 분리(허리띠·장갑·하의·신발 추가)
+  const WARDROBE_SLOT_LABEL = { helm: '투구', armor: '갑옷', belt: '허리띠', gloves: '장갑', pants: '하의', boots: '신발', weapon: '무기', shield: '방패' };   // v1.0.22.4: 폐기 망토(cape) 문구 제거
   const WARDROBE_PIECES = {
     helm: [
       { id: 'base', name: '민머리 (기본)', layer: null, desc: '머리 스타일·머리색 그대로' },
@@ -6354,6 +6461,9 @@ window.HERO_RIG = (function () {
   for (const _vf of ['sword', 'great', 'axe', 'spear', 'bow', 'staff', 'daggers']) for (let _vgi = 0; _vgi < 8; _vgi++) SPRITE_PATHS[`wicg_${_vf}_${_vgi}`] = `v2/icons/wicg_${_vf}_${_vgi}.png`;
   // v1.0.22.4: 장비칸·인벤토리 아이콘 전수 매핑 — linear10 실제 부위·계열·등급(0~9) 아트 (무기 10계열 · 직업별 투구/갑옷 · 보조장비)
   for (const _lt of ['sword', 'great', 'spear', 'bow', 'crossbow', 'staff', 'wand', 'dagger_m', 'dagger_o', 'claw', 'grimoire', 'quiver', 'shield', 'shield_back', 'armor', 'armor_mage', 'armor_rogue', 'armor_archer', 'helm', 'helm_mage', 'helm_rogue', 'helm_archer']) for (let _lgi = 0; _lgi < 10; _lgi++) SPRITE_PATHS[`l10_${_lt}_${_lgi}`] = `v2/hero/linear10/${_lt}_gi${_lgi}.png`;
+  // v1.0.23.0: 갑옷 아이콘 = 허리띠 제거 순수 상의 리터칭본(v2/hero/parts) · 신규 4부위(허리띠·장갑·하의·신발) 아이콘 160종 매핑 (깨진 이미지 0)
+  for (const _lt of ['armor', 'armor_mage', 'armor_rogue', 'armor_archer']) for (let _lgi = 0; _lgi < 10; _lgi++) { const _ac = _lt === 'armor' ? 'warrior' : _lt.slice(6); SPRITE_PATHS[`l10_${_lt}_${_lgi}`] = `v2/hero/parts/armor_${_ac}_gi${_lgi}.png`; }
+  for (const _pcls of ['warrior', 'rogue', 'archer', 'mage']) for (let _pgi = 0; _pgi < 10; _pgi++) for (const _pp of ['belt', 'gloves', 'pants', 'boots']) SPRITE_PATHS[`p23_${_pp}_${_pcls}_${_pgi}`] = `v2/hero/parts/${_pp}_${_pcls}_gi${_pgi}_icon.png`;
   // v1.0.21: 인간형 동료 27종 초상화 = HERO_RIG 리깅으로 구운 v2/allies/rig/<al>/portrait.png (구 SD2 4포즈·레거시 아이콘 대체)
   for (const _aid of Object.keys(ALLY_RIG)) SPRITE_PATHS['arig_' + _aid] = `v2/allies/rig/${_aid}/portrait.png`;
   // v1.0.7: 도감 몬스터/정예 아이콘 = 활성 SD2 몬스터 idle 프레임 (구형 v2/mon 제거)
@@ -6447,9 +6557,11 @@ window.HERO_RIG = (function () {
       const t = ({ '한손검': 'sword', '대검': 'great', '도끼': 'axe', '창': 'spear', '활': 'bow', '지팡이': 'staff', '단검/쌍검': 'dagger_m' })[key] || 'sword';
       return `v2/hero/linear10/${t}_gi${g}.png`;
     }
-    const base = (slot === 'helm' || slot === '투구') ? 'helm' : 'armor';
-    const sfx = key === 'cloth' ? 'mage' : (key === 'leather' ? 'rogue' : (key === 'light' ? 'archer' : ''));
-    return `v2/hero/linear10/${sfx ? base + '_' + sfx : base}_gi${g}.png`;
+    // v1.0.23.0: 신규 4부위(허리띠·장갑·하의·신발) 아이콘 + 갑옷 = 허리띠 제거 순수 상의(v2/hero/parts)
+    const sfx = key === 'cloth' ? 'mage' : (key === 'leather' ? 'rogue' : (key === 'light' ? 'archer' : 'warrior'));
+    if (slot === 'belt' || slot === 'gloves' || slot === 'pants' || slot === 'boots') return `v2/hero/parts/${slot}_${sfx}_gi${g}_icon.png`;
+    if (slot === 'helm' || slot === '투구') return `v2/hero/linear10/${sfx === 'warrior' ? 'helm' : 'helm_' + sfx}_gi${g}.png`;
+    return `v2/hero/parts/armor_${sfx}_gi${g}.png`;
   }
   // ── v1.0.22.6 장비 착용 슬롯 아이콘 — 실제 장착 무기 계열(linear10)로 폴백 (마법사 staff ≠ sword) ──
   function _l10TypeOfWeaponToken(tok) {
@@ -6478,6 +6590,10 @@ window.HERO_RIG = (function () {
         const base = kind === 'helm' ? 'helm' : 'armor';
         const sfx = clsId === 'mage' ? 'mage' : (clsId === 'rogue' ? 'rogue' : (clsId === 'archer' ? 'archer' : ''));
         return 'l10_' + (sfx ? base + '_' + sfx : base) + '_' + gi;
+      }
+      if (kind === 'belt' || kind === 'gloves' || kind === 'pants' || kind === 'boots') {
+        const sfx = clsId === 'mage' ? 'mage' : (clsId === 'rogue' ? 'rogue' : (clsId === 'archer' ? 'archer' : 'warrior'));
+        return 'p23_' + kind + '_' + sfx + '_' + gi;
       }
     } catch (_) {}
     return 'l10_sword_0';
@@ -6558,12 +6674,40 @@ window.HERO_RIG = (function () {
     { id: 'u_a_archer_firehawk', name: '화염매 명사수', cls: '궁수', classId: 'archer', effect: '화염매 깃털 — 치명 피해·폭발', stats: { atkPct: 12, critDmgPct: 15, popPct: 15 } },
   ];
   const UNIQUE_A_BY_ID = {}; for (const _ua of UNIQUE_ARMORS) UNIQUE_A_BY_ID[_ua.id] = _ua;
+  // ── v1.0.23.0 고유 장비 확장 — 허리띠·장갑·하의·신발 (직업별 4×4 + 공용 4 = 20종) ──
+  const UNIQUE_PARTS = [
+    { id: 'u_p_belt_giant',    name: '거신의 전투 허리띠',     slot: '허리띠', classId: 'all',     effect: '피격 시 5% 확률로 반격 폭발 (고유)', stats: { hpPct: 12, defPct: 8, dmgRedPct: 4 } },
+    { id: 'u_p_belt_warrior',  name: '화염군주의 허리띠',     slot: '허리띠', classId: 'warrior', effect: '회전베기 화염 회오리 범위 +20% (고유)', stats: { atkPct: 10, hpPct: 10, popPct: 15 } },
+    { id: 'u_p_belt_rogue',    name: '혈월의 허리띠',         slot: '허리띠', classId: 'rogue',   effect: '출혈 대상 처치 시 체력 2% 회복 (고유)', stats: { crit: 5, critDmgPct: 15, hpPct: 8 } },
+    { id: 'u_p_belt_archer',   name: '폭풍우의 허리띠',       slot: '허리띠', classId: 'archer',  effect: '화살비 쿨타임 -12% (고유)', stats: { crit: 5, aspdPct: 8, cdPct: 6 } },
+    { id: 'u_p_belt_mage',     name: '초신성의 허리띠',       slot: '허리띠', classId: 'mage',    effect: '스킬 사용 시 마나 8% 환급 (고유)', stats: { skillDmgPct: 12, mpPct: 12, mpRegen: 2 } },
+    { id: 'u_p_gloves_titan',  name: '거인의 전투 장갑',      slot: '장갑',   classId: 'all',     effect: '치명타 시 충격파 폭발 (고유)', stats: { atkPct: 10, crit: 5, critDmgPct: 12 } },
+    { id: 'u_p_gloves_warrior', name: '성광 용기사의 건틀릿', slot: '장갑',   classId: 'warrior', effect: '방패 돌진 피해 +30% (고유)', stats: { atkPct: 10, defPct: 10, normalPct: 12 } },
+    { id: 'u_p_gloves_rogue',  name: '뇌전의 손아귀',         slot: '장갑',   classId: 'rogue',   effect: '연타 3타마다 연쇄 번개 (고유)', stats: { aspdPct: 10, crit: 6, critDmgPct: 15 } },
+    { id: 'u_p_gloves_archer', name: '화염매의 사수 장갑',    slot: '장갑',   classId: 'archer',  effect: '치명타 화살 착탄 폭발 (고유)', stats: { crit: 6, atkPct: 8, popPct: 15 } },
+    { id: 'u_p_gloves_mage',   name: '빙해의 마도 장갑',      slot: '장갑',   classId: 'mage',    effect: '스킬 시전 시 빙결 파동 (고유)', stats: { skillDmgPct: 12, cdPct: 6, mpCostRedPct: 8 } },
+    { id: 'u_p_pants_guardian', name: '수호자의 전투 하의',   slot: '하의',   classId: 'all',     effect: '받는 피해 5% 감소 (고유)', stats: { hpPct: 12, defPct: 10, dmgRedPct: 4 } },
+    { id: 'u_p_pants_warrior', name: '심연 기사의 다리갑',    slot: '하의',   classId: 'warrior', effect: '기절 저항 +25% (고유)', stats: { defPct: 12, hpPct: 12, ccResPct: 15 } },
+    { id: 'u_p_pants_rogue',   name: '그림자 추적자의 각반',  slot: '하의',   classId: 'rogue',   effect: '회피 성공 시 이동속도 +15% (2초, 고유)', stats: { evadePct: 6, moveSpdPct: 6, hpPct: 8 } },
+    { id: 'u_p_pants_archer',  name: '천공의 사수 각반',      slot: '하의',   classId: 'archer',  effect: '이동 중 공격력 +8% (고유)', stats: { atkPct: 8, evadePct: 5, aspdPct: 6 } },
+    { id: 'u_p_pants_mage',    name: '성운의 대현자 하의',    slot: '하의',   classId: 'mage',    effect: '최대 마나 +15% (고유)', stats: { mpPct: 15, skillDmgPct: 10, hpPct: 8 } },
+    { id: 'u_p_boots_wind',    name: '질풍의 전투화',         slot: '신발',   classId: 'all',     effect: '대시 쿨타임 -15% (고유)', stats: { moveSpdPct: 8, evadePct: 5, aspdPct: 6 } },
+    { id: 'u_p_boots_warrior', name: '화염군주의 철갑화',     slot: '신발',   classId: 'warrior', effect: '돌진 충돌 시 화염 폭발 (고유)', stats: { defPct: 10, hpPct: 10, moveSpdPct: 6 } },
+    { id: 'u_p_boots_rogue',   name: '혈월의 그림자 부츠',    slot: '신발',   classId: 'rogue',   effect: '대시 후 첫 공격 치명타 +20% (고유)', stats: { moveSpdPct: 8, evadePct: 6, crit: 5 } },
+    { id: 'u_p_boots_archer',  name: '폭풍우의 추적화',       slot: '신발',   classId: 'archer',  effect: '카이팅 후퇴 속도 +12% (고유)', stats: { moveSpdPct: 10, evadePct: 5, hitPct: 6 } },
+    { id: 'u_p_boots_mage',    name: '초신성의 마도화',       slot: '신발',   classId: 'mage',    effect: '텔레포트 후 스킬 피해 +15% (2초, 고유)', stats: { moveSpdPct: 6, cdPct: 5, skillDmgPct: 10 } },
+  ];
+  const UNIQUE_P_BY_ID = {}; for (const _up of UNIQUE_PARTS) UNIQUE_P_BY_ID[_up.id] = _up;
   // ── 부위·직업별 랜덤 옵션 풀 분리 ──
   const AFFIX_BY_KEY = {}; for (const _a of AFFIX_POOL) AFFIX_BY_KEY[_a.k] = _a;
   const AFFIX_POOL_BY_SLOT = {
     '무기': ['atkPct', 'crit', 'aspdPct', 'critDmgPct', 'bossPct', 'skillDmgPct', 'normalPct', 'defIgnorePct', 'finalDmgPct', 'finalAtkPct', 'superCritPct', 'hyperCritPct', 'pvpPct', 'popPct'],
     '투구': ['defPct', 'hpPct', 'mpPct', 'mpRegen', 'ccResPct', 'evadePct', 'hitPct', 'cdPct', 'mpCostRedPct', 'pvpRedPct', 'goldPct', 'dropPct', 'moveSpdPct'],
     '갑옷': ['hpPct', 'defPct', 'dmgRedPct', 'atkPct', 'ccResPct', 'pvpRedPct', 'evadePct', 'goldPct', 'dropPct', 'mpPct', 'finalDmgPct'],
+    '허리띠': ['hpPct', 'mpPct', 'mpRegen', 'cdPct', 'ccResPct', 'defPct', 'pvpRedPct', 'goldPct', 'dropPct', 'finalDmgPct'],
+    '장갑': ['atkPct', 'aspdPct', 'crit', 'critDmgPct', 'hitPct', 'normalPct', 'defIgnorePct', 'bossPct'],
+    '하의': ['hpPct', 'defPct', 'evadePct', 'dmgRedPct', 'ccResPct', 'moveSpdPct'],
+    '신발': ['moveSpdPct', 'evadePct', 'hpPct', 'aspdPct', 'hitPct', 'dmgRedPct', 'defPct'],
   };
   const AFFIX_CLASS_BOOST = {
     warrior: ['atkPct', 'defPct', 'hpPct', 'dmgRedPct', 'bossPct'],
@@ -6665,7 +6809,7 @@ window.HERO_RIG = (function () {
       ownPas: {}, // RELICS storage
       talents: { t_fire: 0, t_ice: 0, t_bolt: 0 }, talentPts: 0,
       autoSalvage: 'R', autoSalvagePrev: 'R', eqGrade: '전체',
-      drops: [], eqDrops: { '무기': null, '투구': null, '갑옷': null, '인장': null }, tmogBase: {},
+      drops: [], eqDrops: { '무기': null, '투구': null, '갑옷': null, '인장': null, '허리띠': null, '장갑': null, '하의': null, '신발': null }, tmogBase: {},
       unlockedLooks: {}, // v1.0.3.6 (#10210): 획득한 외형(형상변환) 해금 목록 — 얻은 아이템만 변환 가능
       bestiary: {} ,
       lastSeenAt: Date.now(),
@@ -6815,7 +6959,7 @@ window.HERO_RIG = (function () {
   function sd2ManKey(kind, style, pose, g) { if (g === 'f') return kind === 'man' ? ('man_f_' + pose) : ('man_f_' + kind + '_' + style + '_' + pose); return kind === 'man' ? ('man_m_' + pose) : ('man_' + kind + '_' + style + '_' + pose); }
   function sd2ManPath(kind, style, pose, g) { if (g === 'f') return kind === 'man' ? `v2/hero/sd2_man/f_man_${pose}.png` : `v2/hero/sd2_man/f_${kind}_${style}_${pose}.png`; return kind === 'man' ? `v2/hero/sd2_man/m_man_${pose}.png` : `v2/hero/sd2_man/m_${kind}_${style}_${pose}.png`; }
   function sd2ManLoad(kind, style, pose, g) { const k = sd2ManKey(kind, style, pose, g); if (ART_IMG[k]) return ART_IMG[k]; return artLoad(k, sd2ManPath(kind, style, pose, g)); }
-  const BUNDLE_VERSION = '1.0.22.6'; // v1.0.22.6 — 팝업 하단 100% 채움·섹터별 독립 스크롤(.drawer .body flex column · .tab-scroll/.tab-fill · .eq3 3컬럼·gothic-split 좌우·성장 st2 독립 스크롤) · 외형변환 전 부위/계열/등급 아이콘 linear10 gi0~gi9 실존 매핑(A/X·가죽·무기 sg 깨짐 복구) · 인벤토리 등급 <select> → 다크 고딕 컴팩트 칩 필터 · 장비 성능 3단 무기/양손 슬롯 아이콘 실제 장착 무기 계열(마법사 staff)·직업 세트 매핑 · 마법사/전 4직업 치마 리깅 근본 수정(갑옷 착용 시 기본 마네킹 pelvis 천 자락 미표시) · v1.0.22.5 — 해금/잠금 우회 경로 전수 차단: 소환·스킬 탭 단일 게이트(canAccessTab/canAccessFeature) · 장비→유물→유물 소환(빈칸·버튼) · 스킨 탭→스킨 소환하러 가기 · 마을 미용실/헤어숍→뽑기 · HUD 스킬바 빈 슬롯→스킬 탭 · 콘텐츠 하위탭(무한 균열/거대 레이드) · 스테이지/난이도 진입 가드 · 실행 함수(doGacha/doLookGacha/castSkill/gachaMerge/enterDungeon) 이중 가드 · 잠긴 탭 저장 세이브 정리 · v1.0.22.4 — 실기기 버그 8건 일괄 핫픽스: 8탭 팝업 컴팩트화 · 전 서브뷰 ← 뒤로 버튼(+하단 탭 재클릭 시 메인 복귀) · RUN/DASH 풀바디 잔상 복제(3개 분신술) 제거+얇은 스피드 스트릭만 · RUN 상체 기울기 완화·머리-목 밀착(듀라한 0) · 하의(치마·로브) 0.80 축소·허리 앵커 보정 · 대시 버튼 우하단 공격 버튼 좌측 액션 클러스터로 이동 · 장비칸/인벤토리 아이콘 linear10 부위·계열·등급·고유 전수 매핑(투구 일괄 표시 수정) · 폐기 망토 문구 제거 · v1.0.22.3 — 8탭 팝업 정중앙 복구(.app.drawer-open .drawer left/top 4px·44px override 제거 → 50% translate(-50%,-50%)) · ONIRO식 컴팩트 HUD(소형 원형 초상화+Lv+얇은 HP/MP+1줄 재화 SVG 아이콘 대시/골드/다이아/도감) · 가이드 박스 좌상단 이동(우상단 트래커 겹침 0) · 우하단 공격 78px+부채꼴 스킬 5(28px 반경 82)+대시/성배 HP빨강·MP파랑(ico_hp_flask/ico_mp_flask)/풀오토 원형 40px 수평 라인(하단 탭바 겹침 0) · 닫기 X 아이콘 복구 · v1.0.22.2 — 마법사 RUN 지팡이 안정 키프레임(mage_walk_keys) · RUN 하의(골반 천 자락) 늘어짐 · 마법사 캐스팅 VFX 원점=지팡이 끝 보석 · v1.0.22.1 — 타이틀·캐릭터선택·로딩 배경 3종(v2/ui/bg) · BGM 5 + 바이옴 환경음 8 + SFX 53 = MP3 66종(audio/) 연결 · v1.0.22.0 — 10티어 통합·고유장비·소켓·10f VFX·보스 아트·3단 장비/스탯 UI·다크판타지 UI 킷 // v1.0.21.1 UI 핫픽스 (모든 탭 중앙 대형 모달 · 단일 풀오토 버튼(물약 옆) · 현재 직업만 표시+다른 직업 접기 · 스탯 그리드/성배 행 겹침 제거 · 장비 캐릭터 대형 쇼케이스+DPR 고해상도 프리뷰 · 직업별 보조 슬롯명 · UI 문구 다이어트) // v1.0.21 OTA web bundle (인간형 동료 27종 HERO_RIG 전용 외형 파츠 93장 연결 · 구 SD2 동료 스프라이트 제거 · 동료 스킬 VFX 33종 4프레임 시트 렌더러 · 동료 투사체 원점=무기 끝점 · v1.0.20.3 여성용 리깅 머리·얼굴·헤어 8장 연결 — / 캐릭터 생성 미리보기·인게임·좌상단 초상화 · 전 모션 전환 포즈 크로스페이드 블렌딩 0.10s ease-out · 투사체 발사 원점 = HERO_RIG 무기 끝점(muzzleTip) · 활 화살/석궁 볼트/마력탄 투사체 외형 개선) // v1.0.20.2 OTA web bundle (RUN(WALK_1H/2H) DASH급 전력질주 전용 키프레임 — 8키 루프 0.40s · 전경 pelvis 11~13°/torso 24~27°(abs 35~40°) · 체공 4/8프레임 · 뒷발 차올림 · 무기 펌핑/방패 가드/닌자 런 · 마법사 모자 대머리 복구(hair:true H244 ay.94) · 도적 후드 볼 가림 수정(H300 ax.645 ay.755)) // v1.0.20.1 핫픽스 OTA web bundle (투구 4종 핏·머리카락 제거 · RUN 전면 재튜닝+먼지·스피드라인 · 전 모션 상체 다이내믹 · 스미어 3패스+스트레치 · 직업 배지/세팅 카드/생성 4직업) // v1.0.20 OTA web bundle (4직업 × 9세팅 + 130장 linear10 + HERO_RIG v6.4.11-class4 + 석궁 동적 시위 + 넓은 하이브리드 쿼터뷰 + RUN·스미어 + 망토·mipOf 렉 제거) // v1.0.19.1 OTA web bundle (리깅 렉 최적화: 망토 메시 4×6→2×3 · linear10·RIG 파츠 1회 다운스케일 미맵 캔버스 캐시(최대 340px) · VFX 스타버스트 글로우 텍스처 캐시 · 피벗·스케일은 표면 실제 크기 기준으로 100% 동일) // v1.0.19.0 OTA web bundle (자체 2D 관절 리깅 HERO_RIG v6.4.2 영웅·초상화·잔상 렌더 + 10등급 linear10 장비 140장 v2/hero/linear10 배치·등급 gi 매핑) // v1.0.18.1 OTA web bundle (누끼·투구 분리·포켓 청소 재추출: 한손검·대검·도끼·창·활 l4f 272장 + 03-render/02-core 무기계열 폴백 가드·창·활 초승달 검기 아크 0) // v1.0.18 OTA web bundle (활 남·여 풀세트 분리 레이어 l4f 54장: 마네킹+헤어 5/7종+표정 3종+장비 12계열+무기 티어 C/E/I/T · 양손·방패 없음 · 순수 활+시위만(화살·검기·궤적·섬광·글로우 베이크 0) · 4f 활 들어 겨누기→귀 뒤까지 빈 시위 만작→시위 튕김·반동→활 내려 복귀 · 활시위 안쪽 흰 포켓 제거) // v1.0.17 OTA web bundle (창 남·여 풀세트 분리 레이어 l4f 54장: 마네킹+헤어 5/7종+표정 3종+장비 12계열+무기 티어 C/E/I/T · 양손·방패 없음 · 4f 허리 뒤 당겨 조준→전방 수평 직선 찌르기→최대 사거리 관통 홀드→창 당겨 복귀 · 만니킨 근접 귀속 슬라이서 · 닫힌 흰 포켓 0) // v1.0.16 OTA web bundle (도끼 남·여 풀세트 분리 레이어 l4f 54장: 마네킹+헤어 5/7종+표정 3종+장비 12계열+무기 티어 C/E/I/T · 양손·방패 없음 · 4f 어깨 뒤 젖혀 준비→수평·대각 강타→바닥 찍기→복귀 · 닫힌 흰 포켓 0) // v1.0.15 OTA web bundle (대검 남·여 풀세트 분리 레이어 l4f 54장: 마네킹+헤어 5/7종+표정 3종+장비 12계열+무기 티어 C/E/I/T · 양손·방패 없음 · 4f 하늘 준비→대각 내려베기→지면 충격→복귀 · fg 합집합 캔버스로 검끝 잘림 0) // v1.0.14 OTA web bundle (한손검 남·여 풀세트 분리 레이어 l4f: 마네킹+헤어 5/7종+표정 3종+장비 12계열+무기 티어 C/E/I/T+방패 세로 방어 레이어 · 블롭 귀속 슬라이서로 검끝 잘림 0 · 한손검 4f 공격 모션) // v1.0.13 OTA web bundle (여캐 민머리·민얼굴 마네킹 + 분리 헤어 5종·표정 3종 · 여캐 활 바람 트레일/화살 제거 · 전투 시야 추가 줌아웃 0.58× · 몬스터 종별 체급 0.72~1.55× · 메인 동료 자율 AI 사냥·복귀) // v1.0.12 OTA web bundle (손4개 walk 수정·고딕 UI 아트·56px 독립 대시·방패 표기/코디 배지·순차 해금·치명타 3단계·Lv 자유 스탯/각성·강화 +16·난이도/골드 리밸런싱) // v1.0.11 OTA web bundle (무기 적응형 공용 스킬+7무기 도감 미리보기 · 통합 코디 옷장(드랍+스킨+헤어/표정) · 강화 오라(강화 단계×스킨 테마·ON/OFF) · 잔상 수정(대시/고변위 돌진만·최대 2·실제 레이어 실루엣) · 망토 이름 정리)
+  const BUNDLE_VERSION = '1.0.23.0'; // v1.0.23.0 — 8부위 완전 분리(투구·갑옷·허리띠·장갑·하의·신발·무기·보조) · 갑옷=허리띠 제거 순수 상의 리터칭본(armor-no-belt) · 벨트 wear 실측 정렬 · 자체 리깅 레이어 순서 고정(뒷팔→뒷다리→pelvis→앞다리→armor→belt→머리→앞팔+무기) · 5부위 비율 재조정(torso 0.90/head 0.87/arm 0.94/leg 1.16, 접지선 유지) · 신규 4부위 10등급 드랍·고유장비 20종·소켓/보석·각성·자동분해·외형변환 연동 · 옵션 도움말(8부위 옵션·역할·등급·고유·소켓·각성·자유스탯·해금) 확장
   // Remote live-rate multipliers (overwritten by Supabase remote_config 'live_rates'; default 1× = offline-safe)
   const REMOTE_LIVE = { dropMult: 1, goldMult: 1, expMult: 1, eventLabel: '' };
 
@@ -7141,6 +7285,35 @@ window.HERO_RIG = (function () {
       cape: ['철제 견갑 망토', '중갑 기사의 망토', '강철 기사의 망토', '용기사의 전장 망토', '심연 기사의 망토', '불멸의 수호 망토', '초월의 신철 망토', '태초의 신휘 망토', '아스트랄 성운 망토', '창세의 태초 망토'],
     },
   };
+  // ── v1.0.23.0 8부위 신규 4부위(허리띠·장갑·하의·신발) 4계열 × 10등급 정식 명칭 ──
+  const DROP_PART_NAMES = {
+    cloth: {
+      belt:   ['수습생의 천 띠', '방랑자의 천 띠', '학도의 천 허리띠', '현자의 천 허리띠', '대마도의 허리띠', '불멸의 성의 띠', '초월의 성좌 띠', '태초의 창세 띠', '아스트랄 성운 띠', '창세의 태초 띠'],
+      gloves: ['수습생의 천 소매', '방랑자의 천 소매', '학도의 천 팔토시', '현자의 팔토시', '대마도의 팔토시', '불멸의 성의 소매', '초월의 성좌 소매', '태초의 창세 소매', '아스트랄 성운 소매', '창세의 태초 소매'],
+      pants:  ['수습생의 천 바지', '방랑자의 천 바지', '학도의 천 바지', '현자의 천 바지', '대마도의 천 바지', '불멸의 성의 바지', '초월의 성좌 바지', '태초의 창세 바지', '아스트랄 성운 바지', '창세의 태초 바지'],
+      boots:  ['수습생의 천 장화', '방랑자의 천 장화', '학도의 천 장화', '현자의 천 장화', '대마도의 장화', '불멸의 성의 장화', '초월의 성좌 장화', '태초의 창세 장화', '아스트랄 성운 장화', '창세의 태초 장화'],
+    },
+    leather: {
+      belt:   ['사냥꾼 가죽 벨트', '정찰병 가죽 벨트', '밀렵꾼 가죽 벨트', '그림자 추적자 벨트', '명사수의 가죽 벨트', '불멸의 야수 벨트', '초월의 천공 벨트', '태초의 용비늘 벨트', '아스트랄 성운 벨트', '창세의 태초 벨트'],
+      gloves: ['사냥꾼 가죽 장갑', '정찰병 가죽 장갑', '밀렵꾼 가죽 장갑', '그림자 추적자 장갑', '명사수의 가죽 장갑', '불멸의 야수 장갑', '초월의 천공 장갑', '태초의 용비늘 장갑', '아스트랄 성운 장갑', '창세의 태초 장갑'],
+      pants:  ['사냥꾼 가죽 바지', '정찰병 가죽 바지', '밀렵꾼 가죽 바지', '그림자 추적자 바지', '명사수의 가죽 바지', '불멸의 야수 바지', '초월의 천공 바지', '태초의 용비늘 바지', '아스트랄 성운 바지', '창세의 태초 바지'],
+      boots:  ['사냥꾼 가죽 부츠', '정찰병 가죽 부츠', '밀렵꾼 가죽 부츠', '그림자 추적자 부츠', '명사수의 가죽 부츠', '불멸의 야수 부츠', '초월의 천공 부츠', '태초의 용비늘 부츠', '아스트랄 성운 부츠', '창세의 태초 부츠'],
+    },
+    light: {
+      belt:   ['견습 기사의 허리띠', '보병의 사슬 허리띠', '기사의 허리띠', '근위기사의 허리띠', '성기사의 허리띠', '불멸의 성광 허리띠', '초월의 성좌 허리띠', '태초의 황금 허리띠', '아스트랄 성운 허리띠', '창세의 태초 허리띠'],
+      gloves: ['견습 기사의 팔갑', '보병의 사슬 팔갑', '기사의 팔갑', '근위기사의 팔갑', '성기사의 팔갑', '불멸의 성광 팔갑', '초월의 성좌 팔갑', '태초의 황금 팔갑', '아스트랄 성운 팔갑', '창세의 태초 팔갑'],
+      pants:  ['견습 기사의 바지', '보병의 사슬 바지', '기사의 경갑 바지', '근위기사의 바지', '성기사의 바지', '불멸의 성광 바지', '초월의 성좌 바지', '태초의 황금 바지', '아스트랄 성운 바지', '창세의 태초 바지'],
+      boots:  ['견습 기사의 군화', '보병의 사슬 군화', '기사의 군화', '근위기사의 군화', '성기사의 군화', '불멸의 성광 군화', '초월의 성좌 군화', '태초의 황금 군화', '아스트랄 성운 군화', '창세의 태초 군화'],
+    },
+    plate: {
+      belt:   ['가죽 허리띠', '철제 허리띠', '강철 기사의 허리띠', '용기사의 허리띠', '심연 기사의 허리띠', '불멸의 수호 허리띠', '초월의 신철 허리띠', '태초의 신갑 허리띠', '아스트랄 성운 허리띠', '창세의 태초 허리띠'],
+      gloves: ['가죽 장갑', '철제 건틀릿', '강철 기사의 건틀릿', '용기사의 건틀릿', '심연 기사의 건틀릿', '불멸의 수호 건틀릿', '초월의 신철 건틀릿', '태초의 신갑 건틀릿', '아스트랄 성운 건틀릿', '창세의 태초 건틀릿'],
+      pants:  ['천 바지', '철제 다리갑', '강철 기사의 다리갑', '용기사의 다리갑', '심연 기사의 다리갑', '불멸의 수호 다리갑', '초월의 신철 다리갑', '태초의 신갑 다리갑', '아스트랄 성운 다리갑', '창세의 태초 다리갑'],
+      boots:  ['여행자 장화', '철제 철갑화', '강철 기사의 철갑화', '용기사의 철갑화', '심연 기사의 철갑화', '불멸의 수호 철갑화', '초월의 신철 철갑화', '태초의 신갑 철갑화', '아스트랄 성운 철갑화', '창세의 태초 철갑화'],
+    },
+  };
+  for (const _ln in DROP_PART_NAMES) DROP_ARMOR_NAMES[_ln] = Object.assign({}, DROP_ARMOR_NAMES[_ln], DROP_PART_NAMES[_ln]);
+  const DROP_SLOTS_7 = ['무기', '투구', '갑옷', '허리띠', '장갑', '하의', '신발'];   // v1.0.23.0 8부위(보조무기는 무기 세팅에 포함)
   const GEAR_SLOTS = ['helm', 'armor'];   // v1.0.20: 망토 폐기
   const GEAR_SLOT_LABEL = { helm: '투구', armor: '갑옷', cape: '망토' };
   const GEAR_SLOT_ICON = { helm: '', armor: '', cape: '' };
@@ -7564,7 +7737,7 @@ window.HERO_RIG = (function () {
     return h >>> 0;
   }
   function _dropGradeIdx(r) { const i = GEAR_GRADES.findIndex(g => g.id === r); return i < 0 ? 0 : i; }
-  function dropTreeSlotKey(slot) { return slot === '투구' ? 'helm' : (slot === '갑옷' ? 'armor' : (slot === '인장' ? 'cape' : (slot === '무기' ? 'weapon' : 'armor'))); }
+  function dropTreeSlotKey(slot) { return slot === '투구' ? 'helm' : (slot === '갑옷' ? 'armor' : (slot === '인장' ? 'cape' : (slot === '무기' ? 'weapon' : (slot === '허리띠' ? 'belt' : (slot === '장갑' ? 'gloves' : (slot === '하의' ? 'pants' : (slot === '신발' ? 'boots' : 'armor'))))))); }
   // v1.0.12 (#13434): 무기 이름이 클래스의 최우선 진실(예 '태초의 그림자쌍검' → 단검/쌍검) — wcls 필드가 어긋난 구세이브를 이름 기준으로 통일
   function nameWeaponSub(d) {
     const nm = String((d && d.name) || '');
@@ -7669,7 +7842,7 @@ window.HERO_RIG = (function () {
       const base = defaultState();
       const merged = Object.assign(base, parsed || {});
       {
-        merged.eqDrops = Object.assign({ '무기': null, '투구': null, '갑옷': null, '인장': null }, parsed.eqDrops || {});
+        merged.eqDrops = Object.assign({ '무기': null, '투구': null, '갑옷': null, '인장': null, '허리띠': null, '장갑': null, '하의': null, '신발': null }, parsed.eqDrops || {});
         merged.shards = Object.assign({ C: 0, R: 0, E: 0, L: 0, M: 0, I: 0, T: 0, G: 0, A: 0, X: 0 }, parsed.shards || {});
         // v1.0.6: 자동 복구 — 구버전 강화 버그 등으로 음수가 된 골드/재화를 0으로 되돌린다 (골드 -20,508,810 사례)
         { const _pf = (v, d) => { const n = Number(v); return isFinite(n) ? Math.floor(n) : d; };
@@ -7902,7 +8075,7 @@ window.HERO_RIG = (function () {
           // 1) 망토(레거시 슬롯 '인장') 폐기 — 가방/창고/장착/보관 외형에서 제거
           const _stripCape = (arr) => (Array.isArray(arr) ? arr.filter(d => !(d && d.slot === '인장')) : arr);
           merged.drops = _stripCape(merged.drops); merged.stash = _stripCape(merged.stash);
-          merged.eqDrops = Object.assign({ '무기': null, '투구': null, '갑옷': null, '인장': null }, merged.eqDrops || {});
+          merged.eqDrops = Object.assign({ '무기': null, '투구': null, '갑옷': null, '인장': null, '허리띠': null, '장갑': null, '하의': null, '신발': null }, merged.eqDrops || {});
           merged.eqDrops['인장'] = null;
           merged.gearEq = Object.assign({ helm: 'g_cloth_C', armor: 'g_cloth_C', cape: null }, merged.gearEq || {});
           merged.gearEq.cape = null;
@@ -8434,7 +8607,7 @@ window.HERO_RIG = (function () {
       if (!_git) continue;
       for (const [_gk, _gv] of Object.entries(_git.stats || {})) add(_gk, _gv);
     }
-    for (const slot of ['무기', '투구', '갑옷', '인장']) {
+    for (const slot of ['무기', '투구', '갑옷', '허리띠', '장갑', '하의', '신발']) {
       const id = S.eqDrops && S.eqDrops[slot];
       const d = id && (S.drops || []).find(x => x.id === id);
       if (!d) continue;
@@ -8444,6 +8617,8 @@ window.HERO_RIG = (function () {
       for (const _gm of (d.sockets || [])) { const _gd = _gm && GEM_DEFS[_gm]; if (_gd) for (const _gk in _gd.stats) add(_gk, _gd.stats[_gk]); }
       if (d.uniqueW && UNIQUE_W_BY_ID[d.uniqueW]) { for (const _uk in (UNIQUE_W_BY_ID[d.uniqueW].stats || {})) add(_uk, UNIQUE_W_BY_ID[d.uniqueW].stats[_uk]); }
       if (d.uniqueA && UNIQUE_A_BY_ID[d.uniqueA]) { for (const _uk in (UNIQUE_A_BY_ID[d.uniqueA].stats || {})) add(_uk, UNIQUE_A_BY_ID[d.uniqueA].stats[_uk]); }
+      // v1.0.23.0: 신규 4부위 고유 장비(uniqueP) 스탯
+      if (d.uniqueP && UNIQUE_P_BY_ID[d.uniqueP]) { for (const _uk in (UNIQUE_P_BY_ID[d.uniqueP].stats || {})) add(_uk, UNIQUE_P_BY_ID[d.uniqueP].stats[_uk]); }
       for (const sf of (d.skillAffixes || [])) {
         if (!sf.skillId) continue;
         const m = skillMods[sf.skillId] || (skillMods[sf.skillId] = { lv: 0, extra: 0, ignore: 0, range: 0, cd: 0, crit: 0, chain: 0 });
@@ -8452,6 +8627,10 @@ window.HERO_RIG = (function () {
       const ilvF = Math.max(0.4, (d.ilv || 10) / 25);
       if (slot === '무기') dropAtk += 14 * ilvF;
       if (slot === '투구' || slot === '갑옷') dropHp += 120 * ilvF;
+      if (slot === '하의') dropHp += 90 * ilvF;      // v1.0.23.0 부위별 기본 스탯 기여(하의=체력)
+      if (slot === '허리띠') dropHp += 60 * ilvF;    // 허리띠=체력·자원
+      if (slot === '신발') dropHp += 50 * ilvF;      // 신발=생존
+      if (slot === '장갑') dropAtk += 4 * ilvF;      // 장갑=공격
     }
     const activeSets = [];
     for (const st of SETS) {
@@ -8645,7 +8824,7 @@ window.HERO_RIG = (function () {
     if (!opts.noUpgrade && C.M && (C.M.dropUp || 0) > 0 && finalRar !== 'G' && Math.random() * 100 < C.M.dropUp) {
       finalRar = RARITY_ORDER[Math.min(RARITY_ORDER.length - 1, RARITY_ORDER.indexOf(finalRar) + 1)];
     }
-    const slots = ['무기', '투구', '갑옷'];   // v1.0.20: 망토(레거시 '인장') 슬롯 폐기
+    const slots = ['무기', '투구', '갑옷', '허리띠', '장갑', '하의', '신발'];   // v1.0.20: 망토(레거시 '인장') 슬롯 폐기
     const slotName = opts.slot || slots[(Math.random() * slots.length) | 0];
     const ilv = Math.max(1, Math.round(opts.ilv || (isNM() ? (40 + S.nmTier * 10) : (10 + 10 * ((Math.max(1, S.stage || 1) - 1) + (stageSubNow() - 1) / Math.max(1, STAGES_PER_REGION - 1))))));   // v1.0.9: 항상 정수 Lv
     const tierScale = 1 + (ilv - 10) * 0.028;
@@ -8722,8 +8901,8 @@ window.HERO_RIG = (function () {
     const st = SETS.find(x => x.id === setId);
     if (!st) return null;
     const ownedPieces = (S.drops || []).filter(d => d.setId === setId && !d.equippedTemp).map(d => d.slot);
-    const missing = ['무기', '투구', '갑옷'].filter(s => !ownedPieces.includes(s));
-    const slot = missing.length ? missing[(Math.random() * missing.length) | 0] : ['무기', '투구', '갑옷'][(Math.random() * 3) | 0];
+    const missing = ['무기', '투구', '갑옷', '허리띠', '장갑', '하의', '신발'].filter(s => !ownedPieces.includes(s));
+    const slot = missing.length ? missing[(Math.random() * missing.length) | 0] : ['무기', '투구', '갑옷', '허리띠', '장갑', '하의', '신발'][(Math.random() * 7) | 0];
     const rar = ['set1', 'set2', 'set3', 'set4', 'set5', 'set6', 'set7'].includes(setId) ? 'E' : 'L';
     return rollDropItem(rar, { slot, setId, forceKeep: true });
   }
@@ -13237,6 +13416,13 @@ window.HERO_RIG = (function () {
         const a = (typeof ARMORS !== 'undefined' ? ARMORS : []).find(x => x.id === S.eqA) || (typeof ARMORS !== 'undefined' ? ARMORS[0] : null);
         return { kind: 'base', obj: a, r: (a && a.r) || 'C', id: a ? a.id : 'a1', name: a ? a.name : '갑옷', slotName: ds };
       }
+      if (slot === 'belt' || slot === 'gloves' || slot === 'pants' || slot === 'boots') {
+        const ds = ({ belt: '허리띠', gloves: '장갑', pants: '하의', boots: '신발' })[slot];
+        const did = S.eqDrops && S.eqDrops[ds];
+        const d = did && (S.drops || []).find(x => x.id === did);
+        if (d) return { kind: 'drop', obj: d, r: d.r || 'C', id: d.id, name: d.name || ds, slotName: ds, ilv: d.ilv || 10 };
+        return { kind: 'base', obj: null, r: 'C', id: 'none_' + slot, name: ds + ' (미장착)', slotName: ds };
+      }
       if (slot === 'weapon' || slot === 'shield') {
         const did = S.eqDrops && S.eqDrops['무기'];
         const d = did && (S.drops || []).find(x => x.id === did);
@@ -14736,12 +14922,36 @@ window.HERO_RIG = (function () {
       if (_dh && _dh.uniqueA) _uniqH = _dh.uniqueA;
       if (_da && _da.uniqueA) _uniqA = _da.uniqueA;
     } catch (_) {}
+    // v1.0.23.0 8부위 완전 분리 — 허리띠·장갑·하의·신발: 장착 드랍(계열→파츠 클래스, 등급→gi) + 아이템 외형변환(g_) 반영
+    const _p23Slot = (slotKey, ds) => {
+      try {
+        const did = S.eqDrops && S.eqDrops[ds];
+        const d = did && (S.drops || []).find(x => x && x.id === did);
+        if (!d) return { on: false, cls: 'warrior', gi: 0 };
+        let line = (typeof dropLineOf === 'function') ? dropLineOf(d) : (d.line || 'cloth');
+        let gi = _rigClampGi(_rigGi(d.r || 'C'));
+        const tg = d.transmog && d.transmog[slotKey];
+        if (typeof tg === 'string' && tg.indexOf('g_') === 0) {
+          const seg = tg.split('_'); const tl = seg[1], tgr = seg[2];
+          if (['cloth', 'leather', 'light', 'plate'].includes(tl)) line = tl;
+          const gidx = GEAR_GRADES.findIndex(x => x.id === tgr);
+          if (gidx >= 0) gi = gidx;
+        }
+        const clsOf = (line === 'cloth') ? 'mage' : (line === 'leather' ? 'rogue' : (line === 'light' ? 'archer' : 'warrior'));
+        return { on: true, cls: clsOf, gi: gi };
+      } catch (_) { return { on: false, cls: 'warrior', gi: 0 }; }
+    };
+    const _bl = _p23Slot('belt', '허리띠'), _gl = _p23Slot('gloves', '장갑'), _pa = _p23Slot('pants', '하의'), _bo = _p23Slot('boots', '신발');
+    const _classId = (st && st.classId) ? st.classId : (aSet || 'warrior');
+    const _armorCls = aSet || _classId;
     return {
       cls: cls, armed: !!_W.armed, weapon: wTok, off: st ? st.off : null,
       shield: shieldOn, quiver: !!(st && st.quiver), helm: !!(g.helm), armor: !!(g.armor), atkVar: hero.atkVar || 0,
       armorSet: aSet ? ('armor_' + aSet) : 'armor', helmSet: hSet ? ('helm_' + hSet) : 'helm',
       gender: (S.gender === 'female') ? 'F' : 'M',   // v1.0.20.3: 여성용 리깅 머리 8장(f_face_*·f_hair_*·f_head_helm_*) 분기
-      gi: { weapon: wGi, armor: aGi, helm: hGi, shield: wGi },
+      classId: _classId, armorCls: _armorCls,
+      belt: _bl.on, beltCls: _bl.cls, gloves: _gl.on, glovesCls: _gl.cls, pants: _pa.on, pantsCls: _pa.cls, boots: _bo.on, bootsCls: _bo.cls,
+      gi: { weapon: wGi, armor: aGi, helm: hGi, shield: wGi, belt: _bl.gi, gloves: _gl.gi, pants: _pa.gi, boots: _bo.gi },
       uniqueW: _uniqW, uniqueH: _uniqH, uniqueA: _uniqA,
     };
   }
@@ -18305,7 +18515,7 @@ window.HERO_RIG = (function () {
     const enhCost = 5 + curEnh * 4;
     const sh = S.shards || { C: 0, R: 0, E: 0, L: 0, M: 0, I: 0, T: 0, G: 0, A: 0, X: 0 };
     const setRows = SETS.map(st => {
-      const n = (S.drops || []).filter(d => d.setId === st.id && ['무기', '투구', '갑옷', '인장'].some(sl => (S.eqDrops || {})[sl] === d.id)).length;
+      const n = (S.drops || []).filter(d => d.setId === st.id && ['무기', '투구', '갑옷', '인장', '허리띠', '장갑', '하의', '신발'].some(sl => (S.eqDrops || {})[sl] === d.id)).length;
       const can = (sh[st.cost.shard] || 0) >= st.cost.n && (S.dust || 0) >= st.cost.dust;
       return `<div class="p-item"><div><div class="${RARITY[st.id === 'set8' ? 'L' : 'E'].cls}">${imgTag(st.icon, 'spr-sm')} ${st.name}${n ? ` · <b>${n}/4 장착</b>` : ''}</div><div style="font-size:9px;color:var(--muted)">2세트: ${st.bonus2} / 4세트: ${st.bonus4}</div></div><button class="btn btn-mini ${can ? 'btn-gold' : ''}" data-craftset="${st.id}" ${can ? '' : 'disabled'}>제작 ${st.cost.shard}파편 ${st.cost.n}·석${st.cost.dust}</button></div>`;
     }).join('');
@@ -18423,7 +18633,7 @@ window.HERO_RIG = (function () {
     const setObj = d.setId ? SETS.find(x => x.id === d.setId) : null;
     openDetail('창고 장비 상세',
       `<div class="section-title"><span class="${RARITY[d.r].cls}">[${RARITY[d.r].label}] ${d.name}</span><span style="color:#928d7f;font-size:9px">${d.slot === '인장' ? '망토' : d.slot} · ${lvText(d.ilv)}${d.locked ? ' · ' : ''}</span></div>` +
-      `<div class="info-box" style="margin-bottom:8px">${normalA}${skillA ? `<br>${skillA}` : ''}${setObj ? `<br><span style="color:#fde68a">세트: ${setObj.name} (2: ${setObj.bonus2} / 4: ${setObj.bonus4})</span>` : ''}</div>` +
+      `<div class="info-box" style="margin-bottom:8px">${(d.uniqueP && UNIQUE_P_BY_ID[d.uniqueP]) ? `<div style="color:#ffd76a">고유: ${UNIQUE_P_BY_ID[d.uniqueP].effect}</div>` : ''}${normalA}${skillA ? `<br>${skillA}` : ''}${setObj ? `<br><span style="color:#fde68a">세트: ${setObj.name} (2: ${setObj.bonus2} / 4: ${setObj.bonus4})</span>` : ''}</div>` +
       `<div class="detail-acts">
         <button class="btn btn-gold" id="stashTakeBtn" ${(S.drops || []).length >= DROP_BAG_MAX ? 'disabled' : ''}> 가방으로 꺼내기</button>
         <button class="btn" id="stashLockBtn">${d.locked ? ' 잠금 해제' : ' 잠금'}</button>
@@ -18758,7 +18968,7 @@ window.HERO_RIG = (function () {
     const _dLine = d.slot !== '무기' ? (GEAR_LINES.find(l => l.id === dropLineOf(d)) || GEAR_LINES[0]) : null;
     openDetail('장비 상세',
       `<div class="section-title"><span class="${RARITY[d.r].cls}"><img class="spr det-ico" src="${sprPath(dropIconKey(d))}" alt="" draggable="false"> [${RARITY[d.r].label}] ${d.name}</span><span style="color:#b8ac8e;font-size:9px">${d.slot === '인장' ? '망토' : d.slot}${_dCls ? ' · ' + _dCls : ''}${_dLine ? ' · ' + _dLine.icon + ' ' + _dLine.name + ' 계열' : ''} · ${lvText(d.ilv)}${isEq ? ' · 장착중' : ''}${d.locked ? ' · <b style="color:#ffd76a"> 잠금됨</b>' : ''}</span></div>` +
-      `<div class="info-box" style="margin-bottom:8px">${normalA}${skillA ? `<br>${skillA}` : ''}${setObj ? `<br><span style="color:#fde68a">세트: ${setObj.name} (2: ${setObj.bonus2} / 4: ${setObj.bonus4})</span>` : ''}${(DROP_GEAR_SLOT && DROP_GEAR_SLOT[d.slot]) ? (() => { const _gt = gearItem(dropGearTreeId(d)); return _gt ? `<br><span style="color:#9fd8ff">장착 외형: ${GEAR_SLOT_ICON[DROP_GEAR_SLOT[d.slot]]} ${GEAR_SLOT_LABEL[DROP_GEAR_SLOT[d.slot]]} · [${gearGrade(_gt.grade).label}] ${_gt.name}</span>` : ''; })() : ''}</div>` +
+      `<div class="info-box" style="margin-bottom:8px">${(d.uniqueP && UNIQUE_P_BY_ID[d.uniqueP]) ? `<div style="color:#ffd76a">고유: ${UNIQUE_P_BY_ID[d.uniqueP].effect}</div>` : ''}${normalA}${skillA ? `<br>${skillA}` : ''}${setObj ? `<br><span style="color:#fde68a">세트: ${setObj.name} (2: ${setObj.bonus2} / 4: ${setObj.bonus4})</span>` : ''}${(DROP_GEAR_SLOT && DROP_GEAR_SLOT[d.slot]) ? (() => { const _gt = gearItem(dropGearTreeId(d)); return _gt ? `<br><span style="color:#9fd8ff">장착 외형: ${GEAR_SLOT_ICON[DROP_GEAR_SLOT[d.slot]]} ${GEAR_SLOT_LABEL[DROP_GEAR_SLOT[d.slot]]} · [${gearGrade(_gt.grade).label}] ${_gt.name}</span>` : ''; })() : ''}</div>` +
       `<div class="section-title" style="margin-bottom:3px"><span>현재 장착 장비와 비교</span><span style="font-size:9px;color:#928d7f">${curEq ? curEq.name : '빈 슬롯'}</span></div>` +
       `<div class="passive-box" style="margin-top:0;margin-bottom:8px">` +
         row('±공격력', C.atk, alt.atk) + row('±방어력', C.def, alt.def) + row('±체력', C.maxHp, alt.maxHp) +
@@ -18780,7 +18990,7 @@ window.HERO_RIG = (function () {
       toast(` ${d.name} 창고 보관 완료!`);
     };
     $('itemEquipBtn').onclick = () => {
-      S.eqDrops = S.eqDrops || { '무기': null, '투구': null, '갑옷': null, '인장': null };
+      S.eqDrops = S.eqDrops || { '무기': null, '투구': null, '갑옷': null, '인장': null, '허리띠': null, '장갑': null, '하의': null, '신발': null };
       S.eqDrops[d.slot] = S.eqDrops[d.slot] === d.id ? null : d.id;
       if (S.eqDrops[d.slot]) { try { playSfx('equip'); } catch (_) {} }   // v1.0.22.1: 장비 장착 사운드
       S.weaponSyncV = 2;
@@ -19169,7 +19379,7 @@ window.HERO_RIG = (function () {
     } catch (_) {}
   }
 
-  function wardrobeSlotKeyOf(dollSlot) { return { weapon: 'weapon', helm: 'helm', armor: 'armor', cape: 'cape', shield: 'shield' }[dollSlot] || null; }
+  function wardrobeSlotKeyOf(dollSlot) { return { weapon: 'weapon', helm: 'helm', armor: 'armor', cape: 'cape', shield: 'shield', belt: 'belt', gloves: 'gloves', pants: 'pants', boots: 'boots' }[dollSlot] || null; }
   // v1.0.2: clean town-only appearance lock card (shown outside Town instead of editing controls)
   function effectNameOf(kind, id) { const pc = (WARDROBE_PIECES[kind] || []).find(p => p.id === id); return pc ? pc.name : id; }
   function lockNoticeHtml(title) {
@@ -19180,7 +19390,7 @@ window.HERO_RIG = (function () {
   // ── v1.0.3.6 (#10188/#10197/#10210/#10221): SD2 4계열×8등급 GEAR_TREE 썸네일 외형변환 + 획득 외형만 해금 + 무기 동일 클래스 제한 ──
   function _tmogUnlocked(id) { return !!(S.unlockedLooks && S.unlockedLooks[id]); }
   function wardrobeLookInnerHtml(slotIn) {
-    const slot = ['helm', 'armor', 'weapon', 'shield'].includes(slotIn) ? slotIn : 'helm';
+    const slot = ['helm', 'armor', 'belt', 'gloves', 'pants', 'boots', 'weapon', 'shield'].includes(slotIn) ? slotIn : 'helm';
     const dyeIdx = wardrobeDyeIdx(slot);
     const eff = effectivePiece(slot);
     const tgLabel = (k) => {
@@ -19229,7 +19439,7 @@ window.HERO_RIG = (function () {
         `<button class="chip" id="dyeResetBtn">↩ 원본 복귀</button>` +
       `</div><div id="dyeCustomPanel"></div>`;
     return `<div class="section-title"><span> 외형변환 · 염색</span><span>성능과 100% 무관</span></div>` +
-      `<div class="lock-notice" style="margin:0 0 6px"><span class="ln-sub" style="margin:0">${['helm', 'armor', 'weapon'].map(tgLabel).join('<br>')}</span></div>` +
+      `<div class="lock-notice" style="margin:0 0 6px"><span class="ln-sub" style="margin:0">${['helm', 'armor', 'belt', 'gloves', 'pants', 'boots', 'weapon'].map(tgLabel).join('<br>')}</span></div>` +
       `<div class="chip-row">${WARDROBE_SLOTS.map(k => `<button class="chip ${slot === k ? 'on' : ''}" data-wslot="${k}">${WARDROBE_SLOT_LABEL[k]}</button>`).join('')}</div>` +
       `<div class="passive-box" style="margin-top:0;margin-bottom:7px"><div class="section-title" style="margin-bottom:5px"><span>${WARDROBE_SLOT_LABEL[slot]} 외형변환 ${eff.transmog ? '(적용 중: ' + eff.name + ')' : '(장비 외형 따라가는 중)'}</span></div>${pieceHtml}</div>` +
       `<div class="passive-box" style="margin-top:0;margin-bottom:7px"><div class="section-title" style="margin-bottom:5px"><span> ${WARDROBE_SLOT_LABEL[slot]} 염색 팔레트</span><span style="font-size:9px;color:${dyeDef.hex ? '' : '#928d7f'}">${dyeDef.name}</span></div><div class="dye-row">${dyeRow}</div>` + dyeCustomHtml +
@@ -19239,7 +19449,7 @@ window.HERO_RIG = (function () {
   }
   function bindWardrobeLookInner(root, slotIn, rerender) {
     if (!root) return;
-    const slot = ['helm', 'armor', 'weapon', 'shield'].includes(slotIn) ? slotIn : 'helm';
+    const slot = ['helm', 'armor', 'belt', 'gloves', 'pants', 'boots', 'weapon', 'shield'].includes(slotIn) ? slotIn : 'helm';
     const after = rerender || (() => { saveState(); renderTab(); updateHUD(); });
     root.querySelectorAll('[data-wslot]').forEach(b => b.onclick = () => { S.wardrobeSlot = b.dataset.wslot; saveState(); after(); });
     root.querySelectorAll('[data-wpiece]').forEach(b => b.onclick = () => {
@@ -19258,7 +19468,7 @@ window.HERO_RIG = (function () {
         if (!w || w.cls !== cls) return toast(` ${cls} 클래스의 외형만 변환할 수 있어요`);
         if (!_tmogUnlocked('wlook:' + w.id)) return toast(' 아직 획득하지 못한 외형입니다');
         setItemTransmog('weapon', 'wlook:' + w.id); S.wardrobe.weapon = 'auto';
-      } else if (!clearing && ['helm', 'armor', 'cape'].includes(k)) {
+      } else if (!clearing && ['helm', 'armor', 'cape', 'belt', 'gloves', 'pants', 'boots'].includes(k)) {
         if (!_tmogUnlocked(v)) return toast(' 아직 획득하지 못한 외형입니다');
         setItemTransmog(k, v); S.wardrobe[k] = 'auto';
       } else if (clearing) {
@@ -19357,6 +19567,7 @@ window.HERO_RIG = (function () {
 
     // v1.0.5: icon-first symmetric paper-doll slots around the live character preview (no prose clutter)
     const dropW = eqDropFor('무기'), dropH = eqDropFor('투구'), dropA = eqDropFor('갑옷'), dropC = eqDropFor('인장');   // v1.0.12: '인장'=망토 슬롯(장신구와 별개)
+    const dropBelt = eqDropFor('허리띠'), dropGloves = eqDropFor('장갑'), dropPants = eqDropFor('하의'), dropBoots = eqDropFor('신발');   // v1.0.23.0
     const helmPc = wardrobePiece('helm', gender), armorPc = wardrobePiece('armor', gender), capePc = wardrobePiece('cape', gender);
     const shieldD = wardrobeShieldDef();
     // v1.0.12 (#13434): 코디(외형변환·유료 스킨)가 적용된 슬롯은 왼쪽 슬롯에 '코디' 배지를 붙여 아이콘과 착용 외형이 다른 이유를 즉시 알 수 있게
@@ -19375,6 +19586,10 @@ window.HERO_RIG = (function () {
       helm: { ico: imgTag(dropH ? dropIconKey(dropH) : _equipArtKey('helm')), badge: dropH ? 'E' : '', grade: dropH ? dropH.r : 'C', on: !!dropH, label: '투구', tmog: _tmogOn('helm'), aria: '투구 ' + (dropH ? dropH.name + ' ' + lvText(dropH.ilv) : '없음') + (_tmogOn('helm') ? ' · 코디 적용 중' : '') },
       armor: { ico: imgTag(dropA ? dropIconKey(dropA) : _equipArtKey('armor')), badge: dropA ? 'E' : '', grade: dropA ? dropA.r : 'C', on: !!dropA, label: '갑옷', tmog: _tmogOn('armor'), aria: '갑옷 ' + (dropA ? dropA.name + ' ' + lvText(dropA.ilv) : '없음') + (_tmogOn('armor') ? ' · 코디 적용 중' : '') },
       cape: { ico: imgTag(dropC ? dropIconKey(dropC) : 'l10_armor_0'), badge: dropC ? 'E' : '', grade: dropC ? dropC.r : 'C', on: !!dropC, label: '망토', tmog: _tmogOn('cape'), aria: '망토 ' + (dropC ? dropC.name + ' ' + lvText(dropC.ilv) : '없음') + (_tmogOn('cape') ? ' · 코디 적용 중' : '') },
+      belt: { ico: imgTag(dropBelt ? dropIconKey(dropBelt) : _equipArtKey('belt')), badge: dropBelt ? 'E' : '', grade: dropBelt ? dropBelt.r : 'C', on: !!dropBelt, label: '허리띠', tmog: _tmogOn('belt'), aria: '허리띠 ' + (dropBelt ? dropBelt.name + ' ' + lvText(dropBelt.ilv) : '없음') + (_tmogOn('belt') ? ' · 코디 적용 중' : '') },
+      gloves: { ico: imgTag(dropGloves ? dropIconKey(dropGloves) : _equipArtKey('gloves')), badge: dropGloves ? 'E' : '', grade: dropGloves ? dropGloves.r : 'C', on: !!dropGloves, label: '장갑', tmog: _tmogOn('gloves'), aria: '장갑 ' + (dropGloves ? dropGloves.name + ' ' + lvText(dropGloves.ilv) : '없음') + (_tmogOn('gloves') ? ' · 코디 적용 중' : '') },
+      pants: { ico: imgTag(dropPants ? dropIconKey(dropPants) : _equipArtKey('pants')), badge: dropPants ? 'E' : '', grade: dropPants ? dropPants.r : 'C', on: !!dropPants, label: '하의', tmog: _tmogOn('pants'), aria: '하의 ' + (dropPants ? dropPants.name + ' ' + lvText(dropPants.ilv) : '없음') + (_tmogOn('pants') ? ' · 코디 적용 중' : '') },
+      boots: { ico: imgTag(dropBoots ? dropIconKey(dropBoots) : _equipArtKey('boots')), badge: dropBoots ? 'E' : '', grade: dropBoots ? dropBoots.r : 'C', on: !!dropBoots, label: '신발', tmog: _tmogOn('boots'), aria: '신발 ' + (dropBoots ? dropBoots.name + ' ' + lvText(dropBoots.ilv) : '없음') + (_tmogOn('boots') ? ' · 코디 적용 중' : '') },
       shield: { ico: _offIco, badge: '', grade: _oneHand ? 'R' : 'C', on: true, label: _offLabel, tmog: false, aria: _offAria },
       acc: { ico: '<span class="ds-lock-ico small">＋</span>', badge: '', grade: 'C', on: false, label: '장신구', tmog: false, aria: '장신구 슬롯 — 준비 중' },
     };
@@ -19400,7 +19615,7 @@ window.HERO_RIG = (function () {
       </div>
       <div class="gs-power"><span> 전투력</span><b>${(C.power || 0).toLocaleString()}</b></div>
       <div class="gs-stats">${statMini.map(([l, v]) => `<div><span>${l}</span><b>${v}</b></div>`).join('')}</div>
-      <div class="gs-slots">${['weapon', 'helm', 'armor', 'shield', 'acc'].map(slotBtn).join('')}</div>
+      <div class="gs-slots">${['weapon', 'helm', 'armor', 'belt', 'gloves', 'pants', 'boots', 'shield', 'acc'].map(slotBtn).join('')}</div>
       <div class="gs-actions">
         <button class="btn btn-gold" id="equipBestBtn"> 자동 장착</button>
         <div class="gear-toggle">
@@ -19426,7 +19641,7 @@ window.HERO_RIG = (function () {
       const CAT_DEFS = [['전체', '전체'], ['무기', '무기'], ['방어구', '방어구']];   // v1.0.20: 망토 탭 제거
       const _legacyCat = { '투구': '방어구', '갑옷': '방어구', '장신구·망토': '망토', '장신구': '망토', '인장': '망토' };
       const curFilter = CAT_DEFS.some(c => c[0] === S.eqFilter) ? S.eqFilter : (_legacyCat[S.eqFilter] || '전체');
-      const _slotInCat = (d, f) => f === '전체' ? true : (f === '무기' ? d.slot === '무기' : (f === '방어구' ? (d.slot === '투구' || d.slot === '갑옷') : false));   // v1.0.20: 망토(인장) 폐기
+      const _slotInCat = (d, f) => f === '전체' ? true : (f === '무기' ? d.slot === '무기' : (f === '방어구' ? ['투구', '갑옷', '허리띠', '장갑', '하의', '신발'].includes(d.slot) : false));   // v1.0.20: 망토(인장) 폐기 · v1.0.23.0 8부위
       const curGrade = gradeFilters.some(g => g[0] === S.eqGrade) ? S.eqGrade : '전체';
       let dropList = (S.drops || []).filter(d => _slotInCat(d, curFilter));
       if (curGrade === 'LOCK') dropList = dropList.filter(d => d.locked);
@@ -19470,7 +19685,7 @@ window.HERO_RIG = (function () {
         `<div class="empty-note" style="padding:2px 2px 0">${autoOn ? '자동 분해: ' + RARITY[RARITY_ORDER[Math.min(RARITY_ORDER.length - 1, autoCut)]].label + ' 이하' : '자동 분해 OFF'} · 타일 탭: 상세·장착·분해 · 무기 도감:  → </div>`;
       } else if (gsub === 'enh') {
       const setRows = SETS.map(st => {
-        const n = (S.drops || []).filter(d => d.setId === st.id && ['무기', '투구', '갑옷', '인장'].some(sl => (S.eqDrops || {})[sl] === d.id)).length;
+        const n = (S.drops || []).filter(d => d.setId === st.id && ['무기', '투구', '갑옷', '인장', '허리띠', '장갑', '하의', '신발'].some(sl => (S.eqDrops || {})[sl] === d.id)).length;
         const can = (sh[st.cost.shard] || 0) >= st.cost.n && (S.dust || 0) >= st.cost.dust;
         return `<div class="p-item"><div><div class="${RARITY[st.id === 'set8' ? 'L' : 'E'].cls}">${imgTag(st.icon, 'spr-sm')} ${st.name}${n ? ` · <b>${n}/4 장착</b>` : ''}</div><div style="font-size:9px;color:var(--muted)">2세트: ${st.bonus2} / 4세트: ${st.bonus4}</div></div><button class="btn btn-mini ${can ? 'btn-gold' : ''}" data-craftset="${st.id}" ${can ? '' : 'disabled'}>제작 ${st.cost.shard}파편 ${st.cost.n}·석${st.cost.dust}</button></div>`;
       }).join('');
@@ -19519,7 +19734,7 @@ window.HERO_RIG = (function () {
       html += lockNoticeHtml(' 옷장 · 형상변환 · 부위별 염색');
     } else {
       // 외형/염색 (Wardrobe + per-slot palette-swap dye) — Town only
-      const slot = ['helm', 'armor', 'weapon', 'shield'].includes(S.wardrobeSlot) ? S.wardrobeSlot : 'helm';
+      const slot = ['helm', 'armor', 'belt', 'gloves', 'pants', 'boots', 'weapon', 'shield'].includes(S.wardrobeSlot) ? S.wardrobeSlot : 'helm';
       html += wardrobeLookInnerHtml(slot);
       html += `<div class="fbtn-row"><button class="btn btn-mini" id="charOpenBtn2"> 머리·눈·성별 커스텀 (헤어숍)</button></div>`;
     }
@@ -19557,6 +19772,13 @@ window.HERO_RIG = (function () {
         return;
       }
       if (k === 'cape') { playSfx('tap'); toast(' 망토는 폐기된 부위입니다 — 투구·갑옷·무기만 변환할 수 있어요'); return; }
+      if (k === 'belt' || k === 'gloves' || k === 'pants' || k === 'boots') {
+        const dsp = ({ belt: '허리띠', gloves: '장갑', pants: '하의', boots: '신발' })[k];
+        const dp = eqDropFor(dsp);
+        playSfx('tap');
+        if (dp) { openDropDetail(dp.id); return; }
+        toast(`${dsp} 슬롯 비어 있음 — 인벤토리에서 장착하세요`); return;
+      }
       if (k === 'helm' || k === 'armor') {
         const dsp = k === 'helm' ? '투구' : '갑옷';
         const dp = eqDropFor(dsp);
@@ -19659,7 +19881,7 @@ window.HERO_RIG = (function () {
       // v1.0.6: 결정적 자동 장착 — 인벤토리 전체 후보를 실제 전투력(computeStatsFor, 장비 외형 스탯 포함)으로 비교.
       //   · 엄격한 '>' 비교: 동점이면 현재 장착 유지 → 두 번 눌러도 같은 결과 (무작위 교체 없음)
       //   · 후보 순회 순서는 S.drops 배열 순서 고정 (정렬/랜덤 제거)
-      S.eqDrops = S.eqDrops || { '무기': null, '투구': null, '갑옷': null, '인장': null };
+      S.eqDrops = S.eqDrops || { '무기': null, '투구': null, '갑옷': null, '인장': null, '허리띠': null, '장갑': null, '하의': null, '신발': null };
       if (S.eqDrops['무기'] && !(S.drops || []).some(d => d.id === S.eqDrops['무기'])) S.eqDrops['무기'] = null;
       const _gearEqFor = (eqD) => {
         const geq = Object.assign({ helm: 'g_cloth_C', armor: 'g_cloth_C', cape: 'g_cloth_C' }, S.gearEq || {});
@@ -19671,7 +19893,7 @@ window.HERO_RIG = (function () {
         return geq;
       };
       let changed = 0;
-      for (const slot of ['무기', '투구', '갑옷']) {
+      for (const slot of ['무기', '투구', '갑옷', '허리띠', '장갑', '하의', '신발']) {
         const curId = S.eqDrops[slot] || null;
         let bestId = curId;
         let bestPower = computeStatsFor({ eqDrops: Object.assign({}, S.eqDrops), gearEq: _gearEqFor(S.eqDrops) }).power;
@@ -20545,7 +20767,7 @@ window.HERO_RIG = (function () {
   function renderOptionsModal() {
     const body = $('optBody'); if (!body) return;
     body.innerHTML =
-      `<button class="btn btn-gold" style="width:100%;margin-bottom:6px" id="guideOpenBtn"> 게임 가이드 (장비·무기·조작·성장)</button>` +
+      `<button class="btn btn-gold" style="width:100%;margin-bottom:6px" id="guideOpenBtn"> 도움말 · 게임 가이드 (8부위 장비·옵션·등급·소켓·각성)</button>` +
       `<div class="opt-row"><span class="opt-label"> 절전 모드</span><button class="btn btn-mini" id="optSaver">실행</button></div>` +
       `<div class="opt-row"><span class="opt-label">이펙트 FX</span><div class="opt-seg"><button class="seg-btn ${!S.lowFx ? 'on' : ''}" data-opt="fx:0">고화질</button><button class="seg-btn ${S.lowFx ? 'on' : ''}" data-opt="fx:1">저사양</button></div></div>` +
       `<div class="opt-row"><span class="opt-label">효과음 SFX</span><div class="opt-seg"><button class="seg-btn ${S.sfxOn ? 'on' : ''}" data-opt="sfx:1">ON</button><button class="seg-btn ${!S.sfxOn ? 'on' : ''}" data-opt="sfx:0">OFF</button></div></div>` +
@@ -20614,7 +20836,7 @@ window.HERO_RIG = (function () {
         const raw = $('saveBox').value.trim();
         if (!raw) return toast('코드를 먼저 붙여 넣어 주세요!');
         S = Object.assign(defaultState(), JSON.parse(decodeURIComponent(escape(atob(raw)))));
-        S.eqDrops = Object.assign({ '무기': null, '투구': null, '갑옷': null, '인장': null }, S.eqDrops || {});
+        S.eqDrops = Object.assign({ '무기': null, '투구': null, '갑옷': null, '인장': null, '허리띠': null, '장갑': null, '하의': null, '신발': null }, S.eqDrops || {});
         S.shards = Object.assign({ C: 0, R: 0, E: 0, L: 0, M: 0, I: 0, T: 0, G: 0, A: 0, X: 0 }, S.shards || {});
         recalcStats(); saveState(); buildSkillBar(); renderTab(); updateHUD(); closeModal('optModal');
         toast(' 세이브 복구 완료!');
@@ -20945,7 +21167,7 @@ window.HERO_RIG = (function () {
     const cands = settingCandidates(settingId);
     if (!cands.length) { toast(` ${stDef.name} 세팅에 쓸 무기가 없어요 — 해당 무기를 먼저 획득하세요`); return false; }
     const best = cands[0];
-    S.eqDrops = S.eqDrops || { '무기': null, '투구': null, '갑옷': null, '인장': null };
+    S.eqDrops = S.eqDrops || { '무기': null, '투구': null, '갑옷': null, '인장': null, '허리띠': null, '장갑': null, '하의': null, '신발': null };
     if (best.kind === 'drop') S.eqDrops['무기'] = best.d.id;
     else { S.eqW = best.w.id; S.eqDrops['무기'] = null; }
     S.weaponSyncV = 2;
@@ -21909,8 +22131,8 @@ window.HERO_RIG = (function () {
   //   · 능력치는 실제 장착 장비(드랍) + 보유 스킨 그대로 — 코디는 외형만 바꾼다.
   // ═══════════════════════════════════════════════════════════════════════════════
   let _salonTab = 'helm';
-  const WD_SLOT_LABEL = { helm: '투구', armor: '갑옷', cape: '망토', weapon: '무기', hair: '헤어', face: '표정', dye: '염색' };
-  const WD_SLOT_TABS = ['helm', 'armor', 'weapon', 'hair', 'face', 'dye'];   // v1.0.22.4: 폐기 망토 탭 제거
+  const WD_SLOT_LABEL = { helm: '투구', armor: '갑옷', belt: '허리띠', gloves: '장갑', pants: '하의', boots: '신발', cape: '망토', weapon: '무기', hair: '헤어', face: '표정', dye: '염색' };
+  const WD_SLOT_TABS = ['helm', 'armor', 'belt', 'gloves', 'pants', 'boots', 'weapon', 'hair', 'face', 'dye'];   // v1.0.22.4: 폐기 망토 탭 제거 · v1.0.23.0 8부위
   function drawSalonPreview() {
     const pc = $('salonPreview'); if (!pc) return;
     try {
@@ -21934,7 +22156,7 @@ window.HERO_RIG = (function () {
   function _wdIconForGear(gid, slot) {
     const it = gearItem(gid); if (!it || !it.line) return _wdGearThumb(gid, slot);
     const gi = (it.gi != null) ? (it.gi | 0) : 0;
-    if (slot === 'helm' || slot === 'armor') return _tmogLinearPath(slot, it.line, gi);   // v1.0.22.6: linear10 gi0~gi9 실존 아트(A/X 포함)
+    if (slot === 'helm' || slot === 'armor' || slot === 'belt' || slot === 'gloves' || slot === 'pants' || slot === 'boots') return _tmogLinearPath(slot, it.line, gi);   // v1.0.23.0: 8부위 실존 아트(linear10·parts)
     return sprPath(`gic_${it.line}_${gi}_${slot}`) || _wdGearThumb(gid, slot);
   }
   function _wdIconForWeapon(w) {
@@ -22073,7 +22295,7 @@ window.HERO_RIG = (function () {
         setItemTransmog('weapon', val);
       }
       S.wardrobe.weapon = 'auto';
-    } else if (['helm', 'armor', 'cape'].includes(slot)) {
+    } else if (['helm', 'armor', 'cape', 'belt', 'gloves', 'pants', 'boots'].includes(slot)) {
       if (val === 'auto') setItemTransmog(slot, null);
       else if (val.startsWith('skin:')) {
         const sid = val.slice(5);
@@ -22131,7 +22353,7 @@ window.HERO_RIG = (function () {
     document.querySelectorAll('#salonTabRow [data-salontab]').forEach(b => b.classList.toggle('on', b.dataset.salontab === _salonTab));
     if (_salonTab === 'dye') {
       // 염색 팔레트 탭 — 기존 부위별 염색/색 선택(보호 RGB 마스크) 유지
-      const slot = ['helm', 'armor', 'weapon', 'shield'].includes(S.wardrobeSlot) ? S.wardrobeSlot : 'helm';
+      const slot = ['helm', 'armor', 'belt', 'gloves', 'pants', 'boots', 'weapon', 'shield'].includes(S.wardrobeSlot) ? S.wardrobeSlot : 'helm';
       bodyEl.innerHTML = `<div class="v111-wd-grid"><div><div class="v111-wd-prev"><canvas id="salonPreview" width="248" height="300"></canvas></div>${_wdAuraBarHtml()}</div>` +
         `<div class="v111-wd-side"><div class="v111-wd-scroll" id="salonScroll"><div class="v111-wd-state">${_wdStateText(slot)}</div>${wardrobeLookInnerHtml(slot)}</div></div></div>`;
       drawSalonPreview();
@@ -23451,6 +23673,11 @@ window.HERO_RIG = (function () {
     const gi = (typeof _dropGradeIdx === 'function') ? _dropGradeIdx(d.r || 'C') : 0;
     return 'l10_' + type + '_' + Math.max(0, Math.min(9, gi | 0));
   }
+  function _p23IconKey(slot, line, gi) {
+    const part = ({ '허리띠': 'belt', '장갑': 'gloves', '하의': 'pants', '신발': 'boots' })[slot] || 'belt';
+    const cls = line === 'cloth' ? 'mage' : (line === 'leather' ? 'rogue' : (line === 'light' ? 'archer' : 'warrior'));
+    return 'p23_' + part + '_' + cls + '_' + Math.max(0, Math.min(9, gi | 0));
+  }
   function dropIconKey(slotOrDrop) {
     const d = (slotOrDrop && typeof slotOrDrop === 'object') ? slotOrDrop : null;
     if (!d) {
@@ -23458,6 +23685,7 @@ window.HERO_RIG = (function () {
       if (slot === '무기') return 'l10_sword_0';
       if (slot === '투구') return 'l10_helm_0';
       if (slot === '갑옷') return 'l10_armor_0';
+      if (slot === '허리띠' || slot === '장갑' || slot === '하의' || slot === '신발') return _p23IconKey(slot, 'cloth', 0);
       return 'l10_armor_0';
     }
     try {
@@ -23471,6 +23699,15 @@ window.HERO_RIG = (function () {
         const k = _l10ArmorKey(d.slot, line, gi);
         if (typeof SPRITE_PATHS !== 'undefined' && SPRITE_PATHS[k]) return k;
         return d.slot === '투구' ? 'l10_helm_0' : 'l10_armor_0';
+      }
+      // v1.0.23.0: 신규 4부위 아이콘(실제 parts icon.png) — 깨진 이미지 0
+      if (d.slot === '허리띠' || d.slot === '장갑' || d.slot === '하의' || d.slot === '신발') {
+        let line = null; try { line = dropLineOf(d); } catch (_) {}
+        if (typeof DROP_GEAR_LINE_IDS === 'undefined' || !DROP_GEAR_LINE_IDS.includes(line)) line = 'cloth';
+        const gi = (typeof _dropGradeIdx === 'function') ? _dropGradeIdx(d.r || 'C') : 0;
+        const pk = _p23IconKey(d.slot, line, gi);
+        if (typeof SPRITE_PATHS !== 'undefined' && SPRITE_PATHS[pk]) return pk;
+        return pk;
       }
     } catch (_) {}
     const k2 = _dropIconKeyV21(d);
@@ -23492,7 +23729,7 @@ window.HERO_RIG = (function () {
     if (!opts.noUpgrade && C.M && (C.M.dropUp || 0) > 0 && finalRar !== 'X' && Math.random() * 100 < C.M.dropUp) {
       finalRar = RARITY_ORDER[Math.min(RARITY_ORDER.length - 1, RARITY_ORDER.indexOf(finalRar) + 1)];
     }
-    const slots = ['무기', '투구', '갑옷'];
+    const slots = ['무기', '투구', '갑옷', '허리띠', '장갑', '하의', '신발'];   // v1.0.23.0 8부위 드랍(보조무기는 무기 세팅 포함)
     const slotName = opts.slot || slots[(Math.random() * slots.length) | 0];
     const charLv = Math.max(1, (typeof heroLevelVal === 'function' ? heroLevelVal() : (S.lv || 1)) | 0);
     const ilv = Math.max(1, Math.round(opts.ilv != null ? opts.ilv : charLv));
@@ -23531,11 +23768,16 @@ window.HERO_RIG = (function () {
     } else skillAffixes.push(rollSkillAffix());
     // 고유 장비(Unique) — 등급 확률 · opts.unique 강제
     const uChance = opts.unique ? 100 : ({ C: 0, R: 0, E: 0.4, L: 0.8, M: 1.4, I: 2.0, T: 2.8, G: 3.6, A: 5.0, X: 7.0 }[finalRar] || 0) * (opts.uniqueMult || 1);
-    let uniqueW = null, uniqueA = null;
+    let uniqueW = null, uniqueA = null, uniqueP = null;
+    const _isNewSlot = (slotName === '허리띠' || slotName === '장갑' || slotName === '하의' || slotName === '신발');
     if (!opts.noUnique && Math.random() * 100 < uChance) {
       if (slotName === '무기') {
         const cands = UNIQUE_WEAPONS.filter(u => (opts.wcls ? u.cls === opts.wcls : true));
         const u = cands[(Math.random() * cands.length) | 0]; if (u) uniqueW = u.id;
+      } else if (_isNewSlot) {
+        // v1.0.23.0: 허리띠·장갑·하의·신발 고유 장비(직업별 + 공용) — 획득 시 고유 옵션 효과 + 외형
+        const cands = UNIQUE_PARTS.filter(u => u.slot === slotName && (u.classId === clsId || u.classId === 'all'));
+        const u = cands[(Math.random() * cands.length) | 0]; if (u) uniqueP = u.id;
       } else {
         const cands = UNIQUE_ARMORS.filter(a => a.classId === clsId);
         const u = (cands.length ? cands : UNIQUE_ARMORS)[(Math.random() * (cands.length ? cands.length : UNIQUE_ARMORS.length)) | 0]; if (u) uniqueA = u.id;
@@ -23546,6 +23788,7 @@ window.HERO_RIG = (function () {
     let wcls = null, wsub = null, line = null, baseName;
     const uW = uniqueW ? UNIQUE_W_BY_ID[uniqueW] : null;
     const uA = uniqueA ? UNIQUE_A_BY_ID[uniqueA] : null;
+    const uP = uniqueP ? UNIQUE_P_BY_ID[uniqueP] : null;
     if (slotName === '무기') {
       if (uW) { wcls = uW.cls; wsub = uW.sub; baseName = uW.name; }
       else {
@@ -23554,6 +23797,10 @@ window.HERO_RIG = (function () {
         wsub = _sd ? ((Math.random() < _sd.p) ? _sd.special : _sd.def) : baseWeaponSub({ cls: wcls });
         baseName = (_sd && wsub === _sd.special) ? DROP_WEAPON_SUB_NAMES[wsub][gi] : DROP_WEAPON_NAMES[wcls][gi];
       }
+    } else if (_isNewSlot) {
+      // v1.0.23.0: 신규 4부위 — 4계열×10등급 명칭 + 고유(uniqueP)
+      if (uP) { baseName = uP.name; line = uP.classId === 'rogue' ? 'leather' : (uP.classId === 'archer' ? 'light' : (uP.classId === 'mage' ? 'cloth' : (uP.classId === 'warrior' ? 'plate' : DROP_GEAR_LINE_IDS[(Math.random() * DROP_GEAR_LINE_IDS.length) | 0]))); }
+      else { line = DROP_GEAR_LINE_IDS[(Math.random() * DROP_GEAR_LINE_IDS.length) | 0]; baseName = DROP_ARMOR_NAMES[line][dropTreeSlotKey(slotName)][gi]; }
     } else {
       if (uA) { baseName = uA.name + (slotName === '투구' ? ' 투구' : ' 갑옷'); line = uA.classId === 'rogue' ? 'leather' : (uA.classId === 'archer' ? 'light' : (uA.classId === 'mage' ? 'cloth' : 'plate')); }
       else { line = DROP_GEAR_LINE_IDS[(Math.random() * DROP_GEAR_LINE_IDS.length) | 0]; baseName = DROP_ARMOR_NAMES[line][dropTreeSlotKey(slotName)][gi]; }
@@ -23565,6 +23812,7 @@ window.HERO_RIG = (function () {
     if (line) item.line = line;
     if (uniqueW) { item.uniqueW = uniqueW; item.name = baseName; item.uniq = true; }
     if (uniqueA) { item.uniqueA = uniqueA; item.name = baseName; item.uniq = true; }
+    if (uniqueP) { item.uniqueP = uniqueP; item.name = baseName; item.uniq = true; }
     // 소켓 0~3개
     const sockMax = ({ C: 0, R: 0, E: 1, L: 1, M: 2, I: 2, T: 3, G: 3, A: 3, X: 3 }[finalRar] || 0);
     let sockN = 0;
@@ -23655,6 +23903,7 @@ window.HERO_RIG = (function () {
     const curEq = eqDropFor(d.slot);
     const uW = d.uniqueW ? UNIQUE_W_BY_ID[d.uniqueW] : null;
     const uA = d.uniqueA ? UNIQUE_A_BY_ID[d.uniqueA] : null;
+    const uP = d.uniqueP ? UNIQUE_P_BY_ID[d.uniqueP] : null;
     const setObj = d.setId ? SETS.find(x => x.id === d.setId) : null;
     const opt = (d.affixes || []).map(a => `<div>${a.label} <b>+${a.val}${a.unit}</b>${a.min != null ? ` <span class="rng">[${a.min}~${a.max}]</span>` : ''}</div>`).join('');
     const skOpt = (d.skillAffixes || []).map(a => `<div class="sk">${a.label.replace(/\s*Lv\.\+$/, '')} ${a.k === 'lv' ? 'Lv.+' + a.val : '+' + a.val + (a.unit || '')}</div>`).join('');
@@ -23667,6 +23916,7 @@ window.HERO_RIG = (function () {
       <div class="meta2"><span>필요 레벨 Lv.${ilvInt(d.ilv)}</span><span>장착 중: ${curEq ? curEq.name : '없음'}</span></div>
       ${uW ? `<div class="opt"><span class="uniq">고유: ${uW.effect}</span></div>` : ''}
       ${uA ? `<div class="opt"><span class="uniq">고유: ${uA.effect}</span></div>` : ''}
+      ${uP ? `<div class="opt"><span class="uniq">고유: ${uP.effect}</span></div>` : ''}
       <div class="opt">${opt || '<span class="rng">랜덤 옵션 없음</span>'}${skOpt}</div>
       ${setObj ? `<div class="opt"><span class="uniq">세트 ${setObj.name}</span> <span class="rng">2: ${setObj.bonus2} / 4: ${setObj.bonus4}</span></div>` : ''}
       ${(d.sockets && d.sockets.length) ? `<div class="eq3-sockrow">${socks}<span class="rng" style="font-size:7px;color:#8a94a8">소켓 ${d.sockets.length} · 탭하여 보석 장착/회수</span></div><div class="eq3-gemstock">보유 ${stock}</div>` : `<div class="rng" style="font-size:7px;color:#8a94a8">소켓 없음 (E 등급 이상부터 소켓 0~3개)</div>`}
@@ -23685,6 +23935,7 @@ window.HERO_RIG = (function () {
     if (gv === 'look' || gsub !== 'inv') { return _renderGearTabV21(body); }
     const drops = S.drops || [];
     const eqW = eqDropFor('무기'), eqH = eqDropFor('투구'), eqA = eqDropFor('갑옷');
+    const eqBelt = eqDropFor('허리띠'), eqGloves = eqDropFor('장갑'), eqPants = eqDropFor('하의'), eqBoots = eqDropFor('신발');   // v1.0.23.0 8부위
     const lv = heroLevelVal();
     const xpNow = Math.max(0, S.xp || 0); const xpPct = Math.max(0, Math.min(100, (xpNow % 1200) / 12));
     const dps = Math.round((C.atk || 0) * (C.aspd || 0) * (1 + (C.critCapped || 0) / 100 * (C.critDmg - 1)));
@@ -23712,7 +23963,7 @@ window.HERO_RIG = (function () {
       <div class="eq3-actions"><button class="btn btn-gold wide" id="enhBtn" ${(curEnh >= ENH_MAX || (S.dust || 0) < enhCost) ? 'disabled' : ''}>강화 (석 ${enhCost})</button>${curEnh >= 5 ? `<button class="btn btn-mini wide" id="protBtn">보호권 ${S.useProtect ? 'ON' : 'OFF'}</button>` : ''}</div>
     </div>`;
     // 필터/정렬
-    const slotF = ['전체', '무기', '투구', '갑옷'].includes(S.eqSlotFilter) ? S.eqSlotFilter : '전체';
+    const slotF = ['전체', '무기', '투구', '갑옷', '허리띠', '장갑', '하의', '신발'].includes(S.eqSlotFilter) ? S.eqSlotFilter : '전체';
     const curGrade = ['전체', 'C', 'R', 'E', 'L', 'M', 'I', 'T', 'G', 'A', 'X', 'LOCK'].includes(S.eqGrade) ? S.eqGrade : '전체';
     let list = drops.filter(d => slotF === '전체' || d.slot === slotF);
     if (curGrade === 'LOCK') list = list.filter(d => d.locked);
@@ -23731,9 +23982,13 @@ window.HERO_RIG = (function () {
         </div>
         <div class="eq3-head">착용 장비</div>
         <div class="eq3-slots">
-          ${_v22SlotHtml('weapon', eqW, '무기', _equipArtKey('weapon'))}
           ${_v22SlotHtml('helm', eqH, '투구', _equipArtKey('helm'))}
           ${_v22SlotHtml('armor', eqA, '갑옷', _equipArtKey('armor'))}
+          ${_v22SlotHtml('belt', eqBelt, '허리띠', _equipArtKey('belt'))}
+          ${_v22SlotHtml('gloves', eqGloves, '장갑', _equipArtKey('gloves'))}
+          ${_v22SlotHtml('pants', eqPants, '하의', _equipArtKey('pants'))}
+          ${_v22SlotHtml('boots', eqBoots, '신발', _equipArtKey('boots'))}
+          ${_v22SlotHtml('weapon', eqW, '무기', _equipArtKey('weapon'))}
           ${_v22SlotHtml('off', null, _offLabel, _equipArtKey('off'))}
         </div>
         ${enhHtml}
@@ -23745,7 +24000,7 @@ window.HERO_RIG = (function () {
       <div class="eq3-col">
         <div class="eq3-head">인벤토리 ${drops.length}/${DROP_BAG_MAX}</div>
         <div class="eq3-panel" style="display:flex;flex-direction:column;gap:3px">
-          <div class="eq3-filters">${['전체', '무기', '투구', '갑옷'].map(k => `<button class="chip ${slotF === k ? 'on' : ''}" data-eqslotfilter="${k}">${k}</button>`).join('')}</div>
+          <div class="eq3-filters">${['전체', '무기', '투구', '갑옷', '허리띠', '장갑', '하의', '신발'].map(k => `<button class="chip ${slotF === k ? 'on' : ''}" data-eqslotfilter="${k}">${k}</button>`).join('')}</div>
           <div class="eq3-filters eq-grade-row" id="eqGradeSel" role="group" aria-label="등급 필터">${_gradeChipsHtml(curGrade)}</div>
           <div class="eq3-filters" style="align-items:center">
             <button class="inv-tog" id="sortCycleBtn">${S.dropSort === 'power' ? '전투력순' : '등급순'} ⇄</button>
@@ -23768,7 +24023,7 @@ window.HERO_RIG = (function () {
     const eb = $('enhBtn'); if (eb) eb.onclick = () => requestWeaponEnhance();
     body.querySelectorAll('[data-v22slot]').forEach(b => b.onclick = () => {
       const k = b.dataset.v22slot;
-      const map = { weapon: '무기', helm: '투구', armor: '갑옷' };
+      const map = { weapon: '무기', helm: '투구', armor: '갑옷', belt: '허리띠', gloves: '장갑', pants: '하의', boots: '신발' };
       const d = map[k] ? eqDropFor(map[k]) : null;
       playSfx('tap');
       if (d) { S.eqSel = d.id; saveState(); renderTab(); }
@@ -23779,7 +24034,7 @@ window.HERO_RIG = (function () {
     const eqb = $('v22EquipBtn');
     if (eqb && selId) eqb.onclick = () => {
       const d = (S.drops || []).find(x => x.id === selId); if (!d) return;
-      S.eqDrops = S.eqDrops || { '무기': null, '투구': null, '갑옷': null, '인장': null };
+      S.eqDrops = S.eqDrops || { '무기': null, '투구': null, '갑옷': null, '인장': null, '허리띠': null, '장갑': null, '하의': null, '신발': null };
       S.eqDrops[d.slot] = S.eqDrops[d.slot] === d.id ? null : d.id;
       if (S.eqDrops[d.slot]) { try { playSfx('equip'); } catch (_) {} }   // v1.0.22.1: 장비 장착 사운드
       S.weaponSyncV = 2;
@@ -23808,10 +24063,10 @@ window.HERO_RIG = (function () {
     body.querySelectorAll('[data-v22sock]').forEach(b => b.onclick = () => { if (selId) cycleSocket(selId, Number(b.dataset.v22sock) || 0); });
     const ebb = $('equipBestBtn');
     if (ebb) ebb.onclick = () => {
-      S.eqDrops = S.eqDrops || { '무기': null, '투구': null, '갑옷': null, '인장': null };
+      S.eqDrops = S.eqDrops || { '무기': null, '투구': null, '갑옷': null, '인장': null, '허리띠': null, '장갑': null, '하의': null, '신발': null };
       if (S.eqDrops['무기'] && !(S.drops || []).some(d => d.id === S.eqDrops['무기'])) S.eqDrops['무기'] = null;
       let changed = 0;
-      for (const slot of ['무기', '투구', '갑옷']) {
+      for (const slot of ['무기', '투구', '갑옷', '허리띠', '장갑', '하의', '신발']) {
         const curId = S.eqDrops[slot] || null;
         let bestId = curId;
         let bestPower = computeStatsFor({ eqDrops: Object.assign({}, S.eqDrops) }).power;
@@ -23885,7 +24140,7 @@ window.HERO_RIG = (function () {
     try { drawGrowthPreview(); } catch (_) {}
   }
 
-  // ── v1.0.22 가이드: 4직업·10티어·고유장비·소켓 체계로 정리 ──
+  // ── v1.0.23.0 옵션 도움말(가이드): 8부위 장비·옵션·등급·고유·소켓·각성·자유 스탯·전투/해금 규칙 ──
   function openGuideModal() {
     const body = $('guideBody'); if (!body) return;
     const card = (name, col, lines) => `<div class="guide-card" style="--gc:${col}"><div class="guide-card-h"><b style="color:${col}">${name}</b></div>${lines.map(l => `<div class="guide-line">${l}</div>`).join('')}</div>`;
@@ -23893,33 +24148,52 @@ window.HERO_RIG = (function () {
     const tcards = (arr) => arr.map(([h, d]) => `<div class="guide-card tip"><div class="guide-card-h"><b>${h}</b></div><div class="guide-line">${d}</div></div>`);
     const classes = [
       card('전사 — 한손검+방패 · 대검 · 창', '#facc15', ['주스탯 STR (자유 스탯 ×1.5)', '한손검+방패: 방패 돌진·수호회복 · 기절', '대검: 광역 한방 · 화염 충격파', '창: 긴 사거리 직선 관통 · 방어 무시']),
-      card('도적 — 단검+보조단검 · 양손 클로', '#f472b6', ['주스탯 DEX (자유 스탯 ×1.5)', '단검: 고속 연타 · 치명 특화', '클로: 출혈·흡혈 지속딜', '기본 공속 +40% · 치명 +20%']),
-      card('궁수 — 활+화살통 · 양손 석궁', '#34d399', ['주스탯 DEX (자유 스탯 ×1.5)', '활: 부채꼴 다중 탄막 · 화살비', '석궁: 관통 저격 · 동적 시위', '풀오토 카이팅 — 사거리 유지 후퇴']),
-      card('마법사 — 양손 지팡이 · 완드+마도서', '#a855f7', ['주스탯 INT (자유 스탯 ×1.5)', '지팡이: 운석·빙결 광역 누킹', '완드+마도서: 연쇄 마탄 · 버프', '풀오토 카이팅 — 사거리 유지 후퇴']),
+      card('도적 — 단검+보조단검 · 양손 클로', '#f472b6', ['주스탯 DEX(민첩) (자유 스탯 ×1.5)', '단검: 고속 연타 · 치명 특화', '클로: 출혈·흡혈 지속딜', '기본 공속 +40% · 치명 +20%']),
+      card('궁수 — 활+화살통 · 양손 석궁', '#34d399', ['주스탯 DEX(민첩) (자유 스탯 ×1.5)', '활: 부채꼴 다중 탄막 · 화살비', '석궁: 관통 저격 · 동적 시위', '풀오토 카이팅 — 사거리 유지 후퇴']),
+      card('마법사 — 양손 지팡이 · 완드+마도서', '#a855f7', ['주스탯 INT(지능) (자유 스탯 ×1.5)', '지팡이: 운석·빙결 광역 누킹', '완드+마도서: 연쇄 마탄 · 버프', '풀오토 카이팅 — 사거리 유지 후퇴']),
     ];
+    // ── 8부위별 등장 옵션 · 스탯 역할 표 ──
+    const lbl = (arr) => arr.map(k => (AFFIX_BY_KEY[k] ? AFFIX_BY_KEY[k].label : k)).join(' · ');
+    const partRows = [
+      ['투구', '방어 · 생존 · 자원', lbl(AFFIX_POOL_BY_SLOT['투구'])],
+      ['갑옷', '방어 · 체력 (본체)', lbl(AFFIX_POOL_BY_SLOT['갑옷'])],
+      ['허리띠', '체력 · 재생 · 자원 · 쿨감', lbl(AFFIX_POOL_BY_SLOT['허리띠'])],
+      ['장갑', '공격 · 공속 · 치명 · 명중', lbl(AFFIX_POOL_BY_SLOT['장갑'])],
+      ['하의', '체력 · 방어 · 회피', lbl(AFFIX_POOL_BY_SLOT['하의'])],
+      ['신발', '이동속도 · 회피 · 생존', lbl(AFFIX_POOL_BY_SLOT['신발'])],
+      ['무기', '공격 · 치명 · 폭발 · 스킬', lbl(AFFIX_POOL_BY_SLOT['무기'])],
+      ['보조무기', '무기 세팅에 포함 — 방패(한손검)·화살통(활/석궁)·마도서(완드)·보조단검(단검)·클로', '무기/직업 세팅에 따라 자동 결정'],
+    ];
+    const partTableHtml = `<div class="passive-box" style="margin-top:0;margin-bottom:7px"><div class="section-title" style="margin-bottom:4px"><span>8부위 장비 — 부위별 역할과 등장 옵션</span><span style="font-size:8px;color:#928d7f">옵션 풀 100% 분리</span></div>` +
+      `<div class="guide-parttbl">` + partRows.map(([nm, role, opts]) => `<div class="gp-row"><b class="gp-nm">${nm}</b><span class="gp-role">${role}</span><span class="gp-opt">${opts}</span></div>`).join('') + `</div>` +
+      `<div class="guide-line" style="color:#9c8f79">DPS 계산에는 장착 8부위의 옵션·소켓 보석·고유 옵션·세트(2/4)·스탯이 모두 합산됩니다. 부위마다 기본 스탯(무기=공격, 투구/갑옷=체력, 하의=체력, 허리띠=체력, 신발=체력, 장갑=공격)도 함께 붙습니다.</div></div>`;
     const tiers = [
-      card('10티어 장비 등급', '#f6e2a2', ['C 일반 · R 희귀 · E 영웅 · L 전설 · M 신화', 'I 불멸 · T 초월 · G 태초 · A 아스트랄 · X 창세', '등급이 오를수록 옵션 수·소켓(0~3)·수치가 커집니다.']),
-      card('고유 장비 (Unique)', '#ffd76a', ['고유 무기 12종 — 4직업 × 3 (한손검·대검·창 / 단검·클로 / 활·석궁 / 지팡이·완드)', '고유 갑옷·투구 8세트 — 4직업 × 2', '획득 시 고유 옵션 효과 + 전용 외형이 1:1로 적용됩니다.']),
-      card('소켓 · 보석 5종', '#7dd3fc', ['루비(공격력) · 사파이어(스킬·마나) · 에메랄드(체력·방어)', '토파즈(치명·공속) · 자수정(치명피해·쿨감)', 'E 등급 이상 장비에 소켓 0~3개 — 장비 분해·사냥으로 보석을 모아 장착하세요.']),
-      card('성장 — 자유 스탯 · 각성', '#f6e2a2', ['레벨업마다 자유 스탯 +3pt — STR/DEX/INT/VIT 분배 (직업 주스탯 ×1.5)', '각성 마일스톤 8단계: Lv.15 · 30 · 50 · 75 · 100 · 130 · 160 · 200', '골드는 장비 확률 강화(+16)와 옵션 리롤에 집중합니다.']),
+      card('10등급 장비 — gi0~gi9', '#f6e2a2', ['C 일반(gi0) · R 희귀(gi1) · E 영웅(gi2) · L 전설(gi3) · M 신화(gi4)', 'I 불멸(gi5) · T 초월(gi6) · G 태초(gi7) · A 아스트랄(gi8) · X 창세(gi9)', '등급이 오를수록 옵션 수(1→5)·소켓(0~3)·수치 배율·외형 팔레트가 올라갑니다.', '4직업 × 10등급 × 8부위 외형(갑옷 40 · 허리띠 40 · 장갑 40 · 하의 40 · 신발 40 · 투구 40 · 무기 70+ · 보조)이 전부 실제 아트로 표시됩니다.']),
+      card('고유 장비 (Unique)', '#ffd76a', ['고유 무기 12종 — 4직업 × 3 (한손검·대검·창 / 단검·클로 / 활·석궁 / 지팡이·완드)', '고유 갑옷·투구 8세트 — 4직업 × 2', '고유 허리띠·장갑·하의·신발 20종 — 부위별 직업별 4×4 + 공용 4 (거신의 전투 허리띠·거인의 전투 장갑·수호자의 전투 하의·질풍의 전투화)', '획득 시 고유 옵션 효과 + 고유 배지가 적용되며, 고유 장비는 자동 분해되지 않습니다.']),
+      card('소켓 · 보석 5종', '#7dd3fc', ['루비(공격력 +4%) · 사파이어(스킬 피해 +5% · 최대 MP +6%) · 에메랄드(최대 HP +5% · 방어력 +5%)', '토파즈(치명타 +3% · 공속 +4%) · 자수정(치명타 피해 +8% · 쿨감 +3%)', 'E 등급 이상 장비에 소켓 0~3개 — 8부위 모두 동일 적용. 장비 분해·사냥으로 보석을 모아 소켓을 탭해 장착/회수합니다.']),
+      card('성장 — 자유 스탯 · 각성 8단계', '#f6e2a2', ['레벨업마다 자유 스탯 +3pt — STR(근력)·DEX(민첩)·INT(지능)·VIT(체력) 분배 (직업 주스탯 ×1.5 · VIT ×1.2)', '각성 마일스톤 8단계: Lv.15 · 30 · 50 · 75 · 100 · 130 · 160 · 200 — 도달 즉시 영구 패시브', '골드는 장비 확률 강화(+16)와 옵션 리롤에 집중합니다.']),
+      card('자동 분해 · 외형변환(옷장)', '#c9a66b', ['자동 분해: 기준 등급(R/E/L/M 이하) 이하 장비는 획득 즉시 등급 파편·강화석·골드로 변환 (잠금·장착·고유 장비 보호)', '외형변환: 마을 외형/미용실·옷장에서 8부위(투구·갑옷·허리띠·장갑·하의·신발·무기·방패) 각각 획득한 계열×등급 외형(g_)으로 변환 — 성능은 장착 장비 그대로', '무기 외형변환은 같은 무기 클래스 안에서만 가능하며, 변환은 장착 장비 개별에 저장됩니다.']),
     ];
     const tips = [
-      ['3단 통합 장비/인벤토리', '장비 탭: 좌측 캐릭터(Lv/EXP · DPS·방어·생명 · 착용 슬롯 · 강화) / 중앙 선택 아이템 카드(등급 테두리 · 대형 수치 · 필요 레벨 · 옵션 롤 범위 · 스킬 +Lv · 소켓) / 우측 인벤토리 그리드(부위·등급 필터).'],
-      ['스탯 창', '성장 탭: 좌측 STR/DEX/INT/VIT 분배 · 우측 공격/방어/유틸리티 다단 수치표 · 하단 탭(각성 · 직업 · 통계).'],
-      ['3단 자동 모드 · 카이팅', '하단 성배 옆 [풀오토] 버튼으로 수동 → 평타 → 풀오토 순환. 궁수·마법사 풀오토는 사거리를 유지하며 가까우면 후퇴합니다.'],
+      ['장비 탭 (3단 통합)', '좌측: 캐릭터(Lv/EXP · DPS·방어·생명 · 8부위 착용 슬롯: 투구·갑옷·허리띠·장갑·하의·신발·무기·보조 · 무기 강화) / 중앙: 선택 아이템 카드(등급 테두리 · 전투력 비교 · 옵션 롤 범위 · 스킬 +Lv · 소켓) / 우측: 인벤토리(부위 8종·등급 칩 필터 · 정렬 · 자동 분해 기준 · 일괄 분해 · 자동 장착).'],
+      ['드랍 · 제작 · 상점', '몬스터·보스를 처치하면 8부위 장비가 등급(C~X)에 따라 드랍됩니다. 대장간에서는 파편 제작(영웅·전설·명칭 무기·세트)과 무기 확률 강화(+16), 옵션 리롤(골드), 창고 보관을 이용할 수 있습니다.'],
+      ['성장 탭 (스탯)', '좌측: STR/DEX/INT/VIT 분배 · 우측: 공격/방어/유틸리티 다단 수치표 · 하단 탭(각성 · 직업 · 통계). 자유 스탯 초기화 가능.'],
+      ['전투 · 자동 모드 · 카이팅', '하단 성배 옆 [풀오토] 버튼으로 수동 → 평타 → 풀오토 순환. 궁수·마법사 풀오토는 사거리를 유지하며 가까우면 후퇴합니다.'],
       ['성배 · 대시', '성배는 무제한(쿨타임 재적용 · +0~+10 강화). 대시는 3칸 충전 — 보스 예고 장판을 연속으로 피하세요.'],
       ['보스 4종 · 대형 패턴', '5~8챕터 최종 보스는 대표 보스 전용 아트(4모션)와 10프레임 대형 패턴 VFX·붉은 X/원형 예고 장판을 사용합니다. 예고 장판 밖으로 대시로 빠져나가세요.'],
       ['10프레임 대형 스킬 VFX 14종', '전사·도적·궁수·마법사 각 직업의 대표 스킬과 A/X 등급 스킬이 10프레임 대형 VFX로 연출됩니다.'],
-      ['옵션 리롤 · 자동 분해', '아이템 카드의 [옵션 리롤]은 골드로 랜덤 옵션을 다시 굴립니다. 자동 분해 기준 이하 장비는 획득 즉시 파편·강화석·골드로 변환되며, 고유 장비는 자동 분해되지 않습니다.'],
+      ['해금 규칙', '탭·기능은 스테이지 진행에 따라 순차 해금됩니다: 스킬·소환 1-5 클리어 후, 콘텐츠(무한 균열·거대 레이드)는 보통 난이도 4-1 클리어 후. 잠긴 기능은 버튼이 비활성화됩니다.'],
       ['동료', '신규 캐릭터는 기본 동료 0명으로 시작합니다 — 소환으로 동료를 획득하세요. A 아스트랄 3종 · X 창세 3종 동료가 추가되었습니다.'],
     ];
     body.innerHTML =
-      `<div class="info-box" style="margin-bottom:6px;font-size:9.5px"><b style="color:#ffe08a">심연의 파편 : 균열 키우기</b> — 4직업 × 10티어 장비·스킬·동료 체계와 전투·성장 안내입니다.</div>` +
+      `<div class="info-box" style="margin-bottom:6px;font-size:9.5px"><b style="color:#ffe08a">심연의 파편 : 균열 키우기</b> — 8부위 완전 분리 장비 · 4직업 × 10등급 · 고유 장비 · 소켓/보석 · 각성 · 전투/해금 규칙 도움말입니다.</div>` +
       sect('1. 4직업 — 주스탯과 무기 세팅', classes) +
-      sect('2. 10티어 · 고유 장비 · 소켓', tiers) +
-      sect('3. 전투 · 성장 · UI 가이드', tcards(tips));
+      `<div class="guide-sec"><div class="guide-sec-t">2. 8부위 장비 — 등장 옵션 · 스탯 역할</div>${partTableHtml}</div>` +
+      sect('3. 10등급 · 고유 장비 · 소켓 · 성장 · 옷장', tiers) +
+      sect('4. 전투 · 성장 · UI · 해금 가이드', tcards(tips));
     openModal('guideModal');
   }
+
 
   // ── v1.0.22 init ──
   function _initV1022() {
@@ -23932,7 +24206,7 @@ window.HERO_RIG = (function () {
       for (const k of GEM_KEYS) if (typeof S.gemStock[k] !== 'number' || !(S.gemStock[k] >= 0)) S.gemStock[k] = 0;
       if (typeof S.eqSel === 'undefined') S.eqSel = null;
       if (!['awaken', 'class', 'basic'].includes(S.statSub)) S.statSub = 'awaken';
-      if (!['전체', '무기', '투구', '갑옷'].includes(S.eqSlotFilter)) S.eqSlotFilter = '전체';
+      if (!['전체', '무기', '투구', '갑옷', '허리띠', '장갑', '하의', '신발'].includes(S.eqSlotFilter)) S.eqSlotFilter = '전체';
       // 기존 드랍 장비에 sockets 배열 보정 (구세이브 호환 — E 이상만 소켓 부여)
       try {
         for (const d of (S.drops || [])) {
@@ -23947,7 +24221,7 @@ window.HERO_RIG = (function () {
       if (mb && mi) mb.onclick = () => { const open = mi.classList.toggle('open'); mb.setAttribute('aria-expanded', open ? 'true' : 'false'); try { playSfx('tap'); } catch (_) {} };
       // 디버그 훅 확장
       if (window.__DOT_DEBUG__) Object.assign(window.__DOT_DEBUG__, {
-        v1022: true, V22_VERSION: '1.0.22.0', GEM_DEFS, GEM_KEYS, UNIQUE_WEAPONS, UNIQUE_ARMORS, T10_VFX, BOSS_PAT_VFX, AFFIX_POOL_BY_SLOT,
+        v1022: true, v1023: true, V22_VERSION: '1.0.23.0', GEM_DEFS, GEM_KEYS, UNIQUE_WEAPONS, UNIQUE_ARMORS, UNIQUE_PARTS, UNIQUE_P_BY_ID, T10_VFX, BOSS_PAT_VFX, AFFIX_POOL_BY_SLOT, DROP_SLOTS_7, normalizeSaveObject, computeStatsFor, getComputedStats, syncGearEqFromDrops, heroRigOpts, closeModal, openModal,
         rollDropItem, rerollDropAffixes, cycleSocket, dropRerollCost, addGemStock, gemStockOf, spawnT10Vfx, drawT10Vfx, pickT10Vfx, bossArtImg,
         dropIconKey, renderGearTab, renderStatTab, _cR, _cL, renderTab, defaultState, RARITY, RARITY_ORDER, GEAR_GRADES, ACTIVE_SKILLS, openGuideModal, openDropDetail, equipWeaponSetting, makeEnemyBase, step, renderSkillTab, renderDungeonTab, renderContentTab, renderGachaTab, renderSkinTab, renderQuestTab, updateHUD, heroRigEquip, ALLIES, ALLY_RIG, SKILL_VFX,
       });
