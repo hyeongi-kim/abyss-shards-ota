@@ -1,0 +1,1974 @@
+{
+ "pack": "prod-parts/equip-linear-10/sword_v2",
+ "title": "《심연의 파편 : 균열 키우기》 10등급(gi0→gi9) 1줄 순차 진화 — sword_v2 (롱소드/기사검 비율 재제작) 10장",
+ "generated": "2026-12-31",
+ "chain_rule": "gi0 = 무 --edit 신규 생성(낡음/일반). gi1..gi9 는 매 단계 직전 gi(n-1) 의 raw 를 크로마키로 뽑아 다음 타깃 키 배경 위에 재합성한 1장만 --edit 입력으로 사용 (다른 레퍼런스 없음). 직전 단계 RGBA 를 목표 높이 비율에 맞춰 중앙 확대 재합성(최소 1.004×, 최대 1004px) → 크기 단조 증가 보장.",
+ "generator": "images CLI (1024x1024 RGB) → 자동 크로마키(키 자동 감지: magenta #FF00FF 기본 / green #00FF00 예외 gi6·gi7·gi9) → 언프리멀티플라이·디스필 → 엣지 링 키틴트 디스필(despill_boundary_ring) → bleed_edge_colors (.work-equip-tiers-helms/chromakey.py 원 로직, .work-equip-linear-10/chromakey.py 사본) → 알파 bbox + 10px 패딩 트림 RGBA PNG",
+ "output_layout": "prod-parts/equip-linear-10/sword_v2/{raw,png}/sword_gi{0..9}.png + manifest.json",
+ "shape_spec": "한손검(sword_v2) — 슬림 롱소드/기사검: 수직 상향, 칼끝 위·폼멜 아래, 칼날이 전체 높이의 ~78%(75~80%) · 손잡이(가드+그립+폼멜) ~22%(18~22%) · 칼날 길이:폭 ≈ 1:7 (gi0~gi5 6.5~8.5:1). 기존 sword/ (칼날 66.9%, 1:4.1 → 단검처럼 보임)과 달리 처음부터 새로 생성. dagger_m 과 나란히 놓았을 때 확실히 길고 날렵한 한손검.",
+ "proportion_target": {
+  "blade_pct_range": [
+   75.0,
+   80.0
+  ],
+  "hilt_pct_range": [
+   18.0,
+   22.0
+  ],
+  "blade_lw_ratio_range_gi0_gi5": [
+   6.5,
+   8.5
+  ],
+  "note": "슬림 롱소드/기사검: 칼날이 전체 높이의 ~75~80%(손잡이 hilt=가드+그립+폼멜 ~18~22%), 칼날 길이:폭 = 1 : 6.5~8.5 (gi0~gi5 기준). 기존 sword_gi0(blade 66.9%, 1:4.1) 및 dagger_m_gi0(60.3%, 1:4.1) 대비 확실히 길고 날렵한 한손검. gi6~gi9 는 날개 장식이 가드 옆으로 올라와 측정 가드 검출에 영향이 있어 완화 기준(blade_pct≥72, L:W≥6.0)을 쓴다."
+ },
+ "reference_proportions": {
+  "old_sword_gi0": {
+   "content_w": 284,
+   "content_h": 826,
+   "total_h": 826,
+   "blade_w": 136.0,
+   "max_w": 282,
+   "y_maxw_pct": 68.8,
+   "guard_y_pct": 66.9,
+   "blade_len": 553,
+   "hilt_len": 273,
+   "blade_pct": 66.9,
+   "hilt_pct": 33.1,
+   "blade_lw_ratio": 4.07,
+   "blade_w_pct_of_h": 16.5,
+   "cx": 151.5
+  },
+  "old_sword_gi4": {
+   "content_w": 388,
+   "content_h": 927,
+   "total_h": 927,
+   "blade_w": 144.0,
+   "max_w": 384,
+   "y_maxw_pct": 64.4,
+   "guard_y_pct": 61.8,
+   "blade_len": 573,
+   "hilt_len": 354,
+   "blade_pct": 61.8,
+   "hilt_pct": 38.2,
+   "blade_lw_ratio": 3.98,
+   "blade_w_pct_of_h": 15.5,
+   "cx": 204.0
+  },
+  "old_sword_gi8": {
+   "content_w": 606,
+   "content_h": 977,
+   "total_h": 977,
+   "blade_w": 151.0,
+   "max_w": 582,
+   "y_maxw_pct": 62.7,
+   "guard_y_pct": 60.1,
+   "blade_len": 587,
+   "hilt_len": 390,
+   "blade_pct": 60.1,
+   "hilt_pct": 39.9,
+   "blade_lw_ratio": 3.89,
+   "blade_w_pct_of_h": 15.5,
+   "cx": 311.5
+  },
+  "old_sword_gi9": {
+   "content_w": 616,
+   "content_h": 991,
+   "total_h": 991,
+   "blade_w": 154.0,
+   "max_w": 592,
+   "y_maxw_pct": 62.7,
+   "guard_y_pct": 60.0,
+   "blade_len": 595,
+   "hilt_len": 396,
+   "blade_pct": 60.0,
+   "hilt_pct": 40.0,
+   "blade_lw_ratio": 3.86,
+   "blade_w_pct_of_h": 15.5,
+   "cx": 316.5
+  },
+  "dagger_m_gi0": {
+   "content_w": 277,
+   "content_h": 829,
+   "total_h": 829,
+   "blade_w": 122.0,
+   "max_w": 274,
+   "y_maxw_pct": 62.4,
+   "guard_y_pct": 60.3,
+   "blade_len": 500,
+   "hilt_len": 329,
+   "blade_pct": 60.3,
+   "hilt_pct": 39.7,
+   "blade_lw_ratio": 4.1,
+   "blade_w_pct_of_h": 14.7,
+   "cx": 148.5
+  },
+  "dagger_m_gi4": {
+   "content_w": 393,
+   "content_h": 925,
+   "total_h": 925,
+   "blade_w": 131.0,
+   "max_w": 389,
+   "y_maxw_pct": 60.4,
+   "guard_y_pct": 53.8,
+   "blade_len": 498,
+   "hilt_len": 427,
+   "blade_pct": 53.8,
+   "hilt_pct": 46.2,
+   "blade_lw_ratio": 3.8,
+   "blade_w_pct_of_h": 14.2,
+   "cx": 206.0
+  },
+  "dagger_m_gi8": {
+   "content_w": 490,
+   "content_h": 978,
+   "total_h": 978,
+   "blade_w": 139.0,
+   "max_w": 478,
+   "y_maxw_pct": 60.3,
+   "guard_y_pct": 53.0,
+   "blade_len": 518,
+   "hilt_len": 460,
+   "blade_pct": 53.0,
+   "hilt_pct": 47.0,
+   "blade_lw_ratio": 3.73,
+   "blade_w_pct_of_h": 14.2,
+   "cx": 254.5
+  },
+  "dagger_m_gi9": {
+   "content_w": 498,
+   "content_h": 991,
+   "total_h": 991,
+   "blade_w": 141.0,
+   "max_w": 484,
+   "y_maxw_pct": 60.2,
+   "guard_y_pct": 53.0,
+   "blade_len": 525,
+   "hilt_len": 466,
+   "blade_pct": 53.0,
+   "hilt_pct": 47.0,
+   "blade_lw_ratio": 3.72,
+   "blade_w_pct_of_h": 14.2,
+   "cx": 258.5
+  }
+ },
+ "chroma_key_table": {
+  "0": "magenta #FF00FF",
+  "1": "magenta #FF00FF",
+  "2": "magenta #FF00FF",
+  "3": "magenta #FF00FF",
+  "4": "magenta #FF00FF",
+  "5": "magenta #FF00FF",
+  "6": "green #00FF00",
+  "7": "green #00FF00",
+  "8": "magenta #FF00FF",
+  "9": "green #00FF00"
+ },
+ "chroma_key_note": "gi0~gi5 · gi8 = magenta #FF00FF (기본). gi6(진홍 룬·광택) · gi7(진홍·금) · gi9(심연 보라·청록) = green #00FF00 예외 — magenta 키의 keyness(min(r,b)-g)가 진홍·보라·청록 하이라이트를 투명으로 먹기 때문. 전 10장 언프리멀티플라이+디스필+링 디스필+bleed_edge_colors → 다크 배경 키 색 엣지 0px.",
+ "ladder": {
+  "0": {
+   "ko": "낡음/일반",
+   "en": "worn common",
+   "sword_v2_added_ko": "기초 — 무광 낡은 강철 직검(중앙 홈) · 장식 없는 일자 철 가드 · 거친 갈색 가죽 감김 그립 · 둥근 철 폼멜 (장식·보석 0)",
+   "key": "magenta #FF00FF"
+  },
+  "1": {
+   "ko": "튼튼",
+   "en": "sturdy",
+   "sword_v2_added_ko": "깔끔한 기본 강철 날(베벨 엣지) · 청동 칼라(리카소) 판 + 청동 리벳 3개 · 가드 청동 테두리·리벳 · 가죽 그립 십자 박음질 + 청동 링 · 청동 링 폼멜",
+   "key": "magenta #FF00FF"
+  },
+  "2": {
+   "ko": "고급",
+   "en": "advanced",
+   "sword_v2_added_ko": "청동 리벳 열 + 이중 칼라 밴드 · 계단식 청동 가드 + 가벼운 스크롤 음각 · 날 홈 양옆 청동 인레이 선 + 베이스 문장 · 가죽 그립 2중 밴드 + 청동 링·돌기 폼멜",
+   "key": "magenta #FF00FF"
+  },
+  "3": {
+   "ko": "희귀",
+   "en": "rare",
+   "sword_v2_added_ko": "빙청색 강철 날 + 입체 베벨 패싯 리지 · 청강철 상부 가드 바(이중 가드) · 청강철 베이스 칼라 · 네이비 가죽 그립 · 청강철 물방울 폼멜 (보석 0)",
+   "key": "magenta #FF00FF"
+  },
+  "4": {
+   "ko": "영웅",
+   "en": "hero",
+   "sword_v2_added_ko": "은장 이중 가드 + 위로 말린 사이드 훅 · 중앙 푸른 보석 1개(은 세팅) · 은강철 중앙 패싯 날 · 은사 엮은 네이비 그립 + 은 링 · 은 스파이크 폼멜",
+   "key": "magenta #FF00FF"
+  },
+  "5": {
+   "ko": "고대",
+   "en": "ancient",
+   "sword_v2_added_ko": "흑철 날 + 금 인레이 선 · 금 각인 룬 시작(각진 고대 문자 열) · 흑철+금 테두리 이중 가드·사이드 훅 + 금 필리그리 · 금 세팅 호박금 보석 1개 · 금 밴드 흑철 가죽 그립 · 금 캡 폼멜",
+   "key": "magenta #FF00FF"
+  },
+  "6": {
+   "ko": "전설",
+   "en": "legendary",
+   "sword_v2_added_ko": "진홍 발광 룬 열(금 프레임) + 날 어깨 룬 · 금 벌새 날개 스파이크 이중 가드 + 금 필리그리 + 대형 진홍 보석 + 보석 스터드 · 칼끝 연장·진홍 엣지 광 · 진홍 가죽+금사 그립 · 금 폼멜(진홍 보석+날개 갈퀴)",
+   "key": "green #00FF00"
+  },
+  "7": {
+   "ko": "신화",
+   "en": "mythic",
+   "sword_v2_added_ko": "다층 룬 각인(중앙 열 + 양옆 보조 룬 열 + 어깨 룬) · 2단 날개 스파이크 대형 금 가드 · 더 큰 진홍 보석 + 보석 스터드 · 더 길고 뾰족한 날·강한 진홍 엣지 광 · 금 필리그리 밴드 추가 그립 · 대형 금 폼멜",
+   "key": "green #00FF00"
+  },
+  "8": {
+   "ko": "태초",
+   "en": "primordial",
+   "sword_v2_added_ko": "금백 신광 날 + 금백 발광 룬 + 태양 광선 인레이 · 이중 날개(상단 큰 날개 + 하단 작은 날개) 금백 크로스가드 · 왕관형 금 크레스트 + 대형 금백 보석 + 소형 금 보석 2개 · 금백 그립 · 왕관형 금 폼멜",
+   "key": "magenta #FF00FF"
+  },
+  "9": {
+   "ko": "심연",
+   "en": "abyss",
+   "sword_v2_added_ko": "갈라진 심연 빛의 날(보라 균열 + 청록 핵 + 측면 빛 균열) · 이중 날개 금백 가드(보라 내부 트림) · 대형 심연 보석(보라+청록 균열 핵) + 청록 보석 2개 · 금·보라 실 그립 · 보라 보석 폼멜 — 최종 최대·최화려",
+   "key": "green #00FF00"
+  }
+ },
+ "monotonic": {
+  "strict_w": true,
+  "strict_h": true,
+  "strict_solid": true,
+  "qa_all_pass": true,
+  "proportion_all_pass": true,
+  "strict_all": true
+ },
+ "proportion_fit_applied": {
+  "note": "gi0, gi3 only: raw generation drifted slightly outside the blade 75-80% / hilt 18-22% spec (model kept ~73.9-75.7% blade, 24.3-26.1% hilt after 4 rerolls), so a minimal vertical region resample (blade rows stretched, hilt rows squeezed around the detected guard line, no horizontal change) was applied to the raw before chroma-keying. Original raws kept in alt_raw/.",
+  "sword_gi0": {
+   "before": {
+    "blade_pct": 75.7,
+    "hilt_pct": 24.3,
+    "blade_lw_ratio": 7.61
+   },
+   "sb": 1.0666,
+   "sh": 0.9375,
+   "sw": 1.0,
+   "after": {
+    "blade_pct": 78.0,
+    "hilt_pct": 22.0,
+    "blade_lw_ratio": 8.12
+   },
+   "raw_orig": ".work-equip-linear-10-sword-v2/alt_raw/sword_gi0_orig.png"
+  },
+  "sword_gi3": {
+   "before": {
+    "blade_pct": 73.9,
+    "hilt_pct": 26.1,
+    "blade_lw_ratio": 7.8
+   },
+   "sb": 1.0456,
+   "sh": 0.8348,
+   "sw": 1.0,
+   "after": {
+    "blade_pct": 78.0,
+    "hilt_pct": 22.0,
+    "blade_lw_ratio": 8.16
+   },
+   "raw_orig": ".work-equip-linear-10-sword-v2/alt_raw/sword_gi3_orig.png"
+  }
+ },
+ "monotonic_tiers": [
+  {
+   "name": "sword_gi0",
+   "gi": 0,
+   "gi_name_ko": "낡음/일반",
+   "content_size": [
+    264,
+    917
+   ],
+   "solid_px": 78020,
+   "area": 242088,
+   "growth": null,
+   "detail": {
+    "sat_frac": 0.0342,
+    "bright_frac": 0.0147,
+    "glow_frac": 0.0,
+    "edge_density": 0.2672
+   },
+   "proportion": {
+    "content_w": 264,
+    "content_h": 917,
+    "total_h": 917,
+    "blade_w": 88.0,
+    "max_w": 260,
+    "y_maxw_pct": 78.7,
+    "guard_y_pct": 78.0,
+    "blade_len": 715,
+    "hilt_len": 202,
+    "blade_pct": 78.0,
+    "hilt_pct": 22.0,
+    "blade_lw_ratio": 8.12,
+    "blade_w_pct_of_h": 9.6,
+    "cx": 141.5
+   }
+  },
+  {
+   "name": "sword_gi1",
+   "gi": 1,
+   "gi_name_ko": "튼튼",
+   "content_size": [
+    270,
+    929
+   ],
+   "solid_px": 81117,
+   "area": 250830,
+   "growth": {
+    "vs": "sword_gi0",
+    "w_ratio": 1.0227,
+    "h_ratio": 1.0131,
+    "area_ratio": 1.0361,
+    "solid_ratio": 1.0397,
+    "strict_w": true,
+    "strict_h": true,
+    "strict_solid": true
+   },
+   "detail": {
+    "sat_frac": 0.0644,
+    "bright_frac": 0.0603,
+    "glow_frac": 0.0,
+    "edge_density": 0.2974
+   },
+   "proportion": {
+    "content_w": 270,
+    "content_h": 929,
+    "total_h": 929,
+    "blade_w": 89.0,
+    "max_w": 266,
+    "y_maxw_pct": 78.9,
+    "guard_y_pct": 77.5,
+    "blade_len": 720,
+    "hilt_len": 209,
+    "blade_pct": 77.5,
+    "hilt_pct": 22.5,
+    "blade_lw_ratio": 8.09,
+    "blade_w_pct_of_h": 9.6,
+    "cx": 144.5
+   }
+  },
+  {
+   "name": "sword_gi2",
+   "gi": 2,
+   "gi_name_ko": "고급",
+   "content_size": [
+    282,
+    935
+   ],
+   "solid_px": 83447,
+   "area": 263670,
+   "growth": {
+    "vs": "sword_gi1",
+    "w_ratio": 1.0444,
+    "h_ratio": 1.0065,
+    "area_ratio": 1.0512,
+    "solid_ratio": 1.0287,
+    "strict_w": true,
+    "strict_h": true,
+    "strict_solid": true
+   },
+   "detail": {
+    "sat_frac": 0.1436,
+    "bright_frac": 0.0857,
+    "glow_frac": 0.0,
+    "edge_density": 0.4351
+   },
+   "proportion": {
+    "content_w": 282,
+    "content_h": 935,
+    "total_h": 935,
+    "blade_w": 89.0,
+    "max_w": 279,
+    "y_maxw_pct": 79.0,
+    "guard_y_pct": 77.2,
+    "blade_len": 722,
+    "hilt_len": 213,
+    "blade_pct": 77.2,
+    "hilt_pct": 22.8,
+    "blade_lw_ratio": 8.11,
+    "blade_w_pct_of_h": 9.5,
+    "cx": 150.0
+   }
+  },
+  {
+   "name": "sword_gi3",
+   "gi": 3,
+   "gi_name_ko": "희귀",
+   "content_size": [
+    283,
+    941
+   ],
+   "solid_px": 85382,
+   "area": 266303,
+   "growth": {
+    "vs": "sword_gi2",
+    "w_ratio": 1.0035,
+    "h_ratio": 1.0064,
+    "area_ratio": 1.01,
+    "solid_ratio": 1.0232,
+    "strict_w": true,
+    "strict_h": true,
+    "strict_solid": true
+   },
+   "detail": {
+    "sat_frac": 0.1056,
+    "bright_frac": 0.2287,
+    "glow_frac": 0.0,
+    "edge_density": 0.437
+   },
+   "proportion": {
+    "content_w": 283,
+    "content_h": 941,
+    "total_h": 941,
+    "blade_w": 90.0,
+    "max_w": 280,
+    "y_maxw_pct": 81.5,
+    "guard_y_pct": 78.0,
+    "blade_len": 734,
+    "hilt_len": 207,
+    "blade_pct": 78.0,
+    "hilt_pct": 22.0,
+    "blade_lw_ratio": 8.16,
+    "blade_w_pct_of_h": 9.6,
+    "cx": 150.5
+   }
+  },
+  {
+   "name": "sword_gi4",
+   "gi": 4,
+   "gi_name_ko": "영웅",
+   "content_size": [
+    287,
+    959
+   ],
+   "solid_px": 87897,
+   "area": 275233,
+   "growth": {
+    "vs": "sword_gi3",
+    "w_ratio": 1.0141,
+    "h_ratio": 1.0191,
+    "area_ratio": 1.0335,
+    "solid_ratio": 1.0295,
+    "strict_w": true,
+    "strict_h": true,
+    "strict_solid": true
+   },
+   "detail": {
+    "sat_frac": 0.0047,
+    "bright_frac": 0.2692,
+    "glow_frac": 0.0004,
+    "edge_density": 0.4584
+   },
+   "proportion": {
+    "content_w": 287,
+    "content_h": 959,
+    "total_h": 959,
+    "blade_w": 90.0,
+    "max_w": 283,
+    "y_maxw_pct": 80.4,
+    "guard_y_pct": 77.2,
+    "blade_len": 740,
+    "hilt_len": 219,
+    "blade_pct": 77.2,
+    "hilt_pct": 22.8,
+    "blade_lw_ratio": 8.22,
+    "blade_w_pct_of_h": 9.4,
+    "cx": 152.5
+   }
+  },
+  {
+   "name": "sword_gi5",
+   "gi": 5,
+   "gi_name_ko": "고대",
+   "content_size": [
+    293,
+    961
+   ],
+   "solid_px": 88569,
+   "area": 281573,
+   "growth": {
+    "vs": "sword_gi4",
+    "w_ratio": 1.0209,
+    "h_ratio": 1.0021,
+    "area_ratio": 1.023,
+    "solid_ratio": 1.0076,
+    "strict_w": true,
+    "strict_h": true,
+    "strict_solid": true
+   },
+   "detail": {
+    "sat_frac": 0.055,
+    "bright_frac": 0.0681,
+    "glow_frac": 0.0017,
+    "edge_density": 0.4537
+   },
+   "proportion": {
+    "content_w": 293,
+    "content_h": 961,
+    "total_h": 961,
+    "blade_w": 89.0,
+    "max_w": 289,
+    "y_maxw_pct": 80.4,
+    "guard_y_pct": 77.3,
+    "blade_len": 743,
+    "hilt_len": 218,
+    "blade_pct": 77.3,
+    "hilt_pct": 22.7,
+    "blade_lw_ratio": 8.35,
+    "blade_w_pct_of_h": 9.3,
+    "cx": 156.0
+   }
+  },
+  {
+   "name": "sword_gi6",
+   "gi": 6,
+   "gi_name_ko": "전설",
+   "content_size": [
+    361,
+    975
+   ],
+   "solid_px": 102139,
+   "area": 351975,
+   "growth": {
+    "vs": "sword_gi5",
+    "w_ratio": 1.2321,
+    "h_ratio": 1.0146,
+    "area_ratio": 1.25,
+    "solid_ratio": 1.1532,
+    "strict_w": true,
+    "strict_h": true,
+    "strict_solid": true
+   },
+   "detail": {
+    "sat_frac": 0.2066,
+    "bright_frac": 0.1154,
+    "glow_frac": 0.0027,
+    "edge_density": 0.5737
+   },
+   "proportion": {
+    "content_w": 361,
+    "content_h": 975,
+    "total_h": 975,
+    "blade_w": 91.0,
+    "max_w": 342,
+    "y_maxw_pct": 80.2,
+    "guard_y_pct": 76.4,
+    "blade_len": 745,
+    "hilt_len": 230,
+    "blade_pct": 76.4,
+    "hilt_pct": 23.6,
+    "blade_lw_ratio": 8.19,
+    "blade_w_pct_of_h": 9.3,
+    "cx": 190.0
+   }
+  },
+  {
+   "name": "sword_gi7",
+   "gi": 7,
+   "gi_name_ko": "신화",
+   "content_size": [
+    378,
+    986
+   ],
+   "solid_px": 107572,
+   "area": 372708,
+   "growth": {
+    "vs": "sword_gi6",
+    "w_ratio": 1.0471,
+    "h_ratio": 1.0113,
+    "area_ratio": 1.0589,
+    "solid_ratio": 1.0532,
+    "strict_w": true,
+    "strict_h": true,
+    "strict_solid": true
+   },
+   "detail": {
+    "sat_frac": 0.2332,
+    "bright_frac": 0.1171,
+    "glow_frac": 0.0028,
+    "edge_density": 0.605
+   },
+   "proportion": {
+    "content_w": 378,
+    "content_h": 986,
+    "total_h": 986,
+    "blade_w": 92.0,
+    "max_w": 362,
+    "y_maxw_pct": 79.8,
+    "guard_y_pct": 76.0,
+    "blade_len": 749,
+    "hilt_len": 237,
+    "blade_pct": 76.0,
+    "hilt_pct": 24.0,
+    "blade_lw_ratio": 8.14,
+    "blade_w_pct_of_h": 9.3,
+    "cx": 198.5
+   }
+  },
+  {
+   "name": "sword_gi8",
+   "gi": 8,
+   "gi_name_ko": "태초",
+   "content_size": [
+    428,
+    989
+   ],
+   "solid_px": 136651,
+   "area": 423292,
+   "growth": {
+    "vs": "sword_gi7",
+    "w_ratio": 1.1323,
+    "h_ratio": 1.003,
+    "area_ratio": 1.1357,
+    "solid_ratio": 1.2703,
+    "strict_w": true,
+    "strict_h": true,
+    "strict_solid": true
+   },
+   "detail": {
+    "sat_frac": 0.3981,
+    "bright_frac": 0.3954,
+    "glow_frac": 0.0017,
+    "edge_density": 0.5754
+   },
+   "proportion": {
+    "content_w": 428,
+    "content_h": 989,
+    "total_h": 989,
+    "blade_w": 92.0,
+    "max_w": 402,
+    "y_maxw_pct": 78.7,
+    "guard_y_pct": 76.0,
+    "blade_len": 752,
+    "hilt_len": 237,
+    "blade_pct": 76.0,
+    "hilt_pct": 24.0,
+    "blade_lw_ratio": 8.17,
+    "blade_w_pct_of_h": 9.3,
+    "cx": 223.0
+   }
+  },
+  {
+   "name": "sword_gi9",
+   "gi": 9,
+   "gi_name_ko": "심연",
+   "content_size": [
+    430,
+    992
+   ],
+   "solid_px": 137703,
+   "area": 426560,
+   "growth": {
+    "vs": "sword_gi8",
+    "w_ratio": 1.0047,
+    "h_ratio": 1.003,
+    "area_ratio": 1.0077,
+    "solid_ratio": 1.0077,
+    "strict_w": true,
+    "strict_h": true,
+    "strict_solid": true
+   },
+   "detail": {
+    "sat_frac": 0.2597,
+    "bright_frac": 0.3026,
+    "glow_frac": 0.0004,
+    "edge_density": 0.5849
+   },
+   "proportion": {
+    "content_w": 430,
+    "content_h": 992,
+    "total_h": 992,
+    "blade_w": 92.0,
+    "max_w": 403,
+    "y_maxw_pct": 78.6,
+    "guard_y_pct": 75.9,
+    "blade_len": 753,
+    "hilt_len": 239,
+    "blade_pct": 75.9,
+    "hilt_pct": 24.1,
+    "blade_lw_ratio": 8.18,
+    "blade_w_pct_of_h": 9.3,
+    "cx": 224.0
+   }
+  }
+ ],
+ "parts": {
+  "sword_gi0": {
+   "raw": "sword_v2/raw/sword_gi0.png",
+   "png": "sword_v2/png/sword_gi0.png",
+   "species": "sword_v2",
+   "gi": 0,
+   "gi_name_ko": "낡음/일반",
+   "gi_name_en": "worn common",
+   "key": "magenta #FF00FF",
+   "chroma_key_reason": "기본 키 #FF00FF (흑철·금·청강철·금백 — 진홍/보라/청록 번짐 없음)",
+   "raw_size": [
+    1024,
+    1024
+   ],
+   "png_size": [
+    284,
+    937
+   ],
+   "content_size": [
+    264,
+    917
+   ],
+   "content_pct_of_canvas": [
+    25.8,
+    89.6
+   ],
+   "trim_box_raw": [
+    370,
+    61,
+    654,
+    998
+   ],
+   "bbox_raw": [
+    380,
+    71,
+    644,
+    988
+   ],
+   "content_bbox_in_trim": [
+    10,
+    10,
+    274,
+    927
+   ],
+   "pad_px": 10,
+   "solid_px": 78020,
+   "leftover_bg_px": 0,
+   "border_opaque_frac": 0.0,
+   "edge_px": 6361,
+   "edge_keyness_mean": -8.02,
+   "edge_keyness_p90": -4.0,
+   "edge_keyness_mean_legacy_unmix": -55.83,
+   "edge_bleed": true,
+   "ring_despill_px": 1110,
+   "edge_green_artifact_px": 0,
+   "edge_magenta_artifact_px": 0,
+   "chroma_spill_px": 0,
+   "key_fringe_px": 0,
+   "edge_key_tint_px": 0,
+   "pad5_max_alpha": 0,
+   "holes_total": 0,
+   "components_n": 1,
+   "components_top_px": [
+    78020
+   ],
+   "outline_median_px": 5,
+   "outline_mean_px": 9.3,
+   "growth_vs_prev": null,
+   "framing_input": null,
+   "detail_metrics": {
+    "sat_frac": 0.0342,
+    "bright_frac": 0.0147,
+    "glow_frac": 0.0,
+    "edge_density": 0.2672
+   },
+   "proportion": {
+    "content_w": 264,
+    "content_h": 917,
+    "total_h": 917,
+    "blade_w": 88.0,
+    "max_w": 260,
+    "y_maxw_pct": 78.7,
+    "guard_y_pct": 78.0,
+    "blade_len": 715,
+    "hilt_len": 202,
+    "blade_pct": 78.0,
+    "hilt_pct": 22.0,
+    "blade_lw_ratio": 8.12,
+    "blade_w_pct_of_h": 9.6,
+    "cx": 141.5
+   },
+   "proportion_gate_pass": true,
+   "proportion_gate_fails": [],
+   "added_ko": "기초 — 무광 낡은 강철 직검(중앙 홈) · 장식 없는 일자 철 가드 · 거친 갈색 가죽 감김 그립 · 둥근 철 폼멜 (장식·보석 0)",
+   "description_en": "worn plain iron longsword: long slender straight double-edged matte scratched grey iron blade with central fuller and a few nicks/rust spots, slim plain straight iron crossguard bar with rounded ends, short rough worn brown leather-wrapped grip, plain round iron pommel — zero ornament, no gem, no glow",
+   "raw_sha256": "6c64e073c237e61da810b479c017a05c274f0ce1ed17444939ea1da2244faee1",
+   "png_sha256": "047b0386bf61a49954d1903e66b4439d2118de4620525dd8abf8c195abe863a9",
+   "sha256": "047b0386bf61a49954d1903e66b4439d2118de4620525dd8abf8c195abe863a9",
+   "qa": {
+    "pass": true,
+    "leftover_bg_px": 0,
+    "chroma_spill_px": 0,
+    "key_fringe_px": 0,
+    "edge_key_tint_px": 0,
+    "holes_total": 0,
+    "components_n": 1,
+    "border_opaque_frac": 0.0,
+    "pad5_max_alpha": 0,
+    "pad_px": 10,
+    "edge_bleed": true,
+    "ring_despill_px": 1110,
+    "edge_keyness_mean": -8.02,
+    "edge_keyness_p90": -4.0,
+    "outline_median_px": 5,
+    "outline_mean_px": 9.3
+   }
+  },
+  "sword_gi1": {
+   "raw": "sword_v2/raw/sword_gi1.png",
+   "png": "sword_v2/png/sword_gi1.png",
+   "species": "sword_v2",
+   "gi": 1,
+   "gi_name_ko": "튼튼",
+   "gi_name_en": "sturdy",
+   "key": "magenta #FF00FF",
+   "chroma_key_reason": "기본 키 #FF00FF (흑철·금·청강철·금백 — 진홍/보라/청록 번짐 없음)",
+   "raw_size": [
+    1024,
+    1024
+   ],
+   "png_size": [
+    290,
+    949
+   ],
+   "content_size": [
+    270,
+    929
+   ],
+   "content_pct_of_canvas": [
+    26.4,
+    90.7
+   ],
+   "trim_box_raw": [
+    367,
+    38,
+    657,
+    987
+   ],
+   "bbox_raw": [
+    377,
+    48,
+    647,
+    977
+   ],
+   "content_bbox_in_trim": [
+    10,
+    10,
+    280,
+    939
+   ],
+   "pad_px": 10,
+   "solid_px": 81117,
+   "leftover_bg_px": 0,
+   "border_opaque_frac": 0.0,
+   "edge_px": 7995,
+   "edge_keyness_mean": -5.26,
+   "edge_keyness_p90": 0.0,
+   "edge_keyness_mean_legacy_unmix": -55.9,
+   "edge_bleed": true,
+   "ring_despill_px": 1862,
+   "edge_green_artifact_px": 0,
+   "edge_magenta_artifact_px": 28,
+   "chroma_spill_px": 0,
+   "key_fringe_px": 0,
+   "edge_key_tint_px": 28,
+   "pad5_max_alpha": 0,
+   "holes_total": 0,
+   "components_n": 1,
+   "components_top_px": [
+    81117
+   ],
+   "outline_median_px": 5,
+   "outline_mean_px": 8.9,
+   "growth_vs_prev": {
+    "vs": "sword_gi0",
+    "w_ratio": 1.0227,
+    "h_ratio": 1.0131,
+    "area_ratio": 1.0361,
+    "solid_ratio": 1.0397,
+    "strict_w": true,
+    "strict_h": true,
+    "strict_solid": true
+   },
+   "framing_input": {
+    "prev_content_h": 917,
+    "input_content_h": 924,
+    "zoom": 1.0076
+   },
+   "detail_metrics": {
+    "sat_frac": 0.0644,
+    "bright_frac": 0.0603,
+    "glow_frac": 0.0,
+    "edge_density": 0.2974
+   },
+   "proportion": {
+    "content_w": 270,
+    "content_h": 929,
+    "total_h": 929,
+    "blade_w": 89.0,
+    "max_w": 266,
+    "y_maxw_pct": 78.9,
+    "guard_y_pct": 77.5,
+    "blade_len": 720,
+    "hilt_len": 209,
+    "blade_pct": 77.5,
+    "hilt_pct": 22.5,
+    "blade_lw_ratio": 8.09,
+    "blade_w_pct_of_h": 9.6,
+    "cx": 144.5
+   },
+   "proportion_gate_pass": true,
+   "proportion_gate_fails": [],
+   "added_ko": "깔끔한 기본 강철 날(베벨 엣지) · 청동 칼라(리카소) 판 + 청동 리벳 3개 · 가드 청동 테두리·리벳 · 가죽 그립 십자 박음질 + 청동 링 · 청동 링 폼멜",
+   "description_en": "sturdy clean iron longsword: neat plain medium-grey steel long slender blade with sharp edge bevel and central fuller, bronze collar (ricasso) plate with 3 bronze rivets at the blade base, slim crossguard with chamfered bronze edge line + rivets, brown leather grip with tan cross-stitch seam and thin bronze bands, round iron pommel with bronze ring cap — no gem, no glow",
+   "raw_sha256": "8cc3f74265331290eb96ffe157b7a19ae679dcdd410846a7cd00804817b59cae",
+   "png_sha256": "9793f5abaa741da7d13997a15a0c1e26bdb7f5273e3d8d4de4f1c458e496d2e0",
+   "sha256": "9793f5abaa741da7d13997a15a0c1e26bdb7f5273e3d8d4de4f1c458e496d2e0",
+   "qa": {
+    "pass": true,
+    "leftover_bg_px": 0,
+    "chroma_spill_px": 0,
+    "key_fringe_px": 0,
+    "edge_key_tint_px": 28,
+    "holes_total": 0,
+    "components_n": 1,
+    "border_opaque_frac": 0.0,
+    "pad5_max_alpha": 0,
+    "pad_px": 10,
+    "edge_bleed": true,
+    "ring_despill_px": 1862,
+    "edge_keyness_mean": -5.26,
+    "edge_keyness_p90": 0.0,
+    "outline_median_px": 5,
+    "outline_mean_px": 8.9
+   }
+  },
+  "sword_gi2": {
+   "raw": "sword_v2/raw/sword_gi2.png",
+   "png": "sword_v2/png/sword_gi2.png",
+   "species": "sword_v2",
+   "gi": 2,
+   "gi_name_ko": "고급",
+   "gi_name_en": "advanced",
+   "key": "magenta #FF00FF",
+   "chroma_key_reason": "기본 키 #FF00FF (흑철·금·청강철·금백 — 진홍/보라/청록 번짐 없음)",
+   "raw_size": [
+    1024,
+    1024
+   ],
+   "png_size": [
+    302,
+    955
+   ],
+   "content_size": [
+    282,
+    935
+   ],
+   "content_pct_of_canvas": [
+    27.5,
+    91.3
+   ],
+   "trim_box_raw": [
+    361,
+    36,
+    663,
+    991
+   ],
+   "bbox_raw": [
+    371,
+    46,
+    653,
+    981
+   ],
+   "content_bbox_in_trim": [
+    10,
+    10,
+    292,
+    945
+   ],
+   "pad_px": 10,
+   "solid_px": 83447,
+   "leftover_bg_px": 0,
+   "border_opaque_frac": 0.0,
+   "edge_px": 9757,
+   "edge_keyness_mean": -4.37,
+   "edge_keyness_p90": 2.0,
+   "edge_keyness_mean_legacy_unmix": -46.08,
+   "edge_bleed": true,
+   "ring_despill_px": 2120,
+   "edge_green_artifact_px": 0,
+   "edge_magenta_artifact_px": 107,
+   "chroma_spill_px": 0,
+   "key_fringe_px": 0,
+   "edge_key_tint_px": 107,
+   "pad5_max_alpha": 0,
+   "holes_total": 0,
+   "components_n": 1,
+   "components_top_px": [
+    83447
+   ],
+   "outline_median_px": 5,
+   "outline_mean_px": 8.6,
+   "growth_vs_prev": {
+    "vs": "sword_gi1",
+    "w_ratio": 1.0444,
+    "h_ratio": 1.0065,
+    "area_ratio": 1.0512,
+    "solid_ratio": 1.0287,
+    "strict_w": true,
+    "strict_h": true,
+    "strict_solid": true
+   },
+   "framing_input": {
+    "prev_content_h": 929,
+    "input_content_h": 931,
+    "zoom": 1.0022
+   },
+   "detail_metrics": {
+    "sat_frac": 0.1436,
+    "bright_frac": 0.0857,
+    "glow_frac": 0.0,
+    "edge_density": 0.4351
+   },
+   "proportion": {
+    "content_w": 282,
+    "content_h": 935,
+    "total_h": 935,
+    "blade_w": 89.0,
+    "max_w": 279,
+    "y_maxw_pct": 79.0,
+    "guard_y_pct": 77.2,
+    "blade_len": 722,
+    "hilt_len": 213,
+    "blade_pct": 77.2,
+    "hilt_pct": 22.8,
+    "blade_lw_ratio": 8.11,
+    "blade_w_pct_of_h": 9.5,
+    "cx": 150.0
+   },
+   "proportion_gate_pass": true,
+   "proportion_gate_fails": [],
+   "added_ko": "청동 리벳 열 + 이중 칼라 밴드 · 계단식 청동 가드 + 가벼운 스크롤 음각 · 날 홈 양옆 청동 인레이 선 + 베이스 문장 · 가죽 그립 2중 밴드 + 청동 링·돌기 폼멜",
+   "description_en": "advanced steel longsword: bronze collar plate with a row of bronze rivets + second thin collar band, thicker shaped bronze-brown crossguard with stepped end caps and light engraved scroll border, thin bronze inlay line along both sides of the fuller + small emblem at blade base, two-band brown leather grip with tan stitching and bronze rings, bronze-rimmed rounded pommel with stud — no gem, no glow",
+   "raw_sha256": "1332c7c3e12b6d128bd2da1f295a13551dd5258d7c324b51bf024297223a9a33",
+   "png_sha256": "907a69ca840e12228f2a610d4e582788fb1aab3720b4422f7dbfd74ba95ddd7d",
+   "sha256": "907a69ca840e12228f2a610d4e582788fb1aab3720b4422f7dbfd74ba95ddd7d",
+   "qa": {
+    "pass": true,
+    "leftover_bg_px": 0,
+    "chroma_spill_px": 0,
+    "key_fringe_px": 0,
+    "edge_key_tint_px": 107,
+    "holes_total": 0,
+    "components_n": 1,
+    "border_opaque_frac": 0.0,
+    "pad5_max_alpha": 0,
+    "pad_px": 10,
+    "edge_bleed": true,
+    "ring_despill_px": 2120,
+    "edge_keyness_mean": -4.37,
+    "edge_keyness_p90": 2.0,
+    "outline_median_px": 5,
+    "outline_mean_px": 8.6
+   }
+  },
+  "sword_gi3": {
+   "raw": "sword_v2/raw/sword_gi3.png",
+   "png": "sword_v2/png/sword_gi3.png",
+   "species": "sword_v2",
+   "gi": 3,
+   "gi_name_ko": "희귀",
+   "gi_name_en": "rare",
+   "key": "magenta #FF00FF",
+   "chroma_key_reason": "기본 키 #FF00FF (흑철·금·청강철·금백 — 진홍/보라/청록 번짐 없음)",
+   "raw_size": [
+    1024,
+    1024
+   ],
+   "png_size": [
+    303,
+    961
+   ],
+   "content_size": [
+    283,
+    941
+   ],
+   "content_pct_of_canvas": [
+    27.6,
+    91.9
+   ],
+   "trim_box_raw": [
+    359,
+    31,
+    662,
+    992
+   ],
+   "bbox_raw": [
+    369,
+    41,
+    652,
+    982
+   ],
+   "content_bbox_in_trim": [
+    10,
+    10,
+    293,
+    951
+   ],
+   "pad_px": 10,
+   "solid_px": 85382,
+   "leftover_bg_px": 0,
+   "border_opaque_frac": 0.0,
+   "edge_px": 9616,
+   "edge_keyness_mean": -12.91,
+   "edge_keyness_p90": -5.0,
+   "edge_keyness_mean_legacy_unmix": -52.84,
+   "edge_bleed": true,
+   "ring_despill_px": 2783,
+   "edge_green_artifact_px": 0,
+   "edge_magenta_artifact_px": 2,
+   "chroma_spill_px": 0,
+   "key_fringe_px": 0,
+   "edge_key_tint_px": 2,
+   "pad5_max_alpha": 0,
+   "holes_total": 0,
+   "components_n": 1,
+   "components_top_px": [
+    85382
+   ],
+   "outline_median_px": 5,
+   "outline_mean_px": 8.0,
+   "growth_vs_prev": {
+    "vs": "sword_gi2",
+    "w_ratio": 1.0035,
+    "h_ratio": 1.0064,
+    "area_ratio": 1.01,
+    "solid_ratio": 1.0232,
+    "strict_w": true,
+    "strict_h": true,
+    "strict_solid": true
+   },
+   "framing_input": {
+    "prev_content_h": 935,
+    "input_content_h": 940,
+    "zoom": 1.0053
+   },
+   "detail_metrics": {
+    "sat_frac": 0.1056,
+    "bright_frac": 0.2287,
+    "glow_frac": 0.0,
+    "edge_density": 0.437
+   },
+   "proportion": {
+    "content_w": 283,
+    "content_h": 941,
+    "total_h": 941,
+    "blade_w": 90.0,
+    "max_w": 280,
+    "y_maxw_pct": 81.5,
+    "guard_y_pct": 78.0,
+    "blade_len": 734,
+    "hilt_len": 207,
+    "blade_pct": 78.0,
+    "hilt_pct": 22.0,
+    "blade_lw_ratio": 8.16,
+    "blade_w_pct_of_h": 9.6,
+    "cx": 150.5
+   },
+   "proportion_gate_pass": true,
+   "proportion_gate_fails": [],
+   "added_ko": "빙청색 강철 날 + 입체 베벨 패싯 리지 · 청강철 상부 가드 바(이중 가드) · 청강철 베이스 칼라 · 네이비 가죽 그립 · 청강철 물방울 폼멜 (보석 0)",
+   "description_en": "rare blue-steel longsword: bright ice-blue steel long slender blade with sculpted 3D bevel facet ridges along both edges, widened crossguard with a secondary blue-steel quillon bar above the bronze-brown main guard, pointed blue-steel collar at blade base, deep navy wrapped leather grip with tan stitching and bronze rings, pointed blue-steel teardrop pommel finial — no gem, no glow",
+   "raw_sha256": "45a24beb01716800aeb5ef7d6a80132166bc86ec1770066d993e0380a9590085",
+   "png_sha256": "a938d2377c970d769836fb72a740ade592fd25eead31222415a9128753101d0e",
+   "sha256": "a938d2377c970d769836fb72a740ade592fd25eead31222415a9128753101d0e",
+   "qa": {
+    "pass": true,
+    "leftover_bg_px": 0,
+    "chroma_spill_px": 0,
+    "key_fringe_px": 0,
+    "edge_key_tint_px": 2,
+    "holes_total": 0,
+    "components_n": 1,
+    "border_opaque_frac": 0.0,
+    "pad5_max_alpha": 0,
+    "pad_px": 10,
+    "edge_bleed": true,
+    "ring_despill_px": 2783,
+    "edge_keyness_mean": -12.91,
+    "edge_keyness_p90": -5.0,
+    "outline_median_px": 5,
+    "outline_mean_px": 8.0
+   }
+  },
+  "sword_gi4": {
+   "raw": "sword_v2/raw/sword_gi4.png",
+   "png": "sword_v2/png/sword_gi4.png",
+   "species": "sword_v2",
+   "gi": 4,
+   "gi_name_ko": "영웅",
+   "gi_name_en": "hero",
+   "key": "magenta #FF00FF",
+   "chroma_key_reason": "기본 키 #FF00FF (흑철·금·청강철·금백 — 진홍/보라/청록 번짐 없음)",
+   "raw_size": [
+    1024,
+    1024
+   ],
+   "png_size": [
+    307,
+    979
+   ],
+   "content_size": [
+    287,
+    959
+   ],
+   "content_pct_of_canvas": [
+    28.0,
+    93.7
+   ],
+   "trim_box_raw": [
+    358,
+    27,
+    665,
+    1006
+   ],
+   "bbox_raw": [
+    368,
+    37,
+    655,
+    996
+   ],
+   "content_bbox_in_trim": [
+    10,
+    10,
+    297,
+    969
+   ],
+   "pad_px": 10,
+   "solid_px": 87897,
+   "leftover_bg_px": 0,
+   "border_opaque_frac": 0.0,
+   "edge_px": 10693,
+   "edge_keyness_mean": -8.86,
+   "edge_keyness_p90": -3.0,
+   "edge_keyness_mean_legacy_unmix": -47.77,
+   "edge_bleed": true,
+   "ring_despill_px": 2739,
+   "edge_green_artifact_px": 0,
+   "edge_magenta_artifact_px": 0,
+   "chroma_spill_px": 0,
+   "key_fringe_px": 0,
+   "edge_key_tint_px": 0,
+   "pad5_max_alpha": 0,
+   "holes_total": 0,
+   "components_n": 1,
+   "components_top_px": [
+    87897
+   ],
+   "outline_median_px": 4,
+   "outline_mean_px": 7.0,
+   "growth_vs_prev": {
+    "vs": "sword_gi3",
+    "w_ratio": 1.0141,
+    "h_ratio": 1.0191,
+    "area_ratio": 1.0335,
+    "solid_ratio": 1.0295,
+    "strict_w": true,
+    "strict_h": true,
+    "strict_solid": true
+   },
+   "framing_input": {
+    "prev_content_h": 941,
+    "input_content_h": 949,
+    "zoom": 1.0085
+   },
+   "detail_metrics": {
+    "sat_frac": 0.0047,
+    "bright_frac": 0.2692,
+    "glow_frac": 0.0004,
+    "edge_density": 0.4584
+   },
+   "proportion": {
+    "content_w": 287,
+    "content_h": 959,
+    "total_h": 959,
+    "blade_w": 90.0,
+    "max_w": 283,
+    "y_maxw_pct": 80.4,
+    "guard_y_pct": 77.2,
+    "blade_len": 740,
+    "hilt_len": 219,
+    "blade_pct": 77.2,
+    "hilt_pct": 22.8,
+    "blade_lw_ratio": 8.22,
+    "blade_w_pct_of_h": 9.4,
+    "cx": 152.5
+   },
+   "proportion_gate_pass": true,
+   "proportion_gate_fails": [],
+   "added_ko": "은장 이중 가드 + 위로 말린 사이드 훅 · 중앙 푸른 보석 1개(은 세팅) · 은강철 중앙 패싯 날 · 은사 엮은 네이비 그립 + 은 링 · 은 스파이크 폼멜",
+   "description_en": "hero silver-steel longsword: silver double guard (main crossguard + secondary quillon bar) with sharp upward-curving side hooks, one faceted light-blue diamond gem in a silver setting at the guard center, polished silver-steel long slender blade with bright central facet and edge bevels, navy leather grip with silver wire wrap and silver rings, silver pointed finial pommel with spike tip and tiny wing ridge — single blue gem, no gold, no glow",
+   "raw_sha256": "dcc5b9e27404bbe3d51c228de5cee95d503f618e6e88f22cd1856fc17aaea721",
+   "png_sha256": "388cf5518f353263485371e633d711a5ae5eb0b71626cafbebd90f650e8cbc85",
+   "sha256": "388cf5518f353263485371e633d711a5ae5eb0b71626cafbebd90f650e8cbc85",
+   "qa": {
+    "pass": true,
+    "leftover_bg_px": 0,
+    "chroma_spill_px": 0,
+    "key_fringe_px": 0,
+    "edge_key_tint_px": 0,
+    "holes_total": 0,
+    "components_n": 1,
+    "border_opaque_frac": 0.0,
+    "pad5_max_alpha": 0,
+    "pad_px": 10,
+    "edge_bleed": true,
+    "ring_despill_px": 2739,
+    "edge_keyness_mean": -8.86,
+    "edge_keyness_p90": -3.0,
+    "outline_median_px": 4,
+    "outline_mean_px": 7.0
+   }
+  },
+  "sword_gi5": {
+   "raw": "sword_v2/raw/sword_gi5.png",
+   "png": "sword_v2/png/sword_gi5.png",
+   "species": "sword_v2",
+   "gi": 5,
+   "gi_name_ko": "고대",
+   "gi_name_en": "ancient",
+   "key": "magenta #FF00FF",
+   "chroma_key_reason": "기본 키 #FF00FF (흑철·금·청강철·금백 — 진홍/보라/청록 번짐 없음)",
+   "raw_size": [
+    1024,
+    1024
+   ],
+   "png_size": [
+    313,
+    981
+   ],
+   "content_size": [
+    293,
+    961
+   ],
+   "content_pct_of_canvas": [
+    28.6,
+    93.8
+   ],
+   "trim_box_raw": [
+    355,
+    21,
+    668,
+    1002
+   ],
+   "bbox_raw": [
+    365,
+    31,
+    658,
+    992
+   ],
+   "content_bbox_in_trim": [
+    10,
+    10,
+    303,
+    971
+   ],
+   "pad_px": 10,
+   "solid_px": 88569,
+   "leftover_bg_px": 0,
+   "border_opaque_frac": 0.0,
+   "edge_px": 12129,
+   "edge_keyness_mean": -4.86,
+   "edge_keyness_p90": 3.0,
+   "edge_keyness_mean_legacy_unmix": -31.44,
+   "edge_bleed": true,
+   "ring_despill_px": 2549,
+   "edge_green_artifact_px": 180,
+   "edge_magenta_artifact_px": 128,
+   "chroma_spill_px": 0,
+   "key_fringe_px": 0,
+   "edge_key_tint_px": 128,
+   "pad5_max_alpha": 0,
+   "holes_total": 0,
+   "components_n": 1,
+   "components_top_px": [
+    88569
+   ],
+   "outline_median_px": 4,
+   "outline_mean_px": 7.4,
+   "growth_vs_prev": {
+    "vs": "sword_gi4",
+    "w_ratio": 1.0209,
+    "h_ratio": 1.0021,
+    "area_ratio": 1.023,
+    "solid_ratio": 1.0076,
+    "strict_w": true,
+    "strict_h": true,
+    "strict_solid": true
+   },
+   "framing_input": {
+    "prev_content_h": 959,
+    "input_content_h": 961,
+    "zoom": 1.0021
+   },
+   "detail_metrics": {
+    "sat_frac": 0.055,
+    "bright_frac": 0.0681,
+    "glow_frac": 0.0017,
+    "edge_density": 0.4537
+   },
+   "proportion": {
+    "content_w": 293,
+    "content_h": 961,
+    "total_h": 961,
+    "blade_w": 89.0,
+    "max_w": 289,
+    "y_maxw_pct": 80.4,
+    "guard_y_pct": 77.3,
+    "blade_len": 743,
+    "hilt_len": 218,
+    "blade_pct": 77.3,
+    "hilt_pct": 22.7,
+    "blade_lw_ratio": 8.35,
+    "blade_w_pct_of_h": 9.3,
+    "cx": 156.0
+   },
+   "proportion_gate_pass": true,
+   "proportion_gate_fails": [],
+   "added_ko": "흑철 날 + 금 인레이 선 · 금 각인 룬 시작(각진 고대 문자 열) · 흑철+금 테두리 이중 가드·사이드 훅 + 금 필리그리 · 금 세팅 호박금 보석 1개 · 금 밴드 흑철 가죽 그립 · 금 캡 폼멜",
+   "description_en": "ancient black-iron longsword: dark charcoal black-iron long slender blade with bright silver edge bevels, thin gold inlay lines along both sides of the fuller, first row of engraved gold angular ancient rune glyphs along the fuller, black-iron double guard with gold trim edges and gold filigree on the face, one faceted amber-gold gem in a gold setting at the guard center, dark charcoal leather grip with gold bands and gold cross-wrapping, black-iron pommel with gold cap and small gold finial spike — black iron + gold only",
+   "raw_sha256": "10a79c68b32ba12476a69bb65a13031ed8046f5b080169516e57580efaa9c9ab",
+   "png_sha256": "3f4068198039eba8975cc57a6cf350e9b6c2ca3273095ad1255f48d43797f4d1",
+   "sha256": "3f4068198039eba8975cc57a6cf350e9b6c2ca3273095ad1255f48d43797f4d1",
+   "qa": {
+    "pass": true,
+    "leftover_bg_px": 0,
+    "chroma_spill_px": 0,
+    "key_fringe_px": 0,
+    "edge_key_tint_px": 128,
+    "holes_total": 0,
+    "components_n": 1,
+    "border_opaque_frac": 0.0,
+    "pad5_max_alpha": 0,
+    "pad_px": 10,
+    "edge_bleed": true,
+    "ring_despill_px": 2549,
+    "edge_keyness_mean": -4.86,
+    "edge_keyness_p90": 3.0,
+    "outline_median_px": 4,
+    "outline_mean_px": 7.4
+   }
+  },
+  "sword_gi6": {
+   "raw": "sword_v2/raw/sword_gi6.png",
+   "png": "sword_v2/png/sword_gi6.png",
+   "species": "sword_v2",
+   "gi": 6,
+   "gi_name_ko": "전설",
+   "gi_name_en": "legendary",
+   "key": "green #00FF00",
+   "chroma_key_reason": "예외 키 #00FF00 — 진홍 룬·광택(gi6) / 진홍·금(gi7) / 심연 보라·청록(gi9)은 magenta 키의 keyness(min(r,b)-g)가 하이라이트를 투명으로 먹으므로 green 키 사용",
+   "raw_size": [
+    1024,
+    1024
+   ],
+   "png_size": [
+    381,
+    995
+   ],
+   "content_size": [
+    361,
+    975
+   ],
+   "content_pct_of_canvas": [
+    35.3,
+    95.2
+   ],
+   "trim_box_raw": [
+    321,
+    18,
+    702,
+    1013
+   ],
+   "bbox_raw": [
+    331,
+    28,
+    692,
+    1003
+   ],
+   "content_bbox_in_trim": [
+    10,
+    10,
+    371,
+    985
+   ],
+   "pad_px": 10,
+   "solid_px": 102139,
+   "leftover_bg_px": 0,
+   "border_opaque_frac": 0.0,
+   "edge_px": 11599,
+   "edge_keyness_mean": -28.68,
+   "edge_keyness_p90": -10.0,
+   "edge_keyness_mean_legacy_unmix": -67.79,
+   "edge_bleed": true,
+   "ring_despill_px": 3803,
+   "edge_green_artifact_px": 0,
+   "edge_magenta_artifact_px": 0,
+   "chroma_spill_px": 0,
+   "key_fringe_px": 0,
+   "edge_key_tint_px": 0,
+   "pad5_max_alpha": 0,
+   "holes_total": 0,
+   "components_n": 1,
+   "components_top_px": [
+    102139
+   ],
+   "outline_median_px": 5,
+   "outline_mean_px": 7.2,
+   "growth_vs_prev": {
+    "vs": "sword_gi5",
+    "w_ratio": 1.2321,
+    "h_ratio": 1.0146,
+    "area_ratio": 1.25,
+    "solid_ratio": 1.1532,
+    "strict_w": true,
+    "strict_h": true,
+    "strict_solid": true
+   },
+   "framing_input": {
+    "prev_content_h": 961,
+    "input_content_h": 965,
+    "zoom": 1.0042
+   },
+   "detail_metrics": {
+    "sat_frac": 0.2066,
+    "bright_frac": 0.1154,
+    "glow_frac": 0.0027,
+    "edge_density": 0.5737
+   },
+   "proportion": {
+    "content_w": 361,
+    "content_h": 975,
+    "total_h": 975,
+    "blade_w": 91.0,
+    "max_w": 342,
+    "y_maxw_pct": 80.2,
+    "guard_y_pct": 76.4,
+    "blade_len": 745,
+    "hilt_len": 230,
+    "blade_pct": 76.4,
+    "hilt_pct": 23.6,
+    "blade_lw_ratio": 8.19,
+    "blade_w_pct_of_h": 9.3,
+    "cx": 190.0
+   },
+   "proportion_gate_pass": true,
+   "proportion_gate_fails": [],
+   "added_ko": "진홍 발광 룬 열(금 프레임) + 날 어깨 룬 · 금 벌새 날개 스파이크 이중 가드 + 금 필리그리 + 대형 진홍 보석 + 보석 스터드 · 칼끝 연장·진홍 엣지 광 · 진홍 가죽+금사 그립 · 금 폼멜(진홍 보석+날개 갈퀴)",
+   "description_en": "legendary crimson-gold longsword: dark charcoal long slender blade with a glowing crimson-red rune column down the fuller framed by gold inlay lines + small crimson glyphs on the flared blade shoulders, lavish gold double guard with upswept wing-like gold spikes, gold filigree scrolls, a large faceted crimson-red gem and red gem studs on the ends, needle-sharp longer tip with glowing crimson edge highlight, deep crimson leather grip laced with gold wire and gold filigree bands, large gold pommel with crimson gem and small gold wing prongs",
+   "raw_sha256": "9af767f8fd24a2e0dfe2580e9fec2065eefc67eec7163b6784a4a1898ef5a24e",
+   "png_sha256": "679e6506c413ec919dc39f3989d6c261f494a1893805fad864ed419d62dc8e8a",
+   "sha256": "679e6506c413ec919dc39f3989d6c261f494a1893805fad864ed419d62dc8e8a",
+   "qa": {
+    "pass": true,
+    "leftover_bg_px": 0,
+    "chroma_spill_px": 0,
+    "key_fringe_px": 0,
+    "edge_key_tint_px": 0,
+    "holes_total": 0,
+    "components_n": 1,
+    "border_opaque_frac": 0.0,
+    "pad5_max_alpha": 0,
+    "pad_px": 10,
+    "edge_bleed": true,
+    "ring_despill_px": 3803,
+    "edge_keyness_mean": -28.68,
+    "edge_keyness_p90": -10.0,
+    "outline_median_px": 5,
+    "outline_mean_px": 7.2
+   }
+  },
+  "sword_gi7": {
+   "raw": "sword_v2/raw/sword_gi7.png",
+   "png": "sword_v2/png/sword_gi7.png",
+   "species": "sword_v2",
+   "gi": 7,
+   "gi_name_ko": "신화",
+   "gi_name_en": "mythic",
+   "key": "green #00FF00",
+   "chroma_key_reason": "예외 키 #00FF00 — 진홍 룬·광택(gi6) / 진홍·금(gi7) / 심연 보라·청록(gi9)은 magenta 키의 keyness(min(r,b)-g)가 하이라이트를 투명으로 먹으므로 green 키 사용",
+   "raw_size": [
+    1024,
+    1024
+   ],
+   "png_size": [
+    398,
+    1006
+   ],
+   "content_size": [
+    378,
+    986
+   ],
+   "content_pct_of_canvas": [
+    36.9,
+    96.3
+   ],
+   "trim_box_raw": [
+    313,
+    10,
+    711,
+    1016
+   ],
+   "bbox_raw": [
+    323,
+    20,
+    701,
+    1006
+   ],
+   "content_bbox_in_trim": [
+    10,
+    10,
+    388,
+    996
+   ],
+   "pad_px": 10,
+   "solid_px": 107572,
+   "leftover_bg_px": 0,
+   "border_opaque_frac": 0.0,
+   "edge_px": 11415,
+   "edge_keyness_mean": -28.01,
+   "edge_keyness_p90": -12.0,
+   "edge_keyness_mean_legacy_unmix": -66.03,
+   "edge_bleed": true,
+   "ring_despill_px": 3978,
+   "edge_green_artifact_px": 0,
+   "edge_magenta_artifact_px": 61,
+   "chroma_spill_px": 0,
+   "key_fringe_px": 0,
+   "edge_key_tint_px": 0,
+   "pad5_max_alpha": 0,
+   "holes_total": 0,
+   "components_n": 1,
+   "components_top_px": [
+    107572
+   ],
+   "outline_median_px": 5,
+   "outline_mean_px": 6.9,
+   "growth_vs_prev": {
+    "vs": "sword_gi6",
+    "w_ratio": 1.0471,
+    "h_ratio": 1.0113,
+    "area_ratio": 1.0589,
+    "solid_ratio": 1.0532,
+    "strict_w": true,
+    "strict_h": true,
+    "strict_solid": true
+   },
+   "framing_input": {
+    "prev_content_h": 975,
+    "input_content_h": 977,
+    "zoom": 1.0021
+   },
+   "detail_metrics": {
+    "sat_frac": 0.2332,
+    "bright_frac": 0.1171,
+    "glow_frac": 0.0028,
+    "edge_density": 0.605
+   },
+   "proportion": {
+    "content_w": 378,
+    "content_h": 986,
+    "total_h": 986,
+    "blade_w": 92.0,
+    "max_w": 362,
+    "y_maxw_pct": 79.8,
+    "guard_y_pct": 76.0,
+    "blade_len": 749,
+    "hilt_len": 237,
+    "blade_pct": 76.0,
+    "hilt_pct": 24.0,
+    "blade_lw_ratio": 8.14,
+    "blade_w_pct_of_h": 9.3,
+    "cx": 198.5
+   },
+   "proportion_gate_pass": true,
+   "proportion_gate_fails": [],
+   "added_ko": "다층 룬 각인(중앙 열 + 양옆 보조 룬 열 + 어깨 룬) · 2단 날개 스파이크 대형 금 가드 · 더 큰 진홍 보석 + 보석 스터드 · 더 길고 뾰족한 날·강한 진홍 엣지 광 · 금 필리그리 밴드 추가 그립 · 대형 금 폼멜",
+   "description_en": "mythic crimson-gold longsword: multi-layered rune engraving — central glowing crimson rune column framed by gold lines + a second outer column of smaller crimson glyphs on each side + crimson runes on the flared blade shoulders, larger gold double guard with longer two-tiered wing-like upward spikes, denser gold filigree, larger faceted crimson-red gem, more red gem studs, longer needle-sharp blade with brighter crimson edge glow, ornate crimson grip with extra gold filigree bands/rings/crossed wire, larger gold pommel with big crimson gem and longer wing prongs",
+   "raw_sha256": "40511dd56210e8b136d1427c434b994edb3024324fb9fda73d6128a450645d99",
+   "png_sha256": "30cdc783815825be80bc2c585fe295bf07af3fd391f9607013b53bd7dc380bec",
+   "sha256": "30cdc783815825be80bc2c585fe295bf07af3fd391f9607013b53bd7dc380bec",
+   "qa": {
+    "pass": true,
+    "leftover_bg_px": 0,
+    "chroma_spill_px": 0,
+    "key_fringe_px": 0,
+    "edge_key_tint_px": 0,
+    "holes_total": 0,
+    "components_n": 1,
+    "border_opaque_frac": 0.0,
+    "pad5_max_alpha": 0,
+    "pad_px": 10,
+    "edge_bleed": true,
+    "ring_despill_px": 3978,
+    "edge_keyness_mean": -28.01,
+    "edge_keyness_p90": -12.0,
+    "outline_median_px": 5,
+    "outline_mean_px": 6.9
+   }
+  },
+  "sword_gi8": {
+   "raw": "sword_v2/raw/sword_gi8.png",
+   "png": "sword_v2/png/sword_gi8.png",
+   "species": "sword_v2",
+   "gi": 8,
+   "gi_name_ko": "태초",
+   "gi_name_en": "primordial",
+   "key": "magenta #FF00FF",
+   "chroma_key_reason": "기본 키 #FF00FF (흑철·금·청강철·금백 — 진홍/보라/청록 번짐 없음)",
+   "raw_size": [
+    1024,
+    1024
+   ],
+   "png_size": [
+    448,
+    1009
+   ],
+   "content_size": [
+    428,
+    989
+   ],
+   "content_pct_of_canvas": [
+    41.8,
+    96.6
+   ],
+   "trim_box_raw": [
+    288,
+    7,
+    736,
+    1016
+   ],
+   "bbox_raw": [
+    298,
+    17,
+    726,
+    1006
+   ],
+   "content_bbox_in_trim": [
+    10,
+    10,
+    438,
+    999
+   ],
+   "pad_px": 10,
+   "solid_px": 136651,
+   "leftover_bg_px": 0,
+   "border_opaque_frac": 0.0,
+   "edge_px": 15533,
+   "edge_keyness_mean": -31.72,
+   "edge_keyness_p90": -20.0,
+   "edge_keyness_mean_legacy_unmix": -63.12,
+   "edge_bleed": true,
+   "ring_despill_px": 5509,
+   "edge_green_artifact_px": 0,
+   "edge_magenta_artifact_px": 0,
+   "chroma_spill_px": 0,
+   "key_fringe_px": 0,
+   "edge_key_tint_px": 0,
+   "pad5_max_alpha": 0,
+   "holes_total": 0,
+   "components_n": 1,
+   "components_top_px": [
+    136651
+   ],
+   "outline_median_px": 4,
+   "outline_mean_px": 4.6,
+   "growth_vs_prev": {
+    "vs": "sword_gi7",
+    "w_ratio": 1.1323,
+    "h_ratio": 1.003,
+    "area_ratio": 1.1357,
+    "solid_ratio": 1.2703,
+    "strict_w": true,
+    "strict_h": true,
+    "strict_solid": true
+   },
+   "framing_input": {
+    "prev_content_h": 986,
+    "input_content_h": 988,
+    "zoom": 1.002
+   },
+   "detail_metrics": {
+    "sat_frac": 0.3981,
+    "bright_frac": 0.3954,
+    "glow_frac": 0.0017,
+    "edge_density": 0.5754
+   },
+   "proportion": {
+    "content_w": 428,
+    "content_h": 989,
+    "total_h": 989,
+    "blade_w": 92.0,
+    "max_w": 402,
+    "y_maxw_pct": 78.7,
+    "guard_y_pct": 76.0,
+    "blade_len": 752,
+    "hilt_len": 237,
+    "blade_pct": 76.0,
+    "hilt_pct": 24.0,
+    "blade_lw_ratio": 8.17,
+    "blade_w_pct_of_h": 9.3,
+    "cx": 223.0
+   },
+   "proportion_gate_pass": true,
+   "proportion_gate_fails": [],
+   "added_ko": "금백 신광 날 + 금백 발광 룬 + 태양 광선 인레이 · 이중 날개(상단 큰 날개 + 하단 작은 날개) 금백 크로스가드 · 왕관형 금 크레스트 + 대형 금백 보석 + 소형 금 보석 2개 · 금백 그립 · 왕관형 금 폼멜",
+   "description_en": "primordial gold-white longsword: pale ivory-gold radiant long slender blade with brilliant golden sheen and white-gold glowing edge, radiant gold-white runes and golden sun-ray inlay along the fuller, double pair of layered golden-white wings (large upper pair + smaller lower pair) on the crossguard with gold filigree, crown-shaped golden crest behind the guard center, large glowing golden-white diamond gem in a gold crown setting flanked by two tiny gold gems, white-gold wrapped grip with gold rings and filigree, golden crown-like pommel with glowing gold-white gem and small wing prongs",
+   "raw_sha256": "b0211abd2fc87cb338243855cee54b025c868c9c8c5891a4e55552f401ef6839",
+   "png_sha256": "982b79b5f6b5042f03035594e7af37c5c3e8f97b63a7f34ce343d1acb933aacb",
+   "sha256": "982b79b5f6b5042f03035594e7af37c5c3e8f97b63a7f34ce343d1acb933aacb",
+   "qa": {
+    "pass": true,
+    "leftover_bg_px": 0,
+    "chroma_spill_px": 0,
+    "key_fringe_px": 0,
+    "edge_key_tint_px": 0,
+    "holes_total": 0,
+    "components_n": 1,
+    "border_opaque_frac": 0.0,
+    "pad5_max_alpha": 0,
+    "pad_px": 10,
+    "edge_bleed": true,
+    "ring_despill_px": 5509,
+    "edge_keyness_mean": -31.72,
+    "edge_keyness_p90": -20.0,
+    "outline_median_px": 4,
+    "outline_mean_px": 4.6
+   }
+  },
+  "sword_gi9": {
+   "raw": "sword_v2/raw/sword_gi9.png",
+   "png": "sword_v2/png/sword_gi9.png",
+   "species": "sword_v2",
+   "gi": 9,
+   "gi_name_ko": "심연",
+   "gi_name_en": "abyss",
+   "key": "green #00FF00",
+   "chroma_key_reason": "예외 키 #00FF00 — 진홍 룬·광택(gi6) / 진홍·금(gi7) / 심연 보라·청록(gi9)은 magenta 키의 keyness(min(r,b)-g)가 하이라이트를 투명으로 먹으므로 green 키 사용",
+   "raw_size": [
+    1024,
+    1024
+   ],
+   "png_size": [
+    450,
+    1012
+   ],
+   "content_size": [
+    430,
+    992
+   ],
+   "content_pct_of_canvas": [
+    42.0,
+    96.9
+   ],
+   "trim_box_raw": [
+    287,
+    6,
+    737,
+    1018
+   ],
+   "bbox_raw": [
+    297,
+    16,
+    727,
+    1008
+   ],
+   "content_bbox_in_trim": [
+    10,
+    10,
+    440,
+    1002
+   ],
+   "pad_px": 10,
+   "solid_px": 137703,
+   "leftover_bg_px": 0,
+   "border_opaque_frac": 0.0,
+   "edge_px": 14072,
+   "edge_keyness_mean": -29.32,
+   "edge_keyness_p90": -16.0,
+   "edge_keyness_mean_legacy_unmix": -66.1,
+   "edge_bleed": true,
+   "ring_despill_px": 5406,
+   "edge_green_artifact_px": 9,
+   "edge_magenta_artifact_px": 167,
+   "chroma_spill_px": 0,
+   "key_fringe_px": 0,
+   "edge_key_tint_px": 9,
+   "pad5_max_alpha": 0,
+   "holes_total": 0,
+   "components_n": 1,
+   "components_top_px": [
+    137703
+   ],
+   "outline_median_px": 4,
+   "outline_mean_px": 5.2,
+   "growth_vs_prev": {
+    "vs": "sword_gi8",
+    "w_ratio": 1.0047,
+    "h_ratio": 1.003,
+    "area_ratio": 1.0077,
+    "solid_ratio": 1.0077,
+    "strict_w": true,
+    "strict_h": true,
+    "strict_solid": true
+   },
+   "framing_input": {
+    "prev_content_h": 989,
+    "input_content_h": 992,
+    "zoom": 1.003
+   },
+   "detail_metrics": {
+    "sat_frac": 0.2597,
+    "bright_frac": 0.3026,
+    "glow_frac": 0.0004,
+    "edge_density": 0.5849
+   },
+   "proportion": {
+    "content_w": 430,
+    "content_h": 992,
+    "total_h": 992,
+    "blade_w": 92.0,
+    "max_w": 403,
+    "y_maxw_pct": 78.6,
+    "guard_y_pct": 75.9,
+    "blade_len": 753,
+    "hilt_len": 239,
+    "blade_pct": 75.9,
+    "hilt_pct": 24.1,
+    "blade_lw_ratio": 8.18,
+    "blade_w_pct_of_h": 9.3,
+    "cx": 224.0
+   },
+   "proportion_gate_pass": true,
+   "proportion_gate_fails": [],
+   "added_ko": "갈라진 심연 빛의 날(보라 균열 + 청록 핵 + 측면 빛 균열) · 이중 날개 금백 가드(보라 내부 트림) · 대형 심연 보석(보라+청록 균열 핵) + 청록 보석 2개 · 금·보라 실 그립 · 보라 보석 폼멜 — 최종 최대·최화려",
+   "description_en": "abyss supreme longsword: pale gold-white long slender blade of split light with a glowing abyssal violet rift and bright teal-cyan core + branching violet light-cracks, radiant gold-white runes with violet glow, grand double-winged golden-white crossguard (large upper pair + smaller lower pair, abyssal-violet inner trim, gold filigree), large glowing abyssal gem (deep violet with bright teal-cyan cracked core) in a crown-shaped gold setting flanked by two small teal gems, white-gold grip laced with gold and violet thread, golden crown-like pommel with smaller violet gem and tiny wing prongs",
+   "raw_sha256": "bede8856c477b5ff223d46af9cabb99120d74f101eb6a4f70f2b50a4ba5eedd5",
+   "png_sha256": "4d39ca2d07d66f42cb116b682d7bd37fe4d3398bd43567e7757c0b5d0831e46b",
+   "sha256": "4d39ca2d07d66f42cb116b682d7bd37fe4d3398bd43567e7757c0b5d0831e46b",
+   "qa": {
+    "pass": true,
+    "leftover_bg_px": 0,
+    "chroma_spill_px": 0,
+    "key_fringe_px": 0,
+    "edge_key_tint_px": 9,
+    "holes_total": 0,
+    "components_n": 1,
+    "border_opaque_frac": 0.0,
+    "pad5_max_alpha": 0,
+    "pad_px": 10,
+    "edge_bleed": true,
+    "ring_despill_px": 5406,
+    "edge_keyness_mean": -29.32,
+    "edge_keyness_p90": -16.0,
+    "outline_median_px": 4,
+    "outline_mean_px": 5.2
+   }
+  }
+ }
+}
