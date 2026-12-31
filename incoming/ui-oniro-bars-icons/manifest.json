@@ -1,0 +1,1512 @@
+{
+  "pack": "ui-oniro-bars-icons",
+  "title": "ONIRO 톤 통일 고딕 흑철·은빛 UI 세트",
+  "game": "《심연의 파편 : 균열 키우기》",
+  "generated_at": "2026-12-31 20:47:54",
+  "asset_root": "prod-parts/ui-oniro-bars-icons",
+  "preview_sheet": "downloads/ui_oniro_bars_icons_grid.png",
+  "reference": "memory/clones/53777bbb-kimhyeongi922/pickle/2026-12-31-2010/received/0-1000066328-7f133770319d491fada8d46edcacff0e.jpg (ONIRO 다크 고딕 UI 스크린샷)",
+  "branch_note": "art/ui-oniro-bars-icons 별도 브랜치 푸시 예정 산출물. main·GitHub·mini-apps 수정/푸시 없음.",
+  "style": {
+    "mood": "ONIRO 다크 고딕 — 흑철/건메탈 프레임 + 은빛·상아빛 단색(모노크롬) 실루엣, 절제된 낡은 황동 헤어라인. 알록달록한 색·만화풍·과한 금빛 번쩍임 배제.",
+    "palette": {
+      "canvas_dark": "#0f172a",
+      "outline": "#050608",
+      "iron": {
+        "black": "#0a0b0e",
+        "dark": "#121418",
+        "mid": "#1e2127",
+        "gunmetal": "#464d58"
+      },
+      "silver": {
+        "steel": "#68707c",
+        "mid": "#9ca4af",
+        "light": "#ced5df",
+        "ivory": "#f0f3f7"
+      },
+      "antique_brass": {
+        "dark": "#3e372a",
+        "mid": "#6c6046",
+        "light": "#9e8e68"
+      },
+      "tint_liquids": {
+        "hp_red": "#a1323a",
+        "mp_blue": "#3a5fa8"
+      }
+    },
+    "shading": "4× SSAA 절차적 벡터 + 방향성 베벨(좌상단 광원) + y방향 브러시드 금속 그레인"
+  },
+  "technical": {
+    "authoring": "Python 3 / PIL / numpy / cv2 절차적 렌더 (4× SSAA → LANCZOS). AI 이미지 생성 미사용 → 텍스트·숫자·이모지 0개.",
+    "supersampling": "4× SSAA",
+    "alpha": "straight RGBA 8-bit/channel, 외곽 1px 완전 투명(transparent_border true)",
+    "text_or_emoji_in_art": false,
+    "nine_slice_guide": "bars 3종·buttons·panels(버튼 2·띠 2)는 가로 늘리기 전용(nine_slice.left/right 사용). panel_dark_frame·card_slot_dark는 양축 9-slice(inset 96 / 52). 늘림 구간의 모든 열(또는 행) RGBA가 완전 동일해 직선 변 변화량 0.",
+    "qa_summary": {
+      "total_assets": 27,
+      "all_png_rgba": true,
+      "all_transparent_border": true,
+      "all_9slice_h_stretch_step_zero": true,
+      "all_9slice_2d_zone_uniform": true,
+      "all_symmetric_alpha_exact": true,
+      "min_margin_px_alpha_gt_8": 3,
+      "text_or_emoji_in_art": false
+    }
+  },
+  "categories": [
+    {
+      "id": "bars",
+      "label": "고딕 금속 게이지 바 프레임",
+      "dir": "bars",
+      "count": 3,
+      "items": [
+        "hp_bar_frame",
+        "mp_bar_frame",
+        "exp_bar_frame"
+      ]
+    },
+    {
+      "id": "buttons",
+      "label": "흑철 원형 버튼 프레임 + 은빛 모노크롬 아이콘",
+      "dir": "buttons",
+      "count": 6,
+      "items": [
+        "circle_btn_dark",
+        "icon_attack",
+        "icon_dash",
+        "icon_hp_potion",
+        "icon_mp_potion",
+        "icon_auto"
+      ]
+    },
+    {
+      "id": "icons",
+      "label": "메뉴 아이콘 8종 + 재화 아이콘 4종",
+      "dir": "icons",
+      "count": 12,
+      "items": [
+        "menu_growth",
+        "menu_gear",
+        "menu_skill",
+        "menu_stage",
+        "menu_content",
+        "menu_summon",
+        "menu_skin",
+        "menu_quest",
+        "res_gold",
+        "res_dia",
+        "res_bolt",
+        "res_codex"
+      ]
+    },
+    {
+      "id": "panels",
+      "label": "고딕 금속·흑석 패널 / 버튼 / 슬롯",
+      "dir": "panels",
+      "count": 6,
+      "items": [
+        "panel_dark_frame",
+        "card_slot_dark",
+        "btn_gothic_primary",
+        "btn_gothic_secondary",
+        "tabbar_strip_dark",
+        "quest_strip_dark"
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "hp_bar_frame",
+      "name": "고딕 흑철 HP 바 프레임",
+      "category": "bars",
+      "kind": "bar",
+      "file": "bars/hp_bar_frame.png",
+      "path": "prod-parts/ui-oniro-bars-icons/bars/hp_bar_frame.png",
+      "size": [
+        512,
+        64
+      ],
+      "width": 512,
+      "height": 64,
+      "format": "PNG",
+      "mode": "RGBA",
+      "usage": "HP 게이지 프레임(512×64). 양끝 뾰족한 흑철·은빛 금속, 내부 홈 완전 투명(게이지 채움은 별도 레이어). 가로 9-slice 늘리기: left/right 60.",
+      "nine_slice": {
+        "left": 60,
+        "top": 20,
+        "right": 60,
+        "bottom": 20
+      },
+      "stretch": "horizontal",
+      "transparent_border": true,
+      "border_alpha_max": 0,
+      "margins_px_alpha_gt_8": {
+        "left": 3,
+        "top": 3,
+        "right": 3,
+        "bottom": 3
+      },
+      "alpha_bbox_alpha_gt_8": [
+        3,
+        3,
+        508,
+        60
+      ],
+      "corner_alpha_max": 0,
+      "center_rgba": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sha256": "b8276901d84af79e32e75f28f968c9bafa9c31f631c6ac7406409c25fb2145d6",
+      "alpha_symmetry_hv_max_diff": 0,
+      "nine_slice_check": {
+        "h_stretch_zone_cols": [
+          60,
+          452
+        ],
+        "h_stretch_max_step": 0,
+        "h_stretch_col_uniform": true
+      },
+      "hollow_center_transparent": true,
+      "recommended_display_px": [
+        256,
+        512
+      ]
+    },
+    {
+      "id": "mp_bar_frame",
+      "name": "고딕 흑철 MP 바 프레임",
+      "category": "bars",
+      "kind": "bar",
+      "file": "bars/mp_bar_frame.png",
+      "path": "prod-parts/ui-oniro-bars-icons/bars/mp_bar_frame.png",
+      "size": [
+        512,
+        48
+      ],
+      "width": 512,
+      "height": 48,
+      "format": "PNG",
+      "mode": "RGBA",
+      "usage": "MP 게이지 프레임(512×48). HP보다 얇은 흑철·은빛 금속 프레임, 내부 홈 투명. 가로 9-slice: left/right 52.",
+      "nine_slice": {
+        "left": 52,
+        "top": 14,
+        "right": 52,
+        "bottom": 14
+      },
+      "stretch": "horizontal",
+      "transparent_border": true,
+      "border_alpha_max": 0,
+      "margins_px_alpha_gt_8": {
+        "left": 3,
+        "top": 3,
+        "right": 3,
+        "bottom": 3
+      },
+      "alpha_bbox_alpha_gt_8": [
+        3,
+        3,
+        508,
+        44
+      ],
+      "corner_alpha_max": 0,
+      "center_rgba": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sha256": "4526f641633d2562f31e5993aa649c692bfeeae65e7bca15cec709fa3c7f4b93",
+      "alpha_symmetry_hv_max_diff": 0,
+      "nine_slice_check": {
+        "h_stretch_zone_cols": [
+          52,
+          460
+        ],
+        "h_stretch_max_step": 0,
+        "h_stretch_col_uniform": true
+      },
+      "hollow_center_transparent": true,
+      "recommended_display_px": [
+        256,
+        512
+      ]
+    },
+    {
+      "id": "exp_bar_frame",
+      "name": "슬림 고딕 EXP 바 프레임",
+      "category": "bars",
+      "kind": "bar",
+      "file": "bars/exp_bar_frame.png",
+      "path": "prod-parts/ui-oniro-bars-icons/bars/exp_bar_frame.png",
+      "size": [
+        512,
+        24
+      ],
+      "width": 512,
+      "height": 24,
+      "format": "PNG",
+      "mode": "RGBA",
+      "usage": "EXP 게이지 프레임(512×24). 슬림한 금속 라인 프레임, 내부 홈 투명. 가로 9-slice: left/right 34.",
+      "nine_slice": {
+        "left": 34,
+        "top": 7,
+        "right": 34,
+        "bottom": 7
+      },
+      "stretch": "horizontal",
+      "transparent_border": true,
+      "border_alpha_max": 0,
+      "margins_px_alpha_gt_8": {
+        "left": 3,
+        "top": 3,
+        "right": 3,
+        "bottom": 3
+      },
+      "alpha_bbox_alpha_gt_8": [
+        3,
+        3,
+        508,
+        20
+      ],
+      "corner_alpha_max": 0,
+      "center_rgba": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sha256": "81f488e9418a999180b3381a30c495196001c8cefd5ddd83f5e3da6a690dcdfb",
+      "alpha_symmetry_hv_max_diff": 0,
+      "nine_slice_check": {
+        "h_stretch_zone_cols": [
+          34,
+          478
+        ],
+        "h_stretch_max_step": 0,
+        "h_stretch_col_uniform": true
+      },
+      "hollow_center_transparent": true,
+      "recommended_display_px": [
+        256,
+        512
+      ]
+    },
+    {
+      "id": "circle_btn_dark",
+      "name": "원형 흑철 액션 버튼 프레임",
+      "category": "buttons",
+      "kind": "frame",
+      "file": "buttons/circle_btn_dark.png",
+      "path": "prod-parts/ui-oniro-bars-icons/buttons/circle_btn_dark.png",
+      "size": [
+        256,
+        256
+      ],
+      "width": 256,
+      "height": 256,
+      "format": "PNG",
+      "mode": "RGBA",
+      "usage": "어두운 반투명 흑철 원형 링 + 얇은 은회색 림 + 45° 은 스터드 4개. 중앙 디스크 반투명(alpha 168~214). 중앙에 66~72% 아이콘 합성.",
+      "nine_slice": null,
+      "stretch": null,
+      "transparent_border": true,
+      "border_alpha_max": 0,
+      "margins_px_alpha_gt_8": {
+        "left": 10,
+        "top": 10,
+        "right": 10,
+        "bottom": 10
+      },
+      "alpha_bbox_alpha_gt_8": [
+        10,
+        10,
+        245,
+        245
+      ],
+      "corner_alpha_max": 0,
+      "center_rgba": [
+        60,
+        68,
+        84,
+        161
+      ],
+      "sha256": "50e2eb05e383c9261b05158b39705ab0b325845ba0e021cbc59d26cdc6beae9b",
+      "alpha_symmetry_hv_max_diff": 0,
+      "recommended_display_px": [
+        64,
+        120
+      ]
+    },
+    {
+      "id": "icon_attack",
+      "name": "공격 아이콘 — 교차 장검",
+      "category": "buttons",
+      "kind": "icon",
+      "file": "buttons/icon_attack.png",
+      "path": "prod-parts/ui-oniro-bars-icons/buttons/icon_attack.png",
+      "size": [
+        256,
+        256
+      ],
+      "width": 256,
+      "height": 256,
+      "format": "PNG",
+      "mode": "RGBA",
+      "usage": "은빛 교차 장검 실루엣(단색 모노크롬). circle_btn_dark 중앙용.",
+      "nine_slice": null,
+      "stretch": null,
+      "transparent_border": true,
+      "border_alpha_max": 0,
+      "margins_px_alpha_gt_8": {
+        "left": 52,
+        "top": 43,
+        "right": 52,
+        "bottom": 38
+      },
+      "alpha_bbox_alpha_gt_8": [
+        52,
+        43,
+        203,
+        217
+      ],
+      "corner_alpha_max": 0,
+      "center_rgba": [
+        60,
+        64,
+        70,
+        255
+      ],
+      "sha256": "0499c3d7f43785628bf27ea2c697077085969a638bf7772fca8bf649e286d8e2",
+      "alpha_symmetry_lr_max_diff": 0,
+      "recommended_display_px": [
+        150,
+        190
+      ]
+    },
+    {
+      "id": "icon_dash",
+      "name": "대시 아이콘 — 날개 부츠",
+      "category": "buttons",
+      "kind": "icon",
+      "file": "buttons/icon_dash.png",
+      "path": "prod-parts/ui-oniro-bars-icons/buttons/icon_dash.png",
+      "size": [
+        256,
+        256
+      ],
+      "width": 256,
+      "height": 256,
+      "format": "PNG",
+      "mode": "RGBA",
+      "usage": "은빛 날개(고딕 박쥐날개) 부츠 + 속도 잔상 실루엣. circle_btn_dark 중앙용.",
+      "nine_slice": null,
+      "stretch": null,
+      "transparent_border": true,
+      "border_alpha_max": 0,
+      "margins_px_alpha_gt_8": {
+        "left": 6,
+        "top": 11,
+        "right": 27,
+        "bottom": 55
+      },
+      "alpha_bbox_alpha_gt_8": [
+        6,
+        11,
+        228,
+        200
+      ],
+      "corner_alpha_max": 0,
+      "center_rgba": [
+        117,
+        125,
+        136,
+        255
+      ],
+      "sha256": "2d8a568983e230a057f8be699e780a11c4c17f55d1d842cbbf192bc2f7c67b1e",
+      "recommended_display_px": [
+        150,
+        190
+      ]
+    },
+    {
+      "id": "icon_hp_potion",
+      "name": "HP 물약 아이콘 — 은빛 플라스크(붉은 틴트)",
+      "category": "buttons",
+      "kind": "icon",
+      "file": "buttons/icon_hp_potion.png",
+      "path": "prod-parts/ui-oniro-bars-icons/buttons/icon_hp_potion.png",
+      "size": [
+        256,
+        256
+      ],
+      "width": 256,
+      "height": 256,
+      "format": "PNG",
+      "mode": "RGBA",
+      "usage": "은빛 유리 플라스크+코르크, 액체는 채도 낮은 붉은 틴트(붉은 빛 강조 호환). circle_btn_dark 중앙용.",
+      "nine_slice": null,
+      "stretch": null,
+      "transparent_border": true,
+      "border_alpha_max": 0,
+      "margins_px_alpha_gt_8": {
+        "left": 53,
+        "top": 7,
+        "right": 53,
+        "bottom": 17
+      },
+      "alpha_bbox_alpha_gt_8": [
+        53,
+        7,
+        202,
+        238
+      ],
+      "corner_alpha_max": 0,
+      "center_rgba": [
+        193,
+        72,
+        76,
+        255
+      ],
+      "sha256": "a3387edcb9438b0a0c644a36efcbfb70db5b178709d7526c3c99706ce8db6bf9",
+      "alpha_symmetry_lr_max_diff": 0,
+      "recommended_display_px": [
+        150,
+        190
+      ]
+    },
+    {
+      "id": "icon_mp_potion",
+      "name": "MP 물약 아이콘 — 은빛 플라스크(푸른 틴트)",
+      "category": "buttons",
+      "kind": "icon",
+      "file": "buttons/icon_mp_potion.png",
+      "path": "prod-parts/ui-oniro-bars-icons/buttons/icon_mp_potion.png",
+      "size": [
+        256,
+        256
+      ],
+      "width": 256,
+      "height": 256,
+      "format": "PNG",
+      "mode": "RGBA",
+      "usage": "은빛 유리 플라스크+코르크, 액체는 채도 낮은 푸른 틴트(푸른 빛 강조 호환). circle_btn_dark 중앙용.",
+      "nine_slice": null,
+      "stretch": null,
+      "transparent_border": true,
+      "border_alpha_max": 0,
+      "margins_px_alpha_gt_8": {
+        "left": 53,
+        "top": 7,
+        "right": 53,
+        "bottom": 17
+      },
+      "alpha_bbox_alpha_gt_8": [
+        53,
+        7,
+        202,
+        238
+      ],
+      "corner_alpha_max": 0,
+      "center_rgba": [
+        93,
+        139,
+        211,
+        255
+      ],
+      "sha256": "42a6e529fe3242b446ae32e60c43effb0fdb8f3ee22040ff07ed4615f37ecc89",
+      "alpha_symmetry_lr_max_diff": 0,
+      "recommended_display_px": [
+        150,
+        190
+      ]
+    },
+    {
+      "id": "icon_auto",
+      "name": "자동 전투 아이콘 — 순환 화살표+검",
+      "category": "buttons",
+      "kind": "icon",
+      "file": "buttons/icon_auto.png",
+      "path": "prod-parts/ui-oniro-bars-icons/buttons/icon_auto.png",
+      "size": [
+        256,
+        256
+      ],
+      "width": 256,
+      "height": 256,
+      "format": "PNG",
+      "mode": "RGBA",
+      "usage": "은빛 순환(재생) 화살표 링 + 중앙 장검 실루엣. circle_btn_dark 중앙용.",
+      "nine_slice": null,
+      "stretch": null,
+      "transparent_border": true,
+      "border_alpha_max": 0,
+      "margins_px_alpha_gt_8": {
+        "left": 23,
+        "top": 19,
+        "right": 23,
+        "bottom": 9
+      },
+      "alpha_bbox_alpha_gt_8": [
+        23,
+        19,
+        232,
+        246
+      ],
+      "corner_alpha_max": 0,
+      "center_rgba": [
+        52,
+        55,
+        61,
+        255
+      ],
+      "sha256": "20bfd697b17359b400c93876dcdef0b22ba7eac0c5ba6dbecc9cae5257615174",
+      "recommended_display_px": [
+        150,
+        190
+      ]
+    },
+    {
+      "id": "menu_growth",
+      "name": "성장 메뉴 아이콘",
+      "category": "icons",
+      "kind": "icon",
+      "file": "icons/menu_growth.png",
+      "path": "prod-parts/ui-oniro-bars-icons/icons/menu_growth.png",
+      "size": [
+        128,
+        128
+      ],
+      "width": 128,
+      "height": 128,
+      "format": "PNG",
+      "mode": "RGBA",
+      "usage": "은빛 상승 화살(레벨업·성장). 28~32px 판독용 굵은 실루엣.",
+      "nine_slice": null,
+      "stretch": null,
+      "transparent_border": true,
+      "border_alpha_max": 0,
+      "margins_px_alpha_gt_8": {
+        "left": 16,
+        "top": 8,
+        "right": 16,
+        "bottom": 7
+      },
+      "alpha_bbox_alpha_gt_8": [
+        16,
+        8,
+        111,
+        120
+      ],
+      "corner_alpha_max": 0,
+      "center_rgba": [
+        155,
+        163,
+        174,
+        255
+      ],
+      "sha256": "e035eaad147c05a848d9e93fd4874a696f93f91866807c8589a1821a8f671612",
+      "alpha_symmetry_lr_max_diff": 0,
+      "recommended_display_px": [
+        24,
+        36
+      ]
+    },
+    {
+      "id": "menu_gear",
+      "name": "장비 메뉴 아이콘",
+      "category": "icons",
+      "kind": "icon",
+      "file": "icons/menu_gear.png",
+      "path": "prod-parts/ui-oniro-bars-icons/icons/menu_gear.png",
+      "size": [
+        128,
+        128
+      ],
+      "width": 128,
+      "height": 128,
+      "format": "PNG",
+      "mode": "RGBA",
+      "usage": "은빛 고딕 투구(T-바이저). 28~32px 판독용.",
+      "nine_slice": null,
+      "stretch": null,
+      "transparent_border": true,
+      "border_alpha_max": 0,
+      "margins_px_alpha_gt_8": {
+        "left": 22,
+        "top": 9,
+        "right": 22,
+        "bottom": 7
+      },
+      "alpha_bbox_alpha_gt_8": [
+        22,
+        9,
+        105,
+        120
+      ],
+      "corner_alpha_max": 0,
+      "center_rgba": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "sha256": "b05a8af693c03dc20d8f0a3f57e443673c09c0ee54f149af4335529623fae7db",
+      "alpha_symmetry_lr_max_diff": 0,
+      "recommended_display_px": [
+        24,
+        36
+      ]
+    },
+    {
+      "id": "menu_skill",
+      "name": "스킬 메뉴 아이콘",
+      "category": "icons",
+      "kind": "icon",
+      "file": "icons/menu_skill.png",
+      "path": "prod-parts/ui-oniro-bars-icons/icons/menu_skill.png",
+      "size": [
+        128,
+        128
+      ],
+      "width": 128,
+      "height": 128,
+      "format": "PNG",
+      "mode": "RGBA",
+      "usage": "은빛 불꽃(연금빛 심). 28~32px 판독용.",
+      "nine_slice": null,
+      "stretch": null,
+      "transparent_border": true,
+      "border_alpha_max": 0,
+      "margins_px_alpha_gt_8": {
+        "left": 24,
+        "top": 8,
+        "right": 24,
+        "bottom": 6
+      },
+      "alpha_bbox_alpha_gt_8": [
+        24,
+        8,
+        103,
+        121
+      ],
+      "corner_alpha_max": 0,
+      "center_rgba": [
+        214,
+        206,
+        185,
+        255
+      ],
+      "sha256": "c6f5e5e63049a35902c3d019cfbab2a059c4ba3c5c1c5f26c5b4fe492acc8d7e",
+      "alpha_symmetry_lr_max_diff": 0,
+      "recommended_display_px": [
+        24,
+        36
+      ]
+    },
+    {
+      "id": "menu_stage",
+      "name": "스테이지 메뉴 아이콘",
+      "category": "icons",
+      "kind": "icon",
+      "file": "icons/menu_stage.png",
+      "path": "prod-parts/ui-oniro-bars-icons/icons/menu_stage.png",
+      "size": [
+        128,
+        128
+      ],
+      "width": 128,
+      "height": 128,
+      "format": "PNG",
+      "mode": "RGBA",
+      "usage": "은빛 고딕 첨두 아치 관문(키스톤 다이아). 28~32px 판독용.",
+      "nine_slice": null,
+      "stretch": null,
+      "transparent_border": true,
+      "border_alpha_max": 0,
+      "margins_px_alpha_gt_8": {
+        "left": 12,
+        "top": 9,
+        "right": 12,
+        "bottom": 6
+      },
+      "alpha_bbox_alpha_gt_8": [
+        12,
+        9,
+        115,
+        121
+      ],
+      "corner_alpha_max": 0,
+      "center_rgba": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sha256": "d188dd5145b2bfc955567985edb0076e97895f6f584299fd224a2d75767f01d1",
+      "alpha_symmetry_lr_max_diff": 0,
+      "recommended_display_px": [
+        24,
+        36
+      ]
+    },
+    {
+      "id": "menu_content",
+      "name": "컨텐츠 메뉴 아이콘",
+      "category": "icons",
+      "kind": "icon",
+      "file": "icons/menu_content.png",
+      "path": "prod-parts/ui-oniro-bars-icons/icons/menu_content.png",
+      "size": [
+        128,
+        128
+      ],
+      "width": 128,
+      "height": 128,
+      "format": "PNG",
+      "mode": "RGBA",
+      "usage": "은빛 보물 상자(자물쇠 판). 28~32px 판독용.",
+      "nine_slice": null,
+      "stretch": null,
+      "transparent_border": true,
+      "border_alpha_max": 0,
+      "margins_px_alpha_gt_8": {
+        "left": 15,
+        "top": 23,
+        "right": 15,
+        "bottom": 14
+      },
+      "alpha_bbox_alpha_gt_8": [
+        15,
+        23,
+        112,
+        113
+      ],
+      "corner_alpha_max": 0,
+      "center_rgba": [
+        180,
+        188,
+        199,
+        255
+      ],
+      "sha256": "a0201a2cd964bdf71474312c25d097dcc8f6f60ff69b54b63bc48020a82e73e1",
+      "alpha_symmetry_lr_max_diff": 0,
+      "recommended_display_px": [
+        24,
+        36
+      ]
+    },
+    {
+      "id": "menu_summon",
+      "name": "소환 메뉴 아이콘",
+      "category": "icons",
+      "kind": "icon",
+      "file": "icons/menu_summon.png",
+      "path": "prod-parts/ui-oniro-bars-icons/icons/menu_summon.png",
+      "size": [
+        128,
+        128
+      ],
+      "width": 128,
+      "height": 128,
+      "format": "PNG",
+      "mode": "RGBA",
+      "usage": "은빛 소환진(링+육망성+스터드). 28~32px 판독용.",
+      "nine_slice": null,
+      "stretch": null,
+      "transparent_border": true,
+      "border_alpha_max": 0,
+      "margins_px_alpha_gt_8": {
+        "left": 11,
+        "top": 11,
+        "right": 11,
+        "bottom": 11
+      },
+      "alpha_bbox_alpha_gt_8": [
+        11,
+        11,
+        116,
+        116
+      ],
+      "corner_alpha_max": 0,
+      "center_rgba": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sha256": "c682c09347935d4213264ff9d4b44ed7fd73a911bcea84de68066aac1f5326eb",
+      "alpha_symmetry_hv_max_diff": 0,
+      "recommended_display_px": [
+        24,
+        36
+      ]
+    },
+    {
+      "id": "menu_skin",
+      "name": "스킨 메뉴 아이콘",
+      "category": "icons",
+      "kind": "icon",
+      "file": "icons/menu_skin.png",
+      "path": "prod-parts/ui-oniro-bars-icons/icons/menu_skin.png",
+      "size": [
+        128,
+        128
+      ],
+      "width": 128,
+      "height": 128,
+      "format": "PNG",
+      "mode": "RGBA",
+      "usage": "은빛 망토/예복(벨트+버클). 28~32px 판독용.",
+      "nine_slice": null,
+      "stretch": null,
+      "transparent_border": true,
+      "border_alpha_max": 0,
+      "margins_px_alpha_gt_8": {
+        "left": 11,
+        "top": 17,
+        "right": 11,
+        "bottom": 8
+      },
+      "alpha_bbox_alpha_gt_8": [
+        11,
+        17,
+        116,
+        119
+      ],
+      "corner_alpha_max": 0,
+      "center_rgba": [
+        80,
+        84,
+        92,
+        255
+      ],
+      "sha256": "a90449c229d510a62d1952b3f4e1a69143a3f9b5990427e7acc827b0ea800015",
+      "alpha_symmetry_lr_max_diff": 0,
+      "recommended_display_px": [
+        24,
+        36
+      ]
+    },
+    {
+      "id": "menu_quest",
+      "name": "퀘스트 메뉴 아이콘",
+      "category": "icons",
+      "kind": "icon",
+      "file": "icons/menu_quest.png",
+      "path": "prod-parts/ui-oniro-bars-icons/icons/menu_quest.png",
+      "size": [
+        128,
+        128
+      ],
+      "width": 128,
+      "height": 128,
+      "format": "PNG",
+      "mode": "RGBA",
+      "usage": "은빛 두루마리(문장선+인장). 28~32px 판독용.",
+      "nine_slice": null,
+      "stretch": null,
+      "transparent_border": true,
+      "border_alpha_max": 0,
+      "margins_px_alpha_gt_8": {
+        "left": 15,
+        "top": 16,
+        "right": 15,
+        "bottom": 15
+      },
+      "alpha_bbox_alpha_gt_8": [
+        15,
+        16,
+        112,
+        112
+      ],
+      "corner_alpha_max": 0,
+      "center_rgba": [
+        49,
+        52,
+        57,
+        255
+      ],
+      "sha256": "feb7f5ca275c51c1f724d1e45ed1f5285c2998a1cc6386fd568f2f3737a2a68b",
+      "alpha_symmetry_lr_max_diff": 0,
+      "recommended_display_px": [
+        24,
+        36
+      ]
+    },
+    {
+      "id": "res_gold",
+      "name": "골드 재화 아이콘",
+      "category": "icons",
+      "kind": "icon",
+      "file": "icons/res_gold.png",
+      "path": "prod-parts/ui-oniro-bars-icons/icons/res_gold.png",
+      "size": [
+        128,
+        128
+      ],
+      "width": 128,
+      "height": 128,
+      "format": "PNG",
+      "mode": "RGBA",
+      "usage": "연금빛 금화(왕관 문장) + 뒤쪽 두께. 24~32px 판독용.",
+      "nine_slice": null,
+      "stretch": null,
+      "transparent_border": true,
+      "border_alpha_max": 0,
+      "margins_px_alpha_gt_8": {
+        "left": 16,
+        "top": 15,
+        "right": 16,
+        "bottom": 15
+      },
+      "alpha_bbox_alpha_gt_8": [
+        16,
+        15,
+        111,
+        112
+      ],
+      "corner_alpha_max": 0,
+      "center_rgba": [
+        203,
+        189,
+        152,
+        255
+      ],
+      "sha256": "fd76c3e79c44a4e463c9cb91915fb5002f38176c5a50ca9c86ae38677679d153",
+      "recommended_display_px": [
+        24,
+        36
+      ]
+    },
+    {
+      "id": "res_dia",
+      "name": "다이아 재화 아이콘",
+      "category": "icons",
+      "kind": "icon",
+      "file": "icons/res_dia.png",
+      "path": "prod-parts/ui-oniro-bars-icons/icons/res_dia.png",
+      "size": [
+        128,
+        128
+      ],
+      "width": 128,
+      "height": 128,
+      "format": "PNG",
+      "mode": "RGBA",
+      "usage": "은빛-빙청 브릴리언트 컷 보석. 24~32px 판독용.",
+      "nine_slice": null,
+      "stretch": null,
+      "transparent_border": true,
+      "border_alpha_max": 0,
+      "margins_px_alpha_gt_8": {
+        "left": 14,
+        "top": 17,
+        "right": 14,
+        "bottom": 8
+      },
+      "alpha_bbox_alpha_gt_8": [
+        14,
+        17,
+        113,
+        119
+      ],
+      "corner_alpha_max": 0,
+      "center_rgba": [
+        156,
+        176,
+        201,
+        255
+      ],
+      "sha256": "43403d9af43a74b81dc04fefea99137144a71ceda248c9e302796eb9af5049d4",
+      "alpha_symmetry_lr_max_diff": 0,
+      "recommended_display_px": [
+        24,
+        36
+      ]
+    },
+    {
+      "id": "res_bolt",
+      "name": "번개/대시 재화 아이콘",
+      "category": "icons",
+      "kind": "icon",
+      "file": "icons/res_bolt.png",
+      "path": "prod-parts/ui-oniro-bars-icons/icons/res_bolt.png",
+      "size": [
+        128,
+        128
+      ],
+      "width": 128,
+      "height": 128,
+      "format": "PNG",
+      "mode": "RGBA",
+      "usage": "은빛 번개 볼트. 24~32px 판독용.",
+      "nine_slice": null,
+      "stretch": null,
+      "transparent_border": true,
+      "border_alpha_max": 0,
+      "margins_px_alpha_gt_8": {
+        "left": 27,
+        "top": 7,
+        "right": 26,
+        "bottom": 6
+      },
+      "alpha_bbox_alpha_gt_8": [
+        27,
+        7,
+        101,
+        121
+      ],
+      "corner_alpha_max": 0,
+      "center_rgba": [
+        168,
+        176,
+        187,
+        255
+      ],
+      "sha256": "d05bbce4bed01c9dd9c33329db0868140212f491ff7aa3940c30be73295dc945",
+      "recommended_display_px": [
+        24,
+        36
+      ]
+    },
+    {
+      "id": "res_codex",
+      "name": "도감 재화 아이콘",
+      "category": "icons",
+      "kind": "icon",
+      "file": "icons/res_codex.png",
+      "path": "prod-parts/ui-oniro-bars-icons/icons/res_codex.png",
+      "size": [
+        128,
+        128
+      ],
+      "width": 128,
+      "height": 128,
+      "format": "PNG",
+      "mode": "RGBA",
+      "usage": "은빛 폐쇄 고서(책등 밴드+다이아 문장+책갈피). 24~32px 판독용.",
+      "nine_slice": null,
+      "stretch": null,
+      "transparent_border": true,
+      "border_alpha_max": 0,
+      "margins_px_alpha_gt_8": {
+        "left": 19,
+        "top": 14,
+        "right": 17,
+        "bottom": 6
+      },
+      "alpha_bbox_alpha_gt_8": [
+        19,
+        14,
+        110,
+        121
+      ],
+      "corner_alpha_max": 0,
+      "center_rgba": [
+        38,
+        40,
+        45,
+        255
+      ],
+      "sha256": "f1f5e476a0e597a32f0cdafff90d0fd95dcef3e5b31bef189ce8199558ab2298",
+      "recommended_display_px": [
+        24,
+        36
+      ]
+    },
+    {
+      "id": "panel_dark_frame",
+      "name": "모달 흑석 패널 프레임",
+      "category": "panels",
+      "kind": "panel",
+      "file": "panels/panel_dark_frame.png",
+      "path": "prod-parts/ui-oniro-bars-icons/panels/panel_dark_frame.png",
+      "size": [
+        512,
+        512
+      ],
+      "width": 512,
+      "height": 512,
+      "format": "PNG",
+      "mode": "RGBA",
+      "usage": "모달·팝업 전체 외곽. 흑석 평탄 필드(alpha 240) + 은빛 외곽 림 + 낡은 황동 이중 헤어라인 + 모서리 고딕 브래킷·스터드. 9-slice inset 96(양축).",
+      "nine_slice": {
+        "left": 96,
+        "top": 96,
+        "right": 96,
+        "bottom": 96
+      },
+      "stretch": "both",
+      "transparent_border": true,
+      "border_alpha_max": 0,
+      "margins_px_alpha_gt_8": {
+        "left": 3,
+        "top": 3,
+        "right": 3,
+        "bottom": 3
+      },
+      "alpha_bbox_alpha_gt_8": [
+        3,
+        3,
+        508,
+        508
+      ],
+      "corner_alpha_max": 0,
+      "center_rgba": [
+        19,
+        20,
+        24,
+        240
+      ],
+      "sha256": "5d701da1f925426f49897377b805ce20d38a2bf2ca229f2d7379af9d00abd9b1",
+      "alpha_symmetry_hv_max_diff": 0,
+      "transparent_center": false,
+      "nine_slice_check": {
+        "h_stretch_zone_cols": [
+          96,
+          416
+        ],
+        "h_stretch_max_step": 0,
+        "h_stretch_col_uniform": true,
+        "v_stretch_zone_rows": [
+          96,
+          416
+        ],
+        "v_stretch_max_step": 0,
+        "v_stretch_row_uniform": true,
+        "edge_strip_max_step_top": 0,
+        "edge_strip_max_step_bottom": 0,
+        "edge_strip_max_step_left": 0,
+        "edge_strip_max_step_right": 0,
+        "center_flat": true,
+        "center_rgba": [
+          19,
+          20,
+          24,
+          240
+        ]
+      },
+      "recommended_display_px": [
+        340,
+        960
+      ]
+    },
+    {
+      "id": "card_slot_dark",
+      "name": "오목한 흑철 정사각 슬롯",
+      "category": "panels",
+      "kind": "panel",
+      "file": "panels/card_slot_dark.png",
+      "path": "prod-parts/ui-oniro-bars-icons/panels/card_slot_dark.png",
+      "size": [
+        192,
+        192
+      ],
+      "width": 192,
+      "height": 192,
+      "format": "PNG",
+      "mode": "RGBA",
+      "usage": "인벤토리·장비·스킬 슬롯(192×192). 오목한 흑철 홈 + 얇은 은회색 림 + 모서리 플레이트. 9-slice inset 52(양축).",
+      "nine_slice": {
+        "left": 52,
+        "top": 52,
+        "right": 52,
+        "bottom": 52
+      },
+      "stretch": "both",
+      "transparent_border": true,
+      "border_alpha_max": 0,
+      "margins_px_alpha_gt_8": {
+        "left": 3,
+        "top": 3,
+        "right": 3,
+        "bottom": 3
+      },
+      "alpha_bbox_alpha_gt_8": [
+        3,
+        3,
+        188,
+        188
+      ],
+      "corner_alpha_max": 0,
+      "center_rgba": [
+        13,
+        14,
+        18,
+        240
+      ],
+      "sha256": "4ed9ab31fe6c523eea31e25287c9cbe94d67a2ef7c242c271a22445376bd3043",
+      "alpha_symmetry_hv_max_diff": 0,
+      "transparent_center": false,
+      "nine_slice_check": {
+        "h_stretch_zone_cols": [
+          52,
+          140
+        ],
+        "h_stretch_max_step": 0,
+        "h_stretch_col_uniform": true,
+        "v_stretch_zone_rows": [
+          52,
+          140
+        ],
+        "v_stretch_max_step": 0,
+        "v_stretch_row_uniform": true,
+        "edge_strip_max_step_top": 0,
+        "edge_strip_max_step_bottom": 0,
+        "edge_strip_max_step_left": 0,
+        "edge_strip_max_step_right": 0,
+        "center_flat": true,
+        "center_rgba": [
+          13,
+          14,
+          18,
+          240
+        ]
+      },
+      "recommended_display_px": [
+        64,
+        192
+      ]
+    },
+    {
+      "id": "btn_gothic_primary",
+      "name": "고딕 강조 버튼 (은빛 테두리)",
+      "category": "panels",
+      "kind": "button",
+      "file": "panels/btn_gothic_primary.png",
+      "path": "prod-parts/ui-oniro-bars-icons/panels/btn_gothic_primary.png",
+      "size": [
+        320,
+        96
+      ],
+      "width": 320,
+      "height": 96,
+      "format": "PNG",
+      "mode": "RGBA",
+      "usage": "주요 동작 버튼. 밝은 은빛 베벨 림 + 강철 플레이트 + 양끝 다이아 피니얼. 가로 9-slice: left/right 72.",
+      "nine_slice": {
+        "left": 72,
+        "top": 24,
+        "right": 72,
+        "bottom": 24
+      },
+      "stretch": "horizontal",
+      "transparent_border": true,
+      "border_alpha_max": 0,
+      "margins_px_alpha_gt_8": {
+        "left": 4,
+        "top": 8,
+        "right": 4,
+        "bottom": 8
+      },
+      "alpha_bbox_alpha_gt_8": [
+        4,
+        8,
+        315,
+        87
+      ],
+      "corner_alpha_max": 0,
+      "center_rgba": [
+        57,
+        62,
+        71,
+        255
+      ],
+      "sha256": "a15b5dbf172fe42a718912cee7e6fe045a0acfda94496b303e99fee0cab9a5ca",
+      "alpha_symmetry_hv_max_diff": 0,
+      "nine_slice_check": {
+        "h_stretch_zone_cols": [
+          72,
+          248
+        ],
+        "h_stretch_max_step": 0,
+        "h_stretch_col_uniform": true
+      },
+      "recommended_display_px": [
+        160,
+        320
+      ]
+    },
+    {
+      "id": "btn_gothic_secondary",
+      "name": "고딕 보조 버튼 (흑철)",
+      "category": "panels",
+      "kind": "button",
+      "file": "panels/btn_gothic_secondary.png",
+      "path": "prod-parts/ui-oniro-bars-icons/panels/btn_gothic_secondary.png",
+      "size": [
+        320,
+        96
+      ],
+      "width": 320,
+      "height": 96,
+      "format": "PNG",
+      "mode": "RGBA",
+      "usage": "보조 동작 버튼. 어두운 흑철 플레이트 + 얇은 은회색 림 + 작은 스터드. 가로 9-slice: left/right 64.",
+      "nine_slice": {
+        "left": 64,
+        "top": 24,
+        "right": 64,
+        "bottom": 24
+      },
+      "stretch": "horizontal",
+      "transparent_border": true,
+      "border_alpha_max": 0,
+      "margins_px_alpha_gt_8": {
+        "left": 4,
+        "top": 10,
+        "right": 4,
+        "bottom": 10
+      },
+      "alpha_bbox_alpha_gt_8": [
+        4,
+        10,
+        315,
+        85
+      ],
+      "corner_alpha_max": 0,
+      "center_rgba": [
+        28,
+        30,
+        36,
+        255
+      ],
+      "sha256": "4e6f3efacf32a9c6601e80a5751bc5d0efe9984a019843d11bf87be2fbac0901",
+      "alpha_symmetry_hv_max_diff": 0,
+      "nine_slice_check": {
+        "h_stretch_zone_cols": [
+          64,
+          256
+        ],
+        "h_stretch_max_step": 0,
+        "h_stretch_col_uniform": true
+      },
+      "recommended_display_px": [
+        160,
+        320
+      ]
+    },
+    {
+      "id": "tabbar_strip_dark",
+      "name": "하단 8칸 탭바 / 상태 카드 띠 배경",
+      "category": "panels",
+      "kind": "strip",
+      "file": "panels/tabbar_strip_dark.png",
+      "path": "prod-parts/ui-oniro-bars-icons/panels/tabbar_strip_dark.png",
+      "size": [
+        512,
+        96
+      ],
+      "width": 512,
+      "height": 96,
+      "format": "PNG",
+      "mode": "RGBA",
+      "usage": "반투명 흑철 띠(alpha 200~222) + 상단 은 헤어라인 + 양끝 스터드·리벳. 하단 탭바·우상단 상태 카드 배경. 가로 9-slice: left/right 48.",
+      "nine_slice": {
+        "left": 48,
+        "top": 24,
+        "right": 48,
+        "bottom": 24
+      },
+      "stretch": "horizontal",
+      "transparent_border": true,
+      "border_alpha_max": 0,
+      "margins_px_alpha_gt_8": {
+        "left": 5,
+        "top": 4,
+        "right": 5,
+        "bottom": 4
+      },
+      "alpha_bbox_alpha_gt_8": [
+        5,
+        4,
+        506,
+        91
+      ],
+      "corner_alpha_max": 0,
+      "center_rgba": [
+        22,
+        24,
+        29,
+        216
+      ],
+      "sha256": "7ad6538e9a0353b2dfd8d48dbcd996a285704619f4c91ce6bb5b75ab28cf0a86",
+      "alpha_symmetry_hv_max_diff": 0,
+      "nine_slice_check": {
+        "h_stretch_zone_cols": [
+          48,
+          464
+        ],
+        "h_stretch_max_step": 0,
+        "h_stretch_col_uniform": true
+      },
+      "recommended_display_px": [
+        360,
+        720
+      ]
+    },
+    {
+      "id": "quest_strip_dark",
+      "name": "퀘스트 / 가이드 1줄 배너",
+      "category": "panels",
+      "kind": "strip",
+      "file": "panels/quest_strip_dark.png",
+      "path": "prod-parts/ui-oniro-bars-icons/panels/quest_strip_dark.png",
+      "size": [
+        512,
+        72
+      ],
+      "width": 512,
+      "height": 72,
+      "format": "PNG",
+      "mode": "RGBA",
+      "usage": "반투명 슬림 배너(alpha 194~210) + 좌측 은빛 강조 바·다이아 + 상단 헤어라인. 좌상단 퀘스트 1줄 표시용. 가로 9-slice: left/right 46.",
+      "nine_slice": {
+        "left": 46,
+        "top": 20,
+        "right": 46,
+        "bottom": 20
+      },
+      "stretch": "horizontal",
+      "transparent_border": true,
+      "border_alpha_max": 0,
+      "margins_px_alpha_gt_8": {
+        "left": 4,
+        "top": 5,
+        "right": 4,
+        "bottom": 5
+      },
+      "alpha_bbox_alpha_gt_8": [
+        4,
+        5,
+        507,
+        66
+      ],
+      "corner_alpha_max": 0,
+      "center_rgba": [
+        21,
+        23,
+        27,
+        210
+      ],
+      "sha256": "fac8218d01ca7bdf64637c124e006aa20d8e3b5f2cbfada016a01fc69cee5d2c",
+      "alpha_symmetry_lr_max_diff": 0,
+      "nine_slice_check": {
+        "h_stretch_zone_cols": [
+          46,
+          466
+        ],
+        "h_stretch_max_step": 0,
+        "h_stretch_col_uniform": true
+      },
+      "recommended_display_px": [
+        360,
+        720
+      ]
+    }
+  ]
+}
