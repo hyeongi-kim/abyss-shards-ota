@@ -1,0 +1,1266 @@
+{
+ "task": "4-class expansion headgear — helm_rogue 10-tier (gi0..gi9) linear --edit evolution chain, chroma-key cutout parts",
+ "species": "helm_rogue",
+ "class_ko": "도적",
+ "material_ko": "가죽 (가죽 후드/두건형)",
+ "name_en": "rogue leather hood / cowl",
+ "summary_ko": "도적 — 가죽 후드/반두건·날렵한 바이저형. 낡은 가죽 후드에서 시작해 청동 버클 → 서리청 강철 → 은장+블루 사파이어 → 흑철+금 룬 → 진홍·금 발광 룬 → 2단 날개 지느러미 → 금백 왕관 → 심연 보라·청록 균열까지.",
+ "repo": "hyeongi-kim/abyss-shards-ota (NOT pushed)",
+ "produced_at": "2026-12-31T11:34:27+09:00",
+ "spec_reference": ".work-class4-samples/class4-rig-spec.md §8 + mini-apps/spine-demo/assets/helm.png (3/4 우측 시선, 앞 brow 라인 수평, SD 2등신 머리 열림 아치, 짙은 갈색 외곽선)",
+ "design_ladder": {
+  "0": {
+   "ko": "낡음/일반",
+   "en": "worn common",
+   "added_ko": "기초 — 낡은 갈색 가죽 후드(금속·장식 0) · 코스 박음질·가죽 패치·주름/긁힘 · 뒤로 늘어진 처진 가죽 꼬리 · 롤 가죽 얼굴 테두리"
+  },
+  "1": {
+   "ko": "튼튼",
+   "en": "sturdy",
+   "added_ko": "깔끔한 중갈색 가죽(패치·긁힘 제거) · 접어 올린 두꺼운 롤 가죽 이마 밴드 + 무광 철 리벳 · 꼬리 가죽 커프스+리벳 · 왕관 능선 솔기 · 뒤쪽 가죽 매듭 끈"
+  },
+  "2": {
+   "ko": "고급",
+   "en": "advanced",
+   "added_ko": "청동 방패형 이마 버클 판+리벳 3 · 얼굴 테두리 청동 테두리 장식 · 관자놀이 청동 스터드 열 · 가죽 음각 스크롤 문양 · 청동 꼬리 링·술 캡 · 더 진한 적갈 가죽"
+  },
+  "3": {
+   "ko": "희귀",
+   "en": "rare",
+   "added_ko": "짙은 미드나잇 블루 염색 가죽 · 서리청 강철 이마 판(베벨·음각 선) · 얼굴 테두리 안쪽 서리청 강철 에징 · 강철 리벳·스터드 · 꼬리 강철 링 · 가죽 서리 문양 (보석 0)"
+  },
+  "4": {
+   "ko": "영웅",
+   "en": "hero",
+   "added_ko": "은장 각진 이마 크레스트(중앙 뾰족 피크·스크롤 테두리) · 중앙 은 세팅 블루 사파이어 보석 1개 · 관자놀이 은 플레이트·은 버클 · 은사 스크롤 자수 · 네이비 가죽+은 파이핑 롤 밴드 · 은 팁 꼬리"
+  },
+  "5": {
+   "ko": "고대",
+   "en": "ancient",
+   "added_ko": "숯검정 가죽+흑철 두개골 판(금 테두리) · 흑철 이마 판에 각진 고대 금 룬 각인 시작 · 금 세팅 호박금 보석 1개 · 금 버클·리벳·금사 박음질 · 금 스크롤 음각 · 숯검정 가죽"
+  },
+  "6": {
+   "ko": "전설",
+   "en": "legendary",
+   "added_ko": "진홍 가죽+화려한 금 필리그리 얼굴 테두리 · 금 프레임 발광 진홍 룬 열(이마 밴드·관자놀이) · 대형 진홍 보석+금 세팅, 관자놀이 진홍 보석 스터드 · 금 날개 필리그리 모서리 · 금테 진홍 왕관 판 · 금 링 꼬리"
+  },
+  "7": {
+   "ko": "신화",
+   "en": "mythic",
+   "added_ko": "관자놀이 양쪽 2단 금테 진홍 날개 지느러미(큰 위 날개+작은 아래 날개) · 다층 발광 진홍 룬(이마 밴드+왕관 판+관자놀이) · 더 큰 진홍 보석(금 태양 베젤)+소형 보석 4개 · 금 스크롤 필리그리·금 피핑 · 금 왕관형 이마 크레스트 · 겹친 금테 맨틀단"
+  },
+  "8": {
+   "ko": "태초",
+   "en": "primordial",
+   "added_ko": "금백 신광 가죽 후드(아이보리+옅은 금 판) · 금백 왕관 크레스트(5개 뾰족 왕관 끝) · 양쪽 2단 금백 날개 · 태양 광선 발광 금백 룬 · 대형 금백 보석(태양 베젤)+소형 보석 · 금백 얼굴 테두리·꼬리"
+  },
+  "9": {
+   "ko": "심연",
+   "en": "abyss",
+   "added_ko": "심연 보라흑 가죽+보라금 테두리 · 보라 균열+청록 핵 발광 균열 핏줄(왕관·이마 밴드·양쪽) · 이마 중앙 뾰족 보라 수정 크레스트 · 대형 심연 보석(보라+청록 핵, 흑금 발톱 베젤) · 2단 암보라 날개(청록 발광 날) · 청록 발광 룬 · 수정 팁 꼬리"
+  }
+ },
+ "chroma_key": {
+  "default": "#FF00FF",
+  "green_tiers": [
+   "gi6",
+   "gi7",
+   "gi9"
+  ],
+  "green_reason": "진홍·보라·청록(번짐 우려) 등급은 magenta keyness(min(r,b)-g)가 하이라이트를 먹으므로 #00FF00 사용",
+  "key_changes": [
+   "gi5→gi6 (#FF00FF→#00FF00)",
+   "gi7→gi8 (#00FF00→#FF00FF)",
+   "gi8→gi9 (#FF00FF→#00FF00)"
+  ]
+ },
+ "chain": {
+  "rule": "gi0은 mini-apps/spine-demo/assets/helm.png 1장을 #FF00FF 1024x1024 캔버스(콘텐츠 h=820 중앙)에 합성한 것만 --edit 입력. gi(n)은 직전 gi(n-1) raw 1장만 크로마키로 뽑아(언프리멀티플라이·링 디스필·블리드) 새 타깃 키 캔버스에 재합성한 1장만 --edit 입력. 다른 레퍼런스 없음.",
+  "framing_target_h": [
+   828,
+   838,
+   848,
+   858,
+   870,
+   882,
+   894,
+   908,
+   924
+  ],
+  "framing_mode": "centered, target content height",
+  "steps": [
+   {
+    "tier": "gi0",
+    "edit_input": "ref/helm_on_mag.png"
+   },
+   {
+    "tier": "gi1",
+    "edit_input": "chain_in/helm_rogue_gi0_on_mag.png"
+   },
+   {
+    "tier": "gi2",
+    "edit_input": "chain_in/helm_rogue_gi1_on_mag.png"
+   },
+   {
+    "tier": "gi3",
+    "edit_input": "chain_in/helm_rogue_gi2_on_mag.png"
+   },
+   {
+    "tier": "gi4",
+    "edit_input": "chain_in/helm_rogue_gi3_on_mag.png"
+   },
+   {
+    "tier": "gi5",
+    "edit_input": "chain_in/helm_rogue_gi4_on_mag.png"
+   },
+   {
+    "tier": "gi6",
+    "edit_input": "chain_in/helm_rogue_gi5_on_grn.png"
+   },
+   {
+    "tier": "gi7",
+    "edit_input": "chain_in/helm_rogue_gi6_on_grn.png"
+   },
+   {
+    "tier": "gi8",
+    "edit_input": "chain_in/helm_rogue_gi7_on_mag.png"
+   },
+   {
+    "tier": "gi9",
+    "edit_input": "chain_in/helm_rogue_gi8_on_grn.png"
+   }
+  ]
+ },
+ "postprocess": "key_rgba → despill_boundary_ring → cleanup_components(최대 8-연결 컴포넌트만 유지·나머지 고립 섬 제거; 내부 소형 핀홀 ≤400px 이웃색으로 채움; 큰 열림부/얼굴 구멍은 투명 유지) → bleed_edge_colors → 알파 bbox 크롭 + 10px 투명 패딩",
+ "face_opening": {
+  "rule": "rogue/archer: helm.png와 동일한 열린 얼굴 아치 — 이마 라인이 수평, 양옆이 볼을 감싸고 아래가 열림(턱 막대 없음), 안쪽은 완전 투명(얼굴·눈·머리카락 베이크 없음). mage: 챙 아래 전체가 투명(쟀 아래 완전 열림, 챙 밑선 = brow line).",
+  "open_bottom": true,
+  "face_baked_inside": false
+ },
+ "monotonic": {
+  "rule": "content W, H, solid_px(alpha>=128) strictly increasing gi0<gi1<...<gi9",
+  "table": [
+   {
+    "gi": "gi0",
+    "W": 777,
+    "H": 706,
+    "solid_px": 232190,
+    "ok": null
+   },
+   {
+    "gi": "gi1",
+    "W": 911,
+    "H": 827,
+    "solid_px": 329890,
+    "ok": true
+   },
+   {
+    "gi": "gi2",
+    "W": 922,
+    "H": 839,
+    "solid_px": 353431,
+    "ok": true
+   },
+   {
+    "gi": "gi3",
+    "W": 932,
+    "H": 847,
+    "solid_px": 359861,
+    "ok": true
+   },
+   {
+    "gi": "gi4",
+    "W": 943,
+    "H": 857,
+    "solid_px": 402764,
+    "ok": true
+   },
+   {
+    "gi": "gi5",
+    "W": 956,
+    "H": 870,
+    "solid_px": 413841,
+    "ok": true
+   },
+   {
+    "gi": "gi6",
+    "W": 969,
+    "H": 882,
+    "solid_px": 427118,
+    "ok": true
+   },
+   {
+    "gi": "gi7",
+    "W": 982,
+    "H": 894,
+    "solid_px": 456023,
+    "ok": true
+   },
+   {
+    "gi": "gi8",
+    "W": 996,
+    "H": 934,
+    "solid_px": 470950,
+    "ok": true
+   },
+   {
+    "gi": "gi9",
+    "W": 1000,
+    "H": 939,
+    "solid_px": 474821,
+    "ok": true
+   }
+  ],
+  "all_strict": true
+ },
+ "deviations": [
+  "투과창(holes_total): 10장 전부 0 — 닫힌 내부 구멍 없음(얼굴 구멍은 아래로 열려 배경과 연결).",
+  "rogue gi0는 레퍼런스의 투구 깃털을 제거한 만큼 콘텐츠 높이가 706px로 작게 나와 gi0→gi1 증가율이 1.17/1.17로 큰 편(이후 1.01~1.03)."
+ ],
+ "count": 10,
+ "items": [
+  {
+   "id": "helm_rogue_gi0",
+   "part": "helm_rogue",
+   "gi_tier": "gi0",
+   "tier_name": "낡음/일반",
+   "tier_name_en": "worn common",
+   "raw_path": "raw/helm_rogue_gi0.png",
+   "png_path": "png/helm_rogue_gi0.png",
+   "bg_hex": "#FF00FF",
+   "key": "magenta",
+   "raw_size": [
+    1024,
+    1024
+   ],
+   "content_size": [
+    777,
+    706
+   ],
+   "output_size": [
+    797,
+    726
+   ],
+   "bbox_in_raw": [
+    126,
+    203,
+    903,
+    909
+   ],
+   "trim_box_in_raw": [
+    116,
+    193,
+    913,
+    919
+   ],
+   "padding_px": [
+    10,
+    10,
+    10,
+    10
+   ],
+   "pad_measured": [
+    10,
+    10,
+    10,
+    10
+   ],
+   "content_pct_of_canvas": [
+    75.9,
+    68.9
+   ],
+   "raw_sha256": "f3289496a65c16388436f3206cb7c265f55a035d8e48df395c704f5c6af19415",
+   "sha256": "71323669d340c404bfa6cb98ed8054f34447044ae4eea31fc1726f301071d6f4",
+   "input": {
+    "tier_input": "ref/helm_on_mag.png (mini-apps/spine-demo/assets/helm.png content h=820 on #FF00FF 1024x1024)",
+    "framing": "helm.png content h=820 centered"
+   },
+   "growth_vs_prev": null,
+   "monotonic_ok": null,
+   "anchor": {
+    "open_canvas_px": [
+     598.7,
+     730.1
+    ],
+    "open_in_trimmed_png_px": [
+     482.7,
+     537.1
+    ],
+    "open_norm_trimmed": [
+     0.6056,
+     0.7398
+    ]
+   },
+   "design_added_ko": "기초 — 낡은 갈색 가죽 후드(금속·장식 0) · 코스 박음질·가죽 패치·주름/긁힘 · 뒤로 늘어진 처진 가죽 꼬리 · 롤 가죽 얼굴 테두리",
+   "qa": {
+    "bg_key": "#FF00FF",
+    "residual_chroma_px": 0,
+    "leftover_bg_px": 0,
+    "edge_keyness_p90": 0.0,
+    "edge_keyness_mean": -2.43,
+    "edge_keyness_max": 6.0,
+    "edge_green_artifact_px": 0,
+    "edge_magenta_artifact_px": 15,
+    "components_n": 1,
+    "components_top": [
+     232190
+    ],
+    "pruned_stray_px": 0,
+    "pinholes_filled": 0,
+    "pinholes_filled_px": 0,
+    "openings_kept": [],
+    "holes_total": 0,
+    "holes": [],
+    "solid_px": 232190,
+    "coverage_pct": 22.1,
+    "pad_px": 10,
+    "ring_despill_px": 3555
+   }
+  },
+  {
+   "id": "helm_rogue_gi1",
+   "part": "helm_rogue",
+   "gi_tier": "gi1",
+   "tier_name": "튼튼",
+   "tier_name_en": "sturdy",
+   "raw_path": "raw/helm_rogue_gi1.png",
+   "png_path": "png/helm_rogue_gi1.png",
+   "bg_hex": "#FF00FF",
+   "key": "magenta",
+   "raw_size": [
+    1024,
+    1024
+   ],
+   "content_size": [
+    911,
+    827
+   ],
+   "output_size": [
+    931,
+    847
+   ],
+   "bbox_in_raw": [
+    56,
+    99,
+    967,
+    926
+   ],
+   "trim_box_in_raw": [
+    46,
+    89,
+    977,
+    936
+   ],
+   "padding_px": [
+    10,
+    10,
+    10,
+    10
+   ],
+   "pad_measured": [
+    10,
+    10,
+    10,
+    10
+   ],
+   "content_pct_of_canvas": [
+    89.0,
+    80.8
+   ],
+   "raw_sha256": "f3f9dd1a40d79133c6d4bb927a26ea278e531fc92e4b82db0357482bffb4f567",
+   "sha256": "a57b728264d7e3f5cc7346e605579be7545a7785f08277408c1ebb3cb64d9328",
+   "input": {
+    "tier_input": "raw/helm_rogue_gi0.png keyed -> re-composited on target key 1024x1024",
+    "framing": "content h=828 px centered"
+   },
+   "growth_vs_prev": {
+    "w_ratio": 1.1725,
+    "h_ratio": 1.1714,
+    "solid_ratio": 1.4208,
+    "strict_w": true,
+    "strict_h": true,
+    "strict_solid": true
+   },
+   "monotonic_ok": true,
+   "anchor": {
+    "open_canvas_px": [
+     598.7,
+     730.1
+    ],
+    "open_in_trimmed_png_px": [
+     552.7,
+     641.1
+    ],
+    "open_norm_trimmed": [
+     0.5937,
+     0.7569
+    ]
+   },
+   "design_added_ko": "깔끔한 중갈색 가죽(패치·긁힘 제거) · 접어 올린 두꺼운 롤 가죽 이마 밴드 + 무광 철 리벳 · 꼬리 가죽 커프스+리벳 · 왕관 능선 솔기 · 뒤쪽 가죽 매듭 끈",
+   "qa": {
+    "bg_key": "#FF00FF",
+    "residual_chroma_px": 0,
+    "leftover_bg_px": 0,
+    "edge_keyness_p90": 0.0,
+    "edge_keyness_mean": -1.89,
+    "edge_keyness_max": 6.0,
+    "edge_green_artifact_px": 0,
+    "edge_magenta_artifact_px": 24,
+    "components_n": 1,
+    "components_top": [
+     329890
+    ],
+    "pruned_stray_px": 0,
+    "pinholes_filled": 0,
+    "pinholes_filled_px": 0,
+    "openings_kept": [],
+    "holes_total": 0,
+    "holes": [],
+    "solid_px": 329890,
+    "coverage_pct": 31.5,
+    "pad_px": 10,
+    "ring_despill_px": 4671
+   }
+  },
+  {
+   "id": "helm_rogue_gi2",
+   "part": "helm_rogue",
+   "gi_tier": "gi2",
+   "tier_name": "고급",
+   "tier_name_en": "advanced",
+   "raw_path": "raw/helm_rogue_gi2.png",
+   "png_path": "png/helm_rogue_gi2.png",
+   "bg_hex": "#FF00FF",
+   "key": "magenta",
+   "raw_size": [
+    1024,
+    1024
+   ],
+   "content_size": [
+    922,
+    839
+   ],
+   "output_size": [
+    942,
+    859
+   ],
+   "bbox_in_raw": [
+    50,
+    93,
+    972,
+    932
+   ],
+   "trim_box_in_raw": [
+    40,
+    83,
+    982,
+    942
+   ],
+   "padding_px": [
+    10,
+    10,
+    10,
+    10
+   ],
+   "pad_measured": [
+    10,
+    10,
+    10,
+    10
+   ],
+   "content_pct_of_canvas": [
+    90.0,
+    81.9
+   ],
+   "raw_sha256": "7b1ae03d8a5dcc4d0b39bee7bf7240f226ec74f08c49259646ed572f86240411",
+   "sha256": "1f6921b8e6687a2b6ce87c4020e34a9f8ca558206e26d9bef688db2d1a74eab2",
+   "input": {
+    "tier_input": "raw/helm_rogue_gi1.png keyed -> re-composited on target key 1024x1024",
+    "framing": "content h=838 px centered"
+   },
+   "growth_vs_prev": {
+    "w_ratio": 1.0121,
+    "h_ratio": 1.0145,
+    "solid_ratio": 1.0714,
+    "strict_w": true,
+    "strict_h": true,
+    "strict_solid": true
+   },
+   "monotonic_ok": true,
+   "anchor": {
+    "open_canvas_px": [
+     598.7,
+     730.1
+    ],
+    "open_in_trimmed_png_px": [
+     558.7,
+     647.1
+    ],
+    "open_norm_trimmed": [
+     0.5931,
+     0.7533
+    ]
+   },
+   "design_added_ko": "청동 방패형 이마 버클 판+리벳 3 · 얼굴 테두리 청동 테두리 장식 · 관자놀이 청동 스터드 열 · 가죽 음각 스크롤 문양 · 청동 꼬리 링·술 캡 · 더 진한 적갈 가죽",
+   "qa": {
+    "bg_key": "#FF00FF",
+    "residual_chroma_px": 0,
+    "leftover_bg_px": 0,
+    "edge_keyness_p90": 0.0,
+    "edge_keyness_mean": -2.63,
+    "edge_keyness_max": 6.0,
+    "edge_green_artifact_px": 0,
+    "edge_magenta_artifact_px": 7,
+    "components_n": 1,
+    "components_top": [
+     353431
+    ],
+    "pruned_stray_px": 0,
+    "pinholes_filled": 1,
+    "pinholes_filled_px": 220,
+    "openings_kept": [],
+    "holes_total": 0,
+    "holes": [],
+    "solid_px": 353431,
+    "coverage_pct": 33.7,
+    "pad_px": 10,
+    "ring_despill_px": 5118
+   }
+  },
+  {
+   "id": "helm_rogue_gi3",
+   "part": "helm_rogue",
+   "gi_tier": "gi3",
+   "tier_name": "희귀",
+   "tier_name_en": "rare",
+   "raw_path": "raw/helm_rogue_gi3.png",
+   "png_path": "png/helm_rogue_gi3.png",
+   "bg_hex": "#FF00FF",
+   "key": "magenta",
+   "raw_size": [
+    1024,
+    1024
+   ],
+   "content_size": [
+    932,
+    847
+   ],
+   "output_size": [
+    952,
+    867
+   ],
+   "bbox_in_raw": [
+    46,
+    88,
+    978,
+    935
+   ],
+   "trim_box_in_raw": [
+    36,
+    78,
+    988,
+    945
+   ],
+   "padding_px": [
+    10,
+    10,
+    10,
+    10
+   ],
+   "pad_measured": [
+    10,
+    10,
+    10,
+    10
+   ],
+   "content_pct_of_canvas": [
+    91.0,
+    82.7
+   ],
+   "raw_sha256": "280f27fabf01ded9c50d88b5abd242c3d4ee5d2e35500e13d156de5e09e43428",
+   "sha256": "7a1f9f5f670243ef6aa1656b81d19f6bc4ad89fe163ef291075c83d632d2580e",
+   "input": {
+    "tier_input": "raw/helm_rogue_gi2.png keyed -> re-composited on target key 1024x1024",
+    "framing": "content h=848 px centered"
+   },
+   "growth_vs_prev": {
+    "w_ratio": 1.0108,
+    "h_ratio": 1.0095,
+    "solid_ratio": 1.0182,
+    "strict_w": true,
+    "strict_h": true,
+    "strict_solid": true
+   },
+   "monotonic_ok": true,
+   "anchor": {
+    "open_canvas_px": [
+     598.7,
+     730.1
+    ],
+    "open_in_trimmed_png_px": [
+     562.7,
+     652.1
+    ],
+    "open_norm_trimmed": [
+     0.5911,
+     0.7521
+    ]
+   },
+   "design_added_ko": "짙은 미드나잇 블루 염색 가죽 · 서리청 강철 이마 판(베벨·음각 선) · 얼굴 테두리 안쪽 서리청 강철 에징 · 강철 리벳·스터드 · 꼬리 강철 링 · 가죽 서리 문양 (보석 0)",
+   "qa": {
+    "bg_key": "#FF00FF",
+    "residual_chroma_px": 0,
+    "leftover_bg_px": 0,
+    "edge_keyness_p90": 5.0,
+    "edge_keyness_mean": 1.78,
+    "edge_keyness_max": 6.0,
+    "edge_green_artifact_px": 0,
+    "edge_magenta_artifact_px": 2196,
+    "components_n": 1,
+    "components_top": [
+     359861
+    ],
+    "pruned_stray_px": 0,
+    "pinholes_filled": 1,
+    "pinholes_filled_px": 300,
+    "openings_kept": [],
+    "holes_total": 0,
+    "holes": [],
+    "solid_px": 359861,
+    "coverage_pct": 34.3,
+    "pad_px": 10,
+    "ring_despill_px": 3436
+   }
+  },
+  {
+   "id": "helm_rogue_gi4",
+   "part": "helm_rogue",
+   "gi_tier": "gi4",
+   "tier_name": "영웅",
+   "tier_name_en": "hero",
+   "raw_path": "raw/helm_rogue_gi4.png",
+   "png_path": "png/helm_rogue_gi4.png",
+   "bg_hex": "#FF00FF",
+   "key": "magenta",
+   "raw_size": [
+    1024,
+    1024
+   ],
+   "content_size": [
+    943,
+    857
+   ],
+   "output_size": [
+    963,
+    877
+   ],
+   "bbox_in_raw": [
+    41,
+    84,
+    984,
+    941
+   ],
+   "trim_box_in_raw": [
+    31,
+    74,
+    994,
+    951
+   ],
+   "padding_px": [
+    10,
+    10,
+    10,
+    10
+   ],
+   "pad_measured": [
+    10,
+    10,
+    10,
+    10
+   ],
+   "content_pct_of_canvas": [
+    92.1,
+    83.7
+   ],
+   "raw_sha256": "b56bfd4b2318463a3509e0b76656c83b0df2532fe15cf2daf6d92aa94f3bf110",
+   "sha256": "c39f8be36db040083a728273b8ea4b149ad74ff7b73aa909390d0ce713bcef17",
+   "input": {
+    "tier_input": "raw/helm_rogue_gi3.png keyed -> re-composited on target key 1024x1024",
+    "framing": "content h=858 px centered"
+   },
+   "growth_vs_prev": {
+    "w_ratio": 1.0118,
+    "h_ratio": 1.0118,
+    "solid_ratio": 1.1192,
+    "strict_w": true,
+    "strict_h": true,
+    "strict_solid": true
+   },
+   "monotonic_ok": true,
+   "anchor": {
+    "open_canvas_px": [
+     598.7,
+     730.1
+    ],
+    "open_in_trimmed_png_px": [
+     567.7,
+     656.1
+    ],
+    "open_norm_trimmed": [
+     0.5895,
+     0.7481
+    ]
+   },
+   "design_added_ko": "은장 각진 이마 크레스트(중앙 뾰족 피크·스크롤 테두리) · 중앙 은 세팅 블루 사파이어 보석 1개 · 관자놀이 은 플레이트·은 버클 · 은사 스크롤 자수 · 네이비 가죽+은 파이핑 롤 밴드 · 은 팁 꼬리",
+   "qa": {
+    "bg_key": "#FF00FF",
+    "residual_chroma_px": 0,
+    "leftover_bg_px": 0,
+    "edge_keyness_p90": 3.0,
+    "edge_keyness_mean": 0.74,
+    "edge_keyness_max": 6.0,
+    "edge_green_artifact_px": 16,
+    "edge_magenta_artifact_px": 385,
+    "components_n": 1,
+    "components_top": [
+     402764
+    ],
+    "pruned_stray_px": 0,
+    "pinholes_filled": 0,
+    "pinholes_filled_px": 0,
+    "openings_kept": [],
+    "holes_total": 0,
+    "holes": [],
+    "solid_px": 402764,
+    "coverage_pct": 38.4,
+    "pad_px": 10,
+    "ring_despill_px": 3860
+   }
+  },
+  {
+   "id": "helm_rogue_gi5",
+   "part": "helm_rogue",
+   "gi_tier": "gi5",
+   "tier_name": "고대",
+   "tier_name_en": "ancient",
+   "raw_path": "raw/helm_rogue_gi5.png",
+   "png_path": "png/helm_rogue_gi5.png",
+   "bg_hex": "#FF00FF",
+   "key": "magenta",
+   "raw_size": [
+    1024,
+    1024
+   ],
+   "content_size": [
+    956,
+    870
+   ],
+   "output_size": [
+    976,
+    890
+   ],
+   "bbox_in_raw": [
+    33,
+    77,
+    989,
+    947
+   ],
+   "trim_box_in_raw": [
+    23,
+    67,
+    999,
+    957
+   ],
+   "padding_px": [
+    10,
+    10,
+    10,
+    10
+   ],
+   "pad_measured": [
+    10,
+    10,
+    10,
+    10
+   ],
+   "content_pct_of_canvas": [
+    93.4,
+    85.0
+   ],
+   "raw_sha256": "c03dba56f3ee6223d1a9f2f1f1ef31623031895240c1c0aa2b8a3aeda16ac894",
+   "sha256": "468e20fd8892e63ad9cfea24bbd849f2b98362296e1fc358298d8b4833e1aa46",
+   "input": {
+    "tier_input": "raw/helm_rogue_gi4.png keyed -> re-composited on target key 1024x1024",
+    "framing": "content h=870 px centered"
+   },
+   "growth_vs_prev": {
+    "w_ratio": 1.0138,
+    "h_ratio": 1.0152,
+    "solid_ratio": 1.0275,
+    "strict_w": true,
+    "strict_h": true,
+    "strict_solid": true
+   },
+   "monotonic_ok": true,
+   "anchor": {
+    "open_canvas_px": [
+     598.7,
+     730.1
+    ],
+    "open_in_trimmed_png_px": [
+     575.7,
+     663.1
+    ],
+    "open_norm_trimmed": [
+     0.5899,
+     0.7451
+    ]
+   },
+   "design_added_ko": "숯검정 가죽+흑철 두개골 판(금 테두리) · 흑철 이마 판에 각진 고대 금 룬 각인 시작 · 금 세팅 호박금 보석 1개 · 금 버클·리벳·금사 박음질 · 금 스크롤 음각 · 숯검정 가죽",
+   "qa": {
+    "bg_key": "#FF00FF",
+    "residual_chroma_px": 0,
+    "leftover_bg_px": 0,
+    "edge_keyness_p90": 3.0,
+    "edge_keyness_mean": 0.93,
+    "edge_keyness_max": 6.0,
+    "edge_green_artifact_px": 67,
+    "edge_magenta_artifact_px": 712,
+    "components_n": 1,
+    "components_top": [
+     413841
+    ],
+    "pruned_stray_px": 0,
+    "pinholes_filled": 0,
+    "pinholes_filled_px": 0,
+    "openings_kept": [],
+    "holes_total": 0,
+    "holes": [],
+    "solid_px": 413841,
+    "coverage_pct": 39.5,
+    "pad_px": 10,
+    "ring_despill_px": 4082
+   }
+  },
+  {
+   "id": "helm_rogue_gi6",
+   "part": "helm_rogue",
+   "gi_tier": "gi6",
+   "tier_name": "전설",
+   "tier_name_en": "legendary",
+   "raw_path": "raw/helm_rogue_gi6.png",
+   "png_path": "png/helm_rogue_gi6.png",
+   "bg_hex": "#00FF00",
+   "key": "green",
+   "raw_size": [
+    1024,
+    1024
+   ],
+   "content_size": [
+    969,
+    882
+   ],
+   "output_size": [
+    989,
+    902
+   ],
+   "bbox_in_raw": [
+    27,
+    71,
+    996,
+    953
+   ],
+   "trim_box_in_raw": [
+    17,
+    61,
+    1006,
+    963
+   ],
+   "padding_px": [
+    10,
+    10,
+    10,
+    10
+   ],
+   "pad_measured": [
+    10,
+    10,
+    10,
+    10
+   ],
+   "content_pct_of_canvas": [
+    94.6,
+    86.1
+   ],
+   "raw_sha256": "63bb294fc791f584d93822f0ca2a1a49c07702a11293c915d593803a589235ba",
+   "sha256": "34ceea1653698d86add25ae6bb1f70c459333baf116b225db62a843f4e889f73",
+   "input": {
+    "tier_input": "raw/helm_rogue_gi5.png keyed -> re-composited on target key 1024x1024",
+    "framing": "content h=882 px centered"
+   },
+   "growth_vs_prev": {
+    "w_ratio": 1.0136,
+    "h_ratio": 1.0138,
+    "solid_ratio": 1.0321,
+    "strict_w": true,
+    "strict_h": true,
+    "strict_solid": true
+   },
+   "monotonic_ok": true,
+   "anchor": {
+    "open_canvas_px": [
+     598.7,
+     730.1
+    ],
+    "open_in_trimmed_png_px": [
+     581.7,
+     669.1
+    ],
+    "open_norm_trimmed": [
+     0.5882,
+     0.7418
+    ]
+   },
+   "design_added_ko": "진홍 가죽+화려한 금 필리그리 얼굴 테두리 · 금 프레임 발광 진홍 룬 열(이마 밴드·관자놀이) · 대형 진홍 보석+금 세팅, 관자놀이 진홍 보석 스터드 · 금 날개 필리그리 모서리 · 금테 진홍 왕관 판 · 금 링 꼬리",
+   "qa": {
+    "bg_key": "#00FF00",
+    "residual_chroma_px": 0,
+    "leftover_bg_px": 0,
+    "edge_keyness_p90": -3.0,
+    "edge_keyness_mean": -8.38,
+    "edge_keyness_max": 4.0,
+    "edge_green_artifact_px": 0,
+    "edge_magenta_artifact_px": 274,
+    "components_n": 1,
+    "components_top": [
+     427118
+    ],
+    "pruned_stray_px": 0,
+    "pinholes_filled": 1,
+    "pinholes_filled_px": 249,
+    "openings_kept": [],
+    "holes_total": 0,
+    "holes": [],
+    "solid_px": 427118,
+    "coverage_pct": 40.7,
+    "pad_px": 10,
+    "ring_despill_px": 6265
+   }
+  },
+  {
+   "id": "helm_rogue_gi7",
+   "part": "helm_rogue",
+   "gi_tier": "gi7",
+   "tier_name": "신화",
+   "tier_name_en": "mythic",
+   "raw_path": "raw/helm_rogue_gi7.png",
+   "png_path": "png/helm_rogue_gi7.png",
+   "bg_hex": "#00FF00",
+   "key": "green",
+   "raw_size": [
+    1024,
+    1024
+   ],
+   "content_size": [
+    982,
+    894
+   ],
+   "output_size": [
+    1002,
+    914
+   ],
+   "bbox_in_raw": [
+    21,
+    65,
+    1003,
+    959
+   ],
+   "trim_box_in_raw": [
+    11,
+    55,
+    1013,
+    969
+   ],
+   "padding_px": [
+    10,
+    10,
+    10,
+    10
+   ],
+   "pad_measured": [
+    10,
+    10,
+    10,
+    10
+   ],
+   "content_pct_of_canvas": [
+    95.9,
+    87.3
+   ],
+   "raw_sha256": "eab22a1ccbeb7f74de6becbf1fd51033e13eb84b465b4dfb9a10c22a173eca0a",
+   "sha256": "748cd90d1c0db06b9091438d2f64a85ee31677432276ddf31a6bbb38ee992955",
+   "input": {
+    "tier_input": "raw/helm_rogue_gi6.png keyed -> re-composited on target key 1024x1024",
+    "framing": "content h=894 px centered"
+   },
+   "growth_vs_prev": {
+    "w_ratio": 1.0134,
+    "h_ratio": 1.0136,
+    "solid_ratio": 1.0677,
+    "strict_w": true,
+    "strict_h": true,
+    "strict_solid": true
+   },
+   "monotonic_ok": true,
+   "anchor": {
+    "open_canvas_px": [
+     598.7,
+     730.1
+    ],
+    "open_in_trimmed_png_px": [
+     587.7,
+     675.1
+    ],
+    "open_norm_trimmed": [
+     0.5865,
+     0.7386
+    ]
+   },
+   "design_added_ko": "관자놀이 양쪽 2단 금테 진홍 날개 지느러미(큰 위 날개+작은 아래 날개) · 다층 발광 진홍 룬(이마 밴드+왕관 판+관자놀이) · 더 큰 진홍 보석(금 태양 베젤)+소형 보석 4개 · 금 스크롤 필리그리·금 피핑 · 금 왕관형 이마 크레스트 · 겹친 금테 맨틀단",
+   "qa": {
+    "bg_key": "#00FF00",
+    "residual_chroma_px": 0,
+    "leftover_bg_px": 0,
+    "edge_keyness_p90": 0.0,
+    "edge_keyness_mean": -5.92,
+    "edge_keyness_max": 3.0,
+    "edge_green_artifact_px": 0,
+    "edge_magenta_artifact_px": 24,
+    "components_n": 1,
+    "components_top": [
+     456023
+    ],
+    "pruned_stray_px": 0,
+    "pinholes_filled": 0,
+    "pinholes_filled_px": 0,
+    "openings_kept": [],
+    "holes_total": 0,
+    "holes": [],
+    "solid_px": 456023,
+    "coverage_pct": 43.5,
+    "pad_px": 10,
+    "ring_despill_px": 6883
+   }
+  },
+  {
+   "id": "helm_rogue_gi8",
+   "part": "helm_rogue",
+   "gi_tier": "gi8",
+   "tier_name": "태초",
+   "tier_name_en": "primordial",
+   "raw_path": "raw/helm_rogue_gi8.png",
+   "png_path": "png/helm_rogue_gi8.png",
+   "bg_hex": "#FF00FF",
+   "key": "magenta",
+   "raw_size": [
+    1024,
+    1024
+   ],
+   "content_size": [
+    996,
+    934
+   ],
+   "output_size": [
+    1016,
+    954
+   ],
+   "bbox_in_raw": [
+    14,
+    31,
+    1010,
+    965
+   ],
+   "trim_box_in_raw": [
+    4,
+    21,
+    1020,
+    975
+   ],
+   "padding_px": [
+    10,
+    10,
+    10,
+    10
+   ],
+   "pad_measured": [
+    10,
+    10,
+    10,
+    10
+   ],
+   "content_pct_of_canvas": [
+    97.3,
+    91.2
+   ],
+   "raw_sha256": "b3e79c68025765f0c74694c8fade44fd6cc3e605c157824e6dee0e029eef39b3",
+   "sha256": "d131b5b57b9f0dab47afd278297237e2861d2ce4be6828f6857af27a28a260f9",
+   "input": {
+    "tier_input": "raw/helm_rogue_gi7.png keyed -> re-composited on target key 1024x1024",
+    "framing": "content h=908 px centered"
+   },
+   "growth_vs_prev": {
+    "w_ratio": 1.0143,
+    "h_ratio": 1.0447,
+    "solid_ratio": 1.0327,
+    "strict_w": true,
+    "strict_h": true,
+    "strict_solid": true
+   },
+   "monotonic_ok": true,
+   "anchor": {
+    "open_canvas_px": [
+     598.7,
+     730.1
+    ],
+    "open_in_trimmed_png_px": [
+     594.7,
+     709.1
+    ],
+    "open_norm_trimmed": [
+     0.5853,
+     0.7433
+    ]
+   },
+   "design_added_ko": "금백 신광 가죽 후드(아이보리+옅은 금 판) · 금백 왕관 크레스트(5개 뾰족 왕관 끝) · 양쪽 2단 금백 날개 · 태양 광선 발광 금백 룬 · 대형 금백 보석(태양 베젤)+소형 보석 · 금백 얼굴 테두리·꼬리",
+   "qa": {
+    "bg_key": "#FF00FF",
+    "residual_chroma_px": 0,
+    "leftover_bg_px": 0,
+    "edge_keyness_p90": -5.0,
+    "edge_keyness_mean": -10.4,
+    "edge_keyness_max": 0.0,
+    "edge_green_artifact_px": 0,
+    "edge_magenta_artifact_px": 0,
+    "components_n": 1,
+    "components_top": [
+     470950
+    ],
+    "pruned_stray_px": 0,
+    "pinholes_filled": 3,
+    "pinholes_filled_px": 184,
+    "openings_kept": [],
+    "holes_total": 0,
+    "holes": [],
+    "solid_px": 470950,
+    "coverage_pct": 44.9,
+    "pad_px": 10,
+    "ring_despill_px": 6992
+   }
+  },
+  {
+   "id": "helm_rogue_gi9",
+   "part": "helm_rogue",
+   "gi_tier": "gi9",
+   "tier_name": "심연",
+   "tier_name_en": "abyss",
+   "raw_path": "raw/helm_rogue_gi9.png",
+   "png_path": "png/helm_rogue_gi9.png",
+   "bg_hex": "#00FF00",
+   "key": "green",
+   "raw_size": [
+    1024,
+    1024
+   ],
+   "content_size": [
+    1000,
+    939
+   ],
+   "output_size": [
+    1020,
+    959
+   ],
+   "bbox_in_raw": [
+    12,
+    42,
+    1012,
+    981
+   ],
+   "trim_box_in_raw": [
+    2,
+    32,
+    1022,
+    991
+   ],
+   "padding_px": [
+    10,
+    10,
+    10,
+    10
+   ],
+   "pad_measured": [
+    10,
+    10,
+    10,
+    10
+   ],
+   "content_pct_of_canvas": [
+    97.7,
+    91.7
+   ],
+   "raw_sha256": "6b6fb7453d7b8551614438b7e89d911ac630352e772e528764404e7670b74f73",
+   "sha256": "aa9a976b9ae8d56dfd4cd31f8b343eb547d62c3bde4502903244546fb7c1ff8b",
+   "input": {
+    "tier_input": "raw/helm_rogue_gi8.png keyed -> re-composited on target key 1024x1024",
+    "framing": "content h=924 px centered"
+   },
+   "growth_vs_prev": {
+    "w_ratio": 1.004,
+    "h_ratio": 1.0054,
+    "solid_ratio": 1.0082,
+    "strict_w": true,
+    "strict_h": true,
+    "strict_solid": true
+   },
+   "monotonic_ok": true,
+   "anchor": {
+    "open_canvas_px": [
+     598.7,
+     730.1
+    ],
+    "open_in_trimmed_png_px": [
+     596.7,
+     698.1
+    ],
+    "open_norm_trimmed": [
+     0.585,
+     0.7279
+    ]
+   },
+   "design_added_ko": "심연 보라흑 가죽+보라금 테두리 · 보라 균열+청록 핵 발광 균열 핏줄(왕관·이마 밴드·양쪽) · 이마 중앙 뾰족 보라 수정 크레스트 · 대형 심연 보석(보라+청록 핵, 흑금 발톱 베젤) · 2단 암보라 날개(청록 발광 날) · 청록 발광 룬 · 수정 팁 꼬리",
+   "qa": {
+    "bg_key": "#00FF00",
+    "residual_chroma_px": 0,
+    "leftover_bg_px": 0,
+    "edge_keyness_p90": -4.0,
+    "edge_keyness_mean": -11.05,
+    "edge_keyness_max": 6.0,
+    "edge_green_artifact_px": 106,
+    "edge_magenta_artifact_px": 3845,
+    "components_n": 1,
+    "components_top": [
+     474821
+    ],
+    "pruned_stray_px": 0,
+    "pinholes_filled": 1,
+    "pinholes_filled_px": 337,
+    "openings_kept": [],
+    "holes_total": 0,
+    "holes": [],
+    "solid_px": 474821,
+    "coverage_pct": 45.3,
+    "pad_px": 10,
+    "ring_despill_px": 6946
+   }
+  }
+ ]
+}

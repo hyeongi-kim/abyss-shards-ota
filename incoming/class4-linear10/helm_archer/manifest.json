@@ -1,0 +1,1266 @@
+{
+ "task": "4-class expansion headgear — helm_archer 10-tier (gi0..gi9) linear --edit evolution chain, chroma-key cutout parts",
+ "species": "helm_archer",
+ "class_ko": "궁수",
+ "material_ko": "경갑 (가죽 레인저 캡/깃털 투구/경갑 오픈헬름)",
+ "name_en": "archer ranger cap / feathered light open helm",
+ "summary_ko": "궁수 — 가죽 레인저 캡+깃털에서 시작해 청동 → 서리청 강철 → 은장+블루 사파이어 → 흑철+금 바람 룬 → 진홍·금 날개 깃털 → 2단 날개 깃털 크레스트 → 금백 깃털 왕관 → 심연 보라·청록 날개.",
+ "repo": "hyeongi-kim/abyss-shards-ota (NOT pushed)",
+ "produced_at": "2026-12-31T11:34:27+09:00",
+ "spec_reference": ".work-class4-samples/class4-rig-spec.md §8 + mini-apps/spine-demo/assets/helm.png (3/4 우측 시선, 앞 brow 라인 수평, SD 2등신 머리 열림 아치, 짙은 갈색 외곽선)",
+ "design_ladder": {
+  "0": {
+   "ko": "낡음/일반",
+   "en": "worn common",
+   "added_ko": "기초 — 낡은 갈색 가죽 레인저 캡(접힌 커프스·귀 옆 가죽 플랩, 금속 장식 0) · 왼쪽 관자놀이에 회갈색 깃털 1장 · 거친 박음질·패치·긁힘 · 롤 가죽 얼굴 테두리"
+  },
+  "1": {
+   "ko": "튼튼",
+   "en": "sturdy",
+   "added_ko": "깔끔한 황갈 가죽 캡 · 이마를 가로지르는 깔끔한 접힌 커프스 밴드+연한 십자 박음질 · 왼쪽 관자놀이에 창백한 깃털 2장(긴 것+짧은 것)+가죽 감개+무광 철 리벳 · 왕관 솔기 · 가죽 탭 끝"
+  },
+  "2": {
+   "ko": "고급",
+   "en": "advanced",
+   "added_ko": "청동 이마 밴드+중앙 청동 잎 배지 · 밴드·커프스 청동 리벳 · 깃털 2장(적동색+크림색)+청동 깃털 클래스프 · 가죽 커프스 바람 소용돌이 음각 · 청동 파이핑 · 더 진한 밤갈색 가죽 (보석 0)"
+  },
+  "3": {
+   "ko": "희귀",
+   "en": "rare",
+   "added_ko": "차가운 슬레이트블루 가죽 · 서리청 강철 이마 가드(중앙 작은 뾰족 피크·베벨 날) · 은 리벳 · 얼음빛 청백 날개 깃털 한 쌍 · 귀 옆 플랩 강철 에징 스트립 · 서리 바람 문양 자수 (보석 0)"
+  },
+  "4": {
+   "ko": "영웅",
+   "en": "hero",
+   "added_ko": "은장 이마 판(위로 솟은 중앙 피크·스크롤 테두리) · 중앙 은 세팅 블루 사파이어 보석 1개 · 은 관자놀이 가드(네이비 가죽 위) · 은사 바람 스크롤 자수 · 2단 창백한 하늘빛 날개 깃털 · 은 깃털 링·은 팁 깃대"
+  },
+  "5": {
+   "ko": "고대",
+   "en": "ancient",
+   "added_ko": "흑철 오픈헬름 두개골 캡+금 테두리 · 금 이마 밴드에 금 바람 스크롤 문양+각진 고대 금 룬 각인 시작 · 금 세팅 호박금 보석 1개 · 흑철 관자놀이 판 · 금 깃털 핀 · 상아금 날개 깃털 한 쌍 · 금 리벳"
+  },
+  "6": {
+   "ko": "전설",
+   "en": "legendary",
+   "added_ko": "진홍 가죽+화려한 금 오픈헬름 이마 왕관 · 금 이마 밴드에 발광 진홍 바람 룬 열 · 금 세팅 대형 진홍 루비 · 양쪽 관자놀이 2장씩 금팁 진홍 날개 깃털 · 금 필리그리·금 깃털 홀더·금 리벳"
+  },
+  "7": {
+   "ko": "신화",
+   "en": "mythic",
+   "added_ko": "양쪽 2단 금테 진홍 날개 깃털 크레스트(큰 위 날개+작은 아래 날개) · 다층 발광 진홍 룬(이마 왕관·왕관 판) · 더 큰 루비+진홍 보석 스터드 · 화려한 금 필리그리 왕관 크레스트·금 왕관 판 · 깃털 장식 이마 밴드"
+  },
+  "8": {
+   "ko": "태초",
+   "en": "primordial",
+   "added_ko": "금백 신광 경갑 투구(아이보리 금 판+밝은 금백 날) · 이마에 금백 깃털 왕관/태양 광선 디아뎀 · 양쪽 2단 금백 날개 깃털 · 발광 금백 바람 룬 · 대형 금백 보석(태양 베젤)+소형 보석 · 금백 깃대"
+  },
+  "9": {
+   "ko": "심연",
+   "en": "abyss",
+   "added_ko": "심연 보라흑 경갑 투구+보라금 테두리 · 보라 균열+청록 핵 발광 균열 핏줄(왕관·이마) · 양쪽 2단 암보라 날개 깃털(청록 발광 날) · 이마 중앙 뾰족 보라 수정 크레스트 · 대형 심연 보석(보라+청록 핵, 흑금 발톱 베젤) · 청록 발광 바람 룬"
+  }
+ },
+ "chroma_key": {
+  "default": "#FF00FF",
+  "green_tiers": [
+   "gi6",
+   "gi7",
+   "gi9"
+  ],
+  "green_reason": "진홍·보라·청록(번짐 우려) 등급은 magenta keyness(min(r,b)-g)가 하이라이트를 먹으므로 #00FF00 사용",
+  "key_changes": [
+   "gi5→gi6 (#FF00FF→#00FF00)",
+   "gi7→gi8 (#00FF00→#FF00FF)",
+   "gi8→gi9 (#FF00FF→#00FF00)"
+  ]
+ },
+ "chain": {
+  "rule": "gi0은 mini-apps/spine-demo/assets/helm.png 1장을 #FF00FF 1024x1024 캔버스(콘텐츠 h=820 중앙)에 합성한 것만 --edit 입력. gi(n)은 직전 gi(n-1) raw 1장만 크로마키로 뽑아(언프리멀티플라이·링 디스필·블리드) 새 타깃 키 캔버스에 재합성한 1장만 --edit 입력. 다른 레퍼런스 없음.",
+  "framing_target_h": [
+   828,
+   838,
+   848,
+   858,
+   870,
+   882,
+   894,
+   908,
+   924
+  ],
+  "framing_mode": "centered, target content height",
+  "steps": [
+   {
+    "tier": "gi0",
+    "edit_input": "ref/helm_on_mag.png"
+   },
+   {
+    "tier": "gi1",
+    "edit_input": "chain_in/helm_archer_gi0_on_mag.png"
+   },
+   {
+    "tier": "gi2",
+    "edit_input": "chain_in/helm_archer_gi1_on_mag.png"
+   },
+   {
+    "tier": "gi3",
+    "edit_input": "chain_in/helm_archer_gi2_on_mag.png"
+   },
+   {
+    "tier": "gi4",
+    "edit_input": "chain_in/helm_archer_gi3_on_mag.png"
+   },
+   {
+    "tier": "gi5",
+    "edit_input": "chain_in/helm_archer_gi4_on_mag.png"
+   },
+   {
+    "tier": "gi6",
+    "edit_input": "chain_in/helm_archer_gi5_on_grn.png"
+   },
+   {
+    "tier": "gi7",
+    "edit_input": "chain_in/helm_archer_gi6_on_grn.png"
+   },
+   {
+    "tier": "gi8",
+    "edit_input": "chain_in/helm_archer_gi7_on_mag.png"
+   },
+   {
+    "tier": "gi9",
+    "edit_input": "chain_in/helm_archer_gi8_on_grn.png"
+   }
+  ]
+ },
+ "postprocess": "key_rgba → despill_boundary_ring → cleanup_components(최대 8-연결 컴포넌트만 유지·나머지 고립 섬 제거; 내부 소형 핀홀 ≤400px 이웃색으로 채움; 큰 열림부/얼굴 구멍은 투명 유지) → bleed_edge_colors → 알파 bbox 크롭 + 10px 투명 패딩",
+ "face_opening": {
+  "rule": "rogue/archer: helm.png와 동일한 열린 얼굴 아치 — 이마 라인이 수평, 양옆이 볼을 감싸고 아래가 열림(턱 막대 없음), 안쪽은 완전 투명(얼굴·눈·머리카락 베이크 없음). mage: 챙 아래 전체가 투명(쟀 아래 완전 열림, 챙 밑선 = brow line).",
+  "open_bottom": true,
+  "face_baked_inside": false
+ },
+ "monotonic": {
+  "rule": "content W, H, solid_px(alpha>=128) strictly increasing gi0<gi1<...<gi9",
+  "table": [
+   {
+    "gi": "gi0",
+    "W": 785,
+    "H": 725,
+    "solid_px": 238234,
+    "ok": null
+   },
+   {
+    "gi": "gi1",
+    "W": 896,
+    "H": 827,
+    "solid_px": 317388,
+    "ok": true
+   },
+   {
+    "gi": "gi2",
+    "W": 908,
+    "H": 838,
+    "solid_px": 325041,
+    "ok": true
+   },
+   {
+    "gi": "gi3",
+    "W": 919,
+    "H": 848,
+    "solid_px": 331546,
+    "ok": true
+   },
+   {
+    "gi": "gi4",
+    "W": 929,
+    "H": 857,
+    "solid_px": 347727,
+    "ok": true
+   },
+   {
+    "gi": "gi5",
+    "W": 942,
+    "H": 870,
+    "solid_px": 357129,
+    "ok": true
+   },
+   {
+    "gi": "gi6",
+    "W": 959,
+    "H": 881,
+    "solid_px": 365996,
+    "ok": true
+   },
+   {
+    "gi": "gi7",
+    "W": 978,
+    "H": 910,
+    "solid_px": 431245,
+    "ok": true
+   },
+   {
+    "gi": "gi8",
+    "W": 982,
+    "H": 919,
+    "solid_px": 480378,
+    "ok": true
+   },
+   {
+    "gi": "gi9",
+    "W": 987,
+    "H": 927,
+    "solid_px": 485064,
+    "ok": true
+   }
+  ],
+  "all_strict": true
+ },
+ "deviations": [
+  "투과창(holes_total): 10장 전부 0 — 닫힌 내부 구멍 없음(얼굴 구멍은 아래로 열려 배경과 연결).",
+  "archer gi0는 레퍼런스의 투구 깃털을 제거한 만큼 콘텐츠 높이가 725px로 작게 나와 gi0→gi1 증가율이 1.14/1.14로 큰 편(이후 1.01~1.02)."
+ ],
+ "count": 10,
+ "items": [
+  {
+   "id": "helm_archer_gi0",
+   "part": "helm_archer",
+   "gi_tier": "gi0",
+   "tier_name": "낡음/일반",
+   "tier_name_en": "worn common",
+   "raw_path": "raw/helm_archer_gi0.png",
+   "png_path": "png/helm_archer_gi0.png",
+   "bg_hex": "#FF00FF",
+   "key": "magenta",
+   "raw_size": [
+    1024,
+    1024
+   ],
+   "content_size": [
+    785,
+    725
+   ],
+   "output_size": [
+    805,
+    745
+   ],
+   "bbox_in_raw": [
+    120,
+    190,
+    905,
+    915
+   ],
+   "trim_box_in_raw": [
+    110,
+    180,
+    915,
+    925
+   ],
+   "padding_px": [
+    10,
+    10,
+    10,
+    10
+   ],
+   "pad_measured": [
+    10,
+    10,
+    10,
+    10
+   ],
+   "content_pct_of_canvas": [
+    76.7,
+    70.8
+   ],
+   "raw_sha256": "d713e0b1af0e8f5a609e1868bc8fe602624514bb2073f32d69452b631b0ce3ce",
+   "sha256": "740b2f1603a1f7fa7b0030cee07d72be67de9a603eb797d1197fb66203d234bd",
+   "input": {
+    "tier_input": "ref/helm_on_mag.png (mini-apps/spine-demo/assets/helm.png content h=820 on #FF00FF 1024x1024)",
+    "framing": "helm.png content h=820 centered"
+   },
+   "growth_vs_prev": null,
+   "monotonic_ok": null,
+   "anchor": {
+    "open_canvas_px": [
+     598.7,
+     730.1
+    ],
+    "open_in_trimmed_png_px": [
+     488.7,
+     550.1
+    ],
+    "open_norm_trimmed": [
+     0.6071,
+     0.7384
+    ]
+   },
+   "design_added_ko": "기초 — 낡은 갈색 가죽 레인저 캡(접힌 커프스·귀 옆 가죽 플랩, 금속 장식 0) · 왼쪽 관자놀이에 회갈색 깃털 1장 · 거친 박음질·패치·긁힘 · 롤 가죽 얼굴 테두리",
+   "qa": {
+    "bg_key": "#FF00FF",
+    "residual_chroma_px": 0,
+    "leftover_bg_px": 0,
+    "edge_keyness_p90": -2.0,
+    "edge_keyness_mean": -5.0,
+    "edge_keyness_max": 2.0,
+    "edge_green_artifact_px": 0,
+    "edge_magenta_artifact_px": 0,
+    "components_n": 1,
+    "components_top": [
+     238234
+    ],
+    "pruned_stray_px": 0,
+    "pinholes_filled": 0,
+    "pinholes_filled_px": 0,
+    "openings_kept": [],
+    "holes_total": 0,
+    "holes": [],
+    "solid_px": 238234,
+    "coverage_pct": 22.7,
+    "pad_px": 10,
+    "ring_despill_px": 3728
+   }
+  },
+  {
+   "id": "helm_archer_gi1",
+   "part": "helm_archer",
+   "gi_tier": "gi1",
+   "tier_name": "튼튼",
+   "tier_name_en": "sturdy",
+   "raw_path": "raw/helm_archer_gi1.png",
+   "png_path": "png/helm_archer_gi1.png",
+   "bg_hex": "#FF00FF",
+   "key": "magenta",
+   "raw_size": [
+    1024,
+    1024
+   ],
+   "content_size": [
+    896,
+    827
+   ],
+   "output_size": [
+    916,
+    847
+   ],
+   "bbox_in_raw": [
+    63,
+    99,
+    959,
+    926
+   ],
+   "trim_box_in_raw": [
+    53,
+    89,
+    969,
+    936
+   ],
+   "padding_px": [
+    10,
+    10,
+    10,
+    10
+   ],
+   "pad_measured": [
+    10,
+    10,
+    10,
+    10
+   ],
+   "content_pct_of_canvas": [
+    87.5,
+    80.8
+   ],
+   "raw_sha256": "d1b580fc3bee86356a33b62d22c62286e939f676c773c90440b9f8ecd5eaddce",
+   "sha256": "a61bf2007f583494f1e28e0f03a26e38bb3401abfa4372b2fb001d99cd6061bd",
+   "input": {
+    "tier_input": "raw/helm_archer_gi0.png keyed -> re-composited on target key 1024x1024",
+    "framing": "content h=828 px centered"
+   },
+   "growth_vs_prev": {
+    "w_ratio": 1.1414,
+    "h_ratio": 1.1407,
+    "solid_ratio": 1.3323,
+    "strict_w": true,
+    "strict_h": true,
+    "strict_solid": true
+   },
+   "monotonic_ok": true,
+   "anchor": {
+    "open_canvas_px": [
+     598.7,
+     730.1
+    ],
+    "open_in_trimmed_png_px": [
+     545.7,
+     641.1
+    ],
+    "open_norm_trimmed": [
+     0.5957,
+     0.7569
+    ]
+   },
+   "design_added_ko": "깔끔한 황갈 가죽 캡 · 이마를 가로지르는 깔끔한 접힌 커프스 밴드+연한 십자 박음질 · 왼쪽 관자놀이에 창백한 깃털 2장(긴 것+짧은 것)+가죽 감개+무광 철 리벳 · 왕관 솔기 · 가죽 탭 끝",
+   "qa": {
+    "bg_key": "#FF00FF",
+    "residual_chroma_px": 0,
+    "leftover_bg_px": 0,
+    "edge_keyness_p90": -2.0,
+    "edge_keyness_mean": -4.74,
+    "edge_keyness_max": 5.0,
+    "edge_green_artifact_px": 0,
+    "edge_magenta_artifact_px": 0,
+    "components_n": 1,
+    "components_top": [
+     317388
+    ],
+    "pruned_stray_px": 0,
+    "pinholes_filled": 0,
+    "pinholes_filled_px": 0,
+    "openings_kept": [],
+    "holes_total": 0,
+    "holes": [],
+    "solid_px": 317388,
+    "coverage_pct": 30.3,
+    "pad_px": 10,
+    "ring_despill_px": 4614
+   }
+  },
+  {
+   "id": "helm_archer_gi2",
+   "part": "helm_archer",
+   "gi_tier": "gi2",
+   "tier_name": "고급",
+   "tier_name_en": "advanced",
+   "raw_path": "raw/helm_archer_gi2.png",
+   "png_path": "png/helm_archer_gi2.png",
+   "bg_hex": "#FF00FF",
+   "key": "magenta",
+   "raw_size": [
+    1024,
+    1024
+   ],
+   "content_size": [
+    908,
+    838
+   ],
+   "output_size": [
+    928,
+    858
+   ],
+   "bbox_in_raw": [
+    58,
+    93,
+    966,
+    931
+   ],
+   "trim_box_in_raw": [
+    48,
+    83,
+    976,
+    941
+   ],
+   "padding_px": [
+    10,
+    10,
+    10,
+    10
+   ],
+   "pad_measured": [
+    10,
+    10,
+    10,
+    10
+   ],
+   "content_pct_of_canvas": [
+    88.7,
+    81.8
+   ],
+   "raw_sha256": "a028e1b66bc88c15f24b517c4cf1a8f84bd7a5e6dcbb6561707bd60441b48f63",
+   "sha256": "fbea04f36105e8c098bb84fab3f6fcfa21ff3875ae4b6528b2509bb8e4031ac7",
+   "input": {
+    "tier_input": "raw/helm_archer_gi1.png keyed -> re-composited on target key 1024x1024",
+    "framing": "content h=838 px centered"
+   },
+   "growth_vs_prev": {
+    "w_ratio": 1.0134,
+    "h_ratio": 1.0133,
+    "solid_ratio": 1.0241,
+    "strict_w": true,
+    "strict_h": true,
+    "strict_solid": true
+   },
+   "monotonic_ok": true,
+   "anchor": {
+    "open_canvas_px": [
+     598.7,
+     730.1
+    ],
+    "open_in_trimmed_png_px": [
+     550.7,
+     647.1
+    ],
+    "open_norm_trimmed": [
+     0.5934,
+     0.7542
+    ]
+   },
+   "design_added_ko": "청동 이마 밴드+중앙 청동 잎 배지 · 밴드·커프스 청동 리벳 · 깃털 2장(적동색+크림색)+청동 깃털 클래스프 · 가죽 커프스 바람 소용돌이 음각 · 청동 파이핑 · 더 진한 밤갈색 가죽 (보석 0)",
+   "qa": {
+    "bg_key": "#FF00FF",
+    "residual_chroma_px": 0,
+    "leftover_bg_px": 0,
+    "edge_keyness_p90": -2.0,
+    "edge_keyness_mean": -5.55,
+    "edge_keyness_max": 6.0,
+    "edge_green_artifact_px": 0,
+    "edge_magenta_artifact_px": 13,
+    "components_n": 1,
+    "components_top": [
+     325041
+    ],
+    "pruned_stray_px": 0,
+    "pinholes_filled": 0,
+    "pinholes_filled_px": 0,
+    "openings_kept": [],
+    "holes_total": 0,
+    "holes": [],
+    "solid_px": 325041,
+    "coverage_pct": 31.0,
+    "pad_px": 10,
+    "ring_despill_px": 4821
+   }
+  },
+  {
+   "id": "helm_archer_gi3",
+   "part": "helm_archer",
+   "gi_tier": "gi3",
+   "tier_name": "희귀",
+   "tier_name_en": "rare",
+   "raw_path": "raw/helm_archer_gi3.png",
+   "png_path": "png/helm_archer_gi3.png",
+   "bg_hex": "#FF00FF",
+   "key": "magenta",
+   "raw_size": [
+    1024,
+    1024
+   ],
+   "content_size": [
+    919,
+    848
+   ],
+   "output_size": [
+    939,
+    868
+   ],
+   "bbox_in_raw": [
+    52,
+    88,
+    971,
+    936
+   ],
+   "trim_box_in_raw": [
+    42,
+    78,
+    981,
+    946
+   ],
+   "padding_px": [
+    10,
+    10,
+    10,
+    10
+   ],
+   "pad_measured": [
+    10,
+    10,
+    10,
+    10
+   ],
+   "content_pct_of_canvas": [
+    89.7,
+    82.8
+   ],
+   "raw_sha256": "41a308e2cfde4b8573b237b5c5ea87a0c3990d89de4654d3b0bb981e87673b63",
+   "sha256": "dde516539cd22f7abf984a81425123dd96f4f7c026c5124a116b60de4e89d487",
+   "input": {
+    "tier_input": "raw/helm_archer_gi2.png keyed -> re-composited on target key 1024x1024",
+    "framing": "content h=848 px centered"
+   },
+   "growth_vs_prev": {
+    "w_ratio": 1.0121,
+    "h_ratio": 1.0119,
+    "solid_ratio": 1.02,
+    "strict_w": true,
+    "strict_h": true,
+    "strict_solid": true
+   },
+   "monotonic_ok": true,
+   "anchor": {
+    "open_canvas_px": [
+     598.7,
+     730.1
+    ],
+    "open_in_trimmed_png_px": [
+     556.7,
+     652.1
+    ],
+    "open_norm_trimmed": [
+     0.5929,
+     0.7513
+    ]
+   },
+   "design_added_ko": "차가운 슬레이트블루 가죽 · 서리청 강철 이마 가드(중앙 작은 뾰족 피크·베벨 날) · 은 리벳 · 얼음빛 청백 날개 깃털 한 쌍 · 귀 옆 플랩 강철 에징 스트립 · 서리 바람 문양 자수 (보석 0)",
+   "qa": {
+    "bg_key": "#FF00FF",
+    "residual_chroma_px": 0,
+    "leftover_bg_px": 0,
+    "edge_keyness_p90": 0.0,
+    "edge_keyness_mean": -5.35,
+    "edge_keyness_max": 6.0,
+    "edge_green_artifact_px": 53,
+    "edge_magenta_artifact_px": 14,
+    "components_n": 1,
+    "components_top": [
+     331546
+    ],
+    "pruned_stray_px": 0,
+    "pinholes_filled": 0,
+    "pinholes_filled_px": 0,
+    "openings_kept": [],
+    "holes_total": 0,
+    "holes": [],
+    "solid_px": 331546,
+    "coverage_pct": 31.6,
+    "pad_px": 10,
+    "ring_despill_px": 4585
+   }
+  },
+  {
+   "id": "helm_archer_gi4",
+   "part": "helm_archer",
+   "gi_tier": "gi4",
+   "tier_name": "영웅",
+   "tier_name_en": "hero",
+   "raw_path": "raw/helm_archer_gi4.png",
+   "png_path": "png/helm_archer_gi4.png",
+   "bg_hex": "#FF00FF",
+   "key": "magenta",
+   "raw_size": [
+    1024,
+    1024
+   ],
+   "content_size": [
+    929,
+    857
+   ],
+   "output_size": [
+    949,
+    877
+   ],
+   "bbox_in_raw": [
+    48,
+    83,
+    977,
+    940
+   ],
+   "trim_box_in_raw": [
+    38,
+    73,
+    987,
+    950
+   ],
+   "padding_px": [
+    10,
+    10,
+    10,
+    10
+   ],
+   "pad_measured": [
+    10,
+    10,
+    10,
+    10
+   ],
+   "content_pct_of_canvas": [
+    90.7,
+    83.7
+   ],
+   "raw_sha256": "625e8ac0173fbe88c52df5a4176c2709f0ace7f5eb3d6193ce42db37c3ed3b8e",
+   "sha256": "273f0ea04aa0113011c62a10d224f780b09e52b9b6a36e06cd1df73fc867a097",
+   "input": {
+    "tier_input": "raw/helm_archer_gi3.png keyed -> re-composited on target key 1024x1024",
+    "framing": "content h=858 px centered"
+   },
+   "growth_vs_prev": {
+    "w_ratio": 1.0109,
+    "h_ratio": 1.0106,
+    "solid_ratio": 1.0488,
+    "strict_w": true,
+    "strict_h": true,
+    "strict_solid": true
+   },
+   "monotonic_ok": true,
+   "anchor": {
+    "open_canvas_px": [
+     598.7,
+     730.1
+    ],
+    "open_in_trimmed_png_px": [
+     560.7,
+     657.1
+    ],
+    "open_norm_trimmed": [
+     0.5908,
+     0.7493
+    ]
+   },
+   "design_added_ko": "은장 이마 판(위로 솟은 중앙 피크·스크롤 테두리) · 중앙 은 세팅 블루 사파이어 보석 1개 · 은 관자놀이 가드(네이비 가죽 위) · 은사 바람 스크롤 자수 · 2단 창백한 하늘빛 날개 깃털 · 은 깃털 링·은 팁 깃대",
+   "qa": {
+    "bg_key": "#FF00FF",
+    "residual_chroma_px": 0,
+    "leftover_bg_px": 0,
+    "edge_keyness_p90": 0.0,
+    "edge_keyness_mean": -4.35,
+    "edge_keyness_max": 6.0,
+    "edge_green_artifact_px": 61,
+    "edge_magenta_artifact_px": 26,
+    "components_n": 1,
+    "components_top": [
+     347727
+    ],
+    "pruned_stray_px": 0,
+    "pinholes_filled": 0,
+    "pinholes_filled_px": 0,
+    "openings_kept": [],
+    "holes_total": 0,
+    "holes": [],
+    "solid_px": 347727,
+    "coverage_pct": 33.2,
+    "pad_px": 10,
+    "ring_despill_px": 4773
+   }
+  },
+  {
+   "id": "helm_archer_gi5",
+   "part": "helm_archer",
+   "gi_tier": "gi5",
+   "tier_name": "고대",
+   "tier_name_en": "ancient",
+   "raw_path": "raw/helm_archer_gi5.png",
+   "png_path": "png/helm_archer_gi5.png",
+   "bg_hex": "#FF00FF",
+   "key": "magenta",
+   "raw_size": [
+    1024,
+    1024
+   ],
+   "content_size": [
+    942,
+    870
+   ],
+   "output_size": [
+    962,
+    890
+   ],
+   "bbox_in_raw": [
+    40,
+    77,
+    982,
+    947
+   ],
+   "trim_box_in_raw": [
+    30,
+    67,
+    992,
+    957
+   ],
+   "padding_px": [
+    10,
+    10,
+    10,
+    10
+   ],
+   "pad_measured": [
+    10,
+    10,
+    10,
+    10
+   ],
+   "content_pct_of_canvas": [
+    92.0,
+    85.0
+   ],
+   "raw_sha256": "4282f38f69204d2cad989dcb6a1be226bdd2415c1da0ba508e8165662bb7ab36",
+   "sha256": "b5cdfe4cf165ae6bb68c2f238446cdcc09a3693a9956ddd605e57cef329e4e08",
+   "input": {
+    "tier_input": "raw/helm_archer_gi4.png keyed -> re-composited on target key 1024x1024",
+    "framing": "content h=870 px centered"
+   },
+   "growth_vs_prev": {
+    "w_ratio": 1.014,
+    "h_ratio": 1.0152,
+    "solid_ratio": 1.027,
+    "strict_w": true,
+    "strict_h": true,
+    "strict_solid": true
+   },
+   "monotonic_ok": true,
+   "anchor": {
+    "open_canvas_px": [
+     598.7,
+     730.1
+    ],
+    "open_in_trimmed_png_px": [
+     568.7,
+     663.1
+    ],
+    "open_norm_trimmed": [
+     0.5912,
+     0.7451
+    ]
+   },
+   "design_added_ko": "흑철 오픈헬름 두개골 캡+금 테두리 · 금 이마 밴드에 금 바람 스크롤 문양+각진 고대 금 룬 각인 시작 · 금 세팅 호박금 보석 1개 · 흑철 관자놀이 판 · 금 깃털 핀 · 상아금 날개 깃털 한 쌍 · 금 리벳",
+   "qa": {
+    "bg_key": "#FF00FF",
+    "residual_chroma_px": 0,
+    "leftover_bg_px": 0,
+    "edge_keyness_p90": 2.0,
+    "edge_keyness_mean": -4.91,
+    "edge_keyness_max": 6.0,
+    "edge_green_artifact_px": 386,
+    "edge_magenta_artifact_px": 396,
+    "components_n": 1,
+    "components_top": [
+     357129
+    ],
+    "pruned_stray_px": 0,
+    "pinholes_filled": 0,
+    "pinholes_filled_px": 0,
+    "openings_kept": [],
+    "holes_total": 0,
+    "holes": [],
+    "solid_px": 357129,
+    "coverage_pct": 34.1,
+    "pad_px": 10,
+    "ring_despill_px": 4853
+   }
+  },
+  {
+   "id": "helm_archer_gi6",
+   "part": "helm_archer",
+   "gi_tier": "gi6",
+   "tier_name": "전설",
+   "tier_name_en": "legendary",
+   "raw_path": "raw/helm_archer_gi6.png",
+   "png_path": "png/helm_archer_gi6.png",
+   "bg_hex": "#00FF00",
+   "key": "green",
+   "raw_size": [
+    1024,
+    1024
+   ],
+   "content_size": [
+    959,
+    881
+   ],
+   "output_size": [
+    979,
+    901
+   ],
+   "bbox_in_raw": [
+    30,
+    71,
+    989,
+    952
+   ],
+   "trim_box_in_raw": [
+    20,
+    61,
+    999,
+    962
+   ],
+   "padding_px": [
+    10,
+    10,
+    10,
+    10
+   ],
+   "pad_measured": [
+    10,
+    10,
+    10,
+    10
+   ],
+   "content_pct_of_canvas": [
+    93.7,
+    86.0
+   ],
+   "raw_sha256": "bf8cd875157ac2ded7b00724c40bb297a26cd0c2dd22e27b3717e7d6eb0bc4f0",
+   "sha256": "3387f97c8dac714fc2f63ccba58f3a1d273d3e4b7c2b2a04a180db40f3f1848e",
+   "input": {
+    "tier_input": "raw/helm_archer_gi5.png keyed -> re-composited on target key 1024x1024",
+    "framing": "content h=882 px centered"
+   },
+   "growth_vs_prev": {
+    "w_ratio": 1.018,
+    "h_ratio": 1.0126,
+    "solid_ratio": 1.0248,
+    "strict_w": true,
+    "strict_h": true,
+    "strict_solid": true
+   },
+   "monotonic_ok": true,
+   "anchor": {
+    "open_canvas_px": [
+     598.7,
+     730.1
+    ],
+    "open_in_trimmed_png_px": [
+     578.7,
+     669.1
+    ],
+    "open_norm_trimmed": [
+     0.5911,
+     0.7426
+    ]
+   },
+   "design_added_ko": "진홍 가죽+화려한 금 오픈헬름 이마 왕관 · 금 이마 밴드에 발광 진홍 바람 룬 열 · 금 세팅 대형 진홍 루비 · 양쪽 관자놀이 2장씩 금팁 진홍 날개 깃털 · 금 필리그리·금 깃털 홀더·금 리벳",
+   "qa": {
+    "bg_key": "#00FF00",
+    "residual_chroma_px": 0,
+    "leftover_bg_px": 0,
+    "edge_keyness_p90": -1.0,
+    "edge_keyness_mean": -8.3,
+    "edge_keyness_max": 6.0,
+    "edge_green_artifact_px": 30,
+    "edge_magenta_artifact_px": 39,
+    "components_n": 1,
+    "components_top": [
+     365996
+    ],
+    "pruned_stray_px": 0,
+    "pinholes_filled": 0,
+    "pinholes_filled_px": 0,
+    "openings_kept": [],
+    "holes_total": 0,
+    "holes": [],
+    "solid_px": 365996,
+    "coverage_pct": 34.9,
+    "pad_px": 10,
+    "ring_despill_px": 5150
+   }
+  },
+  {
+   "id": "helm_archer_gi7",
+   "part": "helm_archer",
+   "gi_tier": "gi7",
+   "tier_name": "신화",
+   "tier_name_en": "mythic",
+   "raw_path": "raw/helm_archer_gi7.png",
+   "png_path": "png/helm_archer_gi7.png",
+   "bg_hex": "#00FF00",
+   "key": "green",
+   "raw_size": [
+    1024,
+    1024
+   ],
+   "content_size": [
+    978,
+    910
+   ],
+   "output_size": [
+    998,
+    930
+   ],
+   "bbox_in_raw": [
+    23,
+    49,
+    1001,
+    959
+   ],
+   "trim_box_in_raw": [
+    13,
+    39,
+    1011,
+    969
+   ],
+   "padding_px": [
+    10,
+    10,
+    10,
+    10
+   ],
+   "pad_measured": [
+    10,
+    10,
+    10,
+    10
+   ],
+   "content_pct_of_canvas": [
+    95.5,
+    88.9
+   ],
+   "raw_sha256": "936f58926893b44c722dfe1fd5e9d129ceb55fe2c64127738ccda869ece1d590",
+   "sha256": "ef9b9e2d2eefc4c80484e870e722c09d59ee6a9905a511ee1c467ff157b9c2c2",
+   "input": {
+    "tier_input": "raw/helm_archer_gi6.png keyed -> re-composited on target key 1024x1024",
+    "framing": "content h=894 px centered"
+   },
+   "growth_vs_prev": {
+    "w_ratio": 1.0198,
+    "h_ratio": 1.0329,
+    "solid_ratio": 1.1783,
+    "strict_w": true,
+    "strict_h": true,
+    "strict_solid": true
+   },
+   "monotonic_ok": true,
+   "anchor": {
+    "open_canvas_px": [
+     598.7,
+     730.1
+    ],
+    "open_in_trimmed_png_px": [
+     585.7,
+     691.1
+    ],
+    "open_norm_trimmed": [
+     0.5869,
+     0.7431
+    ]
+   },
+   "design_added_ko": "양쪽 2단 금테 진홍 날개 깃털 크레스트(큰 위 날개+작은 아래 날개) · 다층 발광 진홍 룬(이마 왕관·왕관 판) · 더 큰 루비+진홍 보석 스터드 · 화려한 금 필리그리 왕관 크레스트·금 왕관 판 · 깃털 장식 이마 밴드",
+   "qa": {
+    "bg_key": "#00FF00",
+    "residual_chroma_px": 0,
+    "leftover_bg_px": 0,
+    "edge_keyness_p90": -2.0,
+    "edge_keyness_mean": -14.45,
+    "edge_keyness_max": 4.0,
+    "edge_green_artifact_px": 0,
+    "edge_magenta_artifact_px": 57,
+    "components_n": 1,
+    "components_top": [
+     431245
+    ],
+    "pruned_stray_px": 0,
+    "pinholes_filled": 0,
+    "pinholes_filled_px": 0,
+    "openings_kept": [],
+    "holes_total": 0,
+    "holes": [],
+    "solid_px": 431245,
+    "coverage_pct": 41.1,
+    "pad_px": 10,
+    "ring_despill_px": 7355
+   }
+  },
+  {
+   "id": "helm_archer_gi8",
+   "part": "helm_archer",
+   "gi_tier": "gi8",
+   "tier_name": "태초",
+   "tier_name_en": "primordial",
+   "raw_path": "raw/helm_archer_gi8.png",
+   "png_path": "png/helm_archer_gi8.png",
+   "bg_hex": "#FF00FF",
+   "key": "magenta",
+   "raw_size": [
+    1024,
+    1024
+   ],
+   "content_size": [
+    982,
+    919
+   ],
+   "output_size": [
+    1002,
+    939
+   ],
+   "bbox_in_raw": [
+    21,
+    50,
+    1003,
+    969
+   ],
+   "trim_box_in_raw": [
+    11,
+    40,
+    1013,
+    979
+   ],
+   "padding_px": [
+    10,
+    10,
+    10,
+    10
+   ],
+   "pad_measured": [
+    10,
+    10,
+    10,
+    10
+   ],
+   "content_pct_of_canvas": [
+    95.9,
+    89.7
+   ],
+   "raw_sha256": "19c5f197ec66f24b2f4f999bcb3837997f8022de37e9c8392b482aa199cb7bec",
+   "sha256": "3d0cdc3841f34e1dd17887bf0e97a41ab495d065070af335b1ef8165f7e221ff",
+   "input": {
+    "tier_input": "raw/helm_archer_gi7.png keyed -> re-composited on target key 1024x1024",
+    "framing": "content h=908 px centered"
+   },
+   "growth_vs_prev": {
+    "w_ratio": 1.0041,
+    "h_ratio": 1.0099,
+    "solid_ratio": 1.1139,
+    "strict_w": true,
+    "strict_h": true,
+    "strict_solid": true
+   },
+   "monotonic_ok": true,
+   "anchor": {
+    "open_canvas_px": [
+     598.7,
+     730.1
+    ],
+    "open_in_trimmed_png_px": [
+     587.7,
+     690.1
+    ],
+    "open_norm_trimmed": [
+     0.5865,
+     0.7349
+    ]
+   },
+   "design_added_ko": "금백 신광 경갑 투구(아이보리 금 판+밝은 금백 날) · 이마에 금백 깃털 왕관/태양 광선 디아뎀 · 양쪽 2단 금백 날개 깃털 · 발광 금백 바람 룬 · 대형 금백 보석(태양 베젤)+소형 보석 · 금백 깃대",
+   "qa": {
+    "bg_key": "#FF00FF",
+    "residual_chroma_px": 0,
+    "leftover_bg_px": 0,
+    "edge_keyness_p90": -7.0,
+    "edge_keyness_mean": -17.93,
+    "edge_keyness_max": 1.0,
+    "edge_green_artifact_px": 0,
+    "edge_magenta_artifact_px": 0,
+    "components_n": 1,
+    "components_top": [
+     480378
+    ],
+    "pruned_stray_px": 0,
+    "pinholes_filled": 1,
+    "pinholes_filled_px": 74,
+    "openings_kept": [],
+    "holes_total": 0,
+    "holes": [],
+    "solid_px": 480378,
+    "coverage_pct": 45.8,
+    "pad_px": 10,
+    "ring_despill_px": 8695
+   }
+  },
+  {
+   "id": "helm_archer_gi9",
+   "part": "helm_archer",
+   "gi_tier": "gi9",
+   "tier_name": "심연",
+   "tier_name_en": "abyss",
+   "raw_path": "raw/helm_archer_gi9.png",
+   "png_path": "png/helm_archer_gi9.png",
+   "bg_hex": "#00FF00",
+   "key": "green",
+   "raw_size": [
+    1024,
+    1024
+   ],
+   "content_size": [
+    987,
+    927
+   ],
+   "output_size": [
+    1007,
+    947
+   ],
+   "bbox_in_raw": [
+    18,
+    47,
+    1005,
+    974
+   ],
+   "trim_box_in_raw": [
+    8,
+    37,
+    1015,
+    984
+   ],
+   "padding_px": [
+    10,
+    10,
+    10,
+    10
+   ],
+   "pad_measured": [
+    10,
+    10,
+    10,
+    10
+   ],
+   "content_pct_of_canvas": [
+    96.4,
+    90.5
+   ],
+   "raw_sha256": "52122c91ae1cb58ff49c4db5b78968c446222713019f1ad6dc9685644651bb81",
+   "sha256": "6f321b5b86df0986c32966c6dece513702cd4eaebe84d731973bc1f5fc415323",
+   "input": {
+    "tier_input": "raw/helm_archer_gi8.png keyed -> re-composited on target key 1024x1024",
+    "framing": "content h=924 px centered"
+   },
+   "growth_vs_prev": {
+    "w_ratio": 1.0051,
+    "h_ratio": 1.0087,
+    "solid_ratio": 1.0098,
+    "strict_w": true,
+    "strict_h": true,
+    "strict_solid": true
+   },
+   "monotonic_ok": true,
+   "anchor": {
+    "open_canvas_px": [
+     598.7,
+     730.1
+    ],
+    "open_in_trimmed_png_px": [
+     590.7,
+     693.1
+    ],
+    "open_norm_trimmed": [
+     0.5866,
+     0.7319
+    ]
+   },
+   "design_added_ko": "심연 보라흑 경갑 투구+보라금 테두리 · 보라 균열+청록 핵 발광 균열 핏줄(왕관·이마) · 양쪽 2단 암보라 날개 깃털(청록 발광 날) · 이마 중앙 뾰족 보라 수정 크레스트 · 대형 심연 보석(보라+청록 핵, 흑금 발톱 베젤) · 청록 발광 바람 룬",
+   "qa": {
+    "bg_key": "#00FF00",
+    "residual_chroma_px": 0,
+    "leftover_bg_px": 0,
+    "edge_keyness_p90": 0.0,
+    "edge_keyness_mean": -9.3,
+    "edge_keyness_max": 6.0,
+    "edge_green_artifact_px": 562,
+    "edge_magenta_artifact_px": 4446,
+    "components_n": 1,
+    "components_top": [
+     485064
+    ],
+    "pruned_stray_px": 0,
+    "pinholes_filled": 0,
+    "pinholes_filled_px": 0,
+    "openings_kept": [],
+    "holes_total": 0,
+    "holes": [],
+    "solid_px": 485064,
+    "coverage_pct": 46.3,
+    "pad_px": 10,
+    "ring_despill_px": 8431
+   }
+  }
+ ]
+}

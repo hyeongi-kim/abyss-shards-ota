@@ -1,0 +1,1300 @@
+{
+ "task": "4-class expansion headgear — helm_mage 10-tier (gi0..gi9) linear --edit evolution chain, chroma-key cutout parts",
+ "species": "helm_mage",
+ "class_ko": "마법사",
+ "material_ko": "천/로브 (뾰족 마법 모자)",
+ "name_en": "mage pointed cloth wizard hat",
+ "summary_ko": "마법사 — 낡은 천 뾰족 모자에서 시작해 청동 초승달 → 서리청 은 밴드+얼음 결정 → 은금 밴드+블루 마나 보석 → 흑철급 숯검정 천+금 룬 → 진홍·금 룬 링+루비 → 2단 금 초승달 날개 → 금백 왕관/티아라 → 심연 보라·청록 균열·수정 왕관.",
+ "repo": "hyeongi-kim/abyss-shards-ota (NOT pushed)",
+ "produced_at": "2026-12-31T11:34:27+09:00",
+ "spec_reference": ".work-class4-samples/class4-rig-spec.md §8 + mini-apps/spine-demo/assets/helm.png (3/4 우측 시선, 앞 brow 라인 수평, SD 2등신 머리 열림 아치, 짙은 갈색 외곽선)",
+ "design_ladder": {
+  "0": {
+   "ko": "낡음/일반",
+   "en": "worn common",
+   "added_ko": "기초 — 낡은 회남색 천 뾰족 마법 모자(끝이 왼쪽으로 처짐) · 접힌 헐렁한 천 챙 · 평범한 천 밴드 · 코스 박음질·천 패치·주름 (금속·장식 0, 챙 아래 완전 투명)"
+  },
+  "1": {
+   "ko": "튼튼",
+   "en": "sturdy",
+   "added_ko": "깔끔한 남색 천 마법 모자 · 반듯하게 접힌 챙 · 챙 밑단·솔기 고른 밝은 박음질 · 왼쪽에 매듭과 짧은 두 자락이 달린 천 밴드 · 패치·얼룩 제거 · 깔끔한 접힘 꼬리"
+  },
+  "2": {
+   "ko": "고급",
+   "en": "advanced",
+   "added_ko": "청동 실 자수 밴드(원뿔 아래) · 왼쪽 앞면에 작은 청동 초승달 장식 · 챙 가장자리 얇은 청동 파이핑 · 원뿔에 청동 소용돌이/별 자수 · 꼬리 끝 청동 구슬 (보석 0)"
+  },
+  "3": {
+   "ko": "희귀",
+   "en": "rare",
+   "added_ko": "창백한 서리빛 하늘색 천 · 원뿔 아래 가는 서리청 은 밴드 · 앞면 중앙 은 세팅 얼음빛 청결정 1개 · 원뿔·챙에 은사 별 자수 · 챙 가장자리 은 파이핑 · 꼬리 은 구슬"
+  },
+  "4": {
+   "ko": "영웅",
+   "en": "hero",
+   "added_ko": "짙은 로열블루 천 · 화려한 은+금 밴드 · 앞면 중앙 은 세팅 블루 마나 보석 1개 · 옆에 작은 은 초승달 장식 · 원뿔 전체 은사 스크롤·별 자수 · 챙 은 파이핑 · 꼬리 은 링·은 팁"
+  },
+  "5": {
+   "ko": "고대",
+   "en": "ancient",
+   "added_ko": "숯검정 천 · 금 실 자수 밴드와 금 스크롤 선 · 밴드에 각진 고대 금 룬 각인 시작 · 금 세팅 호박금 보석 1개 · 금 초승달 장식 · 챙 금 파이핑 · 꼬리 금 링"
+  },
+  "6": {
+   "ko": "전설",
+   "en": "legendary",
+   "added_ko": "진홍 천 마법 모자 · 호화스러운 금 실 밴드 · 원뿔 아래와 원뿔을 타고 오르는 발광 진홍 룬 링 · 금 초승달 세팅 대형 진홍 루비 마나 보석 · 금 필리그리 스크롤 · 챙 두꺼운 금 파이핑 · 꼬리 금 링·술"
+  },
+  "7": {
+   "ko": "신화",
+   "en": "mythic",
+   "added_ko": "밴드 양쪽에서 뒤로 말려 올라가는 2단 금테 초승달 날개 장식(큰 위 한 쌍+작은 아래 한 쌍) · 금 왕관형 밴드 · 다층 발광 진홍 룬 · 더 큰 루비+진홍 보석 스터드 · 원뿔 가득 겹친 금 필리그리"
+  },
+  "8": {
+   "ko": "태초",
+   "en": "primordial",
+   "added_ko": "금백 신광 아이보리 천 마법 모자 · 원뿔 아래 금백 왕관/티아라 밴드(뾰족 왕관 끝) · 양쪽 2단 금백 초승달 날개 · 태양 광선 발광 금백 룬 · 앞면 중앙 대형 금백 보석(태양 베젤)+소형 보석 · 금백 챙 파이핑·꼬리 링"
+  },
+  "9": {
+   "ko": "심연",
+   "en": "abyss",
+   "added_ko": "심연 보라흑 천 마법 모자 · 원뿔과 챙을 타고 번지는 보라 균열+청록 핵 발광 균열 핏줄 · 밴드 앞면 중앙 뾰족 보라 수정 크리스탈 왕관 · 대형 심연 보석(보라+청록 핵, 흑금 발톱 베젤) · 2단 암보라 초승달 날개(청록 발광 날) · 청록 발광 룬 · 보라금 챙 파이핑"
+  }
+ },
+ "chroma_key": {
+  "default": "#FF00FF",
+  "green_tiers": [
+   "gi6",
+   "gi7",
+   "gi9"
+  ],
+  "green_reason": "진홍·보라·청록(번짐 우려) 등급은 magenta keyness(min(r,b)-g)가 하이라이트를 먹으므로 #00FF00 사용",
+  "key_changes": [
+   "gi5→gi6 (#FF00FF→#00FF00)",
+   "gi7→gi8 (#00FF00→#FF00FF)",
+   "gi8→gi9 (#FF00FF→#00FF00)"
+  ]
+ },
+ "chain": {
+  "rule": "gi0은 mini-apps/spine-demo/assets/helm.png 1장을 #FF00FF 1024x1024 캔버스(콘텐츠 h=820 중앙)에 합성한 것만 --edit 입력. gi(n)은 직전 gi(n-1) raw 1장만 크로마키로 뽑아(언프리멀티플라이·링 디스필·블리드) 새 타깃 키 캔버스에 재합성한 1장만 --edit 입력. 다른 레퍼런스 없음.",
+  "framing_target_h": [
+   504,
+   513,
+   522,
+   531,
+   540,
+   549,
+   558,
+   567,
+   576
+  ],
+  "framing_mode": "bottom-anchored at brim line y=599 (grows upward only)",
+  "steps": [
+   {
+    "tier": "gi0",
+    "edit_input": "ref/helm_on_mag.png"
+   },
+   {
+    "tier": "gi1",
+    "edit_input": "chain_in/helm_mage_gi0_on_mag.png"
+   },
+   {
+    "tier": "gi2",
+    "edit_input": "chain_in/helm_mage_gi1_on_mag.png"
+   },
+   {
+    "tier": "gi3",
+    "edit_input": "chain_in/helm_mage_gi2_on_mag.png"
+   },
+   {
+    "tier": "gi4",
+    "edit_input": "chain_in/helm_mage_gi3_on_mag.png"
+   },
+   {
+    "tier": "gi5",
+    "edit_input": "chain_in/helm_mage_gi4_on_mag.png"
+   },
+   {
+    "tier": "gi6",
+    "edit_input": "chain_in/helm_mage_gi5_on_grn.png"
+   },
+   {
+    "tier": "gi7",
+    "edit_input": "chain_in/helm_mage_gi6_on_grn.png"
+   },
+   {
+    "tier": "gi8",
+    "edit_input": "chain_in/helm_mage_gi7_on_mag.png"
+   },
+   {
+    "tier": "gi9",
+    "edit_input": "chain_in/helm_mage_gi8_on_grn.png"
+   }
+  ]
+ },
+ "postprocess": "key_rgba → despill_boundary_ring → cleanup_components(최대 8-연결 컴포넌트만 유지·나머지 고립 섬 제거; 내부 소형 핀홀 ≤400px 이웃색으로 채움; 큰 열림부/얼굴 구멍은 투명 유지) → bleed_edge_colors → 알파 bbox 크롭 + 10px 투명 패딩",
+ "face_opening": {
+  "rule": "rogue/archer: helm.png와 동일한 열린 얼굴 아치 — 이마 라인이 수평, 양옆이 볼을 감싸고 아래가 열림(턱 막대 없음), 안쪽은 완전 투명(얼굴·눈·머리카락 베이크 없음). mage: 챙 아래 전체가 투명(쟀 아래 완전 열림, 챙 밑선 = brow line).",
+  "open_bottom": null,
+  "face_baked_inside": false
+ },
+ "monotonic": {
+  "rule": "content W, H, solid_px(alpha>=128) strictly increasing gi0<gi1<...<gi9",
+  "table": [
+   {
+    "gi": "gi0",
+    "W": 766,
+    "H": 500,
+    "solid_px": 164897,
+    "ok": null
+   },
+   {
+    "gi": "gi1",
+    "W": 772,
+    "H": 504,
+    "solid_px": 172963,
+    "ok": true
+   },
+   {
+    "gi": "gi2",
+    "W": 787,
+    "H": 513,
+    "solid_px": 180141,
+    "ok": true
+   },
+   {
+    "gi": "gi3",
+    "W": 800,
+    "H": 521,
+    "solid_px": 185899,
+    "ok": true
+   },
+   {
+    "gi": "gi4",
+    "W": 815,
+    "H": 531,
+    "solid_px": 193448,
+    "ok": true
+   },
+   {
+    "gi": "gi5",
+    "W": 829,
+    "H": 540,
+    "solid_px": 202076,
+    "ok": true
+   },
+   {
+    "gi": "gi6",
+    "W": 843,
+    "H": 549,
+    "solid_px": 210920,
+    "ok": true
+   },
+   {
+    "gi": "gi7",
+    "W": 856,
+    "H": 558,
+    "solid_px": 230562,
+    "ok": true
+   },
+   {
+    "gi": "gi8",
+    "W": 870,
+    "H": 566,
+    "solid_px": 237380,
+    "ok": true
+   },
+   {
+    "gi": "gi9",
+    "W": 885,
+    "H": 575,
+    "solid_px": 245832,
+    "ok": true
+   }
+  ],
+  "all_strict": true
+ },
+ "deviations": [
+  "mage gi6~gi9의 닫힌 투명 구멍 1개(약 2.4~2.7k px)는 모자 왼쪽에 매달린 금 구슬 사슬 고리 안쪽의 실제 틈 — 메우지 않고 투명 유지(quiver 끈 고리와 같은 실재 음각). holes_total=1, 그 외 등급 0.",
+  "mage gi0는 두 번째 롤(콘텐츠 766×500)을 채택 — 첫 롤(914×600)은 챙이 눈을 덮고 캔버스 상한에 걸려 폐기."
+ ],
+ "count": 10,
+ "items": [
+  {
+   "id": "helm_mage_gi0",
+   "part": "helm_mage",
+   "gi_tier": "gi0",
+   "tier_name": "낡음/일반",
+   "tier_name_en": "worn common",
+   "raw_path": "raw/helm_mage_gi0.png",
+   "png_path": "png/helm_mage_gi0.png",
+   "bg_hex": "#FF00FF",
+   "key": "magenta",
+   "raw_size": [
+    1024,
+    1024
+   ],
+   "content_size": [
+    766,
+    500
+   ],
+   "output_size": [
+    786,
+    520
+   ],
+   "bbox_in_raw": [
+    129,
+    131,
+    895,
+    631
+   ],
+   "trim_box_in_raw": [
+    119,
+    121,
+    905,
+    641
+   ],
+   "padding_px": [
+    10,
+    10,
+    10,
+    10
+   ],
+   "pad_measured": [
+    10,
+    10,
+    10,
+    10
+   ],
+   "content_pct_of_canvas": [
+    74.8,
+    48.8
+   ],
+   "raw_sha256": "ebf37cfe0818f2564edb3b7c5b6655f3be4bee4d6de1f74ff791b236cf64d45b",
+   "sha256": "fbb556426c12de13e9e90d201fe2862c8b77f6035a3864b509b59efbb5c7d372",
+   "input": {
+    "tier_input": "ref/helm_on_mag.png (mini-apps/spine-demo/assets/helm.png content h=820 on #FF00FF 1024x1024)",
+    "framing": "helm.png content h=820 centered"
+   },
+   "growth_vs_prev": null,
+   "monotonic_ok": null,
+   "anchor": {
+    "brim_line_canvas_px": [
+     512.0,
+     599
+    ],
+    "brim_line_norm_canvas": [
+     0.5,
+     0.585
+    ],
+    "note": "마법사 모자는 얼굴 구멍 없음(챙 아래 전체 투명). 챙 밑선 = brow line 높이에 고정."
+   },
+   "design_added_ko": "기초 — 낡은 회남색 천 뾰족 마법 모자(끝이 왼쪽으로 처짐) · 접힌 헐렁한 천 챙 · 평범한 천 밴드 · 코스 박음질·천 패치·주름 (금속·장식 0, 챙 아래 완전 투명)",
+   "qa": {
+    "bg_key": "#FF00FF",
+    "residual_chroma_px": 0,
+    "leftover_bg_px": 0,
+    "edge_keyness_p90": 3.0,
+    "edge_keyness_mean": -0.14,
+    "edge_keyness_max": 6.0,
+    "edge_green_artifact_px": 0,
+    "edge_magenta_artifact_px": 564,
+    "components_n": 1,
+    "components_top": [
+     164897
+    ],
+    "pruned_stray_px": 0,
+    "pinholes_filled": 0,
+    "pinholes_filled_px": 0,
+    "openings_kept": [],
+    "holes_total": 0,
+    "holes": [],
+    "solid_px": 164897,
+    "coverage_pct": 15.7,
+    "pad_px": 10,
+    "ring_despill_px": 2334
+   }
+  },
+  {
+   "id": "helm_mage_gi1",
+   "part": "helm_mage",
+   "gi_tier": "gi1",
+   "tier_name": "튼튼",
+   "tier_name_en": "sturdy",
+   "raw_path": "raw/helm_mage_gi1.png",
+   "png_path": "png/helm_mage_gi1.png",
+   "bg_hex": "#FF00FF",
+   "key": "magenta",
+   "raw_size": [
+    1024,
+    1024
+   ],
+   "content_size": [
+    772,
+    504
+   ],
+   "output_size": [
+    792,
+    524
+   ],
+   "bbox_in_raw": [
+    126,
+    95,
+    898,
+    599
+   ],
+   "trim_box_in_raw": [
+    116,
+    85,
+    908,
+    609
+   ],
+   "padding_px": [
+    10,
+    10,
+    10,
+    10
+   ],
+   "pad_measured": [
+    10,
+    10,
+    10,
+    10
+   ],
+   "content_pct_of_canvas": [
+    75.4,
+    49.2
+   ],
+   "raw_sha256": "b45f3b4bd2bae3c56ca7575848c8519e767de281f0252c5310c22ce5dc2b8106",
+   "sha256": "31597d991e111901ec5fa2f46643e57d3fb1f33ae7341da0e54c049cce78b817",
+   "input": {
+    "tier_input": "raw/helm_mage_gi0.png keyed -> re-composited on target key 1024x1024",
+    "framing": "content h=504 px, bottom (brim) pinned at canvas y=599"
+   },
+   "growth_vs_prev": {
+    "w_ratio": 1.0078,
+    "h_ratio": 1.008,
+    "solid_ratio": 1.0489,
+    "strict_w": true,
+    "strict_h": true,
+    "strict_solid": true
+   },
+   "monotonic_ok": true,
+   "anchor": {
+    "brim_line_canvas_px": [
+     512.0,
+     599
+    ],
+    "brim_line_norm_canvas": [
+     0.5,
+     0.585
+    ],
+    "note": "마법사 모자는 얼굴 구멍 없음(챙 아래 전체 투명). 챙 밑선 = brow line 높이에 고정."
+   },
+   "design_added_ko": "깔끔한 남색 천 마법 모자 · 반듯하게 접힌 챙 · 챙 밑단·솔기 고른 밝은 박음질 · 왼쪽에 매듭과 짧은 두 자락이 달린 천 밴드 · 패치·얼룩 제거 · 깔끔한 접힘 꼬리",
+   "qa": {
+    "bg_key": "#FF00FF",
+    "residual_chroma_px": 0,
+    "leftover_bg_px": 0,
+    "edge_keyness_p90": 6.0,
+    "edge_keyness_mean": 2.27,
+    "edge_keyness_max": 6.0,
+    "edge_green_artifact_px": 0,
+    "edge_magenta_artifact_px": 5462,
+    "components_n": 1,
+    "components_top": [
+     172963
+    ],
+    "pruned_stray_px": 0,
+    "pinholes_filled": 1,
+    "pinholes_filled_px": 4,
+    "openings_kept": [],
+    "holes_total": 0,
+    "holes": [],
+    "solid_px": 172963,
+    "coverage_pct": 16.5,
+    "pad_px": 10,
+    "ring_despill_px": 9473
+   }
+  },
+  {
+   "id": "helm_mage_gi2",
+   "part": "helm_mage",
+   "gi_tier": "gi2",
+   "tier_name": "고급",
+   "tier_name_en": "advanced",
+   "raw_path": "raw/helm_mage_gi2.png",
+   "png_path": "png/helm_mage_gi2.png",
+   "bg_hex": "#FF00FF",
+   "key": "magenta",
+   "raw_size": [
+    1024,
+    1024
+   ],
+   "content_size": [
+    787,
+    513
+   ],
+   "output_size": [
+    807,
+    533
+   ],
+   "bbox_in_raw": [
+    118,
+    86,
+    905,
+    599
+   ],
+   "trim_box_in_raw": [
+    108,
+    76,
+    915,
+    609
+   ],
+   "padding_px": [
+    10,
+    10,
+    10,
+    10
+   ],
+   "pad_measured": [
+    10,
+    10,
+    10,
+    10
+   ],
+   "content_pct_of_canvas": [
+    76.9,
+    50.1
+   ],
+   "raw_sha256": "272520eedc06293532b9d584918ad3fa1756bdf906dd2c8c4144462fd71347b9",
+   "sha256": "1f487d7556208e43563db527cdd150b2678cfe2a6067709c60a076d659665576",
+   "input": {
+    "tier_input": "raw/helm_mage_gi1.png keyed -> re-composited on target key 1024x1024",
+    "framing": "content h=513 px, bottom (brim) pinned at canvas y=599"
+   },
+   "growth_vs_prev": {
+    "w_ratio": 1.0194,
+    "h_ratio": 1.0179,
+    "solid_ratio": 1.0415,
+    "strict_w": true,
+    "strict_h": true,
+    "strict_solid": true
+   },
+   "monotonic_ok": true,
+   "anchor": {
+    "brim_line_canvas_px": [
+     512.0,
+     599
+    ],
+    "brim_line_norm_canvas": [
+     0.5,
+     0.585
+    ],
+    "note": "마법사 모자는 얼굴 구멍 없음(챙 아래 전체 투명). 챙 밑선 = brow line 높이에 고정."
+   },
+   "design_added_ko": "청동 실 자수 밴드(원뿔 아래) · 왼쪽 앞면에 작은 청동 초승달 장식 · 챙 가장자리 얇은 청동 파이핑 · 원뿔에 청동 소용돌이/별 자수 · 꼬리 끝 청동 구슬 (보석 0)",
+   "qa": {
+    "bg_key": "#FF00FF",
+    "residual_chroma_px": 0,
+    "leftover_bg_px": 0,
+    "edge_keyness_p90": 6.0,
+    "edge_keyness_mean": 0.7,
+    "edge_keyness_max": 6.0,
+    "edge_green_artifact_px": 2,
+    "edge_magenta_artifact_px": 6357,
+    "components_n": 1,
+    "components_top": [
+     180141
+    ],
+    "pruned_stray_px": 0,
+    "pinholes_filled": 0,
+    "pinholes_filled_px": 0,
+    "openings_kept": [],
+    "holes_total": 0,
+    "holes": [],
+    "solid_px": 180141,
+    "coverage_pct": 17.2,
+    "pad_px": 10,
+    "ring_despill_px": 17243
+   }
+  },
+  {
+   "id": "helm_mage_gi3",
+   "part": "helm_mage",
+   "gi_tier": "gi3",
+   "tier_name": "희귀",
+   "tier_name_en": "rare",
+   "raw_path": "raw/helm_mage_gi3.png",
+   "png_path": "png/helm_mage_gi3.png",
+   "bg_hex": "#FF00FF",
+   "key": "magenta",
+   "raw_size": [
+    1024,
+    1024
+   ],
+   "content_size": [
+    800,
+    521
+   ],
+   "output_size": [
+    820,
+    541
+   ],
+   "bbox_in_raw": [
+    112,
+    77,
+    912,
+    598
+   ],
+   "trim_box_in_raw": [
+    102,
+    67,
+    922,
+    608
+   ],
+   "padding_px": [
+    10,
+    10,
+    10,
+    10
+   ],
+   "pad_measured": [
+    10,
+    10,
+    10,
+    10
+   ],
+   "content_pct_of_canvas": [
+    78.1,
+    50.9
+   ],
+   "raw_sha256": "2678a1059bbb676eda2894d08bc888260a90b92d68348a1db6e9bb1ab4c73df3",
+   "sha256": "561b6c60b3212fd9be54d2c40838bd370b69b64dfdbedaf75cedc86e82708bc9",
+   "input": {
+    "tier_input": "raw/helm_mage_gi2.png keyed -> re-composited on target key 1024x1024",
+    "framing": "content h=522 px, bottom (brim) pinned at canvas y=599"
+   },
+   "growth_vs_prev": {
+    "w_ratio": 1.0165,
+    "h_ratio": 1.0156,
+    "solid_ratio": 1.032,
+    "strict_w": true,
+    "strict_h": true,
+    "strict_solid": true
+   },
+   "monotonic_ok": true,
+   "anchor": {
+    "brim_line_canvas_px": [
+     512.0,
+     599
+    ],
+    "brim_line_norm_canvas": [
+     0.5,
+     0.585
+    ],
+    "note": "마법사 모자는 얼굴 구멍 없음(챙 아래 전체 투명). 챙 밑선 = brow line 높이에 고정."
+   },
+   "design_added_ko": "창백한 서리빛 하늘색 천 · 원뿔 아래 가는 서리청 은 밴드 · 앞면 중앙 은 세팅 얼음빛 청결정 1개 · 원뿔·챙에 은사 별 자수 · 챙 가장자리 은 파이핑 · 꼬리 은 구슬",
+   "qa": {
+    "bg_key": "#FF00FF",
+    "residual_chroma_px": 0,
+    "leftover_bg_px": 0,
+    "edge_keyness_p90": 6.0,
+    "edge_keyness_mean": 3.13,
+    "edge_keyness_max": 6.0,
+    "edge_green_artifact_px": 57,
+    "edge_magenta_artifact_px": 10287,
+    "components_n": 1,
+    "components_top": [
+     185899
+    ],
+    "pruned_stray_px": 0,
+    "pinholes_filled": 0,
+    "pinholes_filled_px": 0,
+    "openings_kept": [],
+    "holes_total": 0,
+    "holes": [],
+    "solid_px": 185899,
+    "coverage_pct": 17.7,
+    "pad_px": 10,
+    "ring_despill_px": 1267
+   }
+  },
+  {
+   "id": "helm_mage_gi4",
+   "part": "helm_mage",
+   "gi_tier": "gi4",
+   "tier_name": "영웅",
+   "tier_name_en": "hero",
+   "raw_path": "raw/helm_mage_gi4.png",
+   "png_path": "png/helm_mage_gi4.png",
+   "bg_hex": "#FF00FF",
+   "key": "magenta",
+   "raw_size": [
+    1024,
+    1024
+   ],
+   "content_size": [
+    815,
+    531
+   ],
+   "output_size": [
+    835,
+    551
+   ],
+   "bbox_in_raw": [
+    104,
+    68,
+    919,
+    599
+   ],
+   "trim_box_in_raw": [
+    94,
+    58,
+    929,
+    609
+   ],
+   "padding_px": [
+    10,
+    10,
+    10,
+    10
+   ],
+   "pad_measured": [
+    10,
+    10,
+    10,
+    10
+   ],
+   "content_pct_of_canvas": [
+    79.6,
+    51.9
+   ],
+   "raw_sha256": "3ae696493fc33a68fc23230cfafa9a2fd2f68f640b7a1a14bd39cf3dd069eb42",
+   "sha256": "b00c259181a647b293786689d23801e06bf56c9cc9a64910e7d9efd2eeb60f1d",
+   "input": {
+    "tier_input": "raw/helm_mage_gi3.png keyed -> re-composited on target key 1024x1024",
+    "framing": "content h=531 px, bottom (brim) pinned at canvas y=599"
+   },
+   "growth_vs_prev": {
+    "w_ratio": 1.0188,
+    "h_ratio": 1.0192,
+    "solid_ratio": 1.0406,
+    "strict_w": true,
+    "strict_h": true,
+    "strict_solid": true
+   },
+   "monotonic_ok": true,
+   "anchor": {
+    "brim_line_canvas_px": [
+     512.0,
+     599
+    ],
+    "brim_line_norm_canvas": [
+     0.5,
+     0.585
+    ],
+    "note": "마법사 모자는 얼굴 구멍 없음(챙 아래 전체 투명). 챙 밑선 = brow line 높이에 고정."
+   },
+   "design_added_ko": "짙은 로열블루 천 · 화려한 은+금 밴드 · 앞면 중앙 은 세팅 블루 마나 보석 1개 · 옆에 작은 은 초승달 장식 · 원뿔 전체 은사 스크롤·별 자수 · 챙 은 파이핑 · 꼬리 은 링·은 팁",
+   "qa": {
+    "bg_key": "#FF00FF",
+    "residual_chroma_px": 0,
+    "leftover_bg_px": 0,
+    "edge_keyness_p90": 6.0,
+    "edge_keyness_mean": 1.27,
+    "edge_keyness_max": 6.0,
+    "edge_green_artifact_px": 7,
+    "edge_magenta_artifact_px": 8524,
+    "components_n": 1,
+    "components_top": [
+     193448
+    ],
+    "pruned_stray_px": 0,
+    "pinholes_filled": 2,
+    "pinholes_filled_px": 50,
+    "openings_kept": [],
+    "holes_total": 0,
+    "holes": [],
+    "solid_px": 193448,
+    "coverage_pct": 18.4,
+    "pad_px": 10,
+    "ring_despill_px": 3489
+   }
+  },
+  {
+   "id": "helm_mage_gi5",
+   "part": "helm_mage",
+   "gi_tier": "gi5",
+   "tier_name": "고대",
+   "tier_name_en": "ancient",
+   "raw_path": "raw/helm_mage_gi5.png",
+   "png_path": "png/helm_mage_gi5.png",
+   "bg_hex": "#FF00FF",
+   "key": "magenta",
+   "raw_size": [
+    1024,
+    1024
+   ],
+   "content_size": [
+    829,
+    540
+   ],
+   "output_size": [
+    849,
+    560
+   ],
+   "bbox_in_raw": [
+    97,
+    59,
+    926,
+    599
+   ],
+   "trim_box_in_raw": [
+    87,
+    49,
+    936,
+    609
+   ],
+   "padding_px": [
+    10,
+    10,
+    10,
+    10
+   ],
+   "pad_measured": [
+    10,
+    10,
+    10,
+    10
+   ],
+   "content_pct_of_canvas": [
+    81.0,
+    52.7
+   ],
+   "raw_sha256": "412c5845a493692ec0fd1e206b29d6dd9a6dae9dec5dae217f8eb4d49c405db0",
+   "sha256": "11501e3c961a4a8b0ff4317ee15a57e9b875f0751b48b3bf66ff09027e03aab5",
+   "input": {
+    "tier_input": "raw/helm_mage_gi4.png keyed -> re-composited on target key 1024x1024",
+    "framing": "content h=540 px, bottom (brim) pinned at canvas y=599"
+   },
+   "growth_vs_prev": {
+    "w_ratio": 1.0172,
+    "h_ratio": 1.0169,
+    "solid_ratio": 1.0446,
+    "strict_w": true,
+    "strict_h": true,
+    "strict_solid": true
+   },
+   "monotonic_ok": true,
+   "anchor": {
+    "brim_line_canvas_px": [
+     512.0,
+     599
+    ],
+    "brim_line_norm_canvas": [
+     0.5,
+     0.585
+    ],
+    "note": "마법사 모자는 얼굴 구멍 없음(챙 아래 전체 투명). 챙 밑선 = brow line 높이에 고정."
+   },
+   "design_added_ko": "숯검정 천 · 금 실 자수 밴드와 금 스크롤 선 · 밴드에 각진 고대 금 룬 각인 시작 · 금 세팅 호박금 보석 1개 · 금 초승달 장식 · 챙 금 파이핑 · 꼬리 금 링",
+   "qa": {
+    "bg_key": "#FF00FF",
+    "residual_chroma_px": 0,
+    "leftover_bg_px": 0,
+    "edge_keyness_p90": 2.0,
+    "edge_keyness_mean": -5.0,
+    "edge_keyness_max": 6.0,
+    "edge_green_artifact_px": 0,
+    "edge_magenta_artifact_px": 307,
+    "components_n": 1,
+    "components_top": [
+     202076
+    ],
+    "pruned_stray_px": 0,
+    "pinholes_filled": 3,
+    "pinholes_filled_px": 91,
+    "openings_kept": [],
+    "holes_total": 0,
+    "holes": [],
+    "solid_px": 202076,
+    "coverage_pct": 19.3,
+    "pad_px": 10,
+    "ring_despill_px": 3525
+   }
+  },
+  {
+   "id": "helm_mage_gi6",
+   "part": "helm_mage",
+   "gi_tier": "gi6",
+   "tier_name": "전설",
+   "tier_name_en": "legendary",
+   "raw_path": "raw/helm_mage_gi6.png",
+   "png_path": "png/helm_mage_gi6.png",
+   "bg_hex": "#00FF00",
+   "key": "green",
+   "raw_size": [
+    1024,
+    1024
+   ],
+   "content_size": [
+    843,
+    549
+   ],
+   "output_size": [
+    863,
+    569
+   ],
+   "bbox_in_raw": [
+    90,
+    50,
+    933,
+    599
+   ],
+   "trim_box_in_raw": [
+    80,
+    40,
+    943,
+    609
+   ],
+   "padding_px": [
+    10,
+    10,
+    10,
+    10
+   ],
+   "pad_measured": [
+    10,
+    10,
+    10,
+    10
+   ],
+   "content_pct_of_canvas": [
+    82.3,
+    53.6
+   ],
+   "raw_sha256": "ade2420d20a0058f9b3e0fd320954a82b66b59b57542b4c3bad121d97262244e",
+   "sha256": "9ddba12e9feebbe0d5e13c6354b261cc5a748e67ef2b68993f00db9f60274053",
+   "input": {
+    "tier_input": "raw/helm_mage_gi5.png keyed -> re-composited on target key 1024x1024",
+    "framing": "content h=549 px, bottom (brim) pinned at canvas y=599"
+   },
+   "growth_vs_prev": {
+    "w_ratio": 1.0169,
+    "h_ratio": 1.0167,
+    "solid_ratio": 1.0438,
+    "strict_w": true,
+    "strict_h": true,
+    "strict_solid": true
+   },
+   "monotonic_ok": true,
+   "anchor": {
+    "brim_line_canvas_px": [
+     512.0,
+     599
+    ],
+    "brim_line_norm_canvas": [
+     0.5,
+     0.585
+    ],
+    "note": "마법사 모자는 얼굴 구멍 없음(챙 아래 전체 투명). 챙 밑선 = brow line 높이에 고정."
+   },
+   "design_added_ko": "진홍 천 마법 모자 · 호화스러운 금 실 밴드 · 원뿔 아래와 원뿔을 타고 오르는 발광 진홍 룬 링 · 금 초승달 세팅 대형 진홍 루비 마나 보석 · 금 필리그리 스크롤 · 챙 두꺼운 금 파이핑 · 꼬리 금 링·술",
+   "qa": {
+    "bg_key": "#00FF00",
+    "residual_chroma_px": 0,
+    "leftover_bg_px": 0,
+    "edge_keyness_p90": -16.0,
+    "edge_keyness_mean": -22.37,
+    "edge_keyness_max": 6.0,
+    "edge_green_artifact_px": 14,
+    "edge_magenta_artifact_px": 249,
+    "components_n": 1,
+    "components_top": [
+     210920
+    ],
+    "pruned_stray_px": 0,
+    "pinholes_filled": 0,
+    "pinholes_filled_px": 0,
+    "openings_kept": [
+     {
+      "area": 2372,
+      "cx": 222,
+      "cy": 284,
+      "w": 49,
+      "h": 66
+     }
+    ],
+    "holes_total": 1,
+    "holes": [
+     {
+      "area": 2372,
+      "cx": 223,
+      "cy": 283,
+      "w": 49,
+      "h": 66
+     }
+    ],
+    "solid_px": 210920,
+    "coverage_pct": 20.1,
+    "pad_px": 10,
+    "ring_despill_px": 4919
+   }
+  },
+  {
+   "id": "helm_mage_gi7",
+   "part": "helm_mage",
+   "gi_tier": "gi7",
+   "tier_name": "신화",
+   "tier_name_en": "mythic",
+   "raw_path": "raw/helm_mage_gi7.png",
+   "png_path": "png/helm_mage_gi7.png",
+   "bg_hex": "#00FF00",
+   "key": "green",
+   "raw_size": [
+    1024,
+    1024
+   ],
+   "content_size": [
+    856,
+    558
+   ],
+   "output_size": [
+    876,
+    578
+   ],
+   "bbox_in_raw": [
+    83,
+    41,
+    939,
+    599
+   ],
+   "trim_box_in_raw": [
+    73,
+    31,
+    949,
+    609
+   ],
+   "padding_px": [
+    10,
+    10,
+    10,
+    10
+   ],
+   "pad_measured": [
+    10,
+    10,
+    10,
+    10
+   ],
+   "content_pct_of_canvas": [
+    83.6,
+    54.5
+   ],
+   "raw_sha256": "944afc3b77e00e706606387183678b7ab99fa00b97cd15167765caf8e2429fa3",
+   "sha256": "19ff978c09350c319388e2eb3976e0ab91f0199ab0fc3d4fed9942843ebe7535",
+   "input": {
+    "tier_input": "raw/helm_mage_gi6.png keyed -> re-composited on target key 1024x1024",
+    "framing": "content h=558 px, bottom (brim) pinned at canvas y=599"
+   },
+   "growth_vs_prev": {
+    "w_ratio": 1.0154,
+    "h_ratio": 1.0164,
+    "solid_ratio": 1.0931,
+    "strict_w": true,
+    "strict_h": true,
+    "strict_solid": true
+   },
+   "monotonic_ok": true,
+   "anchor": {
+    "brim_line_canvas_px": [
+     512.0,
+     599
+    ],
+    "brim_line_norm_canvas": [
+     0.5,
+     0.585
+    ],
+    "note": "마법사 모자는 얼굴 구멍 없음(챙 아래 전체 투명). 챙 밑선 = brow line 높이에 고정."
+   },
+   "design_added_ko": "밴드 양쪽에서 뒤로 말려 올라가는 2단 금테 초승달 날개 장식(큰 위 한 쌍+작은 아래 한 쌍) · 금 왕관형 밴드 · 다층 발광 진홍 룬 · 더 큰 루비+진홍 보석 스터드 · 원뿔 가득 겹친 금 필리그리",
+   "qa": {
+    "bg_key": "#00FF00",
+    "residual_chroma_px": 0,
+    "leftover_bg_px": 0,
+    "edge_keyness_p90": -8.0,
+    "edge_keyness_mean": -17.89,
+    "edge_keyness_max": 0.0,
+    "edge_green_artifact_px": 0,
+    "edge_magenta_artifact_px": 40,
+    "components_n": 1,
+    "components_top": [
+     230562
+    ],
+    "pruned_stray_px": 0,
+    "pinholes_filled": 0,
+    "pinholes_filled_px": 0,
+    "openings_kept": [
+     {
+      "area": 2419,
+      "cx": 218,
+      "cy": 279,
+      "w": 49,
+      "h": 67
+     }
+    ],
+    "holes_total": 1,
+    "holes": [
+     {
+      "area": 2419,
+      "cx": 218,
+      "cy": 278,
+      "w": 49,
+      "h": 67
+     }
+    ],
+    "solid_px": 230562,
+    "coverage_pct": 22.0,
+    "pad_px": 10,
+    "ring_despill_px": 5562
+   }
+  },
+  {
+   "id": "helm_mage_gi8",
+   "part": "helm_mage",
+   "gi_tier": "gi8",
+   "tier_name": "태초",
+   "tier_name_en": "primordial",
+   "raw_path": "raw/helm_mage_gi8.png",
+   "png_path": "png/helm_mage_gi8.png",
+   "bg_hex": "#FF00FF",
+   "key": "magenta",
+   "raw_size": [
+    1024,
+    1024
+   ],
+   "content_size": [
+    870,
+    566
+   ],
+   "output_size": [
+    890,
+    586
+   ],
+   "bbox_in_raw": [
+    77,
+    33,
+    947,
+    599
+   ],
+   "trim_box_in_raw": [
+    67,
+    23,
+    957,
+    609
+   ],
+   "padding_px": [
+    10,
+    10,
+    10,
+    10
+   ],
+   "pad_measured": [
+    10,
+    10,
+    10,
+    10
+   ],
+   "content_pct_of_canvas": [
+    85.0,
+    55.3
+   ],
+   "raw_sha256": "e8c31953731f7dc40447fef315b3d824fe7cd2cd97b5c0647218c9acb4dd141e",
+   "sha256": "546cce137151452852fa1775e76aed8992ba0405d967a8692348ca77fe13270a",
+   "input": {
+    "tier_input": "raw/helm_mage_gi7.png keyed -> re-composited on target key 1024x1024",
+    "framing": "content h=567 px, bottom (brim) pinned at canvas y=599"
+   },
+   "growth_vs_prev": {
+    "w_ratio": 1.0164,
+    "h_ratio": 1.0143,
+    "solid_ratio": 1.0296,
+    "strict_w": true,
+    "strict_h": true,
+    "strict_solid": true
+   },
+   "monotonic_ok": true,
+   "anchor": {
+    "brim_line_canvas_px": [
+     512.0,
+     599
+    ],
+    "brim_line_norm_canvas": [
+     0.5,
+     0.585
+    ],
+    "note": "마법사 모자는 얼굴 구멍 없음(챙 아래 전체 투명). 챙 밑선 = brow line 높이에 고정."
+   },
+   "design_added_ko": "금백 신광 아이보리 천 마법 모자 · 원뿔 아래 금백 왕관/티아라 밴드(뾰족 왕관 끝) · 양쪽 2단 금백 초승달 날개 · 태양 광선 발광 금백 룬 · 앞면 중앙 대형 금백 보석(태양 베젤)+소형 보석 · 금백 챙 파이핑·꼬리 링",
+   "qa": {
+    "bg_key": "#FF00FF",
+    "residual_chroma_px": 0,
+    "leftover_bg_px": 0,
+    "edge_keyness_p90": -9.0,
+    "edge_keyness_mean": -16.27,
+    "edge_keyness_max": 2.0,
+    "edge_green_artifact_px": 0,
+    "edge_magenta_artifact_px": 0,
+    "components_n": 1,
+    "components_top": [
+     237380
+    ],
+    "pruned_stray_px": 0,
+    "pinholes_filled": 0,
+    "pinholes_filled_px": 0,
+    "openings_kept": [
+     {
+      "area": 2506,
+      "cx": 214,
+      "cy": 274,
+      "w": 50,
+      "h": 68
+     }
+    ],
+    "holes_total": 1,
+    "holes": [
+     {
+      "area": 2506,
+      "cx": 214,
+      "cy": 272,
+      "w": 50,
+      "h": 68
+     }
+    ],
+    "solid_px": 237380,
+    "coverage_pct": 22.6,
+    "pad_px": 10,
+    "ring_despill_px": 5435
+   }
+  },
+  {
+   "id": "helm_mage_gi9",
+   "part": "helm_mage",
+   "gi_tier": "gi9",
+   "tier_name": "심연",
+   "tier_name_en": "abyss",
+   "raw_path": "raw/helm_mage_gi9.png",
+   "png_path": "png/helm_mage_gi9.png",
+   "bg_hex": "#00FF00",
+   "key": "green",
+   "raw_size": [
+    1024,
+    1024
+   ],
+   "content_size": [
+    885,
+    575
+   ],
+   "output_size": [
+    905,
+    595
+   ],
+   "bbox_in_raw": [
+    69,
+    23,
+    954,
+    598
+   ],
+   "trim_box_in_raw": [
+    59,
+    13,
+    964,
+    608
+   ],
+   "padding_px": [
+    10,
+    10,
+    10,
+    10
+   ],
+   "pad_measured": [
+    10,
+    10,
+    10,
+    10
+   ],
+   "content_pct_of_canvas": [
+    86.4,
+    56.2
+   ],
+   "raw_sha256": "4c0246a65cb46888129437b409775cf6ab1d8f475346f09951bf7241839f3223",
+   "sha256": "ad4f13881100d7756c9d521531c05a7d38acb634c0d90b2574e683e950f7b8a7",
+   "input": {
+    "tier_input": "raw/helm_mage_gi8.png keyed -> re-composited on target key 1024x1024",
+    "framing": "content h=576 px, bottom (brim) pinned at canvas y=599"
+   },
+   "growth_vs_prev": {
+    "w_ratio": 1.0172,
+    "h_ratio": 1.0159,
+    "solid_ratio": 1.0356,
+    "strict_w": true,
+    "strict_h": true,
+    "strict_solid": true
+   },
+   "monotonic_ok": true,
+   "anchor": {
+    "brim_line_canvas_px": [
+     512.0,
+     599
+    ],
+    "brim_line_norm_canvas": [
+     0.5,
+     0.585
+    ],
+    "note": "마법사 모자는 얼굴 구멍 없음(챙 아래 전체 투명). 챙 밑선 = brow line 높이에 고정."
+   },
+   "design_added_ko": "심연 보라흑 천 마법 모자 · 원뿔과 챙을 타고 번지는 보라 균열+청록 핵 발광 균열 핏줄 · 밴드 앞면 중앙 뾰족 보라 수정 크리스탈 왕관 · 대형 심연 보석(보라+청록 핵, 흑금 발톱 베젤) · 2단 암보라 초승달 날개(청록 발광 날) · 청록 발광 룬 · 보라금 챙 파이핑",
+   "qa": {
+    "bg_key": "#00FF00",
+    "residual_chroma_px": 0,
+    "leftover_bg_px": 0,
+    "edge_keyness_p90": 3.0,
+    "edge_keyness_mean": -14.66,
+    "edge_keyness_max": 6.0,
+    "edge_green_artifact_px": 818,
+    "edge_magenta_artifact_px": 990,
+    "components_n": 1,
+    "components_top": [
+     245832
+    ],
+    "pruned_stray_px": 0,
+    "pinholes_filled": 4,
+    "pinholes_filled_px": 34,
+    "openings_kept": [
+     {
+      "area": 2681,
+      "cx": 209,
+      "cy": 268,
+      "w": 52,
+      "h": 70
+     }
+    ],
+    "holes_total": 1,
+    "holes": [
+     {
+      "area": 2681,
+      "cx": 209,
+      "cy": 267,
+      "w": 52,
+      "h": 70
+     }
+    ],
+    "solid_px": 245832,
+    "coverage_pct": 23.4,
+    "pad_px": 10,
+    "ring_despill_px": 5757
+   }
+  }
+ ]
+}
