@@ -1,0 +1,323 @@
+{
+  "pack": "skill-vfx-mitg",
+  "game": "심연의 파편 : 균열 키우기",
+  "batch": 3,
+  "frame_w": 256,
+  "frame_h": 256,
+  "frames": 4,
+  "fps": 12,
+  "sheet_layout": "4x1 horizontal, 1024x256, equal 256px cells",
+  "frame_order": [
+    "telegraph(전조)",
+    "release(발생)",
+    "climax(절정)",
+    "aftermath(잔향)"
+  ],
+  "alpha": "straight RGBA, authored directly in alpha (no chroma-key background)",
+  "skills": [
+    {
+      "id": "vfx_solar_smite",
+      "tier": "M",
+      "enemy_id": "al22",
+      "enemy": "태양의 대천사",
+      "name": "부활+신성폭격",
+      "color": "#fde047",
+      "fps": 12,
+      "blend_hint": "add",
+      "frame_files": [
+        "frames/vfx_solar_smite_f0.png",
+        "frames/vfx_solar_smite_f1.png",
+        "frames/vfx_solar_smite_f2.png",
+        "frames/vfx_solar_smite_f3.png"
+      ],
+      "frames_sha256": [
+        "26c83a9c85035c0b68f8464f457f9b06cee5b1e06574879d2359ec6a06e1c320",
+        "6123ff383c231410fe60e2ce4de80d0ce30a0791e047c867219fc23d53593203",
+        "fa5f674352930008c551217413bac123fd65b063a6ded4c47d88ddbdb8dce21b",
+        "6b9eeccd78e485773e4e57b1b20334bc357cd35b82578cb316d75989b972b319"
+      ],
+      "sheet": "sheets/vfx_solar_smite.png",
+      "sheet_sha256": "bfe2af34cdb8e8e24cfa979dff0c7650ac17b3744a9320b9a53445f898cfc8b0"
+    },
+    {
+      "id": "vfx_chaos_legion",
+      "tier": "M",
+      "enemy_id": "al23",
+      "enemy": "혼돈의 마왕",
+      "name": "전 화면 폭발 군단",
+      "color": "#dc2626",
+      "fps": 12,
+      "blend_hint": "normal",
+      "frame_files": [
+        "frames/vfx_chaos_legion_f0.png",
+        "frames/vfx_chaos_legion_f1.png",
+        "frames/vfx_chaos_legion_f2.png",
+        "frames/vfx_chaos_legion_f3.png"
+      ],
+      "frames_sha256": [
+        "6703a0ac2ca29eaa5147f81d2dbc7439df415fafa3beaadffe9f04ee08ffe6e4",
+        "55209f0505beeef5a946bdf421c758aeda4e53e0e8e6810b7073b1271491ce90",
+        "931333d32efa95ba678d997b50d0292b95c88af6a85d7249d140ee2a9b68af73",
+        "089004280d12465f90ab17a36bb48b4791b28c7bdb6865e9041b7d0e212f07c0"
+      ],
+      "sheet": "sheets/vfx_chaos_legion.png",
+      "sheet_sha256": "2231659fc0d22b31dd67c78f45ea5921bd4cf8c1eb0bd54f6229ab1a7fa5901f"
+    },
+    {
+      "id": "vfx_duel_counter",
+      "tier": "M",
+      "enemy_id": "al24",
+      "enemy": "불멸의 결투신",
+      "name": "무적 카운터 일격",
+      "color": "#e879f9",
+      "fps": 12,
+      "blend_hint": "add",
+      "frame_files": [
+        "frames/vfx_duel_counter_f0.png",
+        "frames/vfx_duel_counter_f1.png",
+        "frames/vfx_duel_counter_f2.png",
+        "frames/vfx_duel_counter_f3.png"
+      ],
+      "frames_sha256": [
+        "fbef64c7d8036ea65fddd5c9f726855ff1e05194b09eb12e06db15adb9c0e6b3",
+        "2ac0a85a65064781014a042aeff1f42e2dc3614eeb865e1a4c2cda6e57ffdd31",
+        "3210b37dd70567cd5b4c855c0af0c947eb8ed5d859d01e2bcaa1efe94b2ae32b",
+        "831245f83b2cf88e5e07e99003b10408e48750a10e911633b8121798ef700f61"
+      ],
+      "sheet": "sheets/vfx_duel_counter.png",
+      "sheet_sha256": "cdfc35a26192c2a14454f5e31bdabe6ec0c145e43a4a39223a391c9ea1f153ce"
+    },
+    {
+      "id": "vfx_phoenix_plume",
+      "tier": "I",
+      "enemy_id": "al25",
+      "enemy": "에메랄드 피닉스",
+      "name": "불멸의 불깃",
+      "color": "#2dd4bf",
+      "fps": 12,
+      "blend_hint": "add",
+      "frame_files": [
+        "frames/vfx_phoenix_plume_f0.png",
+        "frames/vfx_phoenix_plume_f1.png",
+        "frames/vfx_phoenix_plume_f2.png",
+        "frames/vfx_phoenix_plume_f3.png"
+      ],
+      "frames_sha256": [
+        "232d0fbe8049891a144a851fa93bc030a3fd0a2573434ce149c6d266a89112e6",
+        "f446c43e7e1d76173346a2f4e8c4aa1d6434c4b22869d229ebc24903d6d23d5b",
+        "fc1e151ddcf929b299cfe2fce65f6275b44b7e523e501157cb303888754e3368",
+        "204deadb12fc9c34586ebcce895679adff3e46788fc791b899ba3a8233fa3409"
+      ],
+      "sheet": "sheets/vfx_phoenix_plume.png",
+      "sheet_sha256": "f107bc2ac8e42232cce4997b87b388dab02b9ceb9650f5ac2080444e07f05702"
+    },
+    {
+      "id": "vfx_immortal_meteor",
+      "tier": "I",
+      "enemy_id": "al26",
+      "enemy": "불멸의 대마도사",
+      "name": "불멸 유성",
+      "color": "#2dd4bf",
+      "fps": 12,
+      "blend_hint": "normal",
+      "frame_files": [
+        "frames/vfx_immortal_meteor_f0.png",
+        "frames/vfx_immortal_meteor_f1.png",
+        "frames/vfx_immortal_meteor_f2.png",
+        "frames/vfx_immortal_meteor_f3.png"
+      ],
+      "frames_sha256": [
+        "b1a208b12a8b3ce8bb7cbe22db87d86b4d6e82351174ee2a8a00b997c76631b0",
+        "6ec7bf4767eaaa5780a57a4714b129390c847eebd72482e050bd11cc84c58a06",
+        "892ab114b786862e465466c66b7990ba6d08691e837a3ee1c2bfebf4ff15597a",
+        "00ceec4ece284b012b638086bbd8f624f59e054a1c5a930a525a337f3c1279c7"
+      ],
+      "sheet": "sheets/vfx_immortal_meteor.png",
+      "sheet_sha256": "32b1a365661b59fc20925ef01f5e936e312e3e7da3bdc284d288d1ec2989aa84"
+    },
+    {
+      "id": "vfx_immortal_bless",
+      "tier": "I",
+      "enemy_id": "al27",
+      "enemy": "불멸의 성녀",
+      "name": "불멸 축복",
+      "color": "#5eead4",
+      "fps": 12,
+      "blend_hint": "add",
+      "frame_files": [
+        "frames/vfx_immortal_bless_f0.png",
+        "frames/vfx_immortal_bless_f1.png",
+        "frames/vfx_immortal_bless_f2.png",
+        "frames/vfx_immortal_bless_f3.png"
+      ],
+      "frames_sha256": [
+        "00619bff97cddd26622e3353cee1423ef3b0a17c45d945aa36ab3180bbe80457",
+        "c536428f0f28c8864131adbccb97f943fde6b76145c8ecdbaaf773da4f4cece4",
+        "0a33b583a7a168cae02317de256d404152cbb81a2f8e0ad4b7429876cf68e309",
+        "307f47f415599c44c9a5dfa9428b5025df412c98d73dc15b2073b0cd3a9398c8"
+      ],
+      "sheet": "sheets/vfx_immortal_bless.png",
+      "sheet_sha256": "6f29f6a23682deecd71ac3cb3db987f1f9db30f28c46ce18efa750501ab45086"
+    },
+    {
+      "id": "vfx_star_lance",
+      "tier": "T",
+      "enemy_id": "al28",
+      "enemy": "별빛 발키리",
+      "name": "초월 성광창",
+      "color": "#c4b5fd",
+      "fps": 12,
+      "blend_hint": "add",
+      "frame_files": [
+        "frames/vfx_star_lance_f0.png",
+        "frames/vfx_star_lance_f1.png",
+        "frames/vfx_star_lance_f2.png",
+        "frames/vfx_star_lance_f3.png"
+      ],
+      "frames_sha256": [
+        "4d49555017a6235286513a76fc39d305f4b189cf8f0466cf64b157ead5e17b44",
+        "13af53f6bbf2f4042ecae3b0b2225f2c88a6b91eda5621e1f95ef0a98baf70b0",
+        "9a7a85fa9e9be9d3548051db39b4cfb141061f95c68b3581990ff9d07e83e7d0",
+        "8d302715fffd8de9593a2899381c7acd5ea77991aa8778276b2a7357e803dbf7"
+      ],
+      "sheet": "sheets/vfx_star_lance.png",
+      "sheet_sha256": "78716edb75213cc397d0c4feb53f5d255bbc3a7449063e7e0e9f7fcf1b027f1e"
+    },
+    {
+      "id": "vfx_transcend_judge",
+      "tier": "T",
+      "enemy_id": "al29",
+      "enemy": "초월의 대천사",
+      "name": "초월 심판",
+      "color": "#dbe4ff",
+      "fps": 12,
+      "blend_hint": "add",
+      "frame_files": [
+        "frames/vfx_transcend_judge_f0.png",
+        "frames/vfx_transcend_judge_f1.png",
+        "frames/vfx_transcend_judge_f2.png",
+        "frames/vfx_transcend_judge_f3.png"
+      ],
+      "frames_sha256": [
+        "48895f48c7ff719e915aed3b13625c9ceb8fa899a9eeac86ecb54c210a17a587",
+        "29c786b6a63ac7984e4e18f197980c72247aea0660fc6f1e5e402217780084e8",
+        "da7fadffe3cc6bf941d0234afa4ea179f97fd519f97b9db005dc2257552b54d1",
+        "a305bf161ff9d53c19cd964def0968b528fb06728082abf299ea540eb6a92a40"
+      ],
+      "sheet": "sheets/vfx_transcend_judge.png",
+      "sheet_sha256": "9fee5b7db074163dce5766c7f4d4ec56a729a522eeeca458fef579a5ec822622"
+    },
+    {
+      "id": "vfx_time_arcane",
+      "tier": "T",
+      "enemy_id": "al30",
+      "enemy": "초월의 현자",
+      "name": "초월 시간술",
+      "color": "#e0e7ff",
+      "fps": 12,
+      "blend_hint": "add",
+      "frame_files": [
+        "frames/vfx_time_arcane_f0.png",
+        "frames/vfx_time_arcane_f1.png",
+        "frames/vfx_time_arcane_f2.png",
+        "frames/vfx_time_arcane_f3.png"
+      ],
+      "frames_sha256": [
+        "9271d3aa4a92ec2fbd284ccb6f07dc215b2b9599cf02c4282de9681e15a4b69e",
+        "44bf99b8fa36b890d447bede54b2a23ed54fbf339e246a8bded90d639d273a62",
+        "3d8721d2f3e26b0ebac3866e4f49ea41caf51e98e434fca20cfd8f21608c5a74",
+        "c9db8813437ea66aafa49b65dbca728a204ccad30608c25d532ac561f74ae459"
+      ],
+      "sheet": "sheets/vfx_time_arcane.png",
+      "sheet_sha256": "ee42663bb5832026b8052e59dd64d6b6c1d87910336f24d828089d3d4305ba91"
+    },
+    {
+      "id": "vfx_rainbow_breath",
+      "tier": "G",
+      "enemy_id": "al31",
+      "enemy": "무지개 아기용",
+      "name": "태초 무지개 숨결",
+      "color": "#ffe08a",
+      "fps": 12,
+      "blend_hint": "add",
+      "frame_files": [
+        "frames/vfx_rainbow_breath_f0.png",
+        "frames/vfx_rainbow_breath_f1.png",
+        "frames/vfx_rainbow_breath_f2.png",
+        "frames/vfx_rainbow_breath_f3.png"
+      ],
+      "frames_sha256": [
+        "f1824ae4da7d235a0e38fb1bc9b0ab9648808a9f13b8e84c28178464da54c875",
+        "d0b9cb1c700102ccecdb63982981e3909afe16f9e1ba25e6419270345ed33f1a",
+        "043fbd0c4389bc4a419402a567057383d43da251b63c13da499467484d587352",
+        "ff35c2977a96dca5d037186d02f0c9136f8f7ec76392c2a2ad4bf927215bd08f"
+      ],
+      "sheet": "sheets/vfx_rainbow_breath.png",
+      "sheet_sha256": "8d512a225dd26f27543b6d596c3b24fb4504ca3862a817066d8e9b5bf7be1141"
+    },
+    {
+      "id": "vfx_origin_collapse",
+      "tier": "G",
+      "enemy_id": "al32",
+      "enemy": "태초의 파괴신",
+      "name": "태초 붕괴",
+      "color": "#ff6bd6",
+      "fps": 12,
+      "blend_hint": "normal",
+      "frame_files": [
+        "frames/vfx_origin_collapse_f0.png",
+        "frames/vfx_origin_collapse_f1.png",
+        "frames/vfx_origin_collapse_f2.png",
+        "frames/vfx_origin_collapse_f3.png"
+      ],
+      "frames_sha256": [
+        "c7e0e087a8b718f33aaf1008750c1a5ec92c46a83a562791dac7cd4f9d762a70",
+        "a4f1f9c2645c37f61df93727408de601dbfd18ffd031fc56738410365979a094",
+        "778544c4895a410315726e2c6ec5759532d9de9cfc1ebc879c33c40c17e19de4",
+        "4e2c1affa4eb09f843c64758bddeb23b38097b157a1b28a55909ae747d684644"
+      ],
+      "sheet": "sheets/vfx_origin_collapse.png",
+      "sheet_sha256": "ff1911b8848161b7499f18377bbac47e9a4e00f9949ddbdfd25dfd3e7b951b39"
+    },
+    {
+      "id": "vfx_origin_barrier",
+      "tier": "G",
+      "enemy_id": "al33",
+      "enemy": "태초의 수호신",
+      "name": "태초 결계",
+      "color": "#ffd76a",
+      "fps": 12,
+      "blend_hint": "add",
+      "frame_files": [
+        "frames/vfx_origin_barrier_f0.png",
+        "frames/vfx_origin_barrier_f1.png",
+        "frames/vfx_origin_barrier_f2.png",
+        "frames/vfx_origin_barrier_f3.png"
+      ],
+      "frames_sha256": [
+        "2346c81558947afb41c530cd9b1e134987f8e1c9014a13d2bd7c7650ca220f7e",
+        "cf5a401375a19016cea8a2cb6226f4552a3906e316d45f9f97890e7e6c804d52",
+        "d29b81415e5faa4def843ab49ec8f0a05d041c608854bee0a15d947c7645ddba",
+        "365cc9f6feea5202ec9cd134c09f096ca085377c320bb0f7310f843cc40839ee"
+      ],
+      "sheet": "sheets/vfx_origin_barrier.png",
+      "sheet_sha256": "7e4ffff911eacf82fc3e6e98b6e4f355144043caa0b6f2950bc6dcf9a83f41ef"
+    }
+  ],
+  "blend_hint": {
+    "vfx_solar_smite": "add",
+    "vfx_chaos_legion": "normal",
+    "vfx_duel_counter": "add",
+    "vfx_phoenix_plume": "add",
+    "vfx_immortal_meteor": "normal",
+    "vfx_immortal_bless": "add",
+    "vfx_star_lance": "add",
+    "vfx_transcend_judge": "add",
+    "vfx_time_arcane": "add",
+    "vfx_rainbow_breath": "add",
+    "vfx_origin_collapse": "normal",
+    "vfx_origin_barrier": "add"
+  },
+  "blend_hint_note": "add = additive/screen glow-style VFX (light, beams, divine/star/rainbow/time/barrier magic); normal = straight alpha blend (dark obsidian/smoke bodies or crystal shards: chaos legion, immortal meteor, origin collapse)",
+  "sha256": "per frame in skills[].frames_sha256, per sheet in skills[].sheet_sha256"
+}
