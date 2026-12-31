@@ -1,0 +1,1220 @@
+{
+ "pack": "skill-vfx",
+ "title": "동료·스킬 VFX 33종 (4프레임 시트 256x256 셀 · 1024x256 가로 4x1 · 12fps)",
+ "version": "1.0.21",
+ "frame_w": 256,
+ "frame_h": 256,
+ "frames": 4,
+ "fps": 12,
+ "frame_order": [
+  "telegraph",
+  "release",
+  "climax",
+  "aftermath"
+ ],
+ "alpha": "straight RGBA, authored directly in alpha (no chroma-key background)",
+ "sources": {
+  "cr": {
+   "branch": "art/skill-vfx-cr",
+   "commit": "634abc0a645c87cb0de91fc0b4f103e1fd80682e"
+  },
+  "el": {
+   "branch": "art/skill-vfx-el",
+   "commit": "ebe4d9ed778c9ee52020e77a75e5de04f960d115"
+  },
+  "mitg": {
+   "branch": "art/skill-vfx-mitg",
+   "commit": "81815fed8121ead242658725c900c33fcdfe3b4d"
+  }
+ },
+ "skills": {
+  "vfx_arrow_shot": {
+   "id": "vfx_arrow_shot",
+   "ally": "al1",
+   "ally_name": "수련 궁수",
+   "name": "화살 발사",
+   "tier": "C",
+   "color": "#34d399",
+   "fps": 12,
+   "blend": "add",
+   "pack": "cr",
+   "sheet": "v2/vfx/skills/sheets/vfx_arrow_shot.png",
+   "sheet_sha256": "df2024410272055e207a6fe49dc64b7a5b039b30182a81d99459680dcec90317",
+   "sheet_bytes": 46664,
+   "frames": [
+    {
+     "file": "v2/vfx/skills/frames/vfx_arrow_shot_f0.png",
+     "sha256": "425dcd978a8a0392f83b941bd9e942bc1a0df3a8cea2ef520590d066c8b5d098",
+     "bytes": 7187
+    },
+    {
+     "file": "v2/vfx/skills/frames/vfx_arrow_shot_f1.png",
+     "sha256": "2f620b8f4ffaf516484e868bc4bb431cd9e9ba785e9a5de2cf526d2c831aad5a",
+     "bytes": 9341
+    },
+    {
+     "file": "v2/vfx/skills/frames/vfx_arrow_shot_f2.png",
+     "sha256": "d3d2fb616c3d99d825fc7b15529a3fe6028f599444c7dfe86cda52a00da90bd9",
+     "bytes": 19812
+    },
+    {
+     "file": "v2/vfx/skills/frames/vfx_arrow_shot_f3.png",
+     "sha256": "ab0a2e65233082da02290456fc850cf4339043b6566ac5c074edaf047435892c",
+     "bytes": 10561
+    }
+   ]
+  },
+  "vfx_shield_bash": {
+   "id": "vfx_shield_bash",
+   "ally": "al2",
+   "ally_name": "강철 방패병",
+   "name": "방패 치기",
+   "tier": "C",
+   "color": "#94a3b8",
+   "fps": 12,
+   "blend": "normal",
+   "pack": "cr",
+   "sheet": "v2/vfx/skills/sheets/vfx_shield_bash.png",
+   "sheet_sha256": "04d257832bcd8b4bd0d11bb47fcb0d6b4dd57edb5c4fe5c93b76042c2ad7de30",
+   "sheet_bytes": 79721,
+   "frames": [
+    {
+     "file": "v2/vfx/skills/frames/vfx_shield_bash_f0.png",
+     "sha256": "0599f4b129c4f8147b3006dad97164144c8d1e9e33df3403a6ba230187c884e0",
+     "bytes": 13815
+    },
+    {
+     "file": "v2/vfx/skills/frames/vfx_shield_bash_f1.png",
+     "sha256": "f8837ca1eff5b66ef2eeef5e13520b2b8951ce3f0e351429fb796c9a0606c0cb",
+     "bytes": 14893
+    },
+    {
+     "file": "v2/vfx/skills/frames/vfx_shield_bash_f2.png",
+     "sha256": "2880680f76416a385f7150cd0eba04c0073cd876fbd03ac73f1e94b1137745be",
+     "bytes": 33833
+    },
+    {
+     "file": "v2/vfx/skills/frames/vfx_shield_bash_f3.png",
+     "sha256": "6b26450c2bfe6693f48abb280b44985e563f99928047b9bcd7b1e0a38fe13f4b",
+     "bytes": 16464
+    }
+   ]
+  },
+  "vfx_coin_toss": {
+   "id": "vfx_coin_toss",
+   "ally": "al3",
+   "ally_name": "골드 고블린",
+   "name": "동전 던지기",
+   "tier": "C",
+   "color": "#facc15",
+   "fps": 12,
+   "blend": "normal",
+   "pack": "cr",
+   "sheet": "v2/vfx/skills/sheets/vfx_coin_toss.png",
+   "sheet_sha256": "a49d8902c472a86c32440eddb333ff4c1995cee5b2d330fdcd32d974063e68c5",
+   "sheet_bytes": 46263,
+   "frames": [
+    {
+     "file": "v2/vfx/skills/frames/vfx_coin_toss_f0.png",
+     "sha256": "f37e5f3731cf3430e2e2d2029f9b0996486db170513c1f023ed98b3165716505",
+     "bytes": 5161
+    },
+    {
+     "file": "v2/vfx/skills/frames/vfx_coin_toss_f1.png",
+     "sha256": "882e37e334aa1d2514d5b9f32c5177adee4b9555bdcd00dc23ac275dbe8c7b40",
+     "bytes": 8463
+    },
+    {
+     "file": "v2/vfx/skills/frames/vfx_coin_toss_f2.png",
+     "sha256": "640762cc645d0ad93e6e08782f11ad4823a252210160b2e1eecbf7ad9bde489c",
+     "bytes": 19782
+    },
+    {
+     "file": "v2/vfx/skills/frames/vfx_coin_toss_f3.png",
+     "sha256": "7d8fe71056cb863a613272a335cf5464e5691b50a4d1f6c9d0659684834f74d8",
+     "bytes": 12742
+    }
+   ]
+  },
+  "vfx_ambush_slash": {
+   "id": "vfx_ambush_slash",
+   "ally": "al4",
+   "ally_name": "단검 도적",
+   "name": "기습 베기",
+   "tier": "C",
+   "color": "#cbd5e1",
+   "fps": 12,
+   "blend": "add",
+   "pack": "cr",
+   "sheet": "v2/vfx/skills/sheets/vfx_ambush_slash.png",
+   "sheet_sha256": "33bb0a41c8f8be7e711a74ed81e8a014d8da7ac966bb6adcf28d8866201511d3",
+   "sheet_bytes": 57757,
+   "frames": [
+    {
+     "file": "v2/vfx/skills/frames/vfx_ambush_slash_f0.png",
+     "sha256": "097b131ce0063a44dbae6d7cb715ea4f75a608bab852ac183bb3065e7b763921",
+     "bytes": 3833
+    },
+    {
+     "file": "v2/vfx/skills/frames/vfx_ambush_slash_f1.png",
+     "sha256": "feaaacfeaaee18de3783a4f6781fb0765dfb2e8897a8c0966e7d21f307607b70",
+     "bytes": 11813
+    },
+    {
+     "file": "v2/vfx/skills/frames/vfx_ambush_slash_f2.png",
+     "sha256": "27bf6bf7d43913bd3c7e7f2f43ca28fc68459385f60a12b168fd2a4f1992b029",
+     "bytes": 29405
+    },
+    {
+     "file": "v2/vfx/skills/frames/vfx_ambush_slash_f3.png",
+     "sha256": "fcecfe2b71c185390a30d7b6698e9db27a516adc7e6c5ed02bcf863d5f7ba2bc",
+     "bytes": 10914
+    }
+   ]
+  },
+  "vfx_pierce_rain": {
+   "id": "vfx_pierce_rain",
+   "ally": "al5",
+   "ally_name": "숲의 궁수",
+   "name": "관통 화살비",
+   "tier": "R",
+   "color": "#22c55e",
+   "fps": 12,
+   "blend": "add",
+   "pack": "cr",
+   "sheet": "v2/vfx/skills/sheets/vfx_pierce_rain.png",
+   "sheet_sha256": "c200f760a9275c55b08dff23129a05c3344efc82957f4ae01e58b775c250918c",
+   "sheet_bytes": 88683,
+   "frames": [
+    {
+     "file": "v2/vfx/skills/frames/vfx_pierce_rain_f0.png",
+     "sha256": "bf4836f6b757bdef24fbdd25223b3c0bdd83227a2c3d7d71f42be075cd46d0c2",
+     "bytes": 6723
+    },
+    {
+     "file": "v2/vfx/skills/frames/vfx_pierce_rain_f1.png",
+     "sha256": "14b30abb6b9d82a76a81b0a9739e8a4b5839b154d3eeea636faa73c87e9e5cef",
+     "bytes": 22827
+    },
+    {
+     "file": "v2/vfx/skills/frames/vfx_pierce_rain_f2.png",
+     "sha256": "024abe23bd7d66b7189bc4c84103992b0c543703ad05c1ab6b91d9863c30eda7",
+     "bytes": 40488
+    },
+    {
+     "file": "v2/vfx/skills/frames/vfx_pierce_rain_f3.png",
+     "sha256": "af83b9b44d1e023d31111fbc13548657a11d39638f9941e9f73a018fe47bccdd",
+     "bytes": 13960
+    }
+   ]
+  },
+  "vfx_wind_blade": {
+   "id": "vfx_wind_blade",
+   "ally": "al6",
+   "ally_name": "바람 정찰병",
+   "name": "바람 칼날",
+   "tier": "R",
+   "color": "#38bdf8",
+   "fps": 12,
+   "blend": "add",
+   "pack": "cr",
+   "sheet": "v2/vfx/skills/sheets/vfx_wind_blade.png",
+   "sheet_sha256": "6e9217b93a530f67c75f3113faa74b108f4d863edd10da3d9ef57974f45a815f",
+   "sheet_bytes": 94459,
+   "frames": [
+    {
+     "file": "v2/vfx/skills/frames/vfx_wind_blade_f0.png",
+     "sha256": "55c1b4fdb35c988280b34891fb2d30a338a3447dac106e4484d3bac074516a65",
+     "bytes": 12846
+    },
+    {
+     "file": "v2/vfx/skills/frames/vfx_wind_blade_f1.png",
+     "sha256": "f2656339117cc54fd720ce77ff518a6d7a3537d2ed005d571fb9b222ed0bc782",
+     "bytes": 25580
+    },
+    {
+     "file": "v2/vfx/skills/frames/vfx_wind_blade_f2.png",
+     "sha256": "5fe82cc51570a6a18e6bd8091434ef74b37d0ef444a18cb9060d93376b0ee72e",
+     "bytes": 40943
+    },
+    {
+     "file": "v2/vfx/skills/frames/vfx_wind_blade_f3.png",
+     "sha256": "067c9e4f6399b9084f89e7750234857df08f13c8cb33f1d94961b07652bdfece",
+     "bytes": 15173
+    }
+   ]
+  },
+  "vfx_treasure_bomb": {
+   "id": "vfx_treasure_bomb",
+   "ally": "al7",
+   "ally_name": "보물 고블린",
+   "name": "보물 폭탄",
+   "tier": "R",
+   "color": "#fbbf24",
+   "fps": 12,
+   "blend": "normal",
+   "pack": "cr",
+   "sheet": "v2/vfx/skills/sheets/vfx_treasure_bomb.png",
+   "sheet_sha256": "82543a0ed959e95ef4bef419b1a84f04b6c92168761d60d18defcafa2c4afd29",
+   "sheet_bytes": 120059,
+   "frames": [
+    {
+     "file": "v2/vfx/skills/frames/vfx_treasure_bomb_f0.png",
+     "sha256": "a09e49e7f7ca994b5399e5879dbe8d5b6dfa5b959e6b00f79f6c5771a8592eec",
+     "bytes": 12042
+    },
+    {
+     "file": "v2/vfx/skills/frames/vfx_treasure_bomb_f1.png",
+     "sha256": "cd24fee2ac2ea0e46907dcfc1c2245f452f2a476125ac10b8beb6c93000a10b1",
+     "bytes": 23095
+    },
+    {
+     "file": "v2/vfx/skills/frames/vfx_treasure_bomb_f2.png",
+     "sha256": "f6eee212cab602bffaf025866c13f656ce3b83ff70c1d44e47d3d73fccdc59bb",
+     "bytes": 64012
+    },
+    {
+     "file": "v2/vfx/skills/frames/vfx_treasure_bomb_f3.png",
+     "sha256": "c76be86f3e45e0b9ae1272678fba19b53666af846957b03fba6e81cec4df6dfe",
+     "bytes": 19810
+    }
+   ]
+  },
+  "vfx_ice_arrow": {
+   "id": "vfx_ice_arrow",
+   "ally": "al8",
+   "ally_name": "얼음 마법사",
+   "name": "빙결 화살",
+   "tier": "R",
+   "color": "#67e8f9",
+   "fps": 12,
+   "blend": "add",
+   "pack": "cr",
+   "sheet": "v2/vfx/skills/sheets/vfx_ice_arrow.png",
+   "sheet_sha256": "b2075a24b69f8976d49e804ccbbace193e52a4babef98cc865b45477c9ec4ce2",
+   "sheet_bytes": 57723,
+   "frames": [
+    {
+     "file": "v2/vfx/skills/frames/vfx_ice_arrow_f0.png",
+     "sha256": "66e4a39f94ee783a293d2ec0337e0fad25b1b89ff9141d19b307197a16678a9b",
+     "bytes": 7415
+    },
+    {
+     "file": "v2/vfx/skills/frames/vfx_ice_arrow_f1.png",
+     "sha256": "a8f438b8639d4fdc3059b87e32b0bae7d74adec53fca88f2b2dddf2c0f4eb671",
+     "bytes": 7847
+    },
+    {
+     "file": "v2/vfx/skills/frames/vfx_ice_arrow_f2.png",
+     "sha256": "ac69dff2abede544c3acf0d82117f6d5954f64a1fa46d4edb4ac5c2366b80b5f",
+     "bytes": 29020
+    },
+    {
+     "file": "v2/vfx/skills/frames/vfx_ice_arrow_f3.png",
+     "sha256": "e1036a3061c763cc0431fc2bfa529a93cc2844d43e0b87c8f8b6d09c13a8b6c6",
+     "bytes": 13064
+    }
+   ]
+  },
+  "vfx_bleed_bite": {
+   "id": "vfx_bleed_bite",
+   "ally": "al9",
+   "ally_name": "사냥꾼 늑대",
+   "name": "출혈 물기",
+   "tier": "R",
+   "color": "#ef4444",
+   "fps": 12,
+   "blend": "normal",
+   "pack": "cr",
+   "sheet": "v2/vfx/skills/sheets/vfx_bleed_bite.png",
+   "sheet_sha256": "e1f3fb95abb297cf495d001d69ce153d46c058c3390b12811e63c96b8b337cfd",
+   "sheet_bytes": 118716,
+   "frames": [
+    {
+     "file": "v2/vfx/skills/frames/vfx_bleed_bite_f0.png",
+     "sha256": "75819a3dba9e78f0e8662402e5a4c1e3fcd1138fb48f029a01d1a8915a0a5ba1",
+     "bytes": 12786
+    },
+    {
+     "file": "v2/vfx/skills/frames/vfx_bleed_bite_f1.png",
+     "sha256": "1f8d0a39a5542968365c3d3ae6655f920f0d26b29b44181342cf3fed2849f5df",
+     "bytes": 31313
+    },
+    {
+     "file": "v2/vfx/skills/frames/vfx_bleed_bite_f2.png",
+     "sha256": "bd50b13a14aad078d1dac808ac8ffb0f0d0d043847cd533fe2c543f40e9132cf",
+     "bytes": 53395
+    },
+    {
+     "file": "v2/vfx/skills/frames/vfx_bleed_bite_f3.png",
+     "sha256": "49d961bf97f182c10fada298b3ad99aa2dcee2a2cf3461d65b0f67c7a25e32ba",
+     "bytes": 21691
+    }
+   ]
+  },
+  "vfx_duel_thrust": {
+   "id": "vfx_duel_thrust",
+   "ally": "al10",
+   "ally_name": "결투장 검사",
+   "name": "견제 찌르기",
+   "tier": "R",
+   "color": "#e879f9",
+   "fps": 12,
+   "blend": "add",
+   "pack": "cr",
+   "sheet": "v2/vfx/skills/sheets/vfx_duel_thrust.png",
+   "sheet_sha256": "1467b3c32563741f1386caf747344585453bb86c857407d042ce508836b48c0b",
+   "sheet_bytes": 46015,
+   "frames": [
+    {
+     "file": "v2/vfx/skills/frames/vfx_duel_thrust_f0.png",
+     "sha256": "2f6ec6c295ea7621bd515480d05a00577b9d5c3573d11cffe81348b13ff4cf85",
+     "bytes": 5753
+    },
+    {
+     "file": "v2/vfx/skills/frames/vfx_duel_thrust_f1.png",
+     "sha256": "dca10e9315e5802f2572f482b028a1645d222e6480bb98cd26d168dd19b17aa3",
+     "bytes": 8833
+    },
+    {
+     "file": "v2/vfx/skills/frames/vfx_duel_thrust_f2.png",
+     "sha256": "4499877ac6a2b55aac1a310ed41b49e1e2be67648497dc97f0c62bb47ab16760",
+     "bytes": 22878
+    },
+    {
+     "file": "v2/vfx/skills/frames/vfx_duel_thrust_f3.png",
+     "sha256": "522586205de885dca4523b438842e0c225d24acb9714454eb221971624e033e7",
+     "bytes": 7827
+    }
+   ]
+  },
+  "vfx_meteor_burst": {
+   "id": "vfx_meteor_burst",
+   "ally": "al11",
+   "ally_name": "화염 마법사",
+   "name": "메테오 폭발",
+   "tier": "E",
+   "color": "#fb923c",
+   "fps": 12,
+   "blend": "normal",
+   "pack": "el",
+   "sheet": "v2/vfx/skills/sheets/vfx_meteor_burst.png",
+   "sheet_sha256": "f624167e7202542e084e860494e87ef693163c20da9f066f920956b75d00c55d",
+   "sheet_bytes": 191127,
+   "frames": [
+    {
+     "file": "v2/vfx/skills/frames/vfx_meteor_burst_f0.png",
+     "sha256": "db33759e1b1407fe7c301de1b22d712a5e734864578fe345213f851ca308dc6b",
+     "bytes": 17719
+    },
+    {
+     "file": "v2/vfx/skills/frames/vfx_meteor_burst_f1.png",
+     "sha256": "f106a481fdf52071bc7a9631fa5b2f1f2312c5e0f96ea73e6c992580a9d0e09a",
+     "bytes": 34080
+    },
+    {
+     "file": "v2/vfx/skills/frames/vfx_meteor_burst_f2.png",
+     "sha256": "534e55ce58ac3fc4f66e1f1333afa2d8e827e314720cd942c4ec878a311820f9",
+     "bytes": 81827
+    },
+    {
+     "file": "v2/vfx/skills/frames/vfx_meteor_burst_f3.png",
+     "sha256": "f1344f17b40a0a5865f7d8b582f8c82ed481ae41bd181036261744a7ee01522c",
+     "bytes": 53337
+    }
+   ]
+  },
+  "vfx_area_heal": {
+   "id": "vfx_area_heal",
+   "ally": "al12",
+   "ally_name": "치유 성직자",
+   "name": "범위 치유",
+   "tier": "E",
+   "color": "#6ee7b7",
+   "fps": 12,
+   "blend": "add",
+   "pack": "el",
+   "sheet": "v2/vfx/skills/sheets/vfx_area_heal.png",
+   "sheet_sha256": "5c29ddf22e5307ebf3aed4316b5776b9f9697e5fa1aec5ee577458cd7112b803",
+   "sheet_bytes": 144513,
+   "frames": [
+    {
+     "file": "v2/vfx/skills/frames/vfx_area_heal_f0.png",
+     "sha256": "5f41ccb7edf78f158a960cdb3bd91fe73a13e0e6c670afdd47761e9cc4760d3c",
+     "bytes": 23479
+    },
+    {
+     "file": "v2/vfx/skills/frames/vfx_area_heal_f1.png",
+     "sha256": "e357e4ca2ffd3f9ee44d89fce8b1ce93422d0b5bc06de071f001bda468abb858",
+     "bytes": 33616
+    },
+    {
+     "file": "v2/vfx/skills/frames/vfx_area_heal_f2.png",
+     "sha256": "90f5496f2b647cd61b4e3d6293a5385276a90b1a507c951bd7913a2d187eb3e5",
+     "bytes": 59112
+    },
+    {
+     "file": "v2/vfx/skills/frames/vfx_area_heal_f3.png",
+     "sha256": "e3f216157f849eb68359791984780978b665d13bc941b793f8f410439896a7bb",
+     "bytes": 27257
+    }
+   ]
+  },
+  "vfx_armor_pierce": {
+   "id": "vfx_armor_pierce",
+   "ally": "al13",
+   "ally_name": "창기사",
+   "name": "갑옷 관통창",
+   "tier": "E",
+   "color": "#60a5fa",
+   "fps": 12,
+   "blend": "normal",
+   "pack": "el",
+   "sheet": "v2/vfx/skills/sheets/vfx_armor_pierce.png",
+   "sheet_sha256": "831dc4739e78667500b2d797285f4dbdf5671b3c5d33d63d2611407dc83bca4c",
+   "sheet_bytes": 99747,
+   "frames": [
+    {
+     "file": "v2/vfx/skills/frames/vfx_armor_pierce_f0.png",
+     "sha256": "0a1a35724e76aff9e66b44cf3e29445e7fb73613371eb321109368b5e7b88bb4",
+     "bytes": 12177
+    },
+    {
+     "file": "v2/vfx/skills/frames/vfx_armor_pierce_f1.png",
+     "sha256": "4ff122daf5c5ecf11542ad891e1d6a33ec3d2b21707e4fe68685576deeaed209",
+     "bytes": 18293
+    },
+    {
+     "file": "v2/vfx/skills/frames/vfx_armor_pierce_f2.png",
+     "sha256": "8a9541f6035a56b7f43046976593bf7dbf8deabeadd7475750faebacd7b43d0c",
+     "bytes": 50608
+    },
+    {
+     "file": "v2/vfx/skills/frames/vfx_armor_pierce_f3.png",
+     "sha256": "6ca6934da77869ce0584555410bd9dab087cbd0fc7680ca523a330c222497502",
+     "bytes": 18304
+    }
+   ]
+  },
+  "vfx_heal_curse": {
+   "id": "vfx_heal_curse",
+   "ally": "al14",
+   "ally_name": "주술사",
+   "name": "회복 차단 저주",
+   "tier": "E",
+   "color": "#c084fc",
+   "fps": 12,
+   "blend": "normal",
+   "pack": "el",
+   "sheet": "v2/vfx/skills/sheets/vfx_heal_curse.png",
+   "sheet_sha256": "9f3587cc8b9102b1750b5b0172f32a7b12afe02a35df55f56c409a82bd996f6d",
+   "sheet_bytes": 242336,
+   "frames": [
+    {
+     "file": "v2/vfx/skills/frames/vfx_heal_curse_f0.png",
+     "sha256": "34d4108fa27686330419d5692321355c0cd4bf7b51d97dd85846895d23815377",
+     "bytes": 40506
+    },
+    {
+     "file": "v2/vfx/skills/frames/vfx_heal_curse_f1.png",
+     "sha256": "ac789aa59a1fc637902d7a7c82dcaf6d35329e6fe2f2b96038b4a5beb2492cb6",
+     "bytes": 57888
+    },
+    {
+     "file": "v2/vfx/skills/frames/vfx_heal_curse_f2.png",
+     "sha256": "abbce61c47264f3bd1bdf51b39381c5e367de2811f5ad9269376527148d93ae4",
+     "bytes": 86892
+    },
+    {
+     "file": "v2/vfx/skills/frames/vfx_heal_curse_f3.png",
+     "sha256": "49880e4a8ebb5906d38216b55fea5d8a9ffaa597218a018835659f7913e5e520",
+     "bytes": 56331
+    }
+   ]
+  },
+  "vfx_shadow_stun": {
+   "id": "vfx_shadow_stun",
+   "ally": "al15",
+   "ally_name": "그림자 암살자",
+   "name": "후방 침투 기절",
+   "tier": "E",
+   "color": "#a855f7",
+   "fps": 12,
+   "blend": "normal",
+   "pack": "el",
+   "sheet": "v2/vfx/skills/sheets/vfx_shadow_stun.png",
+   "sheet_sha256": "ce028d16855e6d599154ab70f1bbf33d2cbb2edbaae974344eab9cc6b5f02d19",
+   "sheet_bytes": 180928,
+   "frames": [
+    {
+     "file": "v2/vfx/skills/frames/vfx_shadow_stun_f0.png",
+     "sha256": "182dbfb2c8a23f00a05613d3a63eb6ba4b67b28fa0eb040fe545fc32e445867a",
+     "bytes": 42594
+    },
+    {
+     "file": "v2/vfx/skills/frames/vfx_shadow_stun_f1.png",
+     "sha256": "9c8c9c9a1067eb6f8907ba990857dc5be165d8426f898c560425f0dec4f375ec",
+     "bytes": 40702
+    },
+    {
+     "file": "v2/vfx/skills/frames/vfx_shadow_stun_f2.png",
+     "sha256": "c28279451fbaf65f52036a685137422c515daf94ca159309bb7f58007bc5abc4",
+     "bytes": 67378
+    },
+    {
+     "file": "v2/vfx/skills/frames/vfx_shadow_stun_f3.png",
+     "sha256": "bfb97bd3a2ce1afee41a9e0f5cafecfca68afe8839651119c5c6fd2322c2b4f2",
+     "bytes": 27007
+    }
+   ]
+  },
+  "vfx_acid_flask": {
+   "id": "vfx_acid_flask",
+   "ally": "al16",
+   "ally_name": "황금 연금술사",
+   "name": "산성 물약",
+   "tier": "E",
+   "color": "#facc15",
+   "fps": 12,
+   "blend": "normal",
+   "pack": "el",
+   "sheet": "v2/vfx/skills/sheets/vfx_acid_flask.png",
+   "sheet_sha256": "b79e0a6a163aac78d762ffc7727fe9941a4612b96d521ba623b88039c82d3344",
+   "sheet_bytes": 137476,
+   "frames": [
+    {
+     "file": "v2/vfx/skills/frames/vfx_acid_flask_f0.png",
+     "sha256": "f88e4890f917199636fb671ec85f1969aba75b71a4532f25c0b9a350302b43c7",
+     "bytes": 15461
+    },
+    {
+     "file": "v2/vfx/skills/frames/vfx_acid_flask_f1.png",
+     "sha256": "243e2da19ec82dd8c9ae82d7b5eb1734ec91ccdff9bb7079ff0688d9bbb59834",
+     "bytes": 26340
+    },
+    {
+     "file": "v2/vfx/skills/frames/vfx_acid_flask_f2.png",
+     "sha256": "b04f63544b2fde0fcf1ec94b2030d01bee4cdeb8a12d36df80b8812ac6c9cfae",
+     "bytes": 60357
+    },
+    {
+     "file": "v2/vfx/skills/frames/vfx_acid_flask_f3.png",
+     "sha256": "e0a557a948b224dcd5978fa809472354fa1b212f4e590abbe2df461949bc0e13",
+     "bytes": 33949
+    }
+   ]
+  },
+  "vfx_chain_thunder": {
+   "id": "vfx_chain_thunder",
+   "ally": "al17",
+   "ally_name": "번개 정령",
+   "name": "연쇄 썬더스톰",
+   "tier": "L",
+   "color": "#fde047",
+   "fps": 12,
+   "blend": "add",
+   "pack": "el",
+   "sheet": "v2/vfx/skills/sheets/vfx_chain_thunder.png",
+   "sheet_sha256": "f037939f3f50fe60c02483953f82dca4ec95cb787143cddb89d76d0fb73c0f27",
+   "sheet_bytes": 178721,
+   "frames": [
+    {
+     "file": "v2/vfx/skills/frames/vfx_chain_thunder_f0.png",
+     "sha256": "b54b8ca2ec59cc046953a3451507d65b72e5e02ae5488bb64cdbfcef5d256333",
+     "bytes": 22425
+    },
+    {
+     "file": "v2/vfx/skills/frames/vfx_chain_thunder_f1.png",
+     "sha256": "dcd2806dd9fe9e8953fb2c5c9689098a5cabd93e4032ab3eb84d057cbd36792e",
+     "bytes": 29025
+    },
+    {
+     "file": "v2/vfx/skills/frames/vfx_chain_thunder_f2.png",
+     "sha256": "4d78dcf8720dd5b0a778aabddccd704a5a089216eac2f53a1da3de3e854637cf",
+     "bytes": 88975
+    },
+    {
+     "file": "v2/vfx/skills/frames/vfx_chain_thunder_f3.png",
+     "sha256": "742e106880d0cfb684cd62c5e891e3edec4c82e234e52fd890b34e8c0f02f6c1",
+     "bytes": 31664
+    }
+   ]
+  },
+  "vfx_dark_slash": {
+   "id": "vfx_dark_slash",
+   "ally": "al18",
+   "ally_name": "심연 흑기사",
+   "name": "암흑 참격",
+   "tier": "L",
+   "color": "#7c3aed",
+   "fps": 12,
+   "blend": "normal",
+   "pack": "el",
+   "sheet": "v2/vfx/skills/sheets/vfx_dark_slash.png",
+   "sheet_sha256": "1ebbae90bca53b5485acc63f68d1c1fce574ce9c867f8e9e3f8568a4e3e8794a",
+   "sheet_bytes": 202680,
+   "frames": [
+    {
+     "file": "v2/vfx/skills/frames/vfx_dark_slash_f0.png",
+     "sha256": "e22d775c51fbe3573265267332e4914d10473234a2181e2977a605e68b649353",
+     "bytes": 34508
+    },
+    {
+     "file": "v2/vfx/skills/frames/vfx_dark_slash_f1.png",
+     "sha256": "f266288b4c1c9e1d60a0bc3f1d04dcd738447921a46512b59ac9bac0bdc000b2",
+     "bytes": 43534
+    },
+    {
+     "file": "v2/vfx/skills/frames/vfx_dark_slash_f2.png",
+     "sha256": "b46fb75c57825d77e3de4f3b81aab6c11cf2e0b7c734bccf658dd86e6b0b696e",
+     "bytes": 82222
+    },
+    {
+     "file": "v2/vfx/skills/frames/vfx_dark_slash_f3.png",
+     "sha256": "246b970e03e4e7f7e7991203eef922ec6e392d7880a0d1faf4f3a41e92018694",
+     "bytes": 39692
+    }
+   ]
+  },
+  "vfx_frost_shield": {
+   "id": "vfx_frost_shield",
+   "ally": "al19",
+   "ally_name": "서리 발키리",
+   "name": "빙결 보호막",
+   "tier": "L",
+   "color": "#93c5fd",
+   "fps": 12,
+   "blend": "normal",
+   "pack": "el",
+   "sheet": "v2/vfx/skills/sheets/vfx_frost_shield.png",
+   "sheet_sha256": "ae362f94a93b730823dfa5f16448345c90f89d7979a2cb06a407690a35ea3fa6",
+   "sheet_bytes": 165795,
+   "frames": [
+    {
+     "file": "v2/vfx/skills/frames/vfx_frost_shield_f0.png",
+     "sha256": "c88bde2a5dd0bb80b72b2ff12d8332a285ccecd192d501a0f308cdcf3a87f1ff",
+     "bytes": 20940
+    },
+    {
+     "file": "v2/vfx/skills/frames/vfx_frost_shield_f1.png",
+     "sha256": "4d2481ef438fc1c4455ceb3009a9bafff57283ae31794784b19a04c648b64879",
+     "bytes": 38790
+    },
+    {
+     "file": "v2/vfx/skills/frames/vfx_frost_shield_f2.png",
+     "sha256": "a368f82e51a9accca6fe6237ab76d2c982ef39fc6bb3dfa3a9b3ba1c08381c94",
+     "bytes": 68013
+    },
+    {
+     "file": "v2/vfx/skills/frames/vfx_frost_shield_f3.png",
+     "sha256": "3a425b9fc2c08a4d5ebd9935b17d698c3ee657f39a93f7edaf9240b6af105cfb",
+     "bytes": 34414
+    }
+   ]
+  },
+  "vfx_champ_charge": {
+   "id": "vfx_champ_charge",
+   "ally": "al20",
+   "ally_name": "투기장 챔피언",
+   "name": "보호막 파괴 돌진",
+   "tier": "L",
+   "color": "#f472b6",
+   "fps": 12,
+   "blend": "add",
+   "pack": "el",
+   "sheet": "v2/vfx/skills/sheets/vfx_champ_charge.png",
+   "sheet_sha256": "0fa80a814822f2ea2d9f07b269aa76124f471cbb4669784f33396c64646bfcb6",
+   "sheet_bytes": 135604,
+   "frames": [
+    {
+     "file": "v2/vfx/skills/frames/vfx_champ_charge_f0.png",
+     "sha256": "0b73d4a322c39d001bbf610758cac0a5861be8137625d9f462f4a72ccad91cb0",
+     "bytes": 16064
+    },
+    {
+     "file": "v2/vfx/skills/frames/vfx_champ_charge_f1.png",
+     "sha256": "c8a9f8800934f04137213eedf4fd0f5a93c40896da781ff8604d4b4b9ecb1e63",
+     "bytes": 25142
+    },
+    {
+     "file": "v2/vfx/skills/frames/vfx_champ_charge_f2.png",
+     "sha256": "830bd4465f48df4992eb66f9735a3b08a7437b02fe2dce51244e2ba156cdd29a",
+     "bytes": 68995
+    },
+    {
+     "file": "v2/vfx/skills/frames/vfx_champ_charge_f3.png",
+     "sha256": "cd87b8506722158f0fd13d65c8b2edeca3ba6f4584e57286e838c2f0e4fc11e3",
+     "bytes": 22947
+    }
+   ]
+  },
+  "vfx_dragon_breath": {
+   "id": "vfx_dragon_breath",
+   "ally": "al21",
+   "ally_name": "드래곤 테이머",
+   "name": "화룡 소환 브레스",
+   "tier": "L",
+   "color": "#f97316",
+   "fps": 12,
+   "blend": "add",
+   "pack": "el",
+   "sheet": "v2/vfx/skills/sheets/vfx_dragon_breath.png",
+   "sheet_sha256": "dc6d0e8903e78d9a70b7095d57fb1cc72b82069f6b6e02d9d74c29ecde493a9b",
+   "sheet_bytes": 140475,
+   "frames": [
+    {
+     "file": "v2/vfx/skills/frames/vfx_dragon_breath_f0.png",
+     "sha256": "fcc2b0028ca02e58781f805cbc5e0d716bcea427c97471b949a61e45d54163da",
+     "bytes": 18598
+    },
+    {
+     "file": "v2/vfx/skills/frames/vfx_dragon_breath_f1.png",
+     "sha256": "fc7d8bd20c5307e640f53307b26c6ee81d6ddc54141fbbffc0c8b0dfaadb2d19",
+     "bytes": 23484
+    },
+    {
+     "file": "v2/vfx/skills/frames/vfx_dragon_breath_f2.png",
+     "sha256": "5619fde908457758f366e0b19ee6d975d1f860e2c8fad11ab5f4e7f0f2d12992",
+     "bytes": 60765
+    },
+    {
+     "file": "v2/vfx/skills/frames/vfx_dragon_breath_f3.png",
+     "sha256": "a4947a60561854612648a8ea33ba916226169ddf194bcf78a19bbca4389343a4",
+     "bytes": 34443
+    }
+   ]
+  },
+  "vfx_solar_smite": {
+   "id": "vfx_solar_smite",
+   "ally": "al22",
+   "ally_name": "태양의 대천사",
+   "name": "부활+신성폭격",
+   "tier": "M",
+   "color": "#fde047",
+   "fps": 12,
+   "blend": "add",
+   "pack": "mitg",
+   "sheet": "v2/vfx/skills/sheets/vfx_solar_smite.png",
+   "sheet_sha256": "bfe2af34cdb8e8e24cfa979dff0c7650ac17b3744a9320b9a53445f898cfc8b0",
+   "sheet_bytes": 199613,
+   "frames": [
+    {
+     "file": "v2/vfx/skills/frames/vfx_solar_smite_f0.png",
+     "sha256": "26c83a9c85035c0b68f8464f457f9b06cee5b1e06574879d2359ec6a06e1c320",
+     "bytes": 28299
+    },
+    {
+     "file": "v2/vfx/skills/frames/vfx_solar_smite_f1.png",
+     "sha256": "6123ff383c231410fe60e2ce4de80d0ce30a0791e047c867219fc23d53593203",
+     "bytes": 46733
+    },
+    {
+     "file": "v2/vfx/skills/frames/vfx_solar_smite_f2.png",
+     "sha256": "fa5f674352930008c551217413bac123fd65b063a6ded4c47d88ddbdb8dce21b",
+     "bytes": 84209
+    },
+    {
+     "file": "v2/vfx/skills/frames/vfx_solar_smite_f3.png",
+     "sha256": "6b9eeccd78e485773e4e57b1b20334bc357cd35b82578cb316d75989b972b319",
+     "bytes": 39939
+    }
+   ]
+  },
+  "vfx_chaos_legion": {
+   "id": "vfx_chaos_legion",
+   "ally": "al23",
+   "ally_name": "혼돈의 마왕",
+   "name": "전 화면 폭발 군단",
+   "tier": "M",
+   "color": "#dc2626",
+   "fps": 12,
+   "blend": "normal",
+   "pack": "mitg",
+   "sheet": "v2/vfx/skills/sheets/vfx_chaos_legion.png",
+   "sheet_sha256": "2231659fc0d22b31dd67c78f45ea5921bd4cf8c1eb0bd54f6229ab1a7fa5901f",
+   "sheet_bytes": 312847,
+   "frames": [
+    {
+     "file": "v2/vfx/skills/frames/vfx_chaos_legion_f0.png",
+     "sha256": "6703a0ac2ca29eaa5147f81d2dbc7439df415fafa3beaadffe9f04ee08ffe6e4",
+     "bytes": 37502
+    },
+    {
+     "file": "v2/vfx/skills/frames/vfx_chaos_legion_f1.png",
+     "sha256": "55209f0505beeef5a946bdf421c758aeda4e53e0e8e6810b7073b1271491ce90",
+     "bytes": 76227
+    },
+    {
+     "file": "v2/vfx/skills/frames/vfx_chaos_legion_f2.png",
+     "sha256": "931333d32efa95ba678d997b50d0292b95c88af6a85d7249d140ee2a9b68af73",
+     "bytes": 134048
+    },
+    {
+     "file": "v2/vfx/skills/frames/vfx_chaos_legion_f3.png",
+     "sha256": "089004280d12465f90ab17a36bb48b4791b28c7bdb6865e9041b7d0e212f07c0",
+     "bytes": 61589
+    }
+   ]
+  },
+  "vfx_duel_counter": {
+   "id": "vfx_duel_counter",
+   "ally": "al24",
+   "ally_name": "불멸의 결투신",
+   "name": "무적 카운터 일격",
+   "tier": "M",
+   "color": "#e879f9",
+   "fps": 12,
+   "blend": "add",
+   "pack": "mitg",
+   "sheet": "v2/vfx/skills/sheets/vfx_duel_counter.png",
+   "sheet_sha256": "cdfc35a26192c2a14454f5e31bdabe6ec0c145e43a4a39223a391c9ea1f153ce",
+   "sheet_bytes": 222507,
+   "frames": [
+    {
+     "file": "v2/vfx/skills/frames/vfx_duel_counter_f0.png",
+     "sha256": "fbef64c7d8036ea65fddd5c9f726855ff1e05194b09eb12e06db15adb9c0e6b3",
+     "bytes": 26467
+    },
+    {
+     "file": "v2/vfx/skills/frames/vfx_duel_counter_f1.png",
+     "sha256": "2ac0a85a65064781014a042aeff1f42e2dc3614eeb865e1a4c2cda6e57ffdd31",
+     "bytes": 48712
+    },
+    {
+     "file": "v2/vfx/skills/frames/vfx_duel_counter_f2.png",
+     "sha256": "3210b37dd70567cd5b4c855c0af0c947eb8ed5d859d01e2bcaa1efe94b2ae32b",
+     "bytes": 91998
+    },
+    {
+     "file": "v2/vfx/skills/frames/vfx_duel_counter_f3.png",
+     "sha256": "831245f83b2cf88e5e07e99003b10408e48750a10e911633b8121798ef700f61",
+     "bytes": 51886
+    }
+   ]
+  },
+  "vfx_phoenix_plume": {
+   "id": "vfx_phoenix_plume",
+   "ally": "al25",
+   "ally_name": "에메랄드 피닉스",
+   "name": "불멸의 불깃",
+   "tier": "I",
+   "color": "#2dd4bf",
+   "fps": 12,
+   "blend": "add",
+   "pack": "mitg",
+   "sheet": "v2/vfx/skills/sheets/vfx_phoenix_plume.png",
+   "sheet_sha256": "f107bc2ac8e42232cce4997b87b388dab02b9ceb9650f5ac2080444e07f05702",
+   "sheet_bytes": 188451,
+   "frames": [
+    {
+     "file": "v2/vfx/skills/frames/vfx_phoenix_plume_f0.png",
+     "sha256": "232d0fbe8049891a144a851fa93bc030a3fd0a2573434ce149c6d266a89112e6",
+     "bytes": 19912
+    },
+    {
+     "file": "v2/vfx/skills/frames/vfx_phoenix_plume_f1.png",
+     "sha256": "f446c43e7e1d76173346a2f4e8c4aa1d6434c4b22869d229ebc24903d6d23d5b",
+     "bytes": 35094
+    },
+    {
+     "file": "v2/vfx/skills/frames/vfx_phoenix_plume_f2.png",
+     "sha256": "fc1e151ddcf929b299cfe2fce65f6275b44b7e523e501157cb303888754e3368",
+     "bytes": 89783
+    },
+    {
+     "file": "v2/vfx/skills/frames/vfx_phoenix_plume_f3.png",
+     "sha256": "204deadb12fc9c34586ebcce895679adff3e46788fc791b899ba3a8233fa3409",
+     "bytes": 42661
+    }
+   ]
+  },
+  "vfx_immortal_meteor": {
+   "id": "vfx_immortal_meteor",
+   "ally": "al26",
+   "ally_name": "불멸의 대마도사",
+   "name": "불멸 유성",
+   "tier": "I",
+   "color": "#2dd4bf",
+   "fps": 12,
+   "blend": "normal",
+   "pack": "mitg",
+   "sheet": "v2/vfx/skills/sheets/vfx_immortal_meteor.png",
+   "sheet_sha256": "32b1a365661b59fc20925ef01f5e936e312e3e7da3bdc284d288d1ec2989aa84",
+   "sheet_bytes": 223178,
+   "frames": [
+    {
+     "file": "v2/vfx/skills/frames/vfx_immortal_meteor_f0.png",
+     "sha256": "b1a208b12a8b3ce8bb7cbe22db87d86b4d6e82351174ee2a8a00b997c76631b0",
+     "bytes": 27725
+    },
+    {
+     "file": "v2/vfx/skills/frames/vfx_immortal_meteor_f1.png",
+     "sha256": "6ec7bf4767eaaa5780a57a4714b129390c847eebd72482e050bd11cc84c58a06",
+     "bytes": 43820
+    },
+    {
+     "file": "v2/vfx/skills/frames/vfx_immortal_meteor_f2.png",
+     "sha256": "892ab114b786862e465466c66b7990ba6d08691e837a3ee1c2bfebf4ff15597a",
+     "bytes": 94657
+    },
+    {
+     "file": "v2/vfx/skills/frames/vfx_immortal_meteor_f3.png",
+     "sha256": "00ceec4ece284b012b638086bbd8f624f59e054a1c5a930a525a337f3c1279c7",
+     "bytes": 55243
+    }
+   ]
+  },
+  "vfx_immortal_bless": {
+   "id": "vfx_immortal_bless",
+   "ally": "al27",
+   "ally_name": "불멸의 성녀",
+   "name": "불멸 축복",
+   "tier": "I",
+   "color": "#5eead4",
+   "fps": 12,
+   "blend": "add",
+   "pack": "mitg",
+   "sheet": "v2/vfx/skills/sheets/vfx_immortal_bless.png",
+   "sheet_sha256": "6f29f6a23682deecd71ac3cb3db987f1f9db30f28c46ce18efa750501ab45086",
+   "sheet_bytes": 231278,
+   "frames": [
+    {
+     "file": "v2/vfx/skills/frames/vfx_immortal_bless_f0.png",
+     "sha256": "00619bff97cddd26622e3353cee1423ef3b0a17c45d945aa36ab3180bbe80457",
+     "bytes": 21105
+    },
+    {
+     "file": "v2/vfx/skills/frames/vfx_immortal_bless_f1.png",
+     "sha256": "c536428f0f28c8864131adbccb97f943fde6b76145c8ecdbaaf773da4f4cece4",
+     "bytes": 47133
+    },
+    {
+     "file": "v2/vfx/skills/frames/vfx_immortal_bless_f2.png",
+     "sha256": "0a33b583a7a168cae02317de256d404152cbb81a2f8e0ad4b7429876cf68e309",
+     "bytes": 91045
+    },
+    {
+     "file": "v2/vfx/skills/frames/vfx_immortal_bless_f3.png",
+     "sha256": "307f47f415599c44c9a5dfa9428b5025df412c98d73dc15b2073b0cd3a9398c8",
+     "bytes": 69769
+    }
+   ]
+  },
+  "vfx_star_lance": {
+   "id": "vfx_star_lance",
+   "ally": "al28",
+   "ally_name": "별빛 발키리",
+   "name": "초월 성광창",
+   "tier": "T",
+   "color": "#c4b5fd",
+   "fps": 12,
+   "blend": "add",
+   "pack": "mitg",
+   "sheet": "v2/vfx/skills/sheets/vfx_star_lance.png",
+   "sheet_sha256": "78716edb75213cc397d0c4feb53f5d255bbc3a7449063e7e0e9f7fcf1b027f1e",
+   "sheet_bytes": 141713,
+   "frames": [
+    {
+     "file": "v2/vfx/skills/frames/vfx_star_lance_f0.png",
+     "sha256": "4d49555017a6235286513a76fc39d305f4b189cf8f0466cf64b157ead5e17b44",
+     "bytes": 14420
+    },
+    {
+     "file": "v2/vfx/skills/frames/vfx_star_lance_f1.png",
+     "sha256": "13af53f6bbf2f4042ecae3b0b2225f2c88a6b91eda5621e1f95ef0a98baf70b0",
+     "bytes": 31163
+    },
+    {
+     "file": "v2/vfx/skills/frames/vfx_star_lance_f2.png",
+     "sha256": "9a7a85fa9e9be9d3548051db39b4cfb141061f95c68b3581990ff9d07e83e7d0",
+     "bytes": 60364
+    },
+    {
+     "file": "v2/vfx/skills/frames/vfx_star_lance_f3.png",
+     "sha256": "8d302715fffd8de9593a2899381c7acd5ea77991aa8778276b2a7357e803dbf7",
+     "bytes": 33864
+    }
+   ]
+  },
+  "vfx_transcend_judge": {
+   "id": "vfx_transcend_judge",
+   "ally": "al29",
+   "ally_name": "초월의 대천사",
+   "name": "초월 심판",
+   "tier": "T",
+   "color": "#dbe4ff",
+   "fps": 12,
+   "blend": "add",
+   "pack": "mitg",
+   "sheet": "v2/vfx/skills/sheets/vfx_transcend_judge.png",
+   "sheet_sha256": "9fee5b7db074163dce5766c7f4d4ec56a729a522eeeca458fef579a5ec822622",
+   "sheet_bytes": 171679,
+   "frames": [
+    {
+     "file": "v2/vfx/skills/frames/vfx_transcend_judge_f0.png",
+     "sha256": "48895f48c7ff719e915aed3b13625c9ceb8fa899a9eeac86ecb54c210a17a587",
+     "bytes": 17162
+    },
+    {
+     "file": "v2/vfx/skills/frames/vfx_transcend_judge_f1.png",
+     "sha256": "29c786b6a63ac7984e4e18f197980c72247aea0660fc6f1e5e402217780084e8",
+     "bytes": 35459
+    },
+    {
+     "file": "v2/vfx/skills/frames/vfx_transcend_judge_f2.png",
+     "sha256": "da7fadffe3cc6bf941d0234afa4ea179f97fd519f97b9db005dc2257552b54d1",
+     "bytes": 70790
+    },
+    {
+     "file": "v2/vfx/skills/frames/vfx_transcend_judge_f3.png",
+     "sha256": "a305bf161ff9d53c19cd964def0968b528fb06728082abf299ea540eb6a92a40",
+     "bytes": 45369
+    }
+   ]
+  },
+  "vfx_time_arcane": {
+   "id": "vfx_time_arcane",
+   "ally": "al30",
+   "ally_name": "초월의 현자",
+   "name": "초월 시간술",
+   "tier": "T",
+   "color": "#e0e7ff",
+   "fps": 12,
+   "blend": "add",
+   "pack": "mitg",
+   "sheet": "v2/vfx/skills/sheets/vfx_time_arcane.png",
+   "sheet_sha256": "ee42663bb5832026b8052e59dd64d6b6c1d87910336f24d828089d3d4305ba91",
+   "sheet_bytes": 260088,
+   "frames": [
+    {
+     "file": "v2/vfx/skills/frames/vfx_time_arcane_f0.png",
+     "sha256": "9271d3aa4a92ec2fbd284ccb6f07dc215b2b9599cf02c4282de9681e15a4b69e",
+     "bytes": 25857
+    },
+    {
+     "file": "v2/vfx/skills/frames/vfx_time_arcane_f1.png",
+     "sha256": "44bf99b8fa36b890d447bede54b2a23ed54fbf339e246a8bded90d639d273a62",
+     "bytes": 50837
+    },
+    {
+     "file": "v2/vfx/skills/frames/vfx_time_arcane_f2.png",
+     "sha256": "3d8721d2f3e26b0ebac3866e4f49ea41caf51e98e434fca20cfd8f21608c5a74",
+     "bytes": 103607
+    },
+    {
+     "file": "v2/vfx/skills/frames/vfx_time_arcane_f3.png",
+     "sha256": "c9db8813437ea66aafa49b65dbca728a204ccad30608c25d532ac561f74ae459",
+     "bytes": 76195
+    }
+   ]
+  },
+  "vfx_rainbow_breath": {
+   "id": "vfx_rainbow_breath",
+   "ally": "al31",
+   "ally_name": "무지개 아기용",
+   "name": "태초 무지개 숨결",
+   "tier": "G",
+   "color": "#ffe08a",
+   "fps": 12,
+   "blend": "add",
+   "pack": "mitg",
+   "sheet": "v2/vfx/skills/sheets/vfx_rainbow_breath.png",
+   "sheet_sha256": "8d512a225dd26f27543b6d596c3b24fb4504ca3862a817066d8e9b5bf7be1141",
+   "sheet_bytes": 170553,
+   "frames": [
+    {
+     "file": "v2/vfx/skills/frames/vfx_rainbow_breath_f0.png",
+     "sha256": "f1824ae4da7d235a0e38fb1bc9b0ab9648808a9f13b8e84c28178464da54c875",
+     "bytes": 16515
+    },
+    {
+     "file": "v2/vfx/skills/frames/vfx_rainbow_breath_f1.png",
+     "sha256": "d0b9cb1c700102ccecdb63982981e3909afe16f9e1ba25e6419270345ed33f1a",
+     "bytes": 36212
+    },
+    {
+     "file": "v2/vfx/skills/frames/vfx_rainbow_breath_f2.png",
+     "sha256": "043fbd0c4389bc4a419402a567057383d43da251b63c13da499467484d587352",
+     "bytes": 76368
+    },
+    {
+     "file": "v2/vfx/skills/frames/vfx_rainbow_breath_f3.png",
+     "sha256": "ff35c2977a96dca5d037186d02f0c9136f8f7ec76392c2a2ad4bf927215bd08f",
+     "bytes": 40700
+    }
+   ]
+  },
+  "vfx_origin_collapse": {
+   "id": "vfx_origin_collapse",
+   "ally": "al32",
+   "ally_name": "태초의 파괴신",
+   "name": "태초 붕괴",
+   "tier": "G",
+   "color": "#ff6bd6",
+   "fps": 12,
+   "blend": "normal",
+   "pack": "mitg",
+   "sheet": "v2/vfx/skills/sheets/vfx_origin_collapse.png",
+   "sheet_sha256": "ff1911b8848161b7499f18377bbac47e9a4e00f9949ddbdfd25dfd3e7b951b39",
+   "sheet_bytes": 369067,
+   "frames": [
+    {
+     "file": "v2/vfx/skills/frames/vfx_origin_collapse_f0.png",
+     "sha256": "c7e0e087a8b718f33aaf1008750c1a5ec92c46a83a562791dac7cd4f9d762a70",
+     "bytes": 42316
+    },
+    {
+     "file": "v2/vfx/skills/frames/vfx_origin_collapse_f1.png",
+     "sha256": "a4f1f9c2645c37f61df93727408de601dbfd18ffd031fc56738410365979a094",
+     "bytes": 85888
+    },
+    {
+     "file": "v2/vfx/skills/frames/vfx_origin_collapse_f2.png",
+     "sha256": "778544c4895a410315726e2c6ec5759532d9de9cfc1ebc879c33c40c17e19de4",
+     "bytes": 137903
+    },
+    {
+     "file": "v2/vfx/skills/frames/vfx_origin_collapse_f3.png",
+     "sha256": "4e2c1affa4eb09f843c64758bddeb23b38097b157a1b28a55909ae747d684644",
+     "bytes": 99050
+    }
+   ]
+  },
+  "vfx_origin_barrier": {
+   "id": "vfx_origin_barrier",
+   "ally": "al33",
+   "ally_name": "태초의 수호신",
+   "name": "태초 결계",
+   "tier": "G",
+   "color": "#ffd76a",
+   "fps": 12,
+   "blend": "add",
+   "pack": "mitg",
+   "sheet": "v2/vfx/skills/sheets/vfx_origin_barrier.png",
+   "sheet_sha256": "7e4ffff911eacf82fc3e6e98b6e4f355144043caa0b6f2950bc6dcf9a83f41ef",
+   "sheet_bytes": 229751,
+   "frames": [
+    {
+     "file": "v2/vfx/skills/frames/vfx_origin_barrier_f0.png",
+     "sha256": "2346c81558947afb41c530cd9b1e134987f8e1c9014a13d2bd7c7650ca220f7e",
+     "bytes": 20159
+    },
+    {
+     "file": "v2/vfx/skills/frames/vfx_origin_barrier_f1.png",
+     "sha256": "cf5a401375a19016cea8a2cb6226f4552a3906e316d45f9f97890e7e6c804d52",
+     "bytes": 45314
+    },
+    {
+     "file": "v2/vfx/skills/frames/vfx_origin_barrier_f2.png",
+     "sha256": "d29b81415e5faa4def843ab49ec8f0a05d041c608854bee0a15d947c7645ddba",
+     "bytes": 88290
+    },
+    {
+     "file": "v2/vfx/skills/frames/vfx_origin_barrier_f3.png",
+     "sha256": "365cc9f6feea5202ec9cd134c09f096ca085377c320bb0f7310f843cc40839ee",
+     "bytes": 72475
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,1895 @@
+{
+ "pack": "allies-rig",
+ "title": "인간형 동료 27종 전용 외형 파츠 (v2/hero/rig 마네킹 100% 동일 캔버스·피벗·좌표계)",
+ "version": "1.0.21",
+ "base": "v2/hero/rig @ v1.0.20.3 (d5789c74)",
+ "note": "al3, al7, al9, al17, al25, al31 (비인간형 6종)은 기존 스프라이트 유지. 파츠는 rig.torso/helm/shield/weapon 슬롯 피팅값 그대로.",
+ "sources": {
+  "cr": {
+   "branch": "art/allies-parts-cr",
+   "commit": "1affa5a72c0ae3013c7e5c7ed0c57b3b27e6343b"
+  },
+  "e": {
+   "branch": "art/allies-parts-e",
+   "commit": "72278b34605e5b3c6adc6db02be11c8c3a18c4f2"
+  },
+  "lm": {
+   "branch": "art/allies-parts-lm",
+   "commit": "8f1119576aee08c1140138ae4a8fd9c22e81d891"
+  },
+  "itg": {
+   "branch": "art/allies-parts-itg",
+   "commit": "bce234ee4b625f742f2dba09e3000dea253f295d"
+  }
+ },
+ "weapon_fit_override": {
+  "bow": {
+   "H": 586,
+   "fx": 0.49488,
+   "fy": 0.25185,
+   "rot": 0,
+   "note": "리그 원본 활(bow.png 586x135 가로 자산) 좌표 그대로"
+  }
+ },
+ "allies": {
+  "al1": {
+   "name": "수련 궁수",
+   "grade": "C",
+   "pack": "cr",
+   "weapon": {
+    "slot": "bow",
+    "native": true
+   },
+   "fit": {
+    "torso": {
+     "H": 230,
+     "fx": 0.5,
+     "fy": 0.92783
+    },
+    "helm": {
+     "H": 314,
+     "ax": 0.60784,
+     "ay": 0.76433
+    },
+    "shield": {
+     "H": 236,
+     "fx": 0.50154,
+     "fy": 0.45763
+    }
+   },
+   "parts": {
+    "torso": {
+     "file": "v2/allies/rig/al1/torso.png",
+     "sha256": "3fc8d1550a9a77902106b8ffebda2b0819c4f2bbd59ffff62c23984c8c2d3c05",
+     "bytes": 57282,
+     "size": [
+      183,
+      230
+     ],
+     "chroma_key": "#FF00FF",
+     "residual_chroma_px": 0
+    },
+    "helm": {
+     "file": "v2/allies/rig/al1/helm.png",
+     "sha256": "d518bc3b84ba1b9bca0f95e578c40f25cb6d3db5f1b0a4f206ea765b7f73bc13",
+     "bytes": 91184,
+     "size": [
+      306,
+      314
+     ],
+     "chroma_key": "#FF00FF",
+     "residual_chroma_px": 0
+    },
+    "weapon": {
+     "file": "v2/allies/rig/al1/weapon.png",
+     "sha256": "4c6875bb475784d4271b1b3417640a2b3ae81b415c378a91d69ba1df1e598f3e",
+     "bytes": 34134,
+     "size": [
+      586,
+      135
+     ],
+     "chroma_key": "#FF00FF",
+     "residual_chroma_px": 0
+    }
+   }
+  },
+  "al2": {
+   "name": "강철 방패병",
+   "grade": "C",
+   "pack": "cr",
+   "weapon": {
+    "slot": "sword_c",
+    "native": true
+   },
+   "fit": {
+    "torso": {
+     "H": 230,
+     "fx": 0.5,
+     "fy": 0.92783
+    },
+    "helm": {
+     "H": 314,
+     "ax": 0.60784,
+     "ay": 0.76433
+    },
+    "shield": {
+     "H": 236,
+     "fx": 0.50154,
+     "fy": 0.45763
+    }
+   },
+   "parts": {
+    "torso": {
+     "file": "v2/allies/rig/al2/torso.png",
+     "sha256": "7ef39c2fae942572dfe681cfe4f74965a53e58d3225f794c2fe610eec3cd1443",
+     "bytes": 63373,
+     "size": [
+      183,
+      230
+     ],
+     "chroma_key": "#FF00FF",
+     "residual_chroma_px": 0
+    },
+    "helm": {
+     "file": "v2/allies/rig/al2/helm.png",
+     "sha256": "4329a3a5dcc33ec4fa48ae81368c92e6e26920ced606e791cce0ec2565112cbf",
+     "bytes": 97733,
+     "size": [
+      306,
+      314
+     ],
+     "chroma_key": "#FF00FF",
+     "residual_chroma_px": 0
+    },
+    "weapon": {
+     "file": "v2/allies/rig/al2/weapon.png",
+     "sha256": "1bcbd71f831f063223343de6db739e5a3fb9ae81d118825e73c4f68921203741",
+     "bytes": 20790,
+     "size": [
+      85,
+      326
+     ],
+     "chroma_key": "#FF00FF",
+     "residual_chroma_px": 0
+    },
+    "shield": {
+     "file": "v2/allies/rig/al2/shield.png",
+     "sha256": "e81fff5a651c6b88346155b897f89b464f4d79b6bdc6d31002fc528944b25250",
+     "bytes": 59210,
+     "size": [
+      182,
+      236
+     ],
+     "chroma_key": "#FF00FF",
+     "residual_chroma_px": 0
+    },
+    "shield_back": {
+     "file": "v2/allies/rig/al2/shield_back.png",
+     "sha256": "765216f1a31e725e78cf0940a03d507c42860250166d33a043b3453b0efb6e83",
+     "bytes": 59241,
+     "size": [
+      182,
+      236
+     ],
+     "chroma_key": "#FF00FF",
+     "residual_chroma_px": 0
+    }
+   }
+  },
+  "al4": {
+   "name": "단검 도적",
+   "grade": "C",
+   "pack": "cr",
+   "weapon": {
+    "slot": "dagger_m",
+    "native": true
+   },
+   "fit": {
+    "torso": {
+     "H": 230,
+     "fx": 0.5,
+     "fy": 0.92783
+    },
+    "helm": {
+     "H": 314,
+     "ax": 0.60784,
+     "ay": 0.76433
+    },
+    "shield": {
+     "H": 236,
+     "fx": 0.50154,
+     "fy": 0.45763
+    }
+   },
+   "parts": {
+    "torso": {
+     "file": "v2/allies/rig/al4/torso.png",
+     "sha256": "18ad15c61396ce815e307a18d860b6b87da28dde5890c1845e4e28bd03ede6f0",
+     "bytes": 61199,
+     "size": [
+      183,
+      230
+     ],
+     "chroma_key": "#FF00FF",
+     "residual_chroma_px": 0
+    },
+    "helm": {
+     "file": "v2/allies/rig/al4/helm.png",
+     "sha256": "b450b5dcade164120ccad994c0853166b8690ff4ee978543fc08f72e9ae1fbc2",
+     "bytes": 92655,
+     "size": [
+      306,
+      314
+     ],
+     "chroma_key": "#FF00FF",
+     "residual_chroma_px": 0
+    },
+    "weapon": {
+     "file": "v2/allies/rig/al4/weapon.png",
+     "sha256": "dbadeb3417508542aa1738561dc787c30514655083cfbc65834e397b5398ea1b",
+     "bytes": 19746,
+     "size": [
+      97,
+      287
+     ],
+     "chroma_key": "#FF00FF",
+     "residual_chroma_px": 0
+    }
+   }
+  },
+  "al5": {
+   "name": "숲의 궁수",
+   "grade": "R",
+   "pack": "cr",
+   "weapon": {
+    "slot": "bow",
+    "native": true
+   },
+   "fit": {
+    "torso": {
+     "H": 230,
+     "fx": 0.5,
+     "fy": 0.92783
+    },
+    "helm": {
+     "H": 314,
+     "ax": 0.60784,
+     "ay": 0.76433
+    },
+    "shield": {
+     "H": 236,
+     "fx": 0.50154,
+     "fy": 0.45763
+    }
+   },
+   "parts": {
+    "torso": {
+     "file": "v2/allies/rig/al5/torso.png",
+     "sha256": "7837587d868d76f9275b172a4192b4b679bbee2af5d37e684a4150808e991d20",
+     "bytes": 70837,
+     "size": [
+      183,
+      230
+     ],
+     "chroma_key": "#FF00FF",
+     "residual_chroma_px": 0
+    },
+    "helm": {
+     "file": "v2/allies/rig/al5/helm.png",
+     "sha256": "dfe9c8a064b13b290f12b15fd506a51f3f4b4a9e077732a3fd16842dce806b6c",
+     "bytes": 108330,
+     "size": [
+      306,
+      314
+     ],
+     "chroma_key": "#FF00FF",
+     "residual_chroma_px": 0
+    },
+    "weapon": {
+     "file": "v2/allies/rig/al5/weapon.png",
+     "sha256": "064edbcecd439bb2cb672d7acf2b407326bbb6bc6b568caf6c8d68744eb39160",
+     "bytes": 49822,
+     "size": [
+      586,
+      135
+     ],
+     "chroma_key": "#FF00FF",
+     "residual_chroma_px": 0
+    }
+   }
+  },
+  "al6": {
+   "name": "바람 정찰병",
+   "grade": "R",
+   "pack": "cr",
+   "weapon": {
+    "slot": "dagger_m",
+    "native": true
+   },
+   "fit": {
+    "torso": {
+     "H": 230,
+     "fx": 0.5,
+     "fy": 0.92783
+    },
+    "helm": {
+     "H": 314,
+     "ax": 0.60784,
+     "ay": 0.76433
+    },
+    "shield": {
+     "H": 236,
+     "fx": 0.50154,
+     "fy": 0.45763
+    }
+   },
+   "parts": {
+    "torso": {
+     "file": "v2/allies/rig/al6/torso.png",
+     "sha256": "a19e6a2eaec1cb0dc0f76d48180582493691e8ae187ee6ffdb2b04ca6c9d3eb3",
+     "bytes": 63635,
+     "size": [
+      183,
+      230
+     ],
+     "chroma_key": "#FF00FF",
+     "residual_chroma_px": 0
+    },
+    "helm": {
+     "file": "v2/allies/rig/al6/helm.png",
+     "sha256": "51eeb339c10ef9cf01825853bb79e4d791cb058d51ec9198e35907223070e0ec",
+     "bytes": 100942,
+     "size": [
+      306,
+      314
+     ],
+     "chroma_key": "#FF00FF",
+     "residual_chroma_px": 0
+    },
+    "weapon": {
+     "file": "v2/allies/rig/al6/weapon.png",
+     "sha256": "fb4c0c6f0a889d365ad0ce1baf9c5ced553b2255246ee469d34cdfb8fb451841",
+     "bytes": 24258,
+     "size": [
+      97,
+      287
+     ],
+     "chroma_key": "#FF00FF",
+     "residual_chroma_px": 0
+    }
+   }
+  },
+  "al8": {
+   "name": "얼음 마법사",
+   "grade": "R",
+   "pack": "cr",
+   "weapon": {
+    "slot": "staff",
+    "native": true
+   },
+   "fit": {
+    "torso": {
+     "H": 230,
+     "fx": 0.5,
+     "fy": 0.92783
+    },
+    "helm": {
+     "H": 314,
+     "ax": 0.60784,
+     "ay": 0.76433
+    },
+    "shield": {
+     "H": 236,
+     "fx": 0.50154,
+     "fy": 0.45763
+    }
+   },
+   "parts": {
+    "torso": {
+     "file": "v2/allies/rig/al8/torso.png",
+     "sha256": "97fcca696c9cec3657c9d5e7b2a8f653d18549cc8ec7e0f1911f600f55540af1",
+     "bytes": 63307,
+     "size": [
+      183,
+      230
+     ],
+     "chroma_key": "#FF00FF",
+     "residual_chroma_px": 0
+    },
+    "helm": {
+     "file": "v2/allies/rig/al8/helm.png",
+     "sha256": "506425d220b39516c98d69e97091edc62832d17adfa02f56827791c6529d2ced",
+     "bytes": 106732,
+     "size": [
+      306,
+      314
+     ],
+     "chroma_key": "#FF00FF",
+     "residual_chroma_px": 0
+    },
+    "weapon": {
+     "file": "v2/allies/rig/al8/weapon.png",
+     "sha256": "0a81e889b8642edc43e74eff6b90fb83bc74b043bc813a44aed7dbd74cd547dd",
+     "bytes": 57575,
+     "size": [
+      110,
+      672
+     ],
+     "chroma_key": "#FF00FF",
+     "residual_chroma_px": 0
+    }
+   }
+  },
+  "al10": {
+   "name": "결투장 검사",
+   "grade": "R",
+   "pack": "cr",
+   "weapon": {
+    "slot": "sword_c",
+    "native": true
+   },
+   "fit": {
+    "torso": {
+     "H": 230,
+     "fx": 0.5,
+     "fy": 0.92783
+    },
+    "helm": {
+     "H": 314,
+     "ax": 0.60784,
+     "ay": 0.76433
+    },
+    "shield": {
+     "H": 236,
+     "fx": 0.50154,
+     "fy": 0.45763
+    }
+   },
+   "parts": {
+    "torso": {
+     "file": "v2/allies/rig/al10/torso.png",
+     "sha256": "46bc20a1f1dd5ccfefc78f6199bce16e3d18932e7d03ca26460224a31ca2f474",
+     "bytes": 72074,
+     "size": [
+      183,
+      230
+     ],
+     "chroma_key": "#00FF00",
+     "residual_chroma_px": 0
+    },
+    "helm": {
+     "file": "v2/allies/rig/al10/helm.png",
+     "sha256": "3245eec36948a1ebe0aae752376a68597ed8cb9e75921c506f9a4619f37f5cc8",
+     "bytes": 113855,
+     "size": [
+      306,
+      314
+     ],
+     "chroma_key": "#00FF00",
+     "residual_chroma_px": 0
+    },
+    "weapon": {
+     "file": "v2/allies/rig/al10/weapon.png",
+     "sha256": "b0014638f449755787f050e4a038a24703614361c1c5b8bf9fb79d57bcf96464",
+     "bytes": 22638,
+     "size": [
+      85,
+      326
+     ],
+     "chroma_key": "#00FF00",
+     "residual_chroma_px": 0
+    }
+   }
+  },
+  "al11": {
+   "name": "화염 마법사",
+   "grade": "E",
+   "pack": "e",
+   "weapon": {
+    "slot": "staff",
+    "H": 672,
+    "fx": 0.5,
+    "fy": 0.4047,
+    "rot": 0,
+    "sx": 1
+   },
+   "fit": {
+    "torso": {
+     "H": 230,
+     "fx": 0.5,
+     "fy": 0.92783
+    },
+    "helm": {
+     "H": 314,
+     "ax": 0.60784,
+     "ay": 0.76433
+    },
+    "shield": {
+     "H": 236,
+     "fx": 0.50154,
+     "fy": 0.45763
+    }
+   },
+   "parts": {
+    "torso": {
+     "file": "v2/allies/rig/al11/torso.png",
+     "sha256": "f6bd7b721dc6a17cfc7e63a179e72ed8a18db70e772b2df81a5bd34c757d4430",
+     "bytes": 83999,
+     "size": [
+      183,
+      230
+     ],
+     "chroma_key": "#00FF00",
+     "residual_chroma_px": 0
+    },
+    "helm": {
+     "file": "v2/allies/rig/al11/helm.png",
+     "sha256": "c35c7d9f5d97156f26a111b927591b405c976f5e0dba5630f833817179768dfa",
+     "bytes": 81084,
+     "size": [
+      306,
+      314
+     ],
+     "chroma_key": "#00FF00",
+     "residual_chroma_px": 0
+    },
+    "weapon": {
+     "file": "v2/allies/rig/al11/weapon.png",
+     "sha256": "d2d8ec79279694ad863a3c835a3d1ab9f4f6f6d479e114a2796954524512c5f7",
+     "bytes": 93783,
+     "size": [
+      163,
+      866
+     ],
+     "chroma_key": "#00FF00",
+     "residual_chroma_px": 0
+    }
+   }
+  },
+  "al12": {
+   "name": "치유 성직자",
+   "grade": "E",
+   "pack": "e",
+   "weapon": {
+    "slot": "staff",
+    "H": 672,
+    "fx": 0.5,
+    "fy": 0.4047,
+    "rot": 0,
+    "sx": 1
+   },
+   "fit": {
+    "torso": {
+     "H": 230,
+     "fx": 0.5,
+     "fy": 0.92783
+    },
+    "helm": {
+     "H": 314,
+     "ax": 0.60784,
+     "ay": 0.76433
+    },
+    "shield": {
+     "H": 236,
+     "fx": 0.50154,
+     "fy": 0.45763
+    }
+   },
+   "parts": {
+    "torso": {
+     "file": "v2/allies/rig/al12/torso.png",
+     "sha256": "773ec5e38ab94854777561c89099e24c95bd8fb47367cb7fd60c889cba6e0172",
+     "bytes": 88906,
+     "size": [
+      183,
+      230
+     ],
+     "chroma_key": "#FF00FF",
+     "residual_chroma_px": 0
+    },
+    "helm": {
+     "file": "v2/allies/rig/al12/helm.png",
+     "sha256": "652fa0f0c9baa4dc612fa3ce20f978a30c66adc65c7ebb3d0fe13d2862c2221c",
+     "bytes": 105928,
+     "size": [
+      306,
+      314
+     ],
+     "chroma_key": "#FF00FF",
+     "residual_chroma_px": 0
+    },
+    "weapon": {
+     "file": "v2/allies/rig/al12/weapon.png",
+     "sha256": "80bc745f5775c55afb9da077d7151734e09aa04400fd54c81c4f592c64acac39",
+     "bytes": 192655,
+     "size": [
+      397,
+      876
+     ],
+     "chroma_key": "#FF00FF",
+     "residual_chroma_px": 0
+    }
+   }
+  },
+  "al13": {
+   "name": "창기사",
+   "grade": "E",
+   "pack": "e",
+   "weapon": {
+    "slot": "spear",
+    "H": 817,
+    "fx": 0.5,
+    "fy": 0.52898,
+    "rot": 0,
+    "sx": 1
+   },
+   "fit": {
+    "torso": {
+     "H": 230,
+     "fx": 0.5,
+     "fy": 0.92783
+    },
+    "helm": {
+     "H": 314,
+     "ax": 0.60784,
+     "ay": 0.76433
+    },
+    "shield": {
+     "H": 236,
+     "fx": 0.50154,
+     "fy": 0.45763
+    }
+   },
+   "parts": {
+    "torso": {
+     "file": "v2/allies/rig/al13/torso.png",
+     "sha256": "4f7f31006254ea294a22562e9029ccb551275478ee91fae1705b3f6c1e8731aa",
+     "bytes": 88032,
+     "size": [
+      183,
+      230
+     ],
+     "chroma_key": "#FF00FF",
+     "residual_chroma_px": 0
+    },
+    "helm": {
+     "file": "v2/allies/rig/al13/helm.png",
+     "sha256": "dc2936af3929d95bed379e832b83e080f6d4fcca65c2a1bf70f1072e3bfa29f1",
+     "bytes": 136449,
+     "size": [
+      306,
+      314
+     ],
+     "chroma_key": "#FF00FF",
+     "residual_chroma_px": 0
+    },
+    "weapon": {
+     "file": "v2/allies/rig/al13/weapon.png",
+     "sha256": "16bba3ce82c8041abd18ebb0bbfab2652e7ab69200a3adf7d23e6a201ee79335",
+     "bytes": 38059,
+     "size": [
+      62,
+      843
+     ],
+     "chroma_key": "#FF00FF",
+     "residual_chroma_px": 0
+    },
+    "shield": {
+     "file": "v2/allies/rig/al13/shield.png",
+     "sha256": "4971895682261a604db3eec103c24db46532563fc8dd19d5f0a36c03c83fe4b7",
+     "bytes": 91307,
+     "size": [
+      182,
+      236
+     ],
+     "chroma_key": "#FF00FF",
+     "residual_chroma_px": 0
+    }
+   }
+  },
+  "al14": {
+   "name": "주술사",
+   "grade": "E",
+   "pack": "e",
+   "weapon": {
+    "slot": "staff",
+    "H": 672,
+    "fx": 0.5,
+    "fy": 0.4047,
+    "rot": 0,
+    "sx": 1
+   },
+   "fit": {
+    "torso": {
+     "H": 230,
+     "fx": 0.5,
+     "fy": 0.92783
+    },
+    "helm": {
+     "H": 314,
+     "ax": 0.60784,
+     "ay": 0.76433
+    },
+    "shield": {
+     "H": 236,
+     "fx": 0.50154,
+     "fy": 0.45763
+    }
+   },
+   "parts": {
+    "torso": {
+     "file": "v2/allies/rig/al14/torso.png",
+     "sha256": "593d6b692bc0814305bcdeef86825f1bdf391b538df28be032b7368425a04f8a",
+     "bytes": 81404,
+     "size": [
+      183,
+      230
+     ],
+     "chroma_key": "#00FF00",
+     "residual_chroma_px": 0
+    },
+    "helm": {
+     "file": "v2/allies/rig/al14/helm.png",
+     "sha256": "aaa2b911f1ef04458ad3bed0f888b8df67def9a567a825567dfb5c2c6d2bbdc7",
+     "bytes": 102977,
+     "size": [
+      306,
+      314
+     ],
+     "chroma_key": "#00FF00",
+     "residual_chroma_px": 0
+    },
+    "weapon": {
+     "file": "v2/allies/rig/al14/weapon.png",
+     "sha256": "4e8f4c213a53250321fc54fb41163c2637638b1744023f221ef2211f21402f6e",
+     "bytes": 131801,
+     "size": [
+      191,
+      872
+     ],
+     "chroma_key": "#00FF00",
+     "residual_chroma_px": 0
+    }
+   }
+  },
+  "al15": {
+   "name": "그림자 암살자",
+   "grade": "E",
+   "pack": "e",
+   "weapon": {
+    "slot": "dagger_m",
+    "H": 287,
+    "fx": 0.499,
+    "fy": 0.83874,
+    "rot": 0,
+    "sx": 1
+   },
+   "fit": {
+    "torso": {
+     "H": 230,
+     "fx": 0.5,
+     "fy": 0.92783
+    },
+    "helm": {
+     "H": 314,
+     "ax": 0.60784,
+     "ay": 0.76433
+    },
+    "shield": {
+     "H": 236,
+     "fx": 0.50154,
+     "fy": 0.45763
+    }
+   },
+   "parts": {
+    "torso": {
+     "file": "v2/allies/rig/al15/torso.png",
+     "sha256": "f4ac73f6a1ae89b8a29b2a31c1ed46ba3667d21282dd7b8e5b2957edb7ab7701",
+     "bytes": 74391,
+     "size": [
+      183,
+      230
+     ],
+     "chroma_key": "#00FF00",
+     "residual_chroma_px": 0
+    },
+    "helm": {
+     "file": "v2/allies/rig/al15/helm.png",
+     "sha256": "8a6998c77538032b1135116b1b9d331e41e4ce49950581f2c4a3d4fc66223293",
+     "bytes": 107072,
+     "size": [
+      306,
+      314
+     ],
+     "chroma_key": "#00FF00",
+     "residual_chroma_px": 0
+    },
+    "weapon": {
+     "file": "v2/allies/rig/al15/weapon.png",
+     "sha256": "f935e25a15ae72355286193ec88aec1000b478d9fff3f3ce735b7b14d262a7d2",
+     "bytes": 162516,
+     "size": [
+      258,
+      948
+     ],
+     "chroma_key": "#00FF00",
+     "residual_chroma_px": 0
+    }
+   }
+  },
+  "al16": {
+   "name": "황금 연금술사",
+   "grade": "E",
+   "pack": "e",
+   "weapon": {
+    "slot": "staff",
+    "H": 672,
+    "fx": 0.5,
+    "fy": 0.4047,
+    "rot": 0,
+    "sx": 1
+   },
+   "fit": {
+    "torso": {
+     "H": 230,
+     "fx": 0.5,
+     "fy": 0.92783
+    },
+    "helm": {
+     "H": 314,
+     "ax": 0.60784,
+     "ay": 0.76433
+    },
+    "shield": {
+     "H": 236,
+     "fx": 0.50154,
+     "fy": 0.45763
+    }
+   },
+   "parts": {
+    "torso": {
+     "file": "v2/allies/rig/al16/torso.png",
+     "sha256": "b301fbf5654b5f8f42a441dce2ffb31ece7d2d4410a7e23048467fd2c00e7b86",
+     "bytes": 88269,
+     "size": [
+      183,
+      230
+     ],
+     "chroma_key": "#FF00FF",
+     "residual_chroma_px": 0
+    },
+    "helm": {
+     "file": "v2/allies/rig/al16/helm.png",
+     "sha256": "e131bff88ecc3ef3947872fe159a4fdcca0d52da892fbab06c9b189999143ba0",
+     "bytes": 115012,
+     "size": [
+      306,
+      314
+     ],
+     "chroma_key": "#FF00FF",
+     "residual_chroma_px": 0
+    },
+    "weapon": {
+     "file": "v2/allies/rig/al16/weapon.png",
+     "sha256": "a312e50b77c12f9e6ea67d9d7abbf46d870ea9a926b11516e5ba7c407ecc3b14",
+     "bytes": 160032,
+     "size": [
+      263,
+      873
+     ],
+     "chroma_key": "#FF00FF",
+     "residual_chroma_px": 0
+    }
+   }
+  },
+  "al18": {
+   "name": "심연 흑기사",
+   "grade": "L",
+   "pack": "lm",
+   "weapon": {
+    "slot": "great",
+    "H": 518,
+    "fx": 0.498,
+    "fy": 0.84784,
+    "rot": 0,
+    "sx": 1
+   },
+   "fit": {
+    "torso": {
+     "H": 230,
+     "fx": 0.5,
+     "fy": 0.92783
+    },
+    "helm": {
+     "H": 314,
+     "ax": 0.60784,
+     "ay": 0.76433
+    },
+    "shield": {
+     "H": 236,
+     "fx": 0.50154,
+     "fy": 0.45763
+    }
+   },
+   "parts": {
+    "torso": {
+     "file": "v2/allies/rig/al18/torso.png",
+     "sha256": "ae2338082940f1f2e1550a2d9b8507c26fef881c29e9b72f78b9a2cfa9ca1d5a",
+     "bytes": 79857,
+     "size": [
+      183,
+      230
+     ],
+     "chroma_key": "#00FF00",
+     "residual_chroma_px": 0
+    },
+    "helm": {
+     "file": "v2/allies/rig/al18/helm.png",
+     "sha256": "bab38febb31b799e3a37d6caebd30393188ce81fcee4a63c01da4238514a2910",
+     "bytes": 115031,
+     "size": [
+      306,
+      314
+     ],
+     "chroma_key": "#00FF00",
+     "residual_chroma_px": 0
+    },
+    "weapon": {
+     "file": "v2/allies/rig/al18/weapon.png",
+     "sha256": "8165bb7b6eb57cc529fcbd06800722bc4e7bf685d49077377052a975e4b746dd",
+     "bytes": 210688,
+     "size": [
+      296,
+      863
+     ],
+     "chroma_key": "#00FF00",
+     "residual_chroma_px": 0
+    }
+   }
+  },
+  "al19": {
+   "name": "서리 발키리",
+   "grade": "L",
+   "pack": "lm",
+   "weapon": {
+    "slot": "spear",
+    "H": 817,
+    "fx": 0.5,
+    "fy": 0.52898,
+    "rot": 0,
+    "sx": 1
+   },
+   "fit": {
+    "torso": {
+     "H": 230,
+     "fx": 0.5,
+     "fy": 0.92783
+    },
+    "helm": {
+     "H": 314,
+     "ax": 0.60784,
+     "ay": 0.76433
+    },
+    "shield": {
+     "H": 236,
+     "fx": 0.50154,
+     "fy": 0.45763
+    }
+   },
+   "parts": {
+    "torso": {
+     "file": "v2/allies/rig/al19/torso.png",
+     "sha256": "c9fee82ec1c6242ec35873138ecb50ccf4efdf968d22fe384a8f4ed019dbf454",
+     "bytes": 90056,
+     "size": [
+      183,
+      230
+     ],
+     "chroma_key": "#FF00FF",
+     "residual_chroma_px": 0
+    },
+    "helm": {
+     "file": "v2/allies/rig/al19/helm.png",
+     "sha256": "0a437ba5b7aec7d2b50037e74ab52e087c15a1e2befeea7b1adb996847d74561",
+     "bytes": 133683,
+     "size": [
+      306,
+      314
+     ],
+     "chroma_key": "#FF00FF",
+     "residual_chroma_px": 0
+    },
+    "weapon": {
+     "file": "v2/allies/rig/al19/weapon.png",
+     "sha256": "58246b15e247d0ead59fd1c0b329d4c4399b12c28152d8ef101cd12398090e2e",
+     "bytes": 38255,
+     "size": [
+      62,
+      843
+     ],
+     "chroma_key": "#FF00FF",
+     "residual_chroma_px": 0
+    },
+    "shield": {
+     "file": "v2/allies/rig/al19/shield.png",
+     "sha256": "3950823f2193ba35502a2d2ea3f0c9f6e9112beded2b4073bfdeb173a179caf1",
+     "bytes": 92679,
+     "size": [
+      182,
+      236
+     ],
+     "chroma_key": "#FF00FF",
+     "residual_chroma_px": 0
+    }
+   }
+  },
+  "al20": {
+   "name": "투기장 챔피언",
+   "grade": "L",
+   "pack": "lm",
+   "weapon": {
+    "slot": "great",
+    "H": 518,
+    "fx": 0.498,
+    "fy": 0.84784,
+    "rot": 0,
+    "sx": 1
+   },
+   "fit": {
+    "torso": {
+     "H": 230,
+     "fx": 0.5,
+     "fy": 0.92783
+    },
+    "helm": {
+     "H": 314,
+     "ax": 0.60784,
+     "ay": 0.76433
+    },
+    "shield": {
+     "H": 236,
+     "fx": 0.50154,
+     "fy": 0.45763
+    }
+   },
+   "parts": {
+    "torso": {
+     "file": "v2/allies/rig/al20/torso.png",
+     "sha256": "ddd44fe6780d9ec1b1a48880f595cc2506160f151470b4a84bb549b6ff2b264e",
+     "bytes": 94620,
+     "size": [
+      183,
+      230
+     ],
+     "chroma_key": "#00FF00",
+     "residual_chroma_px": 0
+    },
+    "helm": {
+     "file": "v2/allies/rig/al20/helm.png",
+     "sha256": "1be181b8c13018ae5c3721346a60e3007d2197167bcb676182028349b5d589b0",
+     "bytes": 121251,
+     "size": [
+      306,
+      314
+     ],
+     "chroma_key": "#00FF00",
+     "residual_chroma_px": 0
+    },
+    "weapon": {
+     "file": "v2/allies/rig/al20/weapon.png",
+     "sha256": "bcf26aa3f6cdee5c748ebc32fd6615fd5a1cc6d070c36102a77f3cd3f8b3a379",
+     "bytes": 266912,
+     "size": [
+      339,
+      863
+     ],
+     "chroma_key": "#00FF00",
+     "residual_chroma_px": 0
+    }
+   }
+  },
+  "al21": {
+   "name": "드래곤 테이머",
+   "grade": "L",
+   "pack": "lm",
+   "weapon": {
+    "slot": "spear",
+    "H": 817,
+    "fx": 0.5,
+    "fy": 0.52898,
+    "rot": 0,
+    "sx": 1
+   },
+   "fit": {
+    "torso": {
+     "H": 230,
+     "fx": 0.5,
+     "fy": 0.92783
+    },
+    "helm": {
+     "H": 314,
+     "ax": 0.60784,
+     "ay": 0.76433
+    },
+    "shield": {
+     "H": 236,
+     "fx": 0.50154,
+     "fy": 0.45763
+    }
+   },
+   "parts": {
+    "torso": {
+     "file": "v2/allies/rig/al21/torso.png",
+     "sha256": "e8ed6e7271c37152b1c0228b5cce179a89694d083542b666446327929553bcdf",
+     "bytes": 86790,
+     "size": [
+      183,
+      230
+     ],
+     "chroma_key": "#FF00FF",
+     "residual_chroma_px": 0
+    },
+    "helm": {
+     "file": "v2/allies/rig/al21/helm.png",
+     "sha256": "72ad62b5150fa0f2133ba164ebeb4a0e7a6d723476bae04f2426f3bf1cc4ee56",
+     "bytes": 116671,
+     "size": [
+      306,
+      314
+     ],
+     "chroma_key": "#FF00FF",
+     "residual_chroma_px": 0
+    },
+    "weapon": {
+     "file": "v2/allies/rig/al21/weapon.png",
+     "sha256": "ced703ed667014982b03f49cccfab59ff0855cc24fee62345b4744e826a39168",
+     "bytes": 37455,
+     "size": [
+      66,
+      843
+     ],
+     "chroma_key": "#FF00FF",
+     "residual_chroma_px": 0
+    }
+   }
+  },
+  "al22": {
+   "name": "태양의 대천사",
+   "grade": "M",
+   "pack": "lm",
+   "weapon": {
+    "slot": "spear",
+    "H": 817,
+    "fx": 0.5,
+    "fy": 0.52898,
+    "rot": 0,
+    "sx": 1
+   },
+   "fit": {
+    "torso": {
+     "H": 230,
+     "fx": 0.5,
+     "fy": 0.92783
+    },
+    "helm": {
+     "H": 314,
+     "ax": 0.60784,
+     "ay": 0.76433
+    },
+    "shield": {
+     "H": 236,
+     "fx": 0.50154,
+     "fy": 0.45763
+    }
+   },
+   "parts": {
+    "torso": {
+     "file": "v2/allies/rig/al22/torso.png",
+     "sha256": "d138f2e2c66ee72e3640dd788de5c31d3bfae29d6448da5091082948c9f3757d",
+     "bytes": 90215,
+     "size": [
+      183,
+      230
+     ],
+     "chroma_key": "#FF00FF",
+     "residual_chroma_px": 0
+    },
+    "helm": {
+     "file": "v2/allies/rig/al22/helm.png",
+     "sha256": "f94d877d768f3b71cc575d2de890ef9ff64c942da956da2835b0b9500784ca7b",
+     "bytes": 131022,
+     "size": [
+      306,
+      314
+     ],
+     "chroma_key": "#FF00FF",
+     "residual_chroma_px": 0
+    },
+    "weapon": {
+     "file": "v2/allies/rig/al22/weapon.png",
+     "sha256": "183241073c612f4712a40cecf4c9053f09d5b7a2abb12a26728e48b19bf13dc0",
+     "bytes": 37392,
+     "size": [
+      62,
+      843
+     ],
+     "chroma_key": "#FF00FF",
+     "residual_chroma_px": 0
+    },
+    "shield": {
+     "file": "v2/allies/rig/al22/shield.png",
+     "sha256": "5503b1b866fb916c55b0a920dbf5d1ba039bdd1f441e982fd7db7576a33fb975",
+     "bytes": 84256,
+     "size": [
+      182,
+      236
+     ],
+     "chroma_key": "#FF00FF",
+     "residual_chroma_px": 0
+    }
+   }
+  },
+  "al23": {
+   "name": "혼돈의 마왕",
+   "grade": "M",
+   "pack": "lm",
+   "weapon": {
+    "slot": "great",
+    "H": 518,
+    "fx": 0.498,
+    "fy": 0.84784,
+    "rot": 0,
+    "sx": 1
+   },
+   "fit": {
+    "torso": {
+     "H": 230,
+     "fx": 0.5,
+     "fy": 0.92783
+    },
+    "helm": {
+     "H": 314,
+     "ax": 0.60784,
+     "ay": 0.76433
+    },
+    "shield": {
+     "H": 236,
+     "fx": 0.50154,
+     "fy": 0.45763
+    }
+   },
+   "parts": {
+    "torso": {
+     "file": "v2/allies/rig/al23/torso.png",
+     "sha256": "7e3ac92f0ee8dd25fd6fd9bb1e496f3c71fc100221e6aa8effefb32d842ca8df",
+     "bytes": 73336,
+     "size": [
+      183,
+      230
+     ],
+     "chroma_key": "#00FF00",
+     "residual_chroma_px": 0
+    },
+    "helm": {
+     "file": "v2/allies/rig/al23/helm.png",
+     "sha256": "a068db82e2143a63896e0841d4ddac87f9767b9448f67d5f9b590c2e50b71084",
+     "bytes": 106704,
+     "size": [
+      306,
+      314
+     ],
+     "chroma_key": "#00FF00",
+     "residual_chroma_px": 0
+    },
+    "weapon": {
+     "file": "v2/allies/rig/al23/weapon.png",
+     "sha256": "0326f489bf087dd5360b76f35c56fd205097484a86c3d8a4bf4c03387e86ff3c",
+     "bytes": 256218,
+     "size": [
+      333,
+      863
+     ],
+     "chroma_key": "#00FF00",
+     "residual_chroma_px": 0
+    }
+   }
+  },
+  "al24": {
+   "name": "불멸의 결투신",
+   "grade": "M",
+   "pack": "lm",
+   "weapon": {
+    "slot": "sword_c",
+    "H": 326,
+    "fx": 0.506,
+    "fy": 0.84049,
+    "rot": 0,
+    "sx": 1
+   },
+   "fit": {
+    "torso": {
+     "H": 230,
+     "fx": 0.5,
+     "fy": 0.92783
+    },
+    "helm": {
+     "H": 314,
+     "ax": 0.60784,
+     "ay": 0.76433
+    },
+    "shield": {
+     "H": 236,
+     "fx": 0.50154,
+     "fy": 0.45763
+    }
+   },
+   "parts": {
+    "torso": {
+     "file": "v2/allies/rig/al24/torso.png",
+     "sha256": "55bc4889fe861468797674f419be7e41527abf0c08a3e12ad8dd7e9aa3c04d9c",
+     "bytes": 93068,
+     "size": [
+      183,
+      230
+     ],
+     "chroma_key": "#00FF00",
+     "residual_chroma_px": 0
+    },
+    "helm": {
+     "file": "v2/allies/rig/al24/helm.png",
+     "sha256": "0eb567e84b5773850c0ae47181d73bcb754458353a16085cc43d60e704e4dcac",
+     "bytes": 120503,
+     "size": [
+      306,
+      314
+     ],
+     "chroma_key": "#00FF00",
+     "residual_chroma_px": 0
+    },
+    "weapon": {
+     "file": "v2/allies/rig/al24/weapon.png",
+     "sha256": "dd5febea3ec2a61205b922cf86796a43e9561c3bde3203dc61ab5db8263d33aa",
+     "bytes": 153275,
+     "size": [
+      256,
+      863
+     ],
+     "chroma_key": "#00FF00",
+     "residual_chroma_px": 0
+    },
+    "shield": {
+     "file": "v2/allies/rig/al24/shield.png",
+     "sha256": "494bbb00cc419c845310e170f3d7485917e1dd50ca3f1680b693f159b10f9c69",
+     "bytes": 95552,
+     "size": [
+      182,
+      236
+     ],
+     "chroma_key": "#00FF00",
+     "residual_chroma_px": 0
+    }
+   }
+  },
+  "al26": {
+   "name": "불멸의 대마도사",
+   "grade": "I",
+   "pack": "itg",
+   "weapon": {
+    "slot": "staff",
+    "H": 672,
+    "fx": 0.5,
+    "fy": 0.4047,
+    "rot": 0,
+    "sx": 1
+   },
+   "fit": {
+    "torso": {
+     "H": 230,
+     "fx": 0.5,
+     "fy": 0.92783
+    },
+    "helm": {
+     "H": 314,
+     "ax": 0.60784,
+     "ay": 0.76433
+    },
+    "shield": {
+     "H": 236,
+     "fx": 0.50154,
+     "fy": 0.45763
+    }
+   },
+   "parts": {
+    "torso": {
+     "file": "v2/allies/rig/al26/torso.png",
+     "sha256": "1345efa589d7485db56f4c02f58588c2e67922a26b93c9f429f3286b92e8ff9d",
+     "bytes": 83547,
+     "size": [
+      183,
+      230
+     ],
+     "chroma_key": "#FF00FF",
+     "residual_chroma_px": 0
+    },
+    "helm": {
+     "file": "v2/allies/rig/al26/helm.png",
+     "sha256": "72dfc63b9729a98c1ba2bff8ae703ca6d199a06dcb48c38c16fc053093abd06c",
+     "bytes": 92839,
+     "size": [
+      306,
+      314
+     ],
+     "chroma_key": "#FF00FF",
+     "residual_chroma_px": 0
+    },
+    "weapon": {
+     "file": "v2/allies/rig/al26/weapon.png",
+     "sha256": "093c20ba6f398cb3bba85644498d3f2705bde3f253c34be6cc09e61488b39bcf",
+     "bytes": 122352,
+     "size": [
+      192,
+      863
+     ],
+     "chroma_key": "#FF00FF",
+     "residual_chroma_px": 0
+    }
+   }
+  },
+  "al27": {
+   "name": "불멸의 성녀",
+   "grade": "I",
+   "pack": "itg",
+   "weapon": {
+    "slot": "staff",
+    "H": 672,
+    "fx": 0.5,
+    "fy": 0.4047,
+    "rot": 0,
+    "sx": 1
+   },
+   "fit": {
+    "torso": {
+     "H": 230,
+     "fx": 0.5,
+     "fy": 0.92783
+    },
+    "helm": {
+     "H": 314,
+     "ax": 0.60784,
+     "ay": 0.76433
+    },
+    "shield": {
+     "H": 236,
+     "fx": 0.50154,
+     "fy": 0.45763
+    }
+   },
+   "parts": {
+    "torso": {
+     "file": "v2/allies/rig/al27/torso.png",
+     "sha256": "5c2f790086b90dadc6491388433ecabc3429973ee8acb4a1a775e1b6381f48d3",
+     "bytes": 85211,
+     "size": [
+      183,
+      230
+     ],
+     "chroma_key": "#FF00FF",
+     "residual_chroma_px": 0
+    },
+    "helm": {
+     "file": "v2/allies/rig/al27/helm.png",
+     "sha256": "5d621e54ccf938f2fed1cc55275da5f300f3dd03ecb3e42be2df76a76470cf03",
+     "bytes": 124048,
+     "size": [
+      306,
+      314
+     ],
+     "chroma_key": "#FF00FF",
+     "residual_chroma_px": 0
+    },
+    "weapon": {
+     "file": "v2/allies/rig/al27/weapon.png",
+     "sha256": "1810847d91686987f672ae8b8d268074d541678e7e7464b4c3f0a9ca41f79c7b",
+     "bytes": 189080,
+     "size": [
+      404,
+      863
+     ],
+     "chroma_key": "#FF00FF",
+     "residual_chroma_px": 0
+    }
+   }
+  },
+  "al28": {
+   "name": "별빛 발키리",
+   "grade": "T",
+   "pack": "itg",
+   "weapon": {
+    "slot": "spear",
+    "H": 817,
+    "fx": 0.5,
+    "fy": 0.52898,
+    "rot": 0,
+    "sx": 1
+   },
+   "fit": {
+    "torso": {
+     "H": 230,
+     "fx": 0.5,
+     "fy": 0.92783
+    },
+    "helm": {
+     "H": 314,
+     "ax": 0.60784,
+     "ay": 0.76433
+    },
+    "shield": {
+     "H": 236,
+     "fx": 0.50154,
+     "fy": 0.45763
+    }
+   },
+   "parts": {
+    "torso": {
+     "file": "v2/allies/rig/al28/torso.png",
+     "sha256": "cb4a43d62b3c0d515a6e755864ae4c3990865881e1a59391a5f1e627e9c5c4e8",
+     "bytes": 90132,
+     "size": [
+      183,
+      230
+     ],
+     "chroma_key": "#00FF00",
+     "residual_chroma_px": 0
+    },
+    "helm": {
+     "file": "v2/allies/rig/al28/helm.png",
+     "sha256": "1eec40d60684fa03fd8d25cf19a6c3250cd8853f44c043bd37c7342e2c97e018",
+     "bytes": 132024,
+     "size": [
+      306,
+      314
+     ],
+     "chroma_key": "#00FF00",
+     "residual_chroma_px": 0
+    },
+    "weapon": {
+     "file": "v2/allies/rig/al28/weapon.png",
+     "sha256": "a867942f415c6c717ef41e4a19441a54bad6ba3ef9f4006673282d3cc55ee29c",
+     "bytes": 34166,
+     "size": [
+      62,
+      843
+     ],
+     "chroma_key": "#00FF00",
+     "residual_chroma_px": 0
+    },
+    "shield": {
+     "file": "v2/allies/rig/al28/shield.png",
+     "sha256": "e3de67f46d82915fa86cea1d1c6bdf696b0b37b11073bcca9595ab73d49bebd7",
+     "bytes": 89629,
+     "size": [
+      182,
+      236
+     ],
+     "chroma_key": "#00FF00",
+     "residual_chroma_px": 0
+    },
+    "shield_back": {
+     "file": "v2/allies/rig/al28/shield_back.png",
+     "sha256": "d72a3ef960e237296e108eb6ea0b95816c4f67e6e94bc0455418a02161f44163",
+     "bytes": 89759,
+     "size": [
+      182,
+      236
+     ],
+     "chroma_key": "#00FF00",
+     "residual_chroma_px": 0
+    }
+   }
+  },
+  "al29": {
+   "name": "초월의 대천사",
+   "grade": "T",
+   "pack": "itg",
+   "weapon": {
+    "slot": "spear",
+    "H": 817,
+    "fx": 0.5,
+    "fy": 0.52898,
+    "rot": 0,
+    "sx": 1
+   },
+   "fit": {
+    "torso": {
+     "H": 230,
+     "fx": 0.5,
+     "fy": 0.92783
+    },
+    "helm": {
+     "H": 314,
+     "ax": 0.60784,
+     "ay": 0.76433
+    },
+    "shield": {
+     "H": 236,
+     "fx": 0.50154,
+     "fy": 0.45763
+    }
+   },
+   "parts": {
+    "torso": {
+     "file": "v2/allies/rig/al29/torso.png",
+     "sha256": "f8ec92c59ddaeb95180eaeb56504ff4b43915ffc696220710c24313b387cc157",
+     "bytes": 90335,
+     "size": [
+      183,
+      230
+     ],
+     "chroma_key": "#FF00FF",
+     "residual_chroma_px": 0
+    },
+    "helm": {
+     "file": "v2/allies/rig/al29/helm.png",
+     "sha256": "d3222b82e5acebc12f173220484d261d855e30a9e413b849b40da49c8f709c6e",
+     "bytes": 118299,
+     "size": [
+      306,
+      314
+     ],
+     "chroma_key": "#FF00FF",
+     "residual_chroma_px": 0
+    },
+    "weapon": {
+     "file": "v2/allies/rig/al29/weapon.png",
+     "sha256": "88c7e658894341e33ec918094ac5936c43d328c7bf3445cc0a958f607daee906",
+     "bytes": 35835,
+     "size": [
+      62,
+      843
+     ],
+     "chroma_key": "#FF00FF",
+     "residual_chroma_px": 0
+    },
+    "shield": {
+     "file": "v2/allies/rig/al29/shield.png",
+     "sha256": "af29f2a4ebdfc7dad76fec843a1bfecbcab060968137a5088ee1669c3b22aa5e",
+     "bytes": 86547,
+     "size": [
+      182,
+      236
+     ],
+     "chroma_key": "#FF00FF",
+     "residual_chroma_px": 0
+    },
+    "shield_back": {
+     "file": "v2/allies/rig/al29/shield_back.png",
+     "sha256": "8343c663e55bfba22f04f28ce85e0dc1196bc1014a2eca5c2a36d156acb54912",
+     "bytes": 86753,
+     "size": [
+      182,
+      236
+     ],
+     "chroma_key": "#FF00FF",
+     "residual_chroma_px": 0
+    }
+   }
+  },
+  "al30": {
+   "name": "초월의 현자",
+   "grade": "T",
+   "pack": "itg",
+   "weapon": {
+    "slot": "staff",
+    "H": 672,
+    "fx": 0.5,
+    "fy": 0.4047,
+    "rot": 0,
+    "sx": 1
+   },
+   "fit": {
+    "torso": {
+     "H": 230,
+     "fx": 0.5,
+     "fy": 0.92783
+    },
+    "helm": {
+     "H": 314,
+     "ax": 0.60784,
+     "ay": 0.76433
+    },
+    "shield": {
+     "H": 236,
+     "fx": 0.50154,
+     "fy": 0.45763
+    }
+   },
+   "parts": {
+    "torso": {
+     "file": "v2/allies/rig/al30/torso.png",
+     "sha256": "a1a0507824687bfb9f9a6444b8154cbe487303611c8805cdff7627c67cf65624",
+     "bytes": 86170,
+     "size": [
+      183,
+      230
+     ],
+     "chroma_key": "#FF00FF",
+     "residual_chroma_px": 0
+    },
+    "helm": {
+     "file": "v2/allies/rig/al30/helm.png",
+     "sha256": "45e0ba01e5abd4af5e401c7d3e31008049786c962f8b564492091879b2b276ea",
+     "bytes": 120952,
+     "size": [
+      306,
+      314
+     ],
+     "chroma_key": "#FF00FF",
+     "residual_chroma_px": 0
+    },
+    "weapon": {
+     "file": "v2/allies/rig/al30/weapon.png",
+     "sha256": "a6b537c73a037934a71c19de2475daac57f4016f2d2265f80bbac97ce38c2f9f",
+     "bytes": 113631,
+     "size": [
+      219,
+      863
+     ],
+     "chroma_key": "#FF00FF",
+     "residual_chroma_px": 0
+    }
+   }
+  },
+  "al32": {
+   "name": "태초의 파괴신",
+   "grade": "G",
+   "pack": "itg",
+   "weapon": {
+    "slot": "great",
+    "H": 518,
+    "fx": 0.498,
+    "fy": 0.84784,
+    "rot": 0,
+    "sx": 1
+   },
+   "fit": {
+    "torso": {
+     "H": 230,
+     "fx": 0.5,
+     "fy": 0.92783
+    },
+    "helm": {
+     "H": 314,
+     "ax": 0.60784,
+     "ay": 0.76433
+    },
+    "shield": {
+     "H": 236,
+     "fx": 0.50154,
+     "fy": 0.45763
+    }
+   },
+   "parts": {
+    "torso": {
+     "file": "v2/allies/rig/al32/torso.png",
+     "sha256": "ebec99e1f4717048af80356582bcd21eff2f489731c9e5a720416038b05c354f",
+     "bytes": 78842,
+     "size": [
+      183,
+      230
+     ],
+     "chroma_key": "#00FF00",
+     "residual_chroma_px": 0
+    },
+    "helm": {
+     "file": "v2/allies/rig/al32/helm.png",
+     "sha256": "d5c08a7dcdaad23570d89cb69d535fcc35326e391aaff5fd66700fbb07c3cb5b",
+     "bytes": 120765,
+     "size": [
+      306,
+      314
+     ],
+     "chroma_key": "#00FF00",
+     "residual_chroma_px": 0
+    },
+    "weapon": {
+     "file": "v2/allies/rig/al32/weapon.png",
+     "sha256": "9ef2d1e877fc53f148e925e20449ec9cc42d17403003343b372d036f2c5817b6",
+     "bytes": 277603,
+     "size": [
+      328,
+      863
+     ],
+     "chroma_key": "#00FF00",
+     "residual_chroma_px": 0
+    }
+   }
+  },
+  "al33": {
+   "name": "태초의 수호신",
+   "grade": "G",
+   "pack": "itg",
+   "weapon": {
+    "slot": "sword_c",
+    "H": 326,
+    "fx": 0.506,
+    "fy": 0.84049,
+    "rot": 0,
+    "sx": 1
+   },
+   "fit": {
+    "torso": {
+     "H": 230,
+     "fx": 0.5,
+     "fy": 0.92783
+    },
+    "helm": {
+     "H": 314,
+     "ax": 0.60784,
+     "ay": 0.76433
+    },
+    "shield": {
+     "H": 236,
+     "fx": 0.50154,
+     "fy": 0.45763
+    }
+   },
+   "parts": {
+    "torso": {
+     "file": "v2/allies/rig/al33/torso.png",
+     "sha256": "916c00729058145f993514a24aea8c78f05899268a23fa8912d771e1fe32d9f0",
+     "bytes": 96040,
+     "size": [
+      183,
+      230
+     ],
+     "chroma_key": "#FF00FF",
+     "residual_chroma_px": 0
+    },
+    "helm": {
+     "file": "v2/allies/rig/al33/helm.png",
+     "sha256": "8eca04772095b47fa8730b3ec8d54482be56eb48da9abdc202aab7920f6ac744",
+     "bytes": 132540,
+     "size": [
+      306,
+      314
+     ],
+     "chroma_key": "#FF00FF",
+     "residual_chroma_px": 0
+    },
+    "weapon": {
+     "file": "v2/allies/rig/al33/weapon.png",
+     "sha256": "66edbdaa5cb5f3a2e50c0905f7d5e1a7346ff5633b05061bdd6a97f95c6a8b11",
+     "bytes": 170024,
+     "size": [
+      299,
+      863
+     ],
+     "chroma_key": "#FF00FF",
+     "residual_chroma_px": 0
+    },
+    "shield": {
+     "file": "v2/allies/rig/al33/shield.png",
+     "sha256": "88aa985057986a936a242447564fed7c906e176b499ed7d0397bcda86f3e763c",
+     "bytes": 90311,
+     "size": [
+      182,
+      236
+     ],
+     "chroma_key": "#FF00FF",
+     "residual_chroma_px": 0
+    },
+    "shield_back": {
+     "file": "v2/allies/rig/al33/shield_back.png",
+     "sha256": "4d5a52dad1f66bc6dda4a73b182f413ea65658664f6e9b850f717b241440341e",
+     "bytes": 90314,
+     "size": [
+      182,
+      236
+     ],
+     "chroma_key": "#FF00FF",
+     "residual_chroma_px": 0
+    }
+   }
+  }
+ }
+}
