@@ -1,0 +1,254 @@
+{
+ "al_id": "al15",
+ "name_ko": "그림자 암살자",
+ "grade": "E",
+ "accent_color": "#a855f7",
+ "ally_row": {
+  "tag": "PVP",
+  "main": "후방 침투 기절",
+  "passive": "치명타 확률 +8%",
+  "icon": "🗡️"
+ },
+ "weapon_type": "dagger",
+ "weapon_desc_ko": "보라빛 룬 곡선 단검 (보조단검은 엔진 flipX/동일 파일)",
+ "design_ko": "칠흑·자주 가죽 암살자 갑옷 — 겹비늘 가죽·교차 가슴 스트랩+보라 룬 보석·자주 비단 스카프 칼라·검은 벨트+단검 칼집·보라 룬 라인·비대칭 뾰족 밑단 / 깊은 그림자 후드 — 칠흑·자주 가죽+천 두건·보라 룬 라인 테두리·이마 자수정 금속 클래스프·뒤로 짧은 두건 꼬리 (얼굴 개구부 오픈) / 보라빛 룬 곡선 단검 — 단날 곡선 송곳니형 자색-흑철 칼날(은보라 날끝)·칼날 보라 룬 글자 음각·슬림 휘어진 흑은 가드·검은 가죽+보라 끈 그립·자수정 폼멜+보라 술",
+ "chroma_key": "#00FF00",
+ "base_commit": "8ef9d9078c2ba91b7ce57e85b5af787eb3829b35",
+ "rig_reference": "v2/hero/rig/ (main @ 8ef9d907) — 100% 동일 캔버스·피벗·좌표계 (mini-apps/spine-demo/assets/ 바이트 동일)",
+ "usage": {
+  "torso": "rig.torso 슬롯 그대로 — 183×230, origin [91.5,213.4], SLOT H230 fx0.50000 fy0.92783. 실루엣 = rig torso.png (내용 bbox 181×228 동일 피트). 목·어깨 피부 제거(armhole·V넥 내부 어두운 음영), 주인공 linear10 갑옷과 동일 규격.",
+  "helm": "HELM_FIT.helm 기본 행 그대로 — 306×314, open(얼굴 중심) [186,240] → 머리 로컬 helmFaceOff(-4,-57) (= ax 0.60784, ay 0.76433, H 314). 얼굴 개구부(눈·코·입) 완전 투명 — 얼굴 미베이크. 통짜 rig 대체 시 v2/hero/rig/helm.png 와 동일 캔버스·앵커.",
+  "weapon": "SLOT.dagger_m 피팅값 H287 fx 0.499 fy 0.83874 rot 0 · dagger_m(주무기) 피팅값. 보조단검(쌍단검)은 같은 weapon.png 를 엔진 flipX 또는 보조 슬롯에 동일 피벗으로 재사용."
+ },
+ "forbidden_baked_check": {
+  "method": "생성 프롬프트에 베이크 금지 명시 + 4× 확대 육안 검수",
+  "flame_or_particle_baked_px": 0,
+  "arrow_or_bolt_or_string_baked_px": 0,
+  "face_baked_inside_helm": 0,
+  "note": "지팡이·창·단검·방패·투구 어디에도 불꽃/오라/파티클/화살/볼트/시위/투사체 없음. 투구 얼굴 개구부는 완전 투명."
+ },
+ "design_ko_by_part": {
+  "torso": "칠흑·자주 가죽 암살자 갑옷 — 겹비늘 가죽·교차 가슴 스트랩+보라 룬 보석·자주 비단 스카프 칼라·검은 벨트+단검 칼집·보라 룬 라인·비대칭 뾰족 밑단",
+  "helm": "깊은 그림자 후드 — 칠흑·자주 가죽+천 두건·보라 룬 라인 테두리·이마 자수정 금속 클래스프·뒤로 짧은 두건 꼬리 (얼굴 개구부 오픈)",
+  "weapon": "보라빛 룬 곡선 단검 — 단날 곡선 송곳니형 자색-흑철 칼날(은보라 날끝)·칼날 보라 룬 글자 음각·슬림 휘어진 흑은 가드·검은 가죽+보라 끈 그립·자수정 폼멜+보라 술"
+ },
+ "provenance": {
+  "generator": "images CLI 1024×1024 --edit (rig 기준 파츠 on chroma)",
+  "reroll_note": "al12 helm: 2차 생성 채택(1차는 개구부 안쪽 베일 주름이 얼굴을 가려 폐기). al15 helm: 3차 생성 raw → 개구부 우측 확장 --edit(4차) 채택(1·2차는 후드 우측 테두리가 얼굴을 가려 폐기). al13 weapon: 843px 정규화 슬림 리샘플(2× 슈퍼샘플).",
+  "raw_1024_preserved": "raw/{torso,helm,weapon[,shield]}.png (각 part 의 원본 1024 크로마 이미지 = prod-parts/allies-parts/{al}/raw/)"
+ },
+ "files": {
+  "torso.png": {
+   "file": "al15/png/torso.png",
+   "raw_file": "al15/raw/torso.png",
+   "rig_slot": "torso",
+   "rig_ref": "v2/hero/rig/torso.png",
+   "size": [
+    183,
+    230
+   ],
+   "mode": "RGBA",
+   "bytes": 74391,
+   "sha256": "f4ac73f6a1ae89b8a29b2a31c1ed46ba3667d21282dd7b8e5b2957edb7ab7701",
+   "raw_sha256": "f960bcb4fb772a84b0b0d30b6312e60af3b33d5ef3d77e563ab8abe0bc89b9ca",
+   "design_ko": "칠흑·자주 가죽 암살자 갑옷 — 겹비늘 가죽·교차 가슴 스트랩+보라 룬 보석·자주 비단 스카프 칼라·검은 벨트+단검 칼집·보라 룬 라인·비대칭 뾰족 밑단",
+   "chroma": {
+    "key": "#00FF00",
+    "leftover_bg_px": 0,
+    "residual_chroma_px": 0,
+    "spill_px": 0,
+    "edge_keyness_mean": -18.45,
+    "edge_keyness_p90": -15.0,
+    "edge_keyness_max": -12.0,
+    "ring_despill_px": 226,
+    "edge_bleed": true,
+    "raw_holes": {
+     "holes_total": 0,
+     "filled_dark": 0,
+     "pinholes_filled_px": 0
+    }
+   },
+   "alpha": {
+    "holes_total": 0,
+    "components_n": 1,
+    "components_top": [
+     31275
+    ],
+    "solid_px": 31275,
+    "bbox": [
+     1,
+     1,
+     182,
+     229
+    ],
+    "border_opaque_frac": 0.04641
+   },
+   "geometry": {
+    "size": [
+     183,
+     230
+    ],
+    "origin": [
+     91.5,
+     213.4
+    ],
+    "slot_fit": {
+     "H": 230,
+     "fx": 0.5,
+     "fy": 0.92783
+    },
+    "ref_rig": "v2/hero/rig/torso.png",
+    "silhouette_iou_vs_rig": 0.94,
+    "src_content": [
+     550,
+     704
+    ],
+    "fit_scale": [
+     0.3290909090909091,
+     0.32386363636363635
+    ]
+   },
+   "usage": "rig.torso 슬롯 그대로 — 183×230, origin [91.5,213.4], SLOT H230 fx0.50000 fy0.92783. 실루엣 = rig torso.png (내용 bbox 181×228 동일 피트). 목·어깨 피부 제거(armhole·V넥 내부 어두운 음영), 주인공 linear10 갑옷과 동일 규격."
+  },
+  "helm.png": {
+   "file": "al15/png/helm.png",
+   "raw_file": "al15/raw/helm.png",
+   "rig_slot": "helm",
+   "rig_ref": "v2/hero/rig/helm.png",
+   "size": [
+    306,
+    314
+   ],
+   "mode": "RGBA",
+   "bytes": 107072,
+   "sha256": "8a6998c77538032b1135116b1b9d331e41e4ce49950581f2c4a3d4fc66223293",
+   "raw_sha256": "300fb7daff7d0b483e9b9d2511876cf32ac5f4ad90272d6c41b63eb7a1d7257f",
+   "design_ko": "깊은 그림자 후드 — 칠흑·자주 가죽+천 두건·보라 룬 라인 테두리·이마 자수정 금속 클래스프·뒤로 짧은 두건 꼬리 (얼굴 개구부 오픈)",
+   "chroma": {
+    "key": "#00FF00",
+    "leftover_bg_px": 0,
+    "residual_chroma_px": 0,
+    "spill_px": 0,
+    "edge_keyness_mean": -14.49,
+    "edge_keyness_p90": -11.0,
+    "edge_keyness_max": -7.0,
+    "ring_despill_px": 1106,
+    "edge_bleed": true,
+    "raw_holes": {
+     "holes_total": 0,
+     "filled_dark": 0,
+     "pinholes_filled_px": 0
+    }
+   },
+   "alpha": {
+    "holes_total": 0,
+    "components_n": 1,
+    "components_top": [
+     45069
+    ],
+    "solid_px": 45069,
+    "bbox": [
+     4,
+     5,
+     303,
+     312
+    ],
+    "border_opaque_frac": 0.0
+   },
+   "geometry": {
+    "size": [
+     306,
+     314
+    ],
+    "origin": [
+     141.0,
+     170.0
+    ],
+    "open_face_center": [
+     186,
+     240
+    ],
+    "helm_fit": {
+     "H": 314,
+     "ax": 0.60784,
+     "ay": 0.76433
+    },
+    "ref_rig": "v2/hero/rig/helm.png",
+    "fit_transform": {
+     "k": 0.99,
+     "dx": 0,
+     "dy": 0
+    },
+    "border_clip_px": 0,
+    "silhouette_iou_vs_rig": 0.4787
+   },
+   "usage": "HELM_FIT.helm 기본 행 그대로 — 306×314, open(얼굴 중심) [186,240] → 머리 로컬 helmFaceOff(-4,-57) (= ax 0.60784, ay 0.76433, H 314). 얼굴 개구부(눈·코·입) 완전 투명 — 얼굴 미베이크. 통짜 rig 대체 시 v2/hero/rig/helm.png 와 동일 캔버스·앵커."
+  },
+  "weapon.png": {
+   "file": "al15/png/weapon.png",
+   "raw_file": "al15/raw/weapon.png",
+   "rig_slot": "weapon",
+   "rig_ref": null,
+   "size": [
+    258,
+    948
+   ],
+   "mode": "RGBA",
+   "bytes": 162516,
+   "sha256": "f935e25a15ae72355286193ec88aec1000b478d9fff3f3ce735b7b14d262a7d2",
+   "raw_sha256": "6ff464cc69c999014517a4ae97d53aa3f8b31cdece13fd16a601d75c029b6a19",
+   "design_ko": "보라빛 룬 곡선 단검 — 단날 곡선 송곳니형 자색-흑철 칼날(은보라 날끝)·칼날 보라 룬 글자 음각·슬림 휘어진 흑은 가드·검은 가죽+보라 끈 그립·자수정 폼멜+보라 술",
+   "chroma": {
+    "key": "#00FF00",
+    "leftover_bg_px": 0,
+    "residual_chroma_px": 0,
+    "spill_px": 0,
+    "edge_keyness_mean": -11.92,
+    "edge_keyness_p90": -6.0,
+    "edge_keyness_max": 1.0,
+    "ring_despill_px": 49,
+    "edge_bleed": true,
+    "raw_holes": {
+     "holes_total": 0,
+     "filled_dark": 0,
+     "pinholes_filled_px": 0
+    }
+   },
+   "alpha": {
+    "holes_total": 0,
+    "components_n": 1,
+    "components_top": [
+     71402
+    ],
+    "solid_px": 71402,
+    "bbox": [
+     10,
+     10,
+     248,
+     938
+    ],
+    "border_opaque_frac": 0.0
+   },
+   "geometry": {
+    "slot": "dagger_m",
+    "slot_fit": {
+     "slot": "dagger_m",
+     "H": 287,
+     "fx": 0.499,
+     "fy": 0.83874,
+     "rot": 0
+    },
+    "pivot_px": [
+     128.7,
+     795.1
+    ],
+    "padding_px": 10,
+    "content_size": [
+     238,
+     928
+    ]
+   },
+   "usage": "SLOT.dagger_m 피팅값 H287 fx 0.499 fy 0.83874 rot 0 · dagger_m(주무기) 피팅값. 보조단검(쌍단검)은 같은 weapon.png 를 엔진 flipX 또는 보조 슬롯에 동일 피벗으로 재사용."
+  }
+ }
+}

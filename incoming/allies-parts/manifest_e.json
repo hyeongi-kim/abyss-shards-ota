@@ -1,0 +1,93 @@
+{
+ "pack": "allies-parts-e (동료 전용 외형 파츠 배치 2 — E(에픽) 6종)",
+ "generated_at": "2026-12-31 15:08:17",
+ "base_commit": "8ef9d9078c2ba91b7ce57e85b5af787eb3829b35",
+ "rig_reference": "v2/hero/rig/ (main @ 8ef9d907) — 100% 동일 캔버스·피벗·좌표계 (mini-apps/spine-demo/assets/ 바이트 동일)",
+ "sheet": "downloads/allies_parts_e_grid.png",
+ "chroma_key_table": {
+  "al11": "#00FF00",
+  "al12": "#FF00FF",
+  "al13": "#FF00FF",
+  "al14": "#00FF00",
+  "al15": "#00FF00",
+  "al16": "#FF00FF"
+ },
+ "chroma_key_note": "진홍·주황(al11) · 보라·자주(al14·al15)는 magenta 키의 keyness(min(r,b)-g)가 하이라이트를 먹어 green 키(#00FF00) 사용. 흰·에메랄드(al12) · 코발트·은(al13) · 황금·갈색(al16)은 magenta 키(#FF00FF).",
+ "pipeline": "images CLI 1024² --edit (rig 기준 파츠를 각 키 배경으로 확대 재합성한 레퍼런스) → key_rgba → despill_boundary_ring → cleanup_components(최대 컴포넌트 유지·≤400px 핀홀 채움) → bleed_edge_colors → 내부 구멍(>400px) 어두운 외곽선색 채움 → 리그 캔버스 피트(토르소 181×228→183×230 / 헬름 306×314 얼굴중심 고정 / 실드 182×236 / 무기 10px 패딩, al13 창 843px 슬림) → 최종 디스필+bleed → QA",
+ "qa_rule": "최종 PNG 기준 잔여 크로마 0px · 스필 0px · 내부 구멍 0 · 단일 컴포넌트 · 투명 RGBA. 무기·방패·투구 내 화살·볼트·시위·투사체·불꽃/오라/파티클 베이크 0.",
+ "folders": {
+  "al11": {
+   "name_ko": "화염 마법사",
+   "grade": "E",
+   "accent_color": "#fb923c",
+   "files": [
+    "helm.png",
+    "torso.png",
+    "weapon.png"
+   ],
+   "manifest": "al11/manifest.json",
+   "qa_ok": true
+  },
+  "al12": {
+   "name_ko": "치유 성직자",
+   "grade": "E",
+   "accent_color": "#6ee7b7",
+   "files": [
+    "helm.png",
+    "torso.png",
+    "weapon.png"
+   ],
+   "manifest": "al12/manifest.json",
+   "qa_ok": true
+  },
+  "al13": {
+   "name_ko": "창기사",
+   "grade": "E",
+   "accent_color": "#60a5fa",
+   "files": [
+    "helm.png",
+    "shield.png",
+    "torso.png",
+    "weapon.png"
+   ],
+   "manifest": "al13/manifest.json",
+   "qa_ok": true
+  },
+  "al14": {
+   "name_ko": "주술사",
+   "grade": "E",
+   "accent_color": "#c084fc",
+   "files": [
+    "helm.png",
+    "torso.png",
+    "weapon.png"
+   ],
+   "manifest": "al14/manifest.json",
+   "qa_ok": true
+  },
+  "al15": {
+   "name_ko": "그림자 암살자",
+   "grade": "E",
+   "accent_color": "#a855f7",
+   "files": [
+    "helm.png",
+    "torso.png",
+    "weapon.png"
+   ],
+   "manifest": "al15/manifest.json",
+   "qa_ok": true
+  },
+  "al16": {
+   "name_ko": "황금 연금술사",
+   "grade": "E",
+   "accent_color": "#facc15",
+   "files": [
+    "helm.png",
+    "torso.png",
+    "weapon.png"
+   ],
+   "manifest": "al16/manifest.json",
+   "qa_ok": true
+  }
+ }
+}
