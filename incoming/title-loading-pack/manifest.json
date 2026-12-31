@@ -1,0 +1,207 @@
+{
+  "pack": "title-loading-pack",
+  "title": "오프닝 · 캐릭터 선택 · 로딩 배경 3종",
+  "game": "《심연의 파편 : 균열 키우기》",
+  "generated_at": "2026-12-31 18:44:38",
+  "asset_root": "prod-parts/title-loading-pack",
+  "preview_sheet": "downloads/title_loading_pack_grid.png",
+  "branch_note": "art/title-loading-pack 별도 브랜치 푸시 예정 산출물. main·GitHub 푸시/수정 없음.",
+  "style": {
+    "mood": "다크판타지 · 칠흑 심연 · 핏빛 균열(붉은 안광) · 잿빛 석조",
+    "palette": {
+      "abyss_black": "#050507",
+      "charcoal": "#1a1719",
+      "crimson_eye": "#ff3b2f",
+      "ember": "#c9412a",
+      "stone_cold": "#5d7186",
+      "lantern_amber": "#f2b35c"
+    },
+    "no_baked_text": true,
+    "no_baked_ui": true
+  },
+  "technical": {
+    "source_generation": "images 명령(생성형 일러스트) 1344×756 → 1920×1080 LANCZOS 업스케일",
+    "postprocess": "타이틀·로딩 하단 중앙에 어두운 그라데이션(안전영역) 합성, 로딩은 루마 ×0.55 · 감마 1.12로 어둡게",
+    "color_mode": "RGB 8-bit, 불투명(배경)",
+    "ui_safe_zones_coords": "정규화 0~1 (좌상 원점). 검수 시트 하단 오버레이와 동일 좌표."
+  },
+  "assets": [
+    {
+      "file": "title_bg.png",
+      "path": "prod-parts/title-loading-pack/png/title_bg.png",
+      "role": "오프닝 타이틀 배경",
+      "description": "칠흑 어둠과 심연의 균열에서 드러나는 거대한 뿔 달린 악마/보스 얼굴, 왼쪽 눈의 붉은 안광, 하단 붉은 불씨·연기·전장 잔해. 하단 중앙은 타이틀·게임 시작 배치용 어두운 여백.",
+      "width": 1920,
+      "height": 1080,
+      "aspect_ratio": "16:9",
+      "format": "PNG",
+      "color_mode": "RGB",
+      "size_bytes": 1954202,
+      "size_kb": 1908.4,
+      "sha256": "3c67d4d2e583b4ce0f148fe64a9e3a103633f44ff45dfebdc810842362cadb69",
+      "luminance_bottom_center": {
+        "mean": 0.046,
+        "p99": 0.2,
+        "max": 0.597
+      },
+      "ui_safe_zones_norm": [
+        {
+          "name": "타이틀 로고 영역",
+          "x0": 0.3,
+          "y0": 0.6,
+          "x1": 0.7,
+          "y1": 0.79
+        },
+        {
+          "name": "게임 시작 버튼",
+          "x0": 0.42,
+          "y0": 0.82,
+          "x1": 0.58,
+          "y1": 0.9
+        },
+        {
+          "name": "계정 배너(좌상)",
+          "x0": 0.01,
+          "y0": 0.02,
+          "x1": 0.3,
+          "y1": 0.12
+        },
+        {
+          "name": "설정(좌하)",
+          "x0": 0.05,
+          "y0": 0.82,
+          "x1": 0.1,
+          "y1": 0.95
+        },
+        {
+          "name": "버전(우상)",
+          "x0": 0.87,
+          "y0": 0.02,
+          "x1": 0.99,
+          "y1": 0.07
+        },
+        {
+          "name": "평점/약관(우하)",
+          "x0": 0.82,
+          "y0": 0.82,
+          "x1": 0.99,
+          "y1": 0.96
+        }
+      ]
+    },
+    {
+      "file": "char_select_bg.png",
+      "path": "prod-parts/title-loading-pack/png/char_select_bg.png",
+      "role": "캐릭터 선택 배경",
+      "description": "폐허 고딕 석조 회랑·아치, 천장 상단의 수직 빛줄기, 바닥 중앙의 둥근 화롯불, 아치 너머 붉은 나무와 황혼 하늘, 매달린 철제 등불. 중앙 캐릭터 스탠딩·좌우 슬롯 공간 확보.",
+      "width": 1920,
+      "height": 1080,
+      "aspect_ratio": "16:9",
+      "format": "PNG",
+      "color_mode": "RGB",
+      "size_bytes": 2667057,
+      "size_kb": 2604.5,
+      "sha256": "907ccbf98299ff8e09683f400625bae6dcbca4518cd3f1eeee06da12925702e9",
+      "luminance_bottom_center": {
+        "mean": 0.259,
+        "p99": 0.667,
+        "max": 0.901
+      },
+      "ui_safe_zones_norm": [
+        {
+          "name": "화면 타이틀",
+          "x0": 0.3,
+          "y0": 0.01,
+          "x1": 0.7,
+          "y1": 0.09
+        },
+        {
+          "name": "중앙 캐릭터 스탠딩",
+          "x0": 0.43,
+          "y0": 0.28,
+          "x1": 0.57,
+          "y1": 0.66
+        },
+        {
+          "name": "좌측 슬롯",
+          "x0": 0.06,
+          "y0": 0.3,
+          "x1": 0.3,
+          "y1": 0.6
+        },
+        {
+          "name": "우측 슬롯",
+          "x0": 0.7,
+          "y0": 0.3,
+          "x1": 0.94,
+          "y1": 0.6
+        },
+        {
+          "name": "중앙 화롯불",
+          "x0": 0.42,
+          "y0": 0.66,
+          "x1": 0.58,
+          "y1": 0.86
+        },
+        {
+          "name": "좌하 동기화/정보",
+          "x0": 0.02,
+          "y0": 0.85,
+          "x1": 0.3,
+          "y1": 0.97
+        },
+        {
+          "name": "우하 난이도/입장 버튼",
+          "x0": 0.76,
+          "y0": 0.78,
+          "x1": 0.98,
+          "y1": 0.97
+        }
+      ]
+    },
+    {
+      "file": "loading_bg.png",
+      "path": "prod-parts/title-loading-pack/png/loading_bg.png",
+      "role": "로딩 배경",
+      "description": "타이틀 보스 얼굴 실루엣을 훨씬 어둡게 가라앉히고 붉은 안광을 은은하게 둠. 뒤편에 균열이 간 불타는 심연의 왕좌, 하단은 프로그레스 바·팁 문구용 어두운 여백.",
+      "width": 1920,
+      "height": 1080,
+      "aspect_ratio": "16:9",
+      "format": "PNG",
+      "color_mode": "RGB",
+      "size_bytes": 1156456,
+      "size_kb": 1129.4,
+      "sha256": "14fc0d8231a7c3ec358d922be0ac5cb0d640fa08b09e4bf9fca228768d23088e",
+      "luminance_bottom_center": {
+        "mean": 0.017,
+        "p99": 0.072,
+        "max": 0.222
+      },
+      "ui_safe_zones_norm": [
+        {
+          "name": "로고(선택)",
+          "x0": 0.34,
+          "y0": 0.58,
+          "x1": 0.66,
+          "y1": 0.74
+        },
+        {
+          "name": "프로그레스 바",
+          "x0": 0.2,
+          "y0": 0.85,
+          "x1": 0.8,
+          "y1": 0.89
+        },
+        {
+          "name": "팁 문구",
+          "x0": 0.12,
+          "y0": 0.9,
+          "x1": 0.88,
+          "y1": 0.96
+        }
+      ]
+    }
+  ],
+  "count": 3,
+  "total_bytes": 5777715
+}
