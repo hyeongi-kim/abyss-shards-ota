@@ -1461,6 +1461,8 @@ html, body { touch-action: manipulation; }
         <div class="pill gold"> <span id="goldLbl">0</span></div>
         <div class="pill gem"> <span id="gemLbl">0</span></div>
       </div>
+      <div class="core-strip" id="coreStrip"><div class="core-chips" id="coreChips" style="display:flex;gap:4px"></div><span id="bestHud"> 도감 · 영구 보너스 +0</span><span id="verLbl" style="flex-shrink:0;font-size:7px;font-weight:800;color:#b9a26a;padding-left:3px">v1.0.7</span></div>
+      <div class="mq-banner" id="mqBanner"></div>
     </div>
     <div class="hud-right">
       <!-- v1.0.22: 미니맵 제거 — 우상단 스테이지명(트래커) + 커스텀 메뉴 아이콘 -->
@@ -1484,7 +1486,6 @@ html, body { touch-action: manipulation; }
     </div>
   </div>
 
-  <div class="core-strip" id="coreStrip"><div class="core-chips" id="coreChips" style="display:flex;gap:4px"></div><span id="bestHud"> 도감 · 영구 보너스 +0</span><span id="verLbl" style="flex-shrink:0;font-size:7px;font-weight:800;color:#b9a26a;padding-left:3px">v1.0.7</span></div>
   <div class="notice-banner" id="noticeBanner"></div>
   <div class="ota-banner" id="otaBanner" role="status" aria-live="polite"></div>
   <!-- v1.0.7: OTA 다운로드/적용 완료 중앙 모달 — 게임을 잠시 멈추고 진행률·재시작 버튼 표시 -->
@@ -1513,7 +1514,6 @@ html, body { touch-action: manipulation; }
       <div class="boot-tip" id="bootTip"></div>
     </div>
   </div>
-  <div class="mq-banner" id="mqBanner"></div>
   <div class="test-panel" id="testPanel"></div>
 
   <!-- v1.0.6: 토스트/전투 알림을 .arena-wrap(z-index:1 스태킹 컨텍스트) 밖으로 이동 — 드로어·모달·HUD 위에 항상 최상단 표시 -->
@@ -2422,7 +2422,7 @@ html, body { touch-action: manipulation; }
 .itile.r-X { box-shadow: 0 0 12px rgba(255,230,150,0.55) !important; }
 
 /* ── 드로어: 탭(장비·성장) 열리면 3단 대형 패널 (ONIRO 3-column) ── */
-.app.drawer-open .drawer { width: calc(100% - 8px) !important; max-width: none !important; min-width: 0 !important; left: 4px !important; right: 4px !important; top: 44px !important; bottom: 52px !important; }
+.app.drawer-open .drawer { width: min(94vw, 1080px) !important; max-width: none !important; min-width: 0 !important; left: 50% !important; right: auto !important; top: 50% !important; bottom: auto !important; height: auto !important; max-height: min(82vh, 640px) !important; margin: 0 !important; transform: translate(-50%, -50%) scale(1) !important; }
 .drawer .body { overflow-y: auto; }
 
 /* ── 장비/인벤 3단 통합 ── */
@@ -2545,6 +2545,130 @@ html, body { touch-action: manipulation; }
 #bootScr .boot-bar { width: 60% !important; max-width: 78% !important; margin: 4px auto 0 !important; }
 #bootScr .boot-meta { margin-top: 3px !important; min-height: 11px !important; font-size: 9.5px !important; text-shadow: 0 1px 2px #000; }
 #bootScr .boot-tip { margin-top: 3px !important; font-size: 10px !important; color: #d9c28e !important; text-shadow: 0 1px 3px #000, 0 0 6px #000; }
+</style>
+
+
+<style id="v10223-hud">
+/* ═══════════════════════════════════════════════════════════════════════════
+   v1.0.22.3 — 8탭 팝업 정중앙 복구 + ONIRO식 컴팩트 HUD
+   · 팝업(드로어): left 50% / top 50% / translate(-50%,-50%) 단일 규칙
+   · 좌상단: 소형 원형 초상화 + Lv + 얇은 HP/MP + 1줄 재화(아이콘 SVG) + 가이드 1줄 박스
+   · 우하단: 큰 공격 원형 + 부채꼴 스킬 5 + 대시/성배(HP빨강·MP파랑)/풀오토 수평 라인 (탭바 위)
+   · 우상단: 슬림 트래커 (가이드 박스는 좌상단으로 이동 → 겹침 0)
+   ═══════════════════════════════════════════════════════════════════════════ */
+/* ── ① 팝업 정중앙 단일 규칙 ── */
+.drawer { top: 50% !important; left: 50% !important; right: auto !important; bottom: auto !important; margin: 0 !important; max-height: min(82vh, 640px) !important; }
+.drawer-x, .modal-x { position: relative !important; }
+.drawer-x::before, .modal-x::before { content: ''; position: absolute; left: 50%; top: 50%; width: 12px; height: 12px; transform: translate(-50%, -50%); background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20d%3D%27M5%205l14%2014M19%205L5%2019%27%20stroke%3D%27%23f6e2a2%27%20stroke-width%3D%273.2%27%20stroke-linecap%3D%27round%27%2F%3E%3C%2Fsvg%3E") center / contain no-repeat; pointer-events: none; }
+.drawer .body { overflow-y: auto !important; overflow-x: hidden !important; }
+.drawer .drawer-head { position: sticky !important; top: 0 !important; z-index: 9 !important; }
+
+/* ── ② 좌상단 컴팩트 (ONIRO) ── */
+.hud { height: 104px !important; padding: 4px 8px 0 !important; z-index: 23 !important; }
+.hud-icons { background: rgba(11,14,22,0.98) !important; }
+.hud-left { display: flex !important; flex-direction: row !important; flex-wrap: wrap !important; align-items: center !important; align-content: flex-start !important; gap: 2px 4px !important; }
+.hud-idrow { flex: 0 0 auto; }
+.prof-card { height: 30px !important; padding: 0 8px 0 0 !important; gap: 4px !important; border-radius: 15px !important;
+  background: linear-gradient(180deg, rgba(24,19,22,.95), rgba(8,7,10,.95)) !important;
+  border: 1px solid #8a6a22 !important; border-top-color: #d6b25e !important;
+  box-shadow: 0 2px 8px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,235,200,.08) !important; }
+.prof-frame { width: 26px !important; height: 26px !important; flex: 0 0 26px !important; border-radius: 50% !important; border: 1px solid #d6a74a !important; outline: 1px solid #15100b !important; overflow: hidden; }
+.prof-ava { width: 26px !important; height: 26px !important; margin: 0 !important; border-radius: 50% !important; border: none !important; box-shadow: none !important; }
+.prof-meta { display: flex !important; flex-direction: row !important; align-items: baseline !important; gap: 4px !important; white-space: nowrap; }
+.prof-name { font-size: 9px !important; max-width: none !important; color: #f4e6c2; }
+.prof-lv { font-size: 7.5px !important; padding: 0 4px !important; margin: 0 !important; }
+.prof-sub { font-size: 7px !important; }
+.prof-pwr { font-size: 7px !important; max-width: none !important; }
+.prof-cls, .rank-badge { display: none !important; }
+.hp-dock { flex: 0 0 100% !important; width: 214px !important; padding: 0 !important; }
+.hp-dock .hp-stack { width: 150px !important; }
+.hp-dock .hp-frame { height: 10px !important; border-radius: 1px !important; }
+.hp-dock #heroHpTxt { font-size: 6.5px !important; line-height: 8px !important; }
+.hp-dock .mp-frame { height: 9px !important; margin-top: 1px !important; border-radius: 1px !important; }
+.hp-dock #heroMpTxt { font-size: 6px !important; line-height: 7px !important; }
+.status-row { flex: 0 0 auto; width: auto !important; height: 15px !important; margin: 0 !important; gap: 2px !important; overflow: visible !important; }
+.st-chip { height: 14px !important; font-size: 6.5px !important; padding: 0 3px !important; line-height: 1 !important; }
+.st-chip .i { display: inline-block !important; width: 8px !important; height: 8px !important; background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20d%3D%27M13.5%201.5%204.5%2013.5h5.2L8.5%2022.5l10-12.6h-5.6z%27%20fill%3D%27%23ffe08a%27%20stroke%3D%27%238a5a14%27%20stroke-width%3D%271.3%27%20stroke-linejoin%3D%27round%27%2F%3E%3C%2Fsvg%3E") center / contain no-repeat !important; }
+.hud-left .res { flex: 0 0 auto; padding-left: 0 !important; gap: 2px !important; }
+.hud-left .pill { min-height: 14px !important; height: 14px !important; padding: 0 4px !important; font-size: 7px !important; gap: 2px !important; border-radius: 1px !important; }
+.pill.gold::before, .pill.gem::before { content: ''; display: block; width: 8px; height: 8px; flex: 0 0 8px; background: center / contain no-repeat; }
+.pill.gold::before { background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Ccircle%20cx%3D%2712%27%20cy%3D%2712%27%20r%3D%2710%27%20fill%3D%27%23e2b23c%27%20stroke%3D%27%23fff0b8%27%20stroke-width%3D%271.6%27%2F%3E%3Ccircle%20cx%3D%2712%27%20cy%3D%2712%27%20r%3D%276.2%27%20fill%3D%27none%27%20stroke%3D%27%238f6318%27%20stroke-width%3D%271.5%27%2F%3E%3Cpath%20d%3D%27M12%208v8M9.4%2010.2h5.2M9.4%2013.8h5.2%27%20stroke%3D%27%23fff3c4%27%20stroke-width%3D%271.5%27%20stroke-linecap%3D%27round%27%2F%3E%3C%2Fsvg%3E"); }
+.pill.gem::before { background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20d%3D%27M6%203.5h12l4.2%205.6L12%2021%201.8%209.1z%27%20fill%3D%27%238f7be8%27%20stroke%3D%27%23d9ccff%27%20stroke-width%3D%271.4%27%20stroke-linejoin%3D%27round%27%2F%3E%3Cpath%20d%3D%27M1.8%209.1h20.4M9%203.5l3%2017.5M15%203.5l-3%2017.5%27%20stroke%3D%27%23efe8ff%27%20stroke-width%3D%271%27%20opacity%3D%27.75%27%2F%3E%3C%2Fsvg%3E"); }
+.ally-mini { flex: 0 0 auto; width: 150px !important; height: 12px !important; padding: 0 3px !important; }
+.ally-mini.none { display: none !important; }
+.core-strip { position: static !important; flex: 0 0 auto; max-width: none !important; padding: 0 !important; height: 9px !important; background: transparent !important; border: none !important; border-radius: 0 !important; gap: 2px !important; opacity: .82; }
+.core-strip #bestHud { margin-left: 0 !important; display: inline-flex; align-items: center; gap: 2px; font-size: 5.8px !important; color: #b9a98a !important; padding-left: 0 !important; }
+.core-strip #bestHud::before { content: ''; width: 7px; height: 7px; background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20d%3D%27M3%205.2c3-1.4%206-1.4%209%200%203-1.4%206-1.4%209%200v13.6c-3-1.4-6-1.4-9%200-3-1.4-6-1.4-9%200z%27%20fill%3D%27%23c9a66b%27%20stroke%3D%27%23f6e7c2%27%20stroke-width%3D%271.2%27%20stroke-linejoin%3D%27round%27%2F%3E%3Cpath%20d%3D%27M12%205.2v13.6%27%20stroke%3D%27%235a4318%27%20stroke-width%3D%271.2%27%2F%3E%3C%2Fsvg%3E") center / contain no-repeat; }
+.core-strip #verLbl { font-size: 5.5px !important; color: #8f8368 !important; padding-left: 2px !important; }
+
+/* ── ③ 가이드/퀘스트 박스 — ONIRO처럼 좌상단 HP 바 아래 조용한 박스 (겹침 0) ── */
+.hud-left .mq-banner { position: static !important; flex: 0 0 auto; top: auto !important; right: auto !important; left: auto !important;
+  width: 198px !important; min-height: 0 !important; margin-top: 1px; padding: 2px 4px !important; gap: 3px !important;
+  border: 1px solid rgba(139,111,71,.45) !important; border-left: 2px solid #8a6a22 !important; border-radius: 1px !important;
+  background: linear-gradient(90deg, rgba(12,10,14,.82), rgba(20,16,18,.62)) !important; box-shadow: none !important; }
+.hud-left .mq-banner .mq-badge { font-size: 6px !important; padding: 0 3px !important; }
+.hud-left .mq-banner .mq-title { font-size: 7px !important; }
+.hud-left .mq-banner .mq-reward { font-size: 6px !important; }
+.hud-left .mq-banner .mq-claim { font-size: 6.5px !important; min-height: 16px !important; padding: 0 4px !important; }
+.hud-left .mq-banner .mq-track { height: 2px !important; margin-top: 1px !important; }
+
+/* ── ④ 우상단 트래커 슬림 ── */
+.app .tracker { top: 44px !important; right: 6px !important; width: 172px !important; padding: 3px 6px 4px !important; gap: 2px !important; }
+.tracker-line { font-size: 8px !important; gap: 3px !important; }
+.tracker-line #stageLbl { font-size: 9px !important; }
+#trkProg { font-size: 7px !important; }
+#mobCnt { font-size: 6.5px !important; }
+.tracker .q-track { height: 6px !important; }
+.tracker .q-txt { font-size: 5.5px !important; }
+.tracker .boss-btn { min-height: 17px !important; padding: 1px 5px !important; font-size: 7px !important; top: 30px !important; right: 3px !important; }
+.tracker .climb-tog { min-height: 17px !important; padding: 1px 5px !important; font-size: 6.5px !important; }
+.tracker .trk-actions { margin-top: 1px !important; gap: 3px !important; }
+
+/* ── ⑤ 우하단 ONIRO 부채꼴: 공격 78px + 스킬 5 아크(반경 82) ── */
+.atk-btn { right: 10px !important; bottom: 40px !important; width: 78px !important; height: 78px !important; }
+.skills-bar .sk-slot { width: 28px !important; height: 28px !important; padding: 0 !important; }
+.skills-bar .sk-slot:nth-child(1) { right: 117px !important; bottom: 65px !important; }
+.skills-bar .sk-slot:nth-child(2) { right: 110.8px !important; bottom: 96.4px !important; }
+.skills-bar .sk-slot:nth-child(3) { right: 93px !important; bottom: 123px !important; }
+.skills-bar .sk-slot:nth-child(4) { right: 66.4px !important; bottom: 140.8px !important; }
+.skills-bar .sk-slot:nth-child(5) { right: 35px !important; bottom: 147px !important; }
+.skills-bar .sk-slot .sk-lbl { font-size: 5.4px !important; line-height: 1 !important; }
+.skills-bar .sk-slot .sk-auto { font-size: 5.5px !important; }
+#skillBar.sk-locked::after { right: 100px !important; bottom: 190px !important; font-size: 6px !important; }
+
+/* ── ⑥ 공격 왼쪽 수평 라인: 대시 · HP성배 · MP성배 · 풀오토 (탭바 위, 겹침 0) ── */
+.dash-btn { right: 310px !important; bottom: 50px !important; width: 40px !important; height: 40px !important; }
+.dash-btn .dash-pips { display: none !important; }
+.dash-btn .dash-cnt { right: -4px !important; top: -5px !important; min-width: 13px !important; height: 13px !important; line-height: 11px !important; font-size: 7px !important; padding: 0 2px !important; }
+.potion-dock.estus { left: auto !important; right: 196px !important; bottom: 40px !important; transform: none !important; display: flex !important; align-items: flex-end !important; gap: 5px !important; padding: 0 !important;
+  background: transparent !important; border: none !important; box-shadow: none !important; }
+.potion-dock.estus::before, .potion-dock.estus::after { display: none !important; }
+.potion-dock .fl-wrap { gap: 1px !important; }
+.potion-dock .fl-btn { width: 40px !important; height: 40px !important; border-radius: 50% !important; border: none !important; box-shadow: 0 2px 8px rgba(0,0,0,.7) !important; }
+.potion-dock .fl-btn.hp { background: url('v2/ui112/ico_hp_flask.png') center / 100% 100% no-repeat !important; }
+.potion-dock .fl-btn.mp { background: url('v2/ui112/ico_mp_flask.png') center / 100% 100% no-repeat !important; }
+.potion-dock .fl-btn .fl-fill { display: none !important; }
+.potion-dock .fl-btn .fl-lvl { top: -4px !important; right: -3px !important; height: 11px !important; line-height: 10px !important; font-size: 6px !important; padding: 0 2px !important; }
+.potion-dock .fl-btn .fl-pct { font-size: 5.5px !important; bottom: 1px !important; }
+.potion-dock .fl-btn .fl-cd-txt { font-size: 9px !important; }
+.potion-dock .fl-tag { font-size: 5.5px !important; line-height: 8px !important; height: 8px !important; padding: 0 2px !important; }
+.potion-dock .fl-gear { width: 16px !important; height: 16px !important; margin: 0 0 14px 0 !important; padding: 0 !important; border: 1px solid rgba(139,111,71,.6) !important; background-color: #120e14 !important; background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Ccircle%20cx%3D%2712%27%20cy%3D%2712%27%20r%3D%274.1%27%20fill%3D%27none%27%20stroke%3D%27%23d8b46a%27%20stroke-width%3D%272.2%27%2F%3E%3Ccircle%20cx%3D%2712%27%20cy%3D%2712%27%20r%3D%278.7%27%20fill%3D%27none%27%20stroke%3D%27%23d8b46a%27%20stroke-width%3D%272.4%27%20stroke-dasharray%3D%273.1%202.3%27%2F%3E%3C%2Fsvg%3E") !important; background-position: center !important; background-size: 11px 11px !important; background-repeat: no-repeat !important; }
+.fullauto-btn { left: auto !important; right: 152px !important; bottom: 50px !important; width: 40px !important; height: 40px !important; border-radius: 50% !important; padding: 0 !important; gap: 0 !important;
+  display: flex !important; flex-direction: column !important; align-items: center !important; justify-content: center !important; line-height: 1 !important;
+  background: radial-gradient(circle at 50% 34%, #232433 0%, #0d0d15 70%, #06060a 100%) !important;
+  border: 1.5px solid #8a6a22 !important; color: #d9c79a !important;
+  box-shadow: 0 2px 8px rgba(0,0,0,.7), inset 0 1px 0 rgba(255,224,138,.14) !important; }
+.fullauto-btn .fa-ico { font-size: 10px !important; line-height: 1 !important; }
+.fullauto-btn .fa-lbl { font-size: 6px !important; letter-spacing: -.2px !important; line-height: 1.05 !important; }
+.fullauto-btn.on { background: radial-gradient(circle at 50% 34%, #6a4a1c 0%, #2a1b08 72%, #120b04 100%) !important; border-color: #f0d08a !important; color: #fff2cc !important;
+  box-shadow: 0 0 10px rgba(230,180,90,.6), 0 2px 8px rgba(0,0,0,.7) !important; }
+.fullauto-btn.basic { background: radial-gradient(circle at 50% 34%, #3a4258 0%, #161a26 72%, #080a10 100%) !important; border-color: #9fb4d8 !important; color: #e6eeff !important; }
+
+/* ── ⑦ 하단 8탭바 — 슬림 유지, 원형 버튼과 겹침 0 ── */
+.nav { right: 6px !important; bottom: 3px !important; }
+.nav button { width: 40px !important; height: 30px !important; font-size: 6.8px !important; gap: 0 !important; }
+.nav button .n-ico { width: 13px !important; height: 13px !important; }
+.nav button .n-ico img { width: 13px !important; height: 13px !important; }
 </style>
 
 <script id="hero-rig-engine">
@@ -6397,7 +6521,7 @@ window.HERO_RIG = (function () {
   function sd2ManKey(kind, style, pose, g) { if (g === 'f') return kind === 'man' ? ('man_f_' + pose) : ('man_f_' + kind + '_' + style + '_' + pose); return kind === 'man' ? ('man_m_' + pose) : ('man_' + kind + '_' + style + '_' + pose); }
   function sd2ManPath(kind, style, pose, g) { if (g === 'f') return kind === 'man' ? `v2/hero/sd2_man/f_man_${pose}.png` : `v2/hero/sd2_man/f_${kind}_${style}_${pose}.png`; return kind === 'man' ? `v2/hero/sd2_man/m_man_${pose}.png` : `v2/hero/sd2_man/m_${kind}_${style}_${pose}.png`; }
   function sd2ManLoad(kind, style, pose, g) { const k = sd2ManKey(kind, style, pose, g); if (ART_IMG[k]) return ART_IMG[k]; return artLoad(k, sd2ManPath(kind, style, pose, g)); }
-  const BUNDLE_VERSION = '1.0.22.2'; // v1.0.22.2 — 마법사 RUN 지팡이 안정 키프레임(mage_walk_keys) · RUN 하의(골반 천 자락) 늘어짐 · 마법사 캐스팅 VFX 원점=지팡이 끝 보석 · v1.0.22.1 — 타이틀·캐릭터선택·로딩 배경 3종(v2/ui/bg) · BGM 5 + 바이옴 환경음 8 + SFX 53 = MP3 66종(audio/) 연결 · v1.0.22.0 — 10티어 통합·고유장비·소켓·10f VFX·보스 아트·3단 장비/스탯 UI·다크판타지 UI 킷 // v1.0.21.1 UI 핫픽스 (모든 탭 중앙 대형 모달 · 단일 풀오토 버튼(물약 옆) · 현재 직업만 표시+다른 직업 접기 · 스탯 그리드/성배 행 겹침 제거 · 장비 캐릭터 대형 쇼케이스+DPR 고해상도 프리뷰 · 직업별 보조 슬롯명 · UI 문구 다이어트) // v1.0.21 OTA web bundle (인간형 동료 27종 HERO_RIG 전용 외형 파츠 93장 연결 · 구 SD2 동료 스프라이트 제거 · 동료 스킬 VFX 33종 4프레임 시트 렌더러 · 동료 투사체 원점=무기 끝점 · v1.0.20.3 여성용 리깅 머리·얼굴·헤어 8장 연결 — / 캐릭터 생성 미리보기·인게임·좌상단 초상화 · 전 모션 전환 포즈 크로스페이드 블렌딩 0.10s ease-out · 투사체 발사 원점 = HERO_RIG 무기 끝점(muzzleTip) · 활 화살/석궁 볼트/마력탄 투사체 외형 개선) // v1.0.20.2 OTA web bundle (RUN(WALK_1H/2H) DASH급 전력질주 전용 키프레임 — 8키 루프 0.40s · 전경 pelvis 11~13°/torso 24~27°(abs 35~40°) · 체공 4/8프레임 · 뒷발 차올림 · 무기 펌핑/방패 가드/닌자 런 · 마법사 모자 대머리 복구(hair:true H244 ay.94) · 도적 후드 볼 가림 수정(H300 ax.645 ay.755)) // v1.0.20.1 핫픽스 OTA web bundle (투구 4종 핏·머리카락 제거 · RUN 전면 재튜닝+먼지·스피드라인 · 전 모션 상체 다이내믹 · 스미어 3패스+스트레치 · 직업 배지/세팅 카드/생성 4직업) // v1.0.20 OTA web bundle (4직업 × 9세팅 + 130장 linear10 + HERO_RIG v6.4.11-class4 + 석궁 동적 시위 + 넓은 하이브리드 쿼터뷰 + RUN·스미어 + 망토·mipOf 렉 제거) // v1.0.19.1 OTA web bundle (리깅 렉 최적화: 망토 메시 4×6→2×3 · linear10·RIG 파츠 1회 다운스케일 미맵 캔버스 캐시(최대 340px) · VFX 스타버스트 글로우 텍스처 캐시 · 피벗·스케일은 표면 실제 크기 기준으로 100% 동일) // v1.0.19.0 OTA web bundle (자체 2D 관절 리깅 HERO_RIG v6.4.2 영웅·초상화·잔상 렌더 + 10등급 linear10 장비 140장 v2/hero/linear10 배치·등급 gi 매핑) // v1.0.18.1 OTA web bundle (누끼·투구 분리·포켓 청소 재추출: 한손검·대검·도끼·창·활 l4f 272장 + 03-render/02-core 무기계열 폴백 가드·창·활 초승달 검기 아크 0) // v1.0.18 OTA web bundle (활 남·여 풀세트 분리 레이어 l4f 54장: 마네킹+헤어 5/7종+표정 3종+장비 12계열+무기 티어 C/E/I/T · 양손·방패 없음 · 순수 활+시위만(화살·검기·궤적·섬광·글로우 베이크 0) · 4f 활 들어 겨누기→귀 뒤까지 빈 시위 만작→시위 튕김·반동→활 내려 복귀 · 활시위 안쪽 흰 포켓 제거) // v1.0.17 OTA web bundle (창 남·여 풀세트 분리 레이어 l4f 54장: 마네킹+헤어 5/7종+표정 3종+장비 12계열+무기 티어 C/E/I/T · 양손·방패 없음 · 4f 허리 뒤 당겨 조준→전방 수평 직선 찌르기→최대 사거리 관통 홀드→창 당겨 복귀 · 만니킨 근접 귀속 슬라이서 · 닫힌 흰 포켓 0) // v1.0.16 OTA web bundle (도끼 남·여 풀세트 분리 레이어 l4f 54장: 마네킹+헤어 5/7종+표정 3종+장비 12계열+무기 티어 C/E/I/T · 양손·방패 없음 · 4f 어깨 뒤 젖혀 준비→수평·대각 강타→바닥 찍기→복귀 · 닫힌 흰 포켓 0) // v1.0.15 OTA web bundle (대검 남·여 풀세트 분리 레이어 l4f 54장: 마네킹+헤어 5/7종+표정 3종+장비 12계열+무기 티어 C/E/I/T · 양손·방패 없음 · 4f 하늘 준비→대각 내려베기→지면 충격→복귀 · fg 합집합 캔버스로 검끝 잘림 0) // v1.0.14 OTA web bundle (한손검 남·여 풀세트 분리 레이어 l4f: 마네킹+헤어 5/7종+표정 3종+장비 12계열+무기 티어 C/E/I/T+방패 세로 방어 레이어 · 블롭 귀속 슬라이서로 검끝 잘림 0 · 한손검 4f 공격 모션) // v1.0.13 OTA web bundle (여캐 민머리·민얼굴 마네킹 + 분리 헤어 5종·표정 3종 · 여캐 활 바람 트레일/화살 제거 · 전투 시야 추가 줌아웃 0.58× · 몬스터 종별 체급 0.72~1.55× · 메인 동료 자율 AI 사냥·복귀) // v1.0.12 OTA web bundle (손4개 walk 수정·고딕 UI 아트·56px 독립 대시·방패 표기/코디 배지·순차 해금·치명타 3단계·Lv 자유 스탯/각성·강화 +16·난이도/골드 리밸런싱) // v1.0.11 OTA web bundle (무기 적응형 공용 스킬+7무기 도감 미리보기 · 통합 코디 옷장(드랍+스킨+헤어/표정) · 강화 오라(강화 단계×스킨 테마·ON/OFF) · 잔상 수정(대시/고변위 돌진만·최대 2·실제 레이어 실루엣) · 망토 이름 정리)
+  const BUNDLE_VERSION = '1.0.22.3'; // v1.0.22.3 — 8탭 팝업 정중앙 복구(.app.drawer-open .drawer left/top 4px·44px override 제거 → 50% translate(-50%,-50%)) · ONIRO식 컴팩트 HUD(소형 원형 초상화+Lv+얇은 HP/MP+1줄 재화 SVG 아이콘 대시/골드/다이아/도감) · 가이드 박스 좌상단 이동(우상단 트래커 겹침 0) · 우하단 공격 78px+부채꼴 스킬 5(28px 반경 82)+대시/성배 HP빨강·MP파랑(ico_hp_flask/ico_mp_flask)/풀오토 원형 40px 수평 라인(하단 탭바 겹침 0) · 닫기 X 아이콘 복구 · v1.0.22.2 — 마법사 RUN 지팡이 안정 키프레임(mage_walk_keys) · RUN 하의(골반 천 자락) 늘어짐 · 마법사 캐스팅 VFX 원점=지팡이 끝 보석 · v1.0.22.1 — 타이틀·캐릭터선택·로딩 배경 3종(v2/ui/bg) · BGM 5 + 바이옴 환경음 8 + SFX 53 = MP3 66종(audio/) 연결 · v1.0.22.0 — 10티어 통합·고유장비·소켓·10f VFX·보스 아트·3단 장비/스탯 UI·다크판타지 UI 킷 // v1.0.21.1 UI 핫픽스 (모든 탭 중앙 대형 모달 · 단일 풀오토 버튼(물약 옆) · 현재 직업만 표시+다른 직업 접기 · 스탯 그리드/성배 행 겹침 제거 · 장비 캐릭터 대형 쇼케이스+DPR 고해상도 프리뷰 · 직업별 보조 슬롯명 · UI 문구 다이어트) // v1.0.21 OTA web bundle (인간형 동료 27종 HERO_RIG 전용 외형 파츠 93장 연결 · 구 SD2 동료 스프라이트 제거 · 동료 스킬 VFX 33종 4프레임 시트 렌더러 · 동료 투사체 원점=무기 끝점 · v1.0.20.3 여성용 리깅 머리·얼굴·헤어 8장 연결 — / 캐릭터 생성 미리보기·인게임·좌상단 초상화 · 전 모션 전환 포즈 크로스페이드 블렌딩 0.10s ease-out · 투사체 발사 원점 = HERO_RIG 무기 끝점(muzzleTip) · 활 화살/석궁 볼트/마력탄 투사체 외형 개선) // v1.0.20.2 OTA web bundle (RUN(WALK_1H/2H) DASH급 전력질주 전용 키프레임 — 8키 루프 0.40s · 전경 pelvis 11~13°/torso 24~27°(abs 35~40°) · 체공 4/8프레임 · 뒷발 차올림 · 무기 펌핑/방패 가드/닌자 런 · 마법사 모자 대머리 복구(hair:true H244 ay.94) · 도적 후드 볼 가림 수정(H300 ax.645 ay.755)) // v1.0.20.1 핫픽스 OTA web bundle (투구 4종 핏·머리카락 제거 · RUN 전면 재튜닝+먼지·스피드라인 · 전 모션 상체 다이내믹 · 스미어 3패스+스트레치 · 직업 배지/세팅 카드/생성 4직업) // v1.0.20 OTA web bundle (4직업 × 9세팅 + 130장 linear10 + HERO_RIG v6.4.11-class4 + 석궁 동적 시위 + 넓은 하이브리드 쿼터뷰 + RUN·스미어 + 망토·mipOf 렉 제거) // v1.0.19.1 OTA web bundle (리깅 렉 최적화: 망토 메시 4×6→2×3 · linear10·RIG 파츠 1회 다운스케일 미맵 캔버스 캐시(최대 340px) · VFX 스타버스트 글로우 텍스처 캐시 · 피벗·스케일은 표면 실제 크기 기준으로 100% 동일) // v1.0.19.0 OTA web bundle (자체 2D 관절 리깅 HERO_RIG v6.4.2 영웅·초상화·잔상 렌더 + 10등급 linear10 장비 140장 v2/hero/linear10 배치·등급 gi 매핑) // v1.0.18.1 OTA web bundle (누끼·투구 분리·포켓 청소 재추출: 한손검·대검·도끼·창·활 l4f 272장 + 03-render/02-core 무기계열 폴백 가드·창·활 초승달 검기 아크 0) // v1.0.18 OTA web bundle (활 남·여 풀세트 분리 레이어 l4f 54장: 마네킹+헤어 5/7종+표정 3종+장비 12계열+무기 티어 C/E/I/T · 양손·방패 없음 · 순수 활+시위만(화살·검기·궤적·섬광·글로우 베이크 0) · 4f 활 들어 겨누기→귀 뒤까지 빈 시위 만작→시위 튕김·반동→활 내려 복귀 · 활시위 안쪽 흰 포켓 제거) // v1.0.17 OTA web bundle (창 남·여 풀세트 분리 레이어 l4f 54장: 마네킹+헤어 5/7종+표정 3종+장비 12계열+무기 티어 C/E/I/T · 양손·방패 없음 · 4f 허리 뒤 당겨 조준→전방 수평 직선 찌르기→최대 사거리 관통 홀드→창 당겨 복귀 · 만니킨 근접 귀속 슬라이서 · 닫힌 흰 포켓 0) // v1.0.16 OTA web bundle (도끼 남·여 풀세트 분리 레이어 l4f 54장: 마네킹+헤어 5/7종+표정 3종+장비 12계열+무기 티어 C/E/I/T · 양손·방패 없음 · 4f 어깨 뒤 젖혀 준비→수평·대각 강타→바닥 찍기→복귀 · 닫힌 흰 포켓 0) // v1.0.15 OTA web bundle (대검 남·여 풀세트 분리 레이어 l4f 54장: 마네킹+헤어 5/7종+표정 3종+장비 12계열+무기 티어 C/E/I/T · 양손·방패 없음 · 4f 하늘 준비→대각 내려베기→지면 충격→복귀 · fg 합집합 캔버스로 검끝 잘림 0) // v1.0.14 OTA web bundle (한손검 남·여 풀세트 분리 레이어 l4f: 마네킹+헤어 5/7종+표정 3종+장비 12계열+무기 티어 C/E/I/T+방패 세로 방어 레이어 · 블롭 귀속 슬라이서로 검끝 잘림 0 · 한손검 4f 공격 모션) // v1.0.13 OTA web bundle (여캐 민머리·민얼굴 마네킹 + 분리 헤어 5종·표정 3종 · 여캐 활 바람 트레일/화살 제거 · 전투 시야 추가 줌아웃 0.58× · 몬스터 종별 체급 0.72~1.55× · 메인 동료 자율 AI 사냥·복귀) // v1.0.12 OTA web bundle (손4개 walk 수정·고딕 UI 아트·56px 독립 대시·방패 표기/코디 배지·순차 해금·치명타 3단계·Lv 자유 스탯/각성·강화 +16·난이도/골드 리밸런싱) // v1.0.11 OTA web bundle (무기 적응형 공용 스킬+7무기 도감 미리보기 · 통합 코디 옷장(드랍+스킨+헤어/표정) · 강화 오라(강화 단계×스킨 테마·ON/OFF) · 잔상 수정(대시/고변위 돌진만·최대 2·실제 레이어 실루엣) · 망토 이름 정리)
   // Remote live-rate multipliers (overwritten by Supabase remote_config 'live_rates'; default 1× = offline-safe)
   const REMOTE_LIVE = { dropMult: 1, goldMult: 1, expMult: 1, eventLabel: '' };
 
