@@ -6713,7 +6713,7 @@ window.HERO_RIG = (function () {
   function sd2ManKey(kind, style, pose, g) { if (g === 'f') return kind === 'man' ? ('man_f_' + pose) : ('man_f_' + kind + '_' + style + '_' + pose); return kind === 'man' ? ('man_m_' + pose) : ('man_' + kind + '_' + style + '_' + pose); }
   function sd2ManPath(kind, style, pose, g) { if (g === 'f') return kind === 'man' ? `v2/hero/sd2_man/f_man_${pose}.png` : `v2/hero/sd2_man/f_${kind}_${style}_${pose}.png`; return kind === 'man' ? `v2/hero/sd2_man/m_man_${pose}.png` : `v2/hero/sd2_man/m_${kind}_${style}_${pose}.png`; }
   function sd2ManLoad(kind, style, pose, g) { const k = sd2ManKey(kind, style, pose, g); if (ART_IMG[k]) return ART_IMG[k]; return artLoad(k, sd2ManPath(kind, style, pose, g)); }
-  const BUNDLE_VERSION = '1.0.22.4'; // v1.0.22.4 — 실기기 버그 8건 일괄 핫픽스: 8탭 팝업 컴팩트화 · 전 서브뷰 ← 뒤로 버튼(+하단 탭 재클릭 시 메인 복귀) · RUN/DASH 풀바디 잔상 복제(3개 분신술) 제거+얇은 스피드 스트릭만 · RUN 상체 기울기 완화·머리-목 밀착(듀라한 0) · 하의(치마·로브) 0.80 축소·허리 앵커 보정 · 대시 버튼 우하단 공격 버튼 좌측 액션 클러스터로 이동 · 장비칸/인벤토리 아이콘 linear10 부위·계열·등급·고유 전수 매핑(투구 일괄 표시 수정) · 폐기 망토 문구 제거 · v1.0.22.3 — 8탭 팝업 정중앙 복구(.app.drawer-open .drawer left/top 4px·44px override 제거 → 50% translate(-50%,-50%)) · ONIRO식 컴팩트 HUD(소형 원형 초상화+Lv+얇은 HP/MP+1줄 재화 SVG 아이콘 대시/골드/다이아/도감) · 가이드 박스 좌상단 이동(우상단 트래커 겹침 0) · 우하단 공격 78px+부채꼴 스킬 5(28px 반경 82)+대시/성배 HP빨강·MP파랑(ico_hp_flask/ico_mp_flask)/풀오토 원형 40px 수평 라인(하단 탭바 겹침 0) · 닫기 X 아이콘 복구 · v1.0.22.2 — 마법사 RUN 지팡이 안정 키프레임(mage_walk_keys) · RUN 하의(골반 천 자락) 늘어짐 · 마법사 캐스팅 VFX 원점=지팡이 끝 보석 · v1.0.22.1 — 타이틀·캐릭터선택·로딩 배경 3종(v2/ui/bg) · BGM 5 + 바이옴 환경음 8 + SFX 53 = MP3 66종(audio/) 연결 · v1.0.22.0 — 10티어 통합·고유장비·소켓·10f VFX·보스 아트·3단 장비/스탯 UI·다크판타지 UI 킷 // v1.0.21.1 UI 핫픽스 (모든 탭 중앙 대형 모달 · 단일 풀오토 버튼(물약 옆) · 현재 직업만 표시+다른 직업 접기 · 스탯 그리드/성배 행 겹침 제거 · 장비 캐릭터 대형 쇼케이스+DPR 고해상도 프리뷰 · 직업별 보조 슬롯명 · UI 문구 다이어트) // v1.0.21 OTA web bundle (인간형 동료 27종 HERO_RIG 전용 외형 파츠 93장 연결 · 구 SD2 동료 스프라이트 제거 · 동료 스킬 VFX 33종 4프레임 시트 렌더러 · 동료 투사체 원점=무기 끝점 · v1.0.20.3 여성용 리깅 머리·얼굴·헤어 8장 연결 — / 캐릭터 생성 미리보기·인게임·좌상단 초상화 · 전 모션 전환 포즈 크로스페이드 블렌딩 0.10s ease-out · 투사체 발사 원점 = HERO_RIG 무기 끝점(muzzleTip) · 활 화살/석궁 볼트/마력탄 투사체 외형 개선) // v1.0.20.2 OTA web bundle (RUN(WALK_1H/2H) DASH급 전력질주 전용 키프레임 — 8키 루프 0.40s · 전경 pelvis 11~13°/torso 24~27°(abs 35~40°) · 체공 4/8프레임 · 뒷발 차올림 · 무기 펌핑/방패 가드/닌자 런 · 마법사 모자 대머리 복구(hair:true H244 ay.94) · 도적 후드 볼 가림 수정(H300 ax.645 ay.755)) // v1.0.20.1 핫픽스 OTA web bundle (투구 4종 핏·머리카락 제거 · RUN 전면 재튜닝+먼지·스피드라인 · 전 모션 상체 다이내믹 · 스미어 3패스+스트레치 · 직업 배지/세팅 카드/생성 4직업) // v1.0.20 OTA web bundle (4직업 × 9세팅 + 130장 linear10 + HERO_RIG v6.4.11-class4 + 석궁 동적 시위 + 넓은 하이브리드 쿼터뷰 + RUN·스미어 + 망토·mipOf 렉 제거) // v1.0.19.1 OTA web bundle (리깅 렉 최적화: 망토 메시 4×6→2×3 · linear10·RIG 파츠 1회 다운스케일 미맵 캔버스 캐시(최대 340px) · VFX 스타버스트 글로우 텍스처 캐시 · 피벗·스케일은 표면 실제 크기 기준으로 100% 동일) // v1.0.19.0 OTA web bundle (자체 2D 관절 리깅 HERO_RIG v6.4.2 영웅·초상화·잔상 렌더 + 10등급 linear10 장비 140장 v2/hero/linear10 배치·등급 gi 매핑) // v1.0.18.1 OTA web bundle (누끼·투구 분리·포켓 청소 재추출: 한손검·대검·도끼·창·활 l4f 272장 + 03-render/02-core 무기계열 폴백 가드·창·활 초승달 검기 아크 0) // v1.0.18 OTA web bundle (활 남·여 풀세트 분리 레이어 l4f 54장: 마네킹+헤어 5/7종+표정 3종+장비 12계열+무기 티어 C/E/I/T · 양손·방패 없음 · 순수 활+시위만(화살·검기·궤적·섬광·글로우 베이크 0) · 4f 활 들어 겨누기→귀 뒤까지 빈 시위 만작→시위 튕김·반동→활 내려 복귀 · 활시위 안쪽 흰 포켓 제거) // v1.0.17 OTA web bundle (창 남·여 풀세트 분리 레이어 l4f 54장: 마네킹+헤어 5/7종+표정 3종+장비 12계열+무기 티어 C/E/I/T · 양손·방패 없음 · 4f 허리 뒤 당겨 조준→전방 수평 직선 찌르기→최대 사거리 관통 홀드→창 당겨 복귀 · 만니킨 근접 귀속 슬라이서 · 닫힌 흰 포켓 0) // v1.0.16 OTA web bundle (도끼 남·여 풀세트 분리 레이어 l4f 54장: 마네킹+헤어 5/7종+표정 3종+장비 12계열+무기 티어 C/E/I/T · 양손·방패 없음 · 4f 어깨 뒤 젖혀 준비→수평·대각 강타→바닥 찍기→복귀 · 닫힌 흰 포켓 0) // v1.0.15 OTA web bundle (대검 남·여 풀세트 분리 레이어 l4f 54장: 마네킹+헤어 5/7종+표정 3종+장비 12계열+무기 티어 C/E/I/T · 양손·방패 없음 · 4f 하늘 준비→대각 내려베기→지면 충격→복귀 · fg 합집합 캔버스로 검끝 잘림 0) // v1.0.14 OTA web bundle (한손검 남·여 풀세트 분리 레이어 l4f: 마네킹+헤어 5/7종+표정 3종+장비 12계열+무기 티어 C/E/I/T+방패 세로 방어 레이어 · 블롭 귀속 슬라이서로 검끝 잘림 0 · 한손검 4f 공격 모션) // v1.0.13 OTA web bundle (여캐 민머리·민얼굴 마네킹 + 분리 헤어 5종·표정 3종 · 여캐 활 바람 트레일/화살 제거 · 전투 시야 추가 줌아웃 0.58× · 몬스터 종별 체급 0.72~1.55× · 메인 동료 자율 AI 사냥·복귀) // v1.0.12 OTA web bundle (손4개 walk 수정·고딕 UI 아트·56px 독립 대시·방패 표기/코디 배지·순차 해금·치명타 3단계·Lv 자유 스탯/각성·강화 +16·난이도/골드 리밸런싱) // v1.0.11 OTA web bundle (무기 적응형 공용 스킬+7무기 도감 미리보기 · 통합 코디 옷장(드랍+스킨+헤어/표정) · 강화 오라(강화 단계×스킨 테마·ON/OFF) · 잔상 수정(대시/고변위 돌진만·최대 2·실제 레이어 실루엣) · 망토 이름 정리)
+  const BUNDLE_VERSION = '1.0.22.5'; // v1.0.22.5 — 해금/잠금 우회 경로 전수 차단: 소환·스킬 탭 단일 게이트(canAccessTab/canAccessFeature) · 장비→유물→유물 소환(빈칸·버튼) · 스킨 탭→스킨 소환하러 가기 · 마을 미용실/헤어숍→뽑기 · HUD 스킬바 빈 슬롯→스킬 탭 · 콘텐츠 하위탭(무한 균열/거대 레이드) · 스테이지/난이도 진입 가드 · 실행 함수(doGacha/doLookGacha/castSkill/gachaMerge/enterDungeon) 이중 가드 · 잠긴 탭 저장 세이브 정리 · v1.0.22.4 — 실기기 버그 8건 일괄 핫픽스: 8탭 팝업 컴팩트화 · 전 서브뷰 ← 뒤로 버튼(+하단 탭 재클릭 시 메인 복귀) · RUN/DASH 풀바디 잔상 복제(3개 분신술) 제거+얇은 스피드 스트릭만 · RUN 상체 기울기 완화·머리-목 밀착(듀라한 0) · 하의(치마·로브) 0.80 축소·허리 앵커 보정 · 대시 버튼 우하단 공격 버튼 좌측 액션 클러스터로 이동 · 장비칸/인벤토리 아이콘 linear10 부위·계열·등급·고유 전수 매핑(투구 일괄 표시 수정) · 폐기 망토 문구 제거 · v1.0.22.3 — 8탭 팝업 정중앙 복구(.app.drawer-open .drawer left/top 4px·44px override 제거 → 50% translate(-50%,-50%)) · ONIRO식 컴팩트 HUD(소형 원형 초상화+Lv+얇은 HP/MP+1줄 재화 SVG 아이콘 대시/골드/다이아/도감) · 가이드 박스 좌상단 이동(우상단 트래커 겹침 0) · 우하단 공격 78px+부채꼴 스킬 5(28px 반경 82)+대시/성배 HP빨강·MP파랑(ico_hp_flask/ico_mp_flask)/풀오토 원형 40px 수평 라인(하단 탭바 겹침 0) · 닫기 X 아이콘 복구 · v1.0.22.2 — 마법사 RUN 지팡이 안정 키프레임(mage_walk_keys) · RUN 하의(골반 천 자락) 늘어짐 · 마법사 캐스팅 VFX 원점=지팡이 끝 보석 · v1.0.22.1 — 타이틀·캐릭터선택·로딩 배경 3종(v2/ui/bg) · BGM 5 + 바이옴 환경음 8 + SFX 53 = MP3 66종(audio/) 연결 · v1.0.22.0 — 10티어 통합·고유장비·소켓·10f VFX·보스 아트·3단 장비/스탯 UI·다크판타지 UI 킷 // v1.0.21.1 UI 핫픽스 (모든 탭 중앙 대형 모달 · 단일 풀오토 버튼(물약 옆) · 현재 직업만 표시+다른 직업 접기 · 스탯 그리드/성배 행 겹침 제거 · 장비 캐릭터 대형 쇼케이스+DPR 고해상도 프리뷰 · 직업별 보조 슬롯명 · UI 문구 다이어트) // v1.0.21 OTA web bundle (인간형 동료 27종 HERO_RIG 전용 외형 파츠 93장 연결 · 구 SD2 동료 스프라이트 제거 · 동료 스킬 VFX 33종 4프레임 시트 렌더러 · 동료 투사체 원점=무기 끝점 · v1.0.20.3 여성용 리깅 머리·얼굴·헤어 8장 연결 — / 캐릭터 생성 미리보기·인게임·좌상단 초상화 · 전 모션 전환 포즈 크로스페이드 블렌딩 0.10s ease-out · 투사체 발사 원점 = HERO_RIG 무기 끝점(muzzleTip) · 활 화살/석궁 볼트/마력탄 투사체 외형 개선) // v1.0.20.2 OTA web bundle (RUN(WALK_1H/2H) DASH급 전력질주 전용 키프레임 — 8키 루프 0.40s · 전경 pelvis 11~13°/torso 24~27°(abs 35~40°) · 체공 4/8프레임 · 뒷발 차올림 · 무기 펌핑/방패 가드/닌자 런 · 마법사 모자 대머리 복구(hair:true H244 ay.94) · 도적 후드 볼 가림 수정(H300 ax.645 ay.755)) // v1.0.20.1 핫픽스 OTA web bundle (투구 4종 핏·머리카락 제거 · RUN 전면 재튜닝+먼지·스피드라인 · 전 모션 상체 다이내믹 · 스미어 3패스+스트레치 · 직업 배지/세팅 카드/생성 4직업) // v1.0.20 OTA web bundle (4직업 × 9세팅 + 130장 linear10 + HERO_RIG v6.4.11-class4 + 석궁 동적 시위 + 넓은 하이브리드 쿼터뷰 + RUN·스미어 + 망토·mipOf 렉 제거) // v1.0.19.1 OTA web bundle (리깅 렉 최적화: 망토 메시 4×6→2×3 · linear10·RIG 파츠 1회 다운스케일 미맵 캔버스 캐시(최대 340px) · VFX 스타버스트 글로우 텍스처 캐시 · 피벗·스케일은 표면 실제 크기 기준으로 100% 동일) // v1.0.19.0 OTA web bundle (자체 2D 관절 리깅 HERO_RIG v6.4.2 영웅·초상화·잔상 렌더 + 10등급 linear10 장비 140장 v2/hero/linear10 배치·등급 gi 매핑) // v1.0.18.1 OTA web bundle (누끼·투구 분리·포켓 청소 재추출: 한손검·대검·도끼·창·활 l4f 272장 + 03-render/02-core 무기계열 폴백 가드·창·활 초승달 검기 아크 0) // v1.0.18 OTA web bundle (활 남·여 풀세트 분리 레이어 l4f 54장: 마네킹+헤어 5/7종+표정 3종+장비 12계열+무기 티어 C/E/I/T · 양손·방패 없음 · 순수 활+시위만(화살·검기·궤적·섬광·글로우 베이크 0) · 4f 활 들어 겨누기→귀 뒤까지 빈 시위 만작→시위 튕김·반동→활 내려 복귀 · 활시위 안쪽 흰 포켓 제거) // v1.0.17 OTA web bundle (창 남·여 풀세트 분리 레이어 l4f 54장: 마네킹+헤어 5/7종+표정 3종+장비 12계열+무기 티어 C/E/I/T · 양손·방패 없음 · 4f 허리 뒤 당겨 조준→전방 수평 직선 찌르기→최대 사거리 관통 홀드→창 당겨 복귀 · 만니킨 근접 귀속 슬라이서 · 닫힌 흰 포켓 0) // v1.0.16 OTA web bundle (도끼 남·여 풀세트 분리 레이어 l4f 54장: 마네킹+헤어 5/7종+표정 3종+장비 12계열+무기 티어 C/E/I/T · 양손·방패 없음 · 4f 어깨 뒤 젖혀 준비→수평·대각 강타→바닥 찍기→복귀 · 닫힌 흰 포켓 0) // v1.0.15 OTA web bundle (대검 남·여 풀세트 분리 레이어 l4f 54장: 마네킹+헤어 5/7종+표정 3종+장비 12계열+무기 티어 C/E/I/T · 양손·방패 없음 · 4f 하늘 준비→대각 내려베기→지면 충격→복귀 · fg 합집합 캔버스로 검끝 잘림 0) // v1.0.14 OTA web bundle (한손검 남·여 풀세트 분리 레이어 l4f: 마네킹+헤어 5/7종+표정 3종+장비 12계열+무기 티어 C/E/I/T+방패 세로 방어 레이어 · 블롭 귀속 슬라이서로 검끝 잘림 0 · 한손검 4f 공격 모션) // v1.0.13 OTA web bundle (여캐 민머리·민얼굴 마네킹 + 분리 헤어 5종·표정 3종 · 여캐 활 바람 트레일/화살 제거 · 전투 시야 추가 줌아웃 0.58× · 몬스터 종별 체급 0.72~1.55× · 메인 동료 자율 AI 사냥·복귀) // v1.0.12 OTA web bundle (손4개 walk 수정·고딕 UI 아트·56px 독립 대시·방패 표기/코디 배지·순차 해금·치명타 3단계·Lv 자유 스탯/각성·강화 +16·난이도/골드 리밸런싱) // v1.0.11 OTA web bundle (무기 적응형 공용 스킬+7무기 도감 미리보기 · 통합 코디 옷장(드랍+스킨+헤어/표정) · 강화 오라(강화 단계×스킨 테마·ON/OFF) · 잔상 수정(대시/고변위 돌진만·최대 2·실제 레이어 실루엣) · 망토 이름 정리)
   // Remote live-rate multipliers (overwritten by Supabase remote_config 'live_rates'; default 1× = offline-safe)
   const REMOTE_LIVE = { dropMult: 1, goldMult: 1, expMult: 1, eventLabel: '' };
 
@@ -7825,6 +7825,15 @@ window.HERO_RIG = (function () {
         } catch (_) {}
         if (typeof migrateSaveV2 === 'function') migrateSaveV2(merged); // v2.0 remaster migration (105 → 200)
         if (typeof migrateSaveV101 === 'function') migrateSaveV101(merged); // v1.0.1 migration (200 → 201)
+        // v1.0.22.5: 해금/잠금 우회 차단 — 잠긴 탭·서브뷰로 저장된 세이브 정리 (contentUnlocked 는 S 참조라 여기서는 merged 로 직접 판정)
+        try {
+          const _sc5 = (merged.stageCleared && typeof merged.stageCleared === 'object') ? merged.stageCleared : {};
+          const _skillOk = !!_sc5['1-5'] || (merged.maxStage || 1) > 1 || !!(merged.bossCleared && merged.bossCleared.st1);
+          if ((merged.tab === 'skill' || merged.tab === 'gacha') && !_skillOk) { merged.tab = 'stat'; merged.drawerOpen = false; }
+          const _cd5 = (merged.clearsDiff && typeof merged.clearsDiff === 'object') ? merged.clearsDiff : {};
+          const _raidOk = !!_cd5['normal:4-1'] || !!(merged.diffUnlocked && merged.diffUnlocked.hard) || Object.keys(_cd5).some(k => k.indexOf('normal:') === 0 && (parseInt(k.split(':')[1], 10) || 0) >= 4);
+          if (merged.subContent === 'raid' && !_raidOk) merged.subContent = 'nm';
+        } catch (_) {}
       }
       return merged;
     } catch (_) { return defaultState(); }
@@ -10110,7 +10119,7 @@ window.HERO_RIG = (function () {
   }
 
   function castSkill(id) {
-    if (typeof contentUnlocked === 'function' && !contentUnlocked('skill')) { try { toast(' 스킬은 쉬움 1-5 클리어 후 해금됩니다'); } catch (_) {} return false; }
+    if (!canAccessFeature('skill')) { denyFeature('skill'); return false; }   // v1.0.22.5: castSkill 이중 가드
     const sk = ACTIVE_SKILLS.find(x => x.id === id);
     const lvBase = S.ownAct[id] || 0;
     if (!sk || lvBase <= 0 || (skillCd[id] || 0) > 0) return false;
@@ -12160,9 +12169,15 @@ window.HERO_RIG = (function () {
   }
 
   function enterDungeon(mode, val) {
-    // v1.0.12 (#13351-5): 순차 콘텐츠 해금 가드 — 무한 균열(쉬움 8-10) · 거대 레이드(보통 4-1)
-    if (mode === 'nightmare' && typeof contentUnlocked === 'function' && !contentUnlocked('rift')) { try { toast(' 무한 균열 — 쉬움 8-10 클리어 후 해금됩니다'); } catch (_) {} return; }
-    if (mode === 'raid' && typeof contentUnlocked === 'function' && !contentUnlocked('raid')) { try { toast(' 거대 레이드 — 보통 4-1 클리어 후 해금됩니다'); } catch (_) {} return; }
+    // v1.0.22.5: 실행 함수 내부 이중 가드 — 모든 입장 경로가 단일 게이트(canAccessFeature)를 통과
+    if (mode === 'nightmare' && !canAccessFeature('rift')) { denyFeature('rift'); return; }
+    if (mode === 'raid' && !canAccessFeature('raid')) { denyFeature('raid'); return; }
+    if (mode === 'normal') {
+      // 일반 스테이지: 미해금 난이도 · 미해금 지역/단계 입장 차단
+      const _dfId = ['easy', 'normal', 'hard'].includes(S.difficulty) ? S.difficulty : 'easy';
+      if (typeof diffUnlocked === 'function' && !diffUnlocked(_dfId)) { try { toast(` ${diffDef(_dfId).name} 난이도 — 이전 난이도에서 보스를 처치하면 해금됩니다`); } catch (_) {} return; }
+      if (!canEnterNormalStage(val, stageSubNow())) { try { toast(` ${Math.max(1, Math.floor(Number(val) || 1))}지역 — 이전 스테이지를 클리어하면 해금됩니다`); } catch (_) {} return; }
+    }
     S.inTown = false;
     S.dungeonMode = mode;
     S.bossMode = false; S.bossUnlocked = false; S.quota = 0;
@@ -12888,6 +12903,7 @@ window.HERO_RIG = (function () {
 
   // ── 헤어·성형 gacha: 1회 100 / 10연 900 · 10연 E+ 보장 · 100뽑 L 천장 ──
   function doLookGacha(n, cost) {
+    if (!canAccessFeature('skill')) { denyFeature('skill'); return null; }   // v1.0.22.5: 헤어·성형 소환 실행 함수 이중 가드 (기존 가드 누락분)
     if (S.gems < cost) return toast(' 부족! 메인 퀘스트·일일 퀘스트를 확인하세요');
     S.gems -= cost;
     S.dqPull = (S.dqPull || 0) + n; S.pulls = (S.pulls || 0) + n;
@@ -17065,7 +17081,7 @@ window.HERO_RIG = (function () {
   function buildSkillBar() {
     const bar = document.getElementById('skillBar');
     try { primeSkillVfx(); } catch (_) {}
-    try { if (bar) bar.classList.toggle('sk-locked', typeof contentUnlocked === 'function' && !contentUnlocked('skill')); } catch (_) {}
+    try { if (bar) bar.classList.toggle('sk-locked', !canAccessFeature('skill')); } catch (_) {}
     if (!bar) return;
     const ids = (S.eqSkills || []).slice(0, 5);
     while (ids.length < 5) ids.push(null);
@@ -17090,7 +17106,7 @@ window.HERO_RIG = (function () {
     bar.querySelectorAll('[data-sk]').forEach(btn => {
       btn.onclick = () => {
         const id = btn.dataset.sk;
-        if (!id) { S.tab = 'skill'; renderTab(); return; }
+        if (!id) { if (!canAccessTab('skill')) { denyTab('skill'); return; } S.tab = 'skill'; renderTab(); return; }   // v1.0.22.5: HUD 스킬바 빈 슬롯 스킬 탭 우회 차단
         if (!(S.ownAct[id] || 0)) return toast('스킬은 소환으로 해금!');
         const sk = ACTIVE_SKILLS.find(x => x.id === id);
         if (sk && (hero.mp || 0) < mpCostOf(sk)) { toast(' 마나 부족!'); return; }
@@ -18080,8 +18096,10 @@ window.HERO_RIG = (function () {
       playSfx('tap'); saveState(); renderTab();
     });
     body.querySelectorAll('[data-enter-n]').forEach(b => b.onclick = () => {
-      S.stageSub = Math.max(1, Math.min(STAGES_PER_REGION, Number(b.dataset.enterS) || 1));
-      enterDungeon('normal', Number(b.dataset.enterN));
+      const _en = Number(b.dataset.enterN) || 1, _es = Math.max(1, Math.min(STAGES_PER_REGION, Number(b.dataset.enterS) || 1));
+      if (!canEnterNormalStage(_en, _es)) { try { toast(` ${_en}-${_es} — 이전 스테이지를 클리어하면 해금됩니다`); } catch (_) {} return; }   // v1.0.22.5: 미해금 스테이지 입장 차단
+      S.stageSub = _es;
+      enterDungeon('normal', _en);
     });
     const sab = $('stageAutoBtn'); if (sab) sab.onclick = () => toggleAutoAdvance();
     body.querySelectorAll('[data-diff]').forEach(b => b.onclick = () => {
@@ -18104,7 +18122,7 @@ window.HERO_RIG = (function () {
     S.riftSelFloor = selF;
     // v1.0.12 (#13351-5): 순차 해금 — 무한 균열(쉬움 8-10) · 거대 레이드(보통 4-1)
     const _cLock = (k) => (k === 'nm' && typeof contentUnlocked === 'function' && !contentUnlocked('rift')) || (k === 'raid' && typeof contentUnlocked === 'function' && !contentUnlocked('raid'));
-    const tabsBar = `<div class="subtab-row">${CONTENT_TABS.map(([k, lbl]) => `<button class="chip ${sub === k ? 'on' : ''} ${_cLock(k) ? 'c-lock' : ''}" data-csub="${k}">${_cLock(k) ? ' ' : ''}${lbl}</button>`).join('')}</div>`;
+    const tabsBar = `<div class="subtab-row">${CONTENT_TABS.map(([k, lbl]) => `<button class="chip ${sub === k ? 'on' : ''} ${_cLock(k) ? 'c-lock' : ''}" data-csub="${k}"${_cLock(k) ? ' aria-disabled="true"' : ''}>${_cLock(k) ? ' ' : ''}${lbl}${_cLock(k) ? ' 잠김' : ''}</button>`).join('')}</div>`;
     let html = tabsBar;
     if (_cLock(sub)) { html += contentLockCardHtml(sub === 'nm' ? 'rift' : 'raid'); }
     else if (sub === 'nm') {
@@ -18154,7 +18172,12 @@ window.HERO_RIG = (function () {
     }
     body.innerHTML = html;
 
-    body.querySelectorAll('[data-csub]').forEach(b => b.onclick = () => { S.subContent = b.dataset.csub; playSfx('tap'); saveState(); renderTab(); });
+    body.querySelectorAll('[data-csub]').forEach(b => b.onclick = () => {
+      const _cs = b.dataset.csub;
+      const _fid = _cs === 'nm' ? 'rift' : (_cs === 'raid' ? 'raid' : null);   // v1.0.22.5: 컨텐츠 하위탭 우회 차단
+      if (_fid && !canAccessFeature(_fid)) { denyFeature(_fid); return; }
+      S.subContent = _cs; playSfx('tap'); saveState(); renderTab();
+    });
     body.querySelectorAll('[data-rifself]').forEach(b => b.onclick = () => { S.riftSelFloor = Number(b.dataset.rifself); saveState(); renderTab(); });
     const rgo = $('riftGoBtn'); if (rgo) rgo.onclick = () => {
       const inp = $('riftFloorInput');
@@ -18172,7 +18195,7 @@ window.HERO_RIG = (function () {
   }
 
   // ──  Town facility modals: 대장간 · 창고 · 보석상 · 현자 ──────────────
-  function openSmithModal() { if (typeof contentUnlocked === 'function' && !contentUnlocked('smith')) { toast(' 대장간·보석·고급 장비 — 쉬움 2-1 클리어 후 해금됩니다'); return; } renderSmithModal(); openModal('smithModal'); }
+  function openSmithModal() { if (!canAccessFeature('smith')) { denyFeature('smith'); return; } renderSmithModal(); openModal('smithModal'); }
   function renderSmithModal() {
     const body = $('smithBody'); if (!body) return;
     const curEnh = S.wEnh || 0;
@@ -18332,7 +18355,7 @@ window.HERO_RIG = (function () {
     playSfx('legend'); saveState(); renderJewelerModal(); renderTab(); updateHUD();
     toast(` 교환 완료: ${o.name}`);
   }
-  function openJewelerModal() { if (typeof contentUnlocked === 'function' && !contentUnlocked('smith')) { toast(' 보석상 — 쉬움 2-1 클리어 후 해금됩니다'); return; } renderJewelerModal(); openModal('jewelModal'); }
+  function openJewelerModal() { if (!canAccessFeature('smith')) { denyFeature('smith'); return; } renderJewelerModal(); openModal('jewelModal'); }
   function renderJewelerModal() {
     const body = $('jewelBody'); if (!body) return;
     const rows = JEWELER_OFFERS.map(o => {
@@ -18544,7 +18567,7 @@ window.HERO_RIG = (function () {
     return 'gic_cloth_0_' + sk2;
   }
   function doWeaponEnhance() {
-    if (typeof contentUnlocked === 'function' && !contentUnlocked('smith')) return toast(' 무기 강화(대장간) — 쉬움 2-1 클리어 후 해금됩니다');
+    if (!canAccessFeature('smith')) return denyFeature('smith');   // v1.0.22.5: 강화 실행 함수 이중 가드
     const cur = S.wEnh || 0;
     if (cur >= ENH_MAX) return toast('이미 최대 강화(+16)입니다!');
     const cost = 5 + cur * 4;
@@ -18574,7 +18597,7 @@ window.HERO_RIG = (function () {
     recalcStats(); saveState(); renderTab(); buildSkillBar(); updateHUD();
   }
   function requestWeaponEnhance(after) {
-    if (typeof contentUnlocked === 'function' && !contentUnlocked('smith')) return toast(' 무기 강화(대장간) — 쉬움 2-1 클리어 후 해금됩니다');
+    if (!canAccessFeature('smith')) return denyFeature('smith');   // v1.0.22.5: 강화 실행 함수 이중 가드
     const cur = S.wEnh || 0;
     if (cur >= ENH_MAX) return toast('이미 최대 강화(+16)입니다!');
     const cost = 5 + cur * 4;
@@ -19381,7 +19404,7 @@ window.HERO_RIG = (function () {
             ? `<div class="igrid">${ownedRelics.map(p => { const lv = S.ownPas[p.id] || 0, eq = (S.eqRelics || []).includes(p.id); return tileHtml({ act: 'openrelic', id: p.id, r: p.r, spr: relicSprKey(p), name: p.name, badge: `Lv${lv}`, eq: eq ? 'E' : '' }); }).join('')}</div>` +
               `<div class="empty-note" style="padding-top:2px">장착한 유물 ${eqRelX.length}/3 — 타일을 탭하면 장착·해제·등급 합성을 할 수 있어요.</div>`
             : `<div class="empty-note">아직 보유한 유물이 없어요. 소환 탭 <b>[유물] 배너</b>에서 뽑거나 등급 합성(5→1)으로 획득하세요.</div>`) +
-          `<div class="card-grid" style="margin-top:6px"><button class="btn btn-gem" id="goRelicGachaBtn"> 유물 소환하러 가기</button><button class="btn" id="goRelicCodexBtn"> 유물 도감</button></div>` +
+          `<div class="card-grid" style="margin-top:6px"><button class="btn btn-gem" id="goRelicGachaBtn"${canAccessTab('gacha') ? '' : ' aria-disabled="true" title="' + CONTENT_UNLOCK_REQ.skill + ' 후 해금"'}>${canAccessTab('gacha') ? ' 유물 소환하러 가기' : ' 유물 소환 — 잠김'}</button><button class="btn" id="goRelicCodexBtn"> 유물 도감</button></div>` +
           `<div class="empty-note">유물은 <b>장착한 3개만</b> 고유 능력이 발동하며, 보유한 유물은 상시 스탯이 적용됩니다.</div>`;
       } else {
         html +=
@@ -19411,8 +19434,8 @@ window.HERO_RIG = (function () {
     body.querySelectorAll('[data-gearsub]').forEach(b => b.onclick = () => { S.gearSub = b.dataset.gearsub; playSfx('tap'); saveState(); renderTab(); });
     // (v1.0.3.7: 장비 트리는 도감 → 장비 도감에서 binding — bindGearTree 참고)
     body.querySelectorAll('[data-openrelic]').forEach(b => b.onclick = () => openRelicDetail(b.dataset.openrelic));
-    body.querySelectorAll('[data-relopen-empty]').forEach(b => b.onclick = () => { S.tab = 'gacha'; S.gachaTab = 'relic'; saveState(); renderTab(); });
-    const grg = $('goRelicGachaBtn'); if (grg) grg.onclick = () => { S.tab = 'gacha'; S.gachaTab = 'relic'; saveState(); renderTab(); };
+    body.querySelectorAll('[data-relopen-empty]').forEach(b => b.onclick = () => { openGachaBanner('relic'); });   // v1.0.22.5: 유물 소환 우회 차단 — openGachaBanner 단일 경로
+    const grg = $('goRelicGachaBtn'); if (grg) grg.onclick = () => { openGachaBanner('relic'); };   // v1.0.22.5: 유물 소환 우회 차단
     const grc = $('goRelicCodexBtn'); if (grc) grc.onclick = () => { S.codexTab = 'relic'; openCodexModal(); };
     body.querySelectorAll('[data-dslot]').forEach(b => b.onclick = () => {
       const k = b.dataset.dslot;
@@ -19727,7 +19750,7 @@ window.HERO_RIG = (function () {
     } catch (_) {}
   }
   function renderSkillTab(body) {
-    if (typeof contentUnlocked === 'function' && !contentUnlocked('skill')) { body.innerHTML = contentLockCardHtml('skill'); return; }
+    if (!canAccessFeature('skill')) { body.innerHTML = contentLockCardHtml('skill'); return; }   // v1.0.22.5: 단일 게이트
     const ownedOnly = S.ownedOnly !== false;
     S.subSkill = 'active';
     const eqIds = (S.eqSkills || []).filter(id => (S.ownAct[id] || 0) > 0).slice(0, 5);
@@ -19916,7 +19939,7 @@ window.HERO_RIG = (function () {
   }
 
   function doGacha(n, cost) {
-    if (typeof contentUnlocked === 'function' && !contentUnlocked('skill')) { toast(' 소환은 쉬움 1-5 클리어 후 해금됩니다'); return null; }
+    if (!canAccessFeature('skill')) { denyFeature('skill'); return null; }   // v1.0.22.5: 실행 함수 이중 가드
     if ((S.gems || 0) < cost) { toast(' 부족! 메인 퀘스트·일일 퀘스트를 확인하세요'); return null; }
     S.gems = Math.max(0, (S.gems || 0) - cost); S.dqPull = (S.dqPull || 0) + n; S.pulls = (S.pulls || 0) + n;
     const cat = S.gachaTab || 'skill';
@@ -20299,6 +20322,7 @@ window.HERO_RIG = (function () {
   }
 
   function gachaMerge() {
+    if (!canAccessFeature('skill')) { denyFeature('skill'); return false; }   // v1.0.22.5: 등급 합성 실행 함수 이중 가드
     const cat = S.gachaTab || 'skill';
     const pool = GACHA_POOLS[cat] || [];
     const ownMap = cat === 'skill' ? S.ownAct : (cat === 'ally' ? S.ownAlly : (cat === 'relic' ? S.ownPas : (cat === 'skin' ? S.ownS : S.ownW)));
@@ -20331,12 +20355,12 @@ window.HERO_RIG = (function () {
       `<div class="section-title"><span> 스킨 컬렉션</span><span>${owned.length}/${SKINS.length}</span></div>` +
       `<div class="info-box">코스메틱 전용${cur ? ` · 착용 중: <b style="color:#ffd76a">${cur.name}</b>` : ' · 착용 중인 스킨 없음'}</div>` +
       `<div class="igrid">${SKINS.map(sk => { const lv = S.ownS[sk.id] || 0, eq = S.eqS === sk.id; return tileHtml({ act: 'openskin', id: sk.id, r: sk.r, spr: (sk.spr && /^sg\d+$/.test(sk.spr)) ? sk.spr : null, ico: '', name: sk.name, badge: lv ? `Lv${lv}` : '', locked: !lv, eq: eq ? 'E' : '' }); }).join('')}</div>` +
-      `<div class="card-grid" style="margin-top:6px"><button class="btn btn-gold" id="goUnifiedWardrobeBtn"> 통합 코디 옷장 열기</button><button class="btn btn-gem" id="goSkinGachaBtn"> 스킨 소환하러 가기</button></div>` +
+      `<div class="card-grid" style="margin-top:6px"><button class="btn btn-gold" id="goUnifiedWardrobeBtn"> 통합 코디 옷장 열기</button><button class="btn btn-gem" id="goSkinGachaBtn"${canAccessTab('gacha') ? '' : ' aria-disabled="true" title="' + CONTENT_UNLOCK_REQ.skill + ' 후 해금"'}>${canAccessTab('gacha') ? ' 스킨 소환하러 가기' : ' 스킨 소환 — 잠김'}</button></div>` +
       `<div class="card-grid" style="margin-top:6px">${S.eqS ? `<button class="btn" id="skinUnequipBtn">↩ 스킨 해제 (기본 외형)</button>` : ''}</div>` +
       `<div class="empty-note" style="padding:4px 2px 0"> 통합 코디 옷장에서 부위별 조합 · 능력치는 장착 장비 그대로</div>`;
     body.querySelectorAll('[data-openskin]').forEach(b => b.onclick = () => openSkinDetail(b.dataset.openskin));
     const uwb = $('goUnifiedWardrobeBtn'); if (uwb) uwb.onclick = () => { try { playSfx('tap'); } catch (_) {} try { openSalonModal('helm'); } catch (_) {} };
-    const gg = $('goSkinGachaBtn'); if (gg) gg.onclick = () => { S.gachaTab = 'skin'; saveState(); openTabDrawer('gacha'); };
+    const gg = $('goSkinGachaBtn'); if (gg) gg.onclick = () => { openGachaBanner('skin'); };   // v1.0.22.5: 스킨 소환 우회 차단 — openGachaBanner 단일 경로
     const ub = $('skinUnequipBtn'); if (ub) ub.onclick = () => { S.eqS = null; saveState(); recalcStats(); renderTab(); updateHUD(); updateProfileCard(); toast('↩ 스킨 해제 — 장착 장비 외형으로 표시'); };
   }
   function setDrawerOpen(open) {
@@ -20349,10 +20373,13 @@ window.HERO_RIG = (function () {
     saveState();
   }
   function openTabDrawer(tab) {
+    // v1.0.22.5: 단일 해금 게이트 — 잠긴 탭은 어떤 경로로 호출돼도 전환·드로어 열림 없이 차단
+    if (!canAccessTab(tab)) { denyTab(tab); return false; }
     if (['stat', 'gear', 'skill', 'dungeon', 'content', 'gacha', 'skin', 'quest'].includes(tab)) S.tab = tab;
     setDrawerOpen(true);
     playSfx('tap');
     renderTab();
+    return true;
   }
   function closeTabDrawer() { setDrawerOpen(false); }
   // ── v1.0.22.4: 서브 뷰(외형/염색·동료·유물·프리셋 · 직업/통계 · 컨텐츠 하위 · 소환 배너) 상태 & ← 뒤로 버튼 ──
@@ -20381,7 +20408,9 @@ window.HERO_RIG = (function () {
     try { if (renderTab._lastTab !== S.tab) { renderTab._lastTab = S.tab; body.scrollTop = 0; } } catch (_) {}
     try { const cm = $('charModal'); if (S.showBaseOnly && (!cm || !cm.classList.contains('show'))) S.showBaseOnly = false; } catch (_) {}
     if (!['stat', 'gear', 'skill', 'dungeon', 'content', 'gacha', 'skin', 'quest'].includes(S.tab)) S.tab = 'stat';
-    document.querySelectorAll('#nav button').forEach(b => { b.classList.toggle('on', b.dataset.tab === S.tab); const _t = b.dataset.tab; const _lk = (_t === 'skill' || _t === 'gacha') && typeof contentUnlocked === 'function' && !contentUnlocked('skill'); b.classList.toggle('nv-lock', _lk); });
+    // v1.0.22.5: 어떤 경로로든 S.tab 이 잠긴 탭이면 렌더 전에 기본 탭(성장)으로 강제 복귀 — 우회 렌더 0
+    if (!canAccessTab(S.tab)) { S.tab = 'stat'; try { S.drawerOpen = false; setDrawerOpen(false); } catch (_) {} }
+    document.querySelectorAll('#nav button').forEach(b => { b.classList.toggle('on', b.dataset.tab === S.tab); const _t = b.dataset.tab; b.classList.toggle('nv-lock', !canAccessTab(_t)); });
     if (S.tab === 'stat') renderStatTab(body);
     else if (S.tab === 'gear') renderGearTab(body);
     else if (S.tab === 'skill') renderSkillTab(body);
@@ -20998,15 +21027,12 @@ window.HERO_RIG = (function () {
   $('togBase').onclick = () => { S.showBaseOnly = !S.showBaseOnly; renderCharPreview(); }; // preview-only (never saved)
   document.querySelectorAll('#nav button').forEach(b => b.onclick = () => {
     const tab = b.dataset.tab;
+    // v1.0.22.5: 하단 8탭 공통 해금 게이트 — 잠긴 탭은 전환·드로어 열림 없이 해금 조건 토스트만
+    if (!canAccessTab(tab)) { denyTab(tab); return; }
     if (S.drawerOpen && S.tab === tab) {   // v1.0.22.4: 서브 뷰면 탭 재클릭 시 메인 뷰 복귀, 이미 메인이면 드로어 닫기
       const _sv = (typeof _subViewState === 'function') ? _subViewState(tab) : null;
       if (_sv) { try { playSfx('tap'); } catch (_) {} _sv.back(); saveState(); renderTab(); return; }
       closeTabDrawer(); return; // tap again → collapse drawer
-    }
-    // v1.0.12: 스킬·소환 탭은 쉬움 1-5 클리어 후 해금
-    if ((tab === 'skill' || tab === 'gacha') && typeof contentUnlocked === 'function' && !contentUnlocked('skill')) {
-      toast(` ${tab === 'skill' ? '스킬' : '소환'} — ${CONTENT_UNLOCK_REQ.skill} 후 해금됩니다`);
-      return;
     }
     if (tab === 'gear') { S.gearView = 'stat'; S.gearSub = 'inv'; }   // v1.0.22.4: 장비 탭 열면 항상 메인(성능·인벤) 뷰부터
     openTabDrawer(tab);
@@ -21247,7 +21273,7 @@ window.HERO_RIG = (function () {
     getEnemies: () => enemies, resetCds: () => { for (const k of Object.keys(skillCd)) skillCd[k] = 0; },
     getMq: getMainQuest, claimMainQuest, summonRateTable, unlockedTiers, highestUnlockedTier, tierAtLeast,
     datasets: { ACTIVE_SKILLS, ALLIES, RELICS, SKINS, SETS, WEAPONS, WEAPON_SYNERGY, WEAPON_CLASSES, SPRITE_PATHS, SKILL_AFFIX_TABLE, ENH_RATES, SUMMON_RATES, SUMMON_EXP_NEED, DUNGEONS, BIOMES, NEW_MON_SPECIES, ELITE_KINDS, GACHA_BANNERS, GACHA_POOLS, DYES, LAYER_DYE_MASKS, WEAPON_CRAFT, MON_KINDS, WARDROBE_PIECES }, updateTestPanel,
-    getEffects: () => effects, getProjectiles: () => projectiles, getHero: () => hero, getRank: () => getRankInfo(C.power || 0), getSprites: () => SPRITES, sprReady, getWardrobe: () => S.wardrobe, setTab: (t) => { S.tab = t; renderTab(); },
+    getEffects: () => effects, getProjectiles: () => projectiles, getHero: () => hero, getRank: () => getRankInfo(C.power || 0), getSprites: () => SPRITES, sprReady, getWardrobe: () => S.wardrobe, setTab: (t) => { if (!canAccessTab(t)) { denyTab(t); return false; } S.tab = t; renderTab(); return true; },
     ALLY_RIG, ALLY_ATK_CLIPS, SKILL_VFX, ALLY_VFX_ID, addAllySkillVfx, skillVfxImg, allyRigBaseOpts, allyRigMotion, drawAllySkillVfxFx: drawSkillVfxFx,
     SKILL_SHEET, heroSkillStage, allySkillBurst, addChargeRing, addTelePlate, addDebrisFx, addGroundResidue, addShockWave, addWaveWall, addFlameStream, addMeteorStrike, addMushroomCloud, addSkillVfxById, ELEM_PAL, STAGE_RANK,
     drawModularCharacter, getRecoloredFrame, drawDollPreview, HAIR_STRANDS, HAIR_RECTS, EYE_BOXES, HAIR_STYLES, HAIR_COLS, EYE_COLS, openStatModal, renderStatModal, statRowsFor, statDetailHtml,
@@ -21353,7 +21379,7 @@ window.HERO_RIG = (function () {
 
   // ── 소환 탭 (4배너 + 헤어·성형 5번째 배너) ───────────────────────────────────
   function renderGachaTab(body) {
-    if (typeof contentUnlocked === 'function' && !contentUnlocked('skill')) { body.innerHTML = contentLockCardHtml('skill'); return; }
+    if (!canAccessFeature('skill')) { body.innerHTML = contentLockCardHtml('skill'); return; }   // v1.0.22.5: 단일 게이트
     const tabs = _lookTabsAll();
     if (!tabs.some(t => t[0] === S.gachaTab)) S.gachaTab = 'skill';
     const cat = S.gachaTab;
@@ -21724,7 +21750,7 @@ window.HERO_RIG = (function () {
       const eq = (it.kind === 'hair' ? curH === it.id : (it.kind === 'face' ? curF === it.id : (curH === it.id && curF === it.id)));
       return `<button class="piece-btn ${eq ? 'on' : ''}" data-lookitem="${it.id}" ${has ? '' : 'disabled'} style="opacity:${has ? 1 : 0.48}"><span class="${RARITY[it.r].cls}">${it.kind === 'face' ? '' : (it.kind === 'hair' ? '' : '')} ${it.name} [${RARITY[it.r].label}]${eq ? ' · 착용 중' : ''}</span><small>${has ? it.desc : ' 헤어·성형 뽑기에서 획득 (' + lookItemPct(it).toFixed(2) + '%)'}</small></button>`;
     };
-    return `<div class="section-title"><span> 헤어숍 · 성형 (${gLabel} 전용 풀)</span><button class="btn btn-mini btn-gold" id="lookGoGacha"> 뽑기</button></div>` +
+    return `<div class="section-title"><span> 헤어숍 · 성형 (${gLabel} 전용 풀)</span><button class="btn btn-mini btn-gold" id="lookGoGacha"${canAccessTab('gacha') ? '' : ' aria-disabled="true" title="' + CONTENT_UNLOCK_REQ.skill + ' 후 해금"'}>${canAccessTab('gacha') ? ' 뽑기' : ' 뽑기 — 잠김'}</button></div>` +
       `<button class="piece-btn ${!curH && !curF ? 'on' : ''}" data-lookitem="look_base"><span>순정 헤어·얼굴</span><small>기본 갈색 머리와 순정 얼굴</small></button>` +
       items.map(card).join('') +
       `<div class="empty-note" style="padding:3px 0 0">획득한 룩만 착용 가능 · 프리미엄 L 룩은 남/여 성별 전용입니다.</div>`;
@@ -21736,7 +21762,7 @@ window.HERO_RIG = (function () {
       if (it.id !== 'look_base' && !(S.lookOwn[it.id] || 0)) return toast(' 뽑기에서 먼저 획득하세요!');
       if (equipLookItem(it)) { playSfx('tap'); recalcStats(); renderCharPreview(); updateHUD(); toast(` ${it.name} 적용!`); }
     });
-    const gg = $('lookGoGacha'); if (gg) gg.onclick = () => { closeModal('charModal'); S.tab = 'gacha'; S.gachaTab = 'look'; saveState(); renderTab(); };
+    const gg = $('lookGoGacha'); if (gg) gg.onclick = () => { if (!canAccessTab('gacha')) { denyTab('gacha'); return; } closeModal('charModal'); openGachaBanner('look'); };   // v1.0.22.5: 헤어·성형 뽑기 우회 차단
   }
   function renderCharPreview() {
     drawCharPreviewCanvas();
@@ -22099,8 +22125,8 @@ window.HERO_RIG = (function () {
     const wrap = $('joyWrap') || $('ctlPad'); if (!wrap) return;
     wrap.classList.toggle('town', !!S.inTown);
     wrap.classList.toggle('auto-on', !!S.autoAdvance); // v1.0.3.1: gently dimmed/compact when 자동 ON — still draggable anytime
-    const db = $('dashBtn'); if (db) { db.classList.toggle('town', !!S.inTown); db.classList.toggle('sk-locked', typeof contentUnlocked === 'function' && !contentUnlocked('skill')); }
-    const sb = $('skillBar'); if (sb) sb.classList.toggle('sk-locked', typeof contentUnlocked === 'function' && !contentUnlocked('skill'));
+    const db = $('dashBtn'); if (db) { db.classList.toggle('town', !!S.inTown); db.classList.toggle('sk-locked', !canAccessFeature('skill')); }
+    const sb = $('skillBar'); if (sb) sb.classList.toggle('sk-locked', !canAccessFeature('skill'));
   }
 
   // ═══════════════════════════════════════════════════════════════════════════
@@ -22616,6 +22642,68 @@ window.HERO_RIG = (function () {
   }
   function contentLockCardHtml(id) {
     return `<div class="v112-lockcard"><div class="vl-ico"></div><div class="vl-title">${CONTENT_UNLOCK_TEXT[id] || id} 잠김</div><div class="vl-req"><b>${CONTENT_UNLOCK_REQ[id] || ''}</b> 클리어 후 해금</div></div>`;
+  }
+  // ═══════════════════════════════════════════════════════════════════════════
+  //  v1.0.22.5 — 해금/잠금 우회 차단 단일 게이트 (탭·서브뷰·단축 버튼·실행 함수 공용)
+  //   · 모든 진입점은 canAccessTab / canAccessFeature 를 통과해야만 전환·실행한다.
+  //   · 조건 미달이면 화면 전환·소환 실행 없이 해금 조건 토스트만 띄운다.
+  //   · 기존 해금 완료 유저의 플레이에는 영향 0 (조건은 기존 contentUnlocked 와 100% 동일).
+  // ═══════════════════════════════════════════════════════════════════════════
+  function _tabUnlockMeta(tab) {
+    if (tab === 'skill') return { feat: 'skill', name: '스킬' };
+    if (tab === 'gacha') return { feat: 'skill', name: '소환' };
+    return null;
+  }
+  function _featureUnlockName(id) {
+    if (id === 'skill') return '스킬 · 소환';
+    if (id === 'smith') return '대장간 · 보석상 · 고급 장비';
+    if (id === 'rift') return '무한 균열';
+    if (id === 'raid') return '거대 레이드';
+    if (id === 'crit2') return '치명타 확률·피해 II';
+    if (id === 'crit3') return '치명타 확률·피해 III';
+    return String(id || '');
+  }
+  function _unlockReqText(feat) {
+    try { return (typeof CONTENT_UNLOCK_REQ === 'object' && CONTENT_UNLOCK_REQ && CONTENT_UNLOCK_REQ[feat]) || ''; } catch (_) { return ''; }
+  }
+  function canAccessFeature(id) {
+    try { return (typeof contentUnlocked === 'function') ? !!contentUnlocked(id) : true; } catch (_) { return true; }
+  }
+  function canAccessTab(tab) {
+    const m = _tabUnlockMeta(tab);
+    if (!m) return true;
+    return canAccessFeature(m.feat);
+  }
+  function denyFeature(id) {
+    const req = _unlockReqText(id);
+    try { toast(` ${_featureUnlockName(id)} — ${req} 후 해금됩니다`); } catch (_) {}
+    return false;
+  }
+  function denyTab(tab) {
+    const m = _tabUnlockMeta(tab);
+    if (!m) return false;
+    const req = _unlockReqText(m.feat);
+    try { toast(` ${m.name} — ${req} 후 해금됩니다`); } catch (_) {}
+    return false;
+  }
+  // 소환 탭(배너 지정) 진입 단일 경로 — 잠겼으면 탭 전환·드로어 열림 없이 토스트만
+  function openGachaBanner(cat) {
+    if (!canAccessTab('gacha')) { denyTab('gacha'); return false; }
+    if (cat) S.gachaTab = cat;
+    saveState();
+    return openTabDrawer('gacha');
+  }
+  // 일반 스테이지 진입 가드 — 미해금 지역/서브(챕터·단계)는 입장 불가
+  function canEnterNormalStage(region, sub) {
+    try {
+      const r = Math.max(1, Math.floor(Number(region) || 1));
+      const maxR = Math.max(1, Math.min(DUNGEONS.length, S.maxStage || 1));
+      if (r > maxR) return false;
+      const subCap = (typeof maxSubForRegion === 'function') ? maxSubForRegion(r) : STAGES_PER_REGION;
+      if (subCap < 1) return false;
+      const sb = Math.max(1, Math.floor(Number(sub) || 1));
+      return sb <= Math.max(1, subCap);
+    } catch (_) { return true; }
   }
   // ── Lv 자유 스탯 포인트 (Lv당 +3pt · S.lv 기준 소급 지급) ───────────────
   function freeStatPts() {
