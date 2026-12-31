@@ -1,0 +1,236 @@
+{
+ "title": "동료 외형 파츠 — al39 창세의 성녀 (X 창세) [tier10 v1.0.22]",
+ "game": "심연의 파편 : 균열 키우기",
+ "created": "2026-12-31",
+ "batch": "tier10-allies-ax (A 아스트랄 3 + X 창세 3 = 6종)",
+ "provisional_id": true,
+ "provisional_note": "v1.0.22 tier10 신규 A/X 등급 동료 — ID al34~al39 는 기존 al1~al33 다음 번호로 임시 부여(게임 측 ALLY_ROWS 확정 시 재매핑 가능). tag·skill 은 게임 데이터 미확정이라 null.",
+ "ally": {
+  "id": "al39",
+  "name": "창세의 성녀",
+  "rarity": "X",
+  "rarity_label": "창세",
+  "tag": null,
+  "skill": null,
+  "color": "#fef08a",
+  "icon": "🌟",
+  "weapon_slot": "staff",
+  "weapon_desc": "창세의 성녀 새벽 백합 지팡이 (rig staff 슬롯, 843px 정규화 · H672 fx0.5 fy0.40470)",
+  "parts": [
+   "torso",
+   "helm",
+   "weapon"
+  ],
+  "provisional_id": true
+ },
+ "base_reference": "main @ 8ef9d9078c2ba91b7ce57e85b5af787eb3829b35 v2/hero/rig mannequin (torso 183×230 · helm 306×314 · great 172×518 · sword_c 85×326 · spear 169×817 · staff 110×672 · shield 182×236 · shield_back 182×236) · face_idle.png 264×269",
+ "chroma_key": "#FF00FF",
+ "pipeline": "images --edit(rig ref 1024 chroma) → key_rgba → despill_boundary_ring → cleanup_components → bleed_edge_colors (1024 raw) → fill_large_holes(외곽선 어두운 톤; al37 helm 후광 링 내부는 밝은 성광 그라데이션) → rig fit (torso 181×228@(1,1) / helm MAP+adj / shield 180×234@(1,1) / weapon 843px content+10px pad / spear slim 843px 자루16·창날42·길이190~230) → fit 후 잔여 구멍 채움 → final despill+bleed → shield_back 거울반전",
+ "rig_fit": {
+  "torso": {
+   "H": 230,
+   "fx": 0.5,
+   "fy": 0.92783,
+   "origin": [
+    91.5,
+    213.4
+   ]
+  },
+  "helm": {
+   "H": 314,
+   "ax": 0.60784,
+   "ay": 0.76433,
+   "origin": [
+    141.0,
+    170.0
+   ],
+   "open": [
+    186.0,
+    240.0
+   ],
+   "face_center_px": [
+    186,
+    240
+   ],
+   "fit_adj_about_face_center": {
+    "k": 0.8465,
+    "dx": 3.0,
+    "dy": -17.67
+   }
+  },
+  "weapon": {
+   "slot": "staff",
+   "H": 672,
+   "fx": 0.5,
+   "fy": 0.4047
+  }
+ },
+ "files": {
+  "torso.png": {
+   "path": "prod-parts/tier10-allies-ax/al39/png/torso.png",
+   "raw": "prod-parts/tier10-allies-ax/al39/raw/torso.png",
+   "size": [
+    183,
+    230
+   ],
+   "mode": "RGBA",
+   "bytes": 84893,
+   "sha256": "d6fd6c39bd9509c5a048110b902c4d18b44fef55a56583ad0fae0d189ef56f28",
+   "raw_sha256": "c086c0c49aad735e7f5ff40c58321e0a1d3b804d7806be537d5dc1efdf09e98f",
+   "bbox": [
+    1,
+    1,
+    182,
+    229
+   ],
+   "solid_px": 31121,
+   "residual_chroma_px": 0,
+   "spill_px": 0,
+   "leftover_bg_px": 0,
+   "holes_total": 0,
+   "components_n": 1,
+   "edge_keyness_mean": -11.92,
+   "edge_keyness_p90": -2.0,
+   "edge_keyness_max": 6.0,
+   "chroma_key": "#FF00FF",
+   "raw_key": {
+    "leftover_bg_px": 0,
+    "residual_chroma_px": 0,
+    "spill_px": 0,
+    "holes_total": 0,
+    "components_n": 1,
+    "pinholes_filled_px": 0,
+    "holes_filled_dark": [],
+    "edge_keyness_max": 6.0
+   },
+   "fit": {
+    "src_content": [
+     560,
+     698
+    ],
+    "scale": [
+     0.3232,
+     0.3266
+    ],
+    "holes_filled_after_fit": [],
+    "ring_despill_px": 550,
+    "silhouette_iou_vs_rig_torso": 0.966
+   }
+  },
+  "helm.png": {
+   "path": "prod-parts/tier10-allies-ax/al39/png/helm.png",
+   "raw": "prod-parts/tier10-allies-ax/al39/raw/helm.png",
+   "size": [
+    306,
+    314
+   ],
+   "mode": "RGBA",
+   "bytes": 107634,
+   "sha256": "53f2f783185e59f082933be7091759b0da00a0639f018d2b19398650f98a587c",
+   "raw_sha256": "391f99163f38369ccedd848042976030b21c10e1861f66e5e78195e7634f3e4c",
+   "bbox": [
+    28,
+    3,
+    296,
+    301
+   ],
+   "solid_px": 35200,
+   "residual_chroma_px": 0,
+   "spill_px": 0,
+   "leftover_bg_px": 0,
+   "holes_total": 0,
+   "components_n": 1,
+   "edge_keyness_mean": -29.09,
+   "edge_keyness_p90": -7.0,
+   "edge_keyness_max": 6.0,
+   "chroma_key": "#FF00FF",
+   "raw_key": {
+    "leftover_bg_px": 0,
+    "residual_chroma_px": 0,
+    "spill_px": 0,
+    "holes_total": 0,
+    "components_n": 1,
+    "pinholes_filled_px": 570,
+    "holes_filled_dark": [],
+    "edge_keyness_max": 6.0
+   },
+   "fit": {
+    "bbox": [
+     28,
+     3,
+     296,
+     301
+    ],
+    "border_px": 0,
+    "adj": {
+     "k": 0.8465,
+     "dx": 3.0,
+     "dy": -17.67
+    },
+    "holes_filled_after_fit": [],
+    "ring_despill_px": 2329,
+    "silhouette_iou_vs_rig_helm": 0.5011,
+    "open_core_px": 10153,
+    "open_core_opaque_px": 152,
+    "open_core_transparent_frac": 0.985
+   }
+  },
+  "weapon.png": {
+   "path": "prod-parts/tier10-allies-ax/al39/png/weapon.png",
+   "raw": "prod-parts/tier10-allies-ax/al39/raw/weapon.png",
+   "size": [
+    363,
+    863
+   ],
+   "mode": "RGBA",
+   "bytes": 160449,
+   "sha256": "a53dd639077adeb0cec377d0d30d5787e7f5da8481222311ebe9fc4adda6cc1f",
+   "raw_sha256": "601e71ff5ab0b30cf3897dd4432652700d74679126ea68554b087989bc7215b7",
+   "bbox": [
+    10,
+    10,
+    353,
+    853
+   ],
+   "solid_px": 56511,
+   "residual_chroma_px": 0,
+   "spill_px": 0,
+   "leftover_bg_px": 0,
+   "holes_total": 0,
+   "components_n": 1,
+   "edge_keyness_mean": -21.91,
+   "edge_keyness_p90": -4.0,
+   "edge_keyness_max": 5.0,
+   "chroma_key": "#FF00FF",
+   "raw_key": {
+    "leftover_bg_px": 0,
+    "residual_chroma_px": 0,
+    "spill_px": 0,
+    "holes_total": 0,
+    "components_n": 1,
+    "pinholes_filled_px": 386,
+    "holes_filled_dark": [],
+    "edge_keyness_max": 5.0
+   },
+   "fit": {
+    "src_content": [
+     343,
+     843
+    ],
+    "scale": 1.0,
+    "content": [
+     343,
+     843
+    ],
+    "aspect": 0.4069,
+    "holes_filled_after_fit": [],
+    "ring_despill_px": 23
+   }
+  }
+ },
+ "qa": {
+  "all_pass": true,
+  "criteria": "잔여 크로마 0px · 스필 0px · 내부 구멍 0 · 단일 컴포넌트(8-연결) · 투명 RGBA · 보더 클리핑 0 · helm 얼굴 개구부 코어 투명 ≥90% · 무기 내 화살·볼트·시위·투사체·불꽃/오라/파티클 베이크 0"
+ },
+ "design_notes": "신성 백금·연골드 창세의 성녀 성의(무지개 에나멜 포인트) + 성광 관/베일(열린 초승달 아크) + 백합/날개/무지개 보석 지팡이 (magenta chroma)"
+}

@@ -1,0 +1,345 @@
+{
+ "title": "동료 외형 파츠 — al38 창세의 용기사 (X 창세) [tier10 v1.0.22]",
+ "game": "심연의 파편 : 균열 키우기",
+ "created": "2026-12-31",
+ "batch": "tier10-allies-ax (A 아스트랄 3 + X 창세 3 = 6종)",
+ "provisional_id": true,
+ "provisional_note": "v1.0.22 tier10 신규 A/X 등급 동료 — ID al34~al39 는 기존 al1~al33 다음 번호로 임시 부여(게임 측 ALLY_ROWS 확정 시 재매핑 가능). tag·skill 은 게임 데이터 미확정이라 null.",
+ "ally": {
+  "id": "al38",
+  "name": "창세의 용기사",
+  "rarity": "X",
+  "rarity_label": "창세",
+  "tag": null,
+  "skill": null,
+  "color": "#f43f5e",
+  "icon": "🐉",
+  "weapon_slot": "spear",
+  "weapon_desc": "창세의 용기사 슬림 창 (rig spear 슬롯, 843px 슬림 정규화 자루 16 · 창날 42 · 길이 206) + 용기사 방패 (+ shield_back)",
+  "parts": [
+   "torso",
+   "helm",
+   "weapon",
+   "shield"
+  ],
+  "provisional_id": true
+ },
+ "base_reference": "main @ 8ef9d9078c2ba91b7ce57e85b5af787eb3829b35 v2/hero/rig mannequin (torso 183×230 · helm 306×314 · great 172×518 · sword_c 85×326 · spear 169×817 · staff 110×672 · shield 182×236 · shield_back 182×236) · face_idle.png 264×269",
+ "chroma_key": "#00FF00",
+ "pipeline": "images --edit(rig ref 1024 chroma) → key_rgba → despill_boundary_ring → cleanup_components → bleed_edge_colors (1024 raw) → fill_large_holes(외곽선 어두운 톤; al37 helm 후광 링 내부는 밝은 성광 그라데이션) → rig fit (torso 181×228@(1,1) / helm MAP+adj / shield 180×234@(1,1) / weapon 843px content+10px pad / spear slim 843px 자루16·창날42·길이190~230) → fit 후 잔여 구멍 채움 → final despill+bleed → shield_back 거울반전",
+ "rig_fit": {
+  "torso": {
+   "H": 230,
+   "fx": 0.5,
+   "fy": 0.92783,
+   "origin": [
+    91.5,
+    213.4
+   ]
+  },
+  "helm": {
+   "H": 314,
+   "ax": 0.60784,
+   "ay": 0.76433,
+   "origin": [
+    141.0,
+    170.0
+   ],
+   "open": [
+    186.0,
+    240.0
+   ],
+   "face_center_px": [
+    186,
+    240
+   ],
+   "fit_adj_about_face_center": {
+    "k": 0.962,
+    "dx": 0.82,
+    "dy": -6.93
+   }
+  },
+  "weapon": {
+   "slot": "spear",
+   "H": 817,
+   "fx": 0.5,
+   "fy": 0.52898
+  },
+  "shield": {
+   "slot": "shield",
+   "H": 236,
+   "fx": 0.50154,
+   "fy": 0.45763
+  },
+  "shield_back": {
+   "slot": "shield_back",
+   "origin": [
+    90.72,
+    108.0
+   ],
+   "note": "shield.png 좌우 거울반전"
+  }
+ },
+ "files": {
+  "torso.png": {
+   "path": "prod-parts/tier10-allies-ax/al38/png/torso.png",
+   "raw": "prod-parts/tier10-allies-ax/al38/raw/torso.png",
+   "size": [
+    183,
+    230
+   ],
+   "mode": "RGBA",
+   "bytes": 83814,
+   "sha256": "107549cfb7d413751fab68bddb05137e37ee1fc28bb9e64c5888d92cf10fd9cd",
+   "raw_sha256": "771e1bdab68af6d0308911ad9b0be79467646cf288b4d55e2a4c3b4ae83cfdcc",
+   "bbox": [
+    1,
+    1,
+    182,
+    229
+   ],
+   "solid_px": 28602,
+   "residual_chroma_px": 0,
+   "spill_px": 0,
+   "leftover_bg_px": 0,
+   "holes_total": 0,
+   "components_n": 1,
+   "edge_keyness_mean": -43.86,
+   "edge_keyness_p90": -35.0,
+   "edge_keyness_max": -25.0,
+   "chroma_key": "#00FF00",
+   "raw_key": {
+    "leftover_bg_px": 0,
+    "residual_chroma_px": 0,
+    "spill_px": 0,
+    "holes_total": 0,
+    "components_n": 1,
+    "pinholes_filled_px": 0,
+    "holes_filled_dark": [],
+    "edge_keyness_max": -13.0
+   },
+   "fit": {
+    "src_content": [
+     702,
+     753
+    ],
+    "scale": [
+     0.2578,
+     0.3028
+    ],
+    "holes_filled_after_fit": [],
+    "ring_despill_px": 1037,
+    "silhouette_iou_vs_rig_torso": 0.7563
+   }
+  },
+  "helm.png": {
+   "path": "prod-parts/tier10-allies-ax/al38/png/helm.png",
+   "raw": "prod-parts/tier10-allies-ax/al38/raw/helm.png",
+   "size": [
+    306,
+    314
+   ],
+   "mode": "RGBA",
+   "bytes": 132163,
+   "sha256": "8e6ba983b0de7c36211af6a94b436caa123a081c4bb3b3676152fe01e859a6d4",
+   "raw_sha256": "4a06a6871c15a06fa13273690779a989c06d2a22ac3e8bdff68ee0e967e91cd5",
+   "bbox": [
+    7,
+    3,
+    305,
+    302
+   ],
+   "solid_px": 47075,
+   "residual_chroma_px": 0,
+   "spill_px": 0,
+   "leftover_bg_px": 0,
+   "holes_total": 0,
+   "components_n": 1,
+   "edge_keyness_mean": -35.63,
+   "edge_keyness_p90": -28.0,
+   "edge_keyness_max": -19.0,
+   "chroma_key": "#00FF00",
+   "raw_key": {
+    "leftover_bg_px": 0,
+    "residual_chroma_px": 0,
+    "spill_px": 0,
+    "holes_total": 2,
+    "components_n": 1,
+    "pinholes_filled_px": 70,
+    "holes_filled_dark": [
+     {
+      "area": 3039,
+      "cx": 466,
+      "cy": 331,
+      "fill_rgb": [
+       28,
+       4,
+       1
+      ]
+     },
+     {
+      "area": 1763,
+      "cx": 315,
+      "cy": 474,
+      "fill_rgb": [
+       27,
+       4,
+       0
+      ]
+     }
+    ],
+    "edge_keyness_max": -13.0
+   },
+   "fit": {
+    "bbox": [
+     7,
+     3,
+     305,
+     302
+    ],
+    "border_px": 0,
+    "adj": {
+     "k": 0.962,
+     "dx": 0.82,
+     "dy": -6.93
+    },
+    "holes_filled_after_fit": [],
+    "ring_despill_px": 1955,
+    "silhouette_iou_vs_rig_helm": 0.7617,
+    "open_core_px": 10153,
+    "open_core_opaque_px": 138,
+    "open_core_transparent_frac": 0.9864
+   }
+  },
+  "weapon.png": {
+   "path": "prod-parts/tier10-allies-ax/al38/png/weapon.png",
+   "raw": "prod-parts/tier10-allies-ax/al38/raw/weapon.png",
+   "size": [
+    62,
+    843
+   ],
+   "mode": "RGBA",
+   "bytes": 38565,
+   "sha256": "9d9df970da93815b4849643b3c5c5a4440755207ca2aad29d214412f1493b186",
+   "raw_sha256": "e6d1a59d5e93eebafbbcda472edd0be1b94e112f708f5922c90608f9648a64df",
+   "bbox": [
+    10,
+    12,
+    52,
+    831
+   ],
+   "solid_px": 15476,
+   "residual_chroma_px": 0,
+   "spill_px": 0,
+   "leftover_bg_px": 0,
+   "holes_total": 0,
+   "components_n": 1,
+   "edge_keyness_mean": -52.09,
+   "edge_keyness_p90": -31.0,
+   "edge_keyness_max": -2.0,
+   "chroma_key": "#00FF00",
+   "raw_key": {
+    "leftover_bg_px": 0,
+    "residual_chroma_px": 0,
+    "spill_px": 0,
+    "holes_total": 0,
+    "components_n": 1,
+    "pinholes_filled_px": 0,
+    "holes_filled_dark": [],
+    "edge_keyness_max": -2.0
+   },
+   "fit": {
+    "content": [
+     42,
+     823
+    ],
+    "final": [
+     62,
+     843
+    ],
+    "shaft_w": 16.0,
+    "blade_w": 42,
+    "blade_len": 206,
+    "src_head_px": 294,
+    "src_shaft_w": 18.0,
+    "src_blade_w": 76,
+    "holes_filled_after_fit": [],
+    "ring_despill_px": 1650
+   }
+  },
+  "shield.png": {
+   "path": "prod-parts/tier10-allies-ax/al38/png/shield.png",
+   "raw": "prod-parts/tier10-allies-ax/al38/raw/shield.png",
+   "size": [
+    182,
+    236
+   ],
+   "mode": "RGBA",
+   "bytes": 87667,
+   "sha256": "2134a38d617e76a2327a2568cc85064a8f98194efe91a85b1fce7bcc6ac91120",
+   "raw_sha256": "f96ff065254d0a97f34a7f2ee25860ee1a739ec5d36b9cc983030e3fc62a1d74",
+   "bbox": [
+    1,
+    1,
+    181,
+    235
+   ],
+   "solid_px": 31247,
+   "residual_chroma_px": 0,
+   "spill_px": 0,
+   "leftover_bg_px": 0,
+   "holes_total": 0,
+   "components_n": 1,
+   "edge_keyness_mean": -41.04,
+   "edge_keyness_p90": -36.0,
+   "edge_keyness_max": -26.0,
+   "chroma_key": "#00FF00",
+   "raw_key": {
+    "leftover_bg_px": 0,
+    "residual_chroma_px": 0,
+    "spill_px": 0,
+    "holes_total": 0,
+    "components_n": 1,
+    "pinholes_filled_px": 0,
+    "holes_filled_dark": [],
+    "edge_keyness_max": -17.0
+   },
+   "fit": {
+    "src_content": [
+     456,
+     589
+    ],
+    "scale": [
+     0.3947,
+     0.3973
+    ],
+    "holes_filled_after_fit": [],
+    "ring_despill_px": 635,
+    "silhouette_iou_vs_rig_shield": 0.9933
+   }
+  },
+  "shield_back.png": {
+   "path": "prod-parts/tier10-allies-ax/al38/png/shield_back.png",
+   "size": [
+    182,
+    236
+   ],
+   "mode": "RGBA",
+   "bytes": 87673,
+   "sha256": "f1ed66487b1cdf23f09f38dc0b9e1a86b86efb3a70683ed055b4c403b96824c7",
+   "solid_px": 31247,
+   "holes_total": 0,
+   "components_n": 1,
+   "silhouette": {
+    "iou_vs_rig_shield_back": 0.9283
+   },
+   "source": "shield.png 좌우 거울반전 (fliplr + 1px 롤, 피벗 91.28→90.72) — rig shield_back 슬롯 호환",
+   "note": "shield.png 좌우 거울반전 — rig shield_back 슬롯(피벗 90.72,108) 호환"
+  }
+ },
+ "qa": {
+  "all_pass": true,
+  "criteria": "잔여 크로마 0px · 스필 0px · 내부 구멍 0 · 단일 컴포넌트(8-연결) · 투명 RGBA · 보더 클리핑 0 · helm 얼굴 개구부 코어 투명 ≥90% · 무기 내 화살·볼트·시위·투사체·불꽃/오라/파티클 베이크 0"
+ },
+ "design_notes": "진홍·금 드래곤 비늘 창세의 용기사 판금 + 금 용뿔 투구 + 슬림 진홍 결정 창 + 진홍 비늘 방패 (green chroma)"
+}

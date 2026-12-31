@@ -1,0 +1,297 @@
+{
+ "pack": "tier10-allies-ax (《심연의 파편 : 균열 키우기》 v1.0.22 tier10 — A 아스트랄 3 + X 창세 3 = 6종)",
+ "generated_at": "2026-12-31 16:01:16",
+ "provisional_id": true,
+ "base_commit": "8ef9d9078c2ba91b7ce57e85b5af787eb3829b35",
+ "rig_reference": "v2/hero/rig/ (main @ 8ef9d907) — 100% 동일 캔버스·피벗·좌표계 (mini-apps/spine-demo/assets/ 바이트 동일)",
+ "sheet": "downloads/tier10_allies_ax_grid.png",
+ "ids": [
+  "al34",
+  "al35",
+  "al36",
+  "al37",
+  "al38",
+  "al39"
+ ],
+ "chroma_key_table": {
+  "al34": "#FF00FF",
+  "al35": "#FF00FF",
+  "al36": "#00FF00",
+  "al37": "#FF00FF",
+  "al38": "#00FF00",
+  "al39": "#FF00FF"
+ },
+ "chroma_key_note": "brief 추천 키 그대로: al34·al35·al37·al39 = magenta #FF00FF · al36(인디고/보라·성운 퍼플)·al38(진홍·적금) = green #00FF00.",
+ "pipeline": "images CLI 1024² --edit (rig 기준 파츠를 각 키 배경으로 확대 재합성한 레퍼런스) → key_rgba → despill_boundary_ring → cleanup_components(최대 컴포넌트 유지·≤400px 핀홀 채움) → bleed_edge_colors → 내부 구멍(>400px) 채움(외곽선 어두운 톤; al37 helm 후광 링 안쪽은 밝은 성광 그라데이션) → 리그 캔버스 피트(torso 181×228→183×230 / helm 306×314 얼굴 중심 자동 핏 + 1px 탐색 / shield 180×234→182×236 / weapon 843px 정규화 + SLOT H/fx/fy / spear 843px 슬림 정규화) → 최종 디스필+bleed → QA",
+ "qa_rule": "최종 PNG 기준 잔여 크로마 0px · 스필 0px · 내부 구멍 0 · 단일 컴포넌트 · 투명 RGBA · 보더 클립 0 · helm 개구부 코어 투명 ≥90%. 무기·방패·투구 내 화살·볼트·시위·투사체·불꽃/오라/파티클 베이크 0. shield_back 은 shield 좌우 거울반전(피벗 91.28→90.72).",
+ "folders": {
+  "al34": {
+   "name_ko": "별빛 대사제",
+   "grade": "A",
+   "grade_label": "아스트랄",
+   "accent_color": "#38bdf8",
+   "weapon_slot": "staff",
+   "weapon": "지팡이",
+   "parts": [
+    "torso",
+    "helm",
+    "weapon"
+   ],
+   "files": [
+    "helm.png",
+    "torso.png",
+    "weapon.png"
+   ],
+   "png_sizes": {
+    "helm.png": [
+     306,
+     314
+    ],
+    "torso.png": [
+     183,
+     230
+    ],
+    "weapon.png": [
+     182,
+     863
+    ]
+   },
+   "sha256": {
+    "helm.png": "9117493517359f34952c39187cbb2c5296b001222a2f4f2126b3a17dcf175ccc",
+    "torso.png": "5a9155c73c017c8d84d48ba020b19bab94875e9cebd3c1ca4438d947b4847a4f",
+    "weapon.png": "59fe21f2ddef92f09fccee6113fb54e36c48fbe1c3a6034e7e063dca4a02c066"
+   },
+   "manifest": "al34/manifest.json",
+   "qa_ok": true,
+   "provisional_id": true
+  },
+  "al35": {
+   "name_ko": "성계 수호기사",
+   "grade": "A",
+   "grade_label": "아스트랄",
+   "accent_color": "#60a5fa",
+   "weapon_slot": "sword_c",
+   "weapon": "한손검+방패",
+   "parts": [
+    "torso",
+    "helm",
+    "weapon",
+    "shield",
+    "shield_back"
+   ],
+   "files": [
+    "helm.png",
+    "shield.png",
+    "shield_back.png",
+    "torso.png",
+    "weapon.png"
+   ],
+   "png_sizes": {
+    "helm.png": [
+     306,
+     314
+    ],
+    "shield.png": [
+     182,
+     236
+    ],
+    "shield_back.png": [
+     182,
+     236
+    ],
+    "torso.png": [
+     183,
+     230
+    ],
+    "weapon.png": [
+     286,
+     863
+    ]
+   },
+   "sha256": {
+    "helm.png": "02702d8d1203decab381c11a079d8bead7c524da41ffca47fa8f61cf498106d4",
+    "shield.png": "c470b8dd73baec1a3a7301b7daadbd3374ce72e488d9a4b88d9b4bf1a9f2b278",
+    "shield_back.png": "8a88a542025dca4d691eadfb7d5cee42b142826898755d821251863049a96b4d",
+    "torso.png": "e450540ea4f36ea047a06a5a4b8511fc3c1a35ca2d7d15952da544bb445ff13c",
+    "weapon.png": "b6c14423d67765132870a4d65cbd32e6673c5bea1c1e64ff028bc630214b29ff"
+   },
+   "manifest": "al35/manifest.json",
+   "qa_ok": true,
+   "provisional_id": true
+  },
+  "al36": {
+   "name_ko": "아스트랄 마도사",
+   "grade": "A",
+   "grade_label": "아스트랄",
+   "accent_color": "#818cf8",
+   "weapon_slot": "staff",
+   "weapon": "마도서 지팡이(완드+마도서)",
+   "parts": [
+    "torso",
+    "helm",
+    "weapon"
+   ],
+   "files": [
+    "helm.png",
+    "torso.png",
+    "weapon.png"
+   ],
+   "png_sizes": {
+    "helm.png": [
+     306,
+     314
+    ],
+    "torso.png": [
+     183,
+     230
+    ],
+    "weapon.png": [
+     269,
+     863
+    ]
+   },
+   "sha256": {
+    "helm.png": "0650f5d960b16521f2c83f6ddc4675f7b05971830e41845e44b0379c4c943e82",
+    "torso.png": "66461abbf7fa978844e22218fc5294f0bcf5a4b9da7a0dcdc521299c8e2d73fb",
+    "weapon.png": "757b89f7bec4de729ef0ce959741278cd670a6a3c5b0299d3354ac4efa01c52b"
+   },
+   "manifest": "al36/manifest.json",
+   "qa_ok": true,
+   "provisional_id": true
+  },
+  "al37": {
+   "name_ko": "창세의 심판자",
+   "grade": "X",
+   "grade_label": "창세",
+   "accent_color": "#f59e0b",
+   "weapon_slot": "great",
+   "weapon": "대검",
+   "parts": [
+    "torso",
+    "helm",
+    "weapon"
+   ],
+   "files": [
+    "helm.png",
+    "torso.png",
+    "weapon.png"
+   ],
+   "png_sizes": {
+    "helm.png": [
+     306,
+     314
+    ],
+    "torso.png": [
+     183,
+     230
+    ],
+    "weapon.png": [
+     359,
+     863
+    ]
+   },
+   "sha256": {
+    "helm.png": "5b6531a4a033bba3a7edf06cfaef371ced56e12c08bb82bec3ce23fc3d83122f",
+    "torso.png": "bea32b04be2c84ae0c6aba9d32a11c1312599268d7ce760c9c8d2f2e7f04ff3f",
+    "weapon.png": "28779d32b3d990c7149e68e391da387358daeb0a137c4220731b78c3fdff445e"
+   },
+   "manifest": "al37/manifest.json",
+   "qa_ok": true,
+   "provisional_id": true
+  },
+  "al38": {
+   "name_ko": "창세의 용기사",
+   "grade": "X",
+   "grade_label": "창세",
+   "accent_color": "#f43f5e",
+   "weapon_slot": "spear",
+   "weapon": "창+방패",
+   "parts": [
+    "torso",
+    "helm",
+    "weapon",
+    "shield",
+    "shield_back"
+   ],
+   "files": [
+    "helm.png",
+    "shield.png",
+    "shield_back.png",
+    "torso.png",
+    "weapon.png"
+   ],
+   "png_sizes": {
+    "helm.png": [
+     306,
+     314
+    ],
+    "shield.png": [
+     182,
+     236
+    ],
+    "shield_back.png": [
+     182,
+     236
+    ],
+    "torso.png": [
+     183,
+     230
+    ],
+    "weapon.png": [
+     62,
+     843
+    ]
+   },
+   "sha256": {
+    "helm.png": "8e6ba983b0de7c36211af6a94b436caa123a081c4bb3b3676152fe01e859a6d4",
+    "shield.png": "2134a38d617e76a2327a2568cc85064a8f98194efe91a85b1fce7bcc6ac91120",
+    "shield_back.png": "f1ed66487b1cdf23f09f38dc0b9e1a86b86efb3a70683ed055b4c403b96824c7",
+    "torso.png": "107549cfb7d413751fab68bddb05137e37ee1fc28bb9e64c5888d92cf10fd9cd",
+    "weapon.png": "9d9df970da93815b4849643b3c5c5a4440755207ca2aad29d214412f1493b186"
+   },
+   "manifest": "al38/manifest.json",
+   "qa_ok": true,
+   "provisional_id": true
+  },
+  "al39": {
+   "name_ko": "창세의 성녀",
+   "grade": "X",
+   "grade_label": "창세",
+   "accent_color": "#fef08a",
+   "weapon_slot": "staff",
+   "weapon": "지팡이",
+   "parts": [
+    "torso",
+    "helm",
+    "weapon"
+   ],
+   "files": [
+    "helm.png",
+    "torso.png",
+    "weapon.png"
+   ],
+   "png_sizes": {
+    "helm.png": [
+     306,
+     314
+    ],
+    "torso.png": [
+     183,
+     230
+    ],
+    "weapon.png": [
+     363,
+     863
+    ]
+   },
+   "sha256": {
+    "helm.png": "53f2f783185e59f082933be7091759b0da00a0639f018d2b19398650f98a587c",
+    "torso.png": "d6fd6c39bd9509c5a048110b902c4d18b44fef55a56583ad0fae0d189ef56f28",
+    "weapon.png": "a53dd639077adeb0cec377d0d30d5787e7f5da8481222311ebe9fc4adda6cc1f"
+   },
+   "manifest": "al39/manifest.json",
+   "qa_ok": true,
+   "provisional_id": true
+  }
+ }
+}
