@@ -1,0 +1,230 @@
+{
+ "title": "동료 외형 파츠 — al18 심연 흑기사 (L 전설)",
+ "game": "심연의 파편 : 균열 키우기",
+ "created": "2026-12-31",
+ "batch": "allies-parts batch 3 (L4+M3=7종)",
+ "ally": {
+  "id": "al18",
+  "name": "심연 흑기사",
+  "rarity": "L",
+  "rarity_label": "전설",
+  "tag": "보스",
+  "skill": "암흑 참격",
+  "color": "#7c3aed",
+  "icon": "🗡️",
+  "weapon_slot": "great",
+  "weapon_desc": "보라 룬 대검 (rig great 172×518 슬롯)",
+  "parts": [
+   "torso",
+   "helm",
+   "weapon"
+  ]
+ },
+ "base_reference": "main @ 8ef9d9078c2ba91b7ce57e85b5af787eb3829b35 v2/hero/rig mannequin (torso 183×230 · helm 306×314 · great 172×518 · sword_c 85×326 · spear 169×817 · shield 182×236) · face_idle.png 264×269",
+ "chroma_key": "#00FF00",
+ "pipeline": "images --edit(rig ref 1024 chroma) → key_rgba → despill_boundary_ring → cleanup_components → bleed_edge_colors (1024 raw) → fill_large_holes(dark outline tone) → rig fit (torso 181×228@(1,1) / helm MAP+adj / shield 180×234@(1,1) / weapon 843px content+10px pad / spear slim 843px) → final despill+bleed",
+ "rig_fit": {
+  "torso": {
+   "H": 230,
+   "fx": 0.5,
+   "fy": 0.92783,
+   "origin": [
+    91.5,
+    213.4
+   ]
+  },
+  "helm": {
+   "H": 314,
+   "ax": 0.60784,
+   "ay": 0.76433,
+   "origin": [
+    141.0,
+    170.0
+   ],
+   "open": [
+    186.0,
+    240.0
+   ],
+   "face_center_px": [
+    186,
+    240
+   ],
+   "fit_adj_about_face_center": {
+    "k": 0.9795,
+    "dx": -0.28,
+    "dy": -0.45
+   }
+  },
+  "weapon": {
+   "slot": "great",
+   "H": 518,
+   "fx": 0.498,
+   "fy": 0.84784
+  }
+ },
+ "files": {
+  "torso": {
+   "path": "prod-parts/allies-parts/al18/png/torso.png",
+   "raw": "prod-parts/allies-parts/al18/raw/torso.png",
+   "size": [
+    183,
+    230
+   ],
+   "mode": "RGBA",
+   "bytes": 79857,
+   "sha256": "ae2338082940f1f2e1550a2d9b8507c26fef881c29e9b72f78b9a2cfa9ca1d5a",
+   "raw_sha256": "6413febcb1084d1c8c37a656fb126214b157a3e38a914551554b48a0117f8f07",
+   "bbox": [
+    1,
+    1,
+    182,
+    229
+   ],
+   "solid_px": 31865,
+   "residual_chroma_px": 0,
+   "spill_px": 0,
+   "leftover_bg_px": 0,
+   "holes_total": 0,
+   "components_n": 1,
+   "edge_keyness_mean": -14.3,
+   "edge_keyness_p90": -10.0,
+   "edge_keyness_max": -6.0,
+   "chroma_key": "#00FF00",
+   "raw_key": {
+    "leftover_bg_px": 0,
+    "residual_chroma_px": 0,
+    "spill_px": 0,
+    "holes_total": 0,
+    "components_n": 1,
+    "pinholes_filled_px": 0,
+    "holes_filled_dark": [],
+    "edge_keyness_max": -3.0
+   },
+   "fit": {
+    "src_content": [
+     554,
+     652
+    ],
+    "scale": [
+     0.3267,
+     0.3497
+    ],
+    "ring_despill_px": 253,
+    "silhouette_iou_vs_rig_torso": 0.893
+   }
+  },
+  "helm": {
+   "path": "prod-parts/allies-parts/al18/png/helm.png",
+   "raw": "prod-parts/allies-parts/al18/raw/helm.png",
+   "size": [
+    306,
+    314
+   ],
+   "mode": "RGBA",
+   "bytes": 115031,
+   "sha256": "bab38febb31b799e3a37d6caebd30393188ce81fcee4a63c01da4238514a2910",
+   "raw_sha256": "53f27df988ab52a0e6c1726733592ed0cc3d02ac7f873880c088540f42704c81",
+   "bbox": [
+    33,
+    1,
+    305,
+    309
+   ],
+   "solid_px": 43741,
+   "residual_chroma_px": 0,
+   "spill_px": 0,
+   "leftover_bg_px": 0,
+   "holes_total": 0,
+   "components_n": 1,
+   "edge_keyness_mean": -12.36,
+   "edge_keyness_p90": -9.0,
+   "edge_keyness_max": -5.0,
+   "chroma_key": "#00FF00",
+   "raw_key": {
+    "leftover_bg_px": 0,
+    "residual_chroma_px": 0,
+    "spill_px": 0,
+    "holes_total": 0,
+    "components_n": 1,
+    "pinholes_filled_px": 0,
+    "holes_filled_dark": [],
+    "edge_keyness_max": -1.0
+   },
+   "fit": {
+    "bbox": [
+     33,
+     1,
+     305,
+     309
+    ],
+    "border_px": 0,
+    "adj": {
+     "k": 0.9795,
+     "dx": -0.28,
+     "dy": -0.45
+    },
+    "ring_despill_px": 666,
+    "silhouette_iou_vs_rig_helm": 0.7055,
+    "open_core_px": 10153,
+    "open_core_opaque_px": 364,
+    "open_core_transparent_frac": 0.9641
+   }
+  },
+  "weapon": {
+   "path": "prod-parts/allies-parts/al18/png/weapon.png",
+   "raw": "prod-parts/allies-parts/al18/raw/weapon.png",
+   "size": [
+    296,
+    863
+   ],
+   "mode": "RGBA",
+   "bytes": 210688,
+   "sha256": "8165bb7b6eb57cc529fcbd06800722bc4e7bf685d49077377052a975e4b746dd",
+   "raw_sha256": "206a60de3e99db7994cd77f2f53832d9c0ec9ad23b1bf0363183de76211bf2b8",
+   "bbox": [
+    10,
+    10,
+    286,
+    853
+   ],
+   "solid_px": 95751,
+   "residual_chroma_px": 0,
+   "spill_px": 0,
+   "leftover_bg_px": 0,
+   "holes_total": 0,
+   "components_n": 1,
+   "edge_keyness_mean": -10.35,
+   "edge_keyness_p90": -6.0,
+   "edge_keyness_max": -1.0,
+   "chroma_key": "#00FF00",
+   "raw_key": {
+    "leftover_bg_px": 0,
+    "residual_chroma_px": 0,
+    "spill_px": 0,
+    "holes_total": 0,
+    "components_n": 1,
+    "pinholes_filled_px": 0,
+    "holes_filled_dark": [],
+    "edge_keyness_max": 1.0
+   },
+   "fit": {
+    "src_content": [
+     282,
+     861
+    ],
+    "scale": 0.97909,
+    "content": [
+     276,
+     843
+    ],
+    "aspect": 0.3274,
+    "ring_despill_px": 617
+   }
+  }
+ },
+ "qa": {
+  "all_pass": true,
+  "criteria": "잔여 크로마 0px · 스필 0px · 내부 구멍 0 · 단일 컴포넌트(8-연결) · 투명 RGBA · 보더 클리핑 0"
+ },
+ "design_notes": "칠흑·보라 룬 중갑 흉갑 + 뿔 달린 심연 흑기사 투구 + 보라 룬 대검 (green chroma)"
+}

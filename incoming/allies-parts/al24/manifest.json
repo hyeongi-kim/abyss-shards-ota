@@ -1,0 +1,287 @@
+{
+ "title": "동료 외형 파츠 — al24 불멸의 결투신 (M 신화)",
+ "game": "심연의 파편 : 균열 키우기",
+ "created": "2026-12-31",
+ "batch": "allies-parts batch 3 (L4+M3=7종)",
+ "ally": {
+  "id": "al24",
+  "name": "불멸의 결투신",
+  "rarity": "M",
+  "rarity_label": "신화",
+  "tag": "PVP",
+  "skill": "무적 카운터 일격",
+  "color": "#e879f9",
+  "icon": "🏆",
+  "weapon_slot": "sword_c",
+  "weapon_desc": "신화 레이피어/장검 (rig sword_c 85×326 슬롯) + 자홍 결투 방패",
+  "parts": [
+   "torso",
+   "helm",
+   "weapon",
+   "shield"
+  ]
+ },
+ "base_reference": "main @ 8ef9d9078c2ba91b7ce57e85b5af787eb3829b35 v2/hero/rig mannequin (torso 183×230 · helm 306×314 · great 172×518 · sword_c 85×326 · spear 169×817 · shield 182×236) · face_idle.png 264×269",
+ "chroma_key": "#00FF00",
+ "pipeline": "images --edit(rig ref 1024 chroma) → key_rgba → despill_boundary_ring → cleanup_components → bleed_edge_colors (1024 raw) → fill_large_holes(dark outline tone) → rig fit (torso 181×228@(1,1) / helm MAP+adj / shield 180×234@(1,1) / weapon 843px content+10px pad / spear slim 843px) → final despill+bleed",
+ "rig_fit": {
+  "torso": {
+   "H": 230,
+   "fx": 0.5,
+   "fy": 0.92783,
+   "origin": [
+    91.5,
+    213.4
+   ]
+  },
+  "helm": {
+   "H": 314,
+   "ax": 0.60784,
+   "ay": 0.76433,
+   "origin": [
+    141.0,
+    170.0
+   ],
+   "open": [
+    186.0,
+    240.0
+   ],
+   "face_center_px": [
+    186,
+    240
+   ],
+   "fit_adj_about_face_center": {
+    "k": 0.967,
+    "dx": -4.3,
+    "dy": -3.82
+   }
+  },
+  "weapon": {
+   "slot": "sword_c",
+   "H": 326,
+   "fx": 0.506,
+   "fy": 0.84049
+  },
+  "shield": {
+   "slot": "shield",
+   "H": 236,
+   "fx": 0.50154,
+   "fy": 0.45763
+  }
+ },
+ "files": {
+  "torso": {
+   "path": "prod-parts/allies-parts/al24/png/torso.png",
+   "raw": "prod-parts/allies-parts/al24/raw/torso.png",
+   "size": [
+    183,
+    230
+   ],
+   "mode": "RGBA",
+   "bytes": 93068,
+   "sha256": "55bc4889fe861468797674f419be7e41527abf0c08a3e12ad8dd7e9aa3c04d9c",
+   "raw_sha256": "799e6b39f42c420ddf5e759029a2c0bf62488c3d15e62592e3ff89dd6f847dba",
+   "bbox": [
+    1,
+    1,
+    182,
+    229
+   ],
+   "solid_px": 32283,
+   "residual_chroma_px": 0,
+   "spill_px": 0,
+   "leftover_bg_px": 0,
+   "holes_total": 0,
+   "components_n": 1,
+   "edge_keyness_mean": -32.68,
+   "edge_keyness_p90": -24.0,
+   "edge_keyness_max": -19.0,
+   "chroma_key": "#00FF00",
+   "raw_key": {
+    "leftover_bg_px": 0,
+    "residual_chroma_px": 0,
+    "spill_px": 0,
+    "holes_total": 0,
+    "components_n": 1,
+    "pinholes_filled_px": 0,
+    "holes_filled_dark": [],
+    "edge_keyness_max": -12.0
+   },
+   "fit": {
+    "src_content": [
+     552,
+     660
+    ],
+    "scale": [
+     0.3279,
+     0.3455
+    ],
+    "ring_despill_px": 473,
+    "silhouette_iou_vs_rig_torso": 0.8992
+   }
+  },
+  "helm": {
+   "path": "prod-parts/allies-parts/al24/png/helm.png",
+   "raw": "prod-parts/allies-parts/al24/raw/helm.png",
+   "size": [
+    306,
+    314
+   ],
+   "mode": "RGBA",
+   "bytes": 120503,
+   "sha256": "0eb567e84b5773850c0ae47181d73bcb754458353a16085cc43d60e704e4dcac",
+   "raw_sha256": "ee0cabaa3e6b528006fe7a57477d92adaa02a41c9a6f877fc63db52ac1b6b41a",
+   "bbox": [
+    1,
+    3,
+    301,
+    305
+   ],
+   "solid_px": 42091,
+   "residual_chroma_px": 0,
+   "spill_px": 0,
+   "leftover_bg_px": 0,
+   "holes_total": 0,
+   "components_n": 1,
+   "edge_keyness_mean": -31.68,
+   "edge_keyness_p90": -24.0,
+   "edge_keyness_max": -18.0,
+   "chroma_key": "#00FF00",
+   "raw_key": {
+    "leftover_bg_px": 0,
+    "residual_chroma_px": 0,
+    "spill_px": 0,
+    "holes_total": 0,
+    "components_n": 1,
+    "pinholes_filled_px": 0,
+    "holes_filled_dark": [],
+    "edge_keyness_max": -9.0
+   },
+   "fit": {
+    "bbox": [
+     1,
+     3,
+     301,
+     305
+    ],
+    "border_px": 0,
+    "adj": {
+     "k": 0.967,
+     "dx": -4.3,
+     "dy": -3.82
+    },
+    "ring_despill_px": 1341,
+    "silhouette_iou_vs_rig_helm": 0.677,
+    "open_core_px": 10153,
+    "open_core_opaque_px": 0,
+    "open_core_transparent_frac": 1.0
+   }
+  },
+  "weapon": {
+   "path": "prod-parts/allies-parts/al24/png/weapon.png",
+   "raw": "prod-parts/allies-parts/al24/raw/weapon.png",
+   "size": [
+    256,
+    863
+   ],
+   "mode": "RGBA",
+   "bytes": 153275,
+   "sha256": "dd5febea3ec2a61205b922cf86796a43e9561c3bde3203dc61ab5db8263d33aa",
+   "raw_sha256": "7f7dec75372922c76f744ccac7d2172d11707d11a1a66fd7c1c4f1e284e0e2bd",
+   "bbox": [
+    10,
+    10,
+    246,
+    853
+   ],
+   "solid_px": 64323,
+   "residual_chroma_px": 0,
+   "spill_px": 0,
+   "leftover_bg_px": 0,
+   "holes_total": 0,
+   "components_n": 1,
+   "edge_keyness_mean": -22.79,
+   "edge_keyness_p90": -17.0,
+   "edge_keyness_max": -11.0,
+   "chroma_key": "#00FF00",
+   "raw_key": {
+    "leftover_bg_px": 0,
+    "residual_chroma_px": 0,
+    "spill_px": 0,
+    "holes_total": 0,
+    "components_n": 1,
+    "pinholes_filled_px": 0,
+    "holes_filled_dark": [],
+    "edge_keyness_max": -8.0
+   },
+   "fit": {
+    "src_content": [
+     241,
+     861
+    ],
+    "scale": 0.97909,
+    "content": [
+     236,
+     843
+    ],
+    "aspect": 0.28,
+    "ring_despill_px": 442
+   }
+  },
+  "shield": {
+   "path": "prod-parts/allies-parts/al24/png/shield.png",
+   "raw": "prod-parts/allies-parts/al24/raw/shield.png",
+   "size": [
+    182,
+    236
+   ],
+   "mode": "RGBA",
+   "bytes": 95552,
+   "sha256": "494bbb00cc419c845310e170f3d7485917e1dd50ca3f1680b693f159b10f9c69",
+   "raw_sha256": "d2151feb06449a6dba9bb58bbf159f5c84e2e51a0bc8ec42038a52cec88bf26a",
+   "bbox": [
+    1,
+    1,
+    181,
+    235
+   ],
+   "solid_px": 31139,
+   "residual_chroma_px": 0,
+   "spill_px": 0,
+   "leftover_bg_px": 0,
+   "holes_total": 0,
+   "components_n": 1,
+   "edge_keyness_mean": -39.73,
+   "edge_keyness_p90": -30.0,
+   "edge_keyness_max": -19.0,
+   "chroma_key": "#00FF00",
+   "raw_key": {
+    "leftover_bg_px": 0,
+    "residual_chroma_px": 0,
+    "spill_px": 0,
+    "holes_total": 0,
+    "components_n": 1,
+    "pinholes_filled_px": 0,
+    "holes_filled_dark": [],
+    "edge_keyness_max": -17.0
+   },
+   "fit": {
+    "src_content": [
+     457,
+     589
+    ],
+    "scale": [
+     0.3939,
+     0.3973
+    ],
+    "ring_despill_px": 615,
+    "silhouette_iou_vs_rig_shield": 0.9892
+   }
+  }
+ },
+ "qa": {
+  "all_pass": true,
+  "criteria": "잔여 크로마 0px · 스필 0px · 내부 구멍 0 · 단일 컴포넌트(8-연결) · 투명 RGBA · 보더 클리핑 0"
+ },
+ "design_notes": "자홍·백금 결투신 갑옷 + 황금 월계관/날개 투구 + 신화 레이피어/장검 + 자홍 결투 방패"
+}

@@ -1,0 +1,230 @@
+{
+ "title": "동료 외형 파츠 — al20 투기장 챔피언 (L 전설)",
+ "game": "심연의 파편 : 균열 키우기",
+ "created": "2026-12-31",
+ "batch": "allies-parts batch 3 (L4+M3=7종)",
+ "ally": {
+  "id": "al20",
+  "name": "투기장 챔피언",
+  "rarity": "L",
+  "rarity_label": "전설",
+  "tag": "PVP",
+  "skill": "보호막 파괴 돌진",
+  "color": "#f472b6",
+  "icon": "🏆",
+  "weapon_slot": "great",
+  "weapon_desc": "챔피언 거대 검 (rig great 슬롯)",
+  "parts": [
+   "torso",
+   "helm",
+   "weapon"
+  ]
+ },
+ "base_reference": "main @ 8ef9d9078c2ba91b7ce57e85b5af787eb3829b35 v2/hero/rig mannequin (torso 183×230 · helm 306×314 · great 172×518 · sword_c 85×326 · spear 169×817 · shield 182×236) · face_idle.png 264×269",
+ "chroma_key": "#00FF00",
+ "pipeline": "images --edit(rig ref 1024 chroma) → key_rgba → despill_boundary_ring → cleanup_components → bleed_edge_colors (1024 raw) → fill_large_holes(dark outline tone) → rig fit (torso 181×228@(1,1) / helm MAP+adj / shield 180×234@(1,1) / weapon 843px content+10px pad / spear slim 843px) → final despill+bleed",
+ "rig_fit": {
+  "torso": {
+   "H": 230,
+   "fx": 0.5,
+   "fy": 0.92783,
+   "origin": [
+    91.5,
+    213.4
+   ]
+  },
+  "helm": {
+   "H": 314,
+   "ax": 0.60784,
+   "ay": 0.76433,
+   "origin": [
+    141.0,
+    170.0
+   ],
+   "open": [
+    186.0,
+    240.0
+   ],
+   "face_center_px": [
+    186,
+    240
+   ],
+   "fit_adj_about_face_center": {
+    "k": 0.9852,
+    "dx": -0.16,
+    "dy": -3.22
+   }
+  },
+  "weapon": {
+   "slot": "great",
+   "H": 518,
+   "fx": 0.498,
+   "fy": 0.84784
+  }
+ },
+ "files": {
+  "torso": {
+   "path": "prod-parts/allies-parts/al20/png/torso.png",
+   "raw": "prod-parts/allies-parts/al20/raw/torso.png",
+   "size": [
+    183,
+    230
+   ],
+   "mode": "RGBA",
+   "bytes": 94620,
+   "sha256": "ddd44fe6780d9ec1b1a48880f595cc2506160f151470b4a84bb549b6ff2b264e",
+   "raw_sha256": "85e501f5e5af3857febebca54869968d320c9e58d8871ffb4f4f1c303c77878a",
+   "bbox": [
+    1,
+    1,
+    182,
+    229
+   ],
+   "solid_px": 32903,
+   "residual_chroma_px": 0,
+   "spill_px": 0,
+   "leftover_bg_px": 0,
+   "holes_total": 0,
+   "components_n": 1,
+   "edge_keyness_mean": -44.46,
+   "edge_keyness_p90": -36.0,
+   "edge_keyness_max": -25.0,
+   "chroma_key": "#00FF00",
+   "raw_key": {
+    "leftover_bg_px": 0,
+    "residual_chroma_px": 0,
+    "spill_px": 0,
+    "holes_total": 0,
+    "components_n": 1,
+    "pinholes_filled_px": 0,
+    "holes_filled_dark": [],
+    "edge_keyness_max": -17.0
+   },
+   "fit": {
+    "src_content": [
+     571,
+     636
+    ],
+    "scale": [
+     0.317,
+     0.3585
+    ],
+    "ring_despill_px": 893,
+    "silhouette_iou_vs_rig_torso": 0.8595
+   }
+  },
+  "helm": {
+   "path": "prod-parts/allies-parts/al20/png/helm.png",
+   "raw": "prod-parts/allies-parts/al20/raw/helm.png",
+   "size": [
+    306,
+    314
+   ],
+   "mode": "RGBA",
+   "bytes": 121251,
+   "sha256": "1be181b8c13018ae5c3721346a60e3007d2197167bcb676182028349b5d589b0",
+   "raw_sha256": "be6e4c91d38382a7c98f6bfbe4d94afc07b6502c3b92832cd2726b8388ec5e74",
+   "bbox": [
+    1,
+    1,
+    301,
+    307
+   ],
+   "solid_px": 41127,
+   "residual_chroma_px": 0,
+   "spill_px": 0,
+   "leftover_bg_px": 0,
+   "holes_total": 0,
+   "components_n": 1,
+   "edge_keyness_mean": -31.44,
+   "edge_keyness_p90": -26.0,
+   "edge_keyness_max": -20.0,
+   "chroma_key": "#00FF00",
+   "raw_key": {
+    "leftover_bg_px": 0,
+    "residual_chroma_px": 0,
+    "spill_px": 0,
+    "holes_total": 0,
+    "components_n": 1,
+    "pinholes_filled_px": 0,
+    "holes_filled_dark": [],
+    "edge_keyness_max": -15.0
+   },
+   "fit": {
+    "bbox": [
+     1,
+     1,
+     301,
+     307
+    ],
+    "border_px": 0,
+    "adj": {
+     "k": 0.9852,
+     "dx": -0.16,
+     "dy": -3.22
+    },
+    "ring_despill_px": 1088,
+    "silhouette_iou_vs_rig_helm": 0.901,
+    "open_core_px": 10153,
+    "open_core_opaque_px": 0,
+    "open_core_transparent_frac": 1.0
+   }
+  },
+  "weapon": {
+   "path": "prod-parts/allies-parts/al20/png/weapon.png",
+   "raw": "prod-parts/allies-parts/al20/raw/weapon.png",
+   "size": [
+    339,
+    863
+   ],
+   "mode": "RGBA",
+   "bytes": 266912,
+   "sha256": "bcf26aa3f6cdee5c748ebc32fd6615fd5a1cc6d070c36102a77f3cd3f8b3a379",
+   "raw_sha256": "96714337e39835db3a048d7b554d17d97b91d238f9523778d5bf757aa14a1d6b",
+   "bbox": [
+    10,
+    10,
+    329,
+    853
+   ],
+   "solid_px": 106702,
+   "residual_chroma_px": 0,
+   "spill_px": 0,
+   "leftover_bg_px": 0,
+   "holes_total": 0,
+   "components_n": 1,
+   "edge_keyness_mean": -36.11,
+   "edge_keyness_p90": -27.0,
+   "edge_keyness_max": -12.0,
+   "chroma_key": "#00FF00",
+   "raw_key": {
+    "leftover_bg_px": 0,
+    "residual_chroma_px": 0,
+    "spill_px": 0,
+    "holes_total": 0,
+    "components_n": 1,
+    "pinholes_filled_px": 0,
+    "holes_filled_dark": [],
+    "edge_keyness_max": -18.0
+   },
+   "fit": {
+    "src_content": [
+     336,
+     887
+    ],
+    "scale": 0.95039,
+    "content": [
+     319,
+     843
+    ],
+    "aspect": 0.3784,
+    "ring_despill_px": 1108
+   }
+  }
+ },
+ "qa": {
+  "all_pass": true,
+  "criteria": "잔여 크로마 0px · 스필 0px · 내부 구멍 0 · 단일 컴포넌트(8-연결) · 투명 RGBA · 보더 클리핑 0"
+ },
+ "design_notes": "로즈핑크·금장 챔피언 흉갑 + 황금 갈기 투구 + 챔피언 거대 검"
+}

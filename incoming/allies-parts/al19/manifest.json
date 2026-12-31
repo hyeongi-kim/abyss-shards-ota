@@ -1,0 +1,302 @@
+{
+ "title": "동료 외형 파츠 — al19 서리 발키리 (L 전설)",
+ "game": "심연의 파편 : 균열 키우기",
+ "created": "2026-12-31",
+ "batch": "allies-parts batch 3 (L4+M3=7종)",
+ "ally": {
+  "id": "al19",
+  "name": "서리 발키리",
+  "rarity": "L",
+  "rarity_label": "전설",
+  "tag": "악몽",
+  "skill": "빙결 보호막",
+  "color": "#93c5fd",
+  "icon": "❄️",
+  "weapon_slot": "spear",
+  "weapon_desc": "얼음 결정 슬림 창 (rig spear 슬롯, 843px 슬림 정규화 자루 16·창날 42·길이 218) + 서리 카이트 방패",
+  "parts": [
+   "torso",
+   "helm",
+   "weapon",
+   "shield"
+  ]
+ },
+ "base_reference": "main @ 8ef9d9078c2ba91b7ce57e85b5af787eb3829b35 v2/hero/rig mannequin (torso 183×230 · helm 306×314 · great 172×518 · sword_c 85×326 · spear 169×817 · shield 182×236) · face_idle.png 264×269",
+ "chroma_key": "#FF00FF",
+ "pipeline": "images --edit(rig ref 1024 chroma) → key_rgba → despill_boundary_ring → cleanup_components → bleed_edge_colors (1024 raw) → fill_large_holes(dark outline tone) → rig fit (torso 181×228@(1,1) / helm MAP+adj / shield 180×234@(1,1) / weapon 843px content+10px pad / spear slim 843px) → final despill+bleed",
+ "rig_fit": {
+  "torso": {
+   "H": 230,
+   "fx": 0.5,
+   "fy": 0.92783,
+   "origin": [
+    91.5,
+    213.4
+   ]
+  },
+  "helm": {
+   "H": 314,
+   "ax": 0.60784,
+   "ay": 0.76433,
+   "origin": [
+    141.0,
+    170.0
+   ],
+   "open": [
+    186.0,
+    240.0
+   ],
+   "face_center_px": [
+    186,
+    240
+   ],
+   "fit_adj_about_face_center": {
+    "k": 0.9682,
+    "dx": 7.3,
+    "dy": -6.86
+   }
+  },
+  "weapon": {
+   "slot": "spear",
+   "H": 817,
+   "fx": 0.5,
+   "fy": 0.52898
+  },
+  "shield": {
+   "slot": "shield",
+   "H": 236,
+   "fx": 0.50154,
+   "fy": 0.45763
+  }
+ },
+ "files": {
+  "torso": {
+   "path": "prod-parts/allies-parts/al19/png/torso.png",
+   "raw": "prod-parts/allies-parts/al19/raw/torso.png",
+   "size": [
+    183,
+    230
+   ],
+   "mode": "RGBA",
+   "bytes": 90056,
+   "sha256": "c9fee82ec1c6242ec35873138ecb50ccf4efdf968d22fe384a8f4ed019dbf454",
+   "raw_sha256": "7f3fbae28df7b5b46b8576b6d6819e9f1391309b63228dfad4aa91282419bc53",
+   "bbox": [
+    1,
+    1,
+    182,
+    229
+   ],
+   "solid_px": 33136,
+   "residual_chroma_px": 0,
+   "spill_px": 0,
+   "leftover_bg_px": 0,
+   "holes_total": 0,
+   "components_n": 1,
+   "edge_keyness_mean": -0.05,
+   "edge_keyness_p90": 3.0,
+   "edge_keyness_max": 6.0,
+   "chroma_key": "#FF00FF",
+   "raw_key": {
+    "leftover_bg_px": 0,
+    "residual_chroma_px": 0,
+    "spill_px": 0,
+    "holes_total": 0,
+    "components_n": 1,
+    "pinholes_filled_px": 0,
+    "holes_filled_dark": [],
+    "edge_keyness_max": 6.0
+   },
+   "fit": {
+    "src_content": [
+     554,
+     630
+    ],
+    "scale": [
+     0.3267,
+     0.3619
+    ],
+    "ring_despill_px": 89,
+    "silhouette_iou_vs_rig_torso": 0.9036
+   }
+  },
+  "helm": {
+   "path": "prod-parts/allies-parts/al19/png/helm.png",
+   "raw": "prod-parts/allies-parts/al19/raw/helm.png",
+   "size": [
+    306,
+    314
+   ],
+   "mode": "RGBA",
+   "bytes": 133683,
+   "sha256": "0a437ba5b7aec7d2b50037e74ab52e087c15a1e2befeea7b1adb996847d74561",
+   "raw_sha256": "1f2f601804db6f0b70bbc93a22df2c578a4aa972b3281ca0bf1b4882910b0072",
+   "bbox": [
+    5,
+    6,
+    305,
+    302
+   ],
+   "solid_px": 49933,
+   "residual_chroma_px": 0,
+   "spill_px": 0,
+   "leftover_bg_px": 0,
+   "holes_total": 0,
+   "components_n": 1,
+   "edge_keyness_mean": -8.73,
+   "edge_keyness_p90": 1.0,
+   "edge_keyness_max": 6.0,
+   "chroma_key": "#FF00FF",
+   "raw_key": {
+    "leftover_bg_px": 0,
+    "residual_chroma_px": 0,
+    "spill_px": 0,
+    "holes_total": 1,
+    "components_n": 1,
+    "pinholes_filled_px": 164,
+    "holes_filled_dark": [
+     {
+      "area": 1142,
+      "cx": 484,
+      "cy": 331,
+      "fill_rgb": [
+       43,
+       20,
+       15
+      ]
+     }
+    ],
+    "edge_keyness_max": 6.0
+   },
+   "fit": {
+    "bbox": [
+     5,
+     6,
+     305,
+     302
+    ],
+    "border_px": 0,
+    "adj": {
+     "k": 0.9682,
+     "dx": 7.3,
+     "dy": -6.86
+    },
+    "ring_despill_px": 1069,
+    "silhouette_iou_vs_rig_helm": 0.6627,
+    "open_core_px": 10153,
+    "open_core_opaque_px": 140,
+    "open_core_transparent_frac": 0.9862
+   }
+  },
+  "weapon": {
+   "path": "prod-parts/allies-parts/al19/png/weapon.png",
+   "raw": "prod-parts/allies-parts/al19/raw/weapon.png",
+   "size": [
+    62,
+    843
+   ],
+   "mode": "RGBA",
+   "bytes": 38255,
+   "sha256": "58246b15e247d0ead59fd1c0b329d4c4399b12c28152d8ef101cd12398090e2e",
+   "raw_sha256": "c91fe7f4007a7f475fb2d159803f7e0ad3c76bda591cfe2ffd98a829be9423fc",
+   "bbox": [
+    10,
+    12,
+    52,
+    831
+   ],
+   "solid_px": 16199,
+   "residual_chroma_px": 0,
+   "spill_px": 0,
+   "leftover_bg_px": 0,
+   "holes_total": 0,
+   "components_n": 1,
+   "edge_keyness_mean": -16.29,
+   "edge_keyness_p90": -6.0,
+   "edge_keyness_max": 1.0,
+   "chroma_key": "#FF00FF",
+   "raw_key": {
+    "leftover_bg_px": 0,
+    "residual_chroma_px": 0,
+    "spill_px": 0,
+    "holes_total": 0,
+    "components_n": 1,
+    "pinholes_filled_px": 0,
+    "holes_filled_dark": [],
+    "edge_keyness_max": 5.0
+   },
+   "fit": {
+    "content": [
+     42,
+     823
+    ],
+    "final": [
+     62,
+     843
+    ],
+    "shaft_w": 16.0,
+    "blade_w": 42,
+    "blade_len": 218,
+    "src_head_px": 287,
+    "src_shaft_w": 16.0,
+    "src_blade_w": 56,
+    "ring_despill_px": 495
+   }
+  },
+  "shield": {
+   "path": "prod-parts/allies-parts/al19/png/shield.png",
+   "raw": "prod-parts/allies-parts/al19/raw/shield.png",
+   "size": [
+    182,
+    236
+   ],
+   "mode": "RGBA",
+   "bytes": 92679,
+   "sha256": "3950823f2193ba35502a2d2ea3f0c9f6e9112beded2b4073bfdeb173a179caf1",
+   "raw_sha256": "fc29d0b3144be1c46cf1c0f503865723a2f47f93f38860cc0b8fac7f8e19e020",
+   "bbox": [
+    1,
+    1,
+    181,
+    235
+   ],
+   "solid_px": 31131,
+   "residual_chroma_px": 0,
+   "spill_px": 0,
+   "leftover_bg_px": 0,
+   "holes_total": 0,
+   "components_n": 1,
+   "edge_keyness_mean": -6.98,
+   "edge_keyness_p90": 0.0,
+   "edge_keyness_max": 5.0,
+   "chroma_key": "#FF00FF",
+   "raw_key": {
+    "leftover_bg_px": 0,
+    "residual_chroma_px": 0,
+    "spill_px": 0,
+    "holes_total": 0,
+    "components_n": 1,
+    "pinholes_filled_px": 0,
+    "holes_filled_dark": [],
+    "edge_keyness_max": 6.0
+   },
+   "fit": {
+    "src_content": [
+     461,
+     590
+    ],
+    "scale": [
+     0.3905,
+     0.3966
+    ],
+    "ring_despill_px": 552,
+    "silhouette_iou_vs_rig_shield": 0.9781
+   }
+  }
+ },
+ "qa": {
+  "all_pass": true,
+  "criteria": "잔여 크로마 0px · 스필 0px · 내부 구멍 0 · 단일 컴포넌트(8-연결) · 투명 RGBA · 보더 클리핑 0"
+ },
+ "design_notes": "은백·빙청 발키리 갑옷 + 흰 날개 서리 발키리 투구 + 얼음 결정 슬림 창 + 서리 카이트 방패"
+}

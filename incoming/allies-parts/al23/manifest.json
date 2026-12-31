@@ -1,0 +1,230 @@
+{
+ "title": "동료 외형 파츠 — al23 혼돈의 마왕 (M 신화)",
+ "game": "심연의 파편 : 균열 키우기",
+ "created": "2026-12-31",
+ "batch": "allies-parts batch 3 (L4+M3=7종)",
+ "ally": {
+  "id": "al23",
+  "name": "혼돈의 마왕",
+  "rarity": "M",
+  "rarity_label": "신화",
+  "tag": "사냥",
+  "skill": "전 화면 폭발 군단",
+  "color": "#dc2626",
+  "icon": "👑",
+  "weapon_slot": "great",
+  "weapon_desc": "진홍 균열 혼돈 대검 (rig great 슬롯)",
+  "parts": [
+   "torso",
+   "helm",
+   "weapon"
+  ]
+ },
+ "base_reference": "main @ 8ef9d9078c2ba91b7ce57e85b5af787eb3829b35 v2/hero/rig mannequin (torso 183×230 · helm 306×314 · great 172×518 · sword_c 85×326 · spear 169×817 · shield 182×236) · face_idle.png 264×269",
+ "chroma_key": "#00FF00",
+ "pipeline": "images --edit(rig ref 1024 chroma) → key_rgba → despill_boundary_ring → cleanup_components → bleed_edge_colors (1024 raw) → fill_large_holes(dark outline tone) → rig fit (torso 181×228@(1,1) / helm MAP+adj / shield 180×234@(1,1) / weapon 843px content+10px pad / spear slim 843px) → final despill+bleed",
+ "rig_fit": {
+  "torso": {
+   "H": 230,
+   "fx": 0.5,
+   "fy": 0.92783,
+   "origin": [
+    91.5,
+    213.4
+   ]
+  },
+  "helm": {
+   "H": 314,
+   "ax": 0.60784,
+   "ay": 0.76433,
+   "origin": [
+    141.0,
+    170.0
+   ],
+   "open": [
+    186.0,
+    240.0
+   ],
+   "face_center_px": [
+    186,
+    240
+   ],
+   "fit_adj_about_face_center": {
+    "k": 0.9386,
+    "dx": -1.66,
+    "dy": -6.13
+   }
+  },
+  "weapon": {
+   "slot": "great",
+   "H": 518,
+   "fx": 0.498,
+   "fy": 0.84784
+  }
+ },
+ "files": {
+  "torso": {
+   "path": "prod-parts/allies-parts/al23/png/torso.png",
+   "raw": "prod-parts/allies-parts/al23/raw/torso.png",
+   "size": [
+    183,
+    230
+   ],
+   "mode": "RGBA",
+   "bytes": 73336,
+   "sha256": "7e3ac92f0ee8dd25fd6fd9bb1e496f3c71fc100221e6aa8effefb32d842ca8df",
+   "raw_sha256": "db9e3f45dcdc0b7164f96bb058174508e9ca6ba74ff6885bc78daa76a5fc1914",
+   "bbox": [
+    1,
+    1,
+    182,
+    229
+   ],
+   "solid_px": 28047,
+   "residual_chroma_px": 0,
+   "spill_px": 0,
+   "leftover_bg_px": 0,
+   "holes_total": 0,
+   "components_n": 1,
+   "edge_keyness_mean": -19.37,
+   "edge_keyness_p90": -12.0,
+   "edge_keyness_max": -10.0,
+   "chroma_key": "#00FF00",
+   "raw_key": {
+    "leftover_bg_px": 0,
+    "residual_chroma_px": 0,
+    "spill_px": 0,
+    "holes_total": 0,
+    "components_n": 1,
+    "pinholes_filled_px": 0,
+    "holes_filled_dark": [],
+    "edge_keyness_max": -7.0
+   },
+   "fit": {
+    "src_content": [
+     641,
+     775
+    ],
+    "scale": [
+     0.2824,
+     0.2942
+    ],
+    "ring_despill_px": 414,
+    "silhouette_iou_vs_rig_torso": 0.8052
+   }
+  },
+  "helm": {
+   "path": "prod-parts/allies-parts/al23/png/helm.png",
+   "raw": "prod-parts/allies-parts/al23/raw/helm.png",
+   "size": [
+    306,
+    314
+   ],
+   "mode": "RGBA",
+   "bytes": 106704,
+   "sha256": "a068db82e2143a63896e0841d4ddac87f9767b9448f67d5f9b590c2e50b71084",
+   "raw_sha256": "3ebb6d6a5db184907f6ad7f0ff4d64c8f67a274e78b5e9fe5babafa1121ce4ad",
+   "bbox": [
+    47,
+    1,
+    305,
+    309
+   ],
+   "solid_px": 39228,
+   "residual_chroma_px": 0,
+   "spill_px": 0,
+   "leftover_bg_px": 0,
+   "holes_total": 0,
+   "components_n": 1,
+   "edge_keyness_mean": -26.7,
+   "edge_keyness_p90": -13.0,
+   "edge_keyness_max": -7.0,
+   "chroma_key": "#00FF00",
+   "raw_key": {
+    "leftover_bg_px": 0,
+    "residual_chroma_px": 0,
+    "spill_px": 0,
+    "holes_total": 0,
+    "components_n": 1,
+    "pinholes_filled_px": 0,
+    "holes_filled_dark": [],
+    "edge_keyness_max": -5.0
+   },
+   "fit": {
+    "bbox": [
+     47,
+     1,
+     305,
+     309
+    ],
+    "border_px": 0,
+    "adj": {
+     "k": 0.9386,
+     "dx": -1.66,
+     "dy": -6.13
+    },
+    "ring_despill_px": 954,
+    "silhouette_iou_vs_rig_helm": 0.6265,
+    "open_core_px": 10153,
+    "open_core_opaque_px": 237,
+    "open_core_transparent_frac": 0.9767
+   }
+  },
+  "weapon": {
+   "path": "prod-parts/allies-parts/al23/png/weapon.png",
+   "raw": "prod-parts/allies-parts/al23/raw/weapon.png",
+   "size": [
+    333,
+    863
+   ],
+   "mode": "RGBA",
+   "bytes": 256218,
+   "sha256": "0326f489bf087dd5360b76f35c56fd205097484a86c3d8a4bf4c03387e86ff3c",
+   "raw_sha256": "d2d6bf8ba0b33cc9bdbbdcd4790613c9386a5202293854c9fabb59e1a08a05fa",
+   "bbox": [
+    10,
+    10,
+    323,
+    853
+   ],
+   "solid_px": 106764,
+   "residual_chroma_px": 0,
+   "spill_px": 0,
+   "leftover_bg_px": 0,
+   "holes_total": 0,
+   "components_n": 1,
+   "edge_keyness_mean": -11.39,
+   "edge_keyness_p90": -6.0,
+   "edge_keyness_max": -1.0,
+   "chroma_key": "#00FF00",
+   "raw_key": {
+    "leftover_bg_px": 0,
+    "residual_chroma_px": 0,
+    "spill_px": 0,
+    "holes_total": 0,
+    "components_n": 1,
+    "pinholes_filled_px": 0,
+    "holes_filled_dark": [],
+    "edge_keyness_max": 1.0
+   },
+   "fit": {
+    "src_content": [
+     320,
+     861
+    ],
+    "scale": 0.97909,
+    "content": [
+     313,
+     843
+    ],
+    "aspect": 0.3713,
+    "ring_despill_px": 390
+   }
+  }
+ },
+ "qa": {
+  "all_pass": true,
+  "criteria": "잔여 크로마 0px · 스필 0px · 내부 구멍 0 · 단일 컴포넌트(8-연결) · 투명 RGBA · 보더 클리핑 0"
+ },
+ "design_notes": "진홍·흑요석 마왕 갑옷 + 대형 마왕 뿔 왕관 투구 + 진홍 균열 혼돈 대검 (균열은 칼날 위 음각만, 불꽃/파티클 없음)"
+}
