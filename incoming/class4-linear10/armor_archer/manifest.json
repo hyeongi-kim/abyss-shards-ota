@@ -1,0 +1,1465 @@
+{
+ "pack": "prod-parts/equip-linear-10/armor_archer",
+ "title": "《심연의 파편 : 균열 키우기》 4직업 확장 — 궁수 경갑 (armor_archer) 10등급(gi0→gi9) 1줄 순차 진화 (NO CAPE)",
+ "generated": "2026-12-31",
+ "chain_rule": "gi0 은 기존 prod-parts/equip-linear-10/armor/png/armor_gi0.png(= torso_34 규격) 를 타깃 키 배경 위에 재합성한 레퍼런스 1장 --edit. gi1..gi9 는 매 단계 직전 gi(n-1) 의 raw 를 크로마키로 뽑아 다음 타깃 키 배경 위에 재합성한 1장만 --edit 입력으로 사용 (다른 레퍼런스 없음). 직전 단계 RGBA 를 목표 높이 비율(armor 64→90%)에 맞춰 중앙 확대 재합성(최소 1.004×, 최대 1004px) → 크기 단조 증가 보장.",
+ "generator": "images CLI (1024x1024 RGB) → 자동 크로마키(키 자동 감지: magenta #FF00FF 기본 / green #00FF00 예외 gi6·gi7·gi9) → 언프리멀티플라이·디스필 → 엣지 링 키틴트 디스필(despill_boundary_ring) → bleed_edge_colors → 알파 bbox + 10px 패딩 트림 RGBA PNG",
+ "output_layout": "prod-parts/equip-linear-10/armor_archer/{raw,png}/armor_archer_gi{0..9}.png + manifest.json",
+ "armor_spec": "전 10장 기존 armor_gi0.png / prod-parts/v1/png/torso_34.png 와 동일한 3/4 우향 시선(근접 암홀=화면 왼쪽)·V넥 넥라인·양 암홀 열림·벨트 매듭+두 자락·왼쪽 트임 밑단 규격 유지 (소매·목·머리·팔·망토 없음, 피부 없음)",
+ "chroma_key_table": {
+  "0": "magenta #FF00FF",
+  "1": "magenta #FF00FF",
+  "2": "magenta #FF00FF",
+  "3": "magenta #FF00FF",
+  "4": "magenta #FF00FF",
+  "5": "magenta #FF00FF",
+  "6": "green #00FF00",
+  "7": "green #00FF00",
+  "8": "magenta #FF00FF",
+  "9": "green #00FF00"
+ },
+ "chroma_key_note": "gi0~gi5 · gi8 = magenta #FF00FF (기본). gi6(진홍 룬·광택) · gi7(진홍·금) · gi9(심연 보라·청록) = green #00FF00 예외. 전 30장 언프리멀티플라이+디스필+링 디스필+bleed_edge_colors 적용.",
+ "ladder": {
+  "0": {
+   "ko": "낡음/일반",
+   "en": "worn common",
+   "added_ko": "기초 — 낡고 긁힌 올리브 갈색 가죽 경갑 조끼(torso_34/armor_gi0 규격) · 사선 가슴 가죽 스트랩 · 가죽 벨트 매듭 띠 · 가죽 패치 (금속·장식 0)",
+   "description_en": "worn common archer light armor in the exact cut of armor_gi0.png (3/4 view turned to the viewer's right, near armhole on the viewer's left fully visible, V-notch neckline with center slit, wide armholes, waist belt with oval knot and two hanging tails at front-left, split hem at bottom-left); scuffed dull olive-brown rough leather light vest with a plain worn diagonal leather strap running across the chest from the viewer's left shoulder to the right waist, worn leather belt tied in a knot (no metal buckle), a couple of stitched leather patches and a small stitched tear — no rivets, no metal plates, no gem, no trim",
+   "key": "magenta #FF00FF"
+  },
+  "1": {
+   "ko": "튼튼",
+   "en": "sturdy",
+   "added_ko": "깔끔한 황갈색 가죽 경갑(박음질 이음새) · 철 링 버클 사선 가슴 스트랩 · 가죽 벨트 + 무광 철 버클 · 넥라인·암홀 가죽 바인딩 · 철 리벳 소량",
+   "description_en": "sturdy archer light leather armor: neat clean tan-brown leather vest with stitched panel seams, the diagonal chest strap becomes a neat stitched brown leather bandolier strap with a plain iron ring buckle, clean brown leather waist belt with a plain iron buckle keeping the knot and two tails, stitched leather binding around the neckline and both armholes, a few plain iron rivets along the shoulder seams and a narrow stitched leather band along the hem — no bronze trim, no plate armor, no gem",
+   "key": "magenta #FF00FF"
+  },
+  "2": {
+   "ko": "고급",
+   "en": "advanced",
+   "added_ko": "황갈 가죽 + 청동 리벳·테두리 · 청동 사선 가슴 스트랩(버클·스터드 3) · 양어깨 청동테 잎-shaped 가죽 견갑 덧댐 · 청동 버클 벨트 · 청동 깃털·잎 엠블럼 (보석 0)",
+   "description_en": "advanced bronze-trimmed archer light armor: warm tan-brown leather vest with rows of round bronze rivets along the neckline, both armholes, hem and panel seams; bronze-trimmed stitched leather binding around neckline and armholes; the diagonal chest strap lined with bronze edge trim, a shaped bronze center buckle and three bronze studs; small bronze-rimmed leather leaf-shaped shoulder caps on each outer shoulder edge (armholes stay open); bronze-trimmed belt with shaped bronze buckle and rivets keeping knot and tails; small bronze feather/leaf emblems on the chest strap ends — no gem, no plate breastplate",
+   "key": "magenta #FF00FF"
+  },
+  "3": {
+   "ko": "희귀",
+   "en": "rare",
+   "added_ko": "강철빛 청회색 가죽 + 상흉 청강철 흉갑 판(중앙 능선) · 양어깨 단일 청강철 견갑(암홀 유지) · 넥라인·암홀·밑단 청강철 베벨 테두리 · 청강철 버클 사선 스트랩 · 청강철 판 벨트 · 은청 깃털선 자수 (보석 0)",
+   "description_en": "rare blue-steel archer light armor: steel-blue leather vest with a fitted light blue-steel chest plate panel over the upper chest (riveted, raised center ridge), a single curved blue-steel pauldron plate on each outer shoulder edge (armholes stay open), beveled blue-steel reinforcement band around the neckline, both armholes and the bottom hem with small bronze rivets, the diagonal chest strap with blue-steel buckle plates, blue-steel plates over the belt with shaped blue-steel buckle keeping knot and tails, pale silver-blue stitched feather-line embroidery along the hem — no gem, no gold, no glow",
+   "key": "magenta #FF00FF"
+  },
+  "4": {
+   "ko": "영웅",
+   "en": "hero",
+   "added_ko": "2겹 은강철 겹견갑 + 은 깃털 장식 · 은강철 흉갑 판(중앙 능선·리벳 테두리) · 상흉 중앙 푸른 보석 1개 · 은강철 넥 칼라 링 · 은 버클 사선 스트랩 · 은테 두정판 + 은 버클 벨트",
+   "description_en": "hero silver-steel archer light armor: layered silver-steel pauldrons (two overlapping curved plates per shoulder) with small silver feather ornaments, fitted polished silver-steel breastplate panel over the chest with raised central ridge and riveted silver trim, one faceted light-blue diamond gem in a silver setting at the upper chest below the neckline, thick silver-steel collar ring with rivets, silver buckle on the diagonal chest strap, silver-edged leather skirt tassets hanging from the belt, silver-trimmed navy leather belt with shaped silver buckle keeping knot and tails — single blue gem, no gold, no glow",
+   "key": "magenta #FF00FF"
+  },
+  "5": {
+   "ko": "고대",
+   "en": "ancient",
+   "added_ko": "흑철 흉갑·견갑·칼라·두정판 전환 + 금 테두리 · 가슴판 금 테두리 선 + 고대 금 룬 각인 시작 · 호박금 보석 1개(금 세팅) · 흑회색 가죽·금인장 · 금테 버클·사선 스트랩",
+   "description_en": "ancient black-iron and gold archer light armor: black iron/charcoal steel breastplate, layered pauldrons, collar ring and tassets all outlined with gold trim, thin gold border line around the chest plate plus the first short row of angular ancient gold rune glyphs along the central ridge, one faceted amber-gold gem in a gold setting at the upper chest center, dark slate-charcoal leather underneath with gold-stamped edges, gold-trimmed black iron buckle and gold-trimmed diagonal chest strap buckle keeping the knot and tails — black iron + gold only",
+   "key": "magenta #FF00FF"
+  },
+  "6": {
+   "ko": "전설",
+   "en": "legendary",
+   "added_ko": "진홍 에나멜 흉갑·견갑 + 화려한 금 테두리 · 가슴판 진홍 발광 룬 각인(능선·양옆 바람 스크롤) · 대형 진홍 보석 + 견갑 보석 스터드 · 견갑 금 깃털 끝 · 높은 금테 진홍 칼라 · 진홍 두정판 · 진홍·금 버클",
+   "description_en": "legendary crimson-gold archer light armor: deep crimson-enameled breastplate and layered pauldrons framed by lavish gold trim, glowing crimson-red rune engraving across the breastplate (glowing rune line along the central ridge + curved glowing red wind-scroll runes on both sides framed by gold lines), large faceted crimson-red gem in an ornate gold setting at the upper chest center plus small red gem studs on the pauldrons, small gold wing-feather tips on the pauldrons, tall gold-trimmed crimson collar band, crimson tassets with gold trim and pointed lower tips, deep wine-red leather and gold lacing, ornate gold belt buckle with a small red gem keeping the knot and tails, gold-trimmed diagonal chest strap",
+   "key": "green #00FF00"
+  },
+  "7": {
+   "ko": "신화",
+   "en": "mythic",
+   "added_ko": "다층 룬(중앙 룬 원 + 동심 금 룬 링 + 보조 룬 + 견갑 룬) · 2단 날개 깃털 스파이크 견갑 · 더 큰 진홍 보석 + 붉은 보석 2개 · 필리그리 봉우리 칼라 · 길어진 겹 두정판 · 대형 금 버클",
+   "description_en": "mythic crimson-gold archer light armor: multi-layered rune engraving — large central glowing crimson rune circle/crest with concentric gold rune rings plus an outer ring of smaller crimson glyphs and runes on both pauldrons, larger layered pauldrons with sharp upward-sweeping two-tiered wing-like gold feather spikes and dense gold filigree, larger faceted crimson-red gem in an ornate gold crest setting flanked by two small red gems, tall gold-trimmed crimson collar with gold filigree peaks, longer layered crimson tassets with gold filigree and pointed tips, larger ornate gold belt buckle keeping knot and tails",
+   "key": "green #00FF00"
+  },
+  "8": {
+   "ko": "태초",
+   "en": "primordial",
+   "added_ko": "금백 신광 판금 갑옷 + 금백 발광 룬·태양 문장 · 이중 날개 금백 견갑(상단 큰 날개 + 하단 작은 날개) · 넥 뒤 왕관형 금 크레스트(후광) · 대형 금백 보석 + 소형 금 보석 2개 · 금백 실크·왕관 버클",
+   "description_en": "primordial gold-white archer light armor: radiant pale gold-white / ivory-gold breastplate, layered pauldrons, collar and tassets with brilliant golden sheen and bright white-gold glowing edges, radiant gold-white rune crest with a golden sunburst emblem at the chest center, double pair layered golden-white wing pauldrons (large upper wing + smaller lower wing on each shoulder), crown-shaped golden crest/halo rising behind the collar, large gold-white gem in a gold setting plus two small gold gems, gold-white silk belt with a crown buckle keeping the knot and tails, gold-white diagonal chest strap",
+   "key": "magenta #FF00FF"
+  },
+  "9": {
+   "ko": "심연",
+   "en": "abyss",
+   "added_ko": "금백 판금에 심연 균열 핏줄(보라+청록 핵) · 확장 이중 날개 금백 견갑(보라 트림·높은 스파이크) · 대형 심연 왕관 크레스트 · 대형 코어 보석(보라+청록 균열 핵) + 청록 보석 2개 · 보라 흑가죽·긴 두정판 — 최종 최대·최화려",
+   "description_en": "abyss supreme archer light armor: gold-white supreme plates split by glowing abyssal rift/crack veins (deep violet-purple with bright teal-cyan cores) and branching violet light-cracks across breastplate, pauldrons and tassets, radiant gold-white runes with violet glow, grander layered golden-white wing pauldrons with taller upward wing spikes and dark abyssal-violet inner trim, grand abyssal crown crest, large core gem (violet + teal-cyan rift core) plus two teal gems, dark abyssal-violet leather, long layered tassets with violet cores",
+   "key": "green #00FF00"
+  }
+ },
+ "monotonic": {
+  "tiers": [
+   {
+    "name": "armor_archer_gi0",
+    "gi": 0,
+    "gi_name_ko": "낡음/일반",
+    "content_size": [
+     493,
+     625
+    ],
+    "solid_px": 246023,
+    "area": 308125,
+    "growth": null,
+    "detail": {
+     "sat_frac": 0.3081,
+     "bright_frac": 0.0,
+     "glow_frac": 0.0,
+     "edge_density": 0.1485
+    }
+   },
+   {
+    "name": "armor_archer_gi1",
+    "gi": 1,
+    "gi_name_ko": "튼튼",
+    "content_size": [
+     517,
+     655
+    ],
+    "solid_px": 272464,
+    "area": 338635,
+    "growth": {
+     "vs": "armor_archer_gi0",
+     "w_ratio": 1.0487,
+     "h_ratio": 1.048,
+     "area_ratio": 1.099,
+     "solid_ratio": 1.1075,
+     "strict_w": true,
+     "strict_h": true,
+     "strict_solid": true
+    },
+    "detail": {
+     "sat_frac": 0.4526,
+     "bright_frac": 0.0005,
+     "glow_frac": 0.0,
+     "edge_density": 0.1968
+    }
+   },
+   {
+    "name": "armor_archer_gi2",
+    "gi": 2,
+    "gi_name_ko": "고급",
+    "content_size": [
+     599,
+     686
+    ],
+    "solid_px": 306118,
+    "area": 410914,
+    "growth": {
+     "vs": "armor_archer_gi1",
+     "w_ratio": 1.1586,
+     "h_ratio": 1.0473,
+     "area_ratio": 1.2134,
+     "solid_ratio": 1.1235,
+     "strict_w": true,
+     "strict_h": true,
+     "strict_solid": true
+    },
+    "detail": {
+     "sat_frac": 0.4897,
+     "bright_frac": 0.0109,
+     "glow_frac": 0.0,
+     "edge_density": 0.2616
+    }
+   },
+   {
+    "name": "armor_archer_gi3",
+    "gi": 3,
+    "gi_name_ko": "희귀",
+    "content_size": [
+     646,
+     716
+    ],
+    "solid_px": 337783,
+    "area": 462536,
+    "growth": {
+     "vs": "armor_archer_gi2",
+     "w_ratio": 1.0785,
+     "h_ratio": 1.0437,
+     "area_ratio": 1.1256,
+     "solid_ratio": 1.1034,
+     "strict_w": true,
+     "strict_h": true,
+     "strict_solid": true
+    },
+    "detail": {
+     "sat_frac": 0.035,
+     "bright_frac": 0.0205,
+     "glow_frac": 0.0,
+     "edge_density": 0.2839
+    }
+   },
+   {
+    "name": "armor_archer_gi4",
+    "gi": 4,
+    "gi_name_ko": "영웅",
+    "content_size": [
+     694,
+     749
+    ],
+    "solid_px": 379558,
+    "area": 519806,
+    "growth": {
+     "vs": "armor_archer_gi3",
+     "w_ratio": 1.0743,
+     "h_ratio": 1.0461,
+     "area_ratio": 1.1238,
+     "solid_ratio": 1.1237,
+     "strict_w": true,
+     "strict_h": true,
+     "strict_solid": true
+    },
+    "detail": {
+     "sat_frac": 0.0293,
+     "bright_frac": 0.0374,
+     "glow_frac": 0.0,
+     "edge_density": 0.3261
+    }
+   },
+   {
+    "name": "armor_archer_gi5",
+    "gi": 5,
+    "gi_name_ko": "고대",
+    "content_size": [
+     721,
+     777
+    ],
+    "solid_px": 408905,
+    "area": 560217,
+    "growth": {
+     "vs": "armor_archer_gi4",
+     "w_ratio": 1.0389,
+     "h_ratio": 1.0374,
+     "area_ratio": 1.0777,
+     "solid_ratio": 1.0773,
+     "strict_w": true,
+     "strict_h": true,
+     "strict_solid": true
+    },
+    "detail": {
+     "sat_frac": 0.0567,
+     "bright_frac": 0.0268,
+     "glow_frac": 0.0015,
+     "edge_density": 0.2974
+    }
+   },
+   {
+    "name": "armor_archer_gi6",
+    "gi": 6,
+    "gi_name_ko": "전설",
+    "content_size": [
+     776,
+     826
+    ],
+    "solid_px": 457272,
+    "area": 640976,
+    "growth": {
+     "vs": "armor_archer_gi5",
+     "w_ratio": 1.0763,
+     "h_ratio": 1.0631,
+     "area_ratio": 1.1442,
+     "solid_ratio": 1.1183,
+     "strict_w": true,
+     "strict_h": true,
+     "strict_solid": true
+    },
+    "detail": {
+     "sat_frac": 0.289,
+     "bright_frac": 0.0463,
+     "glow_frac": 0.0019,
+     "edge_density": 0.3572
+    }
+   },
+   {
+    "name": "armor_archer_gi7",
+    "gi": 7,
+    "gi_name_ko": "신화",
+    "content_size": [
+     804,
+     900
+    ],
+    "solid_px": 523828,
+    "area": 723600,
+    "growth": {
+     "vs": "armor_archer_gi6",
+     "w_ratio": 1.0361,
+     "h_ratio": 1.0896,
+     "area_ratio": 1.1289,
+     "solid_ratio": 1.1456,
+     "strict_w": true,
+     "strict_h": true,
+     "strict_solid": true
+    },
+    "detail": {
+     "sat_frac": 0.2965,
+     "bright_frac": 0.059,
+     "glow_frac": 0.0032,
+     "edge_density": 0.3796
+    }
+   },
+   {
+    "name": "armor_archer_gi8",
+    "gi": 8,
+    "gi_name_ko": "태초",
+    "content_size": [
+     888,
+     954
+    ],
+    "solid_px": 560085,
+    "area": 847152,
+    "growth": {
+     "vs": "armor_archer_gi7",
+     "w_ratio": 1.1045,
+     "h_ratio": 1.06,
+     "area_ratio": 1.1707,
+     "solid_ratio": 1.0692,
+     "strict_w": true,
+     "strict_h": true,
+     "strict_solid": true
+    },
+    "detail": {
+     "sat_frac": 0.2692,
+     "bright_frac": 0.2036,
+     "glow_frac": 0.0012,
+     "edge_density": 0.4616
+    }
+   },
+   {
+    "name": "armor_archer_gi9",
+    "gi": 9,
+    "gi_name_ko": "심연",
+    "content_size": [
+     892,
+     966
+    ],
+    "solid_px": 567787,
+    "area": 861672,
+    "growth": {
+     "vs": "armor_archer_gi8",
+     "w_ratio": 1.0045,
+     "h_ratio": 1.0126,
+     "area_ratio": 1.0171,
+     "solid_ratio": 1.0138,
+     "strict_w": true,
+     "strict_h": true,
+     "strict_solid": true
+    },
+    "detail": {
+     "sat_frac": 0.2219,
+     "bright_frac": 0.1652,
+     "glow_frac": 0.0,
+     "edge_density": 0.4793
+    }
+   }
+  ],
+  "monotonic": {
+   "strict_w": true,
+   "strict_h": true,
+   "strict_solid": true,
+   "qa_all_pass": true,
+   "strict_all": true
+  }
+ },
+ "parts": {
+  "armor_archer_gi0": {
+   "raw": "armor_archer/raw/armor_archer_gi0.png",
+   "png": "armor_archer/png/armor_archer_gi0.png",
+   "species": "armor_archer",
+   "gi": 0,
+   "gi_name_ko": "낡음/일반",
+   "gi_name_en": "worn common",
+   "key": "magenta #FF00FF",
+   "chroma_key_reason": "기본 키 #FF00FF (가죽·천·청동·은·흑철+금·금백 — 진홍/보라/청록 번짐 없음)",
+   "raw_size": [
+    1024,
+    1024
+   ],
+   "png_size": [
+    513,
+    645
+   ],
+   "content_size": [
+    493,
+    625
+   ],
+   "content_pct_of_canvas": [
+    48.1,
+    61.0
+   ],
+   "trim_box_raw": [
+    255,
+    189,
+    768,
+    834
+   ],
+   "bbox_raw": [
+    265,
+    199,
+    758,
+    824
+   ],
+   "content_bbox_in_trim": [
+    10,
+    10,
+    503,
+    635
+   ],
+   "pad_px": 10,
+   "solid_px": 246023,
+   "leftover_bg_px": 0,
+   "border_opaque_frac": 0.0,
+   "edge_px": 8582,
+   "edge_keyness_mean": -2.16,
+   "edge_keyness_p90": 1.0,
+   "edge_keyness_mean_legacy_unmix": -32.47,
+   "edge_bleed": true,
+   "ring_despill_px": 2024,
+   "edge_green_artifact_px": 0,
+   "edge_magenta_artifact_px": 14,
+   "chroma_spill_px": 0,
+   "key_fringe_px": 0,
+   "edge_key_tint_px": 14,
+   "pad5_max_alpha": 0,
+   "holes_total": 0,
+   "components_n": 1,
+   "components_top_px": [
+    246023
+   ],
+   "outline_median_px": 10,
+   "outline_mean_px": 36.9,
+   "growth_vs_prev": null,
+   "framing_input": null,
+   "detail_metrics": {
+    "sat_frac": 0.3081,
+    "bright_frac": 0.0,
+    "glow_frac": 0.0,
+    "edge_density": 0.1485
+   },
+   "added_ko": "기초 — 낡고 긁힌 올리브 갈색 가죽 경갑 조끼(torso_34/armor_gi0 규격) · 사선 가슴 가죽 스트랩 · 가죽 벨트 매듭 띠 · 가죽 패치 (금속·장식 0)",
+   "description_en": "worn common archer light armor in the exact cut of armor_gi0.png (3/4 view turned to the viewer's right, near armhole on the viewer's left fully visible, V-notch neckline with center slit, wide armholes, waist belt with oval knot and two hanging tails at front-left, split hem at bottom-left); scuffed dull olive-brown rough leather light vest with a plain worn diagonal leather strap running across the chest from the viewer's left shoulder to the right waist, worn leather belt tied in a knot (no metal buckle), a couple of stitched leather patches and a small stitched tear — no rivets, no metal plates, no gem, no trim",
+   "raw_sha256": "0f860d3f2c24440a61b651849aeef01e563e167456b61661ba206d88f86f3f9e",
+   "png_sha256": "26c1b5fddaaea1c8c3b40d5fab6ab83015862f8c5f4b9d2ef6309111acccf902",
+   "sha256": "26c1b5fddaaea1c8c3b40d5fab6ab83015862f8c5f4b9d2ef6309111acccf902",
+   "qa": {
+    "pass": true,
+    "leftover_bg_px": 0,
+    "chroma_spill_px": 0,
+    "key_fringe_px": 0,
+    "edge_key_tint_px": 14,
+    "holes_total": 0,
+    "components_n": 1,
+    "border_opaque_frac": 0.0,
+    "pad5_max_alpha": 0,
+    "pad_px": 10,
+    "edge_bleed": true,
+    "ring_despill_px": 2024,
+    "edge_keyness_mean": -2.16,
+    "edge_keyness_p90": 1.0,
+    "outline_median_px": 10,
+    "outline_mean_px": 36.9
+   }
+  },
+  "armor_archer_gi1": {
+   "raw": "armor_archer/raw/armor_archer_gi1.png",
+   "png": "armor_archer/png/armor_archer_gi1.png",
+   "species": "armor_archer",
+   "gi": 1,
+   "gi_name_ko": "튼튼",
+   "gi_name_en": "sturdy",
+   "key": "magenta #FF00FF",
+   "chroma_key_reason": "기본 키 #FF00FF (가죽·천·청동·은·흑철+금·금백 — 진홍/보라/청록 번짐 없음)",
+   "raw_size": [
+    1024,
+    1024
+   ],
+   "png_size": [
+    537,
+    675
+   ],
+   "content_size": [
+    517,
+    655
+   ],
+   "content_pct_of_canvas": [
+    50.5,
+    64.0
+   ],
+   "trim_box_raw": [
+    243,
+    174,
+    780,
+    849
+   ],
+   "bbox_raw": [
+    253,
+    184,
+    770,
+    839
+   ],
+   "content_bbox_in_trim": [
+    10,
+    10,
+    527,
+    665
+   ],
+   "pad_px": 10,
+   "solid_px": 272464,
+   "leftover_bg_px": 0,
+   "border_opaque_frac": 0.0,
+   "edge_px": 9664,
+   "edge_keyness_mean": -1.22,
+   "edge_keyness_p90": 1.0,
+   "edge_keyness_mean_legacy_unmix": -38.0,
+   "edge_bleed": true,
+   "ring_despill_px": 2158,
+   "edge_green_artifact_px": 0,
+   "edge_magenta_artifact_px": 71,
+   "chroma_spill_px": 0,
+   "key_fringe_px": 0,
+   "edge_key_tint_px": 71,
+   "pad5_max_alpha": 0,
+   "holes_total": 0,
+   "components_n": 1,
+   "components_top_px": [
+    272464
+   ],
+   "outline_median_px": 10,
+   "outline_mean_px": 41.6,
+   "growth_vs_prev": {
+    "vs": "armor_archer_gi0",
+    "w_ratio": 1.0487,
+    "h_ratio": 1.048,
+    "area_ratio": 1.099,
+    "solid_ratio": 1.1075,
+    "strict_w": true,
+    "strict_h": true,
+    "strict_solid": true
+   },
+   "framing_input": {
+    "prev_content_h": 625,
+    "input_content_h": 654,
+    "zoom": 1.0464
+   },
+   "detail_metrics": {
+    "sat_frac": 0.4526,
+    "bright_frac": 0.0005,
+    "glow_frac": 0.0,
+    "edge_density": 0.1968
+   },
+   "added_ko": "깔끔한 황갈색 가죽 경갑(박음질 이음새) · 철 링 버클 사선 가슴 스트랩 · 가죽 벨트 + 무광 철 버클 · 넥라인·암홀 가죽 바인딩 · 철 리벳 소량",
+   "description_en": "sturdy archer light leather armor: neat clean tan-brown leather vest with stitched panel seams, the diagonal chest strap becomes a neat stitched brown leather bandolier strap with a plain iron ring buckle, clean brown leather waist belt with a plain iron buckle keeping the knot and two tails, stitched leather binding around the neckline and both armholes, a few plain iron rivets along the shoulder seams and a narrow stitched leather band along the hem — no bronze trim, no plate armor, no gem",
+   "raw_sha256": "509c81887afa8f6f576cc0870bac0a39f163ebb5477a615fb277c35696c8bf3d",
+   "png_sha256": "6082dcae420df4d7f66459666f5ebcecd71ae199b7877cc6126771822bf7794b",
+   "sha256": "6082dcae420df4d7f66459666f5ebcecd71ae199b7877cc6126771822bf7794b",
+   "qa": {
+    "pass": true,
+    "leftover_bg_px": 0,
+    "chroma_spill_px": 0,
+    "key_fringe_px": 0,
+    "edge_key_tint_px": 71,
+    "holes_total": 0,
+    "components_n": 1,
+    "border_opaque_frac": 0.0,
+    "pad5_max_alpha": 0,
+    "pad_px": 10,
+    "edge_bleed": true,
+    "ring_despill_px": 2158,
+    "edge_keyness_mean": -1.22,
+    "edge_keyness_p90": 1.0,
+    "outline_median_px": 10,
+    "outline_mean_px": 41.6
+   }
+  },
+  "armor_archer_gi2": {
+   "raw": "armor_archer/raw/armor_archer_gi2.png",
+   "png": "armor_archer/png/armor_archer_gi2.png",
+   "species": "armor_archer",
+   "gi": 2,
+   "gi_name_ko": "고급",
+   "gi_name_en": "advanced",
+   "key": "magenta #FF00FF",
+   "chroma_key_reason": "기본 키 #FF00FF (가죽·천·청동·은·흑철+금·금백 — 진홍/보라/청록 번짐 없음)",
+   "raw_size": [
+    1024,
+    1024
+   ],
+   "png_size": [
+    619,
+    706
+   ],
+   "content_size": [
+    599,
+    686
+   ],
+   "content_pct_of_canvas": [
+    58.5,
+    67.0
+   ],
+   "trim_box_raw": [
+    182,
+    159,
+    801,
+    865
+   ],
+   "bbox_raw": [
+    192,
+    169,
+    791,
+    855
+   ],
+   "content_bbox_in_trim": [
+    10,
+    10,
+    609,
+    696
+   ],
+   "pad_px": 10,
+   "solid_px": 306118,
+   "leftover_bg_px": 0,
+   "border_opaque_frac": 0.0,
+   "edge_px": 11140,
+   "edge_keyness_mean": -2.01,
+   "edge_keyness_p90": 1.0,
+   "edge_keyness_mean_legacy_unmix": -25.88,
+   "edge_bleed": true,
+   "ring_despill_px": 2461,
+   "edge_green_artifact_px": 0,
+   "edge_magenta_artifact_px": 0,
+   "chroma_spill_px": 0,
+   "key_fringe_px": 0,
+   "edge_key_tint_px": 0,
+   "pad5_max_alpha": 0,
+   "holes_total": 0,
+   "components_n": 1,
+   "components_top_px": [
+    306118
+   ],
+   "outline_median_px": 11,
+   "outline_mean_px": 31.3,
+   "growth_vs_prev": {
+    "vs": "armor_archer_gi1",
+    "w_ratio": 1.1586,
+    "h_ratio": 1.0473,
+    "area_ratio": 1.2134,
+    "solid_ratio": 1.1235,
+    "strict_w": true,
+    "strict_h": true,
+    "strict_solid": true
+   },
+   "framing_input": {
+    "prev_content_h": 655,
+    "input_content_h": 685,
+    "zoom": 1.0458
+   },
+   "detail_metrics": {
+    "sat_frac": 0.4897,
+    "bright_frac": 0.0109,
+    "glow_frac": 0.0,
+    "edge_density": 0.2616
+   },
+   "added_ko": "황갈 가죽 + 청동 리벳·테두리 · 청동 사선 가슴 스트랩(버클·스터드 3) · 양어깨 청동테 잎-shaped 가죽 견갑 덧댐 · 청동 버클 벨트 · 청동 깃털·잎 엠블럼 (보석 0)",
+   "description_en": "advanced bronze-trimmed archer light armor: warm tan-brown leather vest with rows of round bronze rivets along the neckline, both armholes, hem and panel seams; bronze-trimmed stitched leather binding around neckline and armholes; the diagonal chest strap lined with bronze edge trim, a shaped bronze center buckle and three bronze studs; small bronze-rimmed leather leaf-shaped shoulder caps on each outer shoulder edge (armholes stay open); bronze-trimmed belt with shaped bronze buckle and rivets keeping knot and tails; small bronze feather/leaf emblems on the chest strap ends — no gem, no plate breastplate",
+   "raw_sha256": "16862bdd800acd91abbd19e74ccfa5004eae6c28daa6fa2db3f334f11c1a7948",
+   "png_sha256": "db21913ff1fda9501c7dc39852ab4adbc04baa027e32d3c4dc921ef1c4e7afad",
+   "sha256": "db21913ff1fda9501c7dc39852ab4adbc04baa027e32d3c4dc921ef1c4e7afad",
+   "qa": {
+    "pass": true,
+    "leftover_bg_px": 0,
+    "chroma_spill_px": 0,
+    "key_fringe_px": 0,
+    "edge_key_tint_px": 0,
+    "holes_total": 0,
+    "components_n": 1,
+    "border_opaque_frac": 0.0,
+    "pad5_max_alpha": 0,
+    "pad_px": 10,
+    "edge_bleed": true,
+    "ring_despill_px": 2461,
+    "edge_keyness_mean": -2.01,
+    "edge_keyness_p90": 1.0,
+    "outline_median_px": 11,
+    "outline_mean_px": 31.3
+   }
+  },
+  "armor_archer_gi3": {
+   "raw": "armor_archer/raw/armor_archer_gi3.png",
+   "png": "armor_archer/png/armor_archer_gi3.png",
+   "species": "armor_archer",
+   "gi": 3,
+   "gi_name_ko": "희귀",
+   "gi_name_en": "rare",
+   "key": "magenta #FF00FF",
+   "chroma_key_reason": "기본 키 #FF00FF (가죽·천·청동·은·흑철+금·금백 — 진홍/보라/청록 번짐 없음)",
+   "raw_size": [
+    1024,
+    1024
+   ],
+   "png_size": [
+    666,
+    736
+   ],
+   "content_size": [
+    646,
+    716
+   ],
+   "content_pct_of_canvas": [
+    63.1,
+    69.9
+   ],
+   "trim_box_raw": [
+    178,
+    143,
+    844,
+    879
+   ],
+   "bbox_raw": [
+    188,
+    153,
+    834,
+    869
+   ],
+   "content_bbox_in_trim": [
+    10,
+    10,
+    656,
+    726
+   ],
+   "pad_px": 10,
+   "solid_px": 337783,
+   "leftover_bg_px": 0,
+   "border_opaque_frac": 0.0,
+   "edge_px": 13149,
+   "edge_keyness_mean": 1.57,
+   "edge_keyness_p90": 6.0,
+   "edge_keyness_mean_legacy_unmix": -29.54,
+   "edge_bleed": true,
+   "ring_despill_px": 1884,
+   "edge_green_artifact_px": 3,
+   "edge_magenta_artifact_px": 3250,
+   "chroma_spill_px": 0,
+   "key_fringe_px": 0,
+   "edge_key_tint_px": 3250,
+   "pad5_max_alpha": 0,
+   "holes_total": 0,
+   "components_n": 1,
+   "components_top_px": [
+    337783
+   ],
+   "outline_median_px": 10,
+   "outline_mean_px": 20.9,
+   "growth_vs_prev": {
+    "vs": "armor_archer_gi2",
+    "w_ratio": 1.0785,
+    "h_ratio": 1.0437,
+    "area_ratio": 1.1256,
+    "solid_ratio": 1.1034,
+    "strict_w": true,
+    "strict_h": true,
+    "strict_solid": true
+   },
+   "framing_input": {
+    "prev_content_h": 686,
+    "input_content_h": 715,
+    "zoom": 1.0423
+   },
+   "detail_metrics": {
+    "sat_frac": 0.035,
+    "bright_frac": 0.0205,
+    "glow_frac": 0.0,
+    "edge_density": 0.2839
+   },
+   "added_ko": "강철빛 청회색 가죽 + 상흉 청강철 흉갑 판(중앙 능선) · 양어깨 단일 청강철 견갑(암홀 유지) · 넥라인·암홀·밑단 청강철 베벨 테두리 · 청강철 버클 사선 스트랩 · 청강철 판 벨트 · 은청 깃털선 자수 (보석 0)",
+   "description_en": "rare blue-steel archer light armor: steel-blue leather vest with a fitted light blue-steel chest plate panel over the upper chest (riveted, raised center ridge), a single curved blue-steel pauldron plate on each outer shoulder edge (armholes stay open), beveled blue-steel reinforcement band around the neckline, both armholes and the bottom hem with small bronze rivets, the diagonal chest strap with blue-steel buckle plates, blue-steel plates over the belt with shaped blue-steel buckle keeping knot and tails, pale silver-blue stitched feather-line embroidery along the hem — no gem, no gold, no glow",
+   "raw_sha256": "8ddc13fe22dd9b1987030a908548f36c565ebd4847bd611a1b0604bbdb5273a2",
+   "png_sha256": "c78d8ced8669c51f46f8a7cd8cbe5e0366a97823e4db9daf07db06ce9c37f019",
+   "sha256": "c78d8ced8669c51f46f8a7cd8cbe5e0366a97823e4db9daf07db06ce9c37f019",
+   "qa": {
+    "pass": true,
+    "leftover_bg_px": 0,
+    "chroma_spill_px": 0,
+    "key_fringe_px": 0,
+    "edge_key_tint_px": 3250,
+    "holes_total": 0,
+    "components_n": 1,
+    "border_opaque_frac": 0.0,
+    "pad5_max_alpha": 0,
+    "pad_px": 10,
+    "edge_bleed": true,
+    "ring_despill_px": 1884,
+    "edge_keyness_mean": 1.57,
+    "edge_keyness_p90": 6.0,
+    "outline_median_px": 10,
+    "outline_mean_px": 20.9
+   }
+  },
+  "armor_archer_gi4": {
+   "raw": "armor_archer/raw/armor_archer_gi4.png",
+   "png": "armor_archer/png/armor_archer_gi4.png",
+   "species": "armor_archer",
+   "gi": 4,
+   "gi_name_ko": "영웅",
+   "gi_name_en": "hero",
+   "key": "magenta #FF00FF",
+   "chroma_key_reason": "기본 키 #FF00FF (가죽·천·청동·은·흑철+금·금백 — 진홍/보라/청록 번짐 없음)",
+   "raw_size": [
+    1024,
+    1024
+   ],
+   "png_size": [
+    714,
+    769
+   ],
+   "content_size": [
+    694,
+    749
+   ],
+   "content_pct_of_canvas": [
+    67.8,
+    73.1
+   ],
+   "trim_box_raw": [
+    158,
+    127,
+    872,
+    896
+   ],
+   "bbox_raw": [
+    168,
+    137,
+    862,
+    886
+   ],
+   "content_bbox_in_trim": [
+    10,
+    10,
+    704,
+    759
+   ],
+   "pad_px": 10,
+   "solid_px": 379558,
+   "leftover_bg_px": 0,
+   "border_opaque_frac": 0.0,
+   "edge_px": 15368,
+   "edge_keyness_mean": 2.59,
+   "edge_keyness_p90": 6.0,
+   "edge_keyness_mean_legacy_unmix": -36.16,
+   "edge_bleed": true,
+   "ring_despill_px": 1809,
+   "edge_green_artifact_px": 54,
+   "edge_magenta_artifact_px": 6331,
+   "chroma_spill_px": 0,
+   "key_fringe_px": 0,
+   "edge_key_tint_px": 6331,
+   "pad5_max_alpha": 0,
+   "holes_total": 0,
+   "components_n": 1,
+   "components_top_px": [
+    379558
+   ],
+   "outline_median_px": 10,
+   "outline_mean_px": 22.8,
+   "growth_vs_prev": {
+    "vs": "armor_archer_gi3",
+    "w_ratio": 1.0743,
+    "h_ratio": 1.0461,
+    "area_ratio": 1.1238,
+    "solid_ratio": 1.1237,
+    "strict_w": true,
+    "strict_h": true,
+    "strict_solid": true
+   },
+   "framing_input": {
+    "prev_content_h": 716,
+    "input_content_h": 747,
+    "zoom": 1.0433
+   },
+   "detail_metrics": {
+    "sat_frac": 0.0293,
+    "bright_frac": 0.0374,
+    "glow_frac": 0.0,
+    "edge_density": 0.3261
+   },
+   "added_ko": "2겹 은강철 겹견갑 + 은 깃털 장식 · 은강철 흉갑 판(중앙 능선·리벳 테두리) · 상흉 중앙 푸른 보석 1개 · 은강철 넥 칼라 링 · 은 버클 사선 스트랩 · 은테 두정판 + 은 버클 벨트",
+   "description_en": "hero silver-steel archer light armor: layered silver-steel pauldrons (two overlapping curved plates per shoulder) with small silver feather ornaments, fitted polished silver-steel breastplate panel over the chest with raised central ridge and riveted silver trim, one faceted light-blue diamond gem in a silver setting at the upper chest below the neckline, thick silver-steel collar ring with rivets, silver buckle on the diagonal chest strap, silver-edged leather skirt tassets hanging from the belt, silver-trimmed navy leather belt with shaped silver buckle keeping knot and tails — single blue gem, no gold, no glow",
+   "raw_sha256": "c289b701ef82851cc970a4e935a2946402b00afcc6f60d443f50cad6af17ee77",
+   "png_sha256": "cb5c6b0e0b8054bea23cd61a32b2f46d86b0e508f5d39efa4b6ebf9a863893ff",
+   "sha256": "cb5c6b0e0b8054bea23cd61a32b2f46d86b0e508f5d39efa4b6ebf9a863893ff",
+   "qa": {
+    "pass": true,
+    "leftover_bg_px": 0,
+    "chroma_spill_px": 0,
+    "key_fringe_px": 0,
+    "edge_key_tint_px": 6331,
+    "holes_total": 0,
+    "components_n": 1,
+    "border_opaque_frac": 0.0,
+    "pad5_max_alpha": 0,
+    "pad_px": 10,
+    "edge_bleed": true,
+    "ring_despill_px": 1809,
+    "edge_keyness_mean": 2.59,
+    "edge_keyness_p90": 6.0,
+    "outline_median_px": 10,
+    "outline_mean_px": 22.8
+   }
+  },
+  "armor_archer_gi5": {
+   "raw": "armor_archer/raw/armor_archer_gi5.png",
+   "png": "armor_archer/png/armor_archer_gi5.png",
+   "species": "armor_archer",
+   "gi": 5,
+   "gi_name_ko": "고대",
+   "gi_name_en": "ancient",
+   "key": "magenta #FF00FF",
+   "chroma_key_reason": "기본 키 #FF00FF (가죽·천·청동·은·흑철+금·금백 — 진홍/보라/청록 번짐 없음)",
+   "raw_size": [
+    1024,
+    1024
+   ],
+   "png_size": [
+    741,
+    797
+   ],
+   "content_size": [
+    721,
+    777
+   ],
+   "content_pct_of_canvas": [
+    70.4,
+    75.9
+   ],
+   "trim_box_raw": [
+    141,
+    114,
+    882,
+    911
+   ],
+   "bbox_raw": [
+    151,
+    124,
+    872,
+    901
+   ],
+   "content_bbox_in_trim": [
+    10,
+    10,
+    731,
+    787
+   ],
+   "pad_px": 10,
+   "solid_px": 408905,
+   "leftover_bg_px": 0,
+   "border_opaque_frac": 0.0,
+   "edge_px": 15547,
+   "edge_keyness_mean": -0.28,
+   "edge_keyness_p90": 6.0,
+   "edge_keyness_mean_legacy_unmix": -22.08,
+   "edge_bleed": true,
+   "ring_despill_px": 2647,
+   "edge_green_artifact_px": 6,
+   "edge_magenta_artifact_px": 2046,
+   "chroma_spill_px": 0,
+   "key_fringe_px": 0,
+   "edge_key_tint_px": 2046,
+   "pad5_max_alpha": 0,
+   "holes_total": 0,
+   "components_n": 1,
+   "components_top_px": [
+    408905
+   ],
+   "outline_median_px": 20,
+   "outline_mean_px": 46.5,
+   "growth_vs_prev": {
+    "vs": "armor_archer_gi4",
+    "w_ratio": 1.0389,
+    "h_ratio": 1.0374,
+    "area_ratio": 1.0777,
+    "solid_ratio": 1.0773,
+    "strict_w": true,
+    "strict_h": true,
+    "strict_solid": true
+   },
+   "framing_input": {
+    "prev_content_h": 749,
+    "input_content_h": 777,
+    "zoom": 1.0374
+   },
+   "detail_metrics": {
+    "sat_frac": 0.0567,
+    "bright_frac": 0.0268,
+    "glow_frac": 0.0015,
+    "edge_density": 0.2974
+   },
+   "added_ko": "흑철 흉갑·견갑·칼라·두정판 전환 + 금 테두리 · 가슴판 금 테두리 선 + 고대 금 룬 각인 시작 · 호박금 보석 1개(금 세팅) · 흑회색 가죽·금인장 · 금테 버클·사선 스트랩",
+   "description_en": "ancient black-iron and gold archer light armor: black iron/charcoal steel breastplate, layered pauldrons, collar ring and tassets all outlined with gold trim, thin gold border line around the chest plate plus the first short row of angular ancient gold rune glyphs along the central ridge, one faceted amber-gold gem in a gold setting at the upper chest center, dark slate-charcoal leather underneath with gold-stamped edges, gold-trimmed black iron buckle and gold-trimmed diagonal chest strap buckle keeping the knot and tails — black iron + gold only",
+   "raw_sha256": "21a055e4040e7e5b898b156fcaccd99d9a856a79dd393b88685cfb5fe90d43bf",
+   "png_sha256": "8b8e21ac95df7ff0cb59c30972c7bd3091dba8086bb65e7f7d1a7318481a830d",
+   "sha256": "8b8e21ac95df7ff0cb59c30972c7bd3091dba8086bb65e7f7d1a7318481a830d",
+   "qa": {
+    "pass": true,
+    "leftover_bg_px": 0,
+    "chroma_spill_px": 0,
+    "key_fringe_px": 0,
+    "edge_key_tint_px": 2046,
+    "holes_total": 0,
+    "components_n": 1,
+    "border_opaque_frac": 0.0,
+    "pad5_max_alpha": 0,
+    "pad_px": 10,
+    "edge_bleed": true,
+    "ring_despill_px": 2647,
+    "edge_keyness_mean": -0.28,
+    "edge_keyness_p90": 6.0,
+    "outline_median_px": 20,
+    "outline_mean_px": 46.5
+   }
+  },
+  "armor_archer_gi6": {
+   "raw": "armor_archer/raw/armor_archer_gi6.png",
+   "png": "armor_archer/png/armor_archer_gi6.png",
+   "species": "armor_archer",
+   "gi": 6,
+   "gi_name_ko": "전설",
+   "gi_name_en": "legendary",
+   "key": "green #00FF00",
+   "chroma_key_reason": "예외 키 #00FF00 — 진홍 룬·광택(gi6) / 진홍·금(gi7) / 심연 보라·청록(gi9)은 magenta 키의 keyness(min(r,b)-g)가 하이라이트를 투명으로 먹으므로 green 키 사용",
+   "raw_size": [
+    1024,
+    1024
+   ],
+   "png_size": [
+    796,
+    846
+   ],
+   "content_size": [
+    776,
+    826
+   ],
+   "content_pct_of_canvas": [
+    75.8,
+    80.7
+   ],
+   "trim_box_raw": [
+    116,
+    96,
+    912,
+    942
+   ],
+   "bbox_raw": [
+    126,
+    106,
+    902,
+    932
+   ],
+   "content_bbox_in_trim": [
+    10,
+    10,
+    786,
+    836
+   ],
+   "pad_px": 10,
+   "solid_px": 457272,
+   "leftover_bg_px": 0,
+   "border_opaque_frac": 0.0,
+   "edge_px": 14249,
+   "edge_keyness_mean": -11.58,
+   "edge_keyness_p90": -8.0,
+   "edge_keyness_mean_legacy_unmix": -53.51,
+   "edge_bleed": true,
+   "ring_despill_px": 3962,
+   "edge_green_artifact_px": 0,
+   "edge_magenta_artifact_px": 0,
+   "chroma_spill_px": 0,
+   "key_fringe_px": 0,
+   "edge_key_tint_px": 0,
+   "pad5_max_alpha": 0,
+   "holes_total": 0,
+   "components_n": 1,
+   "components_top_px": [
+    457272
+   ],
+   "outline_median_px": 12,
+   "outline_mean_px": 33.9,
+   "growth_vs_prev": {
+    "vs": "armor_archer_gi5",
+    "w_ratio": 1.0763,
+    "h_ratio": 1.0631,
+    "area_ratio": 1.1442,
+    "solid_ratio": 1.1183,
+    "strict_w": true,
+    "strict_h": true,
+    "strict_solid": true
+   },
+   "framing_input": {
+    "prev_content_h": 777,
+    "input_content_h": 812,
+    "zoom": 1.045
+   },
+   "detail_metrics": {
+    "sat_frac": 0.289,
+    "bright_frac": 0.0463,
+    "glow_frac": 0.0019,
+    "edge_density": 0.3572
+   },
+   "added_ko": "진홍 에나멜 흉갑·견갑 + 화려한 금 테두리 · 가슴판 진홍 발광 룬 각인(능선·양옆 바람 스크롤) · 대형 진홍 보석 + 견갑 보석 스터드 · 견갑 금 깃털 끝 · 높은 금테 진홍 칼라 · 진홍 두정판 · 진홍·금 버클",
+   "description_en": "legendary crimson-gold archer light armor: deep crimson-enameled breastplate and layered pauldrons framed by lavish gold trim, glowing crimson-red rune engraving across the breastplate (glowing rune line along the central ridge + curved glowing red wind-scroll runes on both sides framed by gold lines), large faceted crimson-red gem in an ornate gold setting at the upper chest center plus small red gem studs on the pauldrons, small gold wing-feather tips on the pauldrons, tall gold-trimmed crimson collar band, crimson tassets with gold trim and pointed lower tips, deep wine-red leather and gold lacing, ornate gold belt buckle with a small red gem keeping the knot and tails, gold-trimmed diagonal chest strap",
+   "raw_sha256": "856446dffd46afebc5999dc066b505e1dcf47d1e605124878eea5de39ff10769",
+   "png_sha256": "9e78038402bd1193251950c2872f4dab5b66b854cea682aeb4b0ebe2fb27a607",
+   "sha256": "9e78038402bd1193251950c2872f4dab5b66b854cea682aeb4b0ebe2fb27a607",
+   "qa": {
+    "pass": true,
+    "leftover_bg_px": 0,
+    "chroma_spill_px": 0,
+    "key_fringe_px": 0,
+    "edge_key_tint_px": 0,
+    "holes_total": 0,
+    "components_n": 1,
+    "border_opaque_frac": 0.0,
+    "pad5_max_alpha": 0,
+    "pad_px": 10,
+    "edge_bleed": true,
+    "ring_despill_px": 3962,
+    "edge_keyness_mean": -11.58,
+    "edge_keyness_p90": -8.0,
+    "outline_median_px": 12,
+    "outline_mean_px": 33.9
+   }
+  },
+  "armor_archer_gi7": {
+   "raw": "armor_archer/raw/armor_archer_gi7.png",
+   "png": "armor_archer/png/armor_archer_gi7.png",
+   "species": "armor_archer",
+   "gi": 7,
+   "gi_name_ko": "신화",
+   "gi_name_en": "mythic",
+   "key": "green #00FF00",
+   "chroma_key_reason": "예외 키 #00FF00 — 진홍 룬·광택(gi6) / 진홍·금(gi7) / 심연 보라·청록(gi9)은 magenta 키의 keyness(min(r,b)-g)가 하이라이트를 투명으로 먹으므로 green 키 사용",
+   "raw_size": [
+    1024,
+    1024
+   ],
+   "png_size": [
+    824,
+    920
+   ],
+   "content_size": [
+    804,
+    900
+   ],
+   "content_pct_of_canvas": [
+    78.5,
+    87.9
+   ],
+   "trim_box_raw": [
+    99,
+    55,
+    923,
+    975
+   ],
+   "bbox_raw": [
+    109,
+    65,
+    913,
+    965
+   ],
+   "content_bbox_in_trim": [
+    10,
+    10,
+    814,
+    910
+   ],
+   "pad_px": 10,
+   "solid_px": 523828,
+   "leftover_bg_px": 0,
+   "border_opaque_frac": 0.0,
+   "edge_px": 16893,
+   "edge_keyness_mean": -9.96,
+   "edge_keyness_p90": -6.0,
+   "edge_keyness_mean_legacy_unmix": -58.67,
+   "edge_bleed": true,
+   "ring_despill_px": 4620,
+   "edge_green_artifact_px": 0,
+   "edge_magenta_artifact_px": 0,
+   "chroma_spill_px": 0,
+   "key_fringe_px": 0,
+   "edge_key_tint_px": 0,
+   "pad5_max_alpha": 0,
+   "holes_total": 0,
+   "components_n": 1,
+   "components_top_px": [
+    523828
+   ],
+   "outline_median_px": 10,
+   "outline_mean_px": 29.6,
+   "growth_vs_prev": {
+    "vs": "armor_archer_gi6",
+    "w_ratio": 1.0361,
+    "h_ratio": 1.0896,
+    "area_ratio": 1.1289,
+    "solid_ratio": 1.1456,
+    "strict_w": true,
+    "strict_h": true,
+    "strict_solid": true
+   },
+   "framing_input": {
+    "prev_content_h": 826,
+    "input_content_h": 849,
+    "zoom": 1.0278
+   },
+   "detail_metrics": {
+    "sat_frac": 0.2965,
+    "bright_frac": 0.059,
+    "glow_frac": 0.0032,
+    "edge_density": 0.3796
+   },
+   "added_ko": "다층 룬(중앙 룬 원 + 동심 금 룬 링 + 보조 룬 + 견갑 룬) · 2단 날개 깃털 스파이크 견갑 · 더 큰 진홍 보석 + 붉은 보석 2개 · 필리그리 봉우리 칼라 · 길어진 겹 두정판 · 대형 금 버클",
+   "description_en": "mythic crimson-gold archer light armor: multi-layered rune engraving — large central glowing crimson rune circle/crest with concentric gold rune rings plus an outer ring of smaller crimson glyphs and runes on both pauldrons, larger layered pauldrons with sharp upward-sweeping two-tiered wing-like gold feather spikes and dense gold filigree, larger faceted crimson-red gem in an ornate gold crest setting flanked by two small red gems, tall gold-trimmed crimson collar with gold filigree peaks, longer layered crimson tassets with gold filigree and pointed tips, larger ornate gold belt buckle keeping knot and tails",
+   "raw_sha256": "a71ffacbd97aa3605aae0e5ee39bcf6e576a58e795ac83b7527825242c66f461",
+   "png_sha256": "035b05ba751f970271b940f1f3f580d6a489642b2f376112d685edc9d7570a82",
+   "sha256": "035b05ba751f970271b940f1f3f580d6a489642b2f376112d685edc9d7570a82",
+   "qa": {
+    "pass": true,
+    "leftover_bg_px": 0,
+    "chroma_spill_px": 0,
+    "key_fringe_px": 0,
+    "edge_key_tint_px": 0,
+    "holes_total": 0,
+    "components_n": 1,
+    "border_opaque_frac": 0.0,
+    "pad5_max_alpha": 0,
+    "pad_px": 10,
+    "edge_bleed": true,
+    "ring_despill_px": 4620,
+    "edge_keyness_mean": -9.96,
+    "edge_keyness_p90": -6.0,
+    "outline_median_px": 10,
+    "outline_mean_px": 29.6
+   }
+  },
+  "armor_archer_gi8": {
+   "raw": "armor_archer/raw/armor_archer_gi8.png",
+   "png": "armor_archer/png/armor_archer_gi8.png",
+   "species": "armor_archer",
+   "gi": 8,
+   "gi_name_ko": "태초",
+   "gi_name_en": "primordial",
+   "key": "magenta #FF00FF",
+   "chroma_key_reason": "기본 키 #FF00FF (가죽·천·청동·은·흑철+금·금백 — 진홍/보라/청록 번짐 없음)",
+   "raw_size": [
+    1024,
+    1024
+   ],
+   "png_size": [
+    908,
+    974
+   ],
+   "content_size": [
+    888,
+    954
+   ],
+   "content_pct_of_canvas": [
+    86.7,
+    93.2
+   ],
+   "trim_box_raw": [
+    51,
+    -1,
+    959,
+    973
+   ],
+   "bbox_raw": [
+    61,
+    9,
+    949,
+    963
+   ],
+   "content_bbox_in_trim": [
+    10,
+    10,
+    898,
+    964
+   ],
+   "pad_px": 10,
+   "solid_px": 560085,
+   "leftover_bg_px": 0,
+   "border_opaque_frac": 0.0,
+   "edge_px": 18562,
+   "edge_keyness_mean": -11.98,
+   "edge_keyness_p90": -3.0,
+   "edge_keyness_mean_legacy_unmix": -52.33,
+   "edge_bleed": true,
+   "ring_despill_px": 5793,
+   "edge_green_artifact_px": 0,
+   "edge_magenta_artifact_px": 12,
+   "chroma_spill_px": 0,
+   "key_fringe_px": 0,
+   "edge_key_tint_px": 12,
+   "pad5_max_alpha": 0,
+   "holes_total": 0,
+   "components_n": 1,
+   "components_top_px": [
+    560085
+   ],
+   "outline_median_px": 7,
+   "outline_mean_px": 8.7,
+   "growth_vs_prev": {
+    "vs": "armor_archer_gi7",
+    "w_ratio": 1.1045,
+    "h_ratio": 1.06,
+    "area_ratio": 1.1707,
+    "solid_ratio": 1.0692,
+    "strict_w": true,
+    "strict_h": true,
+    "strict_solid": true
+   },
+   "framing_input": {
+    "prev_content_h": 900,
+    "input_content_h": 902,
+    "zoom": 1.0022
+   },
+   "detail_metrics": {
+    "sat_frac": 0.2692,
+    "bright_frac": 0.2036,
+    "glow_frac": 0.0012,
+    "edge_density": 0.4616
+   },
+   "added_ko": "금백 신광 판금 갑옷 + 금백 발광 룬·태양 문장 · 이중 날개 금백 견갑(상단 큰 날개 + 하단 작은 날개) · 넥 뒤 왕관형 금 크레스트(후광) · 대형 금백 보석 + 소형 금 보석 2개 · 금백 실크·왕관 버클",
+   "description_en": "primordial gold-white archer light armor: radiant pale gold-white / ivory-gold breastplate, layered pauldrons, collar and tassets with brilliant golden sheen and bright white-gold glowing edges, radiant gold-white rune crest with a golden sunburst emblem at the chest center, double pair layered golden-white wing pauldrons (large upper wing + smaller lower wing on each shoulder), crown-shaped golden crest/halo rising behind the collar, large gold-white gem in a gold setting plus two small gold gems, gold-white silk belt with a crown buckle keeping the knot and tails, gold-white diagonal chest strap",
+   "raw_sha256": "86040e8693ace8fd3c42f39e6d1b39270434946193b93f400167e5e6c8ea8539",
+   "png_sha256": "e9c543c7720640dda19c6cb4868b31513355954b5cddc8892ab80e55c68718a2",
+   "sha256": "e9c543c7720640dda19c6cb4868b31513355954b5cddc8892ab80e55c68718a2",
+   "qa": {
+    "pass": true,
+    "leftover_bg_px": 0,
+    "chroma_spill_px": 0,
+    "key_fringe_px": 0,
+    "edge_key_tint_px": 12,
+    "holes_total": 0,
+    "components_n": 1,
+    "border_opaque_frac": 0.0,
+    "pad5_max_alpha": 0,
+    "pad_px": 10,
+    "edge_bleed": true,
+    "ring_despill_px": 5793,
+    "edge_keyness_mean": -11.98,
+    "edge_keyness_p90": -3.0,
+    "outline_median_px": 7,
+    "outline_mean_px": 8.7
+   }
+  },
+  "armor_archer_gi9": {
+   "raw": "armor_archer/raw/armor_archer_gi9.png",
+   "png": "armor_archer/png/armor_archer_gi9.png",
+   "species": "armor_archer",
+   "gi": 9,
+   "gi_name_ko": "심연",
+   "gi_name_en": "abyss",
+   "key": "green #00FF00",
+   "chroma_key_reason": "예외 키 #00FF00 — 진홍 룬·광택(gi6) / 진홍·금(gi7) / 심연 보라·청록(gi9)은 magenta 키의 keyness(min(r,b)-g)가 하이라이트를 투명으로 먹으므로 green 키 사용",
+   "raw_size": [
+    1024,
+    1024
+   ],
+   "png_size": [
+    912,
+    986
+   ],
+   "content_size": [
+    892,
+    966
+   ],
+   "content_pct_of_canvas": [
+    87.1,
+    94.3
+   ],
+   "trim_box_raw": [
+    56,
+    15,
+    968,
+    1001
+   ],
+   "bbox_raw": [
+    66,
+    25,
+    958,
+    991
+   ],
+   "content_bbox_in_trim": [
+    10,
+    10,
+    902,
+    976
+   ],
+   "pad_px": 10,
+   "solid_px": 567787,
+   "leftover_bg_px": 0,
+   "border_opaque_frac": 0.0,
+   "edge_px": 17864,
+   "edge_keyness_mean": -20.24,
+   "edge_keyness_p90": -12.0,
+   "edge_keyness_mean_legacy_unmix": -56.85,
+   "edge_bleed": true,
+   "ring_despill_px": 6333,
+   "edge_green_artifact_px": 37,
+   "edge_magenta_artifact_px": 47,
+   "chroma_spill_px": 0,
+   "key_fringe_px": 0,
+   "edge_key_tint_px": 37,
+   "pad5_max_alpha": 0,
+   "holes_total": 0,
+   "components_n": 1,
+   "components_top_px": [
+    567787
+   ],
+   "outline_median_px": 7,
+   "outline_mean_px": 9.4,
+   "growth_vs_prev": {
+    "vs": "armor_archer_gi8",
+    "w_ratio": 1.0045,
+    "h_ratio": 1.0126,
+    "area_ratio": 1.0171,
+    "solid_ratio": 1.0138,
+    "strict_w": true,
+    "strict_h": true,
+    "strict_solid": true
+   },
+   "framing_input": {
+    "prev_content_h": 954,
+    "input_content_h": 956,
+    "zoom": 1.0021
+   },
+   "detail_metrics": {
+    "sat_frac": 0.2219,
+    "bright_frac": 0.1652,
+    "glow_frac": 0.0,
+    "edge_density": 0.4793
+   },
+   "added_ko": "금백 판금에 심연 균열 핏줄(보라+청록 핵) · 확장 이중 날개 금백 견갑(보라 트림·높은 스파이크) · 대형 심연 왕관 크레스트 · 대형 코어 보석(보라+청록 균열 핵) + 청록 보석 2개 · 보라 흑가죽·긴 두정판 — 최종 최대·최화려",
+   "description_en": "abyss supreme archer light armor: gold-white supreme plates split by glowing abyssal rift/crack veins (deep violet-purple with bright teal-cyan cores) and branching violet light-cracks across breastplate, pauldrons and tassets, radiant gold-white runes with violet glow, grander layered golden-white wing pauldrons with taller upward wing spikes and dark abyssal-violet inner trim, grand abyssal crown crest, large core gem (violet + teal-cyan rift core) plus two teal gems, dark abyssal-violet leather, long layered tassets with violet cores",
+   "raw_sha256": "f459de37b305d7092651b068ea1f7af3d1247a04dbec076c2d7a391884998f7b",
+   "png_sha256": "98a7edd0d9f9ac659f4ae79a551117476f4ec7866da4207803799423e568e196",
+   "sha256": "98a7edd0d9f9ac659f4ae79a551117476f4ec7866da4207803799423e568e196",
+   "qa": {
+    "pass": true,
+    "leftover_bg_px": 0,
+    "chroma_spill_px": 0,
+    "key_fringe_px": 0,
+    "edge_key_tint_px": 37,
+    "holes_total": 0,
+    "components_n": 1,
+    "border_opaque_frac": 0.0,
+    "pad5_max_alpha": 0,
+    "pad_px": 10,
+    "edge_bleed": true,
+    "ring_despill_px": 6333,
+    "edge_keyness_mean": -20.24,
+    "edge_keyness_p90": -12.0,
+    "outline_median_px": 7,
+    "outline_mean_px": 9.4
+   }
+  }
+ }
+}

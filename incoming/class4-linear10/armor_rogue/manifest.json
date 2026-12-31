@@ -1,0 +1,1465 @@
+{
+ "pack": "prod-parts/equip-linear-10/armor_rogue",
+ "title": "《심연의 파편 : 균열 키우기》 4직업 확장 — 도적 가죽 갑옷 (armor_rogue) 10등급(gi0→gi9) 1줄 순차 진화 (NO CAPE)",
+ "generated": "2026-12-31",
+ "chain_rule": "gi0 은 기존 prod-parts/equip-linear-10/armor/png/armor_gi0.png(= torso_34 규격) 를 타깃 키 배경 위에 재합성한 레퍼런스 1장 --edit. gi1..gi9 는 매 단계 직전 gi(n-1) 의 raw 를 크로마키로 뽑아 다음 타깃 키 배경 위에 재합성한 1장만 --edit 입력으로 사용 (다른 레퍼런스 없음). 직전 단계 RGBA 를 목표 높이 비율(armor 64→90%)에 맞춰 중앙 확대 재합성(최소 1.004×, 최대 1004px) → 크기 단조 증가 보장.",
+ "generator": "images CLI (1024x1024 RGB) → 자동 크로마키(키 자동 감지: magenta #FF00FF 기본 / green #00FF00 예외 gi6·gi7·gi9) → 언프리멀티플라이·디스필 → 엣지 링 키틴트 디스필(despill_boundary_ring) → bleed_edge_colors → 알파 bbox + 10px 패딩 트림 RGBA PNG",
+ "output_layout": "prod-parts/equip-linear-10/armor_rogue/{raw,png}/armor_rogue_gi{0..9}.png + manifest.json",
+ "armor_spec": "전 10장 기존 armor_gi0.png / prod-parts/v1/png/torso_34.png 와 동일한 3/4 우향 시선(근접 암홀=화면 왼쪽)·V넥 넥라인·양 암홀 열림·벨트 매듭+두 자락·왼쪽 트임 밑단 규격 유지 (소매·목·머리·팔·망토 없음, 피부 없음)",
+ "chroma_key_table": {
+  "0": "magenta #FF00FF",
+  "1": "magenta #FF00FF",
+  "2": "magenta #FF00FF",
+  "3": "magenta #FF00FF",
+  "4": "magenta #FF00FF",
+  "5": "magenta #FF00FF",
+  "6": "green #00FF00",
+  "7": "green #00FF00",
+  "8": "magenta #FF00FF",
+  "9": "green #00FF00"
+ },
+ "chroma_key_note": "gi0~gi5 · gi8 = magenta #FF00FF (기본). gi6(진홍 룬·광택) · gi7(진홍·금) · gi9(심연 보라·청록) = green #00FF00 예외. 전 30장 언프리멀티플라이+디스필+링 디스필+bleed_edge_colors 적용.",
+ "ladder": {
+  "0": {
+   "ko": "낡음/일반",
+   "en": "worn common",
+   "added_ko": "기초 — 낡고 긁힌 황갈색 가죽 민소매 조끼·튜닉(torso_34/armor_gi0 규격) · 무광 가죽 벨트 매듭 띠 · 오른쪽 허리 낡은 단도 파우치 1개 (금속·장식 0)",
+   "description_en": "worn common rogue leather vest-tunic in the exact cut of armor_gi0.png (3/4 view turned to the viewer's right, near armhole on the viewer's left fully visible, V-notch neckline with center slit, wide armholes, waist belt with oval knot and two hanging tails at front-left, split hem at bottom-left); scuffed faded tan-brown rough leather, creases and worn scuffs, a small stitched tear, plain worn leather belt tied in a knot (no metal buckle), one small plain worn leather dagger pouch hanging at the right hip — no studs, no trim, no gem, no metal plate",
+   "key": "magenta #FF00FF"
+  },
+  "1": {
+   "ko": "튼튼",
+   "en": "sturdy",
+   "added_ko": "깔끔한 중갈색 가죽 조끼(박음질 이음새) · 넥라인·암홀 가죽 바인딩 · 가죽 벨트 + 무광 철 버클 · 단도 파우치 2개 · 철 스터드 소량",
+   "description_en": "sturdy clean brown leather rogue vest: neat smooth medium-brown leather vest with visible neat stitched panel seams, stitched leather binding around the neckline and both armholes, a clean brown leather waist belt with a plain plain-iron buckle keeping the knot and two tails, two neat stitched leather dagger pouches on the belt (right hip and front-left), a few plain iron studs on the side seams — no bronze trim, no plate armor, no gem",
+   "key": "magenta #FF00FF"
+  },
+  "2": {
+   "ko": "고급",
+   "en": "advanced",
+   "added_ko": "진한 밤갈색 가죽 + 넥라인·암홀·밑단·이음새 청동 스터드 줄 · 청동 테두리 바인딩 · 청동 버클 가죽 벨트 · 청동 단도 파우치 2개 · 가슴 가로 가죽 스트랩 + 청동 리벳 (보석 0)",
+   "description_en": "advanced bronze-studded rogue vest: rich chestnut-brown leather vest with rows of round bronze studs along the neckline, both armholes, hem and front seams; bronze-trimmed stitched leather binding around the neckline and armholes; bronze-trimmed brown leather belt with a shaped bronze buckle and bronze rivets (knot and tails kept); two bronze-studded dagger pouches with bronze buckle straps; a short horizontal leather chest strap with three bronze rivets and a center bronze stud — no gem, no plate armor",
+   "key": "magenta #FF00FF"
+  },
+  "3": {
+   "ko": "희귀",
+   "en": "rare",
+   "added_ko": "짙은 청회색 염색 가죽 · 양어깨 단일 청강철 견갑 덧댐(암홀 유지) · 넥라인·암홀·밑단 청강철 베벨 테두리 · 청강철 버클·스터드 · 청강철 단도 파우치 · 은청 박음질",
+   "description_en": "rare blue-steel reinforced rogue vest: dark slate-blue dyed leather vest, a single curved blue-steel shoulder plate (small pauldron) riveted on each outer shoulder edge (armholes stay open), beveled blue-steel reinforcement band around the neckline and both armholes and along the hem with small bronze rivets, blue-steel buckle plates and blue-steel studs on the belt, blue-steel studded dagger pouches with steel tips, pale silver-blue stitched seam lines — no gem, no gold, no glow",
+   "key": "magenta #FF00FF"
+  },
+  "4": {
+   "ko": "영웅",
+   "en": "hero",
+   "added_ko": "짙은 남청 가죽 + 은 스터드·은테두리 · 2겹 은강철 겹견갑 · 은강철 넥 칼라 링 · 상흉 중앙 푸른 보석 1개 · 은 버클 벨트 · 은테 두정판 + 은 단도 파우치 2개",
+   "description_en": "hero silver-trimmed rogue vest: deep navy-blue leather vest with polished silver-studded seams and silver edge trim, layered silver-steel pauldrons (two overlapping curved plates per shoulder), thick silver-steel collar ring with rivets, one faceted light-blue diamond gem in a silver setting at the upper chest center below the neckline, silver-trimmed navy leather belt with a shaped silver buckle keeping knot and tails, silver-capped dagger pouches (two) and silver-edged leather tassets hanging from the belt — single blue gem, no gold, no glow",
+   "key": "magenta #FF00FF"
+  },
+  "5": {
+   "ko": "고대",
+   "en": "ancient",
+   "added_ko": "흑가죽·흑철 견갑·칼라·두정판 전환 + 금 테두리 · 앞판 금 테두리 선 + 고대 금 룬 각인 시작 · 호박금 보석 1개(금 세팅) · 금인장 흑가죽 · 금테 버클",
+   "description_en": "ancient black-leather and gold rogue vest: charcoal-black leather vest and black iron plates (layered pauldrons, collar ring, tassets, dagger pouch caps) all outlined with gold trim; thin gold border line around the front panel plus the first short row of angular ancient gold rune glyphs along the center front; one faceted amber-gold gem in a gold setting at the upper chest center; dark brown-black leather with gold-stamped edges; gold-trimmed black iron buckle keeping the knot and tails — black iron + gold only",
+   "key": "magenta #FF00FF"
+  },
+  "6": {
+   "ko": "전설",
+   "en": "legendary",
+   "added_ko": "진홍 염색 가죽 + 진홍 에나멜 견갑·금 테두리 · 앞판 진홍 발광 룬 각인(중앙·양옆 스크롤) · 대형 진홍 보석 + 견갑 보석 스터드 · 높은 금테 진홍 칼라 · 진홍 두정판(금테) · 진홍·금 단도 파우치",
+   "description_en": "legendary crimson-gold rogue vest: deep crimson-dyed leather vest and crimson-enameled layered pauldrons framed by lavish gold trim, glowing crimson-red rune engraving across the front panel (glowing rune line down the center + curved glowing red rune scrolls on both sides framed by gold lines), large faceted crimson-red gem in an ornate gold setting at the upper chest center plus small red gem studs on the pauldrons, tall gold-trimmed crimson collar band, crimson tassets with gold trim and pointed lower tips, deep wine-red leather with gold lacing, ornate gold belt buckle with a small red gem keeping the knot and tails, crimson dagger pouches with gold caps",
+   "key": "green #00FF00"
+  },
+  "7": {
+   "ko": "신화",
+   "en": "mythic",
+   "added_ko": "다층 룬(중앙 룬 원 + 동심 금 룬 링 + 보조 룬 + 견갑 룬) · 2단 날개 스파이크 견갑 · 더 큰 진홍 보석 + 붉은 보석 2개 · 필리그리 봉우리 칼라 · 길어진 겹 두정판 · 대형 금 버클",
+   "description_en": "mythic crimson-gold rogue vest: multi-layered rune engraving — large central glowing crimson rune circle/crest with concentric gold rune rings plus an outer ring of smaller crimson glyphs on the front panel and runes on both pauldrons, larger layered pauldrons with sharp upward-sweeping two-tiered wing-like gold spikes and dense gold filigree, larger faceted crimson-red gem in an ornate gold crest setting flanked by two small red gems, tall gold-trimmed crimson collar with gold filigree peaks, longer layered crimson tassets with gold filigree and pointed tips, ornate gold belt buckle with larger red gem, gold filigree dagger pouch caps",
+   "key": "green #00FF00"
+  },
+  "8": {
+   "ko": "태초",
+   "en": "primordial",
+   "added_ko": "금백 신광 가죽·판금 갑옷 + 금백 발광 룬·태양 문장 · 이중 날개 금백 견갑 · 넥 뒤 왕관형 금 크레스트(후광) · 대형 금백 보석 + 소형 금 보석 2개 · 금백 실크 새시·왕관 버클",
+   "description_en": "primordial gold-white rogue vest: radiant pale gold-white / ivory-gold leather and plates with brilliant golden sheen and bright white-gold glowing edges, radiant gold-white rune crest with a golden sunburst emblem at the chest center, double pair layered golden-white wing pauldrons (large upper wing + smaller lower wing on each shoulder), crown-shaped golden crest rising behind the collar, large gold-white gem in a gold setting plus two small gold gems, gold-white silk sash belt with a crown buckle keeping the knot and tails, gold-white dagger pouches with crown-shaped caps",
+   "key": "magenta #FF00FF"
+  },
+  "9": {
+   "ko": "심연",
+   "en": "abyss",
+   "added_ko": "금백 판에 심연 균열 핏줄(보라+청록 핵) · 확장 이중 날개 금백 견갑(보라 트림·높은 스파이크) · 대형 심연 왕관 크레스트 · 대형 코어 보석(보라+청록 균열 핵) + 청록 보석 2개 · 보라 흑가죽·긴 두정판 — 최종 최대·최화려",
+   "description_en": "abyss supreme rogue vest: gold-white supreme leather and plates split by glowing abyssal rift/crack veins (deep violet-purple with bright teal-cyan cores) and branching violet light-cracks across the front panel, pauldrons and tassets, radiant gold-white runes with violet glow, grander layered golden-white wing pauldrons with taller upward wing spikes and dark abyssal-violet inner trim, grand abyssal crown crest, large core gem (violet + teal-cyan rift core) plus two teal gems, dark abyssal-violet leather, long layered tassets with violet cores, gold-trimmed abyssal dagger pouches with violet cores",
+   "key": "green #00FF00"
+  }
+ },
+ "monotonic": {
+  "tiers": [
+   {
+    "name": "armor_rogue_gi0",
+    "gi": 0,
+    "gi_name_ko": "낡음/일반",
+    "content_size": [
+     501,
+     625
+    ],
+    "solid_px": 248691,
+    "area": 313125,
+    "growth": null,
+    "detail": {
+     "sat_frac": 0.5305,
+     "bright_frac": 0.0005,
+     "glow_frac": 0.0,
+     "edge_density": 0.1435
+    }
+   },
+   {
+    "name": "armor_rogue_gi1",
+    "gi": 1,
+    "gi_name_ko": "튼튼",
+    "content_size": [
+     525,
+     656
+    ],
+    "solid_px": 277761,
+    "area": 344400,
+    "growth": {
+     "vs": "armor_rogue_gi0",
+     "w_ratio": 1.0479,
+     "h_ratio": 1.0496,
+     "area_ratio": 1.0999,
+     "solid_ratio": 1.1169,
+     "strict_w": true,
+     "strict_h": true,
+     "strict_solid": true
+    },
+    "detail": {
+     "sat_frac": 0.5259,
+     "bright_frac": 0.0001,
+     "glow_frac": 0.0,
+     "edge_density": 0.1964
+    }
+   },
+   {
+    "name": "armor_rogue_gi2",
+    "gi": 2,
+    "gi_name_ko": "고급",
+    "content_size": [
+     548,
+     686
+    ],
+    "solid_px": 303332,
+    "area": 375928,
+    "growth": {
+     "vs": "armor_rogue_gi1",
+     "w_ratio": 1.0438,
+     "h_ratio": 1.0457,
+     "area_ratio": 1.0915,
+     "solid_ratio": 1.0921,
+     "strict_w": true,
+     "strict_h": true,
+     "strict_solid": true
+    },
+    "detail": {
+     "sat_frac": 0.4965,
+     "bright_frac": 0.0078,
+     "glow_frac": 0.0,
+     "edge_density": 0.2406
+    }
+   },
+   {
+    "name": "armor_rogue_gi3",
+    "gi": 3,
+    "gi_name_ko": "희귀",
+    "content_size": [
+     624,
+     716
+    ],
+    "solid_px": 344083,
+    "area": 446784,
+    "growth": {
+     "vs": "armor_rogue_gi2",
+     "w_ratio": 1.1387,
+     "h_ratio": 1.0437,
+     "area_ratio": 1.1885,
+     "solid_ratio": 1.1343,
+     "strict_w": true,
+     "strict_h": true,
+     "strict_solid": true
+    },
+    "detail": {
+     "sat_frac": 0.0305,
+     "bright_frac": 0.0089,
+     "glow_frac": 0.0,
+     "edge_density": 0.2555
+    }
+   },
+   {
+    "name": "armor_rogue_gi4",
+    "gi": 4,
+    "gi_name_ko": "영웅",
+    "content_size": [
+     682,
+     752
+    ],
+    "solid_px": 381011,
+    "area": 512864,
+    "growth": {
+     "vs": "armor_rogue_gi3",
+     "w_ratio": 1.0929,
+     "h_ratio": 1.0503,
+     "area_ratio": 1.1479,
+     "solid_ratio": 1.1073,
+     "strict_w": true,
+     "strict_h": true,
+     "strict_solid": true
+    },
+    "detail": {
+     "sat_frac": 0.0286,
+     "bright_frac": 0.025,
+     "glow_frac": 0.0001,
+     "edge_density": 0.2825
+    }
+   },
+   {
+    "name": "armor_rogue_gi5",
+    "gi": 5,
+    "gi_name_ko": "고대",
+    "content_size": [
+     706,
+     777
+    ],
+    "solid_px": 407224,
+    "area": 548562,
+    "growth": {
+     "vs": "armor_rogue_gi4",
+     "w_ratio": 1.0352,
+     "h_ratio": 1.0332,
+     "area_ratio": 1.0696,
+     "solid_ratio": 1.0688,
+     "strict_w": true,
+     "strict_h": true,
+     "strict_solid": true
+    },
+    "detail": {
+     "sat_frac": 0.0885,
+     "bright_frac": 0.0284,
+     "glow_frac": 0.001,
+     "edge_density": 0.2792
+    }
+   },
+   {
+    "name": "armor_rogue_gi6",
+    "gi": 6,
+    "gi_name_ko": "전설",
+    "content_size": [
+     758,
+     897
+    ],
+    "solid_px": 495494,
+    "area": 679926,
+    "growth": {
+     "vs": "armor_rogue_gi5",
+     "w_ratio": 1.0737,
+     "h_ratio": 1.1544,
+     "area_ratio": 1.2395,
+     "solid_ratio": 1.2168,
+     "strict_w": true,
+     "strict_h": true,
+     "strict_solid": true
+    },
+    "detail": {
+     "sat_frac": 0.3285,
+     "bright_frac": 0.0644,
+     "glow_frac": 0.0092,
+     "edge_density": 0.3489
+    }
+   },
+   {
+    "name": "armor_rogue_gi7",
+    "gi": 7,
+    "gi_name_ko": "신화",
+    "content_size": [
+     804,
+     906
+    ],
+    "solid_px": 523476,
+    "area": 728424,
+    "growth": {
+     "vs": "armor_rogue_gi6",
+     "w_ratio": 1.0607,
+     "h_ratio": 1.01,
+     "area_ratio": 1.0713,
+     "solid_ratio": 1.0565,
+     "strict_w": true,
+     "strict_h": true,
+     "strict_solid": true
+    },
+    "detail": {
+     "sat_frac": 0.3363,
+     "bright_frac": 0.0741,
+     "glow_frac": 0.0086,
+     "edge_density": 0.421
+    }
+   },
+   {
+    "name": "armor_rogue_gi8",
+    "gi": 8,
+    "gi_name_ko": "태초",
+    "content_size": [
+     835,
+     948
+    ],
+    "solid_px": 535814,
+    "area": 791580,
+    "growth": {
+     "vs": "armor_rogue_gi7",
+     "w_ratio": 1.0386,
+     "h_ratio": 1.0464,
+     "area_ratio": 1.0867,
+     "solid_ratio": 1.0236,
+     "strict_w": true,
+     "strict_h": true,
+     "strict_solid": true
+    },
+    "detail": {
+     "sat_frac": 0.3131,
+     "bright_frac": 0.2425,
+     "glow_frac": 0.0008,
+     "edge_density": 0.4941
+    }
+   },
+   {
+    "name": "armor_rogue_gi9",
+    "gi": 9,
+    "gi_name_ko": "심연",
+    "content_size": [
+     836,
+     951
+    ],
+    "solid_px": 538804,
+    "area": 795036,
+    "growth": {
+     "vs": "armor_rogue_gi8",
+     "w_ratio": 1.0012,
+     "h_ratio": 1.0032,
+     "area_ratio": 1.0044,
+     "solid_ratio": 1.0056,
+     "strict_w": true,
+     "strict_h": true,
+     "strict_solid": true
+    },
+    "detail": {
+     "sat_frac": 0.2399,
+     "bright_frac": 0.1834,
+     "glow_frac": 0.0003,
+     "edge_density": 0.4982
+    }
+   }
+  ],
+  "monotonic": {
+   "strict_w": true,
+   "strict_h": true,
+   "strict_solid": true,
+   "qa_all_pass": true,
+   "strict_all": true
+  }
+ },
+ "parts": {
+  "armor_rogue_gi0": {
+   "raw": "armor_rogue/raw/armor_rogue_gi0.png",
+   "png": "armor_rogue/png/armor_rogue_gi0.png",
+   "species": "armor_rogue",
+   "gi": 0,
+   "gi_name_ko": "낡음/일반",
+   "gi_name_en": "worn common",
+   "key": "magenta #FF00FF",
+   "chroma_key_reason": "기본 키 #FF00FF (가죽·천·청동·은·흑철+금·금백 — 진홍/보라/청록 번짐 없음)",
+   "raw_size": [
+    1024,
+    1024
+   ],
+   "png_size": [
+    521,
+    645
+   ],
+   "content_size": [
+    501,
+    625
+   ],
+   "content_pct_of_canvas": [
+    48.9,
+    61.0
+   ],
+   "trim_box_raw": [
+    255,
+    189,
+    776,
+    834
+   ],
+   "bbox_raw": [
+    265,
+    199,
+    766,
+    824
+   ],
+   "content_bbox_in_trim": [
+    10,
+    10,
+    511,
+    635
+   ],
+   "pad_px": 10,
+   "solid_px": 248691,
+   "leftover_bg_px": 0,
+   "border_opaque_frac": 0.0,
+   "edge_px": 8774,
+   "edge_keyness_mean": -2.69,
+   "edge_keyness_p90": 0.0,
+   "edge_keyness_mean_legacy_unmix": -33.24,
+   "edge_bleed": true,
+   "ring_despill_px": 2175,
+   "edge_green_artifact_px": 0,
+   "edge_magenta_artifact_px": 8,
+   "chroma_spill_px": 0,
+   "key_fringe_px": 0,
+   "edge_key_tint_px": 8,
+   "pad5_max_alpha": 0,
+   "holes_total": 0,
+   "components_n": 1,
+   "components_top_px": [
+    248691
+   ],
+   "outline_median_px": 9,
+   "outline_mean_px": 28.4,
+   "growth_vs_prev": null,
+   "framing_input": null,
+   "detail_metrics": {
+    "sat_frac": 0.5305,
+    "bright_frac": 0.0005,
+    "glow_frac": 0.0,
+    "edge_density": 0.1435
+   },
+   "added_ko": "기초 — 낡고 긁힌 황갈색 가죽 민소매 조끼·튜닉(torso_34/armor_gi0 규격) · 무광 가죽 벨트 매듭 띠 · 오른쪽 허리 낡은 단도 파우치 1개 (금속·장식 0)",
+   "description_en": "worn common rogue leather vest-tunic in the exact cut of armor_gi0.png (3/4 view turned to the viewer's right, near armhole on the viewer's left fully visible, V-notch neckline with center slit, wide armholes, waist belt with oval knot and two hanging tails at front-left, split hem at bottom-left); scuffed faded tan-brown rough leather, creases and worn scuffs, a small stitched tear, plain worn leather belt tied in a knot (no metal buckle), one small plain worn leather dagger pouch hanging at the right hip — no studs, no trim, no gem, no metal plate",
+   "raw_sha256": "532f38bd389b41dc042bf985f3ae4c4587987d80e97dfb609730c771535b8624",
+   "png_sha256": "199efbdfa0ca62444daff518459189dffe10a72c0ab37657076bcc5afee441a8",
+   "sha256": "199efbdfa0ca62444daff518459189dffe10a72c0ab37657076bcc5afee441a8",
+   "qa": {
+    "pass": true,
+    "leftover_bg_px": 0,
+    "chroma_spill_px": 0,
+    "key_fringe_px": 0,
+    "edge_key_tint_px": 8,
+    "holes_total": 0,
+    "components_n": 1,
+    "border_opaque_frac": 0.0,
+    "pad5_max_alpha": 0,
+    "pad_px": 10,
+    "edge_bleed": true,
+    "ring_despill_px": 2175,
+    "edge_keyness_mean": -2.69,
+    "edge_keyness_p90": 0.0,
+    "outline_median_px": 9,
+    "outline_mean_px": 28.4
+   }
+  },
+  "armor_rogue_gi1": {
+   "raw": "armor_rogue/raw/armor_rogue_gi1.png",
+   "png": "armor_rogue/png/armor_rogue_gi1.png",
+   "species": "armor_rogue",
+   "gi": 1,
+   "gi_name_ko": "튼튼",
+   "gi_name_en": "sturdy",
+   "key": "magenta #FF00FF",
+   "chroma_key_reason": "기본 키 #FF00FF (가죽·천·청동·은·흑철+금·금백 — 진홍/보라/청록 번짐 없음)",
+   "raw_size": [
+    1024,
+    1024
+   ],
+   "png_size": [
+    545,
+    676
+   ],
+   "content_size": [
+    525,
+    656
+   ],
+   "content_pct_of_canvas": [
+    51.3,
+    64.1
+   ],
+   "trim_box_raw": [
+    238,
+    174,
+    783,
+    850
+   ],
+   "bbox_raw": [
+    248,
+    184,
+    773,
+    840
+   ],
+   "content_bbox_in_trim": [
+    10,
+    10,
+    535,
+    666
+   ],
+   "pad_px": 10,
+   "solid_px": 277761,
+   "leftover_bg_px": 0,
+   "border_opaque_frac": 0.0,
+   "edge_px": 8779,
+   "edge_keyness_mean": -1.77,
+   "edge_keyness_p90": 1.0,
+   "edge_keyness_mean_legacy_unmix": -43.01,
+   "edge_bleed": true,
+   "ring_despill_px": 2017,
+   "edge_green_artifact_px": 0,
+   "edge_magenta_artifact_px": 96,
+   "chroma_spill_px": 0,
+   "key_fringe_px": 0,
+   "edge_key_tint_px": 96,
+   "pad5_max_alpha": 0,
+   "holes_total": 0,
+   "components_n": 1,
+   "components_top_px": [
+    277761
+   ],
+   "outline_median_px": 10,
+   "outline_mean_px": 29.3,
+   "growth_vs_prev": {
+    "vs": "armor_rogue_gi0",
+    "w_ratio": 1.0479,
+    "h_ratio": 1.0496,
+    "area_ratio": 1.0999,
+    "solid_ratio": 1.1169,
+    "strict_w": true,
+    "strict_h": true,
+    "strict_solid": true
+   },
+   "framing_input": {
+    "prev_content_h": 625,
+    "input_content_h": 653,
+    "zoom": 1.0448
+   },
+   "detail_metrics": {
+    "sat_frac": 0.5259,
+    "bright_frac": 0.0001,
+    "glow_frac": 0.0,
+    "edge_density": 0.1964
+   },
+   "added_ko": "깔끔한 중갈색 가죽 조끼(박음질 이음새) · 넥라인·암홀 가죽 바인딩 · 가죽 벨트 + 무광 철 버클 · 단도 파우치 2개 · 철 스터드 소량",
+   "description_en": "sturdy clean brown leather rogue vest: neat smooth medium-brown leather vest with visible neat stitched panel seams, stitched leather binding around the neckline and both armholes, a clean brown leather waist belt with a plain plain-iron buckle keeping the knot and two tails, two neat stitched leather dagger pouches on the belt (right hip and front-left), a few plain iron studs on the side seams — no bronze trim, no plate armor, no gem",
+   "raw_sha256": "e2e2de1c18cc655b1a6c3d3d7214001d115db44eae9f7e4b9ae0414deb7c83c5",
+   "png_sha256": "d88dc165b8b381149bf574528de799ff85c44927eecb4a5ecb68e39644ded4b0",
+   "sha256": "d88dc165b8b381149bf574528de799ff85c44927eecb4a5ecb68e39644ded4b0",
+   "qa": {
+    "pass": true,
+    "leftover_bg_px": 0,
+    "chroma_spill_px": 0,
+    "key_fringe_px": 0,
+    "edge_key_tint_px": 96,
+    "holes_total": 0,
+    "components_n": 1,
+    "border_opaque_frac": 0.0,
+    "pad5_max_alpha": 0,
+    "pad_px": 10,
+    "edge_bleed": true,
+    "ring_despill_px": 2017,
+    "edge_keyness_mean": -1.77,
+    "edge_keyness_p90": 1.0,
+    "outline_median_px": 10,
+    "outline_mean_px": 29.3
+   }
+  },
+  "armor_rogue_gi2": {
+   "raw": "armor_rogue/raw/armor_rogue_gi2.png",
+   "png": "armor_rogue/png/armor_rogue_gi2.png",
+   "species": "armor_rogue",
+   "gi": 2,
+   "gi_name_ko": "고급",
+   "gi_name_en": "advanced",
+   "key": "magenta #FF00FF",
+   "chroma_key_reason": "기본 키 #FF00FF (가죽·천·청동·은·흑철+금·금백 — 진홍/보라/청록 번짐 없음)",
+   "raw_size": [
+    1024,
+    1024
+   ],
+   "png_size": [
+    568,
+    706
+   ],
+   "content_size": [
+    548,
+    686
+   ],
+   "content_pct_of_canvas": [
+    53.5,
+    67.0
+   ],
+   "trim_box_raw": [
+    228,
+    159,
+    796,
+    865
+   ],
+   "bbox_raw": [
+    238,
+    169,
+    786,
+    855
+   ],
+   "content_bbox_in_trim": [
+    10,
+    10,
+    558,
+    696
+   ],
+   "pad_px": 10,
+   "solid_px": 303332,
+   "leftover_bg_px": 0,
+   "border_opaque_frac": 0.0,
+   "edge_px": 9583,
+   "edge_keyness_mean": -1.13,
+   "edge_keyness_p90": 1.0,
+   "edge_keyness_mean_legacy_unmix": -22.5,
+   "edge_bleed": true,
+   "ring_despill_px": 2138,
+   "edge_green_artifact_px": 0,
+   "edge_magenta_artifact_px": 31,
+   "chroma_spill_px": 0,
+   "key_fringe_px": 0,
+   "edge_key_tint_px": 31,
+   "pad5_max_alpha": 0,
+   "holes_total": 0,
+   "components_n": 1,
+   "components_top_px": [
+    303332
+   ],
+   "outline_median_px": 10,
+   "outline_mean_px": 29.9,
+   "growth_vs_prev": {
+    "vs": "armor_rogue_gi1",
+    "w_ratio": 1.0438,
+    "h_ratio": 1.0457,
+    "area_ratio": 1.0915,
+    "solid_ratio": 1.0921,
+    "strict_w": true,
+    "strict_h": true,
+    "strict_solid": true
+   },
+   "framing_input": {
+    "prev_content_h": 656,
+    "input_content_h": 685,
+    "zoom": 1.0442
+   },
+   "detail_metrics": {
+    "sat_frac": 0.4965,
+    "bright_frac": 0.0078,
+    "glow_frac": 0.0,
+    "edge_density": 0.2406
+   },
+   "added_ko": "진한 밤갈색 가죽 + 넥라인·암홀·밑단·이음새 청동 스터드 줄 · 청동 테두리 바인딩 · 청동 버클 가죽 벨트 · 청동 단도 파우치 2개 · 가슴 가로 가죽 스트랩 + 청동 리벳 (보석 0)",
+   "description_en": "advanced bronze-studded rogue vest: rich chestnut-brown leather vest with rows of round bronze studs along the neckline, both armholes, hem and front seams; bronze-trimmed stitched leather binding around the neckline and armholes; bronze-trimmed brown leather belt with a shaped bronze buckle and bronze rivets (knot and tails kept); two bronze-studded dagger pouches with bronze buckle straps; a short horizontal leather chest strap with three bronze rivets and a center bronze stud — no gem, no plate armor",
+   "raw_sha256": "a51af39c850539a2031d915ae4907e82967aff6d61ae055d950fbb475a611613",
+   "png_sha256": "dab6f3a9abced45d0c8731e8146569321c7b04b13e7dbf6807a1e1534b340a96",
+   "sha256": "dab6f3a9abced45d0c8731e8146569321c7b04b13e7dbf6807a1e1534b340a96",
+   "qa": {
+    "pass": true,
+    "leftover_bg_px": 0,
+    "chroma_spill_px": 0,
+    "key_fringe_px": 0,
+    "edge_key_tint_px": 31,
+    "holes_total": 0,
+    "components_n": 1,
+    "border_opaque_frac": 0.0,
+    "pad5_max_alpha": 0,
+    "pad_px": 10,
+    "edge_bleed": true,
+    "ring_despill_px": 2138,
+    "edge_keyness_mean": -1.13,
+    "edge_keyness_p90": 1.0,
+    "outline_median_px": 10,
+    "outline_mean_px": 29.9
+   }
+  },
+  "armor_rogue_gi3": {
+   "raw": "armor_rogue/raw/armor_rogue_gi3.png",
+   "png": "armor_rogue/png/armor_rogue_gi3.png",
+   "species": "armor_rogue",
+   "gi": 3,
+   "gi_name_ko": "희귀",
+   "gi_name_en": "rare",
+   "key": "magenta #FF00FF",
+   "chroma_key_reason": "기본 키 #FF00FF (가죽·천·청동·은·흑철+금·금백 — 진홍/보라/청록 번짐 없음)",
+   "raw_size": [
+    1024,
+    1024
+   ],
+   "png_size": [
+    644,
+    736
+   ],
+   "content_size": [
+    624,
+    716
+   ],
+   "content_pct_of_canvas": [
+    60.9,
+    69.9
+   ],
+   "trim_box_raw": [
+    164,
+    144,
+    808,
+    880
+   ],
+   "bbox_raw": [
+    174,
+    154,
+    798,
+    870
+   ],
+   "content_bbox_in_trim": [
+    10,
+    10,
+    634,
+    726
+   ],
+   "pad_px": 10,
+   "solid_px": 344083,
+   "leftover_bg_px": 0,
+   "border_opaque_frac": 0.0,
+   "edge_px": 11524,
+   "edge_keyness_mean": -0.32,
+   "edge_keyness_p90": 3.0,
+   "edge_keyness_mean_legacy_unmix": -38.47,
+   "edge_bleed": true,
+   "ring_despill_px": 2297,
+   "edge_green_artifact_px": 0,
+   "edge_magenta_artifact_px": 173,
+   "chroma_spill_px": 0,
+   "key_fringe_px": 0,
+   "edge_key_tint_px": 173,
+   "pad5_max_alpha": 0,
+   "holes_total": 0,
+   "components_n": 1,
+   "components_top_px": [
+    344083
+   ],
+   "outline_median_px": 11,
+   "outline_mean_px": 33.7,
+   "growth_vs_prev": {
+    "vs": "armor_rogue_gi2",
+    "w_ratio": 1.1387,
+    "h_ratio": 1.0437,
+    "area_ratio": 1.1885,
+    "solid_ratio": 1.1343,
+    "strict_w": true,
+    "strict_h": true,
+    "strict_solid": true
+   },
+   "framing_input": {
+    "prev_content_h": 686,
+    "input_content_h": 715,
+    "zoom": 1.0423
+   },
+   "detail_metrics": {
+    "sat_frac": 0.0305,
+    "bright_frac": 0.0089,
+    "glow_frac": 0.0,
+    "edge_density": 0.2555
+   },
+   "added_ko": "짙은 청회색 염색 가죽 · 양어깨 단일 청강철 견갑 덧댐(암홀 유지) · 넥라인·암홀·밑단 청강철 베벨 테두리 · 청강철 버클·스터드 · 청강철 단도 파우치 · 은청 박음질",
+   "description_en": "rare blue-steel reinforced rogue vest: dark slate-blue dyed leather vest, a single curved blue-steel shoulder plate (small pauldron) riveted on each outer shoulder edge (armholes stay open), beveled blue-steel reinforcement band around the neckline and both armholes and along the hem with small bronze rivets, blue-steel buckle plates and blue-steel studs on the belt, blue-steel studded dagger pouches with steel tips, pale silver-blue stitched seam lines — no gem, no gold, no glow",
+   "raw_sha256": "1235cb0e3679ff989e4d59811c2820ae656d2f92bbf1a5057535b719f09a25d0",
+   "png_sha256": "edfb280c6772f2b48b51fbe8fe960ccf1227361f0cc541fa9799739372b96b34",
+   "sha256": "edfb280c6772f2b48b51fbe8fe960ccf1227361f0cc541fa9799739372b96b34",
+   "qa": {
+    "pass": true,
+    "leftover_bg_px": 0,
+    "chroma_spill_px": 0,
+    "key_fringe_px": 0,
+    "edge_key_tint_px": 173,
+    "holes_total": 0,
+    "components_n": 1,
+    "border_opaque_frac": 0.0,
+    "pad5_max_alpha": 0,
+    "pad_px": 10,
+    "edge_bleed": true,
+    "ring_despill_px": 2297,
+    "edge_keyness_mean": -0.32,
+    "edge_keyness_p90": 3.0,
+    "outline_median_px": 11,
+    "outline_mean_px": 33.7
+   }
+  },
+  "armor_rogue_gi4": {
+   "raw": "armor_rogue/raw/armor_rogue_gi4.png",
+   "png": "armor_rogue/png/armor_rogue_gi4.png",
+   "species": "armor_rogue",
+   "gi": 4,
+   "gi_name_ko": "영웅",
+   "gi_name_en": "hero",
+   "key": "magenta #FF00FF",
+   "chroma_key_reason": "기본 키 #FF00FF (가죽·천·청동·은·흑철+금·금백 — 진홍/보라/청록 번짐 없음)",
+   "raw_size": [
+    1024,
+    1024
+   ],
+   "png_size": [
+    702,
+    772
+   ],
+   "content_size": [
+    682,
+    752
+   ],
+   "content_pct_of_canvas": [
+    66.6,
+    73.4
+   ],
+   "trim_box_raw": [
+    162,
+    127,
+    864,
+    899
+   ],
+   "bbox_raw": [
+    172,
+    137,
+    854,
+    889
+   ],
+   "content_bbox_in_trim": [
+    10,
+    10,
+    692,
+    762
+   ],
+   "pad_px": 10,
+   "solid_px": 381011,
+   "leftover_bg_px": 0,
+   "border_opaque_frac": 0.0,
+   "edge_px": 14297,
+   "edge_keyness_mean": 0.75,
+   "edge_keyness_p90": 3.0,
+   "edge_keyness_mean_legacy_unmix": -36.57,
+   "edge_bleed": true,
+   "ring_despill_px": 2441,
+   "edge_green_artifact_px": 0,
+   "edge_magenta_artifact_px": 909,
+   "chroma_spill_px": 0,
+   "key_fringe_px": 0,
+   "edge_key_tint_px": 909,
+   "pad5_max_alpha": 0,
+   "holes_total": 0,
+   "components_n": 1,
+   "components_top_px": [
+    381011
+   ],
+   "outline_median_px": 10,
+   "outline_mean_px": 25.6,
+   "growth_vs_prev": {
+    "vs": "armor_rogue_gi3",
+    "w_ratio": 1.0929,
+    "h_ratio": 1.0503,
+    "area_ratio": 1.1479,
+    "solid_ratio": 1.1073,
+    "strict_w": true,
+    "strict_h": true,
+    "strict_solid": true
+   },
+   "framing_input": {
+    "prev_content_h": 716,
+    "input_content_h": 747,
+    "zoom": 1.0433
+   },
+   "detail_metrics": {
+    "sat_frac": 0.0286,
+    "bright_frac": 0.025,
+    "glow_frac": 0.0001,
+    "edge_density": 0.2825
+   },
+   "added_ko": "짙은 남청 가죽 + 은 스터드·은테두리 · 2겹 은강철 겹견갑 · 은강철 넥 칼라 링 · 상흉 중앙 푸른 보석 1개 · 은 버클 벨트 · 은테 두정판 + 은 단도 파우치 2개",
+   "description_en": "hero silver-trimmed rogue vest: deep navy-blue leather vest with polished silver-studded seams and silver edge trim, layered silver-steel pauldrons (two overlapping curved plates per shoulder), thick silver-steel collar ring with rivets, one faceted light-blue diamond gem in a silver setting at the upper chest center below the neckline, silver-trimmed navy leather belt with a shaped silver buckle keeping knot and tails, silver-capped dagger pouches (two) and silver-edged leather tassets hanging from the belt — single blue gem, no gold, no glow",
+   "raw_sha256": "5aa0549fc41dd00665aa9327a56433c077e43c1d90a016e36e11c3b185cc9c5c",
+   "png_sha256": "cbfe996cc510bbac3e26e08070dd7a992cdd686cb9ff8b889ba34aec4ac45077",
+   "sha256": "cbfe996cc510bbac3e26e08070dd7a992cdd686cb9ff8b889ba34aec4ac45077",
+   "qa": {
+    "pass": true,
+    "leftover_bg_px": 0,
+    "chroma_spill_px": 0,
+    "key_fringe_px": 0,
+    "edge_key_tint_px": 909,
+    "holes_total": 0,
+    "components_n": 1,
+    "border_opaque_frac": 0.0,
+    "pad5_max_alpha": 0,
+    "pad_px": 10,
+    "edge_bleed": true,
+    "ring_despill_px": 2441,
+    "edge_keyness_mean": 0.75,
+    "edge_keyness_p90": 3.0,
+    "outline_median_px": 10,
+    "outline_mean_px": 25.6
+   }
+  },
+  "armor_rogue_gi5": {
+   "raw": "armor_rogue/raw/armor_rogue_gi5.png",
+   "png": "armor_rogue/png/armor_rogue_gi5.png",
+   "species": "armor_rogue",
+   "gi": 5,
+   "gi_name_ko": "고대",
+   "gi_name_en": "ancient",
+   "key": "magenta #FF00FF",
+   "chroma_key_reason": "기본 키 #FF00FF (가죽·천·청동·은·흑철+금·금백 — 진홍/보라/청록 번짐 없음)",
+   "raw_size": [
+    1024,
+    1024
+   ],
+   "png_size": [
+    726,
+    797
+   ],
+   "content_size": [
+    706,
+    777
+   ],
+   "content_pct_of_canvas": [
+    68.9,
+    75.9
+   ],
+   "trim_box_raw": [
+    149,
+    113,
+    875,
+    910
+   ],
+   "bbox_raw": [
+    159,
+    123,
+    865,
+    900
+   ],
+   "content_bbox_in_trim": [
+    10,
+    10,
+    716,
+    787
+   ],
+   "pad_px": 10,
+   "solid_px": 407224,
+   "leftover_bg_px": 0,
+   "border_opaque_frac": 0.0,
+   "edge_px": 14965,
+   "edge_keyness_mean": -0.08,
+   "edge_keyness_p90": 3.0,
+   "edge_keyness_mean_legacy_unmix": -21.72,
+   "edge_bleed": true,
+   "ring_despill_px": 2872,
+   "edge_green_artifact_px": 6,
+   "edge_magenta_artifact_px": 867,
+   "chroma_spill_px": 0,
+   "key_fringe_px": 0,
+   "edge_key_tint_px": 867,
+   "pad5_max_alpha": 0,
+   "holes_total": 0,
+   "components_n": 1,
+   "components_top_px": [
+    407224
+   ],
+   "outline_median_px": 14,
+   "outline_mean_px": 36.6,
+   "growth_vs_prev": {
+    "vs": "armor_rogue_gi4",
+    "w_ratio": 1.0352,
+    "h_ratio": 1.0332,
+    "area_ratio": 1.0696,
+    "solid_ratio": 1.0688,
+    "strict_w": true,
+    "strict_h": true,
+    "strict_solid": true
+   },
+   "framing_input": {
+    "prev_content_h": 752,
+    "input_content_h": 776,
+    "zoom": 1.0319
+   },
+   "detail_metrics": {
+    "sat_frac": 0.0885,
+    "bright_frac": 0.0284,
+    "glow_frac": 0.001,
+    "edge_density": 0.2792
+   },
+   "added_ko": "흑가죽·흑철 견갑·칼라·두정판 전환 + 금 테두리 · 앞판 금 테두리 선 + 고대 금 룬 각인 시작 · 호박금 보석 1개(금 세팅) · 금인장 흑가죽 · 금테 버클",
+   "description_en": "ancient black-leather and gold rogue vest: charcoal-black leather vest and black iron plates (layered pauldrons, collar ring, tassets, dagger pouch caps) all outlined with gold trim; thin gold border line around the front panel plus the first short row of angular ancient gold rune glyphs along the center front; one faceted amber-gold gem in a gold setting at the upper chest center; dark brown-black leather with gold-stamped edges; gold-trimmed black iron buckle keeping the knot and tails — black iron + gold only",
+   "raw_sha256": "79818a21778e9b8d29d2de7aa6f73b0da61cc052b17c461c14ad4f3ab0bfeb1f",
+   "png_sha256": "53687bbe56c916cfb38a1d41689fe9c6bf311b71733143a5fb2b2cfe9c444ed8",
+   "sha256": "53687bbe56c916cfb38a1d41689fe9c6bf311b71733143a5fb2b2cfe9c444ed8",
+   "qa": {
+    "pass": true,
+    "leftover_bg_px": 0,
+    "chroma_spill_px": 0,
+    "key_fringe_px": 0,
+    "edge_key_tint_px": 867,
+    "holes_total": 0,
+    "components_n": 1,
+    "border_opaque_frac": 0.0,
+    "pad5_max_alpha": 0,
+    "pad_px": 10,
+    "edge_bleed": true,
+    "ring_despill_px": 2872,
+    "edge_keyness_mean": -0.08,
+    "edge_keyness_p90": 3.0,
+    "outline_median_px": 14,
+    "outline_mean_px": 36.6
+   }
+  },
+  "armor_rogue_gi6": {
+   "raw": "armor_rogue/raw/armor_rogue_gi6.png",
+   "png": "armor_rogue/png/armor_rogue_gi6.png",
+   "species": "armor_rogue",
+   "gi": 6,
+   "gi_name_ko": "전설",
+   "gi_name_en": "legendary",
+   "key": "green #00FF00",
+   "chroma_key_reason": "예외 키 #00FF00 — 진홍 룬·광택(gi6) / 진홍·금(gi7) / 심연 보라·청록(gi9)은 magenta 키의 keyness(min(r,b)-g)가 하이라이트를 투명으로 먹으므로 green 키 사용",
+   "raw_size": [
+    1024,
+    1024
+   ],
+   "png_size": [
+    778,
+    917
+   ],
+   "content_size": [
+    758,
+    897
+   ],
+   "content_pct_of_canvas": [
+    74.0,
+    87.6
+   ],
+   "trim_box_raw": [
+    123,
+    51,
+    901,
+    968
+   ],
+   "bbox_raw": [
+    133,
+    61,
+    891,
+    958
+   ],
+   "content_bbox_in_trim": [
+    10,
+    10,
+    768,
+    907
+   ],
+   "pad_px": 10,
+   "solid_px": 495494,
+   "leftover_bg_px": 0,
+   "border_opaque_frac": 0.0,
+   "edge_px": 15738,
+   "edge_keyness_mean": -9.22,
+   "edge_keyness_p90": -5.0,
+   "edge_keyness_mean_legacy_unmix": -57.05,
+   "edge_bleed": true,
+   "ring_despill_px": 4063,
+   "edge_green_artifact_px": 0,
+   "edge_magenta_artifact_px": 0,
+   "chroma_spill_px": 0,
+   "key_fringe_px": 0,
+   "edge_key_tint_px": 0,
+   "pad5_max_alpha": 0,
+   "holes_total": 0,
+   "components_n": 1,
+   "components_top_px": [
+    495494
+   ],
+   "outline_median_px": 13,
+   "outline_mean_px": 29.2,
+   "growth_vs_prev": {
+    "vs": "armor_rogue_gi5",
+    "w_ratio": 1.0737,
+    "h_ratio": 1.1544,
+    "area_ratio": 1.2395,
+    "solid_ratio": 1.2168,
+    "strict_w": true,
+    "strict_h": true,
+    "strict_solid": true
+   },
+   "framing_input": {
+    "prev_content_h": 777,
+    "input_content_h": 812,
+    "zoom": 1.045
+   },
+   "detail_metrics": {
+    "sat_frac": 0.3285,
+    "bright_frac": 0.0644,
+    "glow_frac": 0.0092,
+    "edge_density": 0.3489
+   },
+   "added_ko": "진홍 염색 가죽 + 진홍 에나멜 견갑·금 테두리 · 앞판 진홍 발광 룬 각인(중앙·양옆 스크롤) · 대형 진홍 보석 + 견갑 보석 스터드 · 높은 금테 진홍 칼라 · 진홍 두정판(금테) · 진홍·금 단도 파우치",
+   "description_en": "legendary crimson-gold rogue vest: deep crimson-dyed leather vest and crimson-enameled layered pauldrons framed by lavish gold trim, glowing crimson-red rune engraving across the front panel (glowing rune line down the center + curved glowing red rune scrolls on both sides framed by gold lines), large faceted crimson-red gem in an ornate gold setting at the upper chest center plus small red gem studs on the pauldrons, tall gold-trimmed crimson collar band, crimson tassets with gold trim and pointed lower tips, deep wine-red leather with gold lacing, ornate gold belt buckle with a small red gem keeping the knot and tails, crimson dagger pouches with gold caps",
+   "raw_sha256": "e3a338314ed4b41cde241a0c94472516e4f3433e77f1c44826153d020ae25970",
+   "png_sha256": "770b42e6264df6b943163caf48848fdff9c0dfdd626d1c0ed533bab17bbe4be0",
+   "sha256": "770b42e6264df6b943163caf48848fdff9c0dfdd626d1c0ed533bab17bbe4be0",
+   "qa": {
+    "pass": true,
+    "leftover_bg_px": 0,
+    "chroma_spill_px": 0,
+    "key_fringe_px": 0,
+    "edge_key_tint_px": 0,
+    "holes_total": 0,
+    "components_n": 1,
+    "border_opaque_frac": 0.0,
+    "pad5_max_alpha": 0,
+    "pad_px": 10,
+    "edge_bleed": true,
+    "ring_despill_px": 4063,
+    "edge_keyness_mean": -9.22,
+    "edge_keyness_p90": -5.0,
+    "outline_median_px": 13,
+    "outline_mean_px": 29.2
+   }
+  },
+  "armor_rogue_gi7": {
+   "raw": "armor_rogue/raw/armor_rogue_gi7.png",
+   "png": "armor_rogue/png/armor_rogue_gi7.png",
+   "species": "armor_rogue",
+   "gi": 7,
+   "gi_name_ko": "신화",
+   "gi_name_en": "mythic",
+   "key": "green #00FF00",
+   "chroma_key_reason": "예외 키 #00FF00 — 진홍 룬·광택(gi6) / 진홍·금(gi7) / 심연 보라·청록(gi9)은 magenta 키의 keyness(min(r,b)-g)가 하이라이트를 투명으로 먹으므로 green 키 사용",
+   "raw_size": [
+    1024,
+    1024
+   ],
+   "png_size": [
+    824,
+    926
+   ],
+   "content_size": [
+    804,
+    906
+   ],
+   "content_pct_of_canvas": [
+    78.5,
+    88.5
+   ],
+   "trim_box_raw": [
+    93,
+    51,
+    917,
+    977
+   ],
+   "bbox_raw": [
+    103,
+    61,
+    907,
+    967
+   ],
+   "content_bbox_in_trim": [
+    10,
+    10,
+    814,
+    916
+   ],
+   "pad_px": 10,
+   "solid_px": 523476,
+   "leftover_bg_px": 0,
+   "border_opaque_frac": 0.0,
+   "edge_px": 17195,
+   "edge_keyness_mean": -7.78,
+   "edge_keyness_p90": -4.0,
+   "edge_keyness_mean_legacy_unmix": -54.79,
+   "edge_bleed": true,
+   "ring_despill_px": 4633,
+   "edge_green_artifact_px": 0,
+   "edge_magenta_artifact_px": 0,
+   "chroma_spill_px": 0,
+   "key_fringe_px": 0,
+   "edge_key_tint_px": 0,
+   "pad5_max_alpha": 0,
+   "holes_total": 0,
+   "components_n": 1,
+   "components_top_px": [
+    523476
+   ],
+   "outline_median_px": 11,
+   "outline_mean_px": 25.2,
+   "growth_vs_prev": {
+    "vs": "armor_rogue_gi6",
+    "w_ratio": 1.0607,
+    "h_ratio": 1.01,
+    "area_ratio": 1.0713,
+    "solid_ratio": 1.0565,
+    "strict_w": true,
+    "strict_h": true,
+    "strict_solid": true
+   },
+   "framing_input": {
+    "prev_content_h": 897,
+    "input_content_h": 899,
+    "zoom": 1.0022
+   },
+   "detail_metrics": {
+    "sat_frac": 0.3363,
+    "bright_frac": 0.0741,
+    "glow_frac": 0.0086,
+    "edge_density": 0.421
+   },
+   "added_ko": "다층 룬(중앙 룬 원 + 동심 금 룬 링 + 보조 룬 + 견갑 룬) · 2단 날개 스파이크 견갑 · 더 큰 진홍 보석 + 붉은 보석 2개 · 필리그리 봉우리 칼라 · 길어진 겹 두정판 · 대형 금 버클",
+   "description_en": "mythic crimson-gold rogue vest: multi-layered rune engraving — large central glowing crimson rune circle/crest with concentric gold rune rings plus an outer ring of smaller crimson glyphs on the front panel and runes on both pauldrons, larger layered pauldrons with sharp upward-sweeping two-tiered wing-like gold spikes and dense gold filigree, larger faceted crimson-red gem in an ornate gold crest setting flanked by two small red gems, tall gold-trimmed crimson collar with gold filigree peaks, longer layered crimson tassets with gold filigree and pointed tips, ornate gold belt buckle with larger red gem, gold filigree dagger pouch caps",
+   "raw_sha256": "3dab0d643aec838e5d19be3a187cc6931e8006a5ac1919e03cfde28724bc3c88",
+   "png_sha256": "387daa9d60a7c9a86f8af10890cb10e5d2019464354911af1976222a89c4d16f",
+   "sha256": "387daa9d60a7c9a86f8af10890cb10e5d2019464354911af1976222a89c4d16f",
+   "qa": {
+    "pass": true,
+    "leftover_bg_px": 0,
+    "chroma_spill_px": 0,
+    "key_fringe_px": 0,
+    "edge_key_tint_px": 0,
+    "holes_total": 0,
+    "components_n": 1,
+    "border_opaque_frac": 0.0,
+    "pad5_max_alpha": 0,
+    "pad_px": 10,
+    "edge_bleed": true,
+    "ring_despill_px": 4633,
+    "edge_keyness_mean": -7.78,
+    "edge_keyness_p90": -4.0,
+    "outline_median_px": 11,
+    "outline_mean_px": 25.2
+   }
+  },
+  "armor_rogue_gi8": {
+   "raw": "armor_rogue/raw/armor_rogue_gi8.png",
+   "png": "armor_rogue/png/armor_rogue_gi8.png",
+   "species": "armor_rogue",
+   "gi": 8,
+   "gi_name_ko": "태초",
+   "gi_name_en": "primordial",
+   "key": "magenta #FF00FF",
+   "chroma_key_reason": "기본 키 #FF00FF (가죽·천·청동·은·흑철+금·금백 — 진홍/보라/청록 번짐 없음)",
+   "raw_size": [
+    1024,
+    1024
+   ],
+   "png_size": [
+    855,
+    968
+   ],
+   "content_size": [
+    835,
+    948
+   ],
+   "content_pct_of_canvas": [
+    81.5,
+    92.6
+   ],
+   "trim_box_raw": [
+    88,
+    8,
+    943,
+    976
+   ],
+   "bbox_raw": [
+    98,
+    18,
+    933,
+    966
+   ],
+   "content_bbox_in_trim": [
+    10,
+    10,
+    845,
+    958
+   ],
+   "pad_px": 10,
+   "solid_px": 535814,
+   "leftover_bg_px": 0,
+   "border_opaque_frac": 0.0,
+   "edge_px": 16733,
+   "edge_keyness_mean": -12.44,
+   "edge_keyness_p90": -6.0,
+   "edge_keyness_mean_legacy_unmix": -49.78,
+   "edge_bleed": true,
+   "ring_despill_px": 5249,
+   "edge_green_artifact_px": 0,
+   "edge_magenta_artifact_px": 0,
+   "chroma_spill_px": 0,
+   "key_fringe_px": 0,
+   "edge_key_tint_px": 0,
+   "pad5_max_alpha": 0,
+   "holes_total": 0,
+   "components_n": 1,
+   "components_top_px": [
+    535814
+   ],
+   "outline_median_px": 8,
+   "outline_mean_px": 9.4,
+   "growth_vs_prev": {
+    "vs": "armor_rogue_gi7",
+    "w_ratio": 1.0386,
+    "h_ratio": 1.0464,
+    "area_ratio": 1.0867,
+    "solid_ratio": 1.0236,
+    "strict_w": true,
+    "strict_h": true,
+    "strict_solid": true
+   },
+   "framing_input": {
+    "prev_content_h": 906,
+    "input_content_h": 909,
+    "zoom": 1.0033
+   },
+   "detail_metrics": {
+    "sat_frac": 0.3131,
+    "bright_frac": 0.2425,
+    "glow_frac": 0.0008,
+    "edge_density": 0.4941
+   },
+   "added_ko": "금백 신광 가죽·판금 갑옷 + 금백 발광 룬·태양 문장 · 이중 날개 금백 견갑 · 넥 뒤 왕관형 금 크레스트(후광) · 대형 금백 보석 + 소형 금 보석 2개 · 금백 실크 새시·왕관 버클",
+   "description_en": "primordial gold-white rogue vest: radiant pale gold-white / ivory-gold leather and plates with brilliant golden sheen and bright white-gold glowing edges, radiant gold-white rune crest with a golden sunburst emblem at the chest center, double pair layered golden-white wing pauldrons (large upper wing + smaller lower wing on each shoulder), crown-shaped golden crest rising behind the collar, large gold-white gem in a gold setting plus two small gold gems, gold-white silk sash belt with a crown buckle keeping the knot and tails, gold-white dagger pouches with crown-shaped caps",
+   "raw_sha256": "8434ff0faec9e11e0c37db7f3d356b050311fef35691b0bf7220c665161c15c7",
+   "png_sha256": "8bb630a60441c4e99379cf20eda6045973abc83831529bc838a82f9f26f3b97f",
+   "sha256": "8bb630a60441c4e99379cf20eda6045973abc83831529bc838a82f9f26f3b97f",
+   "qa": {
+    "pass": true,
+    "leftover_bg_px": 0,
+    "chroma_spill_px": 0,
+    "key_fringe_px": 0,
+    "edge_key_tint_px": 0,
+    "holes_total": 0,
+    "components_n": 1,
+    "border_opaque_frac": 0.0,
+    "pad5_max_alpha": 0,
+    "pad_px": 10,
+    "edge_bleed": true,
+    "ring_despill_px": 5249,
+    "edge_keyness_mean": -12.44,
+    "edge_keyness_p90": -6.0,
+    "outline_median_px": 8,
+    "outline_mean_px": 9.4
+   }
+  },
+  "armor_rogue_gi9": {
+   "raw": "armor_rogue/raw/armor_rogue_gi9.png",
+   "png": "armor_rogue/png/armor_rogue_gi9.png",
+   "species": "armor_rogue",
+   "gi": 9,
+   "gi_name_ko": "심연",
+   "gi_name_en": "abyss",
+   "key": "green #00FF00",
+   "chroma_key_reason": "예외 키 #00FF00 — 진홍 룬·광택(gi6) / 진홍·금(gi7) / 심연 보라·청록(gi9)은 magenta 키의 keyness(min(r,b)-g)가 하이라이트를 투명으로 먹으므로 green 키 사용",
+   "raw_size": [
+    1024,
+    1024
+   ],
+   "png_size": [
+    856,
+    971
+   ],
+   "content_size": [
+    836,
+    951
+   ],
+   "content_pct_of_canvas": [
+    81.6,
+    92.9
+   ],
+   "trim_box_raw": [
+    84,
+    27,
+    940,
+    998
+   ],
+   "bbox_raw": [
+    94,
+    37,
+    930,
+    988
+   ],
+   "content_bbox_in_trim": [
+    10,
+    10,
+    846,
+    961
+   ],
+   "pad_px": 10,
+   "solid_px": 538804,
+   "leftover_bg_px": 0,
+   "border_opaque_frac": 0.0,
+   "edge_px": 15261,
+   "edge_keyness_mean": -21.3,
+   "edge_keyness_p90": -12.0,
+   "edge_keyness_mean_legacy_unmix": -60.77,
+   "edge_bleed": true,
+   "ring_despill_px": 5653,
+   "edge_green_artifact_px": 169,
+   "edge_magenta_artifact_px": 84,
+   "chroma_spill_px": 0,
+   "key_fringe_px": 0,
+   "edge_key_tint_px": 169,
+   "pad5_max_alpha": 0,
+   "holes_total": 0,
+   "components_n": 1,
+   "components_top_px": [
+    538804
+   ],
+   "outline_median_px": 8,
+   "outline_mean_px": 9.9,
+   "growth_vs_prev": {
+    "vs": "armor_rogue_gi8",
+    "w_ratio": 1.0012,
+    "h_ratio": 1.0032,
+    "area_ratio": 1.0044,
+    "solid_ratio": 1.0056,
+    "strict_w": true,
+    "strict_h": true,
+    "strict_solid": true
+   },
+   "framing_input": {
+    "prev_content_h": 948,
+    "input_content_h": 951,
+    "zoom": 1.0032
+   },
+   "detail_metrics": {
+    "sat_frac": 0.2399,
+    "bright_frac": 0.1834,
+    "glow_frac": 0.0003,
+    "edge_density": 0.4982
+   },
+   "added_ko": "금백 판에 심연 균열 핏줄(보라+청록 핵) · 확장 이중 날개 금백 견갑(보라 트림·높은 스파이크) · 대형 심연 왕관 크레스트 · 대형 코어 보석(보라+청록 균열 핵) + 청록 보석 2개 · 보라 흑가죽·긴 두정판 — 최종 최대·최화려",
+   "description_en": "abyss supreme rogue vest: gold-white supreme leather and plates split by glowing abyssal rift/crack veins (deep violet-purple with bright teal-cyan cores) and branching violet light-cracks across the front panel, pauldrons and tassets, radiant gold-white runes with violet glow, grander layered golden-white wing pauldrons with taller upward wing spikes and dark abyssal-violet inner trim, grand abyssal crown crest, large core gem (violet + teal-cyan rift core) plus two teal gems, dark abyssal-violet leather, long layered tassets with violet cores, gold-trimmed abyssal dagger pouches with violet cores",
+   "raw_sha256": "d69a44b82b7806d58f347a170f079a8184126deeb738e855b712bf84dda61ea7",
+   "png_sha256": "48ab70b657b506738c3816690646a22ffce422d2a616ba7e0858c3f08399af46",
+   "sha256": "48ab70b657b506738c3816690646a22ffce422d2a616ba7e0858c3f08399af46",
+   "qa": {
+    "pass": true,
+    "leftover_bg_px": 0,
+    "chroma_spill_px": 0,
+    "key_fringe_px": 0,
+    "edge_key_tint_px": 169,
+    "holes_total": 0,
+    "components_n": 1,
+    "border_opaque_frac": 0.0,
+    "pad5_max_alpha": 0,
+    "pad_px": 10,
+    "edge_bleed": true,
+    "ring_despill_px": 5653,
+    "edge_keyness_mean": -21.3,
+    "edge_keyness_p90": -12.0,
+    "outline_median_px": 8,
+    "outline_mean_px": 9.9
+   }
+  }
+ }
+}

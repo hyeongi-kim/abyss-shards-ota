@@ -1,0 +1,1465 @@
+{
+ "pack": "prod-parts/equip-linear-10/armor_mage",
+ "title": "《심연의 파편 : 균열 키우기》 4직업 확장 — 마법사 로브 (armor_mage) 10등급(gi0→gi9) 1줄 순차 진화 (NO CAPE)",
+ "generated": "2026-12-31",
+ "chain_rule": "gi0 은 기존 prod-parts/equip-linear-10/armor/png/armor_gi0.png(= torso_34 규격) 를 타깃 키 배경 위에 재합성한 레퍼런스 1장 --edit. gi1..gi9 는 매 단계 직전 gi(n-1) 의 raw 를 크로마키로 뽑아 다음 타깃 키 배경 위에 재합성한 1장만 --edit 입력으로 사용 (다른 레퍼런스 없음). 직전 단계 RGBA 를 목표 높이 비율(armor 64→90%)에 맞춰 중앙 확대 재합성(최소 1.004×, 최대 1004px) → 크기 단조 증가 보장.",
+ "generator": "images CLI (1024x1024 RGB) → 자동 크로마키(키 자동 감지: magenta #FF00FF 기본 / green #00FF00 예외 gi6·gi7·gi9) → 언프리멀티플라이·디스필 → 엣지 링 키틴트 디스필(despill_boundary_ring) → bleed_edge_colors → 알파 bbox + 10px 패딩 트림 RGBA PNG",
+ "output_layout": "prod-parts/equip-linear-10/armor_mage/{raw,png}/armor_mage_gi{0..9}.png + manifest.json",
+ "armor_spec": "전 10장 기존 armor_gi0.png / prod-parts/v1/png/torso_34.png 와 동일한 3/4 우향 시선(근접 암홀=화면 왼쪽)·V넥 넥라인·양 암홀 열림·벨트 매듭+두 자락·왼쪽 트임 밑단 규격 유지 (소매·목·머리·팔·망토 없음, 피부 없음)",
+ "chroma_key_table": {
+  "0": "magenta #FF00FF",
+  "1": "magenta #FF00FF",
+  "2": "magenta #FF00FF",
+  "3": "magenta #FF00FF",
+  "4": "magenta #FF00FF",
+  "5": "magenta #FF00FF",
+  "6": "green #00FF00",
+  "7": "green #00FF00",
+  "8": "magenta #FF00FF",
+  "9": "green #00FF00"
+ },
+ "chroma_key_note": "gi0~gi5 · gi8 = magenta #FF00FF (기본). gi6(진홍 룬·광택) · gi7(진홍·금) · gi9(심연 보라·청록) = green #00FF00 예외. 전 30장 언프리멀티플라이+디스필+링 디스필+bleed_edge_colors 적용.",
+ "ladder": {
+  "0": {
+   "ko": "낡음/일반",
+   "en": "worn common",
+   "added_ko": "기초 — 낡고 바랜 청회색 거친 천 튜닉 로브(torso_34/armor_gi0 규격) · 꼬아 만든 끈 벨트 매듭 띠 · 천 패치·올 풀린 밑단 (장식 0)",
+   "description_en": "worn common mage tunic robe in the exact cut of armor_gi0.png (3/4 view turned to the viewer's right, near armhole on the viewer's left fully visible, V-notch neckline with center slit, wide armholes, waist cord with oval knot and two hanging tails at front-left, split hem at bottom-left); faded dusty slate-blue coarse woven cloth, a couple of simple stitched cloth patches and slightly frayed hem, plain twisted cord belt tied in a simple knot — no trim, no embroidery, no clasp, no gem, no metal",
+   "key": "magenta #FF00FF"
+  },
+  "1": {
+   "ko": "튼튼",
+   "en": "sturdy",
+   "added_ko": "깔끔한 청회색 평직 천 로브(박음질 이음새) · 꼬임 끈 새시 + 무광 철 링 클라스프 · 넥라인·암홀 천 바인딩 · 밑단 스티치 밴드 · 철 스터드 소량",
+   "description_en": "sturdy clean slate-blue mage robe: neat smooth-woven indigo-slate blue cloth robe with crisp folds and neat stitched panel seams, clean braided cord sash belt with tassel ends and a plain iron ring clasp keeping the knot and two tails, stitched cloth binding around the neckline and both armholes, a narrow stitched band along the bottom hem, a few small plain iron studs at the neckline — no gold thread yet, no embroidery border, no gem, no glow",
+   "key": "magenta #FF00FF"
+  },
+  "2": {
+   "ko": "고급",
+   "en": "advanced",
+   "added_ko": "짙은 청회색 천 + 넥라인·밑단·상흉 가는 금사 자수 테두리 문양 · 청동 넥 클라스프 · 금사 박음질 이음새 · 금사 장식 끈 새시 + 청동 버클 (보석 0)",
+   "description_en": "advanced gold-thread embroidered mage robe: deep blue-grey cloth robe with light gold-thread embroidered border pattern (simple repeating scroll / diamond lines) just inside the neckline and along the bottom hem, a narrow gold-thread rune-stitch band across the upper chest, small round bronze clasp at the neckline, gold-thread stitched seams, gold-capped cord sash belt with a shaped bronze buckle keeping the knot and tails, bronze thread trim around both armholes — no gem, no crystal, no glow",
+   "key": "magenta #FF00FF"
+  },
+  "3": {
+   "ko": "희귀",
+   "en": "rare",
+   "added_ko": "연한 빙청 천 + 은청 자수 스크롤 문양 · 양 어깨 끝 빙청 수정 3조각 장식(암홀 유지) · 빙청 베벨 칼라·밑단 밴드 + 은 스터드 · 청강철 버클 새시 · 빙청 수정 비드 클라스프 (보석 0)",
+   "description_en": "rare ice-blue crystal mage robe: pale ice-blue cloth robe with pale silver-blue embroidered scroll border inside the neckline and along the hem, three small ice-blue crystal shards rising from each outer shoulder edge in silver-blue settings (armholes stay open), beveled ice-blue crystal-trim collar band and bottom hem band with small silver studs, the sash belt with a blue-steel buckle and pale-blue tassels, small ice-blue crystal bead at the clasp — no single gem in a gold setting yet, no gold, no glow aura",
+   "key": "magenta #FF00FF"
+  },
+  "4": {
+   "ko": "영웅",
+   "en": "hero",
+   "added_ko": "은백 천 + 은사 자수 테두리 · 은강철 넥 칼라 링 · 상흉 중앙 푸른 마나 보석 1개 · 은 버클 새시 + 은사 술 · 은테 어깨 맨틀 플레이트 · 은테 밑단 테두리",
+   "description_en": "hero silver-trimmed mage robe: white-silver cloth robe with silver-thread embroidered border patterns, thick silver-steel collar ring with small rivets, one faceted light-blue diamond gem (mana gem) in a silver setting at the upper chest center below the neckline, silver-trimmed sash belt with a shaped silver buckle and silver-thread tassels keeping knot and tails, silver-edged shoulder mantle plates with small silver crystal inlays, silver-trimmed split hem border — single blue gem, no gold, no glow",
+   "key": "magenta #FF00FF"
+  },
+  "5": {
+   "ko": "고대",
+   "en": "ancient",
+   "added_ko": "흑회색 천 + 금사 자수 · 흑철·금 넥 칼라 · 앞판 금 테두리 선 + 고대 금 룬 각인 시작 · 호박금 보석 1개(금 세팅) · 금인장 밑단 밴드 · 흑철·금 새시 버클 · 흑금 어깨 맨틀",
+   "description_en": "ancient black-gold mage robe: dark slate-charcoal cloth robe covered with gold-thread embroidery, black iron and gold collar ring, thin gold border line around the robe front plus the first short row of angular ancient gold rune glyphs down the center front, one faceted amber-gold gem in a gold setting at the upper chest center, gold-stamped hem band, black iron/gold sash buckle with gold-thread tassels keeping knot and tails, black-gold shoulder mantle plates — black iron + gold only",
+   "key": "magenta #FF00FF"
+  },
+  "6": {
+   "ko": "전설",
+   "en": "legendary",
+   "added_ko": "진홍 천 + 화려한 금사 자수 · 앞판 진홍 발광 룬 각인(중앙·양옆 스크롤) · 대형 진홍 보석 + 칼라 보석 스터드 · 높은 금테 진홍 칼라 · 진홍·금 어깨 맨틀 · 진홍 새시 + 금 버클 · 금 술 밑단",
+   "description_en": "legendary crimson-gold mage robe: deep wine-crimson cloth robe covered with lavish gold embroidery, glowing crimson-red rune engraving on the robe front (glowing rune line down the center + curved glowing red rune scrolls on both sides framed by gold lines), large faceted crimson-red gem in an ornate gold setting at the upper chest center plus small red gem studs on the collar, tall gold-trimmed crimson collar band, crimson-and-gold shoulder mantle plates with pointed tips, crimson sash belt with ornate gold buckle and a small red gem keeping knot and tails, gold-fringed crimson hem border",
+   "key": "green #00FF00"
+  },
+  "7": {
+   "ko": "신화",
+   "en": "mythic",
+   "added_ko": "다층 룬(중앙 룬 원 + 동심 금 룬 링 + 보조 룬) · 2단 날개 스파이크 어깨 맨틀 · 더 큰 진홍 보석 + 붉은 보석 2개 · 필리그리 봉우리 칼라 · 길어진 겹 밑단 + 금 필리그리 술 · 대형 금 새시 버클",
+   "description_en": "mythic crimson-gold mage robe: multi-layered rune engraving — large central glowing crimson rune circle/crest with concentric gold rune rings plus an outer ring of smaller crimson glyphs across the robe front, larger layered shoulder mantle with sharp upward-sweeping two-tiered wing-like gold spikes and dense gold filigree, larger faceted crimson-red gem in an ornate gold crest setting flanked by two small red gems, tall gold-trimmed crimson collar with gold filigree peaks, longer layered hem with gold filigree and pointed tips, long gold filigree tassels, larger ornate gold sash buckle keeping knot and tails",
+   "key": "green #00FF00"
+  },
+  "8": {
+   "ko": "태초",
+   "en": "primordial",
+   "added_ko": "금백 신광 실크 로브 + 금백 발광 룬·태양 문장 · 이중 날개 금백 견갑 · 넥 뒤 왕관형 금 크레스트(후광) · 대형 금백 보석 + 소형 금 보석 2개 · 금백 실크 새시·왕관 버클 · 왕관 장식 밑단",
+   "description_en": "primordial gold-white mage robe: radiant pale gold-white / ivory-gold silk robe with brilliant golden sheen and bright white-gold glowing edges, radiant gold-white rune crest with a golden sunburst emblem at the chest center, gold-white silk embroidery, double pair layered golden-white wing shoulder mantles (large upper wing + smaller lower wing on each shoulder), crown-shaped golden crest/halo rising behind the collar, large gold-white gem in a gold setting plus two small gold gems, gold-white silk sash with a crown-shaped buckle keeping knot and tails, gold-white crown-tipped hem border",
+   "key": "magenta #FF00FF"
+  },
+  "9": {
+   "ko": "심연",
+   "en": "abyss",
+   "added_ko": "금백 실크 로브에 심연 균열 핏줄(보라+청록 핵) · 확장 이중 날개 금백 어깨 맨틀(보라 트림·높은 스파이크) · 대형 심연 왕관 크레스트 · 대형 코어 보석(보라+청록 균열 핵) + 청록 보석 2개 · 보라 흑천·긴 겹 밑단 — 최종 최대·최화려",
+   "description_en": "abyss supreme mage robe: gold-white supreme silk robe with glowing abyssal rift/crack veins (deep violet-purple with bright teal-cyan cores) and branching violet light-cracks across the robe front, shoulder mantles and hem, radiant gold-white runes with violet glow, grander layered golden-white wing shoulder mantles with taller upward wing spikes and dark abyssal-violet inner trim, grand abyssal crown crest, large core gem (violet + teal-cyan rift core) plus two teal gems, dark abyssal-violet cloth beneath, long layered hem with violet cores",
+   "key": "green #00FF00"
+  }
+ },
+ "monotonic": {
+  "tiers": [
+   {
+    "name": "armor_mage_gi0",
+    "gi": 0,
+    "gi_name_ko": "낡음/일반",
+    "content_size": [
+     493,
+     625
+    ],
+    "solid_px": 245471,
+    "area": 308125,
+    "growth": null,
+    "detail": {
+     "sat_frac": 0.0069,
+     "bright_frac": 0.0,
+     "glow_frac": 0.0,
+     "edge_density": 0.152
+    }
+   },
+   {
+    "name": "armor_mage_gi1",
+    "gi": 1,
+    "gi_name_ko": "튼튼",
+    "content_size": [
+     515,
+     655
+    ],
+    "solid_px": 270934,
+    "area": 337325,
+    "growth": {
+     "vs": "armor_mage_gi0",
+     "w_ratio": 1.0446,
+     "h_ratio": 1.048,
+     "area_ratio": 1.0948,
+     "solid_ratio": 1.1037,
+     "strict_w": true,
+     "strict_h": true,
+     "strict_solid": true
+    },
+    "detail": {
+     "sat_frac": 0.0088,
+     "bright_frac": 0.0001,
+     "glow_frac": 0.0,
+     "edge_density": 0.1991
+    }
+   },
+   {
+    "name": "armor_mage_gi2",
+    "gi": 2,
+    "gi_name_ko": "고급",
+    "content_size": [
+     538,
+     685
+    ],
+    "solid_px": 296449,
+    "area": 368530,
+    "growth": {
+     "vs": "armor_mage_gi1",
+     "w_ratio": 1.0447,
+     "h_ratio": 1.0458,
+     "area_ratio": 1.0925,
+     "solid_ratio": 1.0942,
+     "strict_w": true,
+     "strict_h": true,
+     "strict_solid": true
+    },
+    "detail": {
+     "sat_frac": 0.0358,
+     "bright_frac": 0.0068,
+     "glow_frac": 0.0,
+     "edge_density": 0.2614
+    }
+   },
+   {
+    "name": "armor_mage_gi3",
+    "gi": 3,
+    "gi_name_ko": "희귀",
+    "content_size": [
+     564,
+     740
+    ],
+    "solid_px": 330544,
+    "area": 417360,
+    "growth": {
+     "vs": "armor_mage_gi2",
+     "w_ratio": 1.0483,
+     "h_ratio": 1.0803,
+     "area_ratio": 1.1325,
+     "solid_ratio": 1.115,
+     "strict_w": true,
+     "strict_h": true,
+     "strict_solid": true
+    },
+    "detail": {
+     "sat_frac": 0.0065,
+     "bright_frac": 0.1154,
+     "glow_frac": 0.0002,
+     "edge_density": 0.3451
+    }
+   },
+   {
+    "name": "armor_mage_gi4",
+    "gi": 4,
+    "gi_name_ko": "영웅",
+    "content_size": [
+     601,
+     748
+    ],
+    "solid_px": 340980,
+    "area": 449548,
+    "growth": {
+     "vs": "armor_mage_gi3",
+     "w_ratio": 1.0656,
+     "h_ratio": 1.0108,
+     "area_ratio": 1.0771,
+     "solid_ratio": 1.0316,
+     "strict_w": true,
+     "strict_h": true,
+     "strict_solid": true
+    },
+    "detail": {
+     "sat_frac": 0.0075,
+     "bright_frac": 0.2514,
+     "glow_frac": 0.0002,
+     "edge_density": 0.3731
+    }
+   },
+   {
+    "name": "armor_mage_gi5",
+    "gi": 5,
+    "gi_name_ko": "고대",
+    "content_size": [
+     624,
+     776
+    ],
+    "solid_px": 368371,
+    "area": 484224,
+    "growth": {
+     "vs": "armor_mage_gi4",
+     "w_ratio": 1.0383,
+     "h_ratio": 1.0374,
+     "area_ratio": 1.0771,
+     "solid_ratio": 1.0803,
+     "strict_w": true,
+     "strict_h": true,
+     "strict_solid": true
+    },
+    "detail": {
+     "sat_frac": 0.0554,
+     "bright_frac": 0.0378,
+     "glow_frac": 0.0045,
+     "edge_density": 0.3355
+    }
+   },
+   {
+    "name": "armor_mage_gi6",
+    "gi": 6,
+    "gi_name_ko": "전설",
+    "content_size": [
+     676,
+     904
+    ],
+    "solid_px": 447047,
+    "area": 611104,
+    "growth": {
+     "vs": "armor_mage_gi5",
+     "w_ratio": 1.0833,
+     "h_ratio": 1.1649,
+     "area_ratio": 1.262,
+     "solid_ratio": 1.2136,
+     "strict_w": true,
+     "strict_h": true,
+     "strict_solid": true
+    },
+    "detail": {
+     "sat_frac": 0.3664,
+     "bright_frac": 0.0786,
+     "glow_frac": 0.0118,
+     "edge_density": 0.3989
+    }
+   },
+   {
+    "name": "armor_mage_gi7",
+    "gi": 7,
+    "gi_name_ko": "신화",
+    "content_size": [
+     710,
+     915
+    ],
+    "solid_px": 469700,
+    "area": 649650,
+    "growth": {
+     "vs": "armor_mage_gi6",
+     "w_ratio": 1.0503,
+     "h_ratio": 1.0122,
+     "area_ratio": 1.0631,
+     "solid_ratio": 1.0507,
+     "strict_w": true,
+     "strict_h": true,
+     "strict_solid": true
+    },
+    "detail": {
+     "sat_frac": 0.3648,
+     "bright_frac": 0.082,
+     "glow_frac": 0.0125,
+     "edge_density": 0.4215
+    }
+   },
+   {
+    "name": "armor_mage_gi8",
+    "gi": 8,
+    "gi_name_ko": "태초",
+    "content_size": [
+     875,
+     963
+    ],
+    "solid_px": 512900,
+    "area": 842625,
+    "growth": {
+     "vs": "armor_mage_gi7",
+     "w_ratio": 1.2324,
+     "h_ratio": 1.0525,
+     "area_ratio": 1.297,
+     "solid_ratio": 1.092,
+     "strict_w": true,
+     "strict_h": true,
+     "strict_solid": true
+    },
+    "detail": {
+     "sat_frac": 0.3265,
+     "bright_frac": 0.3003,
+     "glow_frac": 0.0044,
+     "edge_density": 0.5049
+    }
+   },
+   {
+    "name": "armor_mage_gi9",
+    "gi": 9,
+    "gi_name_ko": "심연",
+    "content_size": [
+     879,
+     976
+    ],
+    "solid_px": 519865,
+    "area": 857904,
+    "growth": {
+     "vs": "armor_mage_gi8",
+     "w_ratio": 1.0046,
+     "h_ratio": 1.0135,
+     "area_ratio": 1.0181,
+     "solid_ratio": 1.0136,
+     "strict_w": true,
+     "strict_h": true,
+     "strict_solid": true
+    },
+    "detail": {
+     "sat_frac": 0.2656,
+     "bright_frac": 0.2708,
+     "glow_frac": 0.0038,
+     "edge_density": 0.5231
+    }
+   }
+  ],
+  "monotonic": {
+   "strict_w": true,
+   "strict_h": true,
+   "strict_solid": true,
+   "qa_all_pass": true,
+   "strict_all": true
+  }
+ },
+ "parts": {
+  "armor_mage_gi0": {
+   "raw": "armor_mage/raw/armor_mage_gi0.png",
+   "png": "armor_mage/png/armor_mage_gi0.png",
+   "species": "armor_mage",
+   "gi": 0,
+   "gi_name_ko": "낡음/일반",
+   "gi_name_en": "worn common",
+   "key": "magenta #FF00FF",
+   "chroma_key_reason": "기본 키 #FF00FF (가죽·천·청동·은·흑철+금·금백 — 진홍/보라/청록 번짐 없음)",
+   "raw_size": [
+    1024,
+    1024
+   ],
+   "png_size": [
+    513,
+    645
+   ],
+   "content_size": [
+    493,
+    625
+   ],
+   "content_pct_of_canvas": [
+    48.1,
+    61.0
+   ],
+   "trim_box_raw": [
+    255,
+    189,
+    768,
+    834
+   ],
+   "bbox_raw": [
+    265,
+    199,
+    758,
+    824
+   ],
+   "content_bbox_in_trim": [
+    10,
+    10,
+    503,
+    635
+   ],
+   "pad_px": 10,
+   "solid_px": 245471,
+   "leftover_bg_px": 0,
+   "border_opaque_frac": 0.0,
+   "edge_px": 8779,
+   "edge_keyness_mean": -1.46,
+   "edge_keyness_p90": 1.0,
+   "edge_keyness_mean_legacy_unmix": -28.56,
+   "edge_bleed": true,
+   "ring_despill_px": 2012,
+   "edge_green_artifact_px": 0,
+   "edge_magenta_artifact_px": 30,
+   "chroma_spill_px": 0,
+   "key_fringe_px": 0,
+   "edge_key_tint_px": 30,
+   "pad5_max_alpha": 0,
+   "holes_total": 0,
+   "components_n": 1,
+   "components_top_px": [
+    245471
+   ],
+   "outline_median_px": 9,
+   "outline_mean_px": 23.0,
+   "growth_vs_prev": null,
+   "framing_input": null,
+   "detail_metrics": {
+    "sat_frac": 0.0069,
+    "bright_frac": 0.0,
+    "glow_frac": 0.0,
+    "edge_density": 0.152
+   },
+   "added_ko": "기초 — 낡고 바랜 청회색 거친 천 튜닉 로브(torso_34/armor_gi0 규격) · 꼬아 만든 끈 벨트 매듭 띠 · 천 패치·올 풀린 밑단 (장식 0)",
+   "description_en": "worn common mage tunic robe in the exact cut of armor_gi0.png (3/4 view turned to the viewer's right, near armhole on the viewer's left fully visible, V-notch neckline with center slit, wide armholes, waist cord with oval knot and two hanging tails at front-left, split hem at bottom-left); faded dusty slate-blue coarse woven cloth, a couple of simple stitched cloth patches and slightly frayed hem, plain twisted cord belt tied in a simple knot — no trim, no embroidery, no clasp, no gem, no metal",
+   "raw_sha256": "78824f7a5494fb36e1bea4c54113f0f3e5b7717c03777507c0434af1ecfdc2b1",
+   "png_sha256": "1d25a5314ec1e037d0f7cfb0033bdfc7181232b0aed00ad93c017c5370774503",
+   "sha256": "1d25a5314ec1e037d0f7cfb0033bdfc7181232b0aed00ad93c017c5370774503",
+   "qa": {
+    "pass": true,
+    "leftover_bg_px": 0,
+    "chroma_spill_px": 0,
+    "key_fringe_px": 0,
+    "edge_key_tint_px": 30,
+    "holes_total": 0,
+    "components_n": 1,
+    "border_opaque_frac": 0.0,
+    "pad5_max_alpha": 0,
+    "pad_px": 10,
+    "edge_bleed": true,
+    "ring_despill_px": 2012,
+    "edge_keyness_mean": -1.46,
+    "edge_keyness_p90": 1.0,
+    "outline_median_px": 9,
+    "outline_mean_px": 23.0
+   }
+  },
+  "armor_mage_gi1": {
+   "raw": "armor_mage/raw/armor_mage_gi1.png",
+   "png": "armor_mage/png/armor_mage_gi1.png",
+   "species": "armor_mage",
+   "gi": 1,
+   "gi_name_ko": "튼튼",
+   "gi_name_en": "sturdy",
+   "key": "magenta #FF00FF",
+   "chroma_key_reason": "기본 키 #FF00FF (가죽·천·청동·은·흑철+금·금백 — 진홍/보라/청록 번짐 없음)",
+   "raw_size": [
+    1024,
+    1024
+   ],
+   "png_size": [
+    535,
+    675
+   ],
+   "content_size": [
+    515,
+    655
+   ],
+   "content_pct_of_canvas": [
+    50.3,
+    64.0
+   ],
+   "trim_box_raw": [
+    244,
+    174,
+    779,
+    849
+   ],
+   "bbox_raw": [
+    254,
+    184,
+    769,
+    839
+   ],
+   "content_bbox_in_trim": [
+    10,
+    10,
+    525,
+    665
+   ],
+   "pad_px": 10,
+   "solid_px": 270934,
+   "leftover_bg_px": 0,
+   "border_opaque_frac": 0.0,
+   "edge_px": 9501,
+   "edge_keyness_mean": -0.52,
+   "edge_keyness_p90": 2.0,
+   "edge_keyness_mean_legacy_unmix": -35.0,
+   "edge_bleed": true,
+   "ring_despill_px": 1996,
+   "edge_green_artifact_px": 0,
+   "edge_magenta_artifact_px": 226,
+   "chroma_spill_px": 0,
+   "key_fringe_px": 0,
+   "edge_key_tint_px": 226,
+   "pad5_max_alpha": 0,
+   "holes_total": 0,
+   "components_n": 1,
+   "components_top_px": [
+    270934
+   ],
+   "outline_median_px": 9,
+   "outline_mean_px": 22.4,
+   "growth_vs_prev": {
+    "vs": "armor_mage_gi0",
+    "w_ratio": 1.0446,
+    "h_ratio": 1.048,
+    "area_ratio": 1.0948,
+    "solid_ratio": 1.1037,
+    "strict_w": true,
+    "strict_h": true,
+    "strict_solid": true
+   },
+   "framing_input": {
+    "prev_content_h": 625,
+    "input_content_h": 654,
+    "zoom": 1.0464
+   },
+   "detail_metrics": {
+    "sat_frac": 0.0088,
+    "bright_frac": 0.0001,
+    "glow_frac": 0.0,
+    "edge_density": 0.1991
+   },
+   "added_ko": "깔끔한 청회색 평직 천 로브(박음질 이음새) · 꼬임 끈 새시 + 무광 철 링 클라스프 · 넥라인·암홀 천 바인딩 · 밑단 스티치 밴드 · 철 스터드 소량",
+   "description_en": "sturdy clean slate-blue mage robe: neat smooth-woven indigo-slate blue cloth robe with crisp folds and neat stitched panel seams, clean braided cord sash belt with tassel ends and a plain iron ring clasp keeping the knot and two tails, stitched cloth binding around the neckline and both armholes, a narrow stitched band along the bottom hem, a few small plain iron studs at the neckline — no gold thread yet, no embroidery border, no gem, no glow",
+   "raw_sha256": "7d286ae34875631ab5e46df8be9b10ccba64c5ed13c127434586556390a4f71e",
+   "png_sha256": "393471d47d080efcf6f3cdfe04689eeb71667fa80f76b0f2f4ffdac927bf1654",
+   "sha256": "393471d47d080efcf6f3cdfe04689eeb71667fa80f76b0f2f4ffdac927bf1654",
+   "qa": {
+    "pass": true,
+    "leftover_bg_px": 0,
+    "chroma_spill_px": 0,
+    "key_fringe_px": 0,
+    "edge_key_tint_px": 226,
+    "holes_total": 0,
+    "components_n": 1,
+    "border_opaque_frac": 0.0,
+    "pad5_max_alpha": 0,
+    "pad_px": 10,
+    "edge_bleed": true,
+    "ring_despill_px": 1996,
+    "edge_keyness_mean": -0.52,
+    "edge_keyness_p90": 2.0,
+    "outline_median_px": 9,
+    "outline_mean_px": 22.4
+   }
+  },
+  "armor_mage_gi2": {
+   "raw": "armor_mage/raw/armor_mage_gi2.png",
+   "png": "armor_mage/png/armor_mage_gi2.png",
+   "species": "armor_mage",
+   "gi": 2,
+   "gi_name_ko": "고급",
+   "gi_name_en": "advanced",
+   "key": "magenta #FF00FF",
+   "chroma_key_reason": "기본 키 #FF00FF (가죽·천·청동·은·흑철+금·금백 — 진홍/보라/청록 번짐 없음)",
+   "raw_size": [
+    1024,
+    1024
+   ],
+   "png_size": [
+    558,
+    705
+   ],
+   "content_size": [
+    538,
+    685
+   ],
+   "content_pct_of_canvas": [
+    52.5,
+    66.9
+   ],
+   "trim_box_raw": [
+    232,
+    160,
+    790,
+    865
+   ],
+   "bbox_raw": [
+    242,
+    170,
+    780,
+    855
+   ],
+   "content_bbox_in_trim": [
+    10,
+    10,
+    548,
+    695
+   ],
+   "pad_px": 10,
+   "solid_px": 296449,
+   "leftover_bg_px": 0,
+   "border_opaque_frac": 0.0,
+   "edge_px": 10424,
+   "edge_keyness_mean": -0.6,
+   "edge_keyness_p90": 2.0,
+   "edge_keyness_mean_legacy_unmix": -22.52,
+   "edge_bleed": true,
+   "ring_despill_px": 2170,
+   "edge_green_artifact_px": 0,
+   "edge_magenta_artifact_px": 208,
+   "chroma_spill_px": 0,
+   "key_fringe_px": 0,
+   "edge_key_tint_px": 208,
+   "pad5_max_alpha": 0,
+   "holes_total": 0,
+   "components_n": 1,
+   "components_top_px": [
+    296449
+   ],
+   "outline_median_px": 10,
+   "outline_mean_px": 22.6,
+   "growth_vs_prev": {
+    "vs": "armor_mage_gi1",
+    "w_ratio": 1.0447,
+    "h_ratio": 1.0458,
+    "area_ratio": 1.0925,
+    "solid_ratio": 1.0942,
+    "strict_w": true,
+    "strict_h": true,
+    "strict_solid": true
+   },
+   "framing_input": {
+    "prev_content_h": 655,
+    "input_content_h": 685,
+    "zoom": 1.0458
+   },
+   "detail_metrics": {
+    "sat_frac": 0.0358,
+    "bright_frac": 0.0068,
+    "glow_frac": 0.0,
+    "edge_density": 0.2614
+   },
+   "added_ko": "짙은 청회색 천 + 넥라인·밑단·상흉 가는 금사 자수 테두리 문양 · 청동 넥 클라스프 · 금사 박음질 이음새 · 금사 장식 끈 새시 + 청동 버클 (보석 0)",
+   "description_en": "advanced gold-thread embroidered mage robe: deep blue-grey cloth robe with light gold-thread embroidered border pattern (simple repeating scroll / diamond lines) just inside the neckline and along the bottom hem, a narrow gold-thread rune-stitch band across the upper chest, small round bronze clasp at the neckline, gold-thread stitched seams, gold-capped cord sash belt with a shaped bronze buckle keeping the knot and tails, bronze thread trim around both armholes — no gem, no crystal, no glow",
+   "raw_sha256": "29139bbf4e3d3ed339b753e1f9afda19f26059032dca05eb4b86c0c57e2727a7",
+   "png_sha256": "d72b22c428806b50e58d22a937e54ad84b5be97183bb3cf8d0ba5470761a5b32",
+   "sha256": "d72b22c428806b50e58d22a937e54ad84b5be97183bb3cf8d0ba5470761a5b32",
+   "qa": {
+    "pass": true,
+    "leftover_bg_px": 0,
+    "chroma_spill_px": 0,
+    "key_fringe_px": 0,
+    "edge_key_tint_px": 208,
+    "holes_total": 0,
+    "components_n": 1,
+    "border_opaque_frac": 0.0,
+    "pad5_max_alpha": 0,
+    "pad_px": 10,
+    "edge_bleed": true,
+    "ring_despill_px": 2170,
+    "edge_keyness_mean": -0.6,
+    "edge_keyness_p90": 2.0,
+    "outline_median_px": 10,
+    "outline_mean_px": 22.6
+   }
+  },
+  "armor_mage_gi3": {
+   "raw": "armor_mage/raw/armor_mage_gi3.png",
+   "png": "armor_mage/png/armor_mage_gi3.png",
+   "species": "armor_mage",
+   "gi": 3,
+   "gi_name_ko": "희귀",
+   "gi_name_en": "rare",
+   "key": "magenta #FF00FF",
+   "chroma_key_reason": "기본 키 #FF00FF (가죽·천·청동·은·흑철+금·금백 — 진홍/보라/청록 번짐 없음)",
+   "raw_size": [
+    1024,
+    1024
+   ],
+   "png_size": [
+    584,
+    760
+   ],
+   "content_size": [
+    564,
+    740
+   ],
+   "content_pct_of_canvas": [
+    55.1,
+    72.3
+   ],
+   "trim_box_raw": [
+    219,
+    120,
+    803,
+    880
+   ],
+   "bbox_raw": [
+    229,
+    130,
+    793,
+    870
+   ],
+   "content_bbox_in_trim": [
+    10,
+    10,
+    574,
+    750
+   ],
+   "pad_px": 10,
+   "solid_px": 330544,
+   "leftover_bg_px": 0,
+   "border_opaque_frac": 0.0,
+   "edge_px": 12301,
+   "edge_keyness_mean": -2.95,
+   "edge_keyness_p90": 5.0,
+   "edge_keyness_mean_legacy_unmix": -33.01,
+   "edge_bleed": true,
+   "ring_despill_px": 2385,
+   "edge_green_artifact_px": 0,
+   "edge_magenta_artifact_px": 1065,
+   "chroma_spill_px": 0,
+   "key_fringe_px": 0,
+   "edge_key_tint_px": 1065,
+   "pad5_max_alpha": 0,
+   "holes_total": 0,
+   "components_n": 1,
+   "components_top_px": [
+    330544
+   ],
+   "outline_median_px": 9,
+   "outline_mean_px": 10.7,
+   "growth_vs_prev": {
+    "vs": "armor_mage_gi2",
+    "w_ratio": 1.0483,
+    "h_ratio": 1.0803,
+    "area_ratio": 1.1325,
+    "solid_ratio": 1.115,
+    "strict_w": true,
+    "strict_h": true,
+    "strict_solid": true
+   },
+   "framing_input": {
+    "prev_content_h": 685,
+    "input_content_h": 716,
+    "zoom": 1.0453
+   },
+   "detail_metrics": {
+    "sat_frac": 0.0065,
+    "bright_frac": 0.1154,
+    "glow_frac": 0.0002,
+    "edge_density": 0.3451
+   },
+   "added_ko": "연한 빙청 천 + 은청 자수 스크롤 문양 · 양 어깨 끝 빙청 수정 3조각 장식(암홀 유지) · 빙청 베벨 칼라·밑단 밴드 + 은 스터드 · 청강철 버클 새시 · 빙청 수정 비드 클라스프 (보석 0)",
+   "description_en": "rare ice-blue crystal mage robe: pale ice-blue cloth robe with pale silver-blue embroidered scroll border inside the neckline and along the hem, three small ice-blue crystal shards rising from each outer shoulder edge in silver-blue settings (armholes stay open), beveled ice-blue crystal-trim collar band and bottom hem band with small silver studs, the sash belt with a blue-steel buckle and pale-blue tassels, small ice-blue crystal bead at the clasp — no single gem in a gold setting yet, no gold, no glow aura",
+   "raw_sha256": "a9d41807cc922b07568056681b369c5b3efd6bae9c13bde26ab682962c7ebd74",
+   "png_sha256": "2079b4a1edb67fb327a4dfd1da60c5b9b5cf5be838ff411ed12727cefc0d8a02",
+   "sha256": "2079b4a1edb67fb327a4dfd1da60c5b9b5cf5be838ff411ed12727cefc0d8a02",
+   "qa": {
+    "pass": true,
+    "leftover_bg_px": 0,
+    "chroma_spill_px": 0,
+    "key_fringe_px": 0,
+    "edge_key_tint_px": 1065,
+    "holes_total": 0,
+    "components_n": 1,
+    "border_opaque_frac": 0.0,
+    "pad5_max_alpha": 0,
+    "pad_px": 10,
+    "edge_bleed": true,
+    "ring_despill_px": 2385,
+    "edge_keyness_mean": -2.95,
+    "edge_keyness_p90": 5.0,
+    "outline_median_px": 9,
+    "outline_mean_px": 10.7
+   }
+  },
+  "armor_mage_gi4": {
+   "raw": "armor_mage/raw/armor_mage_gi4.png",
+   "png": "armor_mage/png/armor_mage_gi4.png",
+   "species": "armor_mage",
+   "gi": 4,
+   "gi_name_ko": "영웅",
+   "gi_name_en": "hero",
+   "key": "magenta #FF00FF",
+   "chroma_key_reason": "기본 키 #FF00FF (가죽·천·청동·은·흑철+금·금백 — 진홍/보라/청록 번짐 없음)",
+   "raw_size": [
+    1024,
+    1024
+   ],
+   "png_size": [
+    621,
+    768
+   ],
+   "content_size": [
+    601,
+    748
+   ],
+   "content_pct_of_canvas": [
+    58.7,
+    73.0
+   ],
+   "trim_box_raw": [
+    186,
+    128,
+    807,
+    896
+   ],
+   "bbox_raw": [
+    196,
+    138,
+    797,
+    886
+   ],
+   "content_bbox_in_trim": [
+    10,
+    10,
+    611,
+    758
+   ],
+   "pad_px": 10,
+   "solid_px": 340980,
+   "leftover_bg_px": 0,
+   "border_opaque_frac": 0.0,
+   "edge_px": 12973,
+   "edge_keyness_mean": -1.46,
+   "edge_keyness_p90": 6.0,
+   "edge_keyness_mean_legacy_unmix": -26.11,
+   "edge_bleed": true,
+   "ring_despill_px": 2211,
+   "edge_green_artifact_px": 14,
+   "edge_magenta_artifact_px": 2028,
+   "chroma_spill_px": 0,
+   "key_fringe_px": 0,
+   "edge_key_tint_px": 2028,
+   "pad5_max_alpha": 0,
+   "holes_total": 0,
+   "components_n": 1,
+   "components_top_px": [
+    340980
+   ],
+   "outline_median_px": 8,
+   "outline_mean_px": 10.1,
+   "growth_vs_prev": {
+    "vs": "armor_mage_gi3",
+    "w_ratio": 1.0656,
+    "h_ratio": 1.0108,
+    "area_ratio": 1.0771,
+    "solid_ratio": 1.0316,
+    "strict_w": true,
+    "strict_h": true,
+    "strict_solid": true
+   },
+   "framing_input": {
+    "prev_content_h": 740,
+    "input_content_h": 747,
+    "zoom": 1.0095
+   },
+   "detail_metrics": {
+    "sat_frac": 0.0075,
+    "bright_frac": 0.2514,
+    "glow_frac": 0.0002,
+    "edge_density": 0.3731
+   },
+   "added_ko": "은백 천 + 은사 자수 테두리 · 은강철 넥 칼라 링 · 상흉 중앙 푸른 마나 보석 1개 · 은 버클 새시 + 은사 술 · 은테 어깨 맨틀 플레이트 · 은테 밑단 테두리",
+   "description_en": "hero silver-trimmed mage robe: white-silver cloth robe with silver-thread embroidered border patterns, thick silver-steel collar ring with small rivets, one faceted light-blue diamond gem (mana gem) in a silver setting at the upper chest center below the neckline, silver-trimmed sash belt with a shaped silver buckle and silver-thread tassels keeping knot and tails, silver-edged shoulder mantle plates with small silver crystal inlays, silver-trimmed split hem border — single blue gem, no gold, no glow",
+   "raw_sha256": "2eb3b87fcd546b56c4f77f60a118640a7a5f529b5e68f933816fefb38fc7e173",
+   "png_sha256": "e1192733239cc02562deb17328c4875e976ff94f1d57693f420ee6a0fb66344f",
+   "sha256": "e1192733239cc02562deb17328c4875e976ff94f1d57693f420ee6a0fb66344f",
+   "qa": {
+    "pass": true,
+    "leftover_bg_px": 0,
+    "chroma_spill_px": 0,
+    "key_fringe_px": 0,
+    "edge_key_tint_px": 2028,
+    "holes_total": 0,
+    "components_n": 1,
+    "border_opaque_frac": 0.0,
+    "pad5_max_alpha": 0,
+    "pad_px": 10,
+    "edge_bleed": true,
+    "ring_despill_px": 2211,
+    "edge_keyness_mean": -1.46,
+    "edge_keyness_p90": 6.0,
+    "outline_median_px": 8,
+    "outline_mean_px": 10.1
+   }
+  },
+  "armor_mage_gi5": {
+   "raw": "armor_mage/raw/armor_mage_gi5.png",
+   "png": "armor_mage/png/armor_mage_gi5.png",
+   "species": "armor_mage",
+   "gi": 5,
+   "gi_name_ko": "고대",
+   "gi_name_en": "ancient",
+   "key": "magenta #FF00FF",
+   "chroma_key_reason": "기본 키 #FF00FF (가죽·천·청동·은·흑철+금·금백 — 진홍/보라/청록 번짐 없음)",
+   "raw_size": [
+    1024,
+    1024
+   ],
+   "png_size": [
+    644,
+    796
+   ],
+   "content_size": [
+    624,
+    776
+   ],
+   "content_pct_of_canvas": [
+    60.9,
+    75.8
+   ],
+   "trim_box_raw": [
+    189,
+    114,
+    833,
+    910
+   ],
+   "bbox_raw": [
+    199,
+    124,
+    823,
+    900
+   ],
+   "content_bbox_in_trim": [
+    10,
+    10,
+    634,
+    786
+   ],
+   "pad_px": 10,
+   "solid_px": 368371,
+   "leftover_bg_px": 0,
+   "border_opaque_frac": 0.0,
+   "edge_px": 13524,
+   "edge_keyness_mean": -2.17,
+   "edge_keyness_p90": 3.0,
+   "edge_keyness_mean_legacy_unmix": -23.33,
+   "edge_bleed": true,
+   "ring_despill_px": 2823,
+   "edge_green_artifact_px": 0,
+   "edge_magenta_artifact_px": 237,
+   "chroma_spill_px": 0,
+   "key_fringe_px": 0,
+   "edge_key_tint_px": 237,
+   "pad5_max_alpha": 0,
+   "holes_total": 0,
+   "components_n": 1,
+   "components_top_px": [
+    368371
+   ],
+   "outline_median_px": 10,
+   "outline_mean_px": 32.5,
+   "growth_vs_prev": {
+    "vs": "armor_mage_gi4",
+    "w_ratio": 1.0383,
+    "h_ratio": 1.0374,
+    "area_ratio": 1.0771,
+    "solid_ratio": 1.0803,
+    "strict_w": true,
+    "strict_h": true,
+    "strict_solid": true
+   },
+   "framing_input": {
+    "prev_content_h": 748,
+    "input_content_h": 776,
+    "zoom": 1.0374
+   },
+   "detail_metrics": {
+    "sat_frac": 0.0554,
+    "bright_frac": 0.0378,
+    "glow_frac": 0.0045,
+    "edge_density": 0.3355
+   },
+   "added_ko": "흑회색 천 + 금사 자수 · 흑철·금 넥 칼라 · 앞판 금 테두리 선 + 고대 금 룬 각인 시작 · 호박금 보석 1개(금 세팅) · 금인장 밑단 밴드 · 흑철·금 새시 버클 · 흑금 어깨 맨틀",
+   "description_en": "ancient black-gold mage robe: dark slate-charcoal cloth robe covered with gold-thread embroidery, black iron and gold collar ring, thin gold border line around the robe front plus the first short row of angular ancient gold rune glyphs down the center front, one faceted amber-gold gem in a gold setting at the upper chest center, gold-stamped hem band, black iron/gold sash buckle with gold-thread tassels keeping knot and tails, black-gold shoulder mantle plates — black iron + gold only",
+   "raw_sha256": "5667c566b150a2ca8fb76519a6523949f210924c779585c28b4061584a66503f",
+   "png_sha256": "bddd527202c36b014d6ce126144871ebc9b34e93f31e20f1e476a32249b3ca41",
+   "sha256": "bddd527202c36b014d6ce126144871ebc9b34e93f31e20f1e476a32249b3ca41",
+   "qa": {
+    "pass": true,
+    "leftover_bg_px": 0,
+    "chroma_spill_px": 0,
+    "key_fringe_px": 0,
+    "edge_key_tint_px": 237,
+    "holes_total": 0,
+    "components_n": 1,
+    "border_opaque_frac": 0.0,
+    "pad5_max_alpha": 0,
+    "pad_px": 10,
+    "edge_bleed": true,
+    "ring_despill_px": 2823,
+    "edge_keyness_mean": -2.17,
+    "edge_keyness_p90": 3.0,
+    "outline_median_px": 10,
+    "outline_mean_px": 32.5
+   }
+  },
+  "armor_mage_gi6": {
+   "raw": "armor_mage/raw/armor_mage_gi6.png",
+   "png": "armor_mage/png/armor_mage_gi6.png",
+   "species": "armor_mage",
+   "gi": 6,
+   "gi_name_ko": "전설",
+   "gi_name_en": "legendary",
+   "key": "green #00FF00",
+   "chroma_key_reason": "예외 키 #00FF00 — 진홍 룬·광택(gi6) / 진홍·금(gi7) / 심연 보라·청록(gi9)은 magenta 키의 keyness(min(r,b)-g)가 하이라이트를 투명으로 먹으므로 green 키 사용",
+   "raw_size": [
+    1024,
+    1024
+   ],
+   "png_size": [
+    696,
+    924
+   ],
+   "content_size": [
+    676,
+    904
+   ],
+   "content_pct_of_canvas": [
+    66.0,
+    88.3
+   ],
+   "trim_box_raw": [
+    162,
+    62,
+    858,
+    986
+   ],
+   "bbox_raw": [
+    172,
+    72,
+    848,
+    976
+   ],
+   "content_bbox_in_trim": [
+    10,
+    10,
+    686,
+    914
+   ],
+   "pad_px": 10,
+   "solid_px": 447047,
+   "leftover_bg_px": 0,
+   "border_opaque_frac": 0.0,
+   "edge_px": 10945,
+   "edge_keyness_mean": -21.61,
+   "edge_keyness_p90": -12.0,
+   "edge_keyness_mean_legacy_unmix": -64.4,
+   "edge_bleed": true,
+   "ring_despill_px": 4024,
+   "edge_green_artifact_px": 0,
+   "edge_magenta_artifact_px": 8,
+   "chroma_spill_px": 0,
+   "key_fringe_px": 0,
+   "edge_key_tint_px": 0,
+   "pad5_max_alpha": 0,
+   "holes_total": 0,
+   "components_n": 1,
+   "components_top_px": [
+    447047
+   ],
+   "outline_median_px": 9,
+   "outline_mean_px": 28.6,
+   "growth_vs_prev": {
+    "vs": "armor_mage_gi5",
+    "w_ratio": 1.0833,
+    "h_ratio": 1.1649,
+    "area_ratio": 1.262,
+    "solid_ratio": 1.2136,
+    "strict_w": true,
+    "strict_h": true,
+    "strict_solid": true
+   },
+   "framing_input": {
+    "prev_content_h": 776,
+    "input_content_h": 814,
+    "zoom": 1.049
+   },
+   "detail_metrics": {
+    "sat_frac": 0.3664,
+    "bright_frac": 0.0786,
+    "glow_frac": 0.0118,
+    "edge_density": 0.3989
+   },
+   "added_ko": "진홍 천 + 화려한 금사 자수 · 앞판 진홍 발광 룬 각인(중앙·양옆 스크롤) · 대형 진홍 보석 + 칼라 보석 스터드 · 높은 금테 진홍 칼라 · 진홍·금 어깨 맨틀 · 진홍 새시 + 금 버클 · 금 술 밑단",
+   "description_en": "legendary crimson-gold mage robe: deep wine-crimson cloth robe covered with lavish gold embroidery, glowing crimson-red rune engraving on the robe front (glowing rune line down the center + curved glowing red rune scrolls on both sides framed by gold lines), large faceted crimson-red gem in an ornate gold setting at the upper chest center plus small red gem studs on the collar, tall gold-trimmed crimson collar band, crimson-and-gold shoulder mantle plates with pointed tips, crimson sash belt with ornate gold buckle and a small red gem keeping knot and tails, gold-fringed crimson hem border",
+   "raw_sha256": "084ead27dba814c9d583aa9dcca0599c2044bdfd04a16df90149cd5897517ffa",
+   "png_sha256": "7f2638d76f9dccf1e5a1f0dc8ab71a619f9f38c4904dcc44c468387a87d7ad7a",
+   "sha256": "7f2638d76f9dccf1e5a1f0dc8ab71a619f9f38c4904dcc44c468387a87d7ad7a",
+   "qa": {
+    "pass": true,
+    "leftover_bg_px": 0,
+    "chroma_spill_px": 0,
+    "key_fringe_px": 0,
+    "edge_key_tint_px": 0,
+    "holes_total": 0,
+    "components_n": 1,
+    "border_opaque_frac": 0.0,
+    "pad5_max_alpha": 0,
+    "pad_px": 10,
+    "edge_bleed": true,
+    "ring_despill_px": 4024,
+    "edge_keyness_mean": -21.61,
+    "edge_keyness_p90": -12.0,
+    "outline_median_px": 9,
+    "outline_mean_px": 28.6
+   }
+  },
+  "armor_mage_gi7": {
+   "raw": "armor_mage/raw/armor_mage_gi7.png",
+   "png": "armor_mage/png/armor_mage_gi7.png",
+   "species": "armor_mage",
+   "gi": 7,
+   "gi_name_ko": "신화",
+   "gi_name_en": "mythic",
+   "key": "green #00FF00",
+   "chroma_key_reason": "예외 키 #00FF00 — 진홍 룬·광택(gi6) / 진홍·금(gi7) / 심연 보라·청록(gi9)은 magenta 키의 keyness(min(r,b)-g)가 하이라이트를 투명으로 먹으므로 green 키 사용",
+   "raw_size": [
+    1024,
+    1024
+   ],
+   "png_size": [
+    730,
+    935
+   ],
+   "content_size": [
+    710,
+    915
+   ],
+   "content_pct_of_canvas": [
+    69.3,
+    89.4
+   ],
+   "trim_box_raw": [
+    137,
+    48,
+    867,
+    983
+   ],
+   "bbox_raw": [
+    147,
+    58,
+    857,
+    973
+   ],
+   "content_bbox_in_trim": [
+    10,
+    10,
+    720,
+    925
+   ],
+   "pad_px": 10,
+   "solid_px": 469700,
+   "leftover_bg_px": 0,
+   "border_opaque_frac": 0.0,
+   "edge_px": 12780,
+   "edge_keyness_mean": -16.57,
+   "edge_keyness_p90": -6.0,
+   "edge_keyness_mean_legacy_unmix": -61.26,
+   "edge_bleed": true,
+   "ring_despill_px": 4276,
+   "edge_green_artifact_px": 0,
+   "edge_magenta_artifact_px": 5,
+   "chroma_spill_px": 0,
+   "key_fringe_px": 0,
+   "edge_key_tint_px": 0,
+   "pad5_max_alpha": 0,
+   "holes_total": 0,
+   "components_n": 1,
+   "components_top_px": [
+    469700
+   ],
+   "outline_median_px": 9,
+   "outline_mean_px": 28.0,
+   "growth_vs_prev": {
+    "vs": "armor_mage_gi6",
+    "w_ratio": 1.0503,
+    "h_ratio": 1.0122,
+    "area_ratio": 1.0631,
+    "solid_ratio": 1.0507,
+    "strict_w": true,
+    "strict_h": true,
+    "strict_solid": true
+   },
+   "framing_input": {
+    "prev_content_h": 904,
+    "input_content_h": 907,
+    "zoom": 1.0033
+   },
+   "detail_metrics": {
+    "sat_frac": 0.3648,
+    "bright_frac": 0.082,
+    "glow_frac": 0.0125,
+    "edge_density": 0.4215
+   },
+   "added_ko": "다층 룬(중앙 룬 원 + 동심 금 룬 링 + 보조 룬) · 2단 날개 스파이크 어깨 맨틀 · 더 큰 진홍 보석 + 붉은 보석 2개 · 필리그리 봉우리 칼라 · 길어진 겹 밑단 + 금 필리그리 술 · 대형 금 새시 버클",
+   "description_en": "mythic crimson-gold mage robe: multi-layered rune engraving — large central glowing crimson rune circle/crest with concentric gold rune rings plus an outer ring of smaller crimson glyphs across the robe front, larger layered shoulder mantle with sharp upward-sweeping two-tiered wing-like gold spikes and dense gold filigree, larger faceted crimson-red gem in an ornate gold crest setting flanked by two small red gems, tall gold-trimmed crimson collar with gold filigree peaks, longer layered hem with gold filigree and pointed tips, long gold filigree tassels, larger ornate gold sash buckle keeping knot and tails",
+   "raw_sha256": "621be6582299aecd0995e4021caa8628b7e40cb9156a4a120b0990c4c706f585",
+   "png_sha256": "4d585cdf937b645dc692efa03da001001d34064c892f7818e59e20ae672557f0",
+   "sha256": "4d585cdf937b645dc692efa03da001001d34064c892f7818e59e20ae672557f0",
+   "qa": {
+    "pass": true,
+    "leftover_bg_px": 0,
+    "chroma_spill_px": 0,
+    "key_fringe_px": 0,
+    "edge_key_tint_px": 0,
+    "holes_total": 0,
+    "components_n": 1,
+    "border_opaque_frac": 0.0,
+    "pad5_max_alpha": 0,
+    "pad_px": 10,
+    "edge_bleed": true,
+    "ring_despill_px": 4276,
+    "edge_keyness_mean": -16.57,
+    "edge_keyness_p90": -6.0,
+    "outline_median_px": 9,
+    "outline_mean_px": 28.0
+   }
+  },
+  "armor_mage_gi8": {
+   "raw": "armor_mage/raw/armor_mage_gi8.png",
+   "png": "armor_mage/png/armor_mage_gi8.png",
+   "species": "armor_mage",
+   "gi": 8,
+   "gi_name_ko": "태초",
+   "gi_name_en": "primordial",
+   "key": "magenta #FF00FF",
+   "chroma_key_reason": "기본 키 #FF00FF (가죽·천·청동·은·흑철+금·금백 — 진홍/보라/청록 번짐 없음)",
+   "raw_size": [
+    1024,
+    1024
+   ],
+   "png_size": [
+    895,
+    983
+   ],
+   "content_size": [
+    875,
+    963
+   ],
+   "content_pct_of_canvas": [
+    85.4,
+    94.0
+   ],
+   "trim_box_raw": [
+    57,
+    -2,
+    952,
+    981
+   ],
+   "bbox_raw": [
+    67,
+    8,
+    942,
+    971
+   ],
+   "content_bbox_in_trim": [
+    10,
+    10,
+    885,
+    973
+   ],
+   "pad_px": 10,
+   "solid_px": 512900,
+   "leftover_bg_px": 0,
+   "border_opaque_frac": 0.0,
+   "edge_px": 18143,
+   "edge_keyness_mean": -18.51,
+   "edge_keyness_p90": -4.2,
+   "edge_keyness_mean_legacy_unmix": -52.64,
+   "edge_bleed": true,
+   "ring_despill_px": 6412,
+   "edge_green_artifact_px": 0,
+   "edge_magenta_artifact_px": 0,
+   "chroma_spill_px": 0,
+   "key_fringe_px": 0,
+   "edge_key_tint_px": 0,
+   "pad5_max_alpha": 0,
+   "holes_total": 0,
+   "components_n": 1,
+   "components_top_px": [
+    512900
+   ],
+   "outline_median_px": 6,
+   "outline_mean_px": 6.7,
+   "growth_vs_prev": {
+    "vs": "armor_mage_gi7",
+    "w_ratio": 1.2324,
+    "h_ratio": 1.0525,
+    "area_ratio": 1.297,
+    "solid_ratio": 1.092,
+    "strict_w": true,
+    "strict_h": true,
+    "strict_solid": true
+   },
+   "framing_input": {
+    "prev_content_h": 915,
+    "input_content_h": 919,
+    "zoom": 1.0044
+   },
+   "detail_metrics": {
+    "sat_frac": 0.3265,
+    "bright_frac": 0.3003,
+    "glow_frac": 0.0044,
+    "edge_density": 0.5049
+   },
+   "added_ko": "금백 신광 실크 로브 + 금백 발광 룬·태양 문장 · 이중 날개 금백 견갑 · 넥 뒤 왕관형 금 크레스트(후광) · 대형 금백 보석 + 소형 금 보석 2개 · 금백 실크 새시·왕관 버클 · 왕관 장식 밑단",
+   "description_en": "primordial gold-white mage robe: radiant pale gold-white / ivory-gold silk robe with brilliant golden sheen and bright white-gold glowing edges, radiant gold-white rune crest with a golden sunburst emblem at the chest center, gold-white silk embroidery, double pair layered golden-white wing shoulder mantles (large upper wing + smaller lower wing on each shoulder), crown-shaped golden crest/halo rising behind the collar, large gold-white gem in a gold setting plus two small gold gems, gold-white silk sash with a crown-shaped buckle keeping knot and tails, gold-white crown-tipped hem border",
+   "raw_sha256": "2d4817f89caf3053aae8e47ff01beb0506bbd0f7a6df90cb788e55d1c2cd561c",
+   "png_sha256": "9a0722a778320d02ab71dd75e5ff0975911fb56a27fa415335e7a437872f4c72",
+   "sha256": "9a0722a778320d02ab71dd75e5ff0975911fb56a27fa415335e7a437872f4c72",
+   "qa": {
+    "pass": true,
+    "leftover_bg_px": 0,
+    "chroma_spill_px": 0,
+    "key_fringe_px": 0,
+    "edge_key_tint_px": 0,
+    "holes_total": 0,
+    "components_n": 1,
+    "border_opaque_frac": 0.0,
+    "pad5_max_alpha": 0,
+    "pad_px": 10,
+    "edge_bleed": true,
+    "ring_despill_px": 6412,
+    "edge_keyness_mean": -18.51,
+    "edge_keyness_p90": -4.2,
+    "outline_median_px": 6,
+    "outline_mean_px": 6.7
+   }
+  },
+  "armor_mage_gi9": {
+   "raw": "armor_mage/raw/armor_mage_gi9.png",
+   "png": "armor_mage/png/armor_mage_gi9.png",
+   "species": "armor_mage",
+   "gi": 9,
+   "gi_name_ko": "심연",
+   "gi_name_en": "abyss",
+   "key": "green #00FF00",
+   "chroma_key_reason": "예외 키 #00FF00 — 진홍 룬·광택(gi6) / 진홍·금(gi7) / 심연 보라·청록(gi9)은 magenta 키의 keyness(min(r,b)-g)가 하이라이트를 투명으로 먹으므로 green 키 사용",
+   "raw_size": [
+    1024,
+    1024
+   ],
+   "png_size": [
+    899,
+    996
+   ],
+   "content_size": [
+    879,
+    976
+   ],
+   "content_pct_of_canvas": [
+    85.8,
+    95.3
+   ],
+   "trim_box_raw": [
+    63,
+    9,
+    962,
+    1005
+   ],
+   "bbox_raw": [
+    73,
+    19,
+    952,
+    995
+   ],
+   "content_bbox_in_trim": [
+    10,
+    10,
+    889,
+    986
+   ],
+   "pad_px": 10,
+   "solid_px": 519865,
+   "leftover_bg_px": 0,
+   "border_opaque_frac": 0.0,
+   "edge_px": 20094,
+   "edge_keyness_mean": -23.47,
+   "edge_keyness_p90": -8.0,
+   "edge_keyness_mean_legacy_unmix": -57.91,
+   "edge_bleed": true,
+   "ring_despill_px": 7675,
+   "edge_green_artifact_px": 681,
+   "edge_magenta_artifact_px": 237,
+   "chroma_spill_px": 0,
+   "key_fringe_px": 0,
+   "edge_key_tint_px": 681,
+   "pad5_max_alpha": 0,
+   "holes_total": 0,
+   "components_n": 1,
+   "components_top_px": [
+    519865
+   ],
+   "outline_median_px": 6,
+   "outline_mean_px": 6.8,
+   "growth_vs_prev": {
+    "vs": "armor_mage_gi8",
+    "w_ratio": 1.0046,
+    "h_ratio": 1.0135,
+    "area_ratio": 1.0181,
+    "solid_ratio": 1.0136,
+    "strict_w": true,
+    "strict_h": true,
+    "strict_solid": true
+   },
+   "framing_input": {
+    "prev_content_h": 963,
+    "input_content_h": 965,
+    "zoom": 1.0021
+   },
+   "detail_metrics": {
+    "sat_frac": 0.2656,
+    "bright_frac": 0.2708,
+    "glow_frac": 0.0038,
+    "edge_density": 0.5231
+   },
+   "added_ko": "금백 실크 로브에 심연 균열 핏줄(보라+청록 핵) · 확장 이중 날개 금백 어깨 맨틀(보라 트림·높은 스파이크) · 대형 심연 왕관 크레스트 · 대형 코어 보석(보라+청록 균열 핵) + 청록 보석 2개 · 보라 흑천·긴 겹 밑단 — 최종 최대·최화려",
+   "description_en": "abyss supreme mage robe: gold-white supreme silk robe with glowing abyssal rift/crack veins (deep violet-purple with bright teal-cyan cores) and branching violet light-cracks across the robe front, shoulder mantles and hem, radiant gold-white runes with violet glow, grander layered golden-white wing shoulder mantles with taller upward wing spikes and dark abyssal-violet inner trim, grand abyssal crown crest, large core gem (violet + teal-cyan rift core) plus two teal gems, dark abyssal-violet cloth beneath, long layered hem with violet cores",
+   "raw_sha256": "0f0ad85f2379a6fc2de4bf629cf2b1cfb41cf8a4f90e38dd95c40912f77cce3c",
+   "png_sha256": "d00e34211da0f364b212448ed577b1e7202c448225e5bb40aef7c0feace859f9",
+   "sha256": "d00e34211da0f364b212448ed577b1e7202c448225e5bb40aef7c0feace859f9",
+   "qa": {
+    "pass": true,
+    "leftover_bg_px": 0,
+    "chroma_spill_px": 0,
+    "key_fringe_px": 0,
+    "edge_key_tint_px": 681,
+    "holes_total": 0,
+    "components_n": 1,
+    "border_opaque_frac": 0.0,
+    "pad5_max_alpha": 0,
+    "pad_px": 10,
+    "edge_bleed": true,
+    "ring_despill_px": 7675,
+    "edge_keyness_mean": -23.47,
+    "edge_keyness_p90": -8.0,
+    "outline_median_px": 6,
+    "outline_mean_px": 6.8
+   }
+  }
+ }
+}
