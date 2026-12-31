@@ -2520,6 +2520,33 @@ html, body { touch-action: manipulation; }
 .st2-aw .d { flex: 1; color: #b8ac8e; font-size: 7px; }
 </style>
 
+<style id="v10221-title-loading">
+/* ══ v1.0.22.1 — 오프닝 타이틀 · 캐릭터 선택 · 로딩 배경 3종 (art/title-loading-pack → v2/ui/bg/) ══ */
+/* ① 오프닝 타이틀(#otaOv) — title_bg.png · 타이틀/게임 시작은 하단 안전영역(y .60~.90)에 배치 */
+#otaOv { align-items: flex-end !important; padding-bottom: max(8px, 2.4vh) !important;
+  background: radial-gradient(ellipse at 50% 38%, rgba(0,0,0,0) 46%, rgba(2,3,7,.44) 100%), url('v2/ui/bg/title_bg.png') center 30% / cover no-repeat, #050507 !important; }
+#otaOv::before { background: linear-gradient(180deg, rgba(3,4,8,.18) 0%, rgba(3,4,8,0) 24%, rgba(2,3,7,.10) 56%, rgba(2,3,7,.72) 100%) !important; }
+#otaOv .ota-card { width: min(520px, 72vw) !important; }
+#otaOv .ota-title { font-size: 25px !important; }
+/* ② 캐릭터 생성/선택(#charCreateModal) — char_select_bg.png (회랑 아치 중앙 · 좌우 슬롯 여백) */
+#charCreateModal { background: radial-gradient(ellipse at 50% 46%, rgba(4,5,10,.24) 0%, rgba(4,5,10,.50) 64%, rgba(2,3,7,.84) 100%), url('v2/ui/bg/char_select_bg.png') center center / cover no-repeat, #050507 !important; }
+#charCreateModal .cc-stage { background: radial-gradient(ellipse at 50% 78%, rgba(80,50,130,.22) 0%, rgba(8,8,16,.52) 58%, rgba(4,4,8,.88) 100%), url('v2/ui/bg/char_select_bg.png') center 42%/cover no-repeat !important; }
+/* ③ 로딩 화면(#bootScr) — loading_bg.png · 프로그레스 바/팁은 하단 안전영역(y .85~.96)에 배치 */
+#bootScr { align-items: flex-end !important; justify-content: center !important; padding-bottom: max(10px, 3.0vh) !important;
+  background: radial-gradient(ellipse at 50% 34%, rgba(0,0,0,0) 42%, rgba(0,0,0,.38) 100%), url('v2/ui/bg/loading_bg.png') center center / cover no-repeat, #050507 !important; }
+#bootScr::before { background: linear-gradient(180deg, rgba(3,4,8,.10) 0%, rgba(3,4,8,0) 28%, rgba(2,3,7,.08) 62%, rgba(2,3,7,.72) 100%) !important; }
+#bootScr .boot-card { width: min(860px, 76vw) !important; border: none !important; border-image: none !important; border-radius: 0 !important; background: transparent !important; box-shadow: none !important; padding: 0 !important; text-align: center !important; }
+#bootScr .boot-card::before { display: none !important; }
+#bootScr .boot-card > .ota-title { font-size: 20px !important; letter-spacing: .12em; }
+#bootScr .boot-card > .ota-sub { font-size: 10px !important; }
+#bootScr .boot-card > .ota-div { margin: 5px auto 6px !important; height: 1px !important; }
+#bootScr .boot-rune { display: none !important; }
+#bootScr .boot-status { font-size: 12px !important; min-height: 15px !important; text-shadow: 0 1px 3px #000, 0 0 8px #000; }
+#bootScr .boot-bar { width: 60% !important; max-width: 78% !important; margin: 4px auto 0 !important; }
+#bootScr .boot-meta { margin-top: 3px !important; min-height: 11px !important; font-size: 9.5px !important; text-shadow: 0 1px 2px #000; }
+#bootScr .boot-tip { margin-top: 3px !important; font-size: 10px !important; color: #d9c28e !important; text-shadow: 0 1px 3px #000, 0 0 6px #000; }
+</style>
+
 <script id="hero-rig-engine">
 
 /* ═══════════════════════════════════════════════════════════════════════════════
@@ -6363,7 +6390,7 @@ window.HERO_RIG = (function () {
   function sd2ManKey(kind, style, pose, g) { if (g === 'f') return kind === 'man' ? ('man_f_' + pose) : ('man_f_' + kind + '_' + style + '_' + pose); return kind === 'man' ? ('man_m_' + pose) : ('man_' + kind + '_' + style + '_' + pose); }
   function sd2ManPath(kind, style, pose, g) { if (g === 'f') return kind === 'man' ? `v2/hero/sd2_man/f_man_${pose}.png` : `v2/hero/sd2_man/f_${kind}_${style}_${pose}.png`; return kind === 'man' ? `v2/hero/sd2_man/m_man_${pose}.png` : `v2/hero/sd2_man/m_${kind}_${style}_${pose}.png`; }
   function sd2ManLoad(kind, style, pose, g) { const k = sd2ManKey(kind, style, pose, g); if (ART_IMG[k]) return ART_IMG[k]; return artLoad(k, sd2ManPath(kind, style, pose, g)); }
-  const BUNDLE_VERSION = '1.0.22.0'; // v1.0.22.0 — 10티어 통합·고유장비·소켓·10f VFX·보스 아트·3단 장비/스탯 UI·다크판타지 UI 킷 // v1.0.21.1 UI 핫픽스 (모든 탭 중앙 대형 모달 · 단일 풀오토 버튼(물약 옆) · 현재 직업만 표시+다른 직업 접기 · 스탯 그리드/성배 행 겹침 제거 · 장비 캐릭터 대형 쇼케이스+DPR 고해상도 프리뷰 · 직업별 보조 슬롯명 · UI 문구 다이어트) // v1.0.21 OTA web bundle (인간형 동료 27종 HERO_RIG 전용 외형 파츠 93장 연결 · 구 SD2 동료 스프라이트 제거 · 동료 스킬 VFX 33종 4프레임 시트 렌더러 · 동료 투사체 원점=무기 끝점 · v1.0.20.3 여성용 리깅 머리·얼굴·헤어 8장 연결 — / 캐릭터 생성 미리보기·인게임·좌상단 초상화 · 전 모션 전환 포즈 크로스페이드 블렌딩 0.10s ease-out · 투사체 발사 원점 = HERO_RIG 무기 끝점(muzzleTip) · 활 화살/석궁 볼트/마력탄 투사체 외형 개선) // v1.0.20.2 OTA web bundle (RUN(WALK_1H/2H) DASH급 전력질주 전용 키프레임 — 8키 루프 0.40s · 전경 pelvis 11~13°/torso 24~27°(abs 35~40°) · 체공 4/8프레임 · 뒷발 차올림 · 무기 펌핑/방패 가드/닌자 런 · 마법사 모자 대머리 복구(hair:true H244 ay.94) · 도적 후드 볼 가림 수정(H300 ax.645 ay.755)) // v1.0.20.1 핫픽스 OTA web bundle (투구 4종 핏·머리카락 제거 · RUN 전면 재튜닝+먼지·스피드라인 · 전 모션 상체 다이내믹 · 스미어 3패스+스트레치 · 직업 배지/세팅 카드/생성 4직업) // v1.0.20 OTA web bundle (4직업 × 9세팅 + 130장 linear10 + HERO_RIG v6.4.11-class4 + 석궁 동적 시위 + 넓은 하이브리드 쿼터뷰 + RUN·스미어 + 망토·mipOf 렉 제거) // v1.0.19.1 OTA web bundle (리깅 렉 최적화: 망토 메시 4×6→2×3 · linear10·RIG 파츠 1회 다운스케일 미맵 캔버스 캐시(최대 340px) · VFX 스타버스트 글로우 텍스처 캐시 · 피벗·스케일은 표면 실제 크기 기준으로 100% 동일) // v1.0.19.0 OTA web bundle (자체 2D 관절 리깅 HERO_RIG v6.4.2 영웅·초상화·잔상 렌더 + 10등급 linear10 장비 140장 v2/hero/linear10 배치·등급 gi 매핑) // v1.0.18.1 OTA web bundle (누끼·투구 분리·포켓 청소 재추출: 한손검·대검·도끼·창·활 l4f 272장 + 03-render/02-core 무기계열 폴백 가드·창·활 초승달 검기 아크 0) // v1.0.18 OTA web bundle (활 남·여 풀세트 분리 레이어 l4f 54장: 마네킹+헤어 5/7종+표정 3종+장비 12계열+무기 티어 C/E/I/T · 양손·방패 없음 · 순수 활+시위만(화살·검기·궤적·섬광·글로우 베이크 0) · 4f 활 들어 겨누기→귀 뒤까지 빈 시위 만작→시위 튕김·반동→활 내려 복귀 · 활시위 안쪽 흰 포켓 제거) // v1.0.17 OTA web bundle (창 남·여 풀세트 분리 레이어 l4f 54장: 마네킹+헤어 5/7종+표정 3종+장비 12계열+무기 티어 C/E/I/T · 양손·방패 없음 · 4f 허리 뒤 당겨 조준→전방 수평 직선 찌르기→최대 사거리 관통 홀드→창 당겨 복귀 · 만니킨 근접 귀속 슬라이서 · 닫힌 흰 포켓 0) // v1.0.16 OTA web bundle (도끼 남·여 풀세트 분리 레이어 l4f 54장: 마네킹+헤어 5/7종+표정 3종+장비 12계열+무기 티어 C/E/I/T · 양손·방패 없음 · 4f 어깨 뒤 젖혀 준비→수평·대각 강타→바닥 찍기→복귀 · 닫힌 흰 포켓 0) // v1.0.15 OTA web bundle (대검 남·여 풀세트 분리 레이어 l4f 54장: 마네킹+헤어 5/7종+표정 3종+장비 12계열+무기 티어 C/E/I/T · 양손·방패 없음 · 4f 하늘 준비→대각 내려베기→지면 충격→복귀 · fg 합집합 캔버스로 검끝 잘림 0) // v1.0.14 OTA web bundle (한손검 남·여 풀세트 분리 레이어 l4f: 마네킹+헤어 5/7종+표정 3종+장비 12계열+무기 티어 C/E/I/T+방패 세로 방어 레이어 · 블롭 귀속 슬라이서로 검끝 잘림 0 · 한손검 4f 공격 모션) // v1.0.13 OTA web bundle (여캐 민머리·민얼굴 마네킹 + 분리 헤어 5종·표정 3종 · 여캐 활 바람 트레일/화살 제거 · 전투 시야 추가 줌아웃 0.58× · 몬스터 종별 체급 0.72~1.55× · 메인 동료 자율 AI 사냥·복귀) // v1.0.12 OTA web bundle (손4개 walk 수정·고딕 UI 아트·56px 독립 대시·방패 표기/코디 배지·순차 해금·치명타 3단계·Lv 자유 스탯/각성·강화 +16·난이도/골드 리밸런싱) // v1.0.11 OTA web bundle (무기 적응형 공용 스킬+7무기 도감 미리보기 · 통합 코디 옷장(드랍+스킨+헤어/표정) · 강화 오라(강화 단계×스킨 테마·ON/OFF) · 잔상 수정(대시/고변위 돌진만·최대 2·실제 레이어 실루엣) · 망토 이름 정리)
+  const BUNDLE_VERSION = '1.0.22.1'; // v1.0.22.1 — 타이틀·캐릭터선택·로딩 배경 3종(v2/ui/bg) · BGM 5 + 바이옴 환경음 8 + SFX 53 = MP3 66종(audio/) 연결 · v1.0.22.0 — 10티어 통합·고유장비·소켓·10f VFX·보스 아트·3단 장비/스탯 UI·다크판타지 UI 킷 // v1.0.21.1 UI 핫픽스 (모든 탭 중앙 대형 모달 · 단일 풀오토 버튼(물약 옆) · 현재 직업만 표시+다른 직업 접기 · 스탯 그리드/성배 행 겹침 제거 · 장비 캐릭터 대형 쇼케이스+DPR 고해상도 프리뷰 · 직업별 보조 슬롯명 · UI 문구 다이어트) // v1.0.21 OTA web bundle (인간형 동료 27종 HERO_RIG 전용 외형 파츠 93장 연결 · 구 SD2 동료 스프라이트 제거 · 동료 스킬 VFX 33종 4프레임 시트 렌더러 · 동료 투사체 원점=무기 끝점 · v1.0.20.3 여성용 리깅 머리·얼굴·헤어 8장 연결 — / 캐릭터 생성 미리보기·인게임·좌상단 초상화 · 전 모션 전환 포즈 크로스페이드 블렌딩 0.10s ease-out · 투사체 발사 원점 = HERO_RIG 무기 끝점(muzzleTip) · 활 화살/석궁 볼트/마력탄 투사체 외형 개선) // v1.0.20.2 OTA web bundle (RUN(WALK_1H/2H) DASH급 전력질주 전용 키프레임 — 8키 루프 0.40s · 전경 pelvis 11~13°/torso 24~27°(abs 35~40°) · 체공 4/8프레임 · 뒷발 차올림 · 무기 펌핑/방패 가드/닌자 런 · 마법사 모자 대머리 복구(hair:true H244 ay.94) · 도적 후드 볼 가림 수정(H300 ax.645 ay.755)) // v1.0.20.1 핫픽스 OTA web bundle (투구 4종 핏·머리카락 제거 · RUN 전면 재튜닝+먼지·스피드라인 · 전 모션 상체 다이내믹 · 스미어 3패스+스트레치 · 직업 배지/세팅 카드/생성 4직업) // v1.0.20 OTA web bundle (4직업 × 9세팅 + 130장 linear10 + HERO_RIG v6.4.11-class4 + 석궁 동적 시위 + 넓은 하이브리드 쿼터뷰 + RUN·스미어 + 망토·mipOf 렉 제거) // v1.0.19.1 OTA web bundle (리깅 렉 최적화: 망토 메시 4×6→2×3 · linear10·RIG 파츠 1회 다운스케일 미맵 캔버스 캐시(최대 340px) · VFX 스타버스트 글로우 텍스처 캐시 · 피벗·스케일은 표면 실제 크기 기준으로 100% 동일) // v1.0.19.0 OTA web bundle (자체 2D 관절 리깅 HERO_RIG v6.4.2 영웅·초상화·잔상 렌더 + 10등급 linear10 장비 140장 v2/hero/linear10 배치·등급 gi 매핑) // v1.0.18.1 OTA web bundle (누끼·투구 분리·포켓 청소 재추출: 한손검·대검·도끼·창·활 l4f 272장 + 03-render/02-core 무기계열 폴백 가드·창·활 초승달 검기 아크 0) // v1.0.18 OTA web bundle (활 남·여 풀세트 분리 레이어 l4f 54장: 마네킹+헤어 5/7종+표정 3종+장비 12계열+무기 티어 C/E/I/T · 양손·방패 없음 · 순수 활+시위만(화살·검기·궤적·섬광·글로우 베이크 0) · 4f 활 들어 겨누기→귀 뒤까지 빈 시위 만작→시위 튕김·반동→활 내려 복귀 · 활시위 안쪽 흰 포켓 제거) // v1.0.17 OTA web bundle (창 남·여 풀세트 분리 레이어 l4f 54장: 마네킹+헤어 5/7종+표정 3종+장비 12계열+무기 티어 C/E/I/T · 양손·방패 없음 · 4f 허리 뒤 당겨 조준→전방 수평 직선 찌르기→최대 사거리 관통 홀드→창 당겨 복귀 · 만니킨 근접 귀속 슬라이서 · 닫힌 흰 포켓 0) // v1.0.16 OTA web bundle (도끼 남·여 풀세트 분리 레이어 l4f 54장: 마네킹+헤어 5/7종+표정 3종+장비 12계열+무기 티어 C/E/I/T · 양손·방패 없음 · 4f 어깨 뒤 젖혀 준비→수평·대각 강타→바닥 찍기→복귀 · 닫힌 흰 포켓 0) // v1.0.15 OTA web bundle (대검 남·여 풀세트 분리 레이어 l4f 54장: 마네킹+헤어 5/7종+표정 3종+장비 12계열+무기 티어 C/E/I/T · 양손·방패 없음 · 4f 하늘 준비→대각 내려베기→지면 충격→복귀 · fg 합집합 캔버스로 검끝 잘림 0) // v1.0.14 OTA web bundle (한손검 남·여 풀세트 분리 레이어 l4f: 마네킹+헤어 5/7종+표정 3종+장비 12계열+무기 티어 C/E/I/T+방패 세로 방어 레이어 · 블롭 귀속 슬라이서로 검끝 잘림 0 · 한손검 4f 공격 모션) // v1.0.13 OTA web bundle (여캐 민머리·민얼굴 마네킹 + 분리 헤어 5종·표정 3종 · 여캐 활 바람 트레일/화살 제거 · 전투 시야 추가 줌아웃 0.58× · 몬스터 종별 체급 0.72~1.55× · 메인 동료 자율 AI 사냥·복귀) // v1.0.12 OTA web bundle (손4개 walk 수정·고딕 UI 아트·56px 독립 대시·방패 표기/코디 배지·순차 해금·치명타 3단계·Lv 자유 스탯/각성·강화 +16·난이도/골드 리밸런싱) // v1.0.11 OTA web bundle (무기 적응형 공용 스킬+7무기 도감 미리보기 · 통합 코디 옷장(드랍+스킨+헤어/표정) · 강화 오라(강화 단계×스킨 테마·ON/OFF) · 잔상 수정(대시/고변위 돌진만·최대 2·실제 레이어 실루엣) · 망토 이름 정리)
   // Remote live-rate multipliers (overwritten by Supabase remote_config 'live_rates'; default 1× = offline-safe)
   const REMOTE_LIVE = { dropMult: 1, goldMult: 1, expMult: 1, eventLabel: '' };
 
@@ -7514,9 +7541,105 @@ window.HERO_RIG = (function () {
     if (_ac.state === 'suspended') _ac.resume();
     return _ac;
   }
-  // Procedural Web Audio SFX — distinct weapon hit types, boss roar/slam, I/T/G loot fanfares,
+  // ══ v1.0.22.1 — 실제 MP3 오디오 연결 (art/audio-sfx-bgm → audio/) ══
+  //   · playSfx(kind): SFX_SAMPLES 의 audio/sfx/*.mp3 를 먼저 재생, 미로드/재생실패/미매핑은 기존 WebAudio 합성(_playSfxSynth)으로 폴백
+  //   · WEAPON_HIT_SFX / WEAPON_SWING_SFX / ELEM_CAST_SFX / STEP_GROUND_SFX: 게임 이벤트 → 샘플 키
+  const WEAPON_HIT_SFX = { '한손검': 'sword_hit', '대검': 'greatsword_hit', '도끼': 'greatsword_hit', '창': 'spear_hit', '단검/쌍검': 'dagger_hit', '활': 'bow_shot', '지팡이': 'staff_cast' };
+  const WEAPON_SWING_SFX = { '한손검': 'sword_swing', '대검': 'greatsword_swing', '도끼': 'greatsword_swing', '창': 'spear_swing', '단검/쌍검': 'dagger_swing' };
+  const ELEM_CAST_SFX = { fire: 'fire_cast', ice: 'ice_cast', lightning: 'lightning_cast', holy: 'holy_cast', poison: 'poison_cast', dark: 'dark_cast', arcane: 'dark_cast' };
+  const STEP_GROUND_SFX = ['fs_dirt', 'fs_moss', 'fs_stone', 'fs_marble', 'fs_snow', 'fs_ice', 'fs_basalt', 'fs_slab'];   // biomeIdx 0..7 = d1~d8
+  function _groundStepSfx() {
+    try {
+      if (S.inTown || isPvp() || isWB() || isRaid()) return 'fs_stone';
+      const d = (typeof currentStageDef === 'function') ? currentStageDef() : null;
+      const bi = d ? Math.max(0, Math.min(7, d.biomeIdx | 0)) : 0;
+      return STEP_GROUND_SFX[bi] || 'fs_stone';
+    } catch (_) { return 'fs_stone'; }
+  }
+  const SFX_SAMPLE_BASE = 'audio/sfx/';
+  // f: 파일명 · v: 볼륨 · fb: 실패/미로드 시 폴백할 기존 WebAudio 합성 kind ('' = 폴백 없음)
+  const SFX_SAMPLES = {
+    // UI · 징글
+    tap: { f: 'ui_click.mp3', v: 0.42, fb: 'tap' }, ui_click: { f: 'ui_click.mp3', v: 0.42, fb: 'tap' },
+    equip: { f: 'equip.mp3', v: 0.5, fb: 'tap' },
+    enhOk: { f: 'enhance_success.mp3', v: 0.55, fb: 'enhOk' }, enhance_success: { f: 'enhance_success.mp3', v: 0.55, fb: 'enhOk' },
+    enhDestroy: { f: 'enhance_fail.mp3', v: 0.6, fb: 'enhDestroy' }, enhance_fail: { f: 'enhance_fail.mp3', v: 0.6, fb: 'enhDestroy' },
+    level_up: { f: 'level_up.mp3', v: 0.58, fb: 'fanfareG' },
+    legend: { f: 'drop_legendary.mp3', v: 0.55, fb: 'legend' }, drop_legendary: { f: 'drop_legendary.mp3', v: 0.55, fb: 'legend' },
+    fanfareI: { f: 'drop_unique.mp3', v: 0.55, fb: 'fanfareI' }, drop_unique: { f: 'drop_unique.mp3', v: 0.55, fb: 'fanfareI' },
+    fanfareT: { f: 'level_up.mp3', v: 0.58, fb: 'fanfareT' }, fanfareG: { f: 'level_up.mp3', v: 0.6, fb: 'fanfareG' },
+    bossClear: { f: 'level_up.mp3', v: 0.6, fb: 'bossClear' }, quest: { f: 'drop_unique.mp3', v: 0.5, fb: 'quest' },
+    // 보스
+    boss: { f: 'boss_warning.mp3', v: 0.6, fb: 'boss' }, bossRoar: { f: 'boss_warning.mp3', v: 0.62, fb: 'bossRoar' },
+    boss_warning: { f: 'boss_warning.mp3', v: 0.62, fb: 'bossRoar' },
+    bossSlam: { f: 'boss_slam.mp3', v: 0.7, fb: 'bossSlam' }, boss_slam: { f: 'boss_slam.mp3', v: 0.7, fb: 'bossSlam' },
+    charge: { f: 'charge.mp3', v: 0.48, fb: '' },
+    // 무기 휘두름 · 발사 · 타격
+    sword_swing: { f: 'sword_swing.mp3', v: 0.48, fb: 'slash' }, sword_hit: { f: 'sword_hit.mp3', v: 0.55, fb: 'slash' },
+    slash: { f: 'sword_hit.mp3', v: 0.55, fb: 'slash' },
+    greatsword_swing: { f: 'greatsword_swing.mp3', v: 0.52, fb: 'blunt' }, greatsword_hit: { f: 'greatsword_hit.mp3', v: 0.6, fb: 'blunt' },
+    blunt: { f: 'greatsword_hit.mp3', v: 0.6, fb: 'blunt' },
+    spear_swing: { f: 'spear_swing.mp3', v: 0.48, fb: 'pierce' }, spear_hit: { f: 'spear_hit.mp3', v: 0.55, fb: 'pierce' },
+    pierce: { f: 'spear_hit.mp3', v: 0.55, fb: 'pierce' },
+    dagger_swing: { f: 'dagger_swing.mp3', v: 0.44, fb: 'slash' }, dagger_hit: { f: 'dagger_hit.mp3', v: 0.5, fb: 'slash' },
+    claw_swing: { f: 'claw_swing.mp3', v: 0.48, fb: 'slash' }, claw_hit: { f: 'claw_hit.mp3', v: 0.52, fb: 'slash' },
+    staff_swing: { f: 'staff_swing.mp3', v: 0.48, fb: 'blunt' }, staff_cast: { f: 'staff_cast.mp3', v: 0.52, fb: 'magic' },
+    magic: { f: 'staff_cast.mp3', v: 0.52, fb: 'magic' },
+    wand_cast: { f: 'wand_cast.mp3', v: 0.5, fb: 'magic' }, wand_hit: { f: 'wand_hit.mp3', v: 0.52, fb: 'magic' },
+    bow_draw: { f: 'bow_draw.mp3', v: 0.42, fb: 'bow' }, bow_shot: { f: 'bow_shot.mp3', v: 0.52, fb: 'bow' },
+    bow: { f: 'bow_shot.mp3', v: 0.52, fb: 'bow' }, bow_hit: { f: 'bow_hit.mp3', v: 0.5, fb: 'crit' },
+    crossbow_load: { f: 'crossbow_load.mp3', v: 0.45, fb: 'tap' }, crossbow_shot: { f: 'crossbow_shot.mp3', v: 0.55, fb: 'bow' },
+    crossbow_hit: { f: 'crossbow_hit.mp3', v: 0.52, fb: 'crit' },
+    dash: { f: 'dash.mp3', v: 0.48, fb: 'pierce' }, flask_drink: { f: 'flask_drink.mp3', v: 0.5, fb: 'enhOk' },
+    // 발소리 (바이옴별 8종)
+    fs_dirt: { f: 'fs_dirt.mp3', v: 0.34, fb: '' }, fs_moss: { f: 'fs_moss.mp3', v: 0.34, fb: '' },
+    fs_stone: { f: 'fs_stone.mp3', v: 0.34, fb: '' }, fs_marble: { f: 'fs_marble.mp3', v: 0.34, fb: '' },
+    fs_snow: { f: 'fs_snow.mp3', v: 0.34, fb: '' }, fs_ice: { f: 'fs_ice.mp3', v: 0.34, fb: '' },
+    fs_basalt: { f: 'fs_basalt.mp3', v: 0.34, fb: '' }, fs_slab: { f: 'fs_slab.mp3', v: 0.34, fb: '' },
+    // 속성 · 스킬
+    fire_cast: { f: 'fire_cast.mp3', v: 0.52, fb: 'magic' }, fire_burst: { f: 'fire_burst.mp3', v: 0.6, fb: 'blunt' },
+    ice_cast: { f: 'ice_cast.mp3', v: 0.52, fb: 'magic' }, ice_burst: { f: 'ice_burst.mp3', v: 0.6, fb: 'crit' },
+    lightning_cast: { f: 'lightning_cast.mp3', v: 0.52, fb: 'magic' }, lightning_burst: { f: 'lightning_burst.mp3', v: 0.6, fb: 'crit' },
+    dark_cast: { f: 'dark_cast.mp3', v: 0.52, fb: 'magic' }, dark_burst: { f: 'dark_burst.mp3', v: 0.6, fb: 'blunt' },
+    holy_cast: { f: 'holy_cast.mp3', v: 0.52, fb: 'magic' }, holy_burst: { f: 'holy_burst.mp3', v: 0.6, fb: 'fanfareI' },
+    poison_cast: { f: 'poison_cast.mp3', v: 0.52, fb: 'magic' }, poison_burst: { f: 'poison_burst.mp3', v: 0.6, fb: 'pop' },
+    ultimate_release: { f: 'ultimate_release.mp3', v: 0.62, fb: 'fanfareG' },
+  };
+  const _sfxPool = {};
+  function _sfxSamplePlay(kind, def) {
+    try {
+      let pk = _sfxPool[kind];
+      if (!pk) pk = _sfxPool[kind] = { src: SFX_SAMPLE_BASE + def.f, list: [], idx: 0, fail: false };
+      if (pk.fail) return 0;
+      if (!pk.list.length) {
+        const a = new Audio(pk.src);
+        a.preload = 'auto'; a.volume = def.v;
+        try { a.addEventListener('error', function () { pk.fail = true; }); } catch (_) {}
+        pk.list.push(a);
+      }
+      let a = pk.list[pk.idx % pk.list.length];
+      // 연타로 겹칠 때는 최대 3개까지 엘리먼트를 늘려 동시 재생
+      if (pk.list.length < 3 && a && a.paused === false && a.ended === false) {
+        try {
+          const b = new Audio(pk.src);
+          b.preload = 'auto'; b.volume = def.v;
+          try { b.addEventListener('error', function () { pk.fail = true; }); } catch (_) {}
+          pk.list.push(b); a = b;
+        } catch (_) {}
+      }
+      pk.idx = (pk.idx + 1) % pk.list.length;
+      try { a.currentTime = 0; } catch (_) {}
+      try { a.volume = def.v; } catch (_) {}
+      const p = a.play();
+      if (p && typeof p.catch === 'function') {
+        p.catch(function () { try { if (def.fb) _playSfxSynth(def.fb); } catch (_) {} });
+      }
+      return 1;
+    } catch (_) { return 0; }
+  }
+  // Procedural Web Audio SFX (fallback) — distinct weapon hit types, boss roar/slam, I/T/G loot fanfares,
   // enhance success/destroy, button tap, quest claim.
-  function playSfx(kind) {
+  function _playSfxSynth(kind) {
     if (!S.sfxOn) return;
     try {
       const ac = _ensureAudio();
@@ -7566,10 +7689,38 @@ window.HERO_RIG = (function () {
       }
     } catch (_) {}
   }
-  // ── Real dark-fantasy instrumental BGM via HTML5 <audio> (smooth switch 마을 ↔ 던전/보스) ──
-  const BGM_TRACKS = { town: 'audio/bgm_town.mp3', battle: 'audio/bgm_battle.mp3' };
-  const _bgmAudio = {};
-  let _bgmWant = null, _bgmFadeTimer = null, _audioUnlocked = false;
+  function playSfx(kind) {
+    if (!S.sfxOn) return;
+    const def = SFX_SAMPLES[kind];
+    if (def) {
+      if (_sfxSamplePlay(kind, def) === 1) return;   // MP3 샘플 재생 시도 (실패 promise는 catch에서 합성 폴백)
+      if (def.fb) { try { _playSfxSynth(def.fb); } catch (_) {} }
+      return;
+    }
+    _playSfxSynth(kind);   // 미매핑 kind(예: crit · pop · chimeR · chimeE)는 기존 WebAudio 합성 유지
+  }
+  // ── v1.0.22.1: Real dark-fantasy BGM · 바이옴 환경음 루프 (audio/bgm · audio/amb) ──
+  const BGM_TRACKS = {
+    title: 'audio/bgm/bgm_title.mp3',                // 타이틀 · 캐릭터 선택 · 마을
+    boss: 'audio/bgm/bgm_boss.mp3',                  // 스테이지 보스 · 월드보스 · 레이드 · 결투장
+    field_forest: 'audio/bgm/bgm_field_forest.mp3',  // d1~d4 달빛 숲 · 이끼 고목림 · 붉은 성채 · 왕좌의 회랑
+    field_ice: 'audio/bgm/bgm_field_ice.mp3',        // d5~d6 서리 동굴 · 빙결 회랑
+    field_lava: 'audio/bgm/bgm_field_lava.mp3',      // d7~d8 용암 요새 · 심연의 제단 (무한 균열 포함)
+  };
+  const AMB_TRACKS = {
+    amb_moonlight_forest: 'audio/amb/amb_moonlight_forest.mp3',
+    amb_moss_forest: 'audio/amb/amb_moss_forest.mp3',
+    amb_red_citadel: 'audio/amb/amb_red_citadel.mp3',
+    amb_throne_hall: 'audio/amb/amb_throne_hall.mp3',
+    amb_frost_cave: 'audio/amb/amb_frost_cave.mp3',
+    amb_ice_hall: 'audio/amb/amb_ice_hall.mp3',
+    amb_lava_fortress: 'audio/amb/amb_lava_fortress.mp3',
+    amb_abyss_altar: 'audio/amb/amb_abyss_altar.mp3',
+  };
+  const AMB_BY_BIOME = ['amb_moonlight_forest', 'amb_moss_forest', 'amb_red_citadel', 'amb_throne_hall', 'amb_frost_cave', 'amb_ice_hall', 'amb_lava_fortress', 'amb_abyss_altar'];
+  const BGM_VOL = 0.46, AMB_VOL = 0.36;
+  const _bgmAudio = {}, _ambAudio = {};
+  let _bgmWant = null, _ambWant = null, _bgmFadeTimer = null, _audioUnlocked = false;
   function _bgmGet(key) {
     if (_bgmAudio[key]) return _bgmAudio[key];
     try {
@@ -7579,45 +7730,78 @@ window.HERO_RIG = (function () {
     } catch (_) {}
     return _bgmAudio[key] || null;
   }
-  let _appPaused = false; // v1.0.5: backgrounded / hidden → silence all BGM
+  function _ambGet(key) {
+    if (_ambAudio[key]) return _ambAudio[key];
+    try {
+      const a = new Audio(AMB_TRACKS[key]);
+      a.loop = true; a.preload = 'auto'; a.volume = 0;
+      _ambAudio[key] = a;
+    } catch (_) {}
+    return _ambAudio[key] || null;
+  }
+  let _appPaused = false; // v1.0.5: backgrounded / hidden → silence all BGM · ambience
   function _bgmHidden() { try { return _appPaused || (typeof document !== 'undefined' && document.visibilityState === 'hidden'); } catch (_) { return _appPaused; } }
   function _bgmDesired() {
     if (!S.bgmOn) return null;
     if (_bgmHidden()) return null;
-    return (S.inTown && !isNM() && !isPvp() && !isWB()) ? 'town' : 'battle';
+    if (S.inTown && !isNM() && !isPvp() && !isWB() && !isRaid()) return 'title';   // v1.0.22.1: town → bgm_title
+    if (S.bossMode || isPvp() || isWB() || isRaid()) return 'boss';               // v1.0.22.1: boss → bgm_boss
+    const d = (typeof currentStageDef === 'function') ? currentStageDef() : null;
+    const bi = d ? (d.biomeIdx | 0) : 0;
+    if (bi <= 3) return 'field_forest';   // 달빛 숲 · 이끼 고목림 · 붉은 성채 · 왕좌의 회랑
+    if (bi <= 5) return 'field_ice';      // 서리 동굴 · 빙결 회랑
+    return 'field_lava';                  // 용암 요새 · 심연의 제단
+  }
+  function _ambDesired() {
+    if (!S.bgmOn) return null;
+    if (_bgmHidden()) return null;
+    if (S.inTown || isPvp()) return null;
+    if (isWB() || isRaid()) return 'amb_abyss_altar';
+    const d = (typeof currentStageDef === 'function') ? currentStageDef() : null;
+    const bi = d ? Math.max(0, Math.min(7, d.biomeIdx | 0)) : 0;
+    return AMB_BY_BIOME[bi] || null;
+  }
+  function _audioPauseMap(map) {
+    for (const key of Object.keys(map)) {
+      const a = map[key]; if (!a) continue;
+      try { if (!a.paused) a.pause(); a.volume = 0; } catch (_) {}
+    }
   }
   function _bgmFadeTick() {
     try {
       for (const key of Object.keys(_bgmAudio)) {
-        const a = _bgmAudio[key];
-        const target = (key === _bgmWant && _audioUnlocked) ? 0.46 : 0;
+        const a = _bgmAudio[key]; if (!a) continue;
+        const target = (key === _bgmWant && _audioUnlocked) ? BGM_VOL : 0;
         a.volume = Math.max(0, Math.min(1, (a.volume || 0) + (target - (a.volume || 0)) * 0.22));
         if (target === 0 && a.volume < 0.012 && !a.paused) a.pause();
+      }
+      for (const key of Object.keys(_ambAudio)) {
+        const a = _ambAudio[key]; if (!a) continue;
+        const target = (key === _ambWant && _audioUnlocked) ? AMB_VOL : 0;
+        a.volume = Math.max(0, Math.min(1, (a.volume || 0) + (target - (a.volume || 0)) * 0.18));
+        if (target === 0 && a.volume < 0.012 && !a.paused) a.pause();
+      }
+    } catch (_) {}
+  }
+  function _audioKick(map, isAmb, key) {
+    try {
+      const a = isAmb ? _ambGet(key) : _bgmGet(key);
+      if (a && a.paused) {
+        const p = a.play();
+        if (p && typeof p.then === 'function') {
+          p.then(() => { _audioUnlocked = true; _bgmFadeTick(); }).catch(() => {});
+        } else { _audioUnlocked = true; }
       }
     } catch (_) {}
   }
   function updateBgm() {
     try {
       _bgmWant = _bgmDesired();
-      if (!_bgmWant) {
-        // v1.0.5: BGM OFF / app backgrounded → immediately silence & pause every playing track
-        for (const key of Object.keys(_bgmAudio)) {
-          const a = _bgmAudio[key];
-          if (!a) continue;
-          try { if (!a.paused) a.pause(); a.volume = 0; } catch (_) {}
-        }
-      }
-      if (_bgmWant) {
-        const a = _bgmGet(_bgmWant);
-        if (a && a.paused) {
-          // Try immediately (Android WebView allows it with mediaPlaybackRequiresUserGesture=false);
-          // if the browser rejects autoplay, the first touch/key unlockAudio() retries.
-          const p = a.play();
-          if (p && typeof p.then === 'function') {
-            p.then(() => { _audioUnlocked = true; _bgmFadeTick(); }).catch(() => {});
-          } else { _audioUnlocked = true; }
-        }
-      }
+      _ambWant = _ambDesired();
+      if (!_bgmWant) _audioPauseMap(_bgmAudio);
+      if (!_ambWant) _audioPauseMap(_ambAudio);
+      if (_bgmWant) _audioKick(_bgmAudio, false, _bgmWant);
+      if (_ambWant) _audioKick(_ambAudio, true, _ambWant);
       if (!_bgmFadeTimer) _bgmFadeTimer = setInterval(_bgmFadeTick, 120);
       _bgmFadeTick();
     } catch (_) {}
@@ -7632,12 +7816,8 @@ window.HERO_RIG = (function () {
   function appPause() {
     _appPaused = true;
     try {
-      for (const key of Object.keys(_bgmAudio)) {
-        const a = _bgmAudio[key];
-        if (!a) continue;
-        try { if (!a.paused) a.pause(); a.volume = 0; } catch (_) {}
-      }
-      _bgmWant = null;
+      _audioPauseMap(_bgmAudio); _audioPauseMap(_ambAudio);
+      _bgmWant = null; _ambWant = null;
     } catch (_) {}
   }
   function appResume() {
@@ -7646,12 +7826,10 @@ window.HERO_RIG = (function () {
       if (S.bgmOn) {
         // resume ONLY when BGM toggle is ON and app is back in the foreground
         updateBgm();
-        if (_bgmWant) {
-          const a = _bgmGet(_bgmWant);
-          if (a && a.paused) { const p = a.play(); if (p && typeof p.then === 'function') { p.then(() => { _audioUnlocked = true; }).catch(() => {}); } else { _audioUnlocked = true; } }
-        }
+        if (_bgmWant) _audioKick(_bgmAudio, false, _bgmWant);
+        if (_ambWant) _audioKick(_ambAudio, true, _ambWant);
       } else {
-        for (const key of Object.keys(_bgmAudio)) { const a = _bgmAudio[key]; if (a) { try { if (!a.paused) a.pause(); a.volume = 0; } catch (_) {} } }
+        _audioPauseMap(_bgmAudio); _audioPauseMap(_ambAudio);
       }
     } catch (_) {}
   }
@@ -9088,7 +9266,7 @@ window.HERO_RIG = (function () {
       const heavy = /sweep|slam|spin|chop|rise|sky|rune/.test(kind);
       if (heavy) { shake = Math.max(shake, 3.4); hitstop = Math.max(hitstop, 0.022); }
       else { shake = Math.max(shake, 1.4); hitstop = Math.max(hitstop, 0.014); }
-      if (typeof playSfx === 'function') playSfx(C.synCls === '대검' || C.synCls === '도끼' ? 'blunt' : (C.synCls === '창' ? 'pierce' : (C.synCls === '활' ? 'bow' : (C.synCls === '지팡이' ? 'magic' : 'slash'))));
+      if (typeof playSfx === 'function') playSfx(WEAPON_HIT_SFX[C.synCls] || 'sword_hit');   // v1.0.22.1: 무기별 실제 MP3 타격/발사 사운드
     }
   }
   // 모션 타임라인 진행: (1) 전진/후퇴 이동 (2) 지정 시점마다 판정 히트 + 1회성 VFX
@@ -9654,6 +9832,17 @@ window.HERO_RIG = (function () {
     const vfxR0 = Math.min(118, Math.max(52, range * 0.58));
     const selfCentered = ['ring', 'spin', 'nova', 'heal', 'time', 'dash'].includes(sk.kind);
     const elemental = ['lightning', 'fire', 'ice', 'holy', 'dark', 'arcane', 'poison'].includes(vfxK);
+    // v1.0.22.1: 스킬 속성/무기별 실제 MP3 시전 SFX + 고등급 스킬 폭발(_burst)·궁극기 릴리즈
+    try {
+      const _csfx = ELEM_CAST_SFX[vfxK];
+      if (_csfx) {
+        playSfx(_csfx);
+        if ('LMITGAX'.indexOf(sk.r) >= 0) setTimeout(() => { try { playSfx(_csfx.replace('_cast', '_burst')); } catch (_) {} }, 90);
+      } else if (cls === '활') playSfx('bow_shot');
+      else if (cls === '지팡이') playSfx('staff_cast');
+      else playSfx(WEAPON_SWING_SFX[cls] || 'sword_swing');
+      if ('ITGAX'.indexOf(sk.r) >= 0) setTimeout(() => { try { playSfx('ultimate_release'); } catch (_) {} }, 140);
+    } catch (_) {}
     // v1.0.1: skill-matched VFX sprite (v8~v15) + monster hit-impact kind (v16~v23)
     const skillVfxIdx = skillVfxSpriteIdx(sk);
     opts.impact = impactKindForSkill(sk, vfxK);
@@ -10045,7 +10234,7 @@ window.HERO_RIG = (function () {
     potionCd[kind] = info.cd;   // 쿨타임 재적용 (무제한)
     addRingFx(hero.x, hero.y - 16, 34, d.col, 0.28);
     addEmbers(hero.x, hero.y - 20, d.col, 6);
-    playSfx('enhOk');
+    playSfx('flask_drink');   // v1.0.22.1: 성배 마시기 사운드
     saveState();
     try { updateHUD(); } catch (_) {}
     return true;
@@ -10168,7 +10357,9 @@ window.HERO_RIG = (function () {
     e.deadT = e.isBoss ? 0.75 : 0.5;
     e.deadMax = e.deadT;
     S.kills++;
+    const _lvBeforeKill = heroLevelVal();
     S.xp = (S.xp || 0) + 1;   // v1.0.3.7: 처치 경험치 (1,200당 레벨 +1)
+    if (heroLevelVal() > _lvBeforeKill) { try { playSfx('level_up'); } catch (_) {} }   // v1.0.22.1: 레벨업 징글
     S.dqKill = (S.dqKill || 0) + 1;
     S.bestiary = S.bestiary || {};
     S.bestiary[e.kind] = (S.bestiary[e.kind] || 0) + 1;
@@ -11297,16 +11488,21 @@ window.HERO_RIG = (function () {
     // v1.0.11: 대시 잔상은 최대 2개 — 현재 장착 레이어 실루엣으로 렌더(고정 방향 faceSign)
     ghosts = ghosts.filter(g => g.ghost);
     for (let i = 0; i < 2 && ghosts.length < 2; i++) ghosts.push({ x: hero.x - dx * (22 + i * 24), y: hero.y - dz * (22 + i * 24), z: beltClampZ(hero.z - dz * (22 + i * 24)), facing: dx >= 0 ? 0 : Math.PI, faceSign: dx >= 0 ? 1 : -1, col: C.w.glow || '#38bdf8', life: 0.28 - i * 0.06, maxLife: 0.28, ghost: true, alpha: 0.50 - i * 0.14, kind: 'dash' });
-    if (typeof playSfx === 'function') playSfx('pierce');
+    if (typeof playSfx === 'function') playSfx('dash');   // v1.0.22.1: 대시 사운드
   }
   // v1.0.3.5 (#9849): continuous walk cycle — walkAnim counts FRAMES (4 frames = one stride), paced by real horizontal speed (~11 fps)
   const WALK_FRAME_FPS = 11;
   function advanceWalkCycle(dx, dz, dt) {
     const sp = Math.hypot(dx || 0, dz || 0) / Math.max(1e-4, dt);
     const k = Math.max(0.35, Math.min(1.6, sp / Math.max(1, HERO_MOVE_SPD)));
-    hero.walkAnim = (hero.walkAnim || 0) + dt * WALK_FRAME_FPS * k;
+    const _waPrev = hero.walkAnim || 0;
+    hero.walkAnim = _waPrev + dt * WALK_FRAME_FPS * k;
     hero.vx = (dx || 0) / Math.max(1e-4, dt);
     hero.vz = (dz || 0) / Math.max(1e-4, dt);
+    // v1.0.22.1: 한 걸음(4프레임)마다 바이옴 지형별 발소리 SFX (fs_*)
+    try {
+      if (Math.floor(hero.walkAnim / 4) !== Math.floor(_waPrev / 4) && !(hero.dash > 0)) playSfx(_groundStepSfx());
+    } catch (_) {}
   }
   // v1.0.3.1: large circular primary attack button → manual swing request
   // v1.0.3.5 (#9874): manual 공격은 자동 평타와 '똑같은' atkCd 를 공유한다 — 탭은 150ms 입력 버퍼에 쌓여 쿨다운이 끝난 첫 프레임에 발동.
@@ -12030,6 +12226,8 @@ window.HERO_RIG = (function () {
       const _wc = (typeof WEAPON_COMBAT !== 'undefined' && WEAPON_COMBAT[C.synCls]) || { spd: 1, dmg: 1, hits: 1, knock: 10, sfx: 'slash', style: 'balanced' };
       const speed = C.aspd * _wc.spd;
       hero.atkCd = 1 / speed;
+      // v1.0.22.1: 평타 시작 SFX — 무기별 휘두름 · 활 시위 당김 · 지팡이 완드 시전
+      try { playSfx(WEAPON_SWING_SFX[C.synCls] || (C.synCls === '활' ? 'bow_draw' : 'wand_cast')); } catch (_) {}
       const _sigList = (typeof SIG_MOTIONS !== 'undefined' && SIG_MOTIONS[C.synCls]) || null;
       const _m = _sigList && _sigList.length ? _sigList[nextSigMotionIdx(C.synCls, hero.sigPrev)] : null;
       hero.atkVar = nextAtkVariant(C.synCls, hero.atkVar);   // v1.0.5: 매 타격 다른 공격 모션 (무작위 · 직전과 다름)
@@ -12085,6 +12283,7 @@ window.HERO_RIG = (function () {
         if (_hitNow) {
           pr.hitSet.add(e);
           damageEnemy(e, pr.dmg, !!pr.isSkill, 10, 0, pr.impact ? { impact: pr.impact } : {});
+          try { playSfx(pr.style === 'arrow' ? 'bow_hit' : 'wand_hit'); } catch (_) {}   // v1.0.22.1: 원거리 명중 사운드
           if (pr.aoeR && !pr.burst) {
             // v1.0.3.6 지팡이: 착탄 지점에서 마력 폭발 — 주변 적에게 범위 피해
             pr.burst = true;
@@ -12173,11 +12372,13 @@ window.HERO_RIG = (function () {
             e.slamCd = 4.4 / (e.aspdMul || 1);
             e.atkT = W + 0.10;
             spawnFinalBossPattern(e, W);
+            try { playSfx('charge'); } catch (_) {}   // v1.0.22.1: 보스 고유 패턴 전조 차지 사운드
           } else {
             const pat = (e.patIdx = ((e.patIdx || 0) + 1) % 5);
             e.slamCd = (e.isRival ? 3.0 : (e.isRaidBoss ? 2.5 : 3.8)) / (e.aspdMul || 1);
             e.atkT = 0.34;
             spawnBossTelegraphs(e, pat);   // v1.0.3.7: 다중 전조 패턴 (단일 · 직선 돌진 · 고리 폭발)
+            try { playSfx('charge'); } catch (_) {}   // v1.0.22.1: 보스 패턴 전조 차지 사운드
           }
         }
       }
@@ -12272,6 +12473,7 @@ window.HERO_RIG = (function () {
         if (hz.shape === 'xcross') pushFx({ type: 'xspike', x: hz.x, y: hz.y, r: hz.r, wid: hz.wid || 60, hi: '#dc2626', life: 0.36, maxLife: 0.36 });
         else if (hz.shape === 'spikeRing') pushFx({ type: 'spikering', x: hz.x, y: hz.y, r: hz.r, inner: hz.inner || 40, hi: '#dc2626', life: 0.42, maxLife: 0.42 });
         shake = Math.max(shake, 8.5); hitstop = Math.max(hitstop, 0.03); punchCam(hz.x < hero.x ? 0 : Math.PI, 4.5);
+        if (hz.source && hz.source.isBoss) { try { playSfx('boss_slam'); } catch (_) {} }   // v1.0.22.1: 보스 장판 폭발 강타음
         const _hdx = hero.x - hz.x, _hdy = hero.y - hz.y;
         let _hit;
         if (hz.shape === 'ring') {
@@ -18105,6 +18307,7 @@ window.HERO_RIG = (function () {
     $('itemEquipBtn').onclick = () => {
       S.eqDrops = S.eqDrops || { '무기': null, '투구': null, '갑옷': null, '인장': null };
       S.eqDrops[d.slot] = S.eqDrops[d.slot] === d.id ? null : d.id;
+      if (S.eqDrops[d.slot]) { try { playSfx('equip'); } catch (_) {} }   // v1.0.22.1: 장비 장착 사운드
       S.weaponSyncV = 2;
       // v1.0.3.5 (#9901/#9923): 장착한 드랍 장비(투구/갑옷/인장)의 등급·종류를 GEAR_TREE 외형(gearEq)으로 즉시 동기화
       try { syncGearEqFromDrops(); } catch (_) {}
@@ -19839,7 +20042,7 @@ window.HERO_RIG = (function () {
       `<div class="opt-row"><span class="opt-label"> 절전 모드</span><button class="btn btn-mini" id="optSaver">실행</button></div>` +
       `<div class="opt-row"><span class="opt-label">이펙트 FX</span><div class="opt-seg"><button class="seg-btn ${!S.lowFx ? 'on' : ''}" data-opt="fx:0">고화질</button><button class="seg-btn ${S.lowFx ? 'on' : ''}" data-opt="fx:1">저사양</button></div></div>` +
       `<div class="opt-row"><span class="opt-label">효과음 SFX</span><div class="opt-seg"><button class="seg-btn ${S.sfxOn ? 'on' : ''}" data-opt="sfx:1">ON</button><button class="seg-btn ${!S.sfxOn ? 'on' : ''}" data-opt="sfx:0">OFF</button></div></div>` +
-      `<div class="opt-row"><span class="opt-label"> BGM (마을 · 던전/보스)</span><div class="opt-seg"><button class="seg-btn ${S.bgmOn ? 'on' : ''}" data-opt="bgm:1">ON</button><button class="seg-btn ${!S.bgmOn ? 'on' : ''}" data-opt="bgm:0">OFF</button></div></div>` +
+      `<div class="opt-row"><span class="opt-label"> BGM · 환경음 (마을 · 던전 · 보스)</span><div class="opt-seg"><button class="seg-btn ${S.bgmOn ? 'on' : ''}" data-opt="bgm:1">ON</button><button class="seg-btn ${!S.bgmOn ? 'on' : ''}" data-opt="bgm:0">OFF</button></div></div>` +
       `<div class="opt-row"><span class="opt-label"> 보스 연출 생략</span><div class="opt-seg"><button class="seg-btn ${!S.cineSkip ? 'on' : ''}" data-opt="cine:0">연출 ON</button><button class="seg-btn ${S.cineSkip ? 'on' : ''}" data-opt="cine:1">생략</button></div></div>` +
       `<div class="opt-row"><span class="opt-label">게임 속도</span><div class="opt-seg"><button class="seg-btn ${!S.speed2x ? 'on' : ''}" data-opt="spd:0">x1</button><button class="seg-btn ${S.speed2x ? 'on' : ''}" data-opt="spd:1">x2</button></div></div>` +
       `<div class="opt-row"><span class="opt-label">카메라 줌</span><div class="opt-seg">${[1.15, 0.9, 0.68, 0.58, 0.42, 0.30].map(z => `<button class="seg-btn ${Math.abs((S.camZoom != null ? S.camZoom : 0.42) - z) < 0.02 ? 'on' : ''}" data-zoom="${z}">${z}x</button>`).join('')}</div></div>` +
@@ -20246,7 +20449,7 @@ window.HERO_RIG = (function () {
     try { recalcStats(); } catch (_) {}
     try { saveState(); } catch (_) {}
     try { renderTab(); buildSkillBar(); updateHUD(); } catch (_) {}
-    try { playSfx('tap'); } catch (_) {}
+    try { playSfx('equip'); } catch (_) {}   // v1.0.22.1: 세팅 전환 장비 사운드
     const _cd = CLASS_DEFS[stDef.classId];
     toast(`${stDef.icon} ${_cd ? _cd.name : ''} 세팅 전환 — ${stDef.name} (${best.name})`);
     return true;
@@ -20463,6 +20666,7 @@ window.HERO_RIG = (function () {
     }
     if (typeof syncControlLayout === 'function') syncControlLayout();
     saveState(); updateHUD(); renderTab();
+    if (typeof updateBgm === 'function') { try { updateBgm(); } catch (_) {} }   // v1.0.22.1: 마을(title) ↔ 사냥터(field_*) BGM 즉시 전환
     if (!silent) toast(S.inTown ? ' 안전 마을 입장! (대장간·창고·미용실·보석상·현자·포탈)' : ' 스테이지로 출발!');
     return S.inTown;
   }
@@ -20656,7 +20860,7 @@ window.HERO_RIG = (function () {
     buildSkillBar, updateHUD, refreshAll,
     openCodexModal, openDropDetail, openWeaponDetail, openSkinDetail, openSkillDetail, openRelicDetail, openAllyDetail, openMonsterDetail,
     craftNamedWeapon, grantNamedWeapon, doWeaponEnhance, mergeEntry, renderCodexModal, drawDollPreview,
-    getCine: () => cine, startBossCine, skipBossCine, nmMods, nmActiveMods, nmBracket, getAudio: () => ({ wanted: _bgmWant, unlocked: _audioUnlocked, tracks: Object.keys(_bgmAudio) }), updateBgm,
+    getCine: () => cine, startBossCine, skipBossCine, nmMods, nmActiveMods, nmBracket, getAudio: () => ({ wanted: _bgmWant, amb: _ambWant, unlocked: _audioUnlocked, tracks: Object.keys(_bgmAudio), ambTracks: Object.keys(_ambAudio), bgmMap: BGM_TRACKS, ambMap: AMB_TRACKS, sfxPlayed: Object.keys(_sfxPool), getVols: () => { const o = {}; for (const k of Object.keys(_bgmAudio)) o[k] = Math.round((+_bgmAudio[k].volume || 0) * 1000) / 1000; for (const k of Object.keys(_ambAudio)) o['amb:' + k] = Math.round((+_ambAudio[k].volume || 0) * 1000) / 1000; return o; } }), updateBgm, playSfx, SFX_SAMPLES, BGM_TRACKS, AMB_TRACKS, AMB_BY_BIOME, WEAPON_HIT_SFX, WEAPON_SWING_SFX, ELEM_CAST_SFX, STEP_GROUND_SFX, _groundStepSfx,
     probabilityRows, rollDropItem, craftSetPiece, killEnemy, doGacha, tick: (dt) => { step(dt); render(); updateHUD(); },
     getEnemies: () => enemies, resetCds: () => { for (const k of Object.keys(skillCd)) skillCd[k] = 0; },
     getMq: getMainQuest, claimMainQuest, summonRateTable, unlockedTiers, highestUnlockedTier, tierAtLeast,
@@ -20700,6 +20904,7 @@ window.HERO_RIG = (function () {
     // v1.0.7: OTA 업데이트 모달(다운로드 중/적용 완료)이 떠 있으면 플레이를 일시정지
     if (typeof otaOverlayPaused === 'function' && otaOverlayPaused()) { requestAnimationFrame(loop); return; }
     try { step(dt); render(); if (S.tab === 'gear' && $('dollCanvas')) drawDollPreview(); } catch (_) {}
+    try { if (_bgmDesired() !== _bgmWant || _ambDesired() !== _ambWant) updateBgm(); } catch (_) {}   // v1.0.22.1: 보스/지역/모드 전환 시 BGM·환경음 자동 전환
     hudTick += dt;
     if (hudTick >= 0.1) { hudTick = 0; updateHUD(); }
     requestAnimationFrame(loop);
@@ -22958,6 +23163,7 @@ window.HERO_RIG = (function () {
       const d = (S.drops || []).find(x => x.id === selId); if (!d) return;
       S.eqDrops = S.eqDrops || { '무기': null, '투구': null, '갑옷': null, '인장': null };
       S.eqDrops[d.slot] = S.eqDrops[d.slot] === d.id ? null : d.id;
+      if (S.eqDrops[d.slot]) { try { playSfx('equip'); } catch (_) {} }   // v1.0.22.1: 장비 장착 사운드
       S.weaponSyncV = 2;
       try { syncGearEqFromDrops(); syncShieldLock(); heroInvalidateSprite(); } catch (_) {}
       if (d.slot === '무기') { try { syncSettingActives(); } catch (_) {} }
