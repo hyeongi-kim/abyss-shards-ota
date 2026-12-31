@@ -1,0 +1,189 @@
+{
+  "pack": "tier10-vfx-warrior",
+  "game": "심연의 파편 : 균열 키우기",
+  "version": "v1.0.22",
+  "class": "warrior",
+  "frame_w": 512,
+  "frame_h": 512,
+  "frames": 10,
+  "fps": 18,
+  "fps_range": [
+    18,
+    20
+  ],
+  "sheet_layout": "10x1 horizontal, 5120x512, equal 512px cells",
+  "frame_order": [
+    "0-2 telegraph(전조/응집)",
+    "3-5 release(발동/돌파)",
+    "6-7 climax(절정/임팩트)",
+    "8-9 aftermath(잔향/소멸)"
+  ],
+  "alpha": "straight RGBA, authored directly in alpha (no chroma-key background, key residue 0 px)",
+  "qa": {
+    "outer_4px_ring_alpha_max": 0,
+    "corner_16x16_alpha_max": 0,
+    "chroma_key_residue_px": 0,
+    "box_fog_edge_artifacts": 0
+  },
+  "skills": [
+    {
+      "id": "vfx_w_colossal_slash",
+      "name": "거대 검기",
+      "element": "물리",
+      "tier_range": "G~A",
+      "tier": "G",
+      "color": "#38bdf8",
+      "accent": "#f8fafc",
+      "fps": 20,
+      "frames": 10,
+      "frame_files": [
+        "frames/vfx_w_colossal_slash_f0.png",
+        "frames/vfx_w_colossal_slash_f1.png",
+        "frames/vfx_w_colossal_slash_f2.png",
+        "frames/vfx_w_colossal_slash_f3.png",
+        "frames/vfx_w_colossal_slash_f4.png",
+        "frames/vfx_w_colossal_slash_f5.png",
+        "frames/vfx_w_colossal_slash_f6.png",
+        "frames/vfx_w_colossal_slash_f7.png",
+        "frames/vfx_w_colossal_slash_f8.png",
+        "frames/vfx_w_colossal_slash_f9.png"
+      ],
+      "frames_sha256": [
+        "3c75128ed419cdde0b994a74205f01c9c91a2f005918c4fb0d802fd2f1e86970",
+        "2645fd496c6cec8fcecc1234ad87c4be7a6493f4253e868c0cdc1ce5d49058e9",
+        "0925d5596d026951fdb701978a64cb0f1fcebe2c500403b443a063a9e5c1d8fe",
+        "40a37a1d53c46a54c4456170772e2005d432321012a599630959625f8165ffb9",
+        "9d9aa0496b99c1258d972735ed93a1500988adbd88964825abb700eee5bb908f",
+        "a0b7b96e42672be4b969bb8c63dc4fb26613e12e082896c1dff23287fdd37d4e",
+        "7e3dd8649562b04e1e633418d7dd44713b02d31d249bc9d3b17d3690bf500ea5",
+        "5c42c0bdf7b6d8812a5b13f0c80b8bd2aceecd7c56974a0fe3ec66e28d5cc7df",
+        "fe0069051feddb7b1125281027c1430b95f90ad88f5f8813bf6d7f0e90702ed1",
+        "4a911110ba2e6c14fd4e20f905a29f62c3c062e5218f5178b23eb3650bf97525"
+      ],
+      "blend_hint": "add",
+      "sheet": "sheets/vfx_w_colossal_slash.png",
+      "sheet_sha256": "daee48480b8a86dbb4a0db5d1a0996e6bc85de09e01d565fa7a1c239ca82aa1d"
+    },
+    {
+      "id": "vfx_w_earth_fissure",
+      "name": "대지 균열",
+      "element": "대지",
+      "tier_range": "M~T",
+      "tier": "M",
+      "color": "#d97706",
+      "accent": "#fbbf24",
+      "fps": 18,
+      "frames": 10,
+      "frame_files": [
+        "frames/vfx_w_earth_fissure_f0.png",
+        "frames/vfx_w_earth_fissure_f1.png",
+        "frames/vfx_w_earth_fissure_f2.png",
+        "frames/vfx_w_earth_fissure_f3.png",
+        "frames/vfx_w_earth_fissure_f4.png",
+        "frames/vfx_w_earth_fissure_f5.png",
+        "frames/vfx_w_earth_fissure_f6.png",
+        "frames/vfx_w_earth_fissure_f7.png",
+        "frames/vfx_w_earth_fissure_f8.png",
+        "frames/vfx_w_earth_fissure_f9.png"
+      ],
+      "frames_sha256": [
+        "98ed523d757478b3def5a6bb28b0fa25e9ea816c68e003ae153756e945e030ac",
+        "b82c849f6a3de3c205cf605a99c98734b1a76b8a1fd7d9d9bc84c204dea488e0",
+        "e39b406c4a1de369cb5f54d49984622d6b73af5f7ff19a5c20a25ca51c11057c",
+        "7cb2f52fb8add162396a640b362ff71d9a8af15e143cc5f4f245893c7aa10db7",
+        "bb19dfba7b256c215d8b985c43771ef1dee34eaa436e1d000a76ebc5054c296a",
+        "bbd9a6f842406292866aa147b46ba5d74f79b123bcc745890b65731b715c97f0",
+        "46164bf1ebdeafe3cd671d6045cc97296441ea9cdff47ac6b8b27363bcbe690f",
+        "f334080578775248edb1551cf9ee11c527e5ed7ece5aac17eb5fccf18251269d",
+        "52026717c67fd8392f969c06189c918e579d4b25adfcffbf1c2c26440307d36d",
+        "2f225bec934d7f6ae7a0b9145c590db21ae28457bda241b207246d207eba479c"
+      ],
+      "blend_hint": "normal",
+      "sheet": "sheets/vfx_w_earth_fissure.png",
+      "sheet_sha256": "2f78420faf459df476989dcc3bf748f152577b14e45d874780730da7eedbd21a"
+    },
+    {
+      "id": "vfx_w_giant_blade_drop",
+      "name": "초대형 무기 낙하",
+      "element": "화염",
+      "tier_range": "I~X",
+      "tier": "I",
+      "color": "#f97316",
+      "accent": "#fef08a",
+      "fps": 18,
+      "frames": 10,
+      "frame_files": [
+        "frames/vfx_w_giant_blade_drop_f0.png",
+        "frames/vfx_w_giant_blade_drop_f1.png",
+        "frames/vfx_w_giant_blade_drop_f2.png",
+        "frames/vfx_w_giant_blade_drop_f3.png",
+        "frames/vfx_w_giant_blade_drop_f4.png",
+        "frames/vfx_w_giant_blade_drop_f5.png",
+        "frames/vfx_w_giant_blade_drop_f6.png",
+        "frames/vfx_w_giant_blade_drop_f7.png",
+        "frames/vfx_w_giant_blade_drop_f8.png",
+        "frames/vfx_w_giant_blade_drop_f9.png"
+      ],
+      "frames_sha256": [
+        "1ae3334c0457fe0c39cf10bc2bf0d6b19d959513f7d518fc6cdfc80f57fbf59f",
+        "c8defa44472be4b738103d7e1787c392b696f3f656dcce0557aff08f2174c499",
+        "6de97b65c1bf7797018fbd77611017a98c6acff41c7c667a246cae4a55a0785c",
+        "2c21f41a99323740ecc5ef5bb60f6abf677d0cbefc3d45c4c773eaeb21637b04",
+        "93a0a3047a0fb0739743b1a001e314bb253d1dd82f3a2ca0c640776a9ae06ee0",
+        "aa964b4f396d9d857916b33a4388995224cf8a295c696935b8f1fbfa3d24372f",
+        "4c405defc42d52a75e35bc9798216ea6ea38ea0888d67685accf140aa12b4e63",
+        "b76919328bcb40656bf378e58e7744c965231a3de79cd11d745f574951735ccc",
+        "028da312a92292e6374cfc1d7e12a81ba11e1b7897b24f3be5c8c0475440a744",
+        "c52161933fb6fc488da11758424bafdfe56db56bdd9b23060a9e7e6125a12b31"
+      ],
+      "blend_hint": "normal",
+      "sheet": "sheets/vfx_w_giant_blade_drop.png",
+      "sheet_sha256": "aa15009c59de3a2ccce3b99a29ed277dae61675b0f914955d61edd21f1d9fc6e"
+    },
+    {
+      "id": "vfx_w_divine_judgment",
+      "name": "신성 천벌 참격",
+      "element": "신성",
+      "tier_range": "A~X",
+      "tier": "A",
+      "color": "#fde047",
+      "accent": "#ffffff",
+      "fps": 20,
+      "frames": 10,
+      "frame_files": [
+        "frames/vfx_w_divine_judgment_f0.png",
+        "frames/vfx_w_divine_judgment_f1.png",
+        "frames/vfx_w_divine_judgment_f2.png",
+        "frames/vfx_w_divine_judgment_f3.png",
+        "frames/vfx_w_divine_judgment_f4.png",
+        "frames/vfx_w_divine_judgment_f5.png",
+        "frames/vfx_w_divine_judgment_f6.png",
+        "frames/vfx_w_divine_judgment_f7.png",
+        "frames/vfx_w_divine_judgment_f8.png",
+        "frames/vfx_w_divine_judgment_f9.png"
+      ],
+      "frames_sha256": [
+        "effbb1803dce537d5e936c47a5470d6718e4f0081e1852d6f0d6894721fed84c",
+        "fff4b8cef8a7e8408eb3e69d72b9db06d7156b2fefd3a63427342e53c8f745b2",
+        "155e9bdfde12ead951d53529f3ad81d706caa43d3408308f6e670c927b61a944",
+        "795f94952f4979550ca0e7361fe002e7344b1dceb53051b439efc3c6192dd4b6",
+        "640e532c12461a15bfb2854f1b69e198c48104a5a62283dc48460b9541b734ab",
+        "f358a2e47cd3bca39bab227f914a3255f370f4463aed15f94163171088557a30",
+        "042270e01841ce45c97a7dc5d937001d7c976fd6e749bf9ce03327c3391874b1",
+        "d6415a6028ad798f6cace334867401168731c10f3c3c25057a9112d0030fef97",
+        "123ac73bc294507590cd3057bec7f71dadc5cf38a266cf4d34d5dc88a4a99f70",
+        "3d8f86ef792ed3a0e1645a71e82d4e4e37b4e681a44e7599e41e9eb11eb75167"
+      ],
+      "blend_hint": "add",
+      "sheet": "sheets/vfx_w_divine_judgment.png",
+      "sheet_sha256": "38b88c6a6524d95d65fb7de9b3f0dde3131cc5fffc8edd3451aa27451f26068a"
+    }
+  ],
+  "blend_hint": {
+    "vfx_w_colossal_slash": "add",
+    "vfx_w_earth_fissure": "normal",
+    "vfx_w_giant_blade_drop": "normal",
+    "vfx_w_divine_judgment": "add"
+  },
+  "blend_hint_note": "add = additive/screen glow-style VFX (colossal slash, divine judgment); normal = straight alpha blend (earth fissure rock/dust, giant blade drop fire/smoke)"
+}
