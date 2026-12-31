@@ -1271,6 +1271,146 @@ html, body { touch-action: manipulation; }
 .boot-tip { margin-top: 7px; font-size: 10px; line-height: 1.42; color: #b9a26a; word-break: keep-all; }
 </style>
 
+<style id="v10211-css">
+/* ═══════════════════════════════════════════════════════════════════════════
+   v1.0.21.1 — 중앙 대형 모달(모든 탭) · 현재 직업 카드 · 스탯 그리드 · 단일 풀오토 버튼 ·
+   장비 쇼케이스 · DPR 고해상도 프리뷰
+   ═══════════════════════════════════════════════════════════════════════════ */
+[hidden] { display: none !important; }
+
+/* ── ① 모든 탭 팝업: 우측 고정 드로어 → 화면 정중앙 대형 모달 ── */
+.drawer { position: absolute !important; top: 47% !important; left: 50% !important; right: auto !important; bottom: auto !important;
+  width: min(94vw, 1080px) !important; max-width: none !important; min-width: 0 !important; height: auto !important;
+  max-height: min(86vh, 660px) !important;
+  transform: translate(-50%, -46%) scale(.985) !important; opacity: 0; visibility: hidden; pointer-events: none;
+  border: 1px solid rgba(139,111,71,.85) !important; border-top: 2px solid #9e2a2b !important; border-left: 1px solid rgba(139,111,71,.85) !important;
+  border-radius: 4px !important;
+  box-shadow: 0 18px 60px rgba(0,0,0,.88), inset 0 0 0 1px rgba(255,235,200,.03), inset 0 0 60px rgba(0,0,0,.5) !important;
+  transition: transform .17s ease, opacity .15s ease !important; }
+.app.drawer-open .drawer { transform: translate(-50%, -50%) scale(1) !important; opacity: 1; visibility: visible; pointer-events: auto; }
+.drawer-head { padding: 6px 8px 6px 14px !important; flex-shrink: 0; }
+.drawer-title { font-size: 15px !important; letter-spacing: 1.4px !important; color: #f3e6c8 !important; }
+.drawer-x { width: 42px !important; height: 32px !important; font-size: 16px !important; border-radius: 2px !important; }
+.drawer .body { padding: 10px 14px 18px !important; font-size: 11px; }
+.drawer .section-title { font-size: 11.5px !important; margin: 8px 0 6px !important; letter-spacing: .6px; }
+.drawer .section-title > span:last-child { font-size: 9.5px !important; font-weight: 700; color: #a89a7e; }
+.drawer .empty-note { font-size: 10px !important; line-height: 1.5; }
+.app.drawer-open .toast { left: 50% !important; transform: translateX(-50%) !important; max-width: 72vw !important; }
+.app.drawer-open .pwr-toast { left: 50% !important; }
+
+/* ── ② 풀오토 단일 버튼 — 하단 중앙 물약(성배) 박스 바로 옆 ── */
+.fullauto-btn { position: absolute; left: calc(50% + 58px); bottom: 10px; z-index: 28; width: 52px; height: 50px; border-radius: 10px;
+  border: 1.5px solid #4a4433; background: linear-gradient(180deg, #232432, #101019); color: #938b7a;
+  font-family: inherit; font-weight: 900; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  cursor: pointer; pointer-events: auto; box-shadow: 0 2px 0 rgba(0,0,0,.65), inset 0 1px 0 rgba(255,235,200,.08);
+  touch-action: manipulation; padding: 0; line-height: 1.05; }
+.fullauto-btn .fa-ico { font-size: 15px; line-height: 1; }
+.fullauto-btn .fa-lbl { font-size: 9px; letter-spacing: -.2px; }
+.fullauto-btn:active { transform: translateY(1px); }
+.fullauto-btn.on { color: #b6ffd9; border-color: #46c48f; background: linear-gradient(180deg, #1c5a40, #0b2a1e);
+  box-shadow: 0 0 14px rgba(70,196,143,.6), 0 2px 0 rgba(0,0,0,.65), inset 0 1px 0 rgba(180,255,220,.25); }
+.fullauto-btn.basic { color: #ffe6a6; border-color: #d9a94a; background: linear-gradient(180deg, #4a3410, #1d1407);
+  box-shadow: 0 0 10px rgba(217,169,74,.42), 0 2px 0 rgba(0,0,0,.65), inset 0 1px 0 rgba(255,235,200,.2); }
+.app.drawer-open .fullauto-btn { opacity: 0; pointer-events: none; }
+
+/* ── ③ 성장 탭 — 현재 직업 카드 (다른 직업은 접기) ── */
+.cls-card { margin: 0 0 10px; padding: 9px 11px 10px; border-radius: 8px; border: 1px solid #4a4433; border-top: 2px solid #d9b25a;
+  background: linear-gradient(180deg, rgba(30,32,44,.95), rgba(14,15,23,.95)); }
+.cls-card-top { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+.cls-now { font-size: 13.5px; font-weight: 900; color: #f3e7c4; }
+.cls-pass-row { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 8px; }
+.cc-pass { font-size: 9px; padding: 2px 8px; border-radius: 999px; background: rgba(255,220,140,.08); border: 1px solid rgba(255,220,140,.24); color: #d9cfb4; white-space: nowrap; }
+.cc-pass b { color: #ffe9b0; font-weight: 800; }
+.cls-sets { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 6px; }
+.cls-group { border: 1px solid rgba(255,255,255,.08); border-radius: 7px; padding: 6px 7px; background: rgba(0,0,0,.22); min-width: 0; }
+.cls-group.cur { border-color: rgba(255,215,106,.55); background: rgba(60,45,10,.28); padding: 7px 8px; }
+.cls-group.cur .cls-sets { gap: 6px; }
+.cls-head { display: flex; align-items: center; gap: 4px; margin-bottom: 4px; }
+.cls-ico { font-size: 14px; }
+.cls-name { font-size: 12px; font-weight: 900; }
+.cls-desc { display: none !important; }
+.wset-btn { display: flex; align-items: center; gap: 6px; width: 100%; padding: 7px 9px; border-radius: 6px; border: 1px solid #3b3a33; background: rgba(20,22,32,.85); color: #cfc6ab; font-family: inherit; cursor: pointer; text-align: left; min-width: 0; }
+.wset-btn .wset-ico { font-size: 16px; }
+.wset-btn .wset-meta { display: flex; flex-direction: column; min-width: 0; }
+.wset-btn .wset-name { font-size: 11px; font-weight: 800; line-height: 1.2; white-space: nowrap; }
+.wset-btn .wset-sub { font-size: 8.5px; color: #8a94a8; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.wset-btn.on { border-color: #ffd76a; color: #fff3c4; background: linear-gradient(180deg, #33270f, #161108); }
+.wset-btn.on .wset-sub { color: #e2c98a; }
+.wset-btn:disabled { opacity: .42; cursor: default; }
+.cls-more-btn { margin-top: 8px; width: 100%; padding: 6px 8px; border-radius: 6px; border: 1px dashed rgba(139,111,71,.6); background: rgba(12,10,16,.6); color: #cdb98c; font-family: inherit; font-size: 10px; font-weight: 800; cursor: pointer; }
+.cls-more-btn:active { transform: translateY(1px); }
+.cls-other { margin-top: 8px; display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 6px; }
+.cls-other .cls-sets { grid-template-columns: 1fr; gap: 3px; }
+.cls-other .wset-btn { padding: 4px 7px; }
+.cls-other .wset-btn .wset-ico { font-size: 12px; }
+.cls-other .wset-btn .wset-name { font-size: 10px; }
+
+/* 성장 허브: 큰 캐릭터 프리뷰 + 핵심 스탯 */
+.growth-card { gap: 10px; }
+.gc-portrait { width: 124px; height: 146px; }
+.gc-portrait canvas { image-rendering: auto; }
+
+/* ── ④ 상세 스탯 2열 그리드 — label/value 겹침·잘림 0 ── */
+.stat-grid2 { display: grid !important; grid-template-columns: minmax(0,1fr) minmax(0,1fr) !important; column-gap: 22px !important; }
+.stat-grid2 .stat-row { display: flex !important; justify-content: space-between; align-items: baseline; gap: 12px; min-width: 0; overflow: visible !important;
+  font-size: 10.5px !important; padding: 4px 2px !important; }
+.stat-grid2 .stat-row .sl { flex: 0 0 auto; min-width: 0; white-space: nowrap !important; overflow: visible !important; text-overflow: clip !important; color: #a8a392; }
+.stat-grid2 .stat-row .sv { flex: 1 1 auto; min-width: 0; white-space: nowrap !important; overflow: visible !important; text-align: right; font-weight: 800; color: #efe9d8; }
+.stat-grid2 .stat-row.wide { grid-column: 1 / -1; }
+.stat-grid2 .stat-row.wide .sv { white-space: normal !important; overflow-wrap: anywhere; }
+
+/* ── 505) 장비 탭 — 캐릭터 쇼케이스 대형화 ── */
+.gothic-split { grid-template-columns: 320px minmax(0,1fr) !important; gap: 12px !important; align-items: start; }
+.gs-left { padding: 8px 9px 9px !important; gap: 6px !important; }
+.gs-top { flex-direction: column !important; align-items: stretch !important; gap: 6px !important; }
+.gs-stage { width: 100% !important; height: clamp(124px, 30vh, 300px) !important; flex: 0 0 auto !important; border-radius: 6px !important;
+  border: 1px solid rgba(139,111,71,.65) !important; box-shadow: inset 0 0 28px #000 !important; }
+.gs-stage canvas { width: 100% !important; height: 100% !important; image-rendering: auto !important; }
+.gs-top .gs-id { flex-direction: row !important; align-items: baseline !important; gap: 6px !important; justify-content: center; }
+.gs-lv { font-size: 10px !important; }
+.gs-nick { font-size: 13px !important; max-width: 150px !important; }
+.gs-cls { font-size: 9px !important; }
+.gs-power { padding: 4px 7px !important; font-size: 9.5px !important; }
+.gs-power b { font-size: 12px !important; }
+.gs-stats { grid-template-columns: repeat(3, minmax(0,1fr)) !important; gap: 2px 8px !important; padding: 4px 6px !important; }
+.gs-stats div { font-size: 8.5px !important; }
+.gs-stats b { font-size: 9px !important; }
+.gs-slots { grid-template-columns: repeat(5, minmax(0,1fr)) !important; gap: 4px !important; }
+.gs-slots .dslot { height: 46px !important; }
+.gs-slots .dslot .ds-ico { width: 86%; height: 70%; }
+.gs-slots .dslot .ds-ico img { max-height: 28px !important; }
+.gs-slots .dslot .ds-lbl { font-size: 7px !important; bottom: 0 !important; }
+.gs-actions { flex-direction: row !important; align-items: stretch; gap: 5px !important; }
+.gs-actions .btn { flex: 1 1 50%; min-height: 30px !important; font-size: 10px !important; padding: 2px 6px !important; }
+.gear-toggle { flex: 1 1 50%; }
+.gear-toggle .seg-btn { font-size: 9.5px !important; padding: 4px 4px !important; }
+.gs-shield-note { display: none !important; }
+.gs-right { min-width: 0; }
+.gs-right .igrid { grid-template-columns: repeat(5, minmax(0,1fr)) !important; gap: 5px !important; }
+.gs-right .inv-bar .inv-lbl { font-size: 8.5px !important; }
+.gs-right .inv-sel { max-width: 116px; font-size: 9.5px; height: 24px; }
+.gs-right .inv-tog, .gs-right .inv-btn, .gs-right .inv-reset { font-size: 9px !important; padding: 3px 7px !important; }
+.gs-right .subtab-row .chip { padding: 5px 6px !important; font-size: 10px !important; }
+.gs-right .empty-note { font-size: 9.5px !important; }
+.cat-tabs .cat-tab { padding: 6px 4px; font-size: 10px; }
+
+/* ── ⑥ 프리뷰 캔버스: DPR 고해상도(픽셀 뭉개짐 제거) ── */
+.prof-ava, .prof-ava-big, .char-preview, .gc-portrait canvas, .doll-stage canvas, .gs-stage canvas, #ccPreview, #salonPreview { image-rendering: auto !important; }
+
+/* ── ⑦ 스킬/스테이지 등 큰 모달에서 한 줄에 더 시원하게 ── */
+.sk-eq-row { grid-template-columns: repeat(5, minmax(0,1fr)) !important; gap: 6px !important; }
+.sk-eq { height: 52px !important; }
+.sk-eq .ico { font-size: 18px !important; }
+.sk-eq .lbl { font-size: 9px !important; }
+.sk-tree-panel { max-height: none !important; }
+.skw-chip { font-size: 10px !important; padding: 3px 9px !important; }
+.skd-desc { font-size: 10.5px !important; line-height: 1.5; }
+.skd-grid span { font-size: 10px !important; }
+#tabBody .stage-list { gap: 5px; }
+#tabBody .chap-card { width: auto; }
+#tabBody canvas#stagePreviewCanvas { height: 110px !important; max-height: 110px; }
+.quest-row, .gstep { font-size: 10.5px; }
+</style>
 </head>
 <body>
 <div class="app">
@@ -1326,7 +1466,6 @@ html, body { touch-action: manipulation; }
       <div class="radar-wrap"><canvas id="miniMap" width="84" height="84"></canvas></div>
       <div class="hud-icons">
         <button class="hud-btn" id="townBtn">🏘️ 마을</button>
-        <button class="hud-btn auto-adv" id="autoAdvBtn" aria-label="자동 전투 모드 (수동 → 평타 → 풀오토)">▶ 풀오토</button>
         <button class="hud-btn" id="codexBtn" aria-label="도감">📖</button>
         <button class="hud-btn" id="cloudBtn" aria-label="클라우드">☁️</button>
         <button class="hud-btn" id="optBtn" aria-label="옵션">⚙️</button>
@@ -1422,6 +1561,7 @@ html, body { touch-action: manipulation; }
         <span class="fl-tag on" id="potMpTag">자동 30%</span>
       </div>
     </div>
+    <button class="fullauto-btn on" id="autoBtn" type="button" aria-label="자동 전투 모드 전환 (수동 → 평타 → 풀오토)" aria-pressed="true" title="탭하여 자동 모드 전환"><span class="fa-ico">▶</span><span class="fa-lbl">풀오토</span></button>
     <div class="skills-bar" id="skillBar"></div>
     <nav class="nav" id="nav">
       <button data-tab="stat" class="on"><span class="n-ico">⚔️</span>성장</button>
@@ -4936,7 +5076,7 @@ window.HERO_RIG = (function () {
   //   · shape: circle(주변/대상 원형) · radial(사방 방사) · cone(전방 부채꼴) · line(직선 관통) · proj(투사체) · chain/storm/beam/meteor 등
   // ═══════════════════════════════════════════════════════════════════════════════
   const SKILL_CLASS_LABEL = { '한손검': '한손검', '대검': '대검', '도끼': '도끼', '창': '창', '활': '활', '지팡이': '지팡이', '단검/쌍검': '쌍단검' };
-  const SKILL_ADAPT_CLASSES = ['단검/쌍검', '한손검', '대검', '도끼', '창', '활', '지팡이'];
+  const SKILL_ADAPT_CLASSES = ['단검/쌍검', '한손검', '대검', '창', '활', '지팡이'];
   const SKILL_ADAPT = {
     spin: {
       '단검/쌍검': { name: '고속 쌍날 연타', shape: 'circle', hits: 3, rangeMul: 0.85, multMul: 1.00, gap: 0.07, desc: '360° 반경을 쌍단검으로 3연속 고속 베기 — 좁지만 빠른 쌍날 연타' },
@@ -5902,7 +6042,7 @@ window.HERO_RIG = (function () {
   function sd2ManKey(kind, style, pose, g) { if (g === 'f') return kind === 'man' ? ('man_f_' + pose) : ('man_f_' + kind + '_' + style + '_' + pose); return kind === 'man' ? ('man_m_' + pose) : ('man_' + kind + '_' + style + '_' + pose); }
   function sd2ManPath(kind, style, pose, g) { if (g === 'f') return kind === 'man' ? `v2/hero/sd2_man/f_man_${pose}.png` : `v2/hero/sd2_man/f_${kind}_${style}_${pose}.png`; return kind === 'man' ? `v2/hero/sd2_man/m_man_${pose}.png` : `v2/hero/sd2_man/m_${kind}_${style}_${pose}.png`; }
   function sd2ManLoad(kind, style, pose, g) { const k = sd2ManKey(kind, style, pose, g); if (ART_IMG[k]) return ART_IMG[k]; return artLoad(k, sd2ManPath(kind, style, pose, g)); }
-  const BUNDLE_VERSION = '1.0.21'; // v1.0.21 OTA web bundle (인간형 동료 27종 HERO_RIG 전용 외형 파츠 93장 연결 · 구 SD2 동료 스프라이트 제거 · 동료 스킬 VFX 33종 4프레임 시트 렌더러 · 동료 투사체 원점=무기 끝점 · v1.0.20.3 여성용 리깅 머리·얼굴·헤어 8장 연결 — ♂/♀ 캐릭터 생성 미리보기·인게임·좌상단 초상화 · 전 모션 전환 포즈 크로스페이드 블렌딩 0.10s ease-out · 투사체 발사 원점 = HERO_RIG 무기 끝점(muzzleTip) · 활 화살/석궁 볼트/마력탄 투사체 외형 개선) // v1.0.20.2 OTA web bundle (RUN(WALK_1H/2H) DASH급 전력질주 전용 키프레임 — 8키 루프 0.40s · 전경 pelvis 11~13°/torso 24~27°(abs 35~40°) · 체공 4/8프레임 · 뒷발 차올림 · 무기 펌핑/방패 가드/닌자 런 · 마법사 모자 대머리 복구(hair:true H244 ay.94) · 도적 후드 볼 가림 수정(H300 ax.645 ay.755)) // v1.0.20.1 핫픽스 OTA web bundle (투구 4종 핏·머리카락 제거 · RUN 전면 재튜닝+먼지·스피드라인 · 전 모션 상체 다이내믹 · 스미어 3패스+스트레치 · 직업 배지/세팅 카드/생성 4직업) // v1.0.20 OTA web bundle (4직업 × 9세팅 + 130장 linear10 + HERO_RIG v6.4.11-class4 + 석궁 동적 시위 + 넓은 하이브리드 쿼터뷰 + RUN·스미어 + 망토·mipOf 렉 제거) // v1.0.19.1 OTA web bundle (리깅 렉 최적화: 망토 메시 4×6→2×3 · linear10·RIG 파츠 1회 다운스케일 미맵 캔버스 캐시(최대 340px) · VFX 스타버스트 글로우 텍스처 캐시 · 피벗·스케일은 표면 실제 크기 기준으로 100% 동일) // v1.0.19.0 OTA web bundle (자체 2D 관절 리깅 HERO_RIG v6.4.2 영웅·초상화·잔상 렌더 + 10등급 linear10 장비 140장 v2/hero/linear10 배치·등급 gi 매핑) // v1.0.18.1 OTA web bundle (누끼·투구 분리·포켓 청소 재추출: 한손검·대검·도끼·창·활 l4f 272장 + 03-render/02-core 무기계열 폴백 가드·창·활 초승달 검기 아크 0) // v1.0.18 OTA web bundle (활 남·여 풀세트 분리 레이어 l4f 54장: 마네킹+헤어 5/7종+표정 3종+장비 12계열+무기 티어 C/E/I/T · 양손·방패 없음 · 순수 활+시위만(화살·검기·궤적·섬광·글로우 베이크 0) · 4f 활 들어 겨누기→귀 뒤까지 빈 시위 만작→시위 튕김·반동→활 내려 복귀 · 활시위 안쪽 흰 포켓 제거) // v1.0.17 OTA web bundle (창 남·여 풀세트 분리 레이어 l4f 54장: 마네킹+헤어 5/7종+표정 3종+장비 12계열+무기 티어 C/E/I/T · 양손·방패 없음 · 4f 허리 뒤 당겨 조준→전방 수평 직선 찌르기→최대 사거리 관통 홀드→창 당겨 복귀 · 만니킨 근접 귀속 슬라이서 · 닫힌 흰 포켓 0) // v1.0.16 OTA web bundle (도끼 남·여 풀세트 분리 레이어 l4f 54장: 마네킹+헤어 5/7종+표정 3종+장비 12계열+무기 티어 C/E/I/T · 양손·방패 없음 · 4f 어깨 뒤 젖혀 준비→수평·대각 강타→바닥 찍기→복귀 · 닫힌 흰 포켓 0) // v1.0.15 OTA web bundle (대검 남·여 풀세트 분리 레이어 l4f 54장: 마네킹+헤어 5/7종+표정 3종+장비 12계열+무기 티어 C/E/I/T · 양손·방패 없음 · 4f 하늘 준비→대각 내려베기→지면 충격→복귀 · fg 합집합 캔버스로 검끝 잘림 0) // v1.0.14 OTA web bundle (한손검 남·여 풀세트 분리 레이어 l4f: 마네킹+헤어 5/7종+표정 3종+장비 12계열+무기 티어 C/E/I/T+방패 세로 방어 레이어 · 블롭 귀속 슬라이서로 검끝 잘림 0 · 한손검 4f 공격 모션) // v1.0.13 OTA web bundle (여캐 민머리·민얼굴 마네킹 + 분리 헤어 5종·표정 3종 · 여캐 활 바람 트레일/화살 제거 · 전투 시야 추가 줌아웃 0.58× · 몬스터 종별 체급 0.72~1.55× · 메인 동료 자율 AI 사냥·복귀) // v1.0.12 OTA web bundle (손4개 walk 수정·고딕 UI 아트·56px 독립 대시·방패 표기/코디 배지·순차 해금·치명타 3단계·Lv 자유 스탯/각성·강화 +16·난이도/골드 리밸런싱) // v1.0.11 OTA web bundle (무기 적응형 공용 스킬+7무기 도감 미리보기 · 통합 코디 옷장(드랍+스킨+헤어/표정) · 강화 오라(강화 단계×스킨 테마·ON/OFF) · 잔상 수정(대시/고변위 돌진만·최대 2·실제 레이어 실루엣) · 망토 이름 정리)
+  const BUNDLE_VERSION = '1.0.21.1'; // v1.0.21.1 UI 핫픽스 (모든 탭 중앙 대형 모달 · 단일 풀오토 버튼(물약 옆) · 현재 직업만 표시+다른 직업 접기 · 스탯 그리드/성배 행 겹침 제거 · 장비 캐릭터 대형 쇼케이스+DPR 고해상도 프리뷰 · 직업별 보조 슬롯명 · UI 문구 다이어트) // v1.0.21 OTA web bundle (인간형 동료 27종 HERO_RIG 전용 외형 파츠 93장 연결 · 구 SD2 동료 스프라이트 제거 · 동료 스킬 VFX 33종 4프레임 시트 렌더러 · 동료 투사체 원점=무기 끝점 · v1.0.20.3 여성용 리깅 머리·얼굴·헤어 8장 연결 — ♂/♀ 캐릭터 생성 미리보기·인게임·좌상단 초상화 · 전 모션 전환 포즈 크로스페이드 블렌딩 0.10s ease-out · 투사체 발사 원점 = HERO_RIG 무기 끝점(muzzleTip) · 활 화살/석궁 볼트/마력탄 투사체 외형 개선) // v1.0.20.2 OTA web bundle (RUN(WALK_1H/2H) DASH급 전력질주 전용 키프레임 — 8키 루프 0.40s · 전경 pelvis 11~13°/torso 24~27°(abs 35~40°) · 체공 4/8프레임 · 뒷발 차올림 · 무기 펌핑/방패 가드/닌자 런 · 마법사 모자 대머리 복구(hair:true H244 ay.94) · 도적 후드 볼 가림 수정(H300 ax.645 ay.755)) // v1.0.20.1 핫픽스 OTA web bundle (투구 4종 핏·머리카락 제거 · RUN 전면 재튜닝+먼지·스피드라인 · 전 모션 상체 다이내믹 · 스미어 3패스+스트레치 · 직업 배지/세팅 카드/생성 4직업) // v1.0.20 OTA web bundle (4직업 × 9세팅 + 130장 linear10 + HERO_RIG v6.4.11-class4 + 석궁 동적 시위 + 넓은 하이브리드 쿼터뷰 + RUN·스미어 + 망토·mipOf 렉 제거) // v1.0.19.1 OTA web bundle (리깅 렉 최적화: 망토 메시 4×6→2×3 · linear10·RIG 파츠 1회 다운스케일 미맵 캔버스 캐시(최대 340px) · VFX 스타버스트 글로우 텍스처 캐시 · 피벗·스케일은 표면 실제 크기 기준으로 100% 동일) // v1.0.19.0 OTA web bundle (자체 2D 관절 리깅 HERO_RIG v6.4.2 영웅·초상화·잔상 렌더 + 10등급 linear10 장비 140장 v2/hero/linear10 배치·등급 gi 매핑) // v1.0.18.1 OTA web bundle (누끼·투구 분리·포켓 청소 재추출: 한손검·대검·도끼·창·활 l4f 272장 + 03-render/02-core 무기계열 폴백 가드·창·활 초승달 검기 아크 0) // v1.0.18 OTA web bundle (활 남·여 풀세트 분리 레이어 l4f 54장: 마네킹+헤어 5/7종+표정 3종+장비 12계열+무기 티어 C/E/I/T · 양손·방패 없음 · 순수 활+시위만(화살·검기·궤적·섬광·글로우 베이크 0) · 4f 활 들어 겨누기→귀 뒤까지 빈 시위 만작→시위 튕김·반동→활 내려 복귀 · 활시위 안쪽 흰 포켓 제거) // v1.0.17 OTA web bundle (창 남·여 풀세트 분리 레이어 l4f 54장: 마네킹+헤어 5/7종+표정 3종+장비 12계열+무기 티어 C/E/I/T · 양손·방패 없음 · 4f 허리 뒤 당겨 조준→전방 수평 직선 찌르기→최대 사거리 관통 홀드→창 당겨 복귀 · 만니킨 근접 귀속 슬라이서 · 닫힌 흰 포켓 0) // v1.0.16 OTA web bundle (도끼 남·여 풀세트 분리 레이어 l4f 54장: 마네킹+헤어 5/7종+표정 3종+장비 12계열+무기 티어 C/E/I/T · 양손·방패 없음 · 4f 어깨 뒤 젖혀 준비→수평·대각 강타→바닥 찍기→복귀 · 닫힌 흰 포켓 0) // v1.0.15 OTA web bundle (대검 남·여 풀세트 분리 레이어 l4f 54장: 마네킹+헤어 5/7종+표정 3종+장비 12계열+무기 티어 C/E/I/T · 양손·방패 없음 · 4f 하늘 준비→대각 내려베기→지면 충격→복귀 · fg 합집합 캔버스로 검끝 잘림 0) // v1.0.14 OTA web bundle (한손검 남·여 풀세트 분리 레이어 l4f: 마네킹+헤어 5/7종+표정 3종+장비 12계열+무기 티어 C/E/I/T+방패 세로 방어 레이어 · 블롭 귀속 슬라이서로 검끝 잘림 0 · 한손검 4f 공격 모션) // v1.0.13 OTA web bundle (여캐 민머리·민얼굴 마네킹 + 분리 헤어 5종·표정 3종 · 여캐 활 바람 트레일/화살 제거 · 전투 시야 추가 줌아웃 0.58× · 몬스터 종별 체급 0.72~1.55× · 메인 동료 자율 AI 사냥·복귀) // v1.0.12 OTA web bundle (손4개 walk 수정·고딕 UI 아트·56px 독립 대시·방패 표기/코디 배지·순차 해금·치명타 3단계·Lv 자유 스탯/각성·강화 +16·난이도/골드 리밸런싱) // v1.0.11 OTA web bundle (무기 적응형 공용 스킬+7무기 도감 미리보기 · 통합 코디 옷장(드랍+스킨+헤어/표정) · 강화 오라(강화 단계×스킨 테마·ON/OFF) · 잔상 수정(대시/고변위 돌진만·최대 2·실제 레이어 실루엣) · 망토 이름 정리)
   // Remote live-rate multipliers (overwritten by Supabase remote_config 'live_rates'; default 1× = offline-safe)
   const REMOTE_LIVE = { dropMult: 1, goldMult: 1, expMult: 1, eventLabel: '' };
 
@@ -15838,9 +15978,7 @@ window.HERO_RIG = (function () {
   let _buffSig = '', _allySig = '';
   function updateBuffRow() {
     const el = document.getElementById('buffRow'); if (!el) return;
-    const am = (S.autoMode === 'full') ? ['▶', '풀오토', 'on'] : ((S.autoMode === 'basic') ? ['⚔', '평타', 'gold'] : ['✋', '수동', 'dim']);
     const chips = [];
-    chips.push(`<span class="st-chip ${am[2]}" title="자동 전투 모드"><span class="i">${am[0]}</span>${am[1]}</span>`);
     const _dmax = Math.max(1, (typeof C !== 'undefined' && C && C.dashChargesMax) || 3);
     const _dch = hero.dashCh == null ? _dmax : Math.max(0, Math.min(_dmax, hero.dashCh | 0));
     chips.push(`<span class="st-chip ${_dch > 0 ? 'blue' : 'dim'}" title="대시 충전"><span class="i">⚡</span>${_dch}/${_dmax}</span>`);
@@ -15870,14 +16008,17 @@ window.HERO_RIG = (function () {
       if (trk) trk.textContent = S.inTown ? '휴식' : (isNM() ? `⏱${nmLeft} · ${S.quota}/${S.quotaMax}` : `${S.quota}/${S.quotaMax}`);
       const tbtn = document.getElementById('townBtn');
       if (tbtn) { tbtn.textContent = S.inTown ? '🌀 복귀' : '🏘️ 마을'; tbtn.classList.toggle('nm', S.inTown); }
-      const aab = document.getElementById('autoAdvBtn');
+      const aab = document.getElementById('autoBtn');   // v1.0.21.1: 화면에 단 하나뿐인 하단 중앙 풀오토 버튼
       if (aab) {
-        // v1.0.3.5 (#9889): HUD button shows the 3-way combat auto mode at a glance (수동 / 평타 / 풀오토)
         const am = (S.autoMode === 'basic') ? 'basic' : (S.autoMode === 'full' ? 'full' : 'off');
-        aab.textContent = am === 'full' ? '▶ 풀오토' : (am === 'basic' ? '⚔ 평타' : '✋ 수동');
-        aab.classList.toggle('on', am !== 'off');
-        aab.classList.toggle('mode-basic', am === 'basic');
-        aab.classList.toggle('mode-full', am === 'full');
+        const ico = am === 'full' ? '▶' : (am === 'basic' ? '⚔' : '✋');
+        const lbl = am === 'full' ? '풀오토' : (am === 'basic' ? '평타' : '수동');
+        const ti = aab.querySelector('.fa-ico'), tl = aab.querySelector('.fa-lbl');
+        if (ti && ti.textContent !== ico) ti.textContent = ico;
+        if (tl && tl.textContent !== lbl) tl.textContent = lbl;
+        aab.classList.toggle('on', am === 'full');
+        aab.classList.toggle('basic', am === 'basic');
+        aab.setAttribute('aria-pressed', am !== 'off' ? 'true' : 'false');
       }
       const plv = document.getElementById('profLv'); if (plv) { const _lvN = heroLevelVal(); const _aw = (typeof awakenState === 'function') ? awakenState() : null; plv.textContent = `Lv.${_lvN}${_aw && _aw.cur ? ' ✦' : ''}`; plv.title = (_aw && _aw.cur) ? ('각성: ' + _aw.cur.title) : ''; }
       const pwrEl = document.getElementById('pwrLbl'); if (pwrEl) pwrEl.textContent = `전투력 ${C.power.toLocaleString()}`;
@@ -15988,7 +16129,7 @@ window.HERO_RIG = (function () {
         <span class="sk-auto ${autoOn ? 'on' : ''} ${_am === 'full' ? '' : 'dim'}" data-skauto="${si}" title="이 스킬 자동 사용 ${autoOn ? 'ON' : 'OFF'} (탭하여 전환)">${autoOn ? 'A' : '·'}</span>
         <div class="cd-mask" id="cd_${sk.id}" style="display:none"></div>
       </button>`;
-    }).join('') + `<button class="auto-btn ${_am === 'full' ? 'on' : ''}" id="autoBtn">${_am === 'full' ? '풀오토' : (_am === 'basic' ? '평타' : '수동')}</button>`;
+    }).join('');
     bar.querySelectorAll('[data-sk]').forEach(btn => {
       btn.onclick = () => {
         const id = btn.dataset.sk;
@@ -16008,7 +16149,6 @@ window.HERO_RIG = (function () {
       const _sk = ACTIVE_SKILLS.find(x => x.id === ((S.eqSkills || [])[si] || ''));
       try { toast(S.skillAuto[si] ? `✨ ${_sk ? _sk.name : '스킬'} 자동 사용 ON` : `✋ ${_sk ? _sk.name : '스킬'} 수동 전용 (풀오토에서도 자동 시전 안 함)`); } catch (_) {}
     });
-    const ab = document.getElementById('autoBtn'); if (ab) ab.onclick = () => { try { cycleAutoMode(); } catch (_) {} };
   }
 
   // legacy stubs (v1.0.5 hero-frame API kept for debug/tests)
@@ -16399,7 +16539,7 @@ window.HERO_RIG = (function () {
     const superChance = (C.superCritPct || 0) + Math.max(0, C.crit - 100);
     const hyperChance = (C.hyperCritPct || 0) + Math.max(0, C.crit - 200);
     const finalMult = (1 + C.finalAtkPct / 100) * (1 + C.finalDmgPct / 100);
-    const R = (label, val, cls) => `<div class="stat-row"><span class="sl">${label}</span><span class="sv ${cls || ''}">${val}</span></div>`;
+    const R = (label, val, cls, wide) => `<div class="stat-row${wide ? ' wide' : ''}"><span class="sl">${label}</span><span class="sv ${cls || ''}">${val}</span></div>`;
     return [
       R('전투력', (C.power || 0).toLocaleString(), 'stat-mult'),
       R('공격력', C.atk.toLocaleString()),
@@ -16415,7 +16555,7 @@ window.HERO_RIG = (function () {
       R('회피', (C.evadePct || 0).toFixed(1) + '%'),
       R('명중', C.hitPct.toFixed(1) + '%'),
       R('이동 속도', '+' + (C.moveSpdPct || 0).toFixed(1) + '%'),
-      R('대시', `⚡ ×${(C.dashDistPct || 1).toFixed(2)} 거리 · ${C.dashChargesMax || 3}충전 · ${(C.dashRechargeSec || 2.5).toFixed(1)}초/칸`),
+      R('대시', `⚡ ×${(C.dashDistPct || 1).toFixed(2)} · ${C.dashChargesMax || 3}충전 · ${(C.dashRechargeSec || 2.5).toFixed(1)}s/칸`),
       R('대시 유형', ({ leather: '가죽 · 경량', cloth: '천 · 표준', light: '경갑 · 표준', plate: '철갑 · 중량' }[C.dashArmorLine] || '표준') + ' + ' + C.synCls, 'stat-add'),
       R('방어 무시', (C.defIgnorePct || 0).toFixed(1) + '%'),
       R('스킬 피해', '+' + (C.skillDmgPct || 0).toFixed(1) + '%', 'stat-add'),
@@ -16430,9 +16570,9 @@ window.HERO_RIG = (function () {
       R('최대 마나', C.maxMp.toLocaleString()),
       R('마나 재생', C.mpRegen.toFixed(1) + '/초'),
       R('마나 소모 감소', C.mpCostRedPct.toFixed(1) + '%'),
-      R('체력 성배', (() => { const f = flaskInfo('hp'); return `+${f.lv} · 체력 +${f.pct}% · 쿨타임 ${f.cd.toFixed(1)}초 (무제한 · 쿨타임 재적용)`; })()),
-      R('마나 성배', (() => { const f = flaskInfo('mp'); return `+${f.lv} · 마나 +${f.pct}% · 쿨타임 ${f.cd.toFixed(1)}초 (무제한 · 쿨타임 재적용)`; })()),
-      R('자동 성배', (() => { const a = S.flaskAuto || {}; const h = a.hp || { on: true, th: 40 }, m = a.mp || { on: true, th: 30 }; return `체력 ${h.on ? 'ON ' + h.th + '%↓' : 'OFF'} / 마나 ${m.on ? 'ON ' + m.th + '%↓' : 'OFF'}`; })(), 'stat-add'),
+      R('체력 성배', (() => { const f = flaskInfo('hp'); return `+${f.lv}강 · +${f.pct}% · ${f.cd.toFixed(1)}s`; })(), '', true),
+      R('마나 성배', (() => { const f = flaskInfo('mp'); return `+${f.lv}강 · +${f.pct}% · ${f.cd.toFixed(1)}s`; })(), '', true),
+      R('자동 성배', (() => { const a = S.flaskAuto || {}; const h = a.hp || { on: true, th: 40 }, m = a.mp || { on: true, th: 30 }; return `체력 ${h.on ? h.th + '%↓' : 'OFF'} · 마나 ${m.on ? m.th + '%↓' : 'OFF'}`; })(), 'stat-add', true),
       R('쿨타임 감소', C.cdPct.toFixed(1) + '%'),
       R('골드 획득', '+' + Math.round((C.goldMult - 1) * 100) + '%'),
       R('드랍률', '+' + Math.round((C.dropMult - 1) * 100) + '%'),
@@ -16441,7 +16581,7 @@ window.HERO_RIG = (function () {
       R('검기 수', (C.waveCount || 0) + '개'),
       R('검기 강화', '+' + (M.wavePct || 0).toFixed(1) + '%'),
       R('검기 범위', '+' + (M.waveRange || 0).toFixed(1) + '%'),
-      R('기타 유틸', '폭발 연쇄 ' + (M.popChain || 0) + ' · 냉기 ' + (C.tIce || 0)),
+      R('기타 유틸', '폭발 연쇄 ' + (M.popChain || 0) + ' · 냉기 ' + (C.tIce || 0), '', true),
     ].join('');
   }
   function statDetailHtml() {
@@ -16659,15 +16799,14 @@ window.HERO_RIG = (function () {
     const cv = $('growthCharCanvas'); if (!cv) return;
     try {
       const c = cv.getContext('2d'); if (!c) return;
-      c.imageSmoothingEnabled = false;
-      const w = cv.width, h = cv.height;
+      const hd = _prepHiDPICanvas(cv, c); const w = hd.w, h = hd.h;
       c.clearRect(0, 0, w, h);
       const g = c.createRadialGradient(w / 2, h * 0.72, 4, w / 2, h * 0.72, w * 0.74);
       g.addColorStop(0, 'rgba(90,110,175,0.45)'); g.addColorStop(1, 'rgba(0,0,0,0)');
       c.fillStyle = g; c.fillRect(0, 0, w, h);
-      c.fillStyle = 'rgba(0,0,0,0.5)'; c.beginPath(); c.ellipse(w / 2, h * 0.9, 26, 6, 0, 0, Math.PI * 2); c.fill();
-      const sc = (h * 0.84) / 72;
-      c.save(); c.translate(w / 2, h * 0.9); drawModularCharacter(c, sc, true, true); c.restore();
+      c.fillStyle = 'rgba(0,0,0,0.5)'; c.beginPath(); c.ellipse(w / 2, h * 0.9, Math.min(w * 0.2, 26), 6, 0, 0, Math.PI * 2); c.fill();
+      const sc = (h * 0.86) / 72;
+      c.save(); c.translate(w / 2, h * 0.92); drawModularCharacter(c, sc, true, true); c.restore();
     } catch (_) {}
   }
 
@@ -16686,16 +16825,15 @@ window.HERO_RIG = (function () {
       ['공격 속도', C.aspd.toFixed(2) + '/초', ''],
     ];
     let html =
-      `<div class="section-title"><span>⚔️ 성장</span><span>${C.w.cls} · 전투력 ${C.power.toLocaleString()}</span></div>` +
       (S.testMode ? `<div class="empty-note" style="color:#fdba74">🛠️ 테스트 모드 ON — [TEST 전용] 패널에서 테스트 도구를 사용할 수 있어요.</div>` : '') +
-      // v1.0.20.1: 현재 직업 공통 패시브 요약 + 4직업 × 9세팅 원탭 전환 카드
+      // v1.0.20.1: 현재 직업 공통 패시브 요약 + 현재 직업 세팅 카드 (다른 직업은 접기)
       (typeof classCardHtml === 'function' ? classCardHtml() : '') +
       `<div class="growth-card"><div class="gc-portrait"><canvas id="growthCharCanvas" width="132" height="150"></canvas></div><div class="gc-stat-list">` +
         keyStats.map(r => `<div class="gc-row ${r[2]}"><span class="k">${r[0]}</span><span class="v">${r[1]}</span></div>`).join('') + `</div></div>` +
       // upgrade multiplier toggle: +1 / +10 / +100 / 최대
       `<div class="mult-row"><span class="mult-lbl">강화 배수</span>` +
         [[1, '+1'], [10, '+10'], [100, '+100'], ['max', '최대']].map(p => `<button class="mult-btn ${String(mult) === String(p[0]) ? 'on' : ''}" data-statmult="${p[0]}">${p[1]}</button>`).join('') + `</div>` +
-      `<div class="section-title" style="margin-top:2px"><span>기본 스탯 강화</span><span>🪙 ${Math.max(0, S.gold || 0).toLocaleString()}</span></div>` +
+      `<div class="section-title"><span>기본 스탯 강화</span><span>🪙 ${Math.max(0, S.gold || 0).toLocaleString()}</span></div>` +
       STAT_UPGRADE_DEFS.map(def => {
         if (def.lockKey && typeof contentUnlocked === 'function' && !contentUnlocked(def.lockKey)) {
           return `<div class="up-row locked" data-uprow="${def.k}"><div class="up-top"><span class="up-ico">${def.ico}</span><span class="up-name">${def.name}</span><span class="up-lv">🔒 잠김</span></div><div class="up-next">🔒 <b>${CONTENT_UNLOCK_REQ[def.lockKey]}</b> 후 해금 — 단계당 ${def.per} / Lv</div></div>`;
@@ -16724,13 +16862,14 @@ window.HERO_RIG = (function () {
       // v1.0.12: Lv 자유 스탯 포인트 · 각성 마일스톤 · 콘텐츠 순차 해금 카드
       (typeof v112GrowthCardsHtml === 'function' ? v112GrowthCardsHtml() : '') +
       // unified detail stats (기본·공격·방어·특수 → 하나의 스크롤 뷰)
-      `<div class="section-title" style="margin-top:10px"><span>📊 상세 스탯 (기본·공격·방어·특수 통합)</span><span>${C.w.cls} · 전투력 ${(C.power || 0).toLocaleString()}</span></div>` +
+      `<div class="section-title" style="margin-top:10px"><span>📊 상세 스탯</span><span>${C.w.cls} · 전투력 ${(C.power || 0).toLocaleString()}</span></div>` +
       `<div class="passive-box" style="margin-top:0;margin-bottom:8px"><div class="stat-grid2">` + statUnifiedRows() + `</div></div>` +
-      `<div class="section-title" style="margin-top:6px"><span>🔮 어빌리티 · 특성</span><span style="font-size:9px;color:#928d7f">마을 현자에게서도 동일하게 변경</span></div>` +
+      `<div class="section-title" style="margin-top:6px"><span>🔮 어빌리티 · 특성</span></div>` +
       `<div id="statAbilityBox">` + sageInnerHtml() + `</div>`;
     body.innerHTML = html;
 
     body.querySelectorAll('[data-wset]').forEach(b => b.onclick = () => { if (b.disabled) return; try { equipWeaponSetting(b.dataset.wset); } catch (_) {} });
+    { const _cmb = body.querySelector('#clsMoreBtn'); if (_cmb) _cmb.onclick = () => { const o = body.querySelector('#clsOther'); if (!o) return; const open = o.hasAttribute('hidden'); o.toggleAttribute('hidden', !open); _cmb.textContent = open ? '다른 직업 접기 ▴' : '다른 직업 보기 ▾'; _cmb.setAttribute('aria-expanded', open ? 'true' : 'false'); try { playSfx('tap'); } catch (_) {} }; }
     body.querySelectorAll('[data-statmult]').forEach(b => b.onclick = () => {
       const v = b.dataset.statmult; S.statMult = v === 'max' ? 'max' : Number(v);
       playSfx('tap'); saveState(); renderTab();
@@ -16788,7 +16927,7 @@ window.HERO_RIG = (function () {
       `<div class="passive-box" style="margin-top:0"><div class="section-title"><span>🧭 첫 3분 가이드</span><span style="font-size:9px;color:#928d7f">몬스터 처치 → 보스 도전 → 장비 장착 → 소환</span></div>${gRows}</div>` +
       `<div class="passive-box"><div class="section-title"><span>📋 일일 퀘스트</span><span>합계 💎230 / 일</span></div>${dqRows}</div>` +
       `<div class="passive-box"><div class="section-title"><span>🏅 업적 · 칭호</span><span>${achDoneN}/${ACHIEVEMENTS.length} 달성</span></div>` +
-        `<div class="sub" style="font-size:10px;color:var(--muted);margin-bottom:4px">달성한 업적의 칭호는 영구 효과를 주며, 1개를 골라 프로필에 표시할 수 있습니다.</div>` +
+        `<div class="sub" style="font-size:10px;color:var(--muted);margin-bottom:4px">칭호 1개 장착 → 영구 효과</div>` +
         `<button class="btn btn-gold" style="width:100%;margin-bottom:5px" id="statProfBtn">👤 프로필 & 업적 열기</button>${achRows}</div>`;
 
     body.querySelectorAll('[data-guideclaim]').forEach(b => b.onclick = () => { claimGuideStep(Number(b.dataset.guideclaim)); });
@@ -16951,7 +17090,7 @@ window.HERO_RIG = (function () {
       const un = diffUnlocked(df.id);
       return `<button class="mult-btn diff-btn ${S.difficulty === df.id ? 'on' : ''} ${un ? '' : 'locked'}" data-diff="${df.id}" ${un ? '' : 'disabled'} style="border-color:${un ? df.col : '#3a3d4c'};color:${un ? df.col : '#6b7280'}" title="${df.desc}">${df.icon} ${df.name}${un ? '' : ' 🔒'}</button>`;
     }).join('') + `</div>` +
-      `<div class="empty-note diff-note" style="padding:0 2px 4px">${curDiff.icon} <b style="color:${curDiff.col}">${curDiff.name}</b> — ${curDiff.desc}${diffUnlocked('hard') ? '' : ` · 🔒 보통: 쉬움 ${DUNGEONS.length}-${STAGES_PER_REGION} 최종 보스 / 어려움: 보통 ${DUNGEONS.length}-${STAGES_PER_REGION} 최종 보스`}</div>`;
+      `<div class="empty-note diff-note" style="padding:0 2px 4px">${curDiff.icon} <b style="color:${curDiff.col}">${curDiff.name}</b> — ${curDiff.desc}</div>`;
     body.innerHTML =
       `<div class="section-title"><span>🗺️ 스테이지 포탈</span><span>최고 ${maxR}-${maxSubForRegion(maxR)} · 진행 ${S.stage}-${stageSubNow()}</span></div>` +
       diffRow +
@@ -16968,7 +17107,7 @@ window.HERO_RIG = (function () {
         <div class="sp-boss">${bInfo.chapter ? '👑 챕터 보스' : '⚔️ 스테이지 수호자'}: ${bInfo.name} · 목표 처치 ${quota}마리</div>
         <button class="btn ${isCur ? 'btn-ok' : 'btn-gold'} sp-enter" data-enter-n="${selR}" data-enter-s="${selS}">${isCur ? '📍 진행 중' : `${selR}-${selS} 입장하기`}</button>
       </div>` +
-      `<div class="empty-note">목표 처치 수를 채우면 ${bInfo.chapter ? '챕터 보스' : '수호자'}에게 도전할 수 있고, 처치하면 <b>${selS >= STAGES_PER_REGION ? `${selR + 1 <= DUNGEONS.length ? selR + 1 : selR}-1` : `${selR}-${selS + 1}`}</b> 스테이지가 자동으로 열립니다. 이전 스테이지는 언제든 자유 반복 파밍 가능!</div>`;
+      `<div class="empty-note">게이지를 채우면 ${bInfo.chapter ? '챕터 보스' : '수호자'} 도전 → 처치 시 <b>${selS >= STAGES_PER_REGION ? `${selR + 1 <= DUNGEONS.length ? selR + 1 : selR}-1` : `${selR}-${selS + 1}`}</b> 해금</div>`;
 
     body.querySelectorAll('[data-chapter]').forEach(b => b.onclick = () => {
       const r = Number(b.dataset.chapter);
@@ -17021,7 +17160,7 @@ window.HERO_RIG = (function () {
       html +=
         `<div class="section-title"><span>🌀 무한 균열</span><span>최고 돌파 ${S.riftMaxFloor || 1}층 · ⏱ ${NM_TIME_LIMIT}초 타임어택</span></div>` +
         `<div class="passive-box" style="margin-top:0;margin-bottom:7px">
-          <div class="section-title" style="margin-bottom:4px"><span>층 선택 — 1층 = 어려움 8-10 기준선 · ∞ 자유 선택</span><span style="font-size:9px;color:#928d7f">${isNM() ? `⏱ ${nmLeft}초` : '자유 선택'}</span></div>
+          <div class="section-title" style="margin-bottom:4px"><span>층 선택</span><span style="font-size:9px;color:#928d7f">${isNM() ? `⏱ ${nmLeft}초` : '자유 선택'}</span></div>
           <div class="tier-row">${chips}</div>
           <div class="rift-jump"><span class="mult-lbl">층 직접 입력</span><input type="number" id="riftFloorInput" min="1" max="${RIFT_FLOOR_MAX}" value="${selF}" inputmode="numeric"><button class="btn btn-mini btn-gold" id="riftGoBtn">🌀 ${selF}층 입장</button><button class="btn btn-mini" id="riftPlus10">+10층</button></div>
           <div class="mod-line"><span class="mod-risk">📊 선택: ${selF}층 — 몬스터 ${Math.min(125, 78 + Math.min(60, selF - 1) * 6)}마리 · 체력 ×${nm.hpMult.toFixed(2)} · 공격 ×${nm.atkMult.toFixed(2)} · 예고 ${riftTeleWindow(selF).toFixed(2)}초</span><span class="mod-reward">드랍 +${nm.dropPct}%</span></div>
@@ -17029,7 +17168,6 @@ window.HERO_RIG = (function () {
           ${modRows}
           <div class="mod-line"><span class="mod-risk">🎯 목표: ${NM_TIME_LIMIT}초 안에 처치 게이지(${qMax})를 채우고 보스를 처치 → ${selF + 1}층 돌파 기록</span><span class="mod-reward">⏰ 시간 초과 시 실패</span></div>
           <div class="mod-line"><span class="mod-risk">💠 ${selF}층 전용 보상</span><span class="mod-reward">${nm.bracket.label} (${nm.bracket.shards.map(k => RARITY[k].label).join('·')} 파편 ${nm.bracket.min}~${nm.bracket.max})</span></div>
-          <div class="mod-line"><span class="mod-risk">구간 보상표</span><span class="mod-reward" style="font-size:9px">1~3층 영웅·전설 · 4~6층 신화 · 7~8층 불멸 · 9~10층 초월 · 11층+ 태초</span></div>
           <div class="card-grid" style="margin-top:6px"><button class="btn btn-fire" id="enterNmBtn">${nmActive && !S.bossMode ? selF + '층 재입장' : selF + '층 입장'}</button><button class="btn btn-gold" id="nmBossBtn" ${!nmActive ? 'disabled' : ''}>${S.bossMode ? '보스 전투 중' : ((S.bossUnlocked || S.quota >= S.quotaMax) ? '☠️ 보스 도전' : `게이지 ${S.quota}/${S.quotaMax}`)}</button></div>
           ${nmActive && S.bossMode ? `<div class="empty-note" style="padding-top:4px;color:#fca5a5">⏱ 남은 시간 ${nmLeft}초 — 보스를 처치하면 ${selF + 1}층 돌파 기록!</div>` : ''}
         </div>`;
@@ -17041,18 +17179,17 @@ window.HERO_RIG = (function () {
           <div class="raid-art-wrap"><div class="raid-art-glow"></div><img class="raid-boss-art" src="v2/mobs/sd2/abyss_fiend_lord_idle.png" alt="" draggable="false"><div class="raid-tag">☠️ ENDGAME RAID</div></div>
           <div class="raid-meta">
             <div class="raid-name">심연의 거신왕 · <b>아비소스</b></div>
-            <div class="raid-sub">거대 보스 전용 엔드게임 레이드 — 거체의 압도적 스케일과 3종 전조 패턴(<b>단일 강타 · 직선 돌진 · 고리 폭발</b>)을 피해 토벌하세요!</div>
+            <div class="raid-sub">엔드게임 레이드 · 전조 패턴 3종(강타 · 돌진 · 고리 폭발)을 피해 토벌</div>
             <div class="raid-rewards"><span class="rw-chip">🪙 골드 3,200+</span><span class="rw-chip">💎 80</span><span class="rw-chip">⚒️ 강화석 40</span><span class="rw-chip">💠 초월 파편 +2</span><span class="rw-chip">💠 태초 파편 +1</span><span class="rw-chip">🎁 T 무기 확정</span><span class="rw-chip">🎁 L 장비 2개 확정</span></div>
             <button class="btn btn-fire" id="raidEnterBtn" style="width:100%;margin-top:6px">💀 거대 보스 아비소스 도전</button>
           </div>
         </div>` +
-        `<div class="empty-note">예고 반응 시간 1.35초 · 거대 체력/공격 · 입장 제한 없음 (자유 도전).</div>`;
+        `<div class="empty-note">예고 1.35초 · 입장 제한 없음</div>`;
     } else if (sub === 'wb') {
       const tk = S.wbTickets != null ? S.wbTickets : 2;
       html +=
         `<div class="section-title"><span>👑 일일 월드 보스</span><span>입장권 ${tk}장</span></div>` +
-        `<div class="row-card rcard-M"><div class="meta"><div class="name" style="color:#fbcfe8">고대 심연의 거신 · 클리어 ${S.wbClears || 0}회</div><div class="sub">단일 보스 집중 공격 · 빨간 장판 회피 · 거대한 등장 연출!<br>보상: <b>골드 · 💎30 · 강화석 15 · 전설 파편(40%)</b><br>입장권은 매일 2장 충전되며 보석상에서 교환할 수 있어요.</div></div><button class="btn btn-fire" id="wbBtn" ${tk <= 0 ? 'disabled' : ''}>도전</button></div>` +
-        `<div class="empty-note">월드 보스 구역은 심연급 어둠 속 강한 국소 광원으로 표현됩니다. 어두워도 보스 오라와 스킬 반사광이 또렷해요!</div>`;
+        `<div class="row-card rcard-M"><div class="meta"><div class="name" style="color:#fbcfe8">고대 심연의 거신 · 클리어 ${S.wbClears || 0}회</div><div class="sub">보상: <b>골드 · 💎30 · 강화석 15 · 전설 파편(40%)</b> · 입장권 매일 2장</div></div><button class="btn btn-fire" id="wbBtn" ${tk <= 0 ? 'disabled' : ''}>도전</button></div>`;
     } else {
       html +=
         `<div class="section-title"><span>⚔️ PVP 결투장</span><span>${S.arenaWins || 0}승 · 명예 ${S.honor || 0}</span></div>` +
@@ -17911,24 +18048,38 @@ window.HERO_RIG = (function () {
   }
 
   // ── Paper-doll live preview canvas (장비 탭 중앙) ──────────────────────────────
+  // v1.0.21.1 — 프리뷰·초상화 캔버스 DPR 고해상도 백킹 버퍼 (실제 픽셀 = CSS 크기 × dpr, 최대 3배)
+  function _prepHiDPICanvas(cv, c) {
+    if (cv._hidpiLw == null) { cv._hidpiLw = cv.width || 1; cv._hidpiLh = cv.height || 1; }
+    const dpr = Math.min((typeof window !== 'undefined' && window.devicePixelRatio) || 1, 3);
+    const cw0 = Math.round(cv.clientWidth || 0), ch0 = Math.round(cv.clientHeight || 0);
+    if (cw0 > 0 && ch0 > 0) { cv._hidpiLw = cw0; cv._hidpiLh = ch0; }
+    const w = Math.max(1, cv._hidpiLw), h = Math.max(1, cv._hidpiLh);
+    const bw = Math.max(1, Math.round(w * dpr)), bh = Math.max(1, Math.round(h * dpr));
+    if (cv.width !== bw || cv.height !== bh) { cv.width = bw; cv.height = bh; }
+    c.setTransform(dpr, 0, 0, dpr, 0, 0);
+    c.imageSmoothingEnabled = true;
+    try { c.imageSmoothingQuality = 'high'; } catch (_) {}
+    return { w: w, h: h, dpr: dpr };
+  }
   function drawDollPreview() {
     const cv = $('dollCanvas'); if (!cv) return;
     try {
-      const c = cv.getContext('2d'); c.imageSmoothingEnabled = false;
-      const w = cv.width, h = cv.height;
+      const c = cv.getContext('2d'); if (!c) return;
+      const hd = _prepHiDPICanvas(cv, c); const w = hd.w, h = hd.h;
       c.clearRect(0, 0, w, h);
       const t = (typeof performance !== 'undefined' ? performance.now() : Date.now()) / 1000;
       const g = c.createRadialGradient(w / 2, h * 0.72, 4, w / 2, h * 0.72, w * 0.62);
       g.addColorStop(0, 'rgba(90,110,175,0.42)'); g.addColorStop(1, 'rgba(0,0,0,0)');
       c.fillStyle = g; c.fillRect(0, 0, w, h);
       const bob = Math.sin(t * 2.4) * 2.2;
-      c.fillStyle = 'rgba(0,0,0,0.5)'; c.beginPath(); c.ellipse(w / 2, h * 0.885, 26 + bob * 0.4, 7, 0, 0, Math.PI * 2); c.fill();
+      c.fillStyle = 'rgba(0,0,0,0.5)'; c.beginPath(); c.ellipse(w / 2, h * 0.9, Math.min(w * 0.2, 56) + bob * 0.4, Math.max(5, h * 0.03), 0, 0, Math.PI * 2); c.fill();
       const gender = S.gender === 'female' ? 'female' : 'male';
       const pfx = gender === 'female' ? 'f_' : 'm_';
       const fr = ['idle_1', 'idle_2', 'idle_3', 'idle_4'];
       const fk = pfx + fr[Math.floor(t * 1.5) % 4];
-      const sc = (h * 0.80) / 72;
-      c.save(); c.translate(w / 2, h * 0.885 + bob * 0.4);
+      const sc = (h * 0.86) / 72;
+      c.save(); c.translate(w / 2, h * 0.92 + bob * 0.4);
       c.rotate(Math.sin(t * 1.25) * 0.014);
       drawModularCharacter(c, sc, true, true, fk);
       c.restore();
@@ -17959,7 +18110,7 @@ window.HERO_RIG = (function () {
     if (slot === 'weapon') {
       const cls = (typeof equippedWeaponClassNow === 'function') ? equippedWeaponClassNow() : C.synCls;
       const ws = WEAPONS.filter(w => w.cls === cls);
-      pieceHtml += `<div class="empty-note" style="padding:2px 2px 4px">🗡️ <b>${cls}</b> 클래스 전용 외형 — 무기 외형변환은 <b>같은 무기 클래스 안에서만</b> 가능합니다 (사거리·방패 잠금·콤보 모션이 실제 무기와 일치).</div>` +
+      pieceHtml += `<div class="empty-note" style="padding:2px 2px 4px">🗡️ <b>${cls}</b> 클래스 전용 외형 — 무기 외형변환은 <b>같은 무기 클래스 안에서만</b> 가능합니다 (사거리·보조 장비·모션이 실제 무기와 일치).</div>` +
         `<div class="tm-grid">${ws.map(w => {
           const un = _tmogUnlocked('wlook:' + w.id);
           const on = eff.transmog && eff.pieceId === ('wlook:' + w.id);
@@ -17969,7 +18120,7 @@ window.HERO_RIG = (function () {
         `<div class="empty-note">무기 외형변환은 <b>현재 장착한 무기 개별</b>에 저장됩니다(디아블로3 미용실 방식).</div>`;
     } else if (slot === 'shield') {
       const is1h = C.synCls === '한손검';
-      pieceHtml += `<div class="empty-note">${is1h ? '방패 외형은 장착 무기(한손검 = 검+방패)를 그대로 따라갑니다.' : '🔒 양손 무기 착용 중 — 방패/보조 슬롯이 잠겨 있어 방패를 그리지 않습니다. 한손검을 장착하면 방패가 다시 표시됩니다.'}</div>`;
+      pieceHtml += `<div class="empty-note">${is1h ? '방패 외형은 한손검 외형에 포함됩니다.' : '현재 세팅의 보조 장비 외형은 무기 외형에 포함되어 있습니다.'}</div>`;
     } else {
       const part = slot;
       let cards = '';
@@ -18128,21 +18279,29 @@ window.HERO_RIG = (function () {
     // v1.0.12 (#13434): 코디(외형변환·유료 스킨)가 적용된 슬롯은 왼쪽 슬롯에 '코디' 배지를 붙여 아이콘과 착용 외형이 다른 이유를 즉시 알 수 있게
     const _tmogOn = (sl) => { try { return !!(effectivePiece(sl) || {}).transmog; } catch (_) { return false; } };
     const _oneHand = C.synCls === '한손검';
+    // v1.0.21.1: 보조(왼손) 슬롯 — 현재 직업·장착 무기에 맞춰 이름·아이콘 동적 표시 (방패 잠금/해제됨 문구 제거)
+    const _offSt = (() => { try { const _wv = (typeof equippedWeaponView === 'function') ? equippedWeaponView() : null; return weaponSettingOf(C.synCls, (_wv && _wv.sub) || ''); } catch (_) { return null; } })();
+    const _offKey = _offSt ? (_offSt.shield ? 'shield' : (_offSt.quiver ? 'quiver' : (_offSt.off === 'grimoire' ? 'grimoire' : (_offSt.off === 'dagger_o' ? 'dagger_o' : 'twoh')))) : 'twoh';
+    const _offLabel = { shield: '방패', quiver: '화살통', grimoire: '마도서', dagger_o: '보조단검', twoh: '양손' }[_offKey];
+    const _offIco = _offKey === 'shield' ? imgTag(shieldSpriteKey())
+      : _offKey === 'quiver' ? '<img class="spr" src="v2/hero/linear10/quiver_gi0.png" alt="" draggable="false">'
+      : _offKey === 'grimoire' ? '<img class="spr" src="v2/hero/linear10/grimoire_gi0.png" alt="" draggable="false">'
+      : _offKey === 'dagger_o' ? '<img class="spr" src="v2/hero/rig/dagger_o.png" alt="" draggable="false">'
+      : ({ great: '<img class="spr" src="v2/hero/rig/great.png" alt="" draggable="false">', spear: '<img class="spr" src="v2/hero/rig/spear.png" alt="" draggable="false">', claw: '<img class="spr" src="v2/hero/linear10/claw_gi0.png" alt="" draggable="false">', staff: '<img class="spr" src="v2/hero/rig/staff.png" alt="" draggable="false">' }[(_offSt && _offSt.sub) || ''] || '<span class="ds-lock-ico small">✋</span>');
+    const _offAria = _offSt ? `${_offLabel} — ${_offSt.name} 세팅의 보조 슬롯` : _offLabel;
     // v1.0.10: equipped slot icons use the REAL item art (gic_/wicg_) + rarity border + "+N" enhance badge
     const slotDefs = {
       weapon: { ico: imgTag(dropW ? dropIconKey(dropW) : curWeaponKey()), badge: '+' + curEnh, grade: dropW ? dropW.r : (C.synCls ? gearGrade((typeof equippedWeaponView === 'function' ? equippedWeaponView().grade : 'C') || 'C').id : 'C'), on: true, label: '무기', tmog: _tmogOn('weapon'), aria: '무기 ' + (dropW ? dropW.name + ' ' + lvText(dropW.ilv) : C.w.name) + ' · ' + C.synCls + ' +' + curEnh },
       helm: { ico: imgTag(dropH ? dropIconKey(dropH) : 'sg14'), badge: dropH ? 'E' : '🔒', grade: dropH ? dropH.r : 'C', on: !!dropH, label: '투구', tmog: _tmogOn('helm'), aria: '투구 ' + (dropH ? dropH.name + ' ' + lvText(dropH.ilv) : '없음') + (_tmogOn('helm') ? ' · 코디 적용 중' : '') },
       armor: { ico: imgTag(dropA ? dropIconKey(dropA) : 'sg11'), badge: dropA ? 'E' : '🔒', grade: dropA ? dropA.r : 'C', on: !!dropA, label: '갑옷', tmog: _tmogOn('armor'), aria: '갑옷 ' + (dropA ? dropA.name + ' ' + lvText(dropA.ilv) : '없음') + (_tmogOn('armor') ? ' · 코디 적용 중' : '') },
       cape: { ico: imgTag(dropC ? dropIconKey(dropC) : 'sg17'), badge: dropC ? 'E' : '🔒', grade: dropC ? dropC.r : 'C', on: !!dropC, label: '망토', tmog: _tmogOn('cape'), aria: '망토 ' + (dropC ? dropC.name + ' ' + lvText(dropC.ilv) : '없음') + (_tmogOn('cape') ? ' · 코디 적용 중' : '') },
-      shield: _oneHand
-        ? { ico: imgTag(shieldSpriteKey()), badge: '외형', grade: 'R', on: true, label: '방패', tmog: false, aria: '방패 — 외형 전용 · 한손검 전용 · 스탯 없음' }
-        : { ico: '<span class="ds-lock-ico">🔒</span>', badge: '', grade: 'C', on: false, label: '방패 잠금', tmog: false, aria: '🔒 양손 무기 착용 중 — 방패 해제됨 · 외형 전용 · 한손검 전용 · 스탯 없음' },
+      shield: { ico: _offIco, badge: '', grade: _oneHand ? 'R' : 'C', on: true, label: _offLabel, tmog: false, aria: _offAria },
       acc: { ico: '<span class="ds-lock-ico small">＋</span>', badge: '🔒', grade: 'C', on: false, label: '장신구', tmog: false, aria: '장신구 슬롯 — 준비 중 (망토는 망토 슬롯에서 장착)' },
     };
     const slotBtn = (k) => {
       const sd = slotDefs[k];
       const sel = gv === 'look' && S.wardrobeSlot === wardrobeSlotKeyOf(k);
-      const lock2h = (k === 'shield' && !_oneHand);
+      const lock2h = false;   // v1.0.21.1: 보조 슬롯은 직업별 동적 표시(잠금 아님)
       return `<button class="dslot r-${sd.grade} ${sel ? 'sel' : ''} ${sd.on ? '' : 'empty'} ${lock2h ? 'locked2h' : ''}" data-dslot="${k}" aria-label="${sd.aria}" title="${sd.aria}"><span class="ds-ico">${sd.ico}</span>${sd.badge ? `<span class="ds-badge">${sd.badge}</span>` : ''}<span class="ds-lbl">${sd.label}</span>${sd.tmog ? '<span class="ds-tmog">코디</span>' : ''}</button>`;
     };
     // v1.0.10 dark-gothic split — LEFT column: compact hero stat summary + hero preview + equipped gear slots (+N · rarity border)
@@ -18162,7 +18321,6 @@ window.HERO_RIG = (function () {
       <div class="gs-power"><span>⚔ 전투력</span><b>${(C.power || 0).toLocaleString()}</b></div>
       <div class="gs-stats">${statMini.map(([l, v]) => `<div><span>${l}</span><b>${v}</b></div>`).join('')}</div>
       <div class="gs-slots">${['weapon', 'helm', 'armor', 'shield', 'acc'].map(slotBtn).join('')}</div>
-      <div class="gs-shield-note ${_oneHand ? '' : 'off'}">🛡 ${_oneHand ? '방패: 외형 전용 · 한손검 전용 · 스탯 없음' : '방패 해제됨 — 외형 전용 · 한손검 전용 · 스탯 없음'}</div>
       <div class="gs-actions">
         <button class="btn btn-gold" id="equipBestBtn">✨ 자동 장착</button>
         <div class="gear-toggle">
@@ -18229,8 +18387,7 @@ window.HERO_RIG = (function () {
           const eq = S.eqDrops && S.eqDrops[d.slot] === d.id;
           return tileHtml({ act: 'openitem', id: d.id, r: d.r, spr: dropIconKey(d), name: d.name, badge: lvText(d.ilv), lock: d.locked, eq: eq ? 'E' : '' });
         }).join('')}</div>` : `<div class="empty-note">${totalDrops ? `🔎 보기 필터(${filterDesc}): <b>0 / ${totalDrops}개</b> — 필터에 맞는 장비가 없을 뿐, 보유 장비 ${totalDrops}개는 그대로 있습니다. <button class="inv-reset" id="resetAllFilterBtn2">전체 보기</button>` : '몬스터·보스를 처치해 랜덤 옵션 장비를 획득하세요!'}</div>`) +
-        `<div class="empty-note" style="padding-top:0">일괄 분해 기준: ${autoOn ? RARITY[RARITY_ORDER[Math.min(7, autoCut)]].label + ' 이하' : '자동 분해 OFF'} · 타일을 탭하면 상세(비교·장착·강화·잠금·분해)</div>` +
-        `<div class="empty-note" style="padding:4px 2px 2px">무기 도감은 📖 도감 → 🌳 장비 도감에서 확인하세요.</div>`;
+        `<div class="empty-note" style="padding:2px 2px 0">${autoOn ? '자동 분해: ' + RARITY[RARITY_ORDER[Math.min(7, autoCut)]].label + ' 이하' : '자동 분해 OFF'} · 타일 탭: 상세·장착·분해 · 무기 도감: 📖 → 🌳</div>`;
       } else if (gsub === 'enh') {
       const setRows = SETS.map(st => {
         const n = (S.drops || []).filter(d => d.setId === st.id && ['무기', '투구', '갑옷', '인장'].some(sl => (S.eqDrops || {})[sl] === d.id)).length;
@@ -18316,8 +18473,7 @@ window.HERO_RIG = (function () {
       if (k === 'acc') { playSfx('tap'); toast('💠 장신구 슬롯은 준비 중이에요 — 망토는 망토 슬롯에서 장착합니다'); return; }
       if (k === 'shield') {
         playSfx('tap');
-        if (C.synCls !== '한손검') toast('🔒 양손 무기 착용 중 — 방패 해제됨 (외형 전용 · 한손검 전용 · 스탯 없음)');
-        else toast('🛡 방패는 외형 전용 아이템입니다 — 한손검 외형에 포함 · 스탯 없음');
+        toast(`🎒 ${_offLabel} — ${_offSt ? _offSt.name : C.synCls} 세팅의 보조 슬롯`);
         return;
       }
       if (k === 'cape') {
@@ -18672,7 +18828,7 @@ window.HERO_RIG = (function () {
         </span>
       </div>
       <div class="skw-row" id="skWRow">${SKILL_ADAPT_CLASSES.map(k => `<button class="skw-chip ${k === prevCls ? 'on' : ''}" data-skprevw="${k}">${SKILL_CLASS_LABEL[k]}${k === clsNow ? ' ★' : ''}</button>`).join('')}</div>
-      <div class="skd-desc"><b style="color:${RARITY[selSk.r].col}">「${selSk.name}」 → ${va.clsLabel} 「${va.name}」</b> · ${va.desc} <span style="color:#9c8f79">${vaIsEqCls ? '(현재 장착 무기 기준)' : '(무기 변형 미리보기)'}</span></div>
+      <div class="skd-desc"><b style="color:${RARITY[selSk.r].col}">「${selSk.name}」 → ${va.clsLabel} 「${va.name}」</b> · ${va.desc}</div>
       <div class="skd-grid">
         <span>사거리 <b>${va.range}</b></span>
         <span>타격 <b>${va.hits}히트</b></span>
@@ -18681,13 +18837,13 @@ window.HERO_RIG = (function () {
         <span>마나 <b>${ci.mp}</b></span>
         <span>${selSk.kind === 'heal' ? '회복' : '위력'} <b>${selSk.kind === 'heal' ? (selSk.healPct || 20) + '%' : vaTotal + '%'}</b></span>
       </div>
-      <div class="skd-syn">📈 ${baseMult}% × Lv.${Math.max(1, ci.lv)} → <b>${vaTotal}%</b>${va.hits > 1 ? ` <span style="color:#9c8f79">(${va.hits}히트 × ${Math.round(va.perHitMult * 100)}%)</span>` : ''} · ${vaIsEqCls ? '장착 무기 기준' : va.clsLabel + ' 변형 미리보기'}${extra.length ? ' · ✦ ' + extra.join(' · ') : ''}</div>
+      <div class="skd-syn">📈 ${baseMult}% × Lv.${Math.max(1, ci.lv)} → <b>${vaTotal}%</b>${va.hits > 1 ? ` <span style="color:#9c8f79">(${va.hits}히트 × ${Math.round(va.perHitMult * 100)}%)</span>` : ''} · ${vaIsEqCls ? '현재 무기' : va.clsLabel + ' 미리보기'}${extra.length ? ' · ✦ ' + extra.join(' · ') : ''}</div>
     </div>`;
 
     body.innerHTML =
       `<div class="section-title"><span>✨ 스킬 트리</span><span>${C.w.cls} 시너지 · 보유 ${ownedSkills.length}/${ACTIVE_SKILLS.length}</span></div>` +
       `<div class="sk-eq-row">${skSlots.join('')}</div>` +
-      `<div class="fbtn-row" style="align-items:center;margin:0 0 4px"><button class="chip ${ownedOnly ? 'on' : ''}" id="ownedOnlyBtn">👁 보유만 ${ownedOnly ? 'ON' : 'OFF'}</button><span style="font-size:7.5px;color:#9c8f79;margin-left:4px">노드 탭 → 상세 · 금테 = 장착 · ★ = 시너지</span></div>` +
+      `<div class="fbtn-row" style="align-items:center;margin:0 0 4px"><button class="chip ${ownedOnly ? 'on' : ''}" id="ownedOnlyBtn">👁 보유만 ${ownedOnly ? 'ON' : 'OFF'}</button><span style="font-size:9px;color:#9c8f79;margin-left:4px">탭: 선택 · 금테: 장착</span></div>` +
       treeHtml + detailHtml;
 
     body.querySelectorAll('[data-unequip]').forEach(b => b.onclick = () => {
@@ -18763,7 +18919,7 @@ window.HERO_RIG = (function () {
     const pt = (S.pity && S.pity[cat]) || { p1: 0, p3: 0, p10: 0 };
     body.innerHTML =
       `<div class="chip-row">${tabs.map(([k, lbl]) => `<button class="chip ${cat === k ? 'on' : ''}" data-gt="${k}">${lbl}</button>`).join('')}</div>` +
-      `<div class="empty-note" style="padding:0 2px 6px">🎯 4개 소환 배너 전용 — 무기·투구·갑옷은 소환에서 나오지 않고 <b>몬스터·보스 드랍 + 파편 제작</b>으로만 획득합니다.</div>` +
+      `<div class="empty-note" style="padding:0 2px 6px">🎯 소환: 스킬·동료·유물·스킨 · 장비는 드랍·제작</div>` +
       `<div class="passive-box" style="margin-top:0">` +
         `<div class="section-title"><span>🎰 ${catName} 소환 · 소환 Lv.${lv}</span><button class="btn btn-mini" id="openRateBtn">ℹ️ 확률표</button></div>` +
         `<div class="mq-track" style="height:6px"><div class="mq-fill" style="width:${lv >= SUMMON_MAX_LV ? 100 : Math.min(100, exp / Math.max(1, need) * 100)}%;background:linear-gradient(90deg,#3b6fb8,#8fd0ff)"></div></div>` +
@@ -19132,9 +19288,9 @@ window.HERO_RIG = (function () {
     ];
     const tipsPlay = [
       ['⚡ 3충전 대시', '대시 버튼에 충전 3칸(핍·숫자·진행 링). 한 칸씩 소모하고 일정 시간마다 1칸 회복 — 보스 예고 장판을 연속으로 피할 수 있어요.'],
-      ['🤖 3단 자동 모드', '우상단 [▶ 풀오토] 버튼을 누를 때마다 수동 → 평타만 자동 → 풀오토 순환. 자동 평타는 무기 사거리 안에 적이 있을 때만 휘둘러요.'],
+      ['🤖 3단 자동 모드', '하단 물약 옆 [▶ 풀오토] 버튼을 누를 때마다 수동 → 평타만 자동 → 풀오토 순환. 자동 평타는 무기 사거리 안에 적이 있을 때만 휘둘러요.'],
       ['🧪 체력·마나 성배(무제한)', '하단 중앙 성배는 수량 제한 없이 마실 때마다 쿨타임만 재적용돼요. 톱니(⚙)에서 골드로 +0→+10 강화(회복량↑·쿨타임↓)하고 자동 마시기 기준 %를 정할 수 있습니다.'],
-      ['⚔️ 무기 적응형 스킬', '스킬 뽑기 풀은 100% 공용 — 같은 스킬도 착용 무기(쌍단검·한손검·대검·도끼·창·활·지팡이)에 따라 변형 이름·범위·타수·판정·계수가 달라져요. 스킬 상세·스킬 도감의 [7무기] 칩으로 미리 볼 수 있습니다.'],
+      ['⚔️ 무기 적응형 스킬', '스킬 뽑기 풀은 100% 공용 — 같은 스킬도 착용 무기(쌍단검·한손검·대검·창·활·지팡이)에 따라 변형 이름·범위·타수·판정·계수가 달라져요. 스킬 상세의 무기 칩으로 미리 볼 수 있습니다.'],
       ['✨ 강화 오라', '+7 이상 강화하면 오라가 생기고(+10 입자 · +13 스파크/잔광 · +16+ 신화 링/파편) 활성 스킨 테마(판타지·사이버·아이돌·암흑·빙결)가 색을 정합니다. ⚙ 설정에서 ON/OFF.'],
       ['⚠️ 보스 전조', '보스 공격 전 빨간 장판/느낌표가 먼저 표시됩니다 — 어려움일수록 반응 시간이 짧아요. 대시로 빠져나가세요.'],
       ['⚡ 대시 버튼 (v1.0.12)', '대시는 이제 공격 버튼 왼쪽의 56px 독립 버튼입니다 — 오른손 엄지로 공격·대시를 동시에(멀티터치) 누를 수 있고, 3칸 충전(핍·숫자·링)은 그대로입니다.'],
@@ -19143,15 +19299,9 @@ window.HERO_RIG = (function () {
       ['🔭 전투 시야 줌아웃 (v1.0.13)', '기본 카메라가 0.58×로 더 넓어졌어요(약 +17% 시야). ⚙ 설정 → 카메라 줌에서 1.15×~0.5×로 언제든 바꿀 수 있습니다.'],
       ['👾 몬스터 체급 (v1.0.13)', '박쥐·슬라임·임프 같은 소형은 0.72~0.88×, 고블린·해골·오크 같은 표준은 1×, 골렘·오크 군주·드래곤·크라켄 같은 거체는 1.3~1.55×로 종별 체급이 다르게 보입니다(정예·보스 배율은 그 위에).'],
       ['🗡️ 한손검 분리 레이어 4프레임 (v1.0.14)', '한손검을 들면 공격이 4프레임 분리 레이어로 재생돼요 — 민머리·민얼굴 마네킹 위에 헤어(여캐 7종)·표정 3종·천/가죽/경갑/철갑 장비 12종·등급 티어(C/E/I/T) 검·세로 방어 방패가 각 프레임 각도에 맞춰 따로 그려집니다.'],
-      ['🛡️ 한손검 방패 레이어 (v1.0.14)', '한손검을 들면 세로로 든 방패가 공격 모션 전용 분리 레이어로 함께 그려집니다(외형 전용·양손 무기에서는 자동 잠금). 미용실·통합 옷장에서 바꾼 헤어·표정·장비 계열·무기 등급 색이 공격 중에도 그대로 유지됩니다.'],
       ['⚔️ 대검 분리 레이어 4프레임 (v1.0.15)', '대검을 들면 공격이 4프레임 분리 레이어로 재생돼요 — 민머리·민얼굴 마네킹 위에 헤어(남 5종·여 7종)·표정 3종·천/가죽/경갑/철갑 장비 12종·등급 티어(C/E/I/T) 대검이 각 프레임 각도에 맞춰 따로 그려집니다.'],
-      ['🛡️ 대검·양손 무기는 방패 잠금 (v1.0.15)', '대검은 양손 무기라 방패 슬롯이 자동으로 잠기고, 공격 프레임에도 방패 레이어가 그려지지 않습니다. 대검 4프레임은 하늘로 크게 들어올린 준비 → 무거운 대각 내려베기 → 지면 충격 후려침 → 복귀 순서예요.'],
-      ['🪓 도끼 분리 레이어 4프레임 (v1.0.16)', '도끼를 들면 공격이 4프레임 분리 레이어로 재생돼요 — 민머리·민얼굴 마네킹 위에 헤어(남 5종·여 7종)·표정 3종·천/가죽/경갑/철갑 장비 12종·등급 티어(C/E/I/T) 도끼가 각 프레임 각도에 맞춰 따로 그려집니다. 4프레임은 어깨 뒤로 크게 젖혀 준비 → 수평·대각 강타 휘두르기 → 바닥 찍기 피니시 → 복귀 순서예요.'],
-      ['🛡️ 도끼도 양손 무기 — 방패 잠금 (v1.0.16)', '도끼는 양손 무기라 방패 슬롯이 자동으로 잠기고, 공격 프레임에도 방패 레이어가 그려지지 않습니다. 대검보다 묵직한 도끼 전용 스윙(어깨 뒤 젖히기·수평 강타·바닥 찍기)으로 재생됩니다.'],
       ['🔱 창 분리 레이어 4프레임 (v1.0.17)', '창을 들면 공격이 4프레임 분리 레이어로 재생돼요 — 민머리·민얼굴 마네킹 위에 헤어(남 5종·여 7종)·표정 3종·천/가죽/경갑/철갑 장비 12종·등급 티어(C/E/I/T) 창이 각 프레임 각도에 맞춰 따로 그려집니다. 4프레임은 허리 뒤로 창을 당겨 조준 준비 → 길고 빠른 전방 수평 직선 찌르기 → 최대 사거리 관통 홀드 → 창을 당겨 복귀 순서예요.'],
-      ['🛡️ 창도 양손 무기 — 방패 잠금 (v1.0.17)', '창은 양손 무기라 방패 슬롯이 자동으로 잠기고, 공격 프레임에도 방패 레이어가 그려지지 않습니다. 창은 직선으로 길게 뻗는 전용 찌르기 모션(당겨 조준·전방 수평 찌르기·최대 사거리 관통·복귀)으로 재생됩니다.'],
       ['🏹 활 분리 레이어 4프레임 (v1.0.18)', '활을 들면 공격이 4프레임 분리 레이어로 재생돼요 — 민머리·민얼굴 마네킹 위에 헤어(남 5종·여 7종)·표정 3종·천/가죽/경갑/철갑 장비 12종·등급 티어(C/E/I/T) 활이 각 프레임 각도에 맞춰 따로 그려집니다. 4프레임은 활을 들어 올려 겨누기 → 시위를 귀 뒤까지 만작(빈 시위만 당김) → 발사 직후 시위 튕김·반동 → 활 내리며 복귀 순서예요. 활 그림에는 화살·검기·궤적을 넣지 않으며 화살과 발사 섬광은 별도 투사체 레이어로 날아갑니다.'],
-      ['🛡️ 활도 양손 무기 — 방패 잠금 (v1.0.18)', '활은 양손 무기라 방패 슬롯이 자동으로 잠기고, 공격 프레임에도 방패 레이어가 그려지지 않습니다. 활은 한 손으로 활을 들고 다른 손으로 시위를 당기는 전용 사격 모션(겨누기·만작·튕김 반동·내리기)으로 재생되며, 근접 검기 아크는 그리지 않습니다.'],
     ];
     const tipsGrow = [
       ['📈 기본 스탯 강화', '성장 탭에서 골드로 공격력·체력·방어력·치명타·공격속도·이동속도·마나·재생을 영구 강화. +1/+10/+100/최대 배수로 한 번에 올릴 수 있어요.'],
@@ -19226,11 +19376,11 @@ window.HERO_RIG = (function () {
     const cur = owned.find(sk => sk.id === S.eqS) || null;
     body.innerHTML =
       `<div class="section-title"><span>👗 스킨 컬렉션</span><span>${owned.length}/${SKINS.length}</span></div>` +
-      `<div class="info-box">코스메틱 전용 탭 — <b>장비·7무기·장비 트리·드랍 가방</b>은 [🛡️ 장비] 탭, 능력치 성장은 [⚔️ 성장] 탭에서 관리합니다.${cur ? `<br>착용 중: <b style="color:#ffd76a">${cur.name}</b>` : '<br>착용 중인 스킨 없음 — 장착 장비 외형으로 표시됩니다.'}</div>` +
+      `<div class="info-box">코스메틱 전용${cur ? ` · 착용 중: <b style="color:#ffd76a">${cur.name}</b>` : ' · 착용 중인 스킨 없음'}</div>` +
       `<div class="igrid">${SKINS.map(sk => { const lv = S.ownS[sk.id] || 0, eq = S.eqS === sk.id; return tileHtml({ act: 'openskin', id: sk.id, r: sk.r, spr: (sk.spr && /^sg\d+$/.test(sk.spr)) ? sk.spr : null, ico: '👗', name: sk.name, badge: lv ? `Lv${lv}` : '🔒', locked: !lv, eq: eq ? 'E' : '' }); }).join('')}</div>` +
       `<div class="card-grid" style="margin-top:6px"><button class="btn btn-gold" id="goUnifiedWardrobeBtn">🪞 통합 코디 옷장 열기</button><button class="btn btn-gem" id="goSkinGachaBtn">🎰 스킨 소환하러 가기</button></div>` +
       `<div class="card-grid" style="margin-top:6px">${S.eqS ? `<button class="btn" id="skinUnequipBtn">↩ 스킨 해제 (기본 외형)</button>` : ''}</div>` +
-      `<div class="empty-note" style="padding:4px 2px 0">🪞 통합 코디 옷장에서 보유 스킨·드랍 외형·헤어·표정을 부위별로 자유롭게 조합할 수 있어요. (능력치는 실제 장착 장비·보유 스킨 그대로)</div>`;
+      `<div class="empty-note" style="padding:4px 2px 0">🪞 통합 코디 옷장에서 부위별 조합 · 능력치는 장착 장비 그대로</div>`;
     body.querySelectorAll('[data-openskin]').forEach(b => b.onclick = () => openSkinDetail(b.dataset.openskin));
     const uwb = $('goUnifiedWardrobeBtn'); if (uwb) uwb.onclick = () => { try { playSfx('tap'); } catch (_) {} try { openSalonModal('helm'); } catch (_) {} };
     const gg = $('goSkinGachaBtn'); if (gg) gg.onclick = () => { S.gachaTab = 'skin'; saveState(); openTabDrawer('gacha'); };
@@ -19700,7 +19850,7 @@ window.HERO_RIG = (function () {
     const curSt = classSettingNow(); const curCd = classDefNow();
     const order = ['warrior', 'rogue', 'archer', 'mage'];
     const passives = (curCd.passives || []).map(p => `<span class="cc-pass"><b>${p.name}</b> ${p.desc}</span>`).join('');
-    const groups = order.map(cid => {
+    const groupHtml = (cid) => {
       const cd = CLASS_DEFS[cid]; if (!cd) return '';
       const rows = WEAPON_SETTINGS.filter(st => st.classId === cid).map(st => {
         const on = curSt && curSt.id === st.id;
@@ -19710,14 +19860,17 @@ window.HERO_RIG = (function () {
           <span class="wset-ico">${st.icon}</span><span class="wset-meta"><span class="wset-name">${st.name}</span><span class="wset-sub">${on ? '사용 중' : (can ? '보유 ' + cands[0].name + ' · 탭 장착' : '무기 없음')}</span></span></button>`;
       }).join('');
       return `<div class="cls-group ${curCd.id === cid ? 'cur' : ''}">
-        <div class="cls-head"><span class="cls-ico">${cd.icon}</span><span class="cls-name" style="color:${cd.col}">${cd.name}</span><span class="cls-desc">${cd.desc}</span></div>
+        <div class="cls-head"><span class="cls-ico">${cd.icon}</span><span class="cls-name" style="color:${cd.col}">${cd.name}</span></div>
         <div class="cls-sets">${rows}</div>
       </div>`;
-    }).join('');
+    };
+    const others = order.filter(cid => cid !== curCd.id).map(groupHtml).join('');
     return `<div class="cls-card" id="classCard">
-      <div class="cls-card-top"><span class="cls-now">${curCd.icon} 현재 직업 <b style="color:${curCd.col}">${curCd.name}</b> · ${curSt.name}</span><span class="cls-now-sub">${curSt.desc || ''}</span></div>
+      <div class="cls-card-top"><span class="cls-now">${curCd.icon} 현재 직업 <b style="color:${curCd.col}">${curCd.name}</b> · ${curSt.name}</span></div>
       <div class="cls-pass-row">${passives}</div>
-      <div class="cls-sets-all">${groups}</div>
+      ${groupHtml(curCd.id)}
+      <button class="cls-more-btn" id="clsMoreBtn" type="button" aria-expanded="false">다른 직업 보기 ▾</button>
+      <div class="cls-other" id="clsOther" hidden>${others}</div>
     </div>`;
   }
   function updateProfileCard() {
@@ -19884,7 +20037,7 @@ window.HERO_RIG = (function () {
       }
     } catch (_) {}
   }
-  const _aab = $('autoAdvBtn'); if (_aab) _aab.onclick = () => cycleAutoMode();   // v1.0.3.5 (#9889): 3-way combat auto mode cycle
+  const _aab = $('autoBtn'); if (_aab) _aab.onclick = () => { try { playSfx('tap'); } catch (_) {} try { cycleAutoMode(); } catch (_) {} };   // v1.0.21.1: 하단 물약 옆 단일 풀오토 버튼
   function switchTownMode(flag, silent) {
     S.inTown = !!flag;
     manual.left = manual.right = manual.up = manual.down = manual.jumpHeld = manual.jumpPressed = manual.dashPressed = false;
@@ -20227,7 +20380,7 @@ window.HERO_RIG = (function () {
     const pt = (S.pity && S.pity[cat]) || { p1: 0, p3: 0, p10: 0 };
     body.innerHTML =
       `<div class="chip-row">${tabs.map(([k, lbl]) => `<button class="chip ${cat === k ? 'on' : ''}" data-gt="${k}">${lbl}</button>`).join('')}</div>` +
-      `<div class="empty-note" style="padding:0 2px 6px">🎯 5개 소환 배너 — 무기·투구·갑옷은 소환에서 나오지 않고 <b>몬스터·보스 드랍 + 파편 제작</b>으로만 획득합니다.</div>` +
+      `<div class="empty-note" style="padding:0 2px 6px">🎯 소환: 스킬·동료·유물·스킨 · 장비는 드랍·제작</div>` +
       `<div class="passive-box" style="margin-top:0">` +
         `<div class="section-title"><span>🎰 ${catName} 소환 · 소환 Lv.${lv}</span><button class="btn btn-mini" id="openRateBtn">ℹ️ 확률표</button></div>` +
         `<div class="mq-track" style="height:6px"><div class="mq-fill" style="width:${lv >= SUMMON_MAX_LV ? 100 : Math.min(100, exp / Math.max(1, need) * 100)}%;background:linear-gradient(90deg,#3b6fb8,#8fd0ff)"></div></div>` +
@@ -20543,21 +20696,23 @@ window.HERO_RIG = (function () {
   function drawCharPreviewCanvas() {
     const pc = $('charPreview'); if (!pc) return;
     try {
-      const pctx = pc.getContext('2d'); pctx.imageSmoothingEnabled = true;
-      pctx.clearRect(0, 0, 112, 112);
-      pctx.fillStyle = '#0c0f1c'; pctx.fillRect(0, 0, 112, 112);
-      const g = pctx.createRadialGradient(56, 88, 4, 56, 88, 50);
+      const pctx = pc.getContext('2d'); if (!pctx) return;
+      const hd = _prepHiDPICanvas(pc, pctx); const w = hd.w, h = hd.h;
+      const k = w / 112;
+      pctx.clearRect(0, 0, w, h);
+      pctx.fillStyle = '#0c0f1c'; pctx.fillRect(0, 0, w, h);
+      const g = pctx.createRadialGradient(w * 0.5, h * 0.79, 4, w * 0.5, h * 0.79, w * 0.45);
       g.addColorStop(0, 'rgba(96,76,170,0.42)'); g.addColorStop(1, 'rgba(0,0,0,0)');
-      pctx.fillStyle = g; pctx.fillRect(0, 30, 112, 82);
-      pctx.fillStyle = 'rgba(0,0,0,0.5)'; pctx.beginPath(); pctx.ellipse(56, 102, 24, 7, 0, 0, Math.PI * 2); pctx.fill();
-      pctx.save(); pctx.translate(56, 105); drawModularCharacter(pctx, 1.28, true, true); pctx.restore();
+      pctx.fillStyle = g; pctx.fillRect(0, h * 0.27, w, h * 0.73);
+      pctx.fillStyle = 'rgba(0,0,0,0.5)'; pctx.beginPath(); pctx.ellipse(w * 0.5, h * 0.91, w * 0.214, h * 0.062, 0, 0, Math.PI * 2); pctx.fill();
+      pctx.save(); pctx.translate(w * 0.5, h * 0.9375); drawModularCharacter(pctx, 1.28 * k * (h / w > 1 ? 1 : w / h), true, true); pctx.restore();
     } catch (_) {}
   }
   function drawPortrait(canvas, big) {
     if (!canvas) return;
     try {
-      const c = canvas.getContext('2d'); c.imageSmoothingEnabled = true;
-      const w = canvas.width, h = canvas.height;
+      const c = canvas.getContext('2d'); if (!c) return;
+      const hd = _prepHiDPICanvas(canvas, c); const w = hd.w, h = hd.h;
       c.clearRect(0, 0, w, h);
       const g = c.createRadialGradient(w / 2, h * 0.78, 2, w / 2, h * 0.78, w * 0.74);
       g.addColorStop(0, 'rgba(86,108,170,0.45)'); g.addColorStop(1, 'rgba(0,0,0,0)');
@@ -20638,8 +20793,8 @@ window.HERO_RIG = (function () {
   function drawSalonPreview() {
     const pc = $('salonPreview'); if (!pc) return;
     try {
-      const c = pc.getContext('2d'); c.imageSmoothingEnabled = true;
-      const w = pc.width, h = pc.height;
+      const c = pc.getContext('2d'); if (!c) return;
+      const hd = _prepHiDPICanvas(pc, c); const w = hd.w, h = hd.h;
       c.clearRect(0, 0, w, h);
       c.fillStyle = '#0a080d'; c.fillRect(0, 0, w, h);
       const g = c.createRadialGradient(w / 2, h * 0.7, 4, w / 2, h * 0.7, w * 0.66);
@@ -20722,7 +20877,7 @@ window.HERO_RIG = (function () {
         const wSpr = (WEAPONS.find(w => w.cls === cls) || {}).spr || 'sg05';
         h += `<button class="v111-wcard ${on ? 'on' : ''}" style="border-color:${on ? 'var(--g-bronze-hi,#c9a66b)' : '#4a4f63'}" data-wpiece2="${p.id}"><img src="${sprPath(wSpr)}" alt="" draggable="false"><span class="tg">${cls}</span><span class="nm">${p.name}</span><span class="sub">v2 외형 · ${cls}</span></button>`;
       });
-      return `<div class="empty-note" style="padding:2px 2px 4px">🗡️ <b>${cls}</b> 클래스 전용 — 무기 코디는 <b>같은 무기 클래스 안에서만</b> 가능합니다 (사거리·방패 잠금·공격 모션 일치).</div><div class="v111-wd-cards">${h}</div>`;
+      return `<div class="empty-note" style="padding:2px 2px 4px">🗡️ <b>${cls}</b> 클래스 전용 — 무기 코디는 <b>같은 무기 클래스 안에서만</b> 가능합니다 (사거리·보조 장비·공격 모션 일치).</div><div class="v111-wd-cards">${h}</div>`;
     }
     // helm / armor / cape: auto + 유료 스킨 코디 + 드랍 외형(4계열 × 8등급, 획득한 것만)
     let cards = `<button class="v111-wcard ${!cur ? 'on' : ''}" data-wpiece2="auto"><span style="font-size:16px;line-height:30px">↩</span><span class="nm">실제 장비 외형</span><span class="sub">${shorten(autoName, 10)}</span></button>`;
@@ -21231,22 +21386,21 @@ window.HERO_RIG = (function () {
   function drawCcPreview() {
     const pc = $('ccPreview'); if (!pc) return;
     try {
-      const c = pc.getContext('2d');
-      const w = pc.width, h = pc.height;
-      c.imageSmoothingEnabled = true;
+      const c = pc.getContext('2d'); if (!c) return;
+      const hd = _prepHiDPICanvas(pc, c); const w = hd.w, h = hd.h; const _ck = w / 200;
       c.clearRect(0, 0, w, h);
       const bg = c.createRadialGradient(w / 2, h * 0.58, 10, w / 2, h * 0.58, w * 0.72);
       bg.addColorStop(0, 'rgba(92,74,168,0.5)'); bg.addColorStop(0.55, 'rgba(28,30,64,0.35)'); bg.addColorStop(1, 'rgba(0,0,0,0)');
       c.fillStyle = bg; c.fillRect(0, 0, w, h);
-      c.save(); c.translate(w / 2, h - 34);
-      c.strokeStyle = 'rgba(255,224,138,0.3)'; c.lineWidth = 1.5; c.beginPath(); c.ellipse(0, 0, 64, 15, 0, 0, Math.PI * 2); c.stroke();
-      c.strokeStyle = 'rgba(160,130,255,0.22)'; c.beginPath(); c.ellipse(0, 0, 52, 11, 0, 0, Math.PI * 2); c.stroke();
+      c.save(); c.translate(w / 2, h - 34 * _ck);
+      c.strokeStyle = 'rgba(255,224,138,0.3)'; c.lineWidth = 1.5; c.beginPath(); c.ellipse(0, 0, 64 * _ck, 15 * _ck, 0, 0, Math.PI * 2); c.stroke();
+      c.strokeStyle = 'rgba(160,130,255,0.22)'; c.beginPath(); c.ellipse(0, 0, 52 * _ck, 11 * _ck, 0, 0, Math.PI * 2); c.stroke();
       c.restore();
-      c.fillStyle = 'rgba(0,0,0,0.42)'; c.beginPath(); c.ellipse(w / 2, h - 31, 34, 8, 0, 0, Math.PI * 2); c.fill();
+      c.fillStyle = 'rgba(0,0,0,0.42)'; c.beginPath(); c.ellipse(w / 2, h - 31 * _ck, 34 * _ck, 8 * _ck, 0, 0, Math.PI * 2); c.fill();
       // v1.0.20.1: 선택한 직업의 기본 무기 세팅(한손검+방패 / 단검+보조단검 / 활+화살통 / 지팡이)으로 미리보기
-      c.save(); c.translate(w / 2, h - 28);
+      c.save(); c.translate(w / 2, h - 28 * _ck);
       var _ovPrev = _ccWeaponOverride;
-      try { const _pd = _ccPresetDef(_ccPresetLine()); _ccWeaponOverride = _pd ? { armed: true, cls: _pd.cls, sub: _pd.sub } : null; drawModularCharacter(c, 2.35, true, true); }
+      try { const _pd = _ccPresetDef(_ccPresetLine()); _ccWeaponOverride = _pd ? { armed: true, cls: _pd.cls, sub: _pd.sub } : null; drawModularCharacter(c, 2.35 * _ck, true, true); }
       finally { _ccWeaponOverride = _ovPrev; }
       c.restore();
       // v1.0.20.1: 리깅 linear10 이미지(투구·갑옷·무기)가 비동기 로드 중이면 로드 완료 후 미리보기를 다시 그린다
@@ -21467,7 +21621,7 @@ window.HERO_RIG = (function () {
     ];
   }
   function contentLockCardHtml(id) {
-    return `<div class="v112-lockcard"><div class="vl-ico">🔒</div><div class="vl-title">${CONTENT_UNLOCK_TEXT[id] || id} 잠김</div><div class="vl-req"><b>${CONTENT_UNLOCK_REQ[id] || ''}</b> 후 해금됩니다</div><div class="vl-sub">스테이지 탭에서 캠페인을 클리어하면 순서대로 열립니다 — 이미 진행한 세이브는 자동으로 열려 있습니다.</div></div>`;
+    return `<div class="v112-lockcard"><div class="vl-ico">🔒</div><div class="vl-title">${CONTENT_UNLOCK_TEXT[id] || id} 잠김</div><div class="vl-req"><b>${CONTENT_UNLOCK_REQ[id] || ''}</b> 클리어 후 해금</div></div>`;
   }
   // ── Lv 자유 스탯 포인트 (Lv당 +3pt · S.lv 기준 소급 지급) ───────────────
   function freeStatPts() {
