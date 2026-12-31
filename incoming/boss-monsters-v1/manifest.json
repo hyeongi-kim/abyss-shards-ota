@@ -1,0 +1,791 @@
+{
+ "pack": "boss-monsters-v1 (대표 보스 몬스터 4종 × 4모션: idle · move · telegraph · attack)",
+ "game": "《심연의 파편 : 균열 키우기》",
+ "generated_at": "2026-12-31 16:11:08",
+ "base_commit_note": "브랜치 art/boss-monsters-v1 기준 산출물(별도 브랜치 푸시 예정)",
+ "canvas": {
+  "w": 512,
+  "h": 512,
+  "mode": "RGBA",
+  "background": "transparent",
+  "align": "하단(발/최하단) y=504 기준 통일 · 수평 bbox 중심 x=256 · 보스별 4모션 동일 배율(scale) 적용"
+ },
+ "sheet": {
+  "w": 2048,
+  "h": 512,
+  "layout": [
+   "idle",
+   "move",
+   "telegraph",
+   "attack"
+  ],
+  "cell": 512
+ },
+ "pipeline": "images CLI 1024² (idle: text→chroma / move·telegraph·attack: --edit idle raw 로 동일 캐릭터 유지) → key_rgba(언프리멀티플라이) → despill_boundary_ring → cleanup_components(최대 컴포넌트 유지·≤400px 핀홀 채움) → bleed_edge_colors → 보스별 균일 배율(전 모션 동일 scale) → 하단 y=504·중심 x=256 정렬 → 최종 디스필+bleed_edge_colors",
+ "qa_rule": "최종 PNG 기준 잔여 크로마 0px · 스필 0px · 내부 구멍 최소/0 · 단일 컴포넌트 · 보더 클립 0px · 투명 RGBA. 투사체·바닥 텔레그래프·텍스트 베이크 0(장판/파티클/흔들림은 코드 레이어).",
+ "chroma_key_table": {
+  "boss_abyss_demon": "#00FF00",
+  "boss_ancient_golem": "#FF00FF",
+  "boss_flame_dragon": "#00FF00",
+  "boss_frost_lord": "#FF00FF"
+ },
+ "bosses": {
+  "boss_abyss_demon": {
+   "name_ko": "심연 마왕",
+   "key_hex": "#00FF00",
+   "scale": 0.51217,
+   "motions": {
+    "idle": {
+     "file": "prod-parts/boss-monsters-v1/boss_abyss_demon/idle.png",
+     "size": [
+      512,
+      512
+     ],
+     "sha256": "23290800bd7ff272c0a9302766be2e4f00fec359e6060b069fd564726b8edafb",
+     "bytes": 253148,
+     "bbox": [
+      14,
+      48,
+      498,
+      504
+     ],
+     "bbox_wh": [
+      484,
+      456
+     ],
+     "solid_px": 95679,
+     "residual_chroma_px": 0,
+     "spill_px": 0,
+     "leftover_bg_px": 0,
+     "holes_total": 0,
+     "holes": [],
+     "components_n": 1,
+     "components_top": [
+      95679
+     ],
+     "border_clip_px": 0,
+     "border_opaque_frac": 0.0,
+     "edge_keyness_mean": -32.98,
+     "edge_keyness_p90": -8.0,
+     "edge_keyness_max": 0.0,
+     "edge_green_artifact_px": 0,
+     "edge_magenta_artifact_px": 7015,
+     "ring_despill_px": 4205,
+     "placement_dx_dy": [
+      -8,
+      7
+     ],
+     "pinholes_filled_postfit": 1,
+     "source_raw": "/workspace/.work-boss-v1/raw/boss_abyss_demon__idle.png"
+    },
+    "move": {
+     "file": "prod-parts/boss-monsters-v1/boss_abyss_demon/move.png",
+     "size": [
+      512,
+      512
+     ],
+     "sha256": "39c808da63398cb606b66a5485232c9ef5f8575bfeda4b3946a0c08fbc282e68",
+     "bytes": 249053,
+     "bbox": [
+      49,
+      45,
+      464,
+      504
+     ],
+     "bbox_wh": [
+      415,
+      459
+     ],
+     "solid_px": 89776,
+     "residual_chroma_px": 0,
+     "spill_px": 0,
+     "leftover_bg_px": 0,
+     "holes_total": 0,
+     "holes": [],
+     "components_n": 1,
+     "components_top": [
+      89776
+     ],
+     "border_clip_px": 0,
+     "border_opaque_frac": 0.0,
+     "edge_keyness_mean": -25.35,
+     "edge_keyness_p90": -3.0,
+     "edge_keyness_max": 3.0,
+     "edge_green_artifact_px": 0,
+     "edge_magenta_artifact_px": 5239,
+     "ring_despill_px": 4113,
+     "placement_dx_dy": [
+      -44,
+      10
+     ],
+     "pinholes_filled_postfit": 0,
+     "source_raw": "/workspace/.work-boss-v1/raw/boss_abyss_demon__move.png"
+    },
+    "telegraph": {
+     "file": "prod-parts/boss-monsters-v1/boss_abyss_demon/telegraph.png",
+     "size": [
+      512,
+      512
+     ],
+     "sha256": "5ed3657521430ddf315bceace9c1e879a89f6bedbc6e0d6c2bcf4dfa45413387",
+     "bytes": 242234,
+     "bbox": [
+      16,
+      23,
+      497,
+      504
+     ],
+     "bbox_wh": [
+      481,
+      481
+     ],
+     "solid_px": 92388,
+     "residual_chroma_px": 0,
+     "spill_px": 0,
+     "leftover_bg_px": 0,
+     "holes_total": 0,
+     "holes": [],
+     "components_n": 1,
+     "components_top": [
+      92388
+     ],
+     "border_clip_px": 0,
+     "border_opaque_frac": 0.0,
+     "edge_keyness_mean": -27.1,
+     "edge_keyness_p90": -5.0,
+     "edge_keyness_max": 1.0,
+     "edge_green_artifact_px": 0,
+     "edge_magenta_artifact_px": 4904,
+     "ring_despill_px": 3968,
+     "placement_dx_dy": [
+      -8,
+      1
+     ],
+     "pinholes_filled_postfit": 0,
+     "source_raw": "/workspace/.work-boss-v1/raw/boss_abyss_demon__telegraph.png"
+    },
+    "attack": {
+     "file": "prod-parts/boss-monsters-v1/boss_abyss_demon/attack.png",
+     "size": [
+      512,
+      512
+     ],
+     "sha256": "c9fff7b5477689f3b14410627533c58740966ab230147f6e5d30be3b978e45c6",
+     "bytes": 232038,
+     "bbox": [
+      12,
+      52,
+      499,
+      504
+     ],
+     "bbox_wh": [
+      487,
+      452
+     ],
+     "solid_px": 85213,
+     "residual_chroma_px": 0,
+     "spill_px": 0,
+     "leftover_bg_px": 0,
+     "holes_total": 0,
+     "holes": [],
+     "components_n": 1,
+     "components_top": [
+      85213
+     ],
+     "border_clip_px": 0,
+     "border_opaque_frac": 0.0,
+     "edge_keyness_mean": -31.0,
+     "edge_keyness_p90": -5.0,
+     "edge_keyness_max": 2.0,
+     "edge_green_artifact_px": 0,
+     "edge_magenta_artifact_px": 6081,
+     "ring_despill_px": 3906,
+     "placement_dx_dy": [
+      -7,
+      12
+     ],
+     "pinholes_filled_postfit": 0,
+     "source_raw": "/workspace/.work-boss-v1/raw/boss_abyss_demon__attack.png"
+    }
+   },
+   "sheet": {
+    "file": "prod-parts/boss-monsters-v1/sheets/boss_abyss_demon.png",
+    "size": [
+     2048,
+     512
+    ],
+    "sha256": "6a6f1af1a43fa92a24f5712144b4a2190c76e1e8eada502c7a46b2d85e9ab68c",
+    "bytes": 975904,
+    "layout": "idle|move|telegraph|attack 4x1, 512px cells"
+   }
+  },
+  "boss_ancient_golem": {
+   "name_ko": "고대 골렘",
+   "key_hex": "#FF00FF",
+   "scale": 0.52553,
+   "motions": {
+    "idle": {
+     "file": "prod-parts/boss-monsters-v1/boss_ancient_golem/idle.png",
+     "size": [
+      512,
+      512
+     ],
+     "sha256": "dfa4ccba0928b6afdf57142f07ba83d4ace93ce70f7d252459dbc7fd72466e34",
+     "bytes": 297059,
+     "bbox": [
+      45,
+      56,
+      467,
+      504
+     ],
+     "bbox_wh": [
+      422,
+      448
+     ],
+     "solid_px": 117150,
+     "residual_chroma_px": 0,
+     "spill_px": 0,
+     "leftover_bg_px": 0,
+     "holes_total": 0,
+     "holes": [],
+     "components_n": 1,
+     "components_top": [
+      117150
+     ],
+     "border_clip_px": 0,
+     "border_opaque_frac": 0.0,
+     "edge_keyness_mean": -13.7,
+     "edge_keyness_p90": -3.0,
+     "edge_keyness_max": 3.0,
+     "edge_green_artifact_px": 372,
+     "edge_magenta_artifact_px": 0,
+     "ring_despill_px": 1292,
+     "placement_dx_dy": [
+      -16,
+      1
+     ],
+     "pinholes_filled_postfit": 0,
+     "source_raw": "/workspace/.work-boss-v1/raw/boss_ancient_golem__idle.png"
+    },
+    "move": {
+     "file": "prod-parts/boss-monsters-v1/boss_ancient_golem/move.png",
+     "size": [
+      512,
+      512
+     ],
+     "sha256": "7e2f3aaf3d11a5123adfcba2df1115331eda4e48c5c66ead6c8856409265c14c",
+     "bytes": 288931,
+     "bbox": [
+      9,
+      77,
+      504,
+      504
+     ],
+     "bbox_wh": [
+      495,
+      427
+     ],
+     "solid_px": 112998,
+     "residual_chroma_px": 0,
+     "spill_px": 0,
+     "leftover_bg_px": 0,
+     "holes_total": 0,
+     "holes": [],
+     "components_n": 1,
+     "components_top": [
+      112998
+     ],
+     "border_clip_px": 0,
+     "border_opaque_frac": 0.0,
+     "edge_keyness_mean": -11.63,
+     "edge_keyness_p90": 1.0,
+     "edge_keyness_max": 5.0,
+     "edge_green_artifact_px": 394,
+     "edge_magenta_artifact_px": 0,
+     "ring_despill_px": 1743,
+     "placement_dx_dy": [
+      -12,
+      11
+     ],
+     "pinholes_filled_postfit": 0,
+     "source_raw": "/workspace/.work-boss-v1/raw/boss_ancient_golem__move.png"
+    },
+    "telegraph": {
+     "file": "prod-parts/boss-monsters-v1/boss_ancient_golem/telegraph.png",
+     "size": [
+      512,
+      512
+     ],
+     "sha256": "749c7a3c31f73ad4d6e81c93a223f354207145bfeeeca35facae0201e1e8e81e",
+     "bytes": 266715,
+     "bbox": [
+      31,
+      28,
+      482,
+      504
+     ],
+     "bbox_wh": [
+      451,
+      476
+     ],
+     "solid_px": 102933,
+     "residual_chroma_px": 0,
+     "spill_px": 0,
+     "leftover_bg_px": 0,
+     "holes_total": 0,
+     "holes": [],
+     "components_n": 1,
+     "components_top": [
+      102933
+     ],
+     "border_clip_px": 0,
+     "border_opaque_frac": 0.0,
+     "edge_keyness_mean": -11.47,
+     "edge_keyness_p90": 1.0,
+     "edge_keyness_max": 6.0,
+     "edge_green_artifact_px": 325,
+     "edge_magenta_artifact_px": 27,
+     "ring_despill_px": 1826,
+     "placement_dx_dy": [
+      -10,
+      1
+     ],
+     "pinholes_filled_postfit": 0,
+     "source_raw": "/workspace/.work-boss-v1/raw/boss_ancient_golem__telegraph.png"
+    },
+    "attack": {
+     "file": "prod-parts/boss-monsters-v1/boss_ancient_golem/attack.png",
+     "size": [
+      512,
+      512
+     ],
+     "sha256": "5988110583aeb89297ceab8a015b258e0498f05c9845ef3cddde190ce3a1849b",
+     "bytes": 305217,
+     "bbox": [
+      15,
+      69,
+      496,
+      504
+     ],
+     "bbox_wh": [
+      481,
+      435
+     ],
+     "solid_px": 124713,
+     "residual_chroma_px": 0,
+     "spill_px": 0,
+     "leftover_bg_px": 0,
+     "holes_total": 0,
+     "holes": [],
+     "components_n": 1,
+     "components_top": [
+      124713
+     ],
+     "border_clip_px": 0,
+     "border_opaque_frac": 0.0,
+     "edge_keyness_mean": -10.65,
+     "edge_keyness_p90": 0.0,
+     "edge_keyness_max": 6.0,
+     "edge_green_artifact_px": 389,
+     "edge_magenta_artifact_px": 9,
+     "ring_despill_px": 1727,
+     "placement_dx_dy": [
+      -22,
+      5
+     ],
+     "pinholes_filled_postfit": 0,
+     "source_raw": "/workspace/.work-boss-v1/raw/boss_ancient_golem__attack.png"
+    }
+   },
+   "sheet": {
+    "file": "prod-parts/boss-monsters-v1/sheets/boss_ancient_golem.png",
+    "size": [
+     2048,
+     512
+    ],
+    "sha256": "79205956147674794dfe0e932a08931c3526e9170e08da92edfc514644921d38",
+    "bytes": 1154381,
+    "layout": "idle|move|telegraph|attack 4x1, 512px cells"
+   }
+  },
+  "boss_flame_dragon": {
+   "name_ko": "화염 드래곤",
+   "key_hex": "#00FF00",
+   "scale": 0.51674,
+   "motions": {
+    "idle": {
+     "file": "prod-parts/boss-monsters-v1/boss_flame_dragon/idle.png",
+     "size": [
+      512,
+      512
+     ],
+     "sha256": "41b2b78e0e71a6e3f43c665ae3fdea25a5dff059f892a7218d65c94e1b1e972c",
+     "bytes": 291510,
+     "bbox": [
+      18,
+      41,
+      494,
+      504
+     ],
+     "bbox_wh": [
+      476,
+      463
+     ],
+     "solid_px": 112372,
+     "residual_chroma_px": 0,
+     "spill_px": 0,
+     "leftover_bg_px": 0,
+     "holes_total": 0,
+     "holes": [],
+     "components_n": 1,
+     "components_top": [
+      112372
+     ],
+     "border_clip_px": 0,
+     "border_opaque_frac": 0.0,
+     "edge_keyness_mean": -31.71,
+     "edge_keyness_p90": -15.0,
+     "edge_keyness_max": 0.0,
+     "edge_green_artifact_px": 0,
+     "edge_magenta_artifact_px": 3660,
+     "ring_despill_px": 4379,
+     "placement_dx_dy": [
+      -10,
+      0
+     ],
+     "pinholes_filled_postfit": 1,
+     "source_raw": "/workspace/.work-boss-v1/raw/boss_flame_dragon__idle.png"
+    },
+    "move": {
+     "file": "prod-parts/boss-monsters-v1/boss_flame_dragon/move.png",
+     "size": [
+      512,
+      512
+     ],
+     "sha256": "44f693334ade3d235f6fec2aa5d27c5c014a570b5bcc9e5e7e3756dddc49981b",
+     "bytes": 276966,
+     "bbox": [
+      14,
+      73,
+      499,
+      504
+     ],
+     "bbox_wh": [
+      485,
+      431
+     ],
+     "solid_px": 105058,
+     "residual_chroma_px": 0,
+     "spill_px": 0,
+     "leftover_bg_px": 0,
+     "holes_total": 0,
+     "holes": [],
+     "components_n": 1,
+     "components_top": [
+      105058
+     ],
+     "border_clip_px": 0,
+     "border_opaque_frac": 0.0,
+     "edge_keyness_mean": -30.56,
+     "edge_keyness_p90": -14.0,
+     "edge_keyness_max": -2.0,
+     "edge_green_artifact_px": 0,
+     "edge_magenta_artifact_px": 4217,
+     "ring_despill_px": 4827,
+     "placement_dx_dy": [
+      -14,
+      32
+     ],
+     "pinholes_filled_postfit": 3,
+     "source_raw": "/workspace/.work-boss-v1/raw/boss_flame_dragon__move.png"
+    },
+    "telegraph": {
+     "file": "prod-parts/boss-monsters-v1/boss_flame_dragon/telegraph.png",
+     "size": [
+      512,
+      512
+     ],
+     "sha256": "a117de569c36bb4026908a6efe906142211e182fc6c4696b583cf3bad9fe595c",
+     "bytes": 262339,
+     "bbox": [
+      8,
+      68,
+      503,
+      504
+     ],
+     "bbox_wh": [
+      495,
+      436
+     ],
+     "solid_px": 99452,
+     "residual_chroma_px": 0,
+     "spill_px": 0,
+     "leftover_bg_px": 0,
+     "holes_total": 0,
+     "holes": [],
+     "components_n": 1,
+     "components_top": [
+      99452
+     ],
+     "border_clip_px": 0,
+     "border_opaque_frac": 0.0,
+     "edge_keyness_mean": -30.68,
+     "edge_keyness_p90": -14.0,
+     "edge_keyness_max": -4.0,
+     "edge_green_artifact_px": 0,
+     "edge_magenta_artifact_px": 3900,
+     "ring_despill_px": 4394,
+     "placement_dx_dy": [
+      -10,
+      24
+     ],
+     "pinholes_filled_postfit": 1,
+     "source_raw": "/workspace/.work-boss-v1/raw/boss_flame_dragon__telegraph.png"
+    },
+    "attack": {
+     "file": "prod-parts/boss-monsters-v1/boss_flame_dragon/attack.png",
+     "size": [
+      512,
+      512
+     ],
+     "sha256": "b283f25345e2af86c390e79c7b18a55d584effa359901ad3999d965ec859ab7e",
+     "bytes": 280242,
+     "bbox": [
+      15,
+      65,
+      498,
+      504
+     ],
+     "bbox_wh": [
+      483,
+      439
+     ],
+     "solid_px": 108125,
+     "residual_chroma_px": 0,
+     "spill_px": 0,
+     "leftover_bg_px": 0,
+     "holes_total": 0,
+     "holes": [],
+     "components_n": 1,
+     "components_top": [
+      108125
+     ],
+     "border_clip_px": 0,
+     "border_opaque_frac": 0.0,
+     "edge_keyness_mean": -31.21,
+     "edge_keyness_p90": -15.0,
+     "edge_keyness_max": -4.0,
+     "edge_green_artifact_px": 0,
+     "edge_magenta_artifact_px": 3921,
+     "ring_despill_px": 4574,
+     "placement_dx_dy": [
+      -6,
+      24
+     ],
+     "pinholes_filled_postfit": 0,
+     "source_raw": "/workspace/.work-boss-v1/raw/boss_flame_dragon__attack.png"
+    }
+   },
+   "sheet": {
+    "file": "prod-parts/boss-monsters-v1/sheets/boss_flame_dragon.png",
+    "size": [
+     2048,
+     512
+    ],
+    "sha256": "239a17b0aa325719b3030fc8691a2d37195f16cafaea055353c7e39afc6be0d8",
+    "bytes": 1109859,
+    "layout": "idle|move|telegraph|attack 4x1, 512px cells"
+   }
+  },
+  "boss_frost_lord": {
+   "name_ko": "얼음 군주",
+   "key_hex": "#FF00FF",
+   "scale": 0.49897,
+   "motions": {
+    "idle": {
+     "file": "prod-parts/boss-monsters-v1/boss_frost_lord/idle.png",
+     "size": [
+      512,
+      512
+     ],
+     "sha256": "0eeb66c355818a60db838752b6ea4b40c160bbd905b62dff52f8b9e9920aa477",
+     "bytes": 269250,
+     "bbox": [
+      63,
+      20,
+      450,
+      504
+     ],
+     "bbox_wh": [
+      387,
+      484
+     ],
+     "solid_px": 93014,
+     "residual_chroma_px": 0,
+     "spill_px": 0,
+     "leftover_bg_px": 0,
+     "holes_total": 0,
+     "holes": [],
+     "components_n": 1,
+     "components_top": [
+      93014
+     ],
+     "border_clip_px": 0,
+     "border_opaque_frac": 0.0,
+     "edge_keyness_mean": -41.3,
+     "edge_keyness_p90": -23.0,
+     "edge_keyness_max": -3.0,
+     "edge_green_artifact_px": 282,
+     "edge_magenta_artifact_px": 0,
+     "ring_despill_px": 2591,
+     "placement_dx_dy": [
+      -6,
+      3
+     ],
+     "pinholes_filled_postfit": 0,
+     "source_raw": "/workspace/.work-boss-v1/raw/boss_frost_lord__idle.png"
+    },
+    "move": {
+     "file": "prod-parts/boss-monsters-v1/boss_frost_lord/move.png",
+     "size": [
+      512,
+      512
+     ],
+     "sha256": "81406783ce1463a4a20de3cdfd08b2bf4716d05f24ad66077cf5370b235a0c92",
+     "bytes": 259551,
+     "bbox": [
+      42,
+      62,
+      470,
+      504
+     ],
+     "bbox_wh": [
+      428,
+      442
+     ],
+     "solid_px": 85481,
+     "residual_chroma_px": 0,
+     "spill_px": 0,
+     "leftover_bg_px": 0,
+     "holes_total": 0,
+     "holes": [],
+     "components_n": 1,
+     "components_top": [
+      85481
+     ],
+     "border_clip_px": 0,
+     "border_opaque_frac": 0.0,
+     "edge_keyness_mean": -40.02,
+     "edge_keyness_p90": -15.0,
+     "edge_keyness_max": 0.0,
+     "edge_green_artifact_px": 666,
+     "edge_magenta_artifact_px": 0,
+     "ring_despill_px": 3150,
+     "placement_dx_dy": [
+      -25,
+      29
+     ],
+     "pinholes_filled_postfit": 0,
+     "source_raw": "/workspace/.work-boss-v1/raw/boss_frost_lord__move.png"
+    },
+    "telegraph": {
+     "file": "prod-parts/boss-monsters-v1/boss_frost_lord/telegraph.png",
+     "size": [
+      512,
+      512
+     ],
+     "sha256": "906f981db6e90651b23277bda38525f9825b25abead32db3f1d67ba48ae85ec9",
+     "bytes": 234385,
+     "bbox": [
+      72,
+      19,
+      440,
+      504
+     ],
+     "bbox_wh": [
+      368,
+      485
+     ],
+     "solid_px": 82394,
+     "residual_chroma_px": 0,
+     "spill_px": 0,
+     "leftover_bg_px": 0,
+     "holes_total": 0,
+     "holes": [],
+     "components_n": 1,
+     "components_top": [
+      82394
+     ],
+     "border_clip_px": 0,
+     "border_opaque_frac": 0.0,
+     "edge_keyness_mean": -38.72,
+     "edge_keyness_p90": -21.0,
+     "edge_keyness_max": -5.0,
+     "edge_green_artifact_px": 316,
+     "edge_magenta_artifact_px": 0,
+     "ring_despill_px": 2988,
+     "placement_dx_dy": [
+      -18,
+      2
+     ],
+     "pinholes_filled_postfit": 0,
+     "source_raw": "/workspace/.work-boss-v1/raw/boss_frost_lord__telegraph.png"
+    },
+    "attack": {
+     "file": "prod-parts/boss-monsters-v1/boss_frost_lord/attack.png",
+     "size": [
+      512,
+      512
+     ],
+     "sha256": "94db8cd5c494232b26999cc67d740e1e4d0ed12d0706e29f864f1822f0156782",
+     "bytes": 266611,
+     "bbox": [
+      28,
+      32,
+      485,
+      504
+     ],
+     "bbox_wh": [
+      457,
+      472
+     ],
+     "solid_px": 90359,
+     "residual_chroma_px": 0,
+     "spill_px": 0,
+     "leftover_bg_px": 0,
+     "holes_total": 0,
+     "holes": [],
+     "components_n": 1,
+     "components_top": [
+      90359
+     ],
+     "border_clip_px": 0,
+     "border_opaque_frac": 0.0,
+     "edge_keyness_mean": -42.36,
+     "edge_keyness_p90": -21.0,
+     "edge_keyness_max": -3.0,
+     "edge_green_artifact_px": 424,
+     "edge_magenta_artifact_px": 0,
+     "ring_despill_px": 3332,
+     "placement_dx_dy": [
+      -6,
+      10
+     ],
+     "pinholes_filled_postfit": 0,
+     "source_raw": "/workspace/.work-boss-v1/raw/boss_frost_lord__attack.png"
+    }
+   },
+   "sheet": {
+    "file": "prod-parts/boss-monsters-v1/sheets/boss_frost_lord.png",
+    "size": [
+     2048,
+     512
+    ],
+    "sha256": "af87edb5b820026117194c515454dfb455f7736f71cf5eecda77635a0f3bcf11",
+    "bytes": 1029791,
+    "layout": "idle|move|telegraph|attack 4x1, 512px cells"
+   }
+  }
+ },
+ "qa_sheet": "downloads/boss_monsters_v1_grid.png"
+}
