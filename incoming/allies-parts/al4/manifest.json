@@ -1,0 +1,308 @@
+{
+ "al_id": "al4",
+ "name_ko": "단검 도적",
+ "grade": "C",
+ "accent_color": "#cbd5e1",
+ "ally_row": {
+  "tag": "PVP",
+  "main": "기습 베기",
+  "passive": "명중+5%",
+  "icon": "🗡️"
+ },
+ "weapon_type": "dagger_m",
+ "weapon_desc_ko": "짧은 도적 단검 (보조단검 겸용)",
+ "design_ko": "짙은 회갈색 가죽 조끼·단추 + 옅은 회색(#cbd5e1) 스카프, 짙은 가죽 두건·가죽 밴드(뒤로 묶은 꼬리), 짧은 도적 단검(어두운 단조 강철 날·곡선 퀼리언 철 가드·갈색 가죽 그립) — 보조단검 겸용 1장",
+ "chroma_key": "#FF00FF",
+ "base_commit": "8ef9d9078c2ba91b7ce57e85b5af787eb3829b35",
+ "rig_reference": "v2/hero/rig/ (main @ 8ef9d907)",
+ "usage": {
+  "torso": "rig.torso 슬롯(183×230, origin 91.5,213.4; neck 78.91,21.78; shoulderB 27.0,57.0; shoulderF 125.0,52.0)",
+  "helm": "HELM_FIT.helm 슬롯 그대로 — 306×314, open[186,240] → 머리 로컬 helmFaceOff(-4,-57). 개구부(눈·코·입) 완전 투명",
+  "weapon": "rig.dagger_m 슬롯 그대로 — weapon.png 한 장"
+ },
+ "forbidden_baked_check": {
+  "method": "생성 프롬프트에 베이크 금지 명시 + 4× 확대 육안 검수",
+  "weapon_fx_baked_px": 0,
+  "note": "무기 그림 안에 검기·궤적·섬광·파티클 0"
+ },
+ "files": {
+  "torso.png": {
+   "file": "al4/png/torso.png",
+   "rig_slot": "torso",
+   "rig_ref": "v2/hero/rig/torso.png",
+   "size": [
+    183,
+    230
+   ],
+   "geometry": {
+    "size": [
+     183,
+     230
+    ],
+    "origin": [
+     91.5,
+     213.4
+    ],
+    "neck": [
+     78.91,
+     21.78
+    ],
+    "shoulderB": [
+     27.0,
+     57.0
+    ],
+    "shoulderF": [
+     125.0,
+     52.0
+    ],
+    "draw": "rig.torso — 동일 피벗/스케일(sx 0.95, sy 1.03)로 그대로 사용"
+   },
+   "sha256": "18ad15c61396ce815e307a18d860b6b87da28dde5890c1845e4e28bd03ede6f0",
+   "chroma": {
+    "key": "#FF00FF",
+    "leftover_bg_px": 0,
+    "edge_keyness_mean": -3.01,
+    "edge_keyness_p90": -2.0,
+    "edge_keyness_max": 0.0,
+    "edge_green_artifact_px": 0,
+    "edge_magenta_artifact_px": 0,
+    "ring_despill_px": 1995,
+    "edge_bleed": true
+   },
+   "alpha": {
+    "holes_total": 0,
+    "components_n": 1,
+    "solid_px": 31244,
+    "bbox": [
+     1,
+     1,
+     182,
+     228
+    ],
+    "ref_bbox": [
+     2,
+     1,
+     181,
+     228
+    ],
+    "outside_ref_px": 696,
+    "missing_vs_ref_px": 318
+   },
+   "silhouette": {
+    "iou_vs_rig": 0.9679,
+    "recall": 0.9897,
+    "precision": 0.9777,
+    "warp_scale": 0.27997,
+    "warp_tx": -51.84,
+    "warp_ty": -28.84
+   },
+   "anchors": {
+    "neck": [
+     78.91,
+     21.78,
+     255
+    ],
+    "shoulderB": [
+     27.0,
+     57.0,
+     255
+    ],
+    "shoulderF": [
+     125.0,
+     52.0,
+     255
+    ],
+    "origin": [
+     91.5,
+     213.4,
+     255
+    ]
+   },
+   "ref_alpha_at_anchors": {
+    "neck": 255,
+    "shoulderB": 255,
+    "shoulderF": 255,
+    "origin": 255
+   },
+   "outline_median_px": 6.0
+  },
+  "helm.png": {
+   "file": "al4/png/helm.png",
+   "rig_slot": "helm",
+   "rig_ref": "v2/hero/rig/helm.png",
+   "size": [
+    306,
+    314
+   ],
+   "geometry": {
+    "size": [
+     306,
+     314
+    ],
+    "origin": [
+     141.0,
+     170.0
+    ],
+    "open": [
+     186.0,
+     240.0
+    ],
+    "HELM_FIT": {
+     "H": 314,
+     "ax": 0.60784,
+     "ay": 0.76433
+    },
+    "draw": "HELM_FIT.helm 과 동일 — open[186,240] 앵커를 머리 로컬 helmFaceOff(-4,-57)에 정렬"
+   },
+   "sha256": "b450b5dcade164120ccad994c0853166b8690ff4ee978543fc08f72e9ae1fbc2",
+   "chroma": {
+    "key": "#FF00FF",
+    "leftover_bg_px": 0,
+    "edge_keyness_mean": -2.45,
+    "edge_keyness_p90": -1.0,
+    "edge_keyness_max": 3.0,
+    "edge_green_artifact_px": 0,
+    "edge_magenta_artifact_px": 0,
+    "ring_despill_px": 3564,
+    "edge_bleed": true
+   },
+   "alpha": {
+    "holes_total": 0,
+    "components_n": 1,
+    "solid_px": 42438,
+    "bbox": [
+     2,
+     2,
+     305,
+     313
+    ],
+    "ref_bbox": [
+     3,
+     4,
+     303,
+     313
+    ],
+    "outside_ref_px": 472,
+    "missing_vs_ref_px": 516
+   },
+   "silhouette": {
+    "iou_vs_rig": 0.977,
+    "recall": 0.9879,
+    "precision": 0.9889,
+    "warp_scale": 0.36696,
+    "warp_tx": -34.88,
+    "warp_ty": -31.48
+   },
+   "anchors": {
+    "open": [
+     186.0,
+     240.0,
+     0
+    ],
+    "origin": [
+     141.0,
+     170.0,
+     255
+    ]
+   },
+   "ref_alpha_at_anchors": {
+    "open": 0,
+    "origin": 254
+   },
+   "outline_median_px": 23.5,
+   "face_opening": {
+    "open_anchor_alpha": 0,
+    "core_transparent_frac": 1.0,
+    "opening_iou_vs_rig": 0.9761,
+    "face_visible_frac": 0.4758,
+    "face_visible_frac_rig_ref": 0.4737,
+    "eye_region_visible_frac": 0.4857,
+    "eye_region_visible_frac_rig_ref": 0.4814
+   }
+  },
+  "weapon.png": {
+   "file": "al4/png/weapon.png",
+   "rig_slot": "weapon (dagger_m)",
+   "rig_ref": "v2/hero/rig/dagger_m.png",
+   "size": [
+    97,
+    287
+   ],
+   "geometry": {
+    "size": [
+     97,
+     287
+    ],
+    "origin": [
+     48.38,
+     240.72
+    ],
+    "tip": [
+     48.38,
+     4.72
+    ],
+    "draw": "rig.dagger_m 과 동일 (SLOT.dagger_m H 287) — 보조 손에도 같은 asset 사용 가능"
+   },
+   "sha256": "dbadeb3417508542aa1738561dc787c30514655083cfbc65834e397b5398ea1b",
+   "chroma": {
+    "key": "#FF00FF",
+    "leftover_bg_px": 0,
+    "edge_keyness_mean": -3.35,
+    "edge_keyness_p90": 0.0,
+    "edge_keyness_max": 6.0,
+    "edge_green_artifact_px": 0,
+    "edge_magenta_artifact_px": 1,
+    "ring_despill_px": 1668,
+    "edge_bleed": true
+   },
+   "alpha": {
+    "holes_total": 0,
+    "components_n": 1,
+    "solid_px": 7967,
+    "bbox": [
+     3,
+     3,
+     93,
+     284
+    ],
+    "ref_bbox": [
+     4,
+     5,
+     93,
+     283
+    ],
+    "outside_ref_px": 205,
+    "missing_vs_ref_px": 112
+   },
+   "silhouette": {
+    "iou_vs_rig": 0.9608,
+    "recall": 0.9858,
+    "precision": 0.9743,
+    "warp_scale": 0.32136,
+    "warp_tx": -115.88,
+    "warp_ty": -20.9
+   },
+   "anchors": {
+    "origin": [
+     48.38,
+     240.72,
+     255
+    ],
+    "tip": [
+     48.38,
+     4.72,
+     242
+    ],
+    "topmost_y": 4,
+    "topmost_x": 48,
+    "bottommost_y": 282,
+    "grip_zone_opaque_frac": 0.82
+   },
+   "ref_alpha_at_anchors": {
+    "origin": 255,
+    "tip": 225
+   },
+   "outline_median_px": 2.0
+  }
+ }
+}

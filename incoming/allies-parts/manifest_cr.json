@@ -1,0 +1,87 @@
+{
+ "pack": "allies-parts-cr (동료 전용 외형 파츠 배치 1 — C3 + R4 = 7종)",
+ "generated_at": "2026-12-31",
+ "base_commit": "8ef9d9078c2ba91b7ce57e85b5af787eb3829b35",
+ "rig_reference": "v2/hero/rig/ (main @ 8ef9d907) — 100% 동일 캔버스/피벗/실루엣 좌표계",
+ "folders": {
+  "al1": {
+   "name_ko": "수련 궁수",
+   "grade": "C",
+   "accent_color": "#34d399",
+   "files": [
+    "helm.png",
+    "torso.png",
+    "weapon.png"
+   ],
+   "manifest": "al1/manifest.json"
+  },
+  "al2": {
+   "name_ko": "강철 방패병",
+   "grade": "C",
+   "accent_color": "#94a3b8",
+   "files": [
+    "helm.png",
+    "shield.png",
+    "shield_back.png",
+    "torso.png",
+    "weapon.png"
+   ],
+   "manifest": "al2/manifest.json"
+  },
+  "al4": {
+   "name_ko": "단검 도적",
+   "grade": "C",
+   "accent_color": "#cbd5e1",
+   "files": [
+    "helm.png",
+    "torso.png",
+    "weapon.png"
+   ],
+   "manifest": "al4/manifest.json"
+  },
+  "al5": {
+   "name_ko": "숲의 궁수",
+   "grade": "R",
+   "accent_color": "#22c55e",
+   "files": [
+    "helm.png",
+    "torso.png",
+    "weapon.png"
+   ],
+   "manifest": "al5/manifest.json"
+  },
+  "al6": {
+   "name_ko": "바람 정찰병",
+   "grade": "R",
+   "accent_color": "#38bdf8",
+   "files": [
+    "helm.png",
+    "torso.png",
+    "weapon.png"
+   ],
+   "manifest": "al6/manifest.json"
+  },
+  "al8": {
+   "name_ko": "얼음 마법사",
+   "grade": "R",
+   "accent_color": "#67e8f9",
+   "files": [
+    "helm.png",
+    "torso.png",
+    "weapon.png"
+   ],
+   "manifest": "al8/manifest.json"
+  },
+  "al10": {
+   "name_ko": "결투장 검사",
+   "grade": "R",
+   "accent_color": "#e879f9",
+   "files": [
+    "helm.png",
+    "torso.png",
+    "weapon.png"
+   ],
+   "manifest": "al10/manifest.json"
+  }
+ }
+}
