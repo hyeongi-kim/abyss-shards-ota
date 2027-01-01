@@ -1,0 +1,660 @@
+{
+ "pack": "prod-parts/armor-neck-cutout/mage",
+ "class": "mage",
+ "class_kr": "마법사",
+ "count": 10,
+ "pieces": [
+  {
+   "file": "mage/armor_mage_gi0.png",
+   "class_kr": "마법사",
+   "cls": "mage",
+   "gi": 0,
+   "size": [
+    513,
+    645
+   ],
+   "mode": "RGBA",
+   "cutout_applied": true,
+   "cutout_px": 21929,
+   "cutout_ratio_of_silhouette": 0.0893,
+   "neck_px": 12221,
+   "arm_px": 9708,
+   "n_components": 2,
+   "components": [
+    {
+     "kind": "neck",
+     "area": 12221,
+     "centroids_norm": [
+      0.527,
+      0.106
+     ],
+     "bbox": [
+      150,
+      31,
+      353,
+      176
+     ]
+    },
+    {
+     "kind": "arm",
+     "area": 9708,
+     "centroids_norm": [
+      0.116,
+      0.233
+     ],
+     "bbox": [
+      32,
+      68,
+      110,
+      251
+     ]
+    }
+   ],
+   "canvas_match": true,
+   "rgb_identical": true,
+   "alpha_changed_outside_mask": 0,
+   "outer_silhouette_intact": true,
+   "outer_silhouette_changed_px": 0,
+   "outer_silhouette_iou": 1.0,
+   "outer_contour_changed_px": 0,
+   "unintended_extra_holes": 0,
+   "fringe_ring_px": 122,
+   "boundary_edge_anchor_pct": 95.0,
+   "mask_bright_pixel_pct": 0.0,
+   "interior_lining_median_L": 61.2,
+   "silhouette_median_L": 117.2,
+   "sha256": "f33ea52ab5e47fc73ab1ded23555bf553977b76090a06d8f32c81ed6df947259",
+   "orig_sha256": "c3d97effb6b63311ffdf3f1751e2e17309c936cff262ec445230dd2eb4e7cc8d",
+   "source_asset": "prod-parts/armor-no-belt-v1/mage/armor_mage_gi0.png",
+   "notes": ""
+  },
+  {
+   "file": "mage/armor_mage_gi1.png",
+   "class_kr": "마법사",
+   "cls": "mage",
+   "gi": 1,
+   "size": [
+    535,
+    675
+   ],
+   "mode": "RGBA",
+   "cutout_applied": true,
+   "cutout_px": 19691,
+   "cutout_ratio_of_silhouette": 0.0727,
+   "neck_px": 9981,
+   "arm_px": 9710,
+   "n_components": 2,
+   "components": [
+    {
+     "kind": "neck",
+     "area": 9981,
+     "centroids_norm": [
+      0.543,
+      0.122
+     ],
+     "bbox": [
+      171,
+      49,
+      368,
+      184
+     ]
+    },
+    {
+     "kind": "arm",
+     "area": 9710,
+     "centroids_norm": [
+      0.117,
+      0.236
+     ],
+     "bbox": [
+      37,
+      71,
+      109,
+      263
+     ]
+    }
+   ],
+   "canvas_match": true,
+   "rgb_identical": true,
+   "alpha_changed_outside_mask": 0,
+   "outer_silhouette_intact": true,
+   "outer_silhouette_changed_px": 0,
+   "outer_silhouette_iou": 1.0,
+   "outer_contour_changed_px": 0,
+   "unintended_extra_holes": 0,
+   "fringe_ring_px": 46,
+   "boundary_edge_anchor_pct": 97.3,
+   "mask_bright_pixel_pct": 0.0,
+   "interior_lining_median_L": 58.1,
+   "silhouette_median_L": 118.1,
+   "sha256": "f98e5b6ba538dee3f0e153ccdccf7bed37a1ced9cbff305143d458e84728c83b",
+   "orig_sha256": "ffb28a86d1a5681dc4a25205611e73ff7fc21f9924f46b63a548db27a791899e",
+   "source_asset": "prod-parts/armor-no-belt-v1/mage/armor_mage_gi1.png",
+   "notes": ""
+  },
+  {
+   "file": "mage/armor_mage_gi2.png",
+   "class_kr": "마법사",
+   "cls": "mage",
+   "gi": 2,
+   "size": [
+    558,
+    705
+   ],
+   "mode": "RGBA",
+   "cutout_applied": true,
+   "cutout_px": 28286,
+   "cutout_ratio_of_silhouette": 0.0954,
+   "neck_px": 15729,
+   "arm_px": 12557,
+   "n_components": 2,
+   "components": [
+    {
+     "kind": "neck",
+     "area": 15729,
+     "centroids_norm": [
+      0.523,
+      0.1
+     ],
+     "bbox": [
+      155,
+      23,
+      384,
+      192
+     ]
+    },
+    {
+     "kind": "arm",
+     "area": 12557,
+     "centroids_norm": [
+      0.109,
+      0.231
+     ],
+     "bbox": [
+      28,
+      72,
+      114,
+      273
+     ]
+    }
+   ],
+   "canvas_match": true,
+   "rgb_identical": true,
+   "alpha_changed_outside_mask": 0,
+   "outer_silhouette_intact": true,
+   "outer_silhouette_changed_px": 0,
+   "outer_silhouette_iou": 1.0,
+   "outer_contour_changed_px": 0,
+   "unintended_extra_holes": 0,
+   "fringe_ring_px": 36,
+   "boundary_edge_anchor_pct": 97.6,
+   "mask_bright_pixel_pct": 0.01,
+   "interior_lining_median_L": 43.2,
+   "silhouette_median_L": 88.9,
+   "sha256": "1dea3c86a88069aca939037775329732ce99578018d3b1c6abfb7a574055fafd",
+   "orig_sha256": "be98cda2c421873229375b542396904ad882113698e03ca9be55f3373d0b9b6c",
+   "source_asset": "prod-parts/armor-no-belt-v1/mage/armor_mage_gi2.png",
+   "notes": ""
+  },
+  {
+   "file": "mage/armor_mage_gi3.png",
+   "class_kr": "마법사",
+   "cls": "mage",
+   "gi": 3,
+   "size": [
+    584,
+    760
+   ],
+   "mode": "RGBA",
+   "cutout_applied": true,
+   "cutout_px": 23364,
+   "cutout_ratio_of_silhouette": 0.0707,
+   "neck_px": 11957,
+   "arm_px": 11407,
+   "n_components": 2,
+   "components": [
+    {
+     "kind": "neck",
+     "area": 11957,
+     "centroids_norm": [
+      0.545,
+      0.149
+     ],
+     "bbox": [
+      185,
+      75,
+      403,
+      222
+     ]
+    },
+    {
+     "kind": "arm",
+     "area": 11407,
+     "centroids_norm": [
+      0.119,
+      0.262
+     ],
+     "bbox": [
+      40,
+      102,
+      119,
+      309
+     ]
+    }
+   ],
+   "canvas_match": true,
+   "rgb_identical": true,
+   "alpha_changed_outside_mask": 0,
+   "outer_silhouette_intact": true,
+   "outer_silhouette_changed_px": 0,
+   "outer_silhouette_iou": 1.0,
+   "outer_contour_changed_px": 0,
+   "unintended_extra_holes": 0,
+   "fringe_ring_px": 38,
+   "boundary_edge_anchor_pct": 96.7,
+   "mask_bright_pixel_pct": 0.0,
+   "interior_lining_median_L": 78.0,
+   "silhouette_median_L": 152.7,
+   "sha256": "fae5a03c5a2840b14bfa0cdf3cfe7257943fd290ae67040d33bf4dcffc75dd08",
+   "orig_sha256": "efad5a335a57e43b2b3e4751f2740eb7260dff1725efc921bd3849d4b0999cd0",
+   "source_asset": "prod-parts/armor-no-belt-v1/mage/armor_mage_gi3.png",
+   "notes": ""
+  },
+  {
+   "file": "mage/armor_mage_gi4.png",
+   "class_kr": "마법사",
+   "cls": "mage",
+   "gi": 4,
+   "size": [
+    621,
+    768
+   ],
+   "mode": "RGBA",
+   "cutout_applied": true,
+   "cutout_px": 22222,
+   "cutout_ratio_of_silhouette": 0.0652,
+   "neck_px": 12384,
+   "arm_px": 9838,
+   "n_components": 2,
+   "components": [
+    {
+     "kind": "neck",
+     "area": 12384,
+     "centroids_norm": [
+      0.569,
+      0.148
+     ],
+     "bbox": [
+      218,
+      75,
+      438,
+      226
+     ]
+    },
+    {
+     "kind": "arm",
+     "area": 9838,
+     "centroids_norm": [
+      0.171,
+      0.279
+     ],
+     "bbox": [
+      73,
+      139,
+      152,
+      311
+     ]
+    }
+   ],
+   "canvas_match": true,
+   "rgb_identical": true,
+   "alpha_changed_outside_mask": 0,
+   "outer_silhouette_intact": true,
+   "outer_silhouette_changed_px": 0,
+   "outer_silhouette_iou": 1.0,
+   "outer_contour_changed_px": 0,
+   "unintended_extra_holes": 0,
+   "fringe_ring_px": 48,
+   "boundary_edge_anchor_pct": 98.3,
+   "mask_bright_pixel_pct": 0.0,
+   "interior_lining_median_L": 79.0,
+   "silhouette_median_L": 166.0,
+   "sha256": "00081e46c99dc72bc159a1daa58808ae01d904d51048ca6ea5c609ea25d2f245",
+   "orig_sha256": "881b2ced7196d458d6ebfe26c672e9f1d55240bc90091a42f61d6d4a59cc85b0",
+   "source_asset": "prod-parts/armor-no-belt-v1/mage/armor_mage_gi4.png",
+   "notes": ""
+  },
+  {
+   "file": "mage/armor_mage_gi5.png",
+   "class_kr": "마법사",
+   "cls": "mage",
+   "gi": 5,
+   "size": [
+    644,
+    796
+   ],
+   "mode": "RGBA",
+   "cutout_applied": true,
+   "cutout_px": 31348,
+   "cutout_ratio_of_silhouette": 0.0851,
+   "neck_px": 18735,
+   "arm_px": 12613,
+   "n_components": 2,
+   "components": [
+    {
+     "kind": "neck",
+     "area": 18735,
+     "centroids_norm": [
+      0.553,
+      0.128
+     ],
+     "bbox": [
+      205,
+      50,
+      455,
+      233
+     ]
+    },
+    {
+     "kind": "arm",
+     "area": 12613,
+     "centroids_norm": [
+      0.16,
+      0.277
+     ],
+     "bbox": [
+      62,
+      137,
+      158,
+      322
+     ]
+    }
+   ],
+   "canvas_match": true,
+   "rgb_identical": true,
+   "alpha_changed_outside_mask": 0,
+   "outer_silhouette_intact": true,
+   "outer_silhouette_changed_px": 0,
+   "outer_silhouette_iou": 1.0,
+   "outer_contour_changed_px": 0,
+   "unintended_extra_holes": 0,
+   "fringe_ring_px": 196,
+   "boundary_edge_anchor_pct": 84.3,
+   "mask_bright_pixel_pct": 0.0,
+   "interior_lining_median_L": 34.3,
+   "silhouette_median_L": 70.6,
+   "sha256": "c26ec0d5afa0e7cfe35b97b3c0c8af81c009c2fafcb02bdce91e841c4331920a",
+   "orig_sha256": "976d64bd3221ab7b90012cc793388531a2f07cc6baba73b3e871b7f246512a90",
+   "source_asset": "prod-parts/armor-no-belt-v1/mage/armor_mage_gi5.png",
+   "notes": ""
+  },
+  {
+   "file": "mage/armor_mage_gi6.png",
+   "class_kr": "마법사",
+   "cls": "mage",
+   "gi": 6,
+   "size": [
+    696,
+    924
+   ],
+   "mode": "RGBA",
+   "cutout_applied": true,
+   "cutout_px": 25785,
+   "cutout_ratio_of_silhouette": 0.0577,
+   "neck_px": 12042,
+   "arm_px": 13743,
+   "n_components": 2,
+   "components": [
+    {
+     "kind": "arm",
+     "area": 13743,
+     "centroids_norm": [
+      0.174,
+      0.291
+     ],
+     "bbox": [
+      77,
+      185,
+      179,
+      372
+     ]
+    },
+    {
+     "kind": "neck",
+     "area": 12042,
+     "centroids_norm": [
+      0.526,
+      0.065
+     ],
+     "bbox": [
+      254,
+      28,
+      460,
+      164
+     ]
+    }
+   ],
+   "canvas_match": true,
+   "rgb_identical": true,
+   "alpha_changed_outside_mask": 0,
+   "outer_silhouette_intact": true,
+   "outer_silhouette_changed_px": 0,
+   "outer_silhouette_iou": 1.0,
+   "outer_contour_changed_px": 0,
+   "unintended_extra_holes": 0,
+   "fringe_ring_px": 166,
+   "boundary_edge_anchor_pct": 69.2,
+   "mask_bright_pixel_pct": 0.0,
+   "interior_lining_median_L": 27.7,
+   "silhouette_median_L": 54.7,
+   "sha256": "8bafec43dd901326b14896cf2df4924b342aea8e2ea87116690e247657d2dc26",
+   "orig_sha256": "1bd6a556ad467dbef0ca406fb707ee4c07f5a407cf0fd98dd5b3498ae951a04d",
+   "source_asset": "prod-parts/armor-no-belt-v1/mage/armor_mage_gi6.png",
+   "notes": ""
+  },
+  {
+   "file": "mage/armor_mage_gi7.png",
+   "class_kr": "마법사",
+   "cls": "mage",
+   "gi": 7,
+   "size": [
+    730,
+    935
+   ],
+   "mode": "RGBA",
+   "cutout_applied": true,
+   "cutout_px": 24228,
+   "cutout_ratio_of_silhouette": 0.0516,
+   "neck_px": 12112,
+   "arm_px": 12116,
+   "n_components": 2,
+   "components": [
+    {
+     "kind": "arm",
+     "area": 12116,
+     "centroids_norm": [
+      0.203,
+      0.3
+     ],
+     "bbox": [
+      100,
+      205,
+      204,
+      374
+     ]
+    },
+    {
+     "kind": "neck",
+     "area": 12112,
+     "centroids_norm": [
+      0.539,
+      0.064
+     ],
+     "bbox": [
+      280,
+      28,
+      487,
+      161
+     ]
+    }
+   ],
+   "canvas_match": true,
+   "rgb_identical": true,
+   "alpha_changed_outside_mask": 0,
+   "outer_silhouette_intact": true,
+   "outer_silhouette_changed_px": 0,
+   "outer_silhouette_iou": 1.0,
+   "outer_contour_changed_px": 0,
+   "unintended_extra_holes": 0,
+   "fringe_ring_px": 40,
+   "boundary_edge_anchor_pct": 81.5,
+   "mask_bright_pixel_pct": 0.0,
+   "interior_lining_median_L": 27.0,
+   "silhouette_median_L": 53.9,
+   "sha256": "93fc49eba863243b22288cf62df4b03298b0b436edb83ae4dd93a0042f54760f",
+   "orig_sha256": "479f628e4adf9a4a37198e6442be4e276687c92979c7b5d0adc8b798024b6e1f",
+   "source_asset": "prod-parts/armor-no-belt-v1/mage/armor_mage_gi7.png",
+   "notes": ""
+  },
+  {
+   "file": "mage/armor_mage_gi8.png",
+   "class_kr": "마법사",
+   "cls": "mage",
+   "gi": 8,
+   "size": [
+    895,
+    983
+   ],
+   "mode": "RGBA",
+   "cutout_applied": true,
+   "cutout_px": 10615,
+   "cutout_ratio_of_silhouette": 0.0207,
+   "neck_px": 4136,
+   "arm_px": 6479,
+   "n_components": 2,
+   "components": [
+    {
+     "kind": "arm",
+     "area": 6479,
+     "centroids_norm": [
+      0.284,
+      0.355
+     ],
+     "bbox": [
+      214,
+      268,
+      293,
+      420
+     ]
+    },
+    {
+     "kind": "neck",
+     "area": 4136,
+     "centroids_norm": [
+      0.555,
+      0.134
+     ],
+     "bbox": [
+      411,
+      115,
+      554,
+      207
+     ]
+    }
+   ],
+   "canvas_match": true,
+   "rgb_identical": true,
+   "alpha_changed_outside_mask": 0,
+   "outer_silhouette_intact": true,
+   "outer_silhouette_changed_px": 0,
+   "outer_silhouette_iou": 1.0,
+   "outer_contour_changed_px": 0,
+   "unintended_extra_holes": 0,
+   "fringe_ring_px": 29,
+   "boundary_edge_anchor_pct": 93.9,
+   "mask_bright_pixel_pct": 0.0,
+   "interior_lining_median_L": 62.1,
+   "silhouette_median_L": 154.7,
+   "sha256": "4274d4729f2a53be4822ee482d3c17f380ff988fb7bc82c5f3e23cce2f1910d7",
+   "orig_sha256": "817d6546c0cc72f5a000a658fe32b2cd0af354c5b3ad287da30f7b9d082468c9",
+   "source_asset": "prod-parts/armor-no-belt-v1/mage/armor_mage_gi8.png",
+   "notes": ""
+  },
+  {
+   "file": "mage/armor_mage_gi9.png",
+   "class_kr": "마법사",
+   "cls": "mage",
+   "gi": 9,
+   "size": [
+    899,
+    996
+   ],
+   "mode": "RGBA",
+   "cutout_applied": true,
+   "cutout_px": 14407,
+   "cutout_ratio_of_silhouette": 0.0277,
+   "neck_px": 7721,
+   "arm_px": 6686,
+   "n_components": 2,
+   "components": [
+    {
+     "kind": "neck",
+     "area": 7721,
+     "centroids_norm": [
+      0.547,
+      0.129
+     ],
+     "bbox": [
+      368,
+      85,
+      578,
+      219
+     ]
+    },
+    {
+     "kind": "arm",
+     "area": 6686,
+     "centroids_norm": [
+      0.285,
+      0.36
+     ],
+     "bbox": [
+      215,
+      271,
+      295,
+      430
+     ]
+    }
+   ],
+   "canvas_match": true,
+   "rgb_identical": true,
+   "alpha_changed_outside_mask": 0,
+   "outer_silhouette_intact": true,
+   "outer_silhouette_changed_px": 0,
+   "outer_silhouette_iou": 1.0,
+   "outer_contour_changed_px": 0,
+   "unintended_extra_holes": 0,
+   "fringe_ring_px": 345,
+   "boundary_edge_anchor_pct": 57.6,
+   "mask_bright_pixel_pct": 0.0,
+   "interior_lining_median_L": 33.0,
+   "silhouette_median_L": 131.3,
+   "sha256": "521783e2ed57103171e97e9dc40122198e0cf29573199ca6de98afdb190a9261",
+   "orig_sha256": "bcbe5b416f25f795f28ea668a914e48149b7f16cd7f239dd42133b96d4729e3a",
+   "source_asset": "prod-parts/armor-no-belt-v1/mage/armor_mage_gi9.png",
+   "notes": ""
+  }
+ ],
+ "summary": {
+  "total": 10,
+  "cutout_applied": 10,
+  "neck_cut": 10,
+  "arm_cut": 10,
+  "tile_sum": {
+   "cutout_px": 221875,
+   "neck_px": 117018,
+   "arm_px": 104857
+  },
+  "all_pass": true
+ }
+}

@@ -1,0 +1,660 @@
+{
+ "pack": "prod-parts/armor-neck-cutout/rogue",
+ "class": "rogue",
+ "class_kr": "도적",
+ "count": 10,
+ "pieces": [
+  {
+   "file": "rogue/armor_rogue_gi0.png",
+   "class_kr": "도적",
+   "cls": "rogue",
+   "gi": 0,
+   "size": [
+    521,
+    645
+   ],
+   "mode": "RGBA",
+   "cutout_applied": true,
+   "cutout_px": 21682,
+   "cutout_ratio_of_silhouette": 0.0872,
+   "neck_px": 12014,
+   "arm_px": 9668,
+   "n_components": 2,
+   "components": [
+    {
+     "kind": "neck",
+     "area": 12014,
+     "centroids_norm": [
+      0.518,
+      0.107
+     ],
+     "bbox": [
+      150,
+      31,
+      352,
+      176
+     ]
+    },
+    {
+     "kind": "arm",
+     "area": 9668,
+     "centroids_norm": [
+      0.115,
+      0.233
+     ],
+     "bbox": [
+      33,
+      68,
+      109,
+      251
+     ]
+    }
+   ],
+   "canvas_match": true,
+   "rgb_identical": true,
+   "alpha_changed_outside_mask": 0,
+   "outer_silhouette_intact": true,
+   "outer_silhouette_changed_px": 0,
+   "outer_silhouette_iou": 1.0,
+   "outer_contour_changed_px": 0,
+   "unintended_extra_holes": 0,
+   "fringe_ring_px": 95,
+   "boundary_edge_anchor_pct": 97.2,
+   "mask_bright_pixel_pct": 0.0,
+   "interior_lining_median_L": 54.9,
+   "silhouette_median_L": 108.0,
+   "sha256": "59f3be1d11aa0af019c011a73f82cf4214c7a9004134a469cdea56216da59ee3",
+   "orig_sha256": "d8b3eee9e99161b2fe31c1209f31aa17b1085209d63278a8f143f8eda55e5959",
+   "source_asset": "prod-parts/armor-no-belt-v1/rogue/armor_rogue_gi0.png",
+   "notes": ""
+  },
+  {
+   "file": "rogue/armor_rogue_gi1.png",
+   "class_kr": "도적",
+   "cls": "rogue",
+   "gi": 1,
+   "size": [
+    545,
+    676
+   ],
+   "mode": "RGBA",
+   "cutout_applied": true,
+   "cutout_px": 19583,
+   "cutout_ratio_of_silhouette": 0.0705,
+   "neck_px": 11049,
+   "arm_px": 8534,
+   "n_components": 2,
+   "components": [
+    {
+     "kind": "neck",
+     "area": 11049,
+     "centroids_norm": [
+      0.53,
+      0.117
+     ],
+     "bbox": [
+      166,
+      44,
+      369,
+      185
+     ]
+    },
+    {
+     "kind": "arm",
+     "area": 8534,
+     "centroids_norm": [
+      0.124,
+      0.234
+     ],
+     "bbox": [
+      44,
+      73,
+      112,
+      258
+     ]
+    }
+   ],
+   "canvas_match": true,
+   "rgb_identical": true,
+   "alpha_changed_outside_mask": 0,
+   "outer_silhouette_intact": true,
+   "outer_silhouette_changed_px": 0,
+   "outer_silhouette_iou": 1.0,
+   "outer_contour_changed_px": 0,
+   "unintended_extra_holes": 0,
+   "fringe_ring_px": 10,
+   "boundary_edge_anchor_pct": 99.0,
+   "mask_bright_pixel_pct": 0.0,
+   "interior_lining_median_L": 48.8,
+   "silhouette_median_L": 96.3,
+   "sha256": "a6e1a7f2dcbf50d5ed04b24f70fef6aa5afb265647b25d17d0195cfbac77388a",
+   "orig_sha256": "c0021d541a5879a082d11199210a022f9efc0e1ad70bf66e9d4ec3cb09ca8606",
+   "source_asset": "prod-parts/armor-no-belt-v1/rogue/armor_rogue_gi1.png",
+   "notes": ""
+  },
+  {
+   "file": "rogue/armor_rogue_gi2.png",
+   "class_kr": "도적",
+   "cls": "rogue",
+   "gi": 2,
+   "size": [
+    568,
+    706
+   ],
+   "mode": "RGBA",
+   "cutout_applied": true,
+   "cutout_px": 22589,
+   "cutout_ratio_of_silhouette": 0.0745,
+   "neck_px": 12846,
+   "arm_px": 9743,
+   "n_components": 2,
+   "components": [
+    {
+     "kind": "neck",
+     "area": 12846,
+     "centroids_norm": [
+      0.531,
+      0.117
+     ],
+     "bbox": [
+      170,
+      45,
+      387,
+      196
+     ]
+    },
+    {
+     "kind": "arm",
+     "area": 9743,
+     "centroids_norm": [
+      0.127,
+      0.233
+     ],
+     "bbox": [
+      45,
+      74,
+      117,
+      270
+     ]
+    }
+   ],
+   "canvas_match": true,
+   "rgb_identical": true,
+   "alpha_changed_outside_mask": 0,
+   "outer_silhouette_intact": true,
+   "outer_silhouette_changed_px": 0,
+   "outer_silhouette_iou": 1.0,
+   "outer_contour_changed_px": 0,
+   "unintended_extra_holes": 0,
+   "fringe_ring_px": 0,
+   "boundary_edge_anchor_pct": 100.0,
+   "mask_bright_pixel_pct": 0.0,
+   "interior_lining_median_L": 44.2,
+   "silhouette_median_L": 85.7,
+   "sha256": "e48f64ca530a884ec6b71a471777998eb1b9b37abdf1e7212dd892f582db6a4c",
+   "orig_sha256": "1bc57691d46d2b93e449592f5ea9e529a0472eaa423a38351edd9d7bdbd6a6e0",
+   "source_asset": "prod-parts/armor-no-belt-v1/rogue/armor_rogue_gi2.png",
+   "notes": ""
+  },
+  {
+   "file": "rogue/armor_rogue_gi3.png",
+   "class_kr": "도적",
+   "cls": "rogue",
+   "gi": 3,
+   "size": [
+    644,
+    736
+   ],
+   "mode": "RGBA",
+   "cutout_applied": true,
+   "cutout_px": 19071,
+   "cutout_ratio_of_silhouette": 0.0554,
+   "neck_px": 13810,
+   "arm_px": 5261,
+   "n_components": 2,
+   "components": [
+    {
+     "kind": "neck",
+     "area": 13810,
+     "centroids_norm": [
+      0.568,
+      0.118
+     ],
+     "bbox": [
+      229,
+      47,
+      454,
+      206
+     ]
+    },
+    {
+     "kind": "arm",
+     "area": 5261,
+     "centroids_norm": [
+      0.204,
+      0.291
+     ],
+     "bbox": [
+      98,
+      161,
+      173,
+      282
+     ]
+    }
+   ],
+   "canvas_match": true,
+   "rgb_identical": true,
+   "alpha_changed_outside_mask": 0,
+   "outer_silhouette_intact": true,
+   "outer_silhouette_changed_px": 0,
+   "outer_silhouette_iou": 1.0,
+   "outer_contour_changed_px": 0,
+   "unintended_extra_holes": 0,
+   "fringe_ring_px": 4,
+   "boundary_edge_anchor_pct": 100.0,
+   "mask_bright_pixel_pct": 0.0,
+   "interior_lining_median_L": 32.8,
+   "silhouette_median_L": 71.2,
+   "sha256": "2908c50c66c7a5198b8a48912419fc0bffb010419e9d96bff9b401eb99252262",
+   "orig_sha256": "36808ed52b861f26e389e63c362c1556abd6d7e93655c34bd528b7e34af7ebb1",
+   "source_asset": "prod-parts/armor-no-belt-v1/rogue/armor_rogue_gi3.png",
+   "notes": ""
+  },
+  {
+   "file": "rogue/armor_rogue_gi4.png",
+   "class_kr": "도적",
+   "cls": "rogue",
+   "gi": 4,
+   "size": [
+    702,
+    772
+   ],
+   "mode": "RGBA",
+   "cutout_applied": true,
+   "cutout_px": 18825,
+   "cutout_ratio_of_silhouette": 0.0494,
+   "neck_px": 12929,
+   "arm_px": 5896,
+   "n_components": 2,
+   "components": [
+    {
+     "kind": "neck",
+     "area": 12929,
+     "centroids_norm": [
+      0.555,
+      0.104
+     ],
+     "bbox": [
+      250,
+      49,
+      489,
+      134
+     ]
+    },
+    {
+     "kind": "arm",
+     "area": 5896,
+     "centroids_norm": [
+      0.22,
+      0.309
+     ],
+     "bbox": [
+      111,
+      181,
+      196,
+      299
+     ]
+    }
+   ],
+   "canvas_match": true,
+   "rgb_identical": true,
+   "alpha_changed_outside_mask": 0,
+   "outer_silhouette_intact": true,
+   "outer_silhouette_changed_px": 0,
+   "outer_silhouette_iou": 1.0,
+   "outer_contour_changed_px": 0,
+   "unintended_extra_holes": 0,
+   "fringe_ring_px": 8,
+   "boundary_edge_anchor_pct": 85.5,
+   "mask_bright_pixel_pct": 0.0,
+   "interior_lining_median_L": 31.0,
+   "silhouette_median_L": 68.0,
+   "sha256": "f7cc3c1dba8f11f93be6ebfc1c996170984ca14a1d32e40b98c8027aa405a2fb",
+   "orig_sha256": "4dca2c37cc0510b030f4ad536c7d99c762d48a142dbdddd8ec12d925f256ba24",
+   "source_asset": "prod-parts/armor-no-belt-v1/rogue/armor_rogue_gi4.png",
+   "notes": ""
+  },
+  {
+   "file": "rogue/armor_rogue_gi5.png",
+   "class_kr": "도적",
+   "cls": "rogue",
+   "gi": 5,
+   "size": [
+    726,
+    797
+   ],
+   "mode": "RGBA",
+   "cutout_applied": true,
+   "cutout_px": 19759,
+   "cutout_ratio_of_silhouette": 0.0485,
+   "neck_px": 13728,
+   "arm_px": 6031,
+   "n_components": 2,
+   "components": [
+    {
+     "kind": "neck",
+     "area": 13728,
+     "centroids_norm": [
+      0.554,
+      0.104
+     ],
+     "bbox": [
+      257,
+      50,
+      503,
+      140
+     ]
+    },
+    {
+     "kind": "arm",
+     "area": 6031,
+     "centroids_norm": [
+      0.217,
+      0.311
+     ],
+     "bbox": [
+      113,
+      191,
+      199,
+      311
+     ]
+    }
+   ],
+   "canvas_match": true,
+   "rgb_identical": true,
+   "alpha_changed_outside_mask": 0,
+   "outer_silhouette_intact": true,
+   "outer_silhouette_changed_px": 0,
+   "outer_silhouette_iou": 1.0,
+   "outer_contour_changed_px": 0,
+   "unintended_extra_holes": 0,
+   "fringe_ring_px": 29,
+   "boundary_edge_anchor_pct": 63.3,
+   "mask_bright_pixel_pct": 0.0,
+   "interior_lining_median_L": 20.8,
+   "silhouette_median_L": 50.8,
+   "sha256": "c4489598f81074aab4041e50ee1804412846ae3342c740d42444f648dcf9145d",
+   "orig_sha256": "1b007832f10d6d73c8614bf3d88ee4532f6017f787846bd5386396457b7da1e2",
+   "source_asset": "prod-parts/armor-no-belt-v1/rogue/armor_rogue_gi5.png",
+   "notes": ""
+  },
+  {
+   "file": "rogue/armor_rogue_gi6.png",
+   "class_kr": "도적",
+   "cls": "rogue",
+   "gi": 6,
+   "size": [
+    778,
+    917
+   ],
+   "mode": "RGBA",
+   "cutout_applied": true,
+   "cutout_px": 21507,
+   "cutout_ratio_of_silhouette": 0.0434,
+   "neck_px": 14827,
+   "arm_px": 6680,
+   "n_components": 2,
+   "components": [
+    {
+     "kind": "neck",
+     "area": 14827,
+     "centroids_norm": [
+      0.541,
+      0.082
+     ],
+     "bbox": [
+      294,
+      36,
+      521,
+      189
+     ]
+    },
+    {
+     "kind": "arm",
+     "area": 6680,
+     "centroids_norm": [
+      0.228,
+      0.331
+     ],
+     "bbox": [
+      138,
+      241,
+      221,
+      368
+     ]
+    }
+   ],
+   "canvas_match": true,
+   "rgb_identical": true,
+   "alpha_changed_outside_mask": 0,
+   "outer_silhouette_intact": true,
+   "outer_silhouette_changed_px": 0,
+   "outer_silhouette_iou": 1.0,
+   "outer_contour_changed_px": 0,
+   "unintended_extra_holes": 0,
+   "fringe_ring_px": 45,
+   "boundary_edge_anchor_pct": 74.7,
+   "mask_bright_pixel_pct": 1.21,
+   "interior_lining_median_L": 27.1,
+   "silhouette_median_L": 53.9,
+   "sha256": "cfc6b962956e6dbbe378a1759aeb7a7c499cac6f5a5a94307951ae2330cc0cf7",
+   "orig_sha256": "74f33e0486bb4669e4164b0e84b5b642ccf55fb04944d61b02ba558ecbd56ec1",
+   "source_asset": "prod-parts/armor-no-belt-v1/rogue/armor_rogue_gi6.png",
+   "notes": ""
+  },
+  {
+   "file": "rogue/armor_rogue_gi7.png",
+   "class_kr": "도적",
+   "cls": "rogue",
+   "gi": 7,
+   "size": [
+    824,
+    926
+   ],
+   "mode": "RGBA",
+   "cutout_applied": true,
+   "cutout_px": 21536,
+   "cutout_ratio_of_silhouette": 0.0411,
+   "neck_px": 14924,
+   "arm_px": 6612,
+   "n_components": 2,
+   "components": [
+    {
+     "kind": "neck",
+     "area": 14924,
+     "centroids_norm": [
+      0.546,
+      0.08
+     ],
+     "bbox": [
+      323,
+      35,
+      552,
+      184
+     ]
+    },
+    {
+     "kind": "arm",
+     "area": 6612,
+     "centroids_norm": [
+      0.251,
+      0.33
+     ],
+     "bbox": [
+      167,
+      243,
+      250,
+      370
+     ]
+    }
+   ],
+   "canvas_match": true,
+   "rgb_identical": true,
+   "alpha_changed_outside_mask": 0,
+   "outer_silhouette_intact": true,
+   "outer_silhouette_changed_px": 0,
+   "outer_silhouette_iou": 1.0,
+   "outer_contour_changed_px": 0,
+   "unintended_extra_holes": 0,
+   "fringe_ring_px": 6,
+   "boundary_edge_anchor_pct": 74.9,
+   "mask_bright_pixel_pct": 0.73,
+   "interior_lining_median_L": 25.8,
+   "silhouette_median_L": 57.1,
+   "sha256": "d6335038618b40c32ed385e7887b174e76713a7f219664a6d8a9d69f908d73c5",
+   "orig_sha256": "17a2b4b0021aa7f5412339a1d805039121e3610989d9e17a3a702bf1798b9bb1",
+   "source_asset": "prod-parts/armor-no-belt-v1/rogue/armor_rogue_gi7.png",
+   "notes": ""
+  },
+  {
+   "file": "rogue/armor_rogue_gi8.png",
+   "class_kr": "도적",
+   "cls": "rogue",
+   "gi": 8,
+   "size": [
+    855,
+    968
+   ],
+   "mode": "RGBA",
+   "cutout_applied": true,
+   "cutout_px": 11921,
+   "cutout_ratio_of_silhouette": 0.0223,
+   "neck_px": 5825,
+   "arm_px": 6096,
+   "n_components": 2,
+   "components": [
+    {
+     "kind": "arm",
+     "area": 6096,
+     "centroids_norm": [
+      0.252,
+      0.358
+     ],
+     "bbox": [
+      177,
+      287,
+      257,
+      409
+     ]
+    },
+    {
+     "kind": "neck",
+     "area": 5825,
+     "centroids_norm": [
+      0.555,
+      0.15
+     ],
+     "bbox": [
+      376,
+      118,
+      536,
+      225
+     ]
+    }
+   ],
+   "canvas_match": true,
+   "rgb_identical": true,
+   "alpha_changed_outside_mask": 0,
+   "outer_silhouette_intact": true,
+   "outer_silhouette_changed_px": 0,
+   "outer_silhouette_iou": 1.0,
+   "outer_contour_changed_px": 0,
+   "unintended_extra_holes": 0,
+   "fringe_ring_px": 45,
+   "boundary_edge_anchor_pct": 99.9,
+   "mask_bright_pixel_pct": 0.0,
+   "interior_lining_median_L": 59.0,
+   "silhouette_median_L": 141.8,
+   "sha256": "2c2b5334109c0585eca22f3eb31efd83c5e46c8086c2ee1da4b33af990699385",
+   "orig_sha256": "6896f55ddc09d3e5b6820db770565851d58370e55aee2c5a9aa1268e8e5fd5a5",
+   "source_asset": "prod-parts/armor-no-belt-v1/rogue/armor_rogue_gi8.png",
+   "notes": ""
+  },
+  {
+   "file": "rogue/armor_rogue_gi9.png",
+   "class_kr": "도적",
+   "cls": "rogue",
+   "gi": 9,
+   "size": [
+    856,
+    971
+   ],
+   "mode": "RGBA",
+   "cutout_applied": true,
+   "cutout_px": 13116,
+   "cutout_ratio_of_silhouette": 0.0243,
+   "neck_px": 6132,
+   "arm_px": 6984,
+   "n_components": 2,
+   "components": [
+    {
+     "kind": "arm",
+     "area": 6984,
+     "centroids_norm": [
+      0.254,
+      0.358
+     ],
+     "bbox": [
+      176,
+      284,
+      261,
+      413
+     ]
+    },
+    {
+     "kind": "neck",
+     "area": 6132,
+     "centroids_norm": [
+      0.555,
+      0.149
+     ],
+     "bbox": [
+      375,
+      117,
+      538,
+      224
+     ]
+    }
+   ],
+   "canvas_match": true,
+   "rgb_identical": true,
+   "alpha_changed_outside_mask": 0,
+   "outer_silhouette_intact": true,
+   "outer_silhouette_changed_px": 0,
+   "outer_silhouette_iou": 1.0,
+   "outer_contour_changed_px": 0,
+   "unintended_extra_holes": 0,
+   "fringe_ring_px": 35,
+   "boundary_edge_anchor_pct": 72.1,
+   "mask_bright_pixel_pct": 0.0,
+   "interior_lining_median_L": 30.0,
+   "silhouette_median_L": 100.7,
+   "sha256": "aaa8ebe011e9da1150e86efd96a239aab33db3e246a93ea77dcd91da4e952c1e",
+   "orig_sha256": "86daecd339669f56f4024135f527fadfb7d85cfa5d14fe8557ce69ba015b5ead",
+   "source_asset": "prod-parts/armor-no-belt-v1/rogue/armor_rogue_gi9.png",
+   "notes": ""
+  }
+ ],
+ "summary": {
+  "total": 10,
+  "cutout_applied": 10,
+  "neck_cut": 10,
+  "arm_cut": 10,
+  "tile_sum": {
+   "cutout_px": 189589,
+   "neck_px": 118084,
+   "arm_px": 71505
+  },
+  "all_pass": true
+ }
+}

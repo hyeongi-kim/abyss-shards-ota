@@ -1,0 +1,660 @@
+{
+ "pack": "prod-parts/armor-neck-cutout/warrior",
+ "class": "warrior",
+ "class_kr": "전사",
+ "count": 10,
+ "pieces": [
+  {
+   "file": "warrior/armor_warrior_gi0.png",
+   "class_kr": "전사",
+   "cls": "warrior",
+   "gi": 0,
+   "size": [
+    513,
+    645
+   ],
+   "mode": "RGBA",
+   "cutout_applied": true,
+   "cutout_px": 21795,
+   "cutout_ratio_of_silhouette": 0.0886,
+   "neck_px": 12068,
+   "arm_px": 9727,
+   "n_components": 2,
+   "components": [
+    {
+     "kind": "neck",
+     "area": 12068,
+     "centroids_norm": [
+      0.527,
+      0.108
+     ],
+     "bbox": [
+      150,
+      31,
+      352,
+      176
+     ]
+    },
+    {
+     "kind": "arm",
+     "area": 9727,
+     "centroids_norm": [
+      0.114,
+      0.234
+     ],
+     "bbox": [
+      30,
+      68,
+      109,
+      251
+     ]
+    }
+   ],
+   "canvas_match": true,
+   "rgb_identical": true,
+   "alpha_changed_outside_mask": 0,
+   "outer_silhouette_intact": true,
+   "outer_silhouette_changed_px": 0,
+   "outer_silhouette_iou": 1.0,
+   "outer_contour_changed_px": 0,
+   "unintended_extra_holes": 0,
+   "fringe_ring_px": 43,
+   "boundary_edge_anchor_pct": 95.3,
+   "mask_bright_pixel_pct": 0.0,
+   "interior_lining_median_L": 94.3,
+   "silhouette_median_L": 166.0,
+   "sha256": "be6ad044a1db1deecbdeddd74620f4d2f033e34cccbf6b7eef0205c2a11332db",
+   "orig_sha256": "1609b7bd8dc47d1725365406165c54788b2066f91cd35ddd4f0c53f07d31de43",
+   "source_asset": "prod-parts/armor-no-belt-v1/warrior/armor_warrior_gi0.png",
+   "notes": ""
+  },
+  {
+   "file": "warrior/armor_warrior_gi1.png",
+   "class_kr": "전사",
+   "cls": "warrior",
+   "gi": 1,
+   "size": [
+    537,
+    675
+   ],
+   "mode": "RGBA",
+   "cutout_applied": true,
+   "cutout_px": 23143,
+   "cutout_ratio_of_silhouette": 0.0848,
+   "neck_px": 12247,
+   "arm_px": 10896,
+   "n_components": 2,
+   "components": [
+    {
+     "kind": "neck",
+     "area": 12247,
+     "centroids_norm": [
+      0.535,
+      0.115
+     ],
+     "bbox": [
+      161,
+      40,
+      370,
+      188
+     ]
+    },
+    {
+     "kind": "arm",
+     "area": 10896,
+     "centroids_norm": [
+      0.114,
+      0.233
+     ],
+     "bbox": [
+      32,
+      69,
+      111,
+      263
+     ]
+    }
+   ],
+   "canvas_match": true,
+   "rgb_identical": true,
+   "alpha_changed_outside_mask": 0,
+   "outer_silhouette_intact": true,
+   "outer_silhouette_changed_px": 0,
+   "outer_silhouette_iou": 1.0,
+   "outer_contour_changed_px": 0,
+   "unintended_extra_holes": 0,
+   "fringe_ring_px": 33,
+   "boundary_edge_anchor_pct": 95.7,
+   "mask_bright_pixel_pct": 0.0,
+   "interior_lining_median_L": 92.7,
+   "silhouette_median_L": 145.9,
+   "sha256": "9982ece153822c218c99fff2028fc7f19164cf5f95b827cd203e30efdc468c73",
+   "orig_sha256": "380e7f70b6c1c1a34b4fe627d16802a8b62ee1627eec8886d67e3824b27a7894",
+   "source_asset": "prod-parts/armor-no-belt-v1/warrior/armor_warrior_gi1.png",
+   "notes": ""
+  },
+  {
+   "file": "warrior/armor_warrior_gi2.png",
+   "class_kr": "전사",
+   "cls": "warrior",
+   "gi": 2,
+   "size": [
+    559,
+    706
+   ],
+   "mode": "RGBA",
+   "cutout_applied": true,
+   "cutout_px": 23822,
+   "cutout_ratio_of_silhouette": 0.0793,
+   "neck_px": 12799,
+   "arm_px": 11023,
+   "n_components": 2,
+   "components": [
+    {
+     "kind": "neck",
+     "area": 12799,
+     "centroids_norm": [
+      0.536,
+      0.115
+     ],
+     "bbox": [
+      170,
+      43,
+      385,
+      193
+     ]
+    },
+    {
+     "kind": "arm",
+     "area": 11023,
+     "centroids_norm": [
+      0.113,
+      0.234
+     ],
+     "bbox": [
+      33,
+      74,
+      112,
+      273
+     ]
+    }
+   ],
+   "canvas_match": true,
+   "rgb_identical": true,
+   "alpha_changed_outside_mask": 0,
+   "outer_silhouette_intact": true,
+   "outer_silhouette_changed_px": 0,
+   "outer_silhouette_iou": 1.0,
+   "outer_contour_changed_px": 0,
+   "unintended_extra_holes": 0,
+   "fringe_ring_px": 12,
+   "boundary_edge_anchor_pct": 98.4,
+   "mask_bright_pixel_pct": 0.0,
+   "interior_lining_median_L": 68.3,
+   "silhouette_median_L": 125.3,
+   "sha256": "1366994bf36f5cd013da8ffab8a99e54d78f3fd5d5cd28011b3231c8c04b2049",
+   "orig_sha256": "1534b0b7d920d1140a669fee77e360e12057638e024853891eb225dfd6de8d0d",
+   "source_asset": "prod-parts/armor-no-belt-v1/warrior/armor_warrior_gi2.png",
+   "notes": ""
+  },
+  {
+   "file": "warrior/armor_warrior_gi3.png",
+   "class_kr": "전사",
+   "cls": "warrior",
+   "gi": 3,
+   "size": [
+    669,
+    739
+   ],
+   "mode": "RGBA",
+   "cutout_applied": true,
+   "cutout_px": 19805,
+   "cutout_ratio_of_silhouette": 0.0575,
+   "neck_px": 14289,
+   "arm_px": 5516,
+   "n_components": 2,
+   "components": [
+    {
+     "kind": "neck",
+     "area": 14289,
+     "centroids_norm": [
+      0.569,
+      0.113
+     ],
+     "bbox": [
+      242,
+      44,
+      470,
+      203
+     ]
+    },
+    {
+     "kind": "arm",
+     "area": 5516,
+     "centroids_norm": [
+      0.211,
+      0.299
+     ],
+     "bbox": [
+      102,
+      175,
+      184,
+      286
+     ]
+    }
+   ],
+   "canvas_match": true,
+   "rgb_identical": true,
+   "alpha_changed_outside_mask": 0,
+   "outer_silhouette_intact": true,
+   "outer_silhouette_changed_px": 0,
+   "outer_silhouette_iou": 1.0,
+   "outer_contour_changed_px": 0,
+   "unintended_extra_holes": 0,
+   "fringe_ring_px": 0,
+   "boundary_edge_anchor_pct": 97.5,
+   "mask_bright_pixel_pct": 0.0,
+   "interior_lining_median_L": 42.9,
+   "silhouette_median_L": 100.1,
+   "sha256": "ad44ab64166e809bc4c1c64e62b9fe77452cad2ce49cbe1b7cba6713449b2a18",
+   "orig_sha256": "a6014587020857e43f83abbce8c477d4ed6c741e278af13a3855f0d5187ce1e9",
+   "source_asset": "prod-parts/armor-no-belt-v1/warrior/armor_warrior_gi3.png",
+   "notes": ""
+  },
+  {
+   "file": "warrior/armor_warrior_gi4.png",
+   "class_kr": "전사",
+   "cls": "warrior",
+   "gi": 4,
+   "size": [
+    730,
+    791
+   ],
+   "mode": "RGBA",
+   "cutout_applied": true,
+   "cutout_px": 16219,
+   "cutout_ratio_of_silhouette": 0.0412,
+   "neck_px": 11316,
+   "arm_px": 4903,
+   "n_components": 2,
+   "components": [
+    {
+     "kind": "neck",
+     "area": 11316,
+     "centroids_norm": [
+      0.529,
+      0.061
+     ],
+     "bbox": [
+      280,
+      23,
+      483,
+      102
+     ]
+    },
+    {
+     "kind": "arm",
+     "area": 4903,
+     "centroids_norm": [
+      0.235,
+      0.334
+     ],
+     "bbox": [
+      138,
+      209,
+      210,
+      322
+     ]
+    }
+   ],
+   "canvas_match": true,
+   "rgb_identical": true,
+   "alpha_changed_outside_mask": 0,
+   "outer_silhouette_intact": true,
+   "outer_silhouette_changed_px": 0,
+   "outer_silhouette_iou": 1.0,
+   "outer_contour_changed_px": 0,
+   "unintended_extra_holes": 0,
+   "fringe_ring_px": 25,
+   "boundary_edge_anchor_pct": 96.2,
+   "mask_bright_pixel_pct": 0.0,
+   "interior_lining_median_L": 36.2,
+   "silhouette_median_L": 102.7,
+   "sha256": "cefef84a2962c1e8a9261b92c88f8d59502b7465edf51aeb3d7f3be9153e668f",
+   "orig_sha256": "b76845bbd5d6ed788f9a266976c1005b09d07af1d78bcb3f10ec9293235f0847",
+   "source_asset": "prod-parts/armor-no-belt-v1/warrior/armor_warrior_gi4.png",
+   "notes": ""
+  },
+  {
+   "file": "warrior/armor_warrior_gi5.png",
+   "class_kr": "전사",
+   "cls": "warrior",
+   "gi": 5,
+   "size": [
+    735,
+    798
+   ],
+   "mode": "RGBA",
+   "cutout_applied": true,
+   "cutout_px": 16213,
+   "cutout_ratio_of_silhouette": 0.0406,
+   "neck_px": 11376,
+   "arm_px": 4837,
+   "n_components": 2,
+   "components": [
+    {
+     "kind": "neck",
+     "area": 11376,
+     "centroids_norm": [
+      0.528,
+      0.06
+     ],
+     "bbox": [
+      280,
+      23,
+      485,
+      102
+     ]
+    },
+    {
+     "kind": "arm",
+     "area": 4837,
+     "centroids_norm": [
+      0.236,
+      0.333
+     ],
+     "bbox": [
+      140,
+      211,
+      211,
+      324
+     ]
+    }
+   ],
+   "canvas_match": true,
+   "rgb_identical": true,
+   "alpha_changed_outside_mask": 0,
+   "outer_silhouette_intact": true,
+   "outer_silhouette_changed_px": 0,
+   "outer_silhouette_iou": 1.0,
+   "outer_contour_changed_px": 0,
+   "unintended_extra_holes": 0,
+   "fringe_ring_px": 82,
+   "boundary_edge_anchor_pct": 48.5,
+   "mask_bright_pixel_pct": 0.0,
+   "interior_lining_median_L": 23.9,
+   "silhouette_median_L": 64.0,
+   "sha256": "f531f0b188e899b83dcfc83186ca65efccbeb77bdbf8a004bea058cda94d0615",
+   "orig_sha256": "8e10ab77364fab1118595d56ccb46bb412727e842cd9ac9af12f87d40977a20d",
+   "source_asset": "prod-parts/armor-no-belt-v1/warrior/armor_warrior_gi5.png",
+   "notes": ""
+  },
+  {
+   "file": "warrior/armor_warrior_gi6.png",
+   "class_kr": "전사",
+   "cls": "warrior",
+   "gi": 6,
+   "size": [
+    770,
+    862
+   ],
+   "mode": "RGBA",
+   "cutout_applied": true,
+   "cutout_px": 16190,
+   "cutout_ratio_of_silhouette": 0.0369,
+   "neck_px": 10906,
+   "arm_px": 5284,
+   "n_components": 2,
+   "components": [
+    {
+     "kind": "neck",
+     "area": 10906,
+     "centroids_norm": [
+      0.531,
+      0.062
+     ],
+     "bbox": [
+      296,
+      30,
+      508,
+      106
+     ]
+    },
+    {
+     "kind": "arm",
+     "area": 5284,
+     "centroids_norm": [
+      0.237,
+      0.331
+     ],
+     "bbox": [
+      149,
+      226,
+      221,
+      347
+     ]
+    }
+   ],
+   "canvas_match": true,
+   "rgb_identical": true,
+   "alpha_changed_outside_mask": 0,
+   "outer_silhouette_intact": true,
+   "outer_silhouette_changed_px": 0,
+   "outer_silhouette_iou": 1.0,
+   "outer_contour_changed_px": 0,
+   "unintended_extra_holes": 0,
+   "fringe_ring_px": 134,
+   "boundary_edge_anchor_pct": 40.7,
+   "mask_bright_pixel_pct": 0.0,
+   "interior_lining_median_L": 21.2,
+   "silhouette_median_L": 53.9,
+   "sha256": "07c8efe5161489f7ea4795047ad2e9c95672f9223e12f18ed6b80398d87fd232",
+   "orig_sha256": "cb810175053d3877d10225570ecde43f5a66f87549b1944af06cf3b06faa941a",
+   "source_asset": "prod-parts/armor-no-belt-v1/warrior/armor_warrior_gi6.png",
+   "notes": ""
+  },
+  {
+   "file": "warrior/armor_warrior_gi7.png",
+   "class_kr": "전사",
+   "cls": "warrior",
+   "gi": 7,
+   "size": [
+    800,
+    934
+   ],
+   "mode": "RGBA",
+   "cutout_applied": true,
+   "cutout_px": 17244,
+   "cutout_ratio_of_silhouette": 0.0355,
+   "neck_px": 11963,
+   "arm_px": 5281,
+   "n_components": 2,
+   "components": [
+    {
+     "kind": "neck",
+     "area": 11963,
+     "centroids_norm": [
+      0.542,
+      0.089
+     ],
+     "bbox": [
+      318,
+      55,
+      532,
+      172
+     ]
+    },
+    {
+     "kind": "arm",
+     "area": 5281,
+     "centroids_norm": [
+      0.251,
+      0.341
+     ],
+     "bbox": [
+      167,
+      268,
+      241,
+      378
+     ]
+    }
+   ],
+   "canvas_match": true,
+   "rgb_identical": true,
+   "alpha_changed_outside_mask": 0,
+   "outer_silhouette_intact": true,
+   "outer_silhouette_changed_px": 0,
+   "outer_silhouette_iou": 1.0,
+   "outer_contour_changed_px": 0,
+   "unintended_extra_holes": 0,
+   "fringe_ring_px": 39,
+   "boundary_edge_anchor_pct": 76.5,
+   "mask_bright_pixel_pct": 0.03,
+   "interior_lining_median_L": 19.1,
+   "silhouette_median_L": 55.9,
+   "sha256": "cb17c4bc5f4316148700431dd60307cb2255df48d62a3603b8e69f62c59cb1d6",
+   "orig_sha256": "09358f4423aaa726bf2dbccb09312fdd3a0bda9ef2771e5681c1d6061c5f23f4",
+   "source_asset": "prod-parts/armor-no-belt-v1/warrior/armor_warrior_gi7.png",
+   "notes": ""
+  },
+  {
+   "file": "warrior/armor_warrior_gi8.png",
+   "class_kr": "전사",
+   "cls": "warrior",
+   "gi": 8,
+   "size": [
+    938,
+    973
+   ],
+   "mode": "RGBA",
+   "cutout_applied": true,
+   "cutout_px": 13287,
+   "cutout_ratio_of_silhouette": 0.0251,
+   "neck_px": 10757,
+   "arm_px": 2530,
+   "n_components": 2,
+   "components": [
+    {
+     "kind": "neck",
+     "area": 10757,
+     "centroids_norm": [
+      0.538,
+      0.123
+     ],
+     "bbox": [
+      392,
+      93,
+      602,
+      203
+     ]
+    },
+    {
+     "kind": "arm",
+     "area": 2530,
+     "centroids_norm": [
+      0.302,
+      0.375
+     ],
+     "bbox": [
+      256,
+      308,
+      310,
+      415
+     ]
+    }
+   ],
+   "canvas_match": true,
+   "rgb_identical": true,
+   "alpha_changed_outside_mask": 0,
+   "outer_silhouette_intact": true,
+   "outer_silhouette_changed_px": 0,
+   "outer_silhouette_iou": 1.0,
+   "outer_contour_changed_px": 0,
+   "unintended_extra_holes": 0,
+   "fringe_ring_px": 1,
+   "boundary_edge_anchor_pct": 92.1,
+   "mask_bright_pixel_pct": 0.2,
+   "interior_lining_median_L": 74.6,
+   "silhouette_median_L": 139.7,
+   "sha256": "8d03e070594153a9a159bea13afd18d050d90af5b935f4a0578214e35d051832",
+   "orig_sha256": "5c591f3f86675eacdaa2143019dced0049b52c0bd0608b5f08a5cd00ad25aa35",
+   "source_asset": "prod-parts/armor-no-belt-v1/warrior/armor_warrior_gi8.png",
+   "notes": ""
+  },
+  {
+   "file": "warrior/armor_warrior_gi9.png",
+   "class_kr": "전사",
+   "cls": "warrior",
+   "gi": 9,
+   "size": [
+    944,
+    984
+   ],
+   "mode": "RGBA",
+   "cutout_applied": true,
+   "cutout_px": 13813,
+   "cutout_ratio_of_silhouette": 0.0256,
+   "neck_px": 11085,
+   "arm_px": 2728,
+   "n_components": 2,
+   "components": [
+    {
+     "kind": "neck",
+     "area": 11085,
+     "centroids_norm": [
+      0.538,
+      0.129
+     ],
+     "bbox": [
+      394,
+      100,
+      606,
+      212
+     ]
+    },
+    {
+     "kind": "arm",
+     "area": 2728,
+     "centroids_norm": [
+      0.303,
+      0.379
+     ],
+     "bbox": [
+      257,
+      316,
+      314,
+      425
+     ]
+    }
+   ],
+   "canvas_match": true,
+   "rgb_identical": true,
+   "alpha_changed_outside_mask": 0,
+   "outer_silhouette_intact": true,
+   "outer_silhouette_changed_px": 0,
+   "outer_silhouette_iou": 1.0,
+   "outer_contour_changed_px": 0,
+   "unintended_extra_holes": 0,
+   "fringe_ring_px": 45,
+   "boundary_edge_anchor_pct": 69.3,
+   "mask_bright_pixel_pct": 19.92,
+   "interior_lining_median_L": 41.8,
+   "silhouette_median_L": 104.2,
+   "sha256": "91228d9a3a9789246e732c53c2eefeebdce774f7b5d5eb1be6c6e1cc2e670f43",
+   "orig_sha256": "7c2247b3abff2097826f04b8f212d86e2803147915a860cae38ccd92a9099c0f",
+   "source_asset": "prod-parts/armor-no-belt-v1/warrior/armor_warrior_gi9.png",
+   "notes": ""
+  }
+ ],
+ "summary": {
+  "total": 10,
+  "cutout_applied": 10,
+  "neck_cut": 10,
+  "arm_cut": 10,
+  "tile_sum": {
+   "cutout_px": 181531,
+   "neck_px": 118806,
+   "arm_px": 62725
+  },
+  "all_pass": true
+ }
+}

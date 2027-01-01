@@ -1,0 +1,660 @@
+{
+ "pack": "prod-parts/armor-neck-cutout/archer",
+ "class": "archer",
+ "class_kr": "궁수",
+ "count": 10,
+ "pieces": [
+  {
+   "file": "archer/armor_archer_gi0.png",
+   "class_kr": "궁수",
+   "cls": "archer",
+   "gi": 0,
+   "size": [
+    513,
+    645
+   ],
+   "mode": "RGBA",
+   "cutout_applied": true,
+   "cutout_px": 22019,
+   "cutout_ratio_of_silhouette": 0.0895,
+   "neck_px": 12223,
+   "arm_px": 9796,
+   "n_components": 2,
+   "components": [
+    {
+     "kind": "neck",
+     "area": 12223,
+     "centroids_norm": [
+      0.526,
+      0.106
+     ],
+     "bbox": [
+      149,
+      30,
+      352,
+      176
+     ]
+    },
+    {
+     "kind": "arm",
+     "area": 9796,
+     "centroids_norm": [
+      0.114,
+      0.233
+     ],
+     "bbox": [
+      31,
+      68,
+      109,
+      251
+     ]
+    }
+   ],
+   "canvas_match": true,
+   "rgb_identical": true,
+   "alpha_changed_outside_mask": 0,
+   "outer_silhouette_intact": true,
+   "outer_silhouette_changed_px": 0,
+   "outer_silhouette_iou": 1.0,
+   "outer_contour_changed_px": 0,
+   "unintended_extra_holes": 0,
+   "fringe_ring_px": 107,
+   "boundary_edge_anchor_pct": 89.7,
+   "mask_bright_pixel_pct": 0.0,
+   "interior_lining_median_L": 52.3,
+   "silhouette_median_L": 91.0,
+   "sha256": "aef7c15465f72e10692a0e22c3342ed405441f80e7b7de5274a3f00adb9c2928",
+   "orig_sha256": "efdcadfb0c12bc5ada5f128a5b14d57e6f6b7b6ba69fc733cacbdd04a03a405e",
+   "source_asset": "prod-parts/armor-no-belt-v1/archer/armor_archer_gi0.png",
+   "notes": ""
+  },
+  {
+   "file": "archer/armor_archer_gi1.png",
+   "class_kr": "궁수",
+   "cls": "archer",
+   "gi": 1,
+   "size": [
+    537,
+    675
+   ],
+   "mode": "RGBA",
+   "cutout_applied": true,
+   "cutout_px": 23458,
+   "cutout_ratio_of_silhouette": 0.0861,
+   "neck_px": 12980,
+   "arm_px": 10478,
+   "n_components": 2,
+   "components": [
+    {
+     "kind": "neck",
+     "area": 12980,
+     "centroids_norm": [
+      0.53,
+      0.11
+     ],
+     "bbox": [
+      156,
+      34,
+      370,
+      185
+     ]
+    },
+    {
+     "kind": "arm",
+     "area": 10478,
+     "centroids_norm": [
+      0.117,
+      0.234
+     ],
+     "bbox": [
+      35,
+      70,
+      111,
+      263
+     ]
+    }
+   ],
+   "canvas_match": true,
+   "rgb_identical": true,
+   "alpha_changed_outside_mask": 0,
+   "outer_silhouette_intact": true,
+   "outer_silhouette_changed_px": 0,
+   "outer_silhouette_iou": 1.0,
+   "outer_contour_changed_px": 0,
+   "unintended_extra_holes": 0,
+   "fringe_ring_px": 64,
+   "boundary_edge_anchor_pct": 96.4,
+   "mask_bright_pixel_pct": 0.0,
+   "interior_lining_median_L": 49.8,
+   "silhouette_median_L": 86.1,
+   "sha256": "73b8438849b10f43aac9528d282ac6e04ed1978955a470916ec7083ec87cbf4a",
+   "orig_sha256": "56e399320e726ea91c9f744199bb19da7bade301df9274bb683d70f3a4bba274",
+   "source_asset": "prod-parts/armor-no-belt-v1/archer/armor_archer_gi1.png",
+   "notes": ""
+  },
+  {
+   "file": "archer/armor_archer_gi2.png",
+   "class_kr": "궁수",
+   "cls": "archer",
+   "gi": 2,
+   "size": [
+    619,
+    706
+   ],
+   "mode": "RGBA",
+   "cutout_applied": true,
+   "cutout_px": 21006,
+   "cutout_ratio_of_silhouette": 0.0686,
+   "neck_px": 13820,
+   "arm_px": 7186,
+   "n_components": 2,
+   "components": [
+    {
+     "kind": "neck",
+     "area": 13820,
+     "centroids_norm": [
+      0.561,
+      0.11
+     ],
+     "bbox": [
+      214,
+      37,
+      434,
+      193
+     ]
+    },
+    {
+     "kind": "arm",
+     "area": 7186,
+     "centroids_norm": [
+      0.194,
+      0.279
+     ],
+     "bbox": [
+      84,
+      143,
+      165,
+      273
+     ]
+    }
+   ],
+   "canvas_match": true,
+   "rgb_identical": true,
+   "alpha_changed_outside_mask": 0,
+   "outer_silhouette_intact": true,
+   "outer_silhouette_changed_px": 0,
+   "outer_silhouette_iou": 1.0,
+   "outer_contour_changed_px": 0,
+   "unintended_extra_holes": 0,
+   "fringe_ring_px": 19,
+   "boundary_edge_anchor_pct": 99.3,
+   "mask_bright_pixel_pct": 0.0,
+   "interior_lining_median_L": 47.8,
+   "silhouette_median_L": 86.3,
+   "sha256": "9e07af123bf832e476a565afaf12f117a40c30ca498c5c9c3612c60c92ea5664",
+   "orig_sha256": "a27867c50a369894cf7ccb82308ec1bf9cf20d398eacb2d408b7c32a0ec7d176",
+   "source_asset": "prod-parts/armor-no-belt-v1/archer/armor_archer_gi2.png",
+   "notes": ""
+  },
+  {
+   "file": "archer/armor_archer_gi3.png",
+   "class_kr": "궁수",
+   "cls": "archer",
+   "gi": 3,
+   "size": [
+    666,
+    736
+   ],
+   "mode": "RGBA",
+   "cutout_applied": true,
+   "cutout_px": 21960,
+   "cutout_ratio_of_silhouette": 0.065,
+   "neck_px": 14906,
+   "arm_px": 7054,
+   "n_components": 2,
+   "components": [
+    {
+     "kind": "neck",
+     "area": 14906,
+     "centroids_norm": [
+      0.56,
+      0.111
+     ],
+     "bbox": [
+      232,
+      39,
+      464,
+      200
+     ]
+    },
+    {
+     "kind": "arm",
+     "area": 7054,
+     "centroids_norm": [
+      0.206,
+      0.286
+     ],
+     "bbox": [
+      100,
+      159,
+      182,
+      287
+     ]
+    }
+   ],
+   "canvas_match": true,
+   "rgb_identical": true,
+   "alpha_changed_outside_mask": 0,
+   "outer_silhouette_intact": true,
+   "outer_silhouette_changed_px": 0,
+   "outer_silhouette_iou": 1.0,
+   "outer_contour_changed_px": 0,
+   "unintended_extra_holes": 0,
+   "fringe_ring_px": 75,
+   "boundary_edge_anchor_pct": 89.6,
+   "mask_bright_pixel_pct": 0.0,
+   "interior_lining_median_L": 39.6,
+   "silhouette_median_L": 83.0,
+   "sha256": "c957fda91e7327197448b56e40fa123c1cd7c498db0c56ff15800143320a2bfa",
+   "orig_sha256": "a57ad21c2dc56c0ebdd6576a2d0131cb09d15f3353a1aa21cfdde856d1fad0f7",
+   "source_asset": "prod-parts/armor-no-belt-v1/archer/armor_archer_gi3.png",
+   "notes": ""
+  },
+  {
+   "file": "archer/armor_archer_gi4.png",
+   "class_kr": "궁수",
+   "cls": "archer",
+   "gi": 4,
+   "size": [
+    714,
+    769
+   ],
+   "mode": "RGBA",
+   "cutout_applied": true,
+   "cutout_px": 13938,
+   "cutout_ratio_of_silhouette": 0.0367,
+   "neck_px": 7222,
+   "arm_px": 6716,
+   "n_components": 2,
+   "components": [
+    {
+     "kind": "neck",
+     "area": 7222,
+     "centroids_norm": [
+      0.558,
+      0.085
+     ],
+     "bbox": [
+      270,
+      46,
+      481,
+      141
+     ]
+    },
+    {
+     "kind": "arm",
+     "area": 6716,
+     "centroids_norm": [
+      0.222,
+      0.297
+     ],
+     "bbox": [
+      119,
+      167,
+      199,
+      301
+     ]
+    }
+   ],
+   "canvas_match": true,
+   "rgb_identical": true,
+   "alpha_changed_outside_mask": 0,
+   "outer_silhouette_intact": true,
+   "outer_silhouette_changed_px": 0,
+   "outer_silhouette_iou": 1.0,
+   "outer_contour_changed_px": 0,
+   "unintended_extra_holes": 0,
+   "fringe_ring_px": 36,
+   "boundary_edge_anchor_pct": 94.6,
+   "mask_bright_pixel_pct": 0.0,
+   "interior_lining_median_L": 33.1,
+   "silhouette_median_L": 87.2,
+   "sha256": "23602d87ec80bcbce6c87b7cfae5c22cd49f9e7ffee9cd88b00f1d5eb4a1b777",
+   "orig_sha256": "48ea6633dc0064e49d739ccd70f459c50477e3335f86e514f91ccda6a1d15bef",
+   "source_asset": "prod-parts/armor-no-belt-v1/archer/armor_archer_gi4.png",
+   "notes": ""
+  },
+  {
+   "file": "archer/armor_archer_gi5.png",
+   "class_kr": "궁수",
+   "cls": "archer",
+   "gi": 5,
+   "size": [
+    741,
+    797
+   ],
+   "mode": "RGBA",
+   "cutout_applied": true,
+   "cutout_px": 18736,
+   "cutout_ratio_of_silhouette": 0.0458,
+   "neck_px": 11494,
+   "arm_px": 7242,
+   "n_components": 2,
+   "components": [
+    {
+     "kind": "neck",
+     "area": 11494,
+     "centroids_norm": [
+      0.542,
+      0.07
+     ],
+     "bbox": [
+      261,
+      24,
+      499,
+      144
+     ]
+    },
+    {
+     "kind": "arm",
+     "area": 7242,
+     "centroids_norm": [
+      0.219,
+      0.296
+     ],
+     "bbox": [
+      121,
+      172,
+      205,
+      312
+     ]
+    }
+   ],
+   "canvas_match": true,
+   "rgb_identical": true,
+   "alpha_changed_outside_mask": 0,
+   "outer_silhouette_intact": true,
+   "outer_silhouette_changed_px": 0,
+   "outer_silhouette_iou": 1.0,
+   "outer_contour_changed_px": 0,
+   "unintended_extra_holes": 0,
+   "fringe_ring_px": 128,
+   "boundary_edge_anchor_pct": 47.5,
+   "mask_bright_pixel_pct": 0.75,
+   "interior_lining_median_L": 21.2,
+   "silhouette_median_L": 60.3,
+   "sha256": "1cf566311b2b559af41301572393a1927b308ce14e4fc83cdf89d0fd59a60429",
+   "orig_sha256": "a2357723b4a88fa140999c48baeabeee206103d82528b4a2207894d65187e898",
+   "source_asset": "prod-parts/armor-no-belt-v1/archer/armor_archer_gi5.png",
+   "notes": ""
+  },
+  {
+   "file": "archer/armor_archer_gi6.png",
+   "class_kr": "궁수",
+   "cls": "archer",
+   "gi": 6,
+   "size": [
+    796,
+    846
+   ],
+   "mode": "RGBA",
+   "cutout_applied": true,
+   "cutout_px": 20534,
+   "cutout_ratio_of_silhouette": 0.0449,
+   "neck_px": 12781,
+   "arm_px": 7753,
+   "n_components": 2,
+   "components": [
+    {
+     "kind": "neck",
+     "area": 12781,
+     "centroids_norm": [
+      0.537,
+      0.069
+     ],
+     "bbox": [
+      282,
+      25,
+      529,
+      150
+     ]
+    },
+    {
+     "kind": "arm",
+     "area": 7753,
+     "centroids_norm": [
+      0.224,
+      0.293
+     ],
+     "bbox": [
+      137,
+      180,
+      222,
+      325
+     ]
+    }
+   ],
+   "canvas_match": true,
+   "rgb_identical": true,
+   "alpha_changed_outside_mask": 0,
+   "outer_silhouette_intact": true,
+   "outer_silhouette_changed_px": 0,
+   "outer_silhouette_iou": 1.0,
+   "outer_contour_changed_px": 0,
+   "unintended_extra_holes": 0,
+   "fringe_ring_px": 30,
+   "boundary_edge_anchor_pct": 60.0,
+   "mask_bright_pixel_pct": 11.27,
+   "interior_lining_median_L": 19.9,
+   "silhouette_median_L": 55.9,
+   "sha256": "cecaed995b2f9c9438377fdc7e2b9d79a661ffdd48ca1d00f06503dad6fb5d07",
+   "orig_sha256": "8a7e10b08e3815c7d81480ad5c1c3f28900464d6cb1c38f70f7233c4654f8298",
+   "source_asset": "prod-parts/armor-no-belt-v1/archer/armor_archer_gi6.png",
+   "notes": ""
+  },
+  {
+   "file": "archer/armor_archer_gi7.png",
+   "class_kr": "궁수",
+   "cls": "archer",
+   "gi": 7,
+   "size": [
+    824,
+    920
+   ],
+   "mode": "RGBA",
+   "cutout_applied": true,
+   "cutout_px": 17275,
+   "cutout_ratio_of_silhouette": 0.033,
+   "neck_px": 9144,
+   "arm_px": 8131,
+   "n_components": 2,
+   "components": [
+    {
+     "kind": "neck",
+     "area": 9144,
+     "centroids_norm": [
+      0.552,
+      0.093
+     ],
+     "bbox": [
+      316,
+      60,
+      545,
+      176
+     ]
+    },
+    {
+     "kind": "arm",
+     "area": 8131,
+     "centroids_norm": [
+      0.227,
+      0.301
+     ],
+     "bbox": [
+      144,
+      209,
+      232,
+      355
+     ]
+    }
+   ],
+   "canvas_match": true,
+   "rgb_identical": true,
+   "alpha_changed_outside_mask": 0,
+   "outer_silhouette_intact": true,
+   "outer_silhouette_changed_px": 0,
+   "outer_silhouette_iou": 1.0,
+   "outer_contour_changed_px": 0,
+   "unintended_extra_holes": 0,
+   "fringe_ring_px": 165,
+   "boundary_edge_anchor_pct": 44.4,
+   "mask_bright_pixel_pct": 0.0,
+   "interior_lining_median_L": 17.9,
+   "silhouette_median_L": 55.2,
+   "sha256": "a47ac202c0397dc2cdfdcc83e2d01b3a30218257fa316811137819cbc3372063",
+   "orig_sha256": "f312a19c33b15473d5b9bfd61712f19018b14eb1bb73418f673968d9006e1ec2",
+   "source_asset": "prod-parts/armor-no-belt-v1/archer/armor_archer_gi7.png",
+   "notes": ""
+  },
+  {
+   "file": "archer/armor_archer_gi8.png",
+   "class_kr": "궁수",
+   "cls": "archer",
+   "gi": 8,
+   "size": [
+    908,
+    974
+   ],
+   "mode": "RGBA",
+   "cutout_applied": true,
+   "cutout_px": 19423,
+   "cutout_ratio_of_silhouette": 0.0347,
+   "neck_px": 13221,
+   "arm_px": 6202,
+   "n_components": 2,
+   "components": [
+    {
+     "kind": "neck",
+     "area": 13221,
+     "centroids_norm": [
+      0.542,
+      0.13
+     ],
+     "bbox": [
+      345,
+      90,
+      594,
+      228
+     ]
+    },
+    {
+     "kind": "arm",
+     "area": 6202,
+     "centroids_norm": [
+      0.27,
+      0.348
+     ],
+     "bbox": [
+      203,
+      259,
+      282,
+      410
+     ]
+    }
+   ],
+   "canvas_match": true,
+   "rgb_identical": true,
+   "alpha_changed_outside_mask": 0,
+   "outer_silhouette_intact": true,
+   "outer_silhouette_changed_px": 0,
+   "outer_silhouette_iou": 1.0,
+   "outer_contour_changed_px": 0,
+   "unintended_extra_holes": 0,
+   "fringe_ring_px": 60,
+   "boundary_edge_anchor_pct": 89.4,
+   "mask_bright_pixel_pct": 0.0,
+   "interior_lining_median_L": 48.1,
+   "silhouette_median_L": 138.0,
+   "sha256": "2ddbf93f8157050ef7d49745822d3845818094591d80d9ebcb3c0fc7c82ab746",
+   "orig_sha256": "8b456f1c69c42af14d2fa1ede5aac4135f435388aa936851c0993e1b889f69f5",
+   "source_asset": "prod-parts/armor-no-belt-v1/archer/armor_archer_gi8.png",
+   "notes": ""
+  },
+  {
+   "file": "archer/armor_archer_gi9.png",
+   "class_kr": "궁수",
+   "cls": "archer",
+   "gi": 9,
+   "size": [
+    912,
+    986
+   ],
+   "mode": "RGBA",
+   "cutout_applied": true,
+   "cutout_px": 14210,
+   "cutout_ratio_of_silhouette": 0.025,
+   "neck_px": 8984,
+   "arm_px": 5226,
+   "n_components": 2,
+   "components": [
+    {
+     "kind": "neck",
+     "area": 8984,
+     "centroids_norm": [
+      0.556,
+      0.151
+     ],
+     "bbox": [
+      368,
+      123,
+      597,
+      238
+     ]
+    },
+    {
+     "kind": "arm",
+     "area": 5226,
+     "centroids_norm": [
+      0.27,
+      0.353
+     ],
+     "bbox": [
+      209,
+      272,
+      279,
+      418
+     ]
+    }
+   ],
+   "canvas_match": true,
+   "rgb_identical": true,
+   "alpha_changed_outside_mask": 0,
+   "outer_silhouette_intact": true,
+   "outer_silhouette_changed_px": 0,
+   "outer_silhouette_iou": 1.0,
+   "outer_contour_changed_px": 0,
+   "unintended_extra_holes": 0,
+   "fringe_ring_px": 68,
+   "boundary_edge_anchor_pct": 93.5,
+   "mask_bright_pixel_pct": 0.0,
+   "interior_lining_median_L": 46.1,
+   "silhouette_median_L": 121.0,
+   "sha256": "fca8afd104426be1db61cec1c9937707971f693badb97ff2a6f9bbc8730e3527",
+   "orig_sha256": "8178527ba7f3c13276b8bd158983ff7ace0ab3867473b1ec47633586cb906105",
+   "source_asset": "prod-parts/armor-no-belt-v1/archer/armor_archer_gi9.png",
+   "notes": ""
+  }
+ ],
+ "summary": {
+  "total": 10,
+  "cutout_applied": 10,
+  "neck_cut": 10,
+  "arm_cut": 10,
+  "tile_sum": {
+   "cutout_px": 192559,
+   "neck_px": 116775,
+   "arm_px": 75784
+  },
+  "all_pass": true
+ }
+}
