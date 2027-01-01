@@ -1,0 +1,249 @@
+{
+ "title": "여캐 앞머리 눈 찌름 수정 4장 (female-hair-front-trim)",
+ "game": "심연의 파편 : 균열 키우기",
+ "created": "2027-01-01",
+ "branch_suggestion": "art/female-hair-front-trim",
+ "base": {
+  "repo": "hyeongi-kim/abyss-shards-ota",
+  "main_commit": "4da0aadc9b09ed152a96bbf413d08bd4745b60e9",
+  "source_dir": "v2/hero/rig/",
+  "source_sha256": {
+   "f_hair_front.png": "f15ccdc48e248802034f49f8a55cac7f127b62f537d708f6e812896c21bed6ad",
+   "f_head_helm_idle.png": "7001612a5d66822c5c3957cfd8ef77f4285f533d443522d8630394a499be56e9",
+   "f_head_helm_attack.png": "d9a618bc3bdb14b638d25e250cd7871b65482186f86d63259a94488bdc5ed39b",
+   "f_head_helm_hit.png": "f83a2fd8ff328793985ac58bf489a86f7b63842969a23b5b894e24565f8ece3a"
+  }
+ },
+ "canvas": [
+  264,
+  269
+ ],
+ "mode": "RGBA",
+ "origin": [
+  136.12,
+  252.96
+ ],
+ "files": {
+  "f_hair_front.png": {
+   "path": "prod-parts/female-hair-front-trim/f_hair_front.png",
+   "size": [
+    264,
+    269
+   ],
+   "mode": "RGBA",
+   "sha256": "1cab294ffb1799501ac2a02099a6e30b0db54892915ae184b5a5172d5ff9e0d0",
+   "bytes": 62901,
+   "bbox": [
+    4,
+    3,
+    250,
+    239
+   ],
+   "leftover_chroma_px": 0,
+   "spill_px": 0,
+   "edge_px": 1910,
+   "fringe_px": 0,
+   "edge_keyness_p90": 5.0,
+   "changed_px_vs_main": 2279,
+   "removed_px_vs_main": 1812,
+   "changed_bbox_vs_main": [
+    80,
+    136,
+    228,
+    227
+   ],
+   "changed_px_center_columns_120_170": 0,
+   "changed_px_above_y130": 0
+  },
+  "f_head_helm_idle.png": {
+   "path": "prod-parts/female-hair-front-trim/f_head_helm_idle.png",
+   "size": [
+    264,
+    269
+   ],
+   "mode": "RGBA",
+   "sha256": "3f5ec7290c8adb32d9fa124b51168b5b724979bb61b15eac3cc63c326eb0f209",
+   "bytes": 71918,
+   "bbox": [
+    20,
+    17,
+    241,
+    267
+   ],
+   "leftover_chroma_px": 0,
+   "spill_px": 0,
+   "edge_px": 1159,
+   "fringe_px": 0,
+   "edge_keyness_p90": -1.0,
+   "changed_px_vs_main": 2273,
+   "removed_px_vs_main": 0,
+   "changed_bbox_vs_main": [
+    80,
+    136,
+    228,
+    227
+   ],
+   "changed_px_center_columns_120_170": 0,
+   "changed_px_above_y130": 0
+  },
+  "f_head_helm_attack.png": {
+   "path": "prod-parts/female-hair-front-trim/f_head_helm_attack.png",
+   "size": [
+    264,
+    269
+   ],
+   "mode": "RGBA",
+   "sha256": "6f6bd556cdf9af9db512a596357ed2d3a9c72abcc3e51920a7008cf2c1261b00",
+   "bytes": 75859,
+   "bbox": [
+    20,
+    17,
+    241,
+    267
+   ],
+   "leftover_chroma_px": 0,
+   "spill_px": 0,
+   "edge_px": 1159,
+   "fringe_px": 0,
+   "edge_keyness_p90": 0.2,
+   "changed_px_vs_main": 2273,
+   "removed_px_vs_main": 0,
+   "changed_bbox_vs_main": [
+    80,
+    136,
+    228,
+    227
+   ],
+   "changed_px_center_columns_120_170": 0,
+   "changed_px_above_y130": 0
+  },
+  "f_head_helm_hit.png": {
+   "path": "prod-parts/female-hair-front-trim/f_head_helm_hit.png",
+   "size": [
+    264,
+    269
+   ],
+   "mode": "RGBA",
+   "sha256": "f4860300af576c753356f0c7cce1d5f68de431ea3d2512af9db68e19f2e82acb",
+   "bytes": 73347,
+   "bbox": [
+    20,
+    17,
+    241,
+    267
+   ],
+   "leftover_chroma_px": 0,
+   "spill_px": 0,
+   "edge_px": 1159,
+   "fringe_px": 0,
+   "edge_keyness_p90": 0.0,
+   "changed_px_vs_main": 2276,
+   "removed_px_vs_main": 0,
+   "changed_bbox_vs_main": [
+    80,
+    136,
+    228,
+    227
+   ],
+   "changed_px_center_columns_120_170": 0,
+   "changed_px_above_y130": 0
+  }
+ },
+ "spec_checks": {
+  "canvas_264x269_rgba": "4/4",
+  "origin": "unchanged [136.12, 252.96]",
+  "leftover_chroma_px": "0 / 0 / 0 / 0",
+  "spill_px": "0 / 0 / 0 / 0",
+  "bright_fringe_px": "0 / 0 / 0 / 0",
+  "center_columns_changed_px": 0,
+  "above_y130_changed_px": 0,
+  "islands_added": 0,
+  "helm_fit_protrude_px": {
+   "f_head_helm_idle|helm": 0,
+   "f_head_helm_idle|helm_rogue": 0,
+   "f_head_helm_idle|helm_archer": 0,
+   "f_head_helm_idle|helm_mage": 0,
+   "f_head_helm_attack|helm": 0,
+   "f_head_helm_attack|helm_rogue": 0,
+   "f_head_helm_attack|helm_archer": 0,
+   "f_head_helm_attack|helm_mage": 0,
+   "f_head_helm_hit|helm": 0,
+   "f_head_helm_hit|helm_rogue": 0,
+   "f_head_helm_hit|helm_archer": 0,
+   "f_head_helm_hit|helm_mage": 0
+  }
+ },
+ "eye_clearance_qa": {
+  "per_expression": {
+   "idle": {
+    "feature_px": 2556,
+    "hair_over_eyes_before_px": 386,
+    "hair_over_eyes_after_px": 0
+   },
+   "attack": {
+    "feature_px": 2386,
+    "hair_over_eyes_before_px": 310,
+    "hair_over_eyes_after_px": 0
+   },
+   "hit": {
+    "feature_px": 1255,
+    "hair_over_eyes_before_px": 185,
+    "hair_over_eyes_after_px": 0
+   }
+  },
+  "hair_front_vs_eye_feature_union": {
+   "dilate_0px": {
+    "before_px": 538,
+    "after_px": 0,
+    "after_solid_px": 0
+   },
+   "dilate_1px": {
+    "before_px": 739,
+    "after_px": 0,
+    "after_solid_px": 0
+   },
+   "dilate_2px": {
+    "before_px": 947,
+    "after_px": 2,
+    "after_solid_px": 0
+   }
+  }
+ },
+ "alpha_consistency": {
+  "alpha_diff_idle_attack": 0,
+  "alpha_diff_idle_hit": 0,
+  "alpha_diff_attack_hit": 0,
+  "orig_alpha_diff_idle_attack": 0,
+  "orig_alpha_diff_idle_hit": 0,
+  "orig_alpha_diff_attack_hit": 0
+ },
+ "reference_lines": {
+  "center_bangs_lowest_y": 137,
+  "left_brow_top_y": 152,
+  "right_brow_top_y": 158,
+  "left_eye_top_y": 170,
+  "left_eye_bbox": [
+   84,
+   170,
+   141,
+   213
+  ],
+  "right_eye_bbox": [
+   181,
+   177,
+   217,
+   217
+  ],
+  "note": "중앙 앞머리 끝(y<=137)은 원본부터 눈썹 상단(y=152) 위 15px 이상 여유. 실제 눈 찌름은 양옆 사이드 락 안쪽 가닥이 눈 영역을 덮은 것."
+ },
+ "edit_details": {
+  "method": "pixel-level alpha trim on f_hair_front.png (sub-pixel cut curve, 1px AA) + re-ink along new cut edges (outline #311411, 2px + 1px transition, thinned where flush with the face silhouette) + edge colour bleed; f_head_helm_* regenerated with the exact original build pipeline (face + edited hair, helm opening clip, feather, bleed) which reproduces the current main files byte-exact.",
+  "left_cut": "xL(y): removes inner spike (y170-181 reaching x96 -> now x~82) and pulls lower flare to x~85-86 (y200-215) so the left eye + hit tear stay clear; rejoins original tip silhouette at y224+.",
+  "right_cut": "xR(y): removes the diagonal sweep covering the right brow/eye (x206@180 -> x171@224) — edge retreats from the temple (y136-164) to the face silhouette (y164-216, flush behind face outline) and sweeps back under the eye (y216-224) into the original lower strand tips. Lower lock tips below y224 kept.",
+  "kept": "head top, back hair, center bangs (unchanged, already end y129-137 above brows), outer side-lock silhouette and jaw-level tips, colours/shading, outline thickness, canvas/origin."
+ },
+ "notes": [
+  "brief의 \"중앙 앞머리\" 진단과 달리 실제 눈을 덮은 것은 양옆 사이드 락의 안쪽 가닥이었음(위 reference_lines 참고). 스크린샷(궁수·도적 여) 및 게임 index.html drawCharacter 레이어(head_helm + helm) 합성으로 확인.",
+  "f_head_helm_* 3장은 수정한 f_hair_front 로부터 원본 파이프라인을 그대로 재실행해 생성(편집 영역 밖 픽셀 100% 동일)."
+ ]
+}
