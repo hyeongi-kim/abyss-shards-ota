@@ -2995,7 +2995,7 @@ window.HERO_RIG = (function () {
   //   hair:true = 모자 속 head_helm_<표정>(앞머리 포함) 사용 / hair:false = 맨얼굴(face_<표정>) 사용 — 모자 아래로 머리카락이 삐져나오지 않게.
   const HELM_FIT = {
     helm:        { H: 314, ax: 0.60784, ay: 0.76433, hair: true  },   // 철갑(전사) — 기존 기준 유지
-    helm_rogue:  { H: 306, ax: 0.64593, ay: 0.68835, hair: true  },   // v1.0.24.2: 가죽 두건(도적) — 머리 위로 붕 뜨던 핏 교정(ay .755→.68835·H 300→306·ax .645→.64593): 개구부 정수리가 이마·머리통을 덮고 양 볼·귀를 감싼다
+    helm_rogue:  { H: 280, ax: 0.59400, ay: 0.73900, hair: true  },   // v1.0.24.4: 가죽 두건(도적) 사이즈 축소 — 전사 투구·마법사 모자 대비 과대·뒤로 붕 부푼 두건을 아담 밀착(H 306→280·ax .64593→.594·ay .68835→.739): 전 10등급 × 남/여 머리 삐져나옴 0px · 얼굴 특징부 가림 4937→855px(gi0/4/9 남/여 1644→298px)
     helm_archer: { H: 292, ax: 0.62000, ay: 0.76000, hair: true  },   // 경갑 깃털모자(궁수) — 살짝 조임(314→292) 유지
     helm_mage:   { H: 244, ax: 0.50000, ay: 0.94000, hair: true  },   // v1.0.20.2: 마법사 모자 — 대머리 복구(hair:true, 앞머리 head_helm) + 챙 아래 얼굴·앞머리 프레임 재조정(H 225→244·ay .96→.94, 챙 폭 ~369px)
   };
@@ -4082,6 +4082,8 @@ window.HERO_RIG = (function () {
   function prtFileOf(kind, cls, gi) {
     if (kind === 'armor') return 'armor_' + cls + '_gi' + gi + '.png';
     if (kind === 'belt') return 'belt_' + cls + '_gi' + gi + '_wear.png';
+    // v1.0.24.4: 손등 그립 파츠 — kind 뒤에 붙은 접미사(hand_back / hand_back_dagger / hand_back_tome)를 그대로 파일명에 쓴다
+    if (kind.indexOf('gloves_hand_back') === 0) return 'gloves_' + cls + '_gi' + gi + '_' + kind.slice(7) + '.png';
     const kp = kind.split('_');
     return kp[0] + '_' + cls + '_gi' + gi + '_' + kp[1] + '.png';
   }
@@ -4181,6 +4183,13 @@ window.HERO_RIG = (function () {
     const im = new Image();
     im.src = RIG_DIR + RIG[n].file;
     imgs[n] = im;
+  }
+  // v1.0.24.4: 맨손 손등 그립 파츠 3종(art/hand-back-grip) — B손(hand_fingers_b) 전용, 40×57·origin/grip 동일
+  const handBackImgs = {};
+  function handBackImg(file) {
+    let im = handBackImgs[file];
+    if (!im) { im = new Image(); im.src = RIG_DIR + file; handBackImgs[file] = im; }
+    return imgOk(im) ? im : null;
   }
   // 도끼는 리그 원본 파츠가 없어 대검 리그 지오메트리를 빌려 쓴다(폴백 파일 = great.png, 실제로는 linear10/axe_giN)
   RIG.axe = { file: 'great.png', w: 172, h: 518, origin: [85.72, 439.18], tip: [85.72, 4.18] };
@@ -4538,6 +4547,32 @@ window.HERO_RIG = (function () {
       const gr = m.grip || m.origin;
       const p = (side === 'F') ? F.gripF : F.gripB;
       const a = (side === 'F') ? FA.handF : FA.handB;
+      // v1.0.24.4: B손(근경·보조무기 손) 손등 그립 파츠 — gi0 장갑 착용 시 장갑 손등 6장(전용 분기) + 맨손 3장(무기/자세별)
+      //   · gi0 장갑: grimoire → gloves_mage_gi0_hand_back_tome / dagger_o(도적) → gloves_rogue_gi0_hand_back_dagger / 그 외 → gloves_<cls>_gi0_hand_back
+      //   · gi1~gi9 · 미존재 조합은 아래 partOvrFor 의 기존 gloves_<cls>_gi<gi>_hand.png 로 폴백
+      //   · 맨손: grimoire → hand_back_b_tome / (dagger_o · twoHand · bik>0.5) → hand_back_b_dagger / 그 외 → hand_back_b
+      if (name === 'hand_fingers_b') {
+        const _gcls = state.glovesCls || state.classId || 'warrior';
+        if (state.gloves) {
+          if (linInt(GI.gloves) === 0) {
+            let _hbk = 'gloves_hand_back';
+            if (off === 'grimoire' && _gcls === 'mage') _hbk = 'gloves_hand_back_tome';
+            else if (off === 'dagger_o' && _gcls === 'rogue') _hbk = 'gloves_hand_back_dagger';
+            const _hbim = prtReq(_hbk, _gcls, 0);
+            const _hbm = _hbim ? mipOf(_hbim) : null;
+            if (_hbm) {
+              const hw = m.w || 40, hh = m.h || 57;
+              drawPartRaw(_hbm, [(gr[0] / hw) * _hbm.w, (gr[1] / hh) * _hbm.h], p, a, kA * (hw / (_hbm.w || 1)), undefined, false, 1, true);
+              return;
+            }
+          }
+        } else {
+          const _hbf = (off === 'grimoire') ? 'hand_back_b_tome.png'
+            : ((off === 'dagger_o' || twoHand || (pose.bik || 0) > 0.5) ? 'hand_back_b_dagger.png' : 'hand_back_b.png');
+          const _him = handBackImg(_hbf);
+          if (_him) { drawRigRaw(_him, gr, p, a, kA, undefined); return; }
+        }
+      }
       const po = partOvrFor(name);
       if (po) {
         const rw = m.w || po.img.w, rh = m.h || po.img.h;
@@ -4908,6 +4943,7 @@ window.HERO_RIG = (function () {
     let n = 0;
     for (const k in linImgs) { const im = linImgs[k]; if (im && !imgOk(im)) n++; }
     for (const k in prtImgs) { const im = prtImgs[k]; if (im && !imgOk(im)) n++; }
+    for (const k in handBackImgs) { const im = handBackImgs[k]; if (im && !imgOk(im)) n++; }
     return n;
   }
   function coreReady() {
@@ -5314,7 +5350,7 @@ window.HERO_RIG = (function () {
     };
   }
   return {
-    version: '6.4.20-class4/v1.0.24.3',
+    version: '6.4.20-class4/v1.0.24.4',
     _dbgPose: _dbgPose,
     _resetLive: _resetLive,
     muzzleTip: function () { return _liveTip; },
@@ -7095,7 +7131,7 @@ window.HERO_RIG = (function () {
   function sd2ManKey(kind, style, pose, g) { if (g === 'f') return kind === 'man' ? ('man_f_' + pose) : ('man_f_' + kind + '_' + style + '_' + pose); return kind === 'man' ? ('man_m_' + pose) : ('man_' + kind + '_' + style + '_' + pose); }
   function sd2ManPath(kind, style, pose, g) { if (g === 'f') return kind === 'man' ? `v2/hero/sd2_man/f_man_${pose}.png` : `v2/hero/sd2_man/f_${kind}_${style}_${pose}.png`; return kind === 'man' ? `v2/hero/sd2_man/m_man_${pose}.png` : `v2/hero/sd2_man/m_${kind}_${style}_${pose}.png`; }
   function sd2ManLoad(kind, style, pose, g) { const k = sd2ManKey(kind, style, pose, g); if (ART_IMG[k]) return ART_IMG[k]; return artLoad(k, sd2ManPath(kind, style, pose, g)); }
-  const BUNDLE_VERSION = '1.0.24.3'; // v1.0.24.3 — 슬림 하의 gi0(pants-slim-v2 8장) + 여캐 앞머리 눈 찌름 수정 4장 통합: gi0 하의에만 PANTS_FIT 중립(gi1~gi9 기존 유지)
+  const BUNDLE_VERSION = '1.0.24.4'; // v1.0.24.4 — 4개 브랜치 통합: 여캐 앞머리 전면 재작화 4장 · 도적 두건 축소(H 306→280) · gi0 슬림 하의 knee-fix 4장 · 맨손 손등 3장 · gi0 장갑 손등 6장
   // Remote live-rate multipliers (overwritten by Supabase remote_config 'live_rates'; default 1× = offline-safe)
   const REMOTE_LIVE = { dropMult: 1, goldMult: 1, expMult: 1, eventLabel: '' };
 
