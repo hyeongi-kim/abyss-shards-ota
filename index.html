@@ -2929,8 +2929,8 @@ window.HERO_RIG = (function () {
   function deg(v) { return v * 180 / Math.PI; }
 
   // ------------------------------------------------------------ rig constants
-  // v1.0.23.0 5부위 비율 재조정(머리·팔·몸통·다리·발) — 파츠 아트·관절 길이·접지점·골반 높이를 같은 배율로 스케일해 앵커/IK 정합 100% 유지
-  const RATIO = { torso: 0.90, head: 0.87, arm: 0.94, leg: 1.16 };
+  // v1.0.23.1 [원복]: v1.0.23.0의 5부위 비율 재조정(torso 0.90/head 0.87/arm 0.94/leg 1.16)을 v1.0.22.6 기준 배율 1.0으로 되돌림 — 8부위 파츠 아트는 리그 원본과 1:1 동일 캔버스·실루엣이라 배율 1.0에서 정확히 맞고, leg 1.16이 바지를 과대하게 부풀리던 원인이었다.
+  const RATIO = { torso: 1.0, head: 1.0, arm: 1.0, leg: 1.0 };
   const kT = RATIO.torso, kH = RATIO.head, kA = RATIO.arm, kL = RATIO.leg;
   const PELVIS_LIFT = (kL - 1) * 159.7;   // 다리 길이 증가분만큼 골반을 올려 발바닥 접지선 y=0 유지
   const _sclP = (p, k) => [p[0] * k, p[1] * k];
@@ -4000,7 +4000,7 @@ window.HERO_RIG = (function () {
     const A = ALLY; if (!A) return null;
     if (name === 'torso') { const im = allyImg(A.id, 'torso'); return im ? allyFitOvr(im, 230 * kT, 0.5, 0.92783, 0, 1) : 'skip'; }
     if (name === 'helm') { const im = allyImg(A.id, 'helm'); return im ? allyFitOvr(im, 314 * kH, 0.60784, 0.76433, 0, 1) : 'skip'; }
-    if (name === 'shield') { if (!A.shield) return 'skip'; const im = allyImg(A.id, 'shield'); return im ? allyFitOvr(im, 236 * 0.90, 0.50154, 0.45763, 0, 1) : 'skip'; }
+    if (name === 'shield') { if (!A.shield) return 'skip'; const im = allyImg(A.id, 'shield'); return im ? allyFitOvr(im, 236, 0.50154, 0.45763, 0, 1) : 'skip'; }
     if (name === 'shield_back') return 'skip';
     if (name === A.weapon) { const im = allyImg(A.id, 'weapon'); if (!im) return 'skip'; const f = ALLY_WFIT[name] || SLOT[name]; return f ? allyFitOvr(im, f.H, f.fx, f.fy, f.rot || 0, f.sx || 1) : 'skip'; }
     if (name === 'dagger_o' && A.off) { const im = allyImg(A.id, 'weapon'); if (!im) return 'skip'; const f = SLOT.dagger_o; return allyFitOvr(im, f.H, f.fx, f.fy, f.rot || 0, 1); }
@@ -4219,7 +4219,7 @@ window.HERO_RIG = (function () {
       const hf = HELM_FIT[eqn];
       return { img: m, c: (hf.H * kH) / (m.h || 1), ox: hf.ax * m.w, oy: hf.ay * m.h, rot: sl.rot || 0, flipX: !!sl.flipX, sx: sl.sx || 1 };
     }
-    const _ek = (sl.eq === 'shield') ? 0.90 : ((sl.eq === 'quiver') ? kT : 1);   // v1.0.23.0: 비율 재조정에 맞춘 방패·화살통 스케일
+    const _ek = 1;   // v1.0.23.1: 방패 0.90 축소 철회(비율 v1.0.22.6 원복에 맞춰 방패·화살통 원래 크기)
     return { img: m, c: (sl.H * _ek) / (m.h || 1), ox: sl.fx * m.w, oy: sl.fy * m.h, rot: sl.rot || 0, flipX: !!sl.flipX, sx: sl.sx || 1 };
   }
   // v1.0.23.0 허리띠 wear 오버레이 — torso(armor) 위, 머리/앞팔 아래. belt-v1 실측 좌표(armor H=230 기준)를 torso 배율 kT 로 반영
@@ -4432,41 +4432,42 @@ window.HERO_RIG = (function () {
       if (RIG[wp + '_blade']) P(wp + '_blade', F.sword.p, F.sword.ang);
       else P(wp, F.sword.p, F.sword.ang);
     }
-    // ── v1.0.23.0 뒤→앞 고정 레이어 순서 (전 직업·전 모션 공통) ──────────────────────────────
-    //  ① 뒷팔(_b = 뒷어깨 armB: 보조무기·방패·마도서)  →  ② 뒷다리(thigh_b → shin_b → boot_b, 후면 톤)
-    //  → ③ pelvis(하의 속판)  →  ④ 앞다리(thigh → shin → boot)  →  ⑤ armor(순수 상의)  →  ⑥ belt(허리띠)
-    //  → ⑦ 머리(hair_back → face → hair_front → helm)  →  ⑧ 앞팔(armF: upper_arm → forearm → 손 → 무기 → 손)
-    // ① 뒷팔 (뒷어깨) — 몸통·머리·다리 뒤
-    P('upper_arm_b', F.upper_arm_B.p, F.upper_arm_B.ang);
-    P('forearm_b', F.forearm_B.p, F.forearm_B.ang);
+    // ── v1.0.23.1 레이어 순서 — v1.0.22.6 정석 복원 + 8부위 파츠(pants/belt/gloves) 유지 ──────────────
+    //  ① 원경 팔(armF·shoulderF, 주무기 손): upper_arm → forearm → 손 → 무기 → 손  (몸통·머리 뒤)
+    //  ② 다리: shin_b → boot_b → thigh_b · shin → boot → thigh  (허벅지·바지가 정강이/무릎 위를 덮는다)
+    //  ③ pelvis(하의 장착 시 속판) → torso(순수 상의) → belt(허리띠 wear)
+    //  ④ 머리(hair_back → face → hair_front → helm)
+    //  ⑤ 근경 팔(armB·shoulderB, 보조무기·방패·마도서 손): upper_arm_b → forearm_b → 손 → [보조무기|방패] → 손  (몸통·머리 앞)
+    //   · v1.0.23.0 은 앞뒤 팔(armF↔armB)과 다리 순서를 뒤집어 어깨가 몸통 위에 뜨고 방패·보조무기가 몸 뒤로 숨었다 → v1.0.22.6 순서로 복원.
+    // ① 원경 팔 — 주무기(또는 빈손)는 몸통 뒤에서 이어진다
+    P('upper_arm', F.upper_arm_F.p, F.upper_arm_F.ang);
+    P('forearm', F.forearm_F.p, F.forearm_F.ang);
     if (!twoHand) {
-      if (clawB) {
-        P(off === 'claw' ? 'claw_off' : off, F.gripB, F.forearm_B.ang + 180);
+      if (clawF) {
+        // 클로는 주먹을 숨기고 손목 관절(F.gripF)에 전완 축으로 고정한 건틀릿으로 그린다
+        P('claw', F.gripF, F.forearm_F.ang + 180);
       } else {
-        PH('hand_palm_b', 'B');
-        if (off && RIG[off]) {
-          if (off === 'grimoire') P('grimoire', F.shield.p, F.shield.ang);
-          else P(off, F.swordB.p, F.swordB.ang);
-        } else if (equip.shield) {
-          P('shield', F.shield.p, F.shield.ang);
+        PH('hand_palm', 'F');
+        if (wp && RIG[wp] && !weaponBack) {
+          P(wp, F.sword.p, F.sword.ang);
+          if (wp === 'crossbow') drawCrossbowString(F, F.sword.ang, _cbDrawK);   // 동적 시위
         }
-        PH('hand_fingers_b', 'B');
+        else if (weaponBack && wp && RIG[wp + '_hilt']) P(wp + '_hilt', F.sword.p, F.sword.ang);
+        PH('hand_fingers', 'F');
       }
     }
-    // ② 뒷다리 — thigh_b 가 shin_b·boot_b 뒤에서 이어진다(무릎 끝선 잘림 0)
+    // ② 다리 — shin+boot 먼저, 허벅지(바지)를 그 위에 그려 무릎 이음새를 덮는다
     const lb = F.legB, lf = F.legF;
-    P('thigh_b', lb.hip, lb.thigh); P('shin_b', lb.knee, lb.shin); P('boot_b', lb.ankle, lb.boot);
-    // ③ pelvis — 하의(pants) 장착 시 하의 속판, 맨몸 마네킹일 때만 기본 천 자락
-    const _pelAng = _walkHangK > 0 ? (F.pelvis.ang * 0.42 + 2.2) : F.pelvis.ang;
-    if (state.pants) {
-      if (_om !== 'move') P('pelvis', F.pelvis.p, F.pelvis.ang);
-    } else if (!ON.armor && !(ALLY && allyImg(ALLY.id, 'torso'))) P('pelvis', [F.pelvis.p[0], F.pelvis.p[1] - 2.5], _pelAng, 0.80);
-    // ④ 앞다리 — thigh → shin → boot 순 (허벅지가 정강이·부츠 위로 튀어나오지 않는다)
-    P('thigh', lf.hip, lf.thigh); P('shin', lf.knee, lf.shin); P('boot', lf.ankle, lf.boot);
-    // ⑤ armor(순수 상의) · ⑥ belt(허리띠 wear 오버레이)
+    P('shin_b', lb.knee, lb.shin); P('boot_b', lb.ankle, lb.boot); P('thigh_b', lb.hip, lb.thigh);
+    P('shin', lf.knee, lf.shin); P('boot', lf.ankle, lf.boot); P('thigh', lf.hip, lf.thigh);
+    // ③ pelvis(하의 속판 — 장착 시) → armor(순수 상의) → belt(허리띠)
+    if (state.pants && _om !== 'move') P('pelvis', F.pelvis.p, F.pelvis.ang);
     P('torso', F.torso.p, F.torso.ang);
+    const _pelAng = _walkHangK > 0 ? (F.pelvis.ang * 0.42 + 2.2) : F.pelvis.ang;
+    // 맨몸 마네킹(갑옷·하의 미착용)일 때만 기본 천 자락 — 장착 갑옷/하의 위에는 그리지 않는다(v1.0.22.6)
+    if (!state.pants && !ON.armor && !(ALLY && allyImg(ALLY.id, 'torso'))) P('pelvis', [F.pelvis.p[0], F.pelvis.p[1] - 2.5], _pelAng, 0.80);
     if (state.belt && !state.uniqueA && _om !== 'move') drawBelt(F);
-    // ⑦ 머리: hair_back -> face expression -> hair_front   (helm on: head_helm_<face> + helm)
+    // ④ 머리: hair_back -> face expression -> hair_front   (helm on: head_helm_<face> + helm)
     const face = (equip.face && RIG[equip.face]) ? equip.face : 'face_idle';
     if (ghost && ghost.noHead) {
       /* head skipped for smear ghost */
@@ -4481,9 +4482,9 @@ window.HERO_RIG = (function () {
       else P(headTok('head_helm_' + face.split('_')[1]), F.head.p, F.head.ang);
       P('helm', F.helm.p, F.helm.ang);
     }
-    // ⑧ 앞팔 (앞어깨 armF) — 주무기·양손 무기 모두 몸통·머리 앞
-    P('upper_arm', F.upper_arm_F.p, F.upper_arm_F.ang);
-    P('forearm', F.forearm_F.p, F.forearm_F.ang);
+    // ⑤ 근경 팔 (armB) — 보조무기·방패·마도서, 양손 무기는 몸통·머리 앞
+    P('upper_arm_b', F.upper_arm_B.p, F.upper_arm_B.ang);
+    P('forearm_b', F.forearm_B.p, F.forearm_B.ang);
     if (twoHand && wp && RIG[wp] && !weaponBack) {
       PH('hand_palm', 'F');
       PH('hand_palm_b', 'B');
@@ -4497,15 +4498,20 @@ window.HERO_RIG = (function () {
       PH('hand_fingers', 'F');
       PH('hand_palm_b', 'B');
       PH('hand_fingers_b', 'B');
-    } else if (clawF) {
-      P('claw', F.gripF, F.forearm_F.ang + 180);
+    } else if (clawB) {
+      P(off === 'claw' ? 'claw_off' : off, F.gripB, F.forearm_B.ang + 180);
     } else {
-      PH('hand_palm', 'F');
-      if (wp && RIG[wp] && !weaponBack) {
-        P(wp, F.sword.p, F.sword.ang);
-        if (wp === 'crossbow') drawCrossbowString(F, F.sword.ang, _cbDrawK);
-      } else if (weaponBack && wp && RIG[wp + '_hilt']) P(wp + '_hilt', F.sword.p, F.sword.ang);
-      PH('hand_fingers', 'F');
+      PH('hand_palm_b', 'B');
+      if (off && RIG[off]) {
+        if (off === 'grimoire') P('grimoire', F.shield.p, F.shield.ang);
+        else P(off, F.swordB.p, F.swordB.ang);
+        PH('hand_fingers_b', 'B');
+      } else if (equip.shield) {
+        PH('hand_fingers_b', 'B');
+        P('shield', F.shield.p, F.shield.ang);
+      } else {
+        PH('hand_fingers_b', 'B');
+      }
     }
     GA = sA; GX = sX;
   }
@@ -5178,7 +5184,7 @@ window.HERO_RIG = (function () {
     };
   }
   return {
-    version: '6.4.17-class4/v1.0.23.0',
+    version: '6.4.18-class4/v1.0.23.1',
     _dbgPose: _dbgPose,
     _resetLive: _resetLive,
     muzzleTip: function () { return _liveTip; },
@@ -6959,7 +6965,7 @@ window.HERO_RIG = (function () {
   function sd2ManKey(kind, style, pose, g) { if (g === 'f') return kind === 'man' ? ('man_f_' + pose) : ('man_f_' + kind + '_' + style + '_' + pose); return kind === 'man' ? ('man_m_' + pose) : ('man_' + kind + '_' + style + '_' + pose); }
   function sd2ManPath(kind, style, pose, g) { if (g === 'f') return kind === 'man' ? `v2/hero/sd2_man/f_man_${pose}.png` : `v2/hero/sd2_man/f_${kind}_${style}_${pose}.png`; return kind === 'man' ? `v2/hero/sd2_man/m_man_${pose}.png` : `v2/hero/sd2_man/m_${kind}_${style}_${pose}.png`; }
   function sd2ManLoad(kind, style, pose, g) { const k = sd2ManKey(kind, style, pose, g); if (ART_IMG[k]) return ART_IMG[k]; return artLoad(k, sd2ManPath(kind, style, pose, g)); }
-  const BUNDLE_VERSION = '1.0.23.0'; // v1.0.23.0 — 8부위 완전 분리(투구·갑옷·허리띠·장갑·하의·신발·무기·보조) · 갑옷=허리띠 제거 순수 상의 리터칭본(armor-no-belt) · 벨트 wear 실측 정렬 · 자체 리깅 레이어 순서 고정(뒷팔→뒷다리→pelvis→앞다리→armor→belt→머리→앞팔+무기) · 5부위 비율 재조정(torso 0.90/head 0.87/arm 0.94/leg 1.16, 접지선 유지) · 신규 4부위 10등급 드랍·고유장비 20종·소켓/보석·각성·자동분해·외형변환 연동 · 옵션 도움말(8부위 옵션·역할·등급·고유·소켓·각성·자유스탯·해금) 확장
+  const BUNDLE_VERSION = '1.0.23.1'; // v1.0.23.1 긴급 핫픽스 — v1.0.23.0 리깅 레이어 순서 꼬임 복구(앞/뒷팔·다리·방패·보조무기 순서를 v1.0.22.6 정석으로 원복: 원경 팔 armF(주무기)→다리(shin/boot→thigh)→pelvis→armor→belt→머리→근경 팔 armB(보조무기/방패)) · 5부위 비율 1.0 원복(v1.0.23.0의 torso 0.90/head 0.87/arm 0.94/leg 1.16 철회 → 과대 바지·축소 상체 해소) · 방패 0.90 축소 철회 · 8부위 파츠(pants·boots·gloves·belt) 구조는 유지
   // Remote live-rate multipliers (overwritten by Supabase remote_config 'live_rates'; default 1× = offline-safe)
   const REMOTE_LIVE = { dropMult: 1, goldMult: 1, expMult: 1, eventLabel: '' };
 
@@ -24221,7 +24227,7 @@ window.HERO_RIG = (function () {
       if (mb && mi) mb.onclick = () => { const open = mi.classList.toggle('open'); mb.setAttribute('aria-expanded', open ? 'true' : 'false'); try { playSfx('tap'); } catch (_) {} };
       // 디버그 훅 확장
       if (window.__DOT_DEBUG__) Object.assign(window.__DOT_DEBUG__, {
-        v1022: true, v1023: true, V22_VERSION: '1.0.23.0', GEM_DEFS, GEM_KEYS, UNIQUE_WEAPONS, UNIQUE_ARMORS, UNIQUE_PARTS, UNIQUE_P_BY_ID, T10_VFX, BOSS_PAT_VFX, AFFIX_POOL_BY_SLOT, DROP_SLOTS_7, normalizeSaveObject, computeStatsFor, getComputedStats, syncGearEqFromDrops, heroRigOpts, closeModal, openModal,
+        v1022: true, v1023: true, V22_VERSION: '1.0.23.1', GEM_DEFS, GEM_KEYS, UNIQUE_WEAPONS, UNIQUE_ARMORS, UNIQUE_PARTS, UNIQUE_P_BY_ID, T10_VFX, BOSS_PAT_VFX, AFFIX_POOL_BY_SLOT, DROP_SLOTS_7, normalizeSaveObject, computeStatsFor, getComputedStats, syncGearEqFromDrops, heroRigOpts, closeModal, openModal,
         rollDropItem, rerollDropAffixes, cycleSocket, dropRerollCost, addGemStock, gemStockOf, spawnT10Vfx, drawT10Vfx, pickT10Vfx, bossArtImg,
         dropIconKey, renderGearTab, renderStatTab, _cR, _cL, renderTab, defaultState, RARITY, RARITY_ORDER, GEAR_GRADES, ACTIVE_SKILLS, openGuideModal, openDropDetail, equipWeaponSetting, makeEnemyBase, step, renderSkillTab, renderDungeonTab, renderContentTab, renderGachaTab, renderSkinTab, renderQuestTab, updateHUD, heroRigEquip, ALLIES, ALLY_RIG, SKILL_VFX,
       });
