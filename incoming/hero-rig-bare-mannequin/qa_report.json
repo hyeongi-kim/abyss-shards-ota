@@ -1,0 +1,891 @@
+{
+ "torso.png": {
+  "size": [
+   183,
+   230
+  ],
+  "mode": "RGBA",
+  "bytes": 24138,
+  "sha256": "ef40bbaaf91c524af383b226d68313d0d8fd6abf2636578f0419e6732c2e5916",
+  "bbox": [
+   6,
+   0,
+   170,
+   229
+  ],
+  "solid_px": 29388,
+  "chroma_px": 0,
+  "chroma_px_strong": 0,
+  "holes_total": 0,
+  "components_n": 1,
+  "border_alpha_px": 18,
+  "semi_px": 1158,
+  "light_fringe_px": 0,
+  "light_fringe_px_all": 0,
+  "iou_vs_rig": 0.9281,
+  "alpha_diff_px": 4507,
+  "canvas_expected": [
+   183,
+   230
+  ],
+  "canvas_match": true,
+  "landmarks": {
+   "neck_center_x_at_y8": 86.0,
+   "neck_width_at_y24": 57,
+   "shoulder_span_at_y56": [
+    8,
+    166
+   ],
+   "waist_span_at_y152": [
+    24,
+    155
+   ],
+   "bottom_y": 227,
+   "joint_neck_inside": true,
+   "joint_shoulderB_inside": true,
+   "joint_shoulderF_inside": true,
+   "joint_origin_inside": true
+  },
+  "rig_ref": {
+   "size": [
+    183,
+    230
+   ],
+   "solid_px": 30866,
+   "components_n": 1,
+   "holes_total": 0,
+   "border_alpha_px": 0,
+   "light_fringe_px": 0
+  }
+ },
+ "pelvis.png": {
+  "size": [
+   213,
+   113
+  ],
+  "mode": "RGBA",
+  "bytes": 17474,
+  "sha256": "b93cdc4533a6f2d6b19bd4a17e4dd57e9f39ce5e01d023d4d96d203992575670",
+  "bbox": [
+   40,
+   12,
+   188,
+   111
+  ],
+  "solid_px": 12501,
+  "chroma_px": 0,
+  "chroma_px_strong": 0,
+  "holes_total": 0,
+  "components_n": 1,
+  "border_alpha_px": 0,
+  "semi_px": 582,
+  "light_fringe_px": 0,
+  "light_fringe_px_all": 0,
+  "iou_vs_rig": 0.5686,
+  "alpha_diff_px": 8877,
+  "canvas_expected": [
+   213,
+   113
+  ],
+  "canvas_match": true,
+  "landmarks": {
+   "joint_origin_inside": true,
+   "joint_hipB_inside": true,
+   "joint_hipF_inside": true,
+   "top_y": 13,
+   "bottom_y": 109,
+   "hip_row_span": [
+    40,
+    186
+   ]
+  },
+  "rig_ref": {
+   "size": [
+    213,
+    113
+   ],
+   "solid_px": 14223,
+   "components_n": 1,
+   "holes_total": 0,
+   "border_alpha_px": 0,
+   "light_fringe_px": 22
+  }
+ },
+ "thigh.png": {
+  "size": [
+   88,
+   105
+  ],
+  "mode": "RGBA",
+  "bytes": 6439,
+  "sha256": "7e38b8bda426612e301a01223371ffce113de720e3cac342bfd013d84b747acf",
+  "bbox": [
+   4,
+   0,
+   74,
+   105
+  ],
+  "solid_px": 5243,
+  "chroma_px": 0,
+  "chroma_px_strong": 0,
+  "holes_total": 0,
+  "components_n": 1,
+  "border_alpha_px": 25,
+  "semi_px": 339,
+  "light_fringe_px": 0,
+  "light_fringe_px_all": 0,
+  "iou_vs_rig": 0.7486,
+  "alpha_diff_px": 2529,
+  "canvas_expected": [
+   88,
+   105
+  ],
+  "canvas_match": true,
+  "landmarks": {
+   "top_y": 1,
+   "bottom_y": 103,
+   "max_width": 69,
+   "joint_origin_hip_inside": true,
+   "joint_knee_inside": true,
+   "width_at_knee_y85": 38,
+   "center_x_at_knee": 37.5
+  },
+  "rig_ref": {
+   "size": [
+    88,
+    105
+   ],
+   "solid_px": 6611,
+   "components_n": 1,
+   "holes_total": 0,
+   "border_alpha_px": 0,
+   "light_fringe_px": 1
+  }
+ },
+ "thigh_b.png": {
+  "size": [
+   88,
+   105
+  ],
+  "mode": "RGBA",
+  "bytes": 5914,
+  "sha256": "55b2f52816272b5060585ec9b4215c20656d51cb6bd1073a20a52936bc58386f",
+  "bbox": [
+   4,
+   0,
+   74,
+   105
+  ],
+  "solid_px": 5243,
+  "chroma_px": 0,
+  "chroma_px_strong": 0,
+  "holes_total": 0,
+  "components_n": 1,
+  "border_alpha_px": 25,
+  "semi_px": 339,
+  "light_fringe_px": 0,
+  "light_fringe_px_all": 0,
+  "iou_vs_rig": 0.7486,
+  "alpha_diff_px": 2529,
+  "canvas_expected": [
+   88,
+   105
+  ],
+  "canvas_match": true,
+  "landmarks": {
+   "top_y": 1,
+   "bottom_y": 103,
+   "max_width": 69,
+   "joint_origin_hip_inside": true,
+   "joint_knee_inside": true,
+   "width_at_knee_y85": 38,
+   "center_x_at_knee": 37.5
+  },
+  "rig_ref": {
+   "size": [
+    88,
+    105
+   ],
+   "solid_px": 6611,
+   "components_n": 1,
+   "holes_total": 0,
+   "border_alpha_px": 0,
+   "light_fringe_px": 0
+  }
+ },
+ "shin.png": {
+  "size": [
+   87,
+   93
+  ],
+  "mode": "RGBA",
+  "bytes": 5074,
+  "sha256": "f5756f843ecb9578ffa7e359779b21a0596ab0c4ea815170ae02cbcb0b8b2bf5",
+  "bbox": [
+   22,
+   1,
+   70,
+   89
+  ],
+  "solid_px": 3050,
+  "chroma_px": 0,
+  "chroma_px_strong": 0,
+  "holes_total": 0,
+  "components_n": 1,
+  "border_alpha_px": 0,
+  "semi_px": 263,
+  "light_fringe_px": 0,
+  "light_fringe_px_all": 0,
+  "iou_vs_rig": 0.6591,
+  "alpha_diff_px": 2125,
+  "canvas_expected": [
+   87,
+   93
+  ],
+  "canvas_match": true,
+  "landmarks": {
+   "top_y": 1,
+   "bottom_y": 87,
+   "max_width": 47,
+   "max_width_y": 27,
+   "knee_ball_center_x": 45.0,
+   "knee_ball_width": 47,
+   "ankle_row_span": [
+    33,
+    67
+   ],
+   "ankle_center_x": 50.0,
+   "joint_knee_inside": true,
+   "joint_ankle_inside": true
+  },
+  "rig_ref": {
+   "size": [
+    87,
+    93
+   ],
+   "solid_px": 4542,
+   "components_n": 1,
+   "holes_total": 0,
+   "border_alpha_px": 0,
+   "light_fringe_px": 0
+  }
+ },
+ "shin_b.png": {
+  "size": [
+   87,
+   93
+  ],
+  "mode": "RGBA",
+  "bytes": 4656,
+  "sha256": "820ed3c6f1cbd215cf23052a3b2e7fb5ba069cd980563294d7a3f23677718357",
+  "bbox": [
+   22,
+   1,
+   70,
+   89
+  ],
+  "solid_px": 3050,
+  "chroma_px": 0,
+  "chroma_px_strong": 0,
+  "holes_total": 0,
+  "components_n": 1,
+  "border_alpha_px": 0,
+  "semi_px": 263,
+  "light_fringe_px": 0,
+  "light_fringe_px_all": 0,
+  "iou_vs_rig": 0.6591,
+  "alpha_diff_px": 2125,
+  "canvas_expected": [
+   87,
+   93
+  ],
+  "canvas_match": true,
+  "landmarks": {
+   "top_y": 1,
+   "bottom_y": 87,
+   "max_width": 47,
+   "max_width_y": 27,
+   "knee_ball_center_x": 45.0,
+   "knee_ball_width": 47,
+   "ankle_row_span": [
+    33,
+    67
+   ],
+   "ankle_center_x": 50.0,
+   "joint_knee_inside": true,
+   "joint_ankle_inside": true
+  },
+  "rig_ref": {
+   "size": [
+    87,
+    93
+   ],
+   "solid_px": 4542,
+   "components_n": 1,
+   "holes_total": 0,
+   "border_alpha_px": 0,
+   "light_fringe_px": 0
+  }
+ },
+ "boot_bare.png": {
+  "size": [
+   108,
+   81
+  ],
+  "mode": "RGBA",
+  "bytes": 5816,
+  "sha256": "8ee01f01b9998a7210caa82ce42db20ab32285c7707570aeda6fc77e58ea6150",
+  "bbox": [
+   4,
+   8,
+   107,
+   81
+  ],
+  "solid_px": 4241,
+  "chroma_px": 0,
+  "chroma_px_strong": 0,
+  "holes_total": 0,
+  "components_n": 1,
+  "border_alpha_px": 26,
+  "semi_px": 273,
+  "light_fringe_px": 0,
+  "light_fringe_px_all": 0,
+  "iou_vs_rig": 0.7857,
+  "alpha_diff_px": 1858,
+  "canvas_expected": [
+   108,
+   81
+  ],
+  "canvas_match": true,
+  "landmarks": {
+   "joint_ankle_inside": true,
+   "top_y": 8,
+   "bottom_y": 80,
+   "x_range": [
+    5,
+    105
+   ],
+   "sole_dev_px": [
+    2.0,
+    1.0,
+    0.0,
+    1.0,
+    -1.0,
+    -1.0,
+    0.0,
+    -1.0,
+    1.0,
+    1.0,
+    1.0,
+    0.0,
+    -1.0
+   ],
+   "sole_native_contour_vs_boot": {
+    "exact": 29,
+    "pm1": 61,
+    "pm2": 11,
+    "over2": 0,
+    "max_abs": 2,
+    "cols": 101
+   }
+  },
+  "rig_ref": {
+   "size": [
+    108,
+    81
+   ],
+   "solid_px": 4766,
+   "components_n": 1,
+   "holes_total": 0,
+   "border_alpha_px": 0,
+   "light_fringe_px": 0
+  }
+ },
+ "boot_bare_b.png": {
+  "size": [
+   108,
+   81
+  ],
+  "mode": "RGBA",
+  "bytes": 5523,
+  "sha256": "8373bc4ae752b9ae15f3cc63d9d90c2cd8ed1f9796accc61fe543dfac9e30aaa",
+  "bbox": [
+   4,
+   8,
+   107,
+   81
+  ],
+  "solid_px": 4241,
+  "chroma_px": 0,
+  "chroma_px_strong": 0,
+  "holes_total": 0,
+  "components_n": 1,
+  "border_alpha_px": 26,
+  "semi_px": 273,
+  "light_fringe_px": 0,
+  "light_fringe_px_all": 0,
+  "iou_vs_rig": 0.7857,
+  "alpha_diff_px": 1858,
+  "canvas_expected": [
+   108,
+   81
+  ],
+  "canvas_match": true,
+  "landmarks": {
+   "joint_ankle_inside": true,
+   "top_y": 8,
+   "bottom_y": 80,
+   "x_range": [
+    5,
+    105
+   ],
+   "sole_dev_px": [
+    2.0,
+    1.0,
+    0.0,
+    1.0,
+    -1.0,
+    -1.0,
+    0.0,
+    -1.0,
+    1.0,
+    1.0,
+    1.0,
+    0.0,
+    -1.0
+   ],
+   "sole_native_contour_vs_boot": {
+    "exact": 29,
+    "pm1": 61,
+    "pm2": 11,
+    "over2": 0,
+    "max_abs": 2,
+    "cols": 101
+   }
+  },
+  "rig_ref": {
+   "size": [
+    108,
+    81
+   ],
+   "solid_px": 4766,
+   "components_n": 1,
+   "holes_total": 0,
+   "border_alpha_px": 0,
+   "light_fringe_px": 0
+  }
+ },
+ "upper_arm.png": {
+  "size": [
+   61,
+   106
+  ],
+  "mode": "RGBA",
+  "bytes": 8000,
+  "sha256": "04c117cfe32068b039d22ea680f56468b20c25faa8cfd0fa9a8d6f36d81c1b71",
+  "bbox": [
+   0,
+   0,
+   61,
+   104
+  ],
+  "solid_px": 4649,
+  "chroma_px": 0,
+  "chroma_px_strong": 0,
+  "holes_total": 0,
+  "components_n": 1,
+  "border_alpha_px": 33,
+  "semi_px": 418,
+  "light_fringe_px": 0,
+  "light_fringe_px_all": 21,
+  "iou_vs_rig": 0.9884,
+  "alpha_diff_px": 156,
+  "canvas_expected": [
+   61,
+   106
+  ],
+  "canvas_match": true,
+  "landmarks": {
+   "joint_origin_shoulder_inside": true,
+   "joint_elbow_inside": true,
+   "top_y": 1,
+   "bottom_y": 102,
+   "right_edge_rows60_91": [
+    48,
+    47,
+    47,
+    47,
+    46,
+    46,
+    46,
+    45,
+    46,
+    46,
+    46,
+    47,
+    47,
+    48,
+    49,
+    50,
+    51,
+    53,
+    54,
+    55,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56,
+    55,
+    55,
+    54,
+    54,
+    53,
+    53
+   ],
+   "right_edge_max_step": 2
+  },
+  "rig_ref": {
+   "size": [
+    61,
+    106
+   ],
+   "solid_px": 4617,
+   "components_n": 1,
+   "holes_total": 0,
+   "border_alpha_px": 33,
+   "light_fringe_px": 0
+  }
+ },
+ "upper_arm_b.png": {
+  "size": [
+   61,
+   106
+  ],
+  "mode": "RGBA",
+  "bytes": 7453,
+  "sha256": "0edc1a657b49d580b56103b8abfbdeb98c63615a5880753cfbbd98995c6b4418",
+  "bbox": [
+   0,
+   0,
+   61,
+   104
+  ],
+  "solid_px": 4649,
+  "chroma_px": 0,
+  "chroma_px_strong": 0,
+  "holes_total": 0,
+  "components_n": 1,
+  "border_alpha_px": 33,
+  "semi_px": 418,
+  "light_fringe_px": 0,
+  "light_fringe_px_all": 0,
+  "iou_vs_rig": 0.9884,
+  "alpha_diff_px": 156,
+  "canvas_expected": [
+   61,
+   106
+  ],
+  "canvas_match": true,
+  "landmarks": {
+   "joint_origin_shoulder_inside": true,
+   "joint_elbow_inside": true,
+   "top_y": 1,
+   "bottom_y": 102,
+   "right_edge_rows60_91": [
+    48,
+    47,
+    47,
+    47,
+    46,
+    46,
+    46,
+    45,
+    46,
+    46,
+    46,
+    47,
+    47,
+    48,
+    49,
+    50,
+    51,
+    53,
+    54,
+    55,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56,
+    55,
+    55,
+    54,
+    54,
+    53,
+    53
+   ],
+   "right_edge_max_step": 2
+  },
+  "rig_ref": {
+   "size": [
+    61,
+    106
+   ],
+   "solid_px": 4617,
+   "components_n": 1,
+   "holes_total": 0,
+   "border_alpha_px": 33,
+   "light_fringe_px": 0
+  }
+ },
+ "_back_pairs": {
+  "thigh_b.png": {
+   "alpha_identical": true,
+   "alpha_max_diff": 0,
+   "rgb_ratio": [
+    0.712,
+    0.731,
+    0.802
+   ],
+   "rig_ratio": [
+    0.714,
+    0.737,
+    0.806
+   ],
+   "ratio_dev_max": 0.006
+  },
+  "shin_b.png": {
+   "alpha_identical": true,
+   "alpha_max_diff": 0,
+   "rgb_ratio": [
+    0.712,
+    0.731,
+    0.801
+   ],
+   "rig_ratio": [
+    0.714,
+    0.737,
+    0.806
+   ],
+   "ratio_dev_max": 0.006
+  },
+  "boot_bare_b.png": {
+   "alpha_identical": true,
+   "alpha_max_diff": 0,
+   "rgb_ratio": [
+    0.713,
+    0.73,
+    0.802
+   ],
+   "rig_ratio": [
+    0.714,
+    0.737,
+    0.806
+   ],
+   "ratio_dev_max": 0.007
+  },
+  "upper_arm_b.png": {
+   "alpha_identical": true,
+   "alpha_max_diff": 0,
+   "rgb_ratio": [
+    0.712,
+    0.731,
+    0.801
+   ],
+   "rig_ratio": [
+    0.714,
+    0.737,
+    0.806
+   ],
+   "ratio_dev_max": 0.006
+  }
+ },
+ "_assembly": {
+  "joint_disk_coverage_r5": {
+   "neck": 1.0,
+   "waist": 1.0,
+   "shoulderF": 1.0,
+   "elbowF": 1.0,
+   "shoulderB": 1.0,
+   "elbowB": 1.0,
+   "hipF": 1.0,
+   "kneeF": 1.0,
+   "hipB": 1.0,
+   "kneeB": 1.0,
+   "ankleF": 1.0,
+   "ankleB": 1.0,
+   "footF": 1.0,
+   "footB": 1.0
+  },
+  "enclosed_holes": [
+   {
+    "area": 17483,
+    "cx": 279.8,
+    "cy": 436.1
+   }
+  ],
+  "enclosed_holes_n": 1,
+  "sole_contact": {
+   "boot.png": {
+    "dev_px": [
+     4.16,
+     3.57,
+     1.53,
+     3.03,
+     -0.33,
+     0.09,
+     2.04,
+     0.0,
+     3.73,
+     3.22,
+     3.72,
+     2.99,
+     0.03
+    ],
+    "max_abs_dev": 4.16,
+    "mean_dev": 2.14
+   },
+   "boot_b.png": {
+    "dev_px": [
+     4.16,
+     3.57,
+     1.53,
+     3.03,
+     -1.33,
+     -0.91,
+     1.04,
+     0.0,
+     3.73,
+     3.22,
+     3.72,
+     2.99,
+     0.03
+    ],
+    "max_abs_dev": 4.16,
+    "mean_dev": 1.91
+   }
+  },
+  "all_equip_diff_px_vs_rig": 0,
+  "armor_only_pelvis_drawn": false,
+  "armor_only_thigh.png_cols_under_hem": "62/124",
+  "armor_only_thigh_b.png_cols_under_hem": "0/124"
+ },
+ "_bare_visibility": {
+  "armor+pants": {
+   "diff_px": 80262,
+   "diff_bbox": [
+    138,
+    253,
+    594,
+    1008
+   ],
+   "bare_parts_drawn": [
+    "boot.png",
+    "boot_b.png",
+    "shin.png",
+    "shin_b.png",
+    "upper_arm.png",
+    "upper_arm_b.png"
+   ]
+  },
+  "armor+pants+boots": {
+   "diff_px": 13276,
+   "diff_bbox": [
+    215,
+    253,
+    499,
+    439
+   ],
+   "bare_parts_drawn": [
+    "upper_arm.png",
+    "upper_arm_b.png"
+   ]
+  },
+  "armor+pants+boots+gloves": {
+   "diff_px": 0,
+   "diff_bbox": null,
+   "bare_parts_drawn": []
+  },
+  "belt on (armor+pants+boots+gloves)": {
+   "diff_px": 0,
+   "diff_bbox": null,
+   "bare_parts_drawn": []
+  },
+  "armor only (no pants)": {
+   "diff_px": 128223,
+   "diff_bbox": [
+    138,
+    253,
+    594,
+    1008
+   ],
+   "bare_parts_drawn": [
+    "boot.png",
+    "boot_b.png",
+    "shin.png",
+    "shin_b.png",
+    "thigh.png",
+    "thigh_b.png",
+    "upper_arm.png",
+    "upper_arm_b.png"
+   ]
+  },
+  "pants only": {
+   "diff_px": 147210,
+   "diff_bbox": [
+    138,
+    252,
+    594,
+    1008
+   ],
+   "bare_parts_drawn": [
+    "boot.png",
+    "boot_b.png",
+    "shin.png",
+    "shin_b.png",
+    "torso.png",
+    "upper_arm.png",
+    "upper_arm_b.png"
+   ]
+  },
+  "boots only": {
+   "diff_px": 130254,
+   "diff_bbox": [
+    154,
+    252,
+    545,
+    813
+   ],
+   "bare_parts_drawn": [
+    "pelvis.png",
+    "thigh.png",
+    "thigh_b.png",
+    "torso.png",
+    "upper_arm.png",
+    "upper_arm_b.png"
+   ]
+  },
+  "gloves only": {
+   "diff_px": 185650,
+   "diff_bbox": [
+    138,
+    252,
+    594,
+    1008
+   ],
+   "bare_parts_drawn": [
+    "boot.png",
+    "boot_b.png",
+    "pelvis.png",
+    "shin.png",
+    "shin_b.png",
+    "thigh.png",
+    "thigh_b.png",
+    "torso.png"
+   ]
+  }
+ }
+}

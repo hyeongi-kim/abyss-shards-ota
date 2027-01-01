@@ -1,0 +1,956 @@
+{
+ "pack": "prod-parts/hero-rig-bare-mannequin",
+ "title": "《심연의 파편 : 균열 키우기》 기본 마네킹 맨몸 교체 파츠 10장 (v1.0.23.0 8부위 분리 대응)",
+ "generated": "2027-01-01",
+ "target_version": "v1.0.23.0 (8부위 분리 파츠)",
+ "purpose": "v2/hero/rig/ 기본 마네킹 자체에 그려져 있던 옷(크림 튜닉·허리띠·치마·통바지·부츠)을 모두 제거한 맨몸 파츠. 캐릭터 생성/미착용 화면에서 하의·신발·장갑 파츠와 겹치지 않게 하기 위한 드롭인 교체본.",
+ "drop_in": {
+  "rule": "캔버스 크기·origin·관절 좌표·sx/sy 가 rig 원본과 동일 → 엔진 매트릭스/앵커 수정 없이 파일 교체만으로 정합",
+  "slots": {
+   "torso.png": "torso",
+   "pelvis.png": "pelvis",
+   "thigh.png": "thigh",
+   "thigh_b.png": "thigh_b",
+   "shin.png": "shin",
+   "shin_b.png": "shin_b",
+   "boot_bare.png": "boot(=boot.png 슬롯)",
+   "boot_bare_b.png": "boot_b(=boot_b.png 슬롯)",
+   "upper_arm.png": "upper_arm",
+   "upper_arm_b.png": "upper_arm_b"
+  },
+  "note": "boot 슬롯만 파일명이 boot_bare.png 로 다르다(부츠 파츠 boots_boot 와 구분). 엔진에서 boot 슬롯 로더가 boot.png 를 찾는다면 boot_bare.png 를 boot.png 로 복사해 끼우면 된다(캔버스·origin·solePts 동일)."
+ },
+ "counts": {
+  "files": 10,
+  "front": 6,
+  "back": 4
+ },
+ "back_leg_tint": {
+  "multiplier": [
+   0.714,
+   0.737,
+   0.806
+  ],
+  "measured_ratio": [
+   0.712,
+   0.731,
+   0.801
+  ],
+  "rule": "뒷면(_b) 파츠 = 전면 파츠 × 이 배율. alpha 는 전면과 완전 동일(alpha max diff 0). 기존 rig _b 실측 배율과 편차 ≤0.008"
+ },
+ "skin_palette": {
+  "base": [
+   255,
+   212,
+   177
+  ],
+  "shade": [
+   224,
+   156,
+   130
+  ],
+  "highlight": [
+   255,
+   222,
+   192
+  ],
+  "outline": [
+   80,
+   20,
+   24
+  ],
+  "note": "rig forearm / face_idle 실측값에 맞춘 재톤 결과"
+ },
+ "qa": {
+  "report": "prod-parts/hero-rig-bare-mannequin/qa_report.json",
+  "canvas_match": "10/10 (183×230 · 213×113 · 88×105 ×2 · 87×93 ×2 · 108×81 ×2 · 61×106 ×2)",
+  "leftover_chroma_px": 0,
+  "holes_total": 0,
+  "components_all_1": true,
+  "light_fringe_px": 0,
+  "alpha_identical_back_pairs": true,
+  "assembly_joint_coverage_r5": {
+   "neck": 1.0,
+   "waist": 1.0,
+   "shoulderF": 1.0,
+   "elbowF": 1.0,
+   "shoulderB": 1.0,
+   "elbowB": 1.0,
+   "hipF": 1.0,
+   "kneeF": 1.0,
+   "hipB": 1.0,
+   "kneeB": 1.0,
+   "ankleF": 1.0,
+   "ankleB": 1.0,
+   "footF": 1.0,
+   "footB": 1.0
+  },
+  "assembly_enclosed_holes": 1,
+  "sole_contact": {
+   "exact": 29,
+   "pm1": 61,
+   "pm2": 11,
+   "over2": 0,
+   "max_abs": 2,
+   "cols": 101
+  },
+  "sole_dev_px": [
+   2.0,
+   1.0,
+   0.0,
+   1.0,
+   -1.0,
+   -1.0,
+   0.0,
+   -1.0,
+   1.0,
+   1.0,
+   1.0,
+   0.0,
+   -1.0
+  ],
+  "bare_parts_hidden_when_equipped_px": {
+   "armor+pants": 80262,
+   "armor+pants+boots": 13276,
+   "armor+pants+boots+gloves": 0,
+   "belt on (armor+pants+boots+gloves)": 0,
+   "armor only (no pants)": 128223,
+   "pants only": 147210,
+   "boots only": 130254,
+   "gloves only": 185650
+  },
+  "sheet": "/workspace/downloads/bare_mannequin_grid.png"
+ },
+ "integration_finding": {
+  "issue": "엔진은 pants 미착용 + armor 착용 상태에서 pelvis 파츠를 아예 그리지 않는다(index.html: `if (state.pants) {...} else if (!ON.armor && ...) P('pelvis', ...)`).",
+  "effect": "기존 rig 는 torso 아트에 치마가 그려져 있어 문제가 드러나지 않았지만, 맨몸 상체로 교체하면 갑옷만 입은 상태에서 허리~허벅지 사이(고관절 바깥쪽)가 비어 보인다. 갑옷+하의 조합과 전체 장비 상태에서는 0px 차이로 문제 없음.",
+  "fix_1line": "`else if (!ON.armor && !(ALLY && allyImg(ALLY.id, 'torso'))) P('pelvis', ...)` → `else if (!(ALLY && allyImg(ALLY.id, 'torso'))) P('pelvis', ...)`",
+  "verified": "이 1줄을 적용한 로컬 검증 렌더에서 GAP 0 (preview/final/zoom_armor_only_hip_patched.png). main 은 건드리지 않음."
+ },
+ "generation": {
+  "method": "images --edit (1024×1024, 순수 마젠타 #FF00FF 크로마) → chroma key(언프리멀티플라이 + 경계 디스필 + 엣지 블리드) → 리그 캔버스 정합 워프(4× SSAA, 부위별 역매핑 컨트롤 포인트) → 스킨 팔레트 재톤 → 외곽선·접지선 정리",
+  "ai_calls": "8회 전부 성공 (thigh · torso · pelvis · shin · boot_bare v1/v2/v3 · upper_arm) — 크레딧 소진·폴백 없음",
+  "ai_used_in_final": [
+   "torso.png",
+   "pelvis.png",
+   "thigh.png",
+   "shin.png",
+   "boot_bare.png(v3)"
+  ],
+  "procedural": {
+   "upper_arm.png": "images 생성본은 채택하지 않고 rig 원본 실루엣에서 팔꿈치 일자 컷만 둥글게 재구성(12× 업샘플 후 외곽 곡선 재작성). 생성본은 .work-bare-mannequin/raw/upper_arm.png 에 보관",
+   "back_parts": "thigh_b · shin_b · boot_bare_b · upper_arm_b 는 전면 파츠에서 톤 배율만 적용해 파생"
+  },
+  "workdir": ".work-bare-mannequin/ (scripts · raw · ref · qa · preview)",
+  "rerun": "cd .work-bare-mannequin/scripts && python3 gen.py && python3 build_parts.py && cp ../out/*.png ../../prod-parts/hero-rig-bare-mannequin/ && python3 qa.py && python3 render_assets.py && python3 build_sheet.py && python3 build_manifest.py"
+ },
+ "not_touched": [
+  "GitHub main (no push)",
+  "mini-apps/spine-demo/assets/** (읽기 전용 참조)",
+  "prod-parts/{pants-v2,boots-v1,gloves-v1,equip-*} (읽기 전용)"
+ ],
+ "files": {
+  "torso.png": {
+   "size": [
+    183,
+    230
+   ],
+   "mode": "RGBA",
+   "bytes": 24138,
+   "sha256": "ef40bbaaf91c524af383b226d68313d0d8fd6abf2636578f0419e6732c2e5916",
+   "bbox": [
+    6,
+    0,
+    170,
+    229
+   ],
+   "solid_px": 29388,
+   "components": 1,
+   "holes": 0,
+   "chroma_px": 0,
+   "light_fringe_px": 0,
+   "border_alpha_px": 18,
+   "iou_vs_rig": 0.9281,
+   "alpha_diff_px_vs_rig": 4507,
+   "rig": {
+    "file": "torso.png",
+    "slot": "torso",
+    "size": [
+     183,
+     230
+    ],
+    "origin": [
+     91.5,
+     213.4
+    ],
+    "anchors": {
+     "neck": [
+      78.91,
+      21.78
+     ],
+     "shoulderB": [
+      27.0,
+      57.0
+     ],
+     "shoulderF": [
+      125.0,
+      52.0
+     ]
+    },
+    "scale": [
+     0.95,
+     1.03
+    ]
+   },
+   "spec": "맨몸 상체 — 크림 튜닉·허리띠·자락 제거, 목 스텁·어깨선 위치는 원본 그대로. 중성 마네킹(속옷 상단 없음), 젖꼭지 없음, 옅은 쇄골선·배꼽만. 실루엣 IoU 0.928",
+   "landmarks": {
+    "neck_center_x_at_y8": 86.0,
+    "neck_width_at_y24": 57,
+    "shoulder_span_at_y56": [
+     8,
+     166
+    ],
+    "waist_span_at_y152": [
+     24,
+     155
+    ],
+    "bottom_y": 227,
+    "joint_neck_inside": true,
+    "joint_shoulderB_inside": true,
+    "joint_shoulderF_inside": true,
+    "joint_origin_inside": true
+   }
+  },
+  "pelvis.png": {
+   "size": [
+    213,
+    113
+   ],
+   "mode": "RGBA",
+   "bytes": 17474,
+   "sha256": "b93cdc4533a6f2d6b19bd4a17e4dd57e9f39ce5e01d023d4d96d203992575670",
+   "bbox": [
+    40,
+    12,
+    188,
+    111
+   ],
+   "solid_px": 12501,
+   "components": 1,
+   "holes": 0,
+   "chroma_px": 0,
+   "light_fringe_px": 0,
+   "border_alpha_px": 0,
+   "iou_vs_rig": 0.5686,
+   "alpha_diff_px_vs_rig": 8877,
+   "rig": {
+    "file": "pelvis.png",
+    "slot": "pelvis",
+    "size": [
+     213,
+     113
+    ],
+    "origin": [
+     113.05,
+     18.48
+    ],
+    "anchors": {
+     "hipB": [
+      56.05,
+      71.28
+     ],
+     "hipF": [
+      170.05,
+      71.28
+     ]
+    },
+    "scale": [
+     0.95,
+     0.88
+    ]
+   },
+   "spec": "골반 + 단순 무지 짙은 회색 속옷(패턴·트림·허리띠 0) — 겉옷 밖으로 튀어나오지 않는 슬림 실루엣(가로 147px, rig 치마 208px의 71%). hipB/hipF 양쪽 관절 포함",
+   "landmarks": {
+    "joint_origin_inside": true,
+    "joint_hipB_inside": true,
+    "joint_hipF_inside": true,
+    "top_y": 13,
+    "bottom_y": 109,
+    "hip_row_span": [
+     40,
+     186
+    ]
+   }
+  },
+  "thigh.png": {
+   "size": [
+    88,
+    105
+   ],
+   "mode": "RGBA",
+   "bytes": 6439,
+   "sha256": "7e38b8bda426612e301a01223371ffce113de720e3cac342bfd013d84b747acf",
+   "bbox": [
+    4,
+    0,
+    74,
+    105
+   ],
+   "solid_px": 5243,
+   "components": 1,
+   "holes": 0,
+   "chroma_px": 0,
+   "light_fringe_px": 0,
+   "border_alpha_px": 25,
+   "iou_vs_rig": 0.7486,
+   "alpha_diff_px_vs_rig": 2529,
+   "rig": {
+    "file": "thigh.png",
+    "slot": "thigh",
+    "size": [
+     88,
+     105
+    ],
+    "origin": [
+     38.27,
+     20.04
+    ],
+    "anchors": {
+     "knee": [
+      38.17,
+      84.96
+     ]
+    },
+    "scale": [
+     0.45,
+     0.45
+    ]
+   },
+   "spec": "슬림 맨살 허벅지 — 통바지 제거. 힙 쪽에서 완만히 넓어져 pelvis·갑옷 자락과 이음새 없이 접하고, 무릎 쪽 38px로 좁아져 shin과 연결",
+   "landmarks": {
+    "top_y": 1,
+    "bottom_y": 103,
+    "max_width": 69,
+    "joint_origin_hip_inside": true,
+    "joint_knee_inside": true,
+    "width_at_knee_y85": 38,
+    "center_x_at_knee": 37.5
+   }
+  },
+  "thigh_b.png": {
+   "size": [
+    88,
+    105
+   ],
+   "mode": "RGBA",
+   "bytes": 5914,
+   "sha256": "55b2f52816272b5060585ec9b4215c20656d51cb6bd1073a20a52936bc58386f",
+   "bbox": [
+    4,
+    0,
+    74,
+    105
+   ],
+   "solid_px": 5243,
+   "components": 1,
+   "holes": 0,
+   "chroma_px": 0,
+   "light_fringe_px": 0,
+   "border_alpha_px": 25,
+   "iou_vs_rig": 0.7486,
+   "alpha_diff_px_vs_rig": 2529,
+   "rig": {
+    "file": "thigh_b.png",
+    "slot": "thigh_b",
+    "size": [
+     88,
+     105
+    ],
+    "origin": [
+     38.27,
+     20.04
+    ],
+    "anchors": {
+     "knee": [
+      38.17,
+      84.96
+     ]
+    },
+    "scale": [
+     0.45,
+     0.45
+    ]
+   },
+   "spec": "뒷허벅지 = thigh × [0.714,0.737,0.806] (엔진 후면 톤 규칙). 알파는 thigh와 완전 동일",
+   "landmarks": {
+    "top_y": 1,
+    "bottom_y": 103,
+    "max_width": 69,
+    "joint_origin_hip_inside": true,
+    "joint_knee_inside": true,
+    "width_at_knee_y85": 38,
+    "center_x_at_knee": 37.5
+   }
+  },
+  "shin.png": {
+   "size": [
+    87,
+    93
+   ],
+   "mode": "RGBA",
+   "bytes": 5074,
+   "sha256": "f5756f843ecb9578ffa7e359779b21a0596ab0c4ea815170ae02cbcb0b8b2bf5",
+   "bbox": [
+    22,
+    1,
+    70,
+    89
+   ],
+   "solid_px": 3050,
+   "components": 1,
+   "holes": 0,
+   "chroma_px": 0,
+   "light_fringe_px": 0,
+   "border_alpha_px": 0,
+   "iou_vs_rig": 0.6591,
+   "alpha_diff_px_vs_rig": 2125,
+   "rig": {
+    "file": "shin.png",
+    "slot": "shin",
+    "size": [
+     87,
+     93
+    ],
+    "origin": [
+     45.29,
+     9.08
+    ],
+    "anchors": {
+     "ankle": [
+      50.0,
+      58.0
+     ]
+    },
+    "scale": [
+     1.0,
+     1.0
+    ]
+   },
+   "spec": "슬림 맨살 종아리 — 무릎 알(둥근 슬개) + 가는 종아리 + 발목. 부츠 커프·샤프트 제거, 상단 무릎 47px → 발목 24px",
+   "landmarks": {
+    "top_y": 1,
+    "bottom_y": 87,
+    "max_width": 47,
+    "max_width_y": 27,
+    "knee_ball_center_x": 45.0,
+    "knee_ball_width": 47,
+    "ankle_row_span": [
+     33,
+     67
+    ],
+    "ankle_center_x": 50.0,
+    "joint_knee_inside": true,
+    "joint_ankle_inside": true
+   }
+  },
+  "shin_b.png": {
+   "size": [
+    87,
+    93
+   ],
+   "mode": "RGBA",
+   "bytes": 4656,
+   "sha256": "820ed3c6f1cbd215cf23052a3b2e7fb5ba069cd980563294d7a3f23677718357",
+   "bbox": [
+    22,
+    1,
+    70,
+    89
+   ],
+   "solid_px": 3050,
+   "components": 1,
+   "holes": 0,
+   "chroma_px": 0,
+   "light_fringe_px": 0,
+   "border_alpha_px": 0,
+   "iou_vs_rig": 0.6591,
+   "alpha_diff_px_vs_rig": 2125,
+   "rig": {
+    "file": "shin_b.png",
+    "slot": "shin_b",
+    "size": [
+     87,
+     93
+    ],
+    "origin": [
+     45.29,
+     9.08
+    ],
+    "anchors": {
+     "ankle": [
+      50.0,
+      58.0
+     ]
+    },
+    "scale": [
+     1.0,
+     1.0
+    ]
+   },
+   "spec": "뒷종아리 = shin × [0.714,0.737,0.806]. 알파 동일",
+   "landmarks": {
+    "top_y": 1,
+    "bottom_y": 87,
+    "max_width": 47,
+    "max_width_y": 27,
+    "knee_ball_center_x": 45.0,
+    "knee_ball_width": 47,
+    "ankle_row_span": [
+     33,
+     67
+    ],
+    "ankle_center_x": 50.0,
+    "joint_knee_inside": true,
+    "joint_ankle_inside": true
+   }
+  },
+  "boot_bare.png": {
+   "size": [
+    108,
+    81
+   ],
+   "mode": "RGBA",
+   "bytes": 5816,
+   "sha256": "8ee01f01b9998a7210caa82ce42db20ab32285c7707570aeda6fc77e58ea6150",
+   "bbox": [
+    4,
+    8,
+    107,
+    81
+   ],
+   "solid_px": 4241,
+   "components": 1,
+   "holes": 0,
+   "chroma_px": 0,
+   "light_fringe_px": 0,
+   "border_alpha_px": 26,
+   "iou_vs_rig": 0.7857,
+   "alpha_diff_px_vs_rig": 1858,
+   "rig": {
+    "file": "boot.png",
+    "slot": "boot",
+    "size": [
+     108,
+     81
+    ],
+    "origin": [
+     49.0,
+     27.0
+    ],
+    "anchors": {
+     "ankle": [
+      49.0,
+      27.0
+     ]
+    },
+    "scale": [
+     1.0,
+     1.0
+    ],
+    "solePts": [
+     [
+      -42.0,
+      31.0
+     ],
+     [
+      -34.0,
+      35.0
+     ],
+     [
+      -26.0,
+      37.0
+     ],
+     [
+      -18.0,
+      37.0
+     ],
+     [
+      -10.0,
+      42.0
+     ],
+     [
+      -2.0,
+      46.0
+     ],
+     [
+      6.0,
+      48.0
+     ],
+     [
+      14.0,
+      50.0
+     ],
+     [
+      22.0,
+      51.0
+     ],
+     [
+      30.0,
+      51.0
+     ],
+     [
+      38.0,
+      51.0
+     ],
+     [
+      46.0,
+      50.0
+     ],
+     [
+      54.0,
+      48.0
+     ]
+    ]
+   },
+   "spec": "맨발(측면, 뒤꿈치 왼쪽·발끝 오른쪽) — 부츠·밑창 제거. 발바닥 컨투어가 rig boot 접지선과 108열 중 29열 정확·79열 ±1px·30열 ±2px, 3px 이상 0열. solePts 13점 최대 편차 2px",
+   "landmarks": {
+    "joint_ankle_inside": true,
+    "top_y": 8,
+    "bottom_y": 80,
+    "x_range": [
+     5,
+     105
+    ],
+    "sole_dev_px": [
+     2.0,
+     1.0,
+     0.0,
+     1.0,
+     -1.0,
+     -1.0,
+     0.0,
+     -1.0,
+     1.0,
+     1.0,
+     1.0,
+     0.0,
+     -1.0
+    ],
+    "sole_native_contour_vs_boot": {
+     "exact": 29,
+     "pm1": 61,
+     "pm2": 11,
+     "over2": 0,
+     "max_abs": 2,
+     "cols": 101
+    }
+   }
+  },
+  "boot_bare_b.png": {
+   "size": [
+    108,
+    81
+   ],
+   "mode": "RGBA",
+   "bytes": 5523,
+   "sha256": "8373bc4ae752b9ae15f3cc63d9d90c2cd8ed1f9796accc61fe543dfac9e30aaa",
+   "bbox": [
+    4,
+    8,
+    107,
+    81
+   ],
+   "solid_px": 4241,
+   "components": 1,
+   "holes": 0,
+   "chroma_px": 0,
+   "light_fringe_px": 0,
+   "border_alpha_px": 26,
+   "iou_vs_rig": 0.7857,
+   "alpha_diff_px_vs_rig": 1858,
+   "rig": {
+    "file": "boot_b.png",
+    "slot": "boot_b",
+    "size": [
+     108,
+     81
+    ],
+    "origin": [
+     49.0,
+     27.0
+    ],
+    "anchors": {
+     "ankle": [
+      49.0,
+      27.0
+     ]
+    },
+    "scale": [
+     1.0,
+     1.0
+    ],
+    "solePts": [
+     [
+      -42.0,
+      31.0
+     ],
+     [
+      -34.0,
+      35.0
+     ],
+     [
+      -26.0,
+      37.0
+     ],
+     [
+      -18.0,
+      37.0
+     ],
+     [
+      -10.0,
+      42.0
+     ],
+     [
+      -2.0,
+      46.0
+     ],
+     [
+      6.0,
+      48.0
+     ],
+     [
+      14.0,
+      50.0
+     ],
+     [
+      22.0,
+      51.0
+     ],
+     [
+      30.0,
+      51.0
+     ],
+     [
+      38.0,
+      51.0
+     ],
+     [
+      46.0,
+      50.0
+     ],
+     [
+      54.0,
+      48.0
+     ]
+    ]
+   },
+   "spec": "뒷발 = boot_bare × [0.714,0.737,0.806]. 알파 동일",
+   "landmarks": {
+    "joint_ankle_inside": true,
+    "top_y": 8,
+    "bottom_y": 80,
+    "x_range": [
+     5,
+     105
+    ],
+    "sole_dev_px": [
+     2.0,
+     1.0,
+     0.0,
+     1.0,
+     -1.0,
+     -1.0,
+     0.0,
+     -1.0,
+     1.0,
+     1.0,
+     1.0,
+     0.0,
+     -1.0
+    ],
+    "sole_native_contour_vs_boot": {
+     "exact": 29,
+     "pm1": 61,
+     "pm2": 11,
+     "over2": 0,
+     "max_abs": 2,
+     "cols": 101
+    }
+   }
+  },
+  "upper_arm.png": {
+   "size": [
+    61,
+    106
+   ],
+   "mode": "RGBA",
+   "bytes": 8000,
+   "sha256": "04c117cfe32068b039d22ea680f56468b20c25faa8cfd0fa9a8d6f36d81c1b71",
+   "bbox": [
+    0,
+    0,
+    61,
+    104
+   ],
+   "solid_px": 4649,
+   "components": 1,
+   "holes": 0,
+   "chroma_px": 0,
+   "light_fringe_px": 0,
+   "border_alpha_px": 33,
+   "iou_vs_rig": 0.9884,
+   "alpha_diff_px_vs_rig": 156,
+   "rig": {
+    "file": "upper_arm.png",
+    "slot": "upper_arm",
+    "size": [
+     61,
+     106
+    ],
+    "origin": [
+     31.57,
+     22.02
+    ],
+    "anchors": {
+     "elbow": [
+      31.57,
+      77.27
+     ]
+    },
+    "scale": [
+     0.45,
+     0.45
+    ]
+   },
+   "spec": "상완 — rig 원본 실루엣 유지(IoU 0.988)하면서 하단 팔꿈치 우측의 일자 컷·각진 모서리를 둥근 곡선으로 재구성. 우측 외곽 최대 계단 2px",
+   "landmarks": {
+    "joint_origin_shoulder_inside": true,
+    "joint_elbow_inside": true,
+    "top_y": 1,
+    "bottom_y": 102,
+    "right_edge_rows60_91": [
+     48,
+     47,
+     47,
+     47,
+     46,
+     46,
+     46,
+     45,
+     46,
+     46,
+     46,
+     47,
+     47,
+     48,
+     49,
+     50,
+     51,
+     53,
+     54,
+     55,
+     56,
+     56,
+     56,
+     56,
+     56,
+     56,
+     55,
+     55,
+     54,
+     54,
+     53,
+     53
+    ],
+    "right_edge_max_step": 2
+   }
+  },
+  "upper_arm_b.png": {
+   "size": [
+    61,
+    106
+   ],
+   "mode": "RGBA",
+   "bytes": 7453,
+   "sha256": "0edc1a657b49d580b56103b8abfbdeb98c63615a5880753cfbbd98995c6b4418",
+   "bbox": [
+    0,
+    0,
+    61,
+    104
+   ],
+   "solid_px": 4649,
+   "components": 1,
+   "holes": 0,
+   "chroma_px": 0,
+   "light_fringe_px": 0,
+   "border_alpha_px": 33,
+   "iou_vs_rig": 0.9884,
+   "alpha_diff_px_vs_rig": 156,
+   "rig": {
+    "file": "upper_arm_b.png",
+    "slot": "upper_arm_b",
+    "size": [
+     61,
+     106
+    ],
+    "origin": [
+     31.57,
+     22.02
+    ],
+    "anchors": {
+     "elbow": [
+      31.57,
+      77.27
+     ]
+    },
+    "scale": [
+     0.45,
+     0.45
+    ]
+   },
+   "spec": "뒷상완 = upper_arm × [0.714,0.737,0.806]. 알파 동일",
+   "landmarks": {
+    "joint_origin_shoulder_inside": true,
+    "joint_elbow_inside": true,
+    "top_y": 1,
+    "bottom_y": 102,
+    "right_edge_rows60_91": [
+     48,
+     47,
+     47,
+     47,
+     46,
+     46,
+     46,
+     45,
+     46,
+     46,
+     46,
+     47,
+     47,
+     48,
+     49,
+     50,
+     51,
+     53,
+     54,
+     55,
+     56,
+     56,
+     56,
+     56,
+     56,
+     56,
+     55,
+     55,
+     54,
+     54,
+     53,
+     53
+    ],
+    "right_edge_max_step": 2
+   }
+  }
+ }
+}
