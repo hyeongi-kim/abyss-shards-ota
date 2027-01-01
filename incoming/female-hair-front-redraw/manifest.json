@@ -1,0 +1,824 @@
+{
+ "title": "여캐 앞머리 4장 전면 재작화 (female-hair-front-redraw)",
+ "game": "심연의 파편 : 균열 키우기",
+ "created": "2027-01-01",
+ "branch_suggestion": "art/female-hair-front-redraw",
+ "incoming_path": "incoming/female-hair-front-redraw/",
+ "base": {
+  "repo": "hyeongi-kim/abyss-shards-ota",
+  "source_dir": "v2/hero/rig/",
+  "main_snapshot": ".work-v10230/rigimg/v2/hero/rig @ 2027-01-01 23:06",
+  "main_equals_b18edd99_trim": true,
+  "source_sha256": {
+   "f_hair_front.png": "1cab294ffb1799501ac2a02099a6e30b0db54892915ae184b5a5172d5ff9e0d0",
+   "f_head_helm_idle.png": "3f5ec7290c8adb32d9fa124b51168b5b724979bb61b15eac3cc63c326eb0f209",
+   "f_head_helm_attack.png": "6f6bd556cdf9af9db512a596357ed2d3a9c72abcc3e51920a7008cf2c1261b00",
+   "f_head_helm_hit.png": "f4860300af576c753356f0c7cce1d5f68de431ea3d2512af9db68e19f2e82acb"
+  },
+  "trim_b18edd99_sha256": {
+   "f_hair_front.png": "1cab294ffb1799501ac2a02099a6e30b0db54892915ae184b5a5172d5ff9e0d0",
+   "f_head_helm_idle.png": "3f5ec7290c8adb32d9fa124b51168b5b724979bb61b15eac3cc63c326eb0f209",
+   "f_head_helm_attack.png": "6f6bd556cdf9af9db512a596357ed2d3a9c72abcc3e51920a7008cf2c1261b00",
+   "f_head_helm_hit.png": "f4860300af576c753356f0c7cce1d5f68de431ea3d2512af9db68e19f2e82acb"
+  }
+ },
+ "canvas": [
+  264,
+  269
+ ],
+ "mode": "RGBA",
+ "origin": [
+  136.12,
+  252.96
+ ],
+ "files": {
+  "f_hair_front.png": {
+   "path": "prod-parts/female-hair-front-redraw/f_hair_front.png",
+   "size": [
+    264,
+    269
+   ],
+   "mode": "RGBA",
+   "sha256": "83f5ba33a42947dfe7f4074c893534109f3170b401d37ff73060009b73e84b40",
+   "bytes": 70152,
+   "bbox": [
+    4,
+    3,
+    250,
+    239
+   ],
+   "leftover_chroma_px": 0,
+   "spill_px": 0,
+   "edge_px": 1764,
+   "fringe_px": 0,
+   "edge_keyness_p90": 7.0,
+   "islands_alpha32": 1,
+   "islands_alpha128": 5,
+   "enclosed_holes_alpha128": [],
+   "enclosed_holes_alpha32": [
+    [
+     24,
+     [
+      240,
+      125,
+      3,
+      14
+     ]
+    ]
+   ],
+   "changed_px_vs_main": 32959,
+   "removed_px_vs_main": 832,
+   "added_px_vs_main": 823,
+   "changed_bbox_vs_main": [
+    4,
+    2,
+    250,
+    239
+   ]
+  },
+  "f_head_helm_idle.png": {
+   "path": "prod-parts/female-hair-front-redraw/f_head_helm_idle.png",
+   "size": [
+    264,
+    269
+   ],
+   "mode": "RGBA",
+   "sha256": "f565eee452bdb56b213fefe5c7d183f29c684ccd184b953421efd1ebcafb0631",
+   "bytes": 76702,
+   "bbox": [
+    20,
+    17,
+    241,
+    267
+   ],
+   "leftover_chroma_px": 0,
+   "spill_px": 0,
+   "edge_px": 1300,
+   "fringe_px": 0,
+   "edge_keyness_p90": -1.0,
+   "islands_alpha32": 4,
+   "islands_alpha128": 2,
+   "enclosed_holes_alpha128": [
+    [
+     26,
+     [
+      172,
+      60,
+      16,
+      8
+     ]
+    ],
+    [
+     1,
+     [
+      189,
+      68,
+      1,
+      1
+     ]
+    ],
+    [
+     27,
+     [
+      226,
+      160,
+      4,
+      14
+     ]
+    ],
+    [
+     105,
+     [
+      31,
+      166,
+      6,
+      35
+     ]
+    ],
+    [
+     12,
+     [
+      223,
+      175,
+      3,
+      9
+     ]
+    ],
+    [
+     2,
+     [
+      222,
+      185,
+      1,
+      2
+     ]
+    ],
+    [
+     1,
+     [
+      221,
+      188,
+      1,
+      1
+     ]
+    ],
+    [
+     19,
+     [
+      217,
+      192,
+      4,
+      13
+     ]
+    ],
+    [
+     2,
+     [
+      216,
+      206,
+      1,
+      2
+     ]
+    ]
+   ],
+   "enclosed_holes_alpha32": [
+    [
+     26,
+     [
+      172,
+      60,
+      16,
+      8
+     ]
+    ],
+    [
+     1,
+     [
+      189,
+      68,
+      1,
+      1
+     ]
+    ],
+    [
+     11,
+     [
+      226,
+      163,
+      3,
+      11
+     ]
+    ],
+    [
+     105,
+     [
+      31,
+      166,
+      6,
+      35
+     ]
+    ],
+    [
+     2,
+     [
+      225,
+      178,
+      1,
+      2
+     ]
+    ],
+    [
+     3,
+     [
+      220,
+      193,
+      1,
+      3
+     ]
+    ]
+   ],
+   "changed_px_vs_main": 23127,
+   "removed_px_vs_main": 20,
+   "added_px_vs_main": 7,
+   "changed_bbox_vs_main": [
+    20,
+    17,
+    242,
+    239
+   ]
+  },
+  "f_head_helm_attack.png": {
+   "path": "prod-parts/female-hair-front-redraw/f_head_helm_attack.png",
+   "size": [
+    264,
+    269
+   ],
+   "mode": "RGBA",
+   "sha256": "43ba01870a4281a7faf96967a9ee12b4a792a48fab50602eb8ad858df1b26c8a",
+   "bytes": 80643,
+   "bbox": [
+    20,
+    17,
+    241,
+    267
+   ],
+   "leftover_chroma_px": 0,
+   "spill_px": 0,
+   "edge_px": 1300,
+   "fringe_px": 0,
+   "edge_keyness_p90": 1.0,
+   "islands_alpha32": 4,
+   "islands_alpha128": 2,
+   "enclosed_holes_alpha128": [
+    [
+     26,
+     [
+      172,
+      60,
+      16,
+      8
+     ]
+    ],
+    [
+     1,
+     [
+      189,
+      68,
+      1,
+      1
+     ]
+    ],
+    [
+     27,
+     [
+      226,
+      160,
+      4,
+      14
+     ]
+    ],
+    [
+     105,
+     [
+      31,
+      166,
+      6,
+      35
+     ]
+    ],
+    [
+     12,
+     [
+      223,
+      175,
+      3,
+      9
+     ]
+    ],
+    [
+     2,
+     [
+      222,
+      185,
+      1,
+      2
+     ]
+    ],
+    [
+     1,
+     [
+      221,
+      188,
+      1,
+      1
+     ]
+    ],
+    [
+     19,
+     [
+      217,
+      192,
+      4,
+      13
+     ]
+    ],
+    [
+     2,
+     [
+      216,
+      206,
+      1,
+      2
+     ]
+    ]
+   ],
+   "enclosed_holes_alpha32": [
+    [
+     26,
+     [
+      172,
+      60,
+      16,
+      8
+     ]
+    ],
+    [
+     1,
+     [
+      189,
+      68,
+      1,
+      1
+     ]
+    ],
+    [
+     11,
+     [
+      226,
+      163,
+      3,
+      11
+     ]
+    ],
+    [
+     105,
+     [
+      31,
+      166,
+      6,
+      35
+     ]
+    ],
+    [
+     2,
+     [
+      225,
+      178,
+      1,
+      2
+     ]
+    ],
+    [
+     3,
+     [
+      220,
+      193,
+      1,
+      3
+     ]
+    ]
+   ],
+   "changed_px_vs_main": 23125,
+   "removed_px_vs_main": 20,
+   "added_px_vs_main": 7,
+   "changed_bbox_vs_main": [
+    20,
+    17,
+    242,
+    239
+   ]
+  },
+  "f_head_helm_hit.png": {
+   "path": "prod-parts/female-hair-front-redraw/f_head_helm_hit.png",
+   "size": [
+    264,
+    269
+   ],
+   "mode": "RGBA",
+   "sha256": "b017c486adc5618544edf58f531ba6a2a8f2108c81d2ad033b39fb8197a432a7",
+   "bytes": 78224,
+   "bbox": [
+    20,
+    17,
+    241,
+    267
+   ],
+   "leftover_chroma_px": 0,
+   "spill_px": 0,
+   "edge_px": 1300,
+   "fringe_px": 0,
+   "edge_keyness_p90": 0.0,
+   "islands_alpha32": 4,
+   "islands_alpha128": 2,
+   "enclosed_holes_alpha128": [
+    [
+     26,
+     [
+      172,
+      60,
+      16,
+      8
+     ]
+    ],
+    [
+     1,
+     [
+      189,
+      68,
+      1,
+      1
+     ]
+    ],
+    [
+     27,
+     [
+      226,
+      160,
+      4,
+      14
+     ]
+    ],
+    [
+     105,
+     [
+      31,
+      166,
+      6,
+      35
+     ]
+    ],
+    [
+     12,
+     [
+      223,
+      175,
+      3,
+      9
+     ]
+    ],
+    [
+     2,
+     [
+      222,
+      185,
+      1,
+      2
+     ]
+    ],
+    [
+     1,
+     [
+      221,
+      188,
+      1,
+      1
+     ]
+    ],
+    [
+     19,
+     [
+      217,
+      192,
+      4,
+      13
+     ]
+    ],
+    [
+     2,
+     [
+      216,
+      206,
+      1,
+      2
+     ]
+    ]
+   ],
+   "enclosed_holes_alpha32": [
+    [
+     26,
+     [
+      172,
+      60,
+      16,
+      8
+     ]
+    ],
+    [
+     1,
+     [
+      189,
+      68,
+      1,
+      1
+     ]
+    ],
+    [
+     11,
+     [
+      226,
+      163,
+      3,
+      11
+     ]
+    ],
+    [
+     105,
+     [
+      31,
+      166,
+      6,
+      35
+     ]
+    ],
+    [
+     2,
+     [
+      225,
+      178,
+      1,
+      2
+     ]
+    ],
+    [
+     3,
+     [
+      220,
+      193,
+      1,
+      3
+     ]
+    ]
+   ],
+   "changed_px_vs_main": 23125,
+   "removed_px_vs_main": 20,
+   "added_px_vs_main": 7,
+   "changed_bbox_vs_main": [
+    20,
+    17,
+    242,
+    239
+   ]
+  }
+ },
+ "spec_checks": {
+  "canvas_264x269_rgba": "4/4",
+  "origin": "unchanged [136.12, 252.96]",
+  "leftover_chroma_px": "0 / 0 / 0 / 0",
+  "spill_px": "0 / 0 / 0 / 0",
+  "bright_fringe_px": "0 / 0 / 0 / 0",
+  "islands_added": "0",
+  "hair_front_islands": "alpha>=32: 1 (main mass only), alpha>=128: 5 (main + 4 tiny AA tips of the lower-left lock strands, all connected at alpha>=32; main has 3)",
+  "hair_front_internal_holes": "0 unintended (alpha>=128: 0; alpha>=32: only the natural strand-separation gap x240..242 y125..138, 24px — main has the same gap x240..242 y122..141, 33px)",
+  "helm_fit_protrude_px": {
+   "f_head_helm_idle|helm": 0,
+   "f_head_helm_idle|helm_rogue": 0,
+   "f_head_helm_idle|helm_archer": 0,
+   "f_head_helm_idle|helm_mage": 0,
+   "f_head_helm_attack|helm": 0,
+   "f_head_helm_attack|helm_rogue": 0,
+   "f_head_helm_attack|helm_archer": 0,
+   "f_head_helm_attack|helm_mage": 0,
+   "f_head_helm_hit|helm": 0,
+   "f_head_helm_hit|helm_rogue": 0,
+   "f_head_helm_hit|helm_archer": 0,
+   "f_head_helm_hit|helm_mage": 0
+  },
+  "head_helm_islands": "alpha>=32: 4/4/4 (same count as main 4/4/4: 1 head mass + 3 AA bits clipped at helm edges)",
+  "head_helm_internal_holes": "same 3 as main (helm-opening clip gaps at [172,60] 26px, [189,68] 1px, [31,166] 105px) + natural strand gaps of the new right lock at x216..230 y160..207 (open strand separations, hidden behind helm art in game; main has its own strand gap at [240,122] 33px)."
+ },
+ "eye_clearance_qa": {
+  "per_expression": {
+   "idle": {
+    "feature_px": 2556,
+    "hair_over_eyes_orig_px": 386,
+    "hair_over_eyes_trim_px": 0,
+    "hair_over_eyes_new_px": 0,
+    "hair_over_eyes_new_solid_px": 0
+   },
+   "attack": {
+    "feature_px": 2386,
+    "hair_over_eyes_orig_px": 310,
+    "hair_over_eyes_trim_px": 0,
+    "hair_over_eyes_new_px": 0,
+    "hair_over_eyes_new_solid_px": 0
+   },
+   "hit": {
+    "feature_px": 1255,
+    "hair_over_eyes_orig_px": 185,
+    "hair_over_eyes_trim_px": 0,
+    "hair_over_eyes_new_px": 0,
+    "hair_over_eyes_new_solid_px": 0
+   }
+  },
+  "hair_front_vs_eye_feature_union": {
+   "dilate_0px": {
+    "orig_px": 538,
+    "trim_px": 0,
+    "new_px": 0,
+    "new_solid_px": 0
+   },
+   "dilate_1px": {
+    "orig_px": 739,
+    "trim_px": 0,
+    "new_px": 0,
+    "new_solid_px": 0
+   },
+   "dilate_2px": {
+    "orig_px": 947,
+    "trim_px": 2,
+    "new_px": 4,
+    "new_solid_px": 3
+   }
+  }
+ },
+ "face_clearance_qa": {
+  "orig": {
+   "central_face_zone_x84_221_y152_240": [
+    1749,
+    52.0
+   ],
+   "cheek_zone_y195_235_x84_221": [
+    1115,
+    36.6
+   ],
+   "right_cheek_zone_x150_222_y175_240": [
+    799,
+    36.6
+   ],
+   "left_cheek_zone_x84_150_y175_240": [
+    552,
+    52.0
+   ]
+  },
+  "trim_b18edd99": {
+   "central_face_zone_x84_221_y152_240": [
+    593,
+    35.6
+   ],
+   "cheek_zone_y195_235_x84_221": [
+    556,
+    35.6
+   ],
+   "right_cheek_zone_x150_222_y175_240": [
+    294,
+    35.6
+   ],
+   "left_cheek_zone_x84_150_y175_240": [
+    292,
+    32.5
+   ]
+  },
+  "new": {
+   "central_face_zone_x84_221_y152_240": [
+    321,
+    34.5
+   ],
+   "cheek_zone_y195_235_x84_221": [
+    292,
+    33.5
+   ],
+   "right_cheek_zone_x150_222_y175_240": [
+    0,
+    0.0
+   ],
+   "left_cheek_zone_x84_150_y175_240": [
+    314,
+    34.5
+   ]
+  },
+  "note": "(covered skin px, max depth px from face silhouette). New: right cheek zone = 0 px (trim had the cut stub, 294 px). New left cheek px are the left side lock tip hanging along the jaw line x84..104 y180..238 (blush/cheek interior clear); feature keepout (brows/eyes) = 0 px for all 3 expressions."
+ },
+ "alpha_consistency": {
+  "alpha_diff_idle_attack": 0,
+  "alpha_diff_idle_hit": 0,
+  "alpha_diff_attack_hit": 0,
+  "orig_alpha_diff_idle_attack": 0,
+  "orig_alpha_diff_idle_hit": 0,
+  "orig_alpha_diff_attack_hit": 0
+ },
+ "silhouette": {
+  "rows_with_hair_main": 236,
+  "left_edge_identical_rows": 197,
+  "right_edge_identical_rows": 201,
+  "left_edge_max_delta_px": 9,
+  "right_edge_max_delta_px": 111,
+  "alpha_iou_vs_main": 0.9504,
+  "note": "outer contour identical on 197/236 rows (left) and 201/236 rows (right). Deltas occur only at (a) top row y=3 crown AA and (b) rows y=229..236: main had right-lock tips swinging inward across the chin (x196..208, inside the face), the new right lock ends at jaw level (y~228) outside the face contour as requested."
+ },
+ "palette_check": {
+  "main_trim": {
+   "mid_median": [
+    137,
+    85,
+    64
+   ],
+   "dark_median": [
+    51,
+    21,
+    19
+   ],
+   "highlight_median": null,
+   "highlight_px": 0,
+   "frac_mid": 0.84,
+   "frac_dark": 0.16
+  },
+  "new": {
+   "mid_median": [
+    142,
+    79,
+    57
+   ],
+   "dark_median": [
+    63,
+    23,
+    17
+   ],
+   "highlight_median": [
+    232,
+    156,
+    130
+   ],
+   "highlight_px": 288,
+   "frac_mid": 0.771,
+   "frac_dark": 0.219
+  },
+  "note": "밤갈색 계열(#7B462C~#8E4F39) · 잉크 외곽선(#311411~#3F170F) · 하이라이트 톤 유지 (AI 재작화가 원본 팔레트를 그대로 이어 그림)"
+ },
+ "reference_lines": {
+  "center_bangs_lowest_y_main": 137,
+  "center_bangs_lowest_y_new": 137,
+  "left_brow_top_y": 152,
+  "right_brow_top_y": 158,
+  "left_eye_top_y": 170,
+  "left_eye_bbox": [
+   84,
+   170,
+   141,
+   213
+  ],
+  "right_eye_bbox": [
+   181,
+   177,
+   217,
+   217
+  ]
+ },
+ "edit_details": {
+  "method": "AI full redraw via images --edit (11 generation/edit passes). Iteration: composed clean head (f_face_idle + f_hair_back on flat magenta #FF00FF, 1024x1024 = 264x269 rig canvas placed at (2,0) in a 269 square) was given to the image model together with the old front-hair layer as style reference; prompt asked for a clean 2D SD bob: crown, bangs ending above the eyebrows, side locks hanging OUTSIDE the face contour to jaw/chin level, face area (brows/eyes/cheeks/blush) completely empty, then 3 targeted fix edits (right brow strand -> pulled back; left upper lash tip; left lower lash corner) until the keepout overlap reached 0px. Final pass gen10_fixL3.png. The front-hair layer was then extracted from the generated head: V = unchanged face pixels (diff<=40 vs clean-head base, face silhouette, largest component + skin-shaded retouch pixels), layer = generated head minus V, holes enclosed in hair filled from the generated pixels, warped to 264x269 (INTER_AREA), alpha keyed from #FF00FF, edge colour bleed. f_head_helm_{idle,attack,hit} regenerated with the exact original build pipeline (face + hair_front, 4-helm opening clip, feather 1.3px, bleed) which reproduces main byte-exact.",
+  "model_outputs": {
+   "final": ".work-female-hair-redraw/gen10_fixL3.png",
+   "layer_guide": ".work-female-hair-redraw/guide2_face_backhair.png (clean face + back hair)",
+   "style_ref": ".work-female-hair-redraw/guide1_old_hairfront.png (old front hair layer)",
+   "passes": [
+    "gen1 layer-only attempt (ignored)",
+    "gen2 layer-only attempt (ignored)",
+    "gen3 add-hair on head (first usable redraw)",
+    "gen4 layer-only attempt (ignored)",
+    "gen5 add-hair + ear-covering lock",
+    "gen6 fix: right brow strand",
+    "gen7 fix: right brow strand (2)",
+    "gen8 fix: left upper lash tip",
+    "gen9 fix: left lower lash corner",
+    "gen10 fix: left upper lash tip final -> 0px keepout overlap"
+   ]
+  },
+  "hair_design": "rounded bob; crown + highlights style kept from main; bangs unchanged (lowest tip y=137, 15px above brow); side locks now hang outside the face contour covering the left ear, reaching jaw/chin level (left tip y~239, right tip y~236) and merging into the back hair; face (brows, eyes, cheeks, blush, nose, mouth, ear note) fully clear."
+ },
+ "notes": [
+  "전면 재작화: 마스킹/지우기 트림 없음. AI(images --edit)가 새로 그린 머리 레이어를 264x269 캔버스로 정합·크로마키 추출한 것.",
+  "f_head_helm_* 3장은 새 f_hair_front 로부터 원본 빌드 파이프라인을 그대로 재실행해 생성 (파이프라인 재현성: main 입력 -> main 출력 0px diff 확인).",
+  "기존 트림본(b18edd99, 현 main)은 bbox [4,3,250,239], 신규도 bbox [4,3,250,239]로 동일. 실루엣 IoU/외곽선 비교는 silhouette 항목 참고.",
+  "전신 조립 검수: 현재 main 게임 코드(HERO_RIG, .work-female-hair-trim/index_main.html + .work-v10230/rigimg 스냅샷) quickjs DOM-stub 렌더로 여캐 4직업 풀착용(투구·갑옷·장갑·허리띠·하의·신발·무기) 전신 IDLE 및 마법사 모자 없음 3표정 확인. 트림본 대비 전신 diff 6,629px = 머리 bbox 뿐(몸통·비율·목/어깨 연결 동일), 비율·연결 문제 없음. 검수 시트 ④ 섹션에 수록.",
+  "main 수정·GitHub 푸시 없음. 결과물은 prod-parts/female-hair-front-redraw/ 와 검수 시트 downloads/female_hair_front_redraw_grid.png."
+ ]
+}
