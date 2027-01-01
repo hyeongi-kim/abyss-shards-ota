@@ -3488,6 +3488,27 @@ window.HERO_RIG = (function () {
     }
   }
 
+  // v1.0.24.1 장비 조건부 손 자세(비공격 모션):
+  //   · 마도서(grimoire): 옆구리/허리춤에 끼워 안는 자세 — 팔을 내려 손이 책 아랫면 모서리를 받친다(IDLE·RUN·HIT·DIE)
+  //   · 보조단검(dagger_o) 역수: 손목(wristB)만 돌려 칼날이 몸·얼굴이 아니라 아래-왼쪽(바깥 아래)으로 뻗는다
+  //   공격 모션(SLASH/THRUST/FLURRY/CROSS_DAGGER/CAST/SHOOT/DASH)은 원본 키프레임 그대로 둔다.
+  function applyGripPose(anim, pose) {
+    if (state.unarmed) return;
+    const k = anim.key;
+    const atk = (k === 'SLASH_1H' || k === 'THRUST_1H' || k === 'FLURRY' || k === 'CROSS_DAGGER' || k === 'CAST' || k === 'SHOOT' ||
+                 k === 'SLASH_2H' || k === 'THRUST_2H' || k === 'THRUST_SPEAR' || k === 'SWEEP_SPEAR' || k === 'DASH_1H' || k === 'DASH_2H');
+    if (atk) return;
+    if (state.off === 'grimoire' && !state.two_hand) {
+      const du = (pose.armB_upper !== undefined ? pose.armB_upper : 14) - 14;
+      const df = (pose.armB_fore !== undefined ? pose.armB_fore : 34) - 34;
+      pose.armB_upper = GRIM_FIT.armU + du * 0.3;
+      pose.armB_fore = GRIM_FIT.armF + df * 0.3;
+    }
+    if (state.off === 'dagger_o' && !state.shield) {
+      pose.wristB = (pose.wristB || 0) + (k === 'WALK_1H' || k === 'WALK_2H' ? 0 : DAGGER_O_WRIST);
+    }
+  }
+
   // v6.4.4: 클로(양손 클로) 장착 시 FLURRY·CROSS_DAGGER 는 claw_keys(야수식 할퀴기 포즈)를 쓴다
   function isClawEquip() { return !state.unarmed && (state.weapon === 'claw' || state.off === 'claw_off' || state.off === 'claw'); }
   // v6.4.10: 마법사(staff/wand) DASH 는 텔레포트 — 제자리 응축 → 블링크 아웃(가로 압축·페이드) → 전방 재등장(플래시) → 정착.
@@ -3521,11 +3542,12 @@ window.HERO_RIG = (function () {
 
   function evalAnim(anim, t) {
     let tl = anim.loop ? (((t % anim.dur) + anim.dur) % anim.dur) : min(max(t, 0), anim.dur);
-    if (anim.kind === 'walk') return { pose: evalWalk(tl, anim), ta: tl, tl: tl, shake: [0, 0] };
-    if (anim.kind === 'idle') return { pose: evalIdle(tl, anim), ta: tl, tl: tl, shake: [0, 0] };
+    if (anim.kind === 'walk') { const wp = evalWalk(tl, anim); applyGripPose(anim, wp); return { pose: wp, ta: tl, tl: tl, shake: [0, 0] }; }
+    if (anim.kind === 'idle') { const ip = evalIdle(tl, anim); applyGripPose(anim, ip); return { pose: ip, ta: tl, tl: tl, shake: [0, 0] }; }
     const ta = animTa(anim, tl);
     const pose = poseAtTa(anim, ta);
     applyEquipPose(anim, pose);
+    applyGripPose(anim, pose);
     // v1.0.22.4: RUN(1H/2H 공통 — mage_walk/shield/ninja 키 포함) 목 분리(듀라한) 수정
     //   · 몸통 기울기 25~27° → 0.78배(19~21°)로 완화, 머리는 몸통 기울기의 55%만 되돌려 목이 몸통에 붙어 기울고 시선만 앞을 본다
     if (anim.key === 'WALK_1H' || anim.key === 'WALK_2H') {
@@ -4095,6 +4117,20 @@ window.HERO_RIG = (function () {
     hand_fingers:   { kind: 'gloves_hand',   on: 'gloves', cls: 'glovesCls' },
     hand_fingers_b: { kind: 'gloves_hand',   on: 'gloves', cls: 'glovesCls', dark: true },
   };
+  // ── v1.0.24.1 하의 체형 맞춤(PANTS_FIT) ────────────────────────────────────────────────────────
+  //   v1.0.24.0 에서 맨몸 마네킹(rig/pelvis·thigh)이 슬림해진 반면 하의 wear 파츠는 구 굵은 마네킹 기준 그대로여서
+  //   ① 갑옷 밑단 자락 ↔ 바지 사이 허리·골반 틈(허리빔) ② 하체가 상체보다 두껍게 보이는 문제가 생겼다.
+  //   하의 pelvis/thigh 파츠를 좌우(hx)/세로(hy) 배율 + 오프셋(dx,dy: 파츠 회전 프레임 world px)으로 맞춘다.
+  //   · pelvis 는 갑옷 자락(±88) 아래 골반 전체를 덮도록 폭(hx)·높이(hy)·중심(dx)을 맞추고(틈 0px),
+  //   · thigh 는 좌우 0.88 로 슬림화하고 양쪽 다리 모두 안쪽(tin 8px)으로 모아 상체 폭(갑옷 ±88)에 맞춘다.
+  const PANTS_FIT = {
+    warrior: { pelvis: { hx: 1.127, hy: 1.30, dx: -19.6, dy: 0 },   thigh: { hx: 0.88, hy: 1.0, tin: 8 } },
+    rogue:   { pelvis: { hx: 0.89,  hy: 1.30, dx: -7.0,  dy: 0 },   thigh: { hx: 0.88, hy: 1.0, tin: 8 },
+               // 도적 하의는 좌우 옆선이 높게 파여(하이컷) 갑옷 자락 안쪽 골반이 비어 보인다 → 같은 아트의 중앙 밴드 영역만 잘라 ±88 로 넓힌 '골반 보강판'을 뒤에 깐다(옆에 늘어진 허리끈은 잘라냄)
+               fill:   { hx: 1.114, hy: 1.30, dx: 3.3, dy: 0, cx0: -82, cx1: 76 } },
+    archer:  { pelvis: { hx: 1.02,  hy: 1.00, dx: -1.0,  dy: -6 },  thigh: { hx: 0.88, hy: 1.0, tin: 8 } },
+    mage:    { pelvis: { hx: 2.068, hy: 1.12, dx: -1.9,  dy: 0 },   thigh: { hx: 0.88, hy: 1.0, tin: 8 } }
+  };
   function partOvrFor(name) {
     const PO = PART_OVR[name]; if (!PO) return null;
     if (!state[PO.on]) return null;
@@ -4105,7 +4141,16 @@ window.HERO_RIG = (function () {
     // 캔버스 해상도가 다른 파츠(마법사 pants = 4× 캔버스)도 앵커 비율(anchor_frac) 그대로 리그 월드 크기로 정규화
     const rw = r.w || m.w, rh = r.h || m.h;
     const c = rw / (m.w || 1);
-    return { img: m, c: c, ox: (r.origin[0] / rw) * m.w, oy: (r.origin[1] / rh) * m.h, rot: 0, flipX: false, sx: 1, dark: !!PO.dark };
+    const ov = { img: m, c: c, ox: (r.origin[0] / rw) * m.w, oy: (r.origin[1] / rh) * m.h, rot: 0, flipX: false, sx: 1, dx: 0, dy: 0, dark: !!PO.dark };
+    // v1.0.24.1: 하의 pelvis/thigh 체형 맞춤(위 PANTS_FIT) — hx=좌우, hy=세로(drawPartRaw 의 균일 배율 c·hy × 가로 sx=hx/hy)
+    const FIT = PANTS_FIT[cls] || PANTS_FIT.warrior;
+    const pf = (PO.kind === 'pants_pelvis') ? FIT.pelvis : (PO.kind === 'pants_thigh') ? FIT.thigh : null;
+    if (pf) {
+      ov.c = c * (pf.hy || 1); ov.sx = (pf.hx || 1) / (pf.hy || 1); ov.dy = pf.dy || 0;
+      // v1.0.24.1: 허벅지 파츠는 양쪽 다리 모두 안쪽(tin)으로 모아 — 바깥 실루엣은 슬림하게, 안쪽 사타구니 틈은 막는다
+      ov.dx = pf.tin ? (name === 'thigh_b' ? pf.tin : -pf.tin) : (pf.dx || 0);
+    }
+    return ov;
   }
   // 부위별 기본 배율(비율 재조정) — 파츠 override 와 리그 원본 모두 같은 배율로 그려 앵커·관절 1:1 유지
   const PART_SCALE = { torso: kT, thigh: kL, thigh_b: kL, shin: kL, shin_b: kL, boot: kL, boot_b: kL, upper_arm: kA, upper_arm_b: kA, forearm: kA, forearm_b: kA,
@@ -4113,6 +4158,11 @@ window.HERO_RIG = (function () {
     f_hair_back: kH, f_face_idle: kH, f_face_attack: kH, f_face_hit: kH, f_hair_front: kH, f_head_helm_idle: kH, f_head_helm_attack: kH, f_head_helm_hit: kH };
   // v1.0.23.0 허리띠 wear 정렬 — belt-v1 manifest armor_fit.engine 실측(armor H=230 world px 기준): [beltW, beltH, dx(from torso anchor), dy]
   const BELT_FIT = {"warrior":[[138.36,25.94,1.07,-61.49],[139.7,26.19,1.02,-60.75],[138.78,26.02,0.98,-60.94],[139.74,26.2,9.18,-60.9],[136.08,25.52,8.87,-60.75],[135.75,25.45,8.79,-60.93],[133.41,25.01,8.4,-60.78],[129.28,24.24,9.36,-60.72],[120.79,22.65,9.69,-60.46],[118.97,22.31,9.58,-60.54]],"rogue":[[150.48,28.22,5.35,-61.14],[158.55,29.73,1.7,-60.97],[158.33,29.69,1.47,-60.94],[158.75,29.77,9.53,-60.9],[158.5,29.72,9.38,-60.86],[158.72,29.76,9.38,-60.74],[145.22,27.23,9.53,-60.65],[144.81,27.15,11.18,-60.9],[138.05,25.88,8.67,-60.62],[138.09,25.89,8.76,-60.62]],"archer":[[138.71,26.01,0.89,-61.14],[138.68,26.0,0.85,-61.09],[138.78,26.02,7.49,-60.94],[138.44,25.96,7.81,-60.9],[139.67,26.19,6.88,-60.87],[139.67,26.19,6.93,-61.03],[141.37,26.51,6.12,-60.88],[137.5,25.78,5.88,-60.65],[124.92,23.42,7.08,-60.62],[122.93,23.05,7.0,-60.61]],"mage":[[138.36,25.94,1.07,-61.14],[139.02,26.07,1.02,-60.75],[138.65,26.0,1.3,-61.05],[131.64,24.68,1.51,-60.87],[132.67,24.88,6.14,-60.97],[133.2,24.98,6.36,-60.84],[125.45,23.52,5.85,-60.81],[125.45,23.52,8.24,-60.89],[116.75,21.89,9.48,-60.61],[114.77,21.52,9.35,-60.76]]};
+  // v1.0.24.1 마도서 파지/이동 자세 — 옆구리·허리춤에 세로로 살짝 기울여 끼워 안고(레퍼런스 1000066413),
+  //   오른손(근경 armB)이 책 아랫면·앞 모서리를 받쳐 감싸 쥔다. dx/dy = 손(gripB) 기준 책 중심 오프셋(몸통 기울기 프레임).
+  const GRIM_FIT = { dx: -17, dy: -44, ang: 7, armU: 6.0, armF: -17.0 };
+  // v1.0.24.1 보조단검(dagger_o) 역수 그립 방향 — 손이 이미 쥔 축(handB)을 그대로 두고 손목만 돌려 칼날이 아래-왼쪽(바깥 아래 대각선)으로 뻗는다
+  const DAGGER_O_WRIST = 87;
   // v1.0.20.3: 여성용 리깅 머리·얼굴·헤어 8장 (art/hero-rig-female-head @0b89508) — 남성용과 동일 캔버스 264×269 · origin [136.12, 252.96]
   //   f_face_{idle,attack,hit} · f_hair_{front,back} · f_head_helm_{idle,attack,hit} — HELM_FIT 4직업(helm/rogue/archer/mage) 0px 삐져나옴 검증본
   RIG.f_face_idle = { file: 'f_face_idle.png', w: 264, h: 269, origin: [136.12, 252.96] };
@@ -4219,7 +4269,7 @@ window.HERO_RIG = (function () {
     claw:          { eq: 'claw',     H: 290, fx: 0.46471, fy: 0.64390, rot:   0, gi: 'weapon' },
     claw_off:      { eq: 'claw',     H: 290, fx: 0.46471, fy: 0.64390, rot:   0, gi: 'weapon', flipX: true },
     wand:          { eq: 'wand',     H: 320, fx: 0.50000, fy: 0.80169, rot:   0, gi: 'weapon' },
-    grimoire:      { eq: 'grimoire', H: 150, fx: 0.49667, fy: 0.50000, rot:   0, gi: 'weapon' },
+    grimoire:      { eq: 'grimoire', H: 112, fx: 0.49667, fy: 0.50000, rot:   0, gi: 'weapon' },
     quiver:        { eq: 'quiver',   H: 300, fx: 0.41530, fy: 0.50336, rot: -18, gi: 'weapon', attach: [-130, -155] },
     // v1.0.20: 양손 석궁 — 가로 2D 사이드뷰(볼트·시위 제거 교체본), rot -90 으로 SHOOT 자세(ang 90)에서 수평.
     //   시위·볼트는 코드가 동적으로 그린다(prodTipTop/stringLatch/prodTipBot 정규화 좌표).
@@ -4236,6 +4286,20 @@ window.HERO_RIG = (function () {
         if (uw.slot === 'claw' && (name === 'claw' || name === 'claw_off')) { const im = uniqImg(uw.id); if (im) { const f = SLOT.claw; const ov = allyFitOvr(im, f.H, f.fx, f.fy, f.rot || 0, 1); if (ov && ov !== 'skip' && name === 'claw_off') ov.flipX = true; return ov; } }
         else if (name === uw.slot) { const im = uniqImg(uw.id); if (im) { const f = (uw.slot === 'bow' ? ALLY_WFIT.bow : SLOT[uw.slot]); if (f) return allyFitOvr(im, f.H, f.fx, f.fy, f.rot || 0, f.sx || 1); } }
       }
+    }
+    // v1.0.24.1: 하의 pelvis 골반 보강판(pants_fill) — 도적처럼 옆선이 높게 파인 하의의 빈 골반 틈을 같은 아트의 중앙 밴드로 채운다
+    //   하의 pelvis(partOvrFor)보다 먼저(뒤에) 그려지고, 스트랩 등 중앙 밴드 밖 영역은 소스 크롭으로 제외한다.
+    if (name === 'pants_fill') {
+      if (!state.pants) return null;
+      const cls = state.pantsCls || state.armorCls || state.classId || 'warrior';
+      const ff = (PANTS_FIT[cls] || PANTS_FIT.warrior).fill; if (!ff) return null;
+      const im = prtReq('pants_pelvis', cls, GI.pants); if (!im) return null;
+      const m = mipOf(im); if (!m) return null;
+      const rw = 213, rh = 113, c0 = rw / (m.w || 1);
+      const pxc = (wx) => ((wx + 113.05) / 213) * m.w;   // 리그 월드 x(골반 로컬) → 이미지 px
+      const x0 = Math.max(0, Math.floor(pxc(ff.cx0))), x1 = Math.min(m.w, Math.ceil(pxc(ff.cx1)));
+      return { img: m, c: c0 * (ff.hy || 1), ox: (113.05 / 213) * m.w, oy: (18.48 / 113) * m.h, rot: 0, flipX: false,
+               sx: (ff.hx || 1) / (ff.hy || 1), dx: ff.dx || 0, dy: ff.dy || 0, crop: [x0, 0, x1 - x0, m.h] };
     }
     const _po = partOvrFor(name); if (_po) return _po;   // v1.0.23.0 하의·신발·장갑 파츠(리그 원본 슬롯 대체)
     const sl = SLOT[name]; if (!sl) return null;
@@ -4284,7 +4348,7 @@ window.HERO_RIG = (function () {
   // surf: { src, w, h, nw, nh } 미맵 캐시 캔버스(또는 원본 Image 폴백) · origin: 표면 픽셀 기준 피벗
   //   nw/nh 는 원본 자연 크기. 미맵은 정수 픽셀 반올림으로 rx=w/nw · ry=h/nh 가 아주 조금 어긋나므로
   //   x축 스케일만 ry/rx 로 보정해 원본 Image 렌더와 같은 리그 월드 폭·피벗을 정확히 유지한다.
-  function drawPartRaw(surf, origin, p, ang, extra, alpha, flipX, sx, dark) {
+  function drawPartRaw(surf, origin, p, ang, extra, alpha, flipX, sx, dark, crop) {
     if (!surf || !surf.src) return;
     const k = S * (extra || 1);
     const rx = surf.w / (surf.nw || surf.w), ry = surf.h / (surf.nh || surf.h);
@@ -4297,7 +4361,13 @@ window.HERO_RIG = (function () {
     if (aa < 1) ctx.globalAlpha = aa;
     // v1.0.23.0: 후면(_b) 파츠 톤 감쇠 — 리그 원본 _b 파츠와 같은 명도(×0.744). 미지원 브라우저는 무시.
     if (dark) { try { if (typeof ctx.filter === 'string') ctx.filter = 'brightness(0.744)'; } catch (_) {} }
-    ctx.drawImage(surf.src, flipX ? -(surf.w - origin[0]) : -origin[0], -origin[1], surf.w, surf.h);
+    if (crop) {
+      // v1.0.24.1: 소스 부분 크롭 드로잉(원본 캔버스 좌표계·배율·피벗 유지)
+      const ox2 = origin[0] - crop[0], oy2 = origin[1] - crop[1];
+      ctx.drawImage(surf.src, crop[0], crop[1], crop[2], crop[3], flipX ? -(crop[2] - ox2) : -ox2, -oy2, crop[2], crop[3]);
+    } else {
+      ctx.drawImage(surf.src, flipX ? -(surf.w - origin[0]) : -origin[0], -origin[1], surf.w, surf.h);
+    }
     ctx.restore();
   }
   // 리그 원본 파츠(imgs)를 미맵 표면 경유로 그린다 — 자연 픽셀 원점을 표면 좌표로 환산하고
@@ -4311,19 +4381,21 @@ window.HERO_RIG = (function () {
     const ov = ovrFor(name);
     if (ov === 'skip') return;
     const ex = (extra || 1) * (PART_SCALE[name] || 1);   // v1.0.23.0 비율 재조정 배율(부위별)
+    // v1.0.24.1: ov.dx/dy — 파츠 앵커를 파츠 회전 프레임에서 이동(하의 pelvis/thigh 체형 맞춤 · 도적 골반 보강판)
+    const pp = (ov && (ov.dx || ov.dy)) ? add(p, rot([ov.dx || 0, ov.dy || 0], ang)) : p;
     if (_smearStretchK > 1 && SMEAR_STRETCH[name]) {
       // v1.0.20.1 스미어 스트레치: 피벗(p) 기준 파츠 축(로컬 y) 방향으로만 늘려 그린다(색·알파 그대로, clip 없음)
       ctx.save();
-      ctx.translate(C0X + S * (p[0] + GX), C0Y + S * p[1]); ctx.rotate(rad(ang)); ctx.scale(1, _smearStretchK);
-      ctx.rotate(-rad(ang)); ctx.translate(-(C0X + S * (p[0] + GX)), -(C0Y + S * p[1]));
-      if (ov) drawPartRaw(ov.img, [ov.ox, ov.oy], p, ang + ov.rot, ex * ov.c, alpha, ov.flipX, ov.sx, ov.dark);
-      else { const mm = RIG[name]; if (mm) drawRigRaw(imgsByName(mm.file), mm.origin, p, ang, ex, alpha); }
+      ctx.translate(C0X + S * (pp[0] + GX), C0Y + S * pp[1]); ctx.rotate(rad(ang)); ctx.scale(1, _smearStretchK);
+      ctx.rotate(-rad(ang)); ctx.translate(-(C0X + S * (pp[0] + GX)), -(C0Y + S * pp[1]));
+      if (ov) drawPartRaw(ov.img, [ov.ox, ov.oy], pp, ang + ov.rot, ex * ov.c, alpha, ov.flipX, ov.sx, ov.dark, ov.crop);
+      else { const mm = RIG[name]; if (mm) drawRigRaw(imgsByName(mm.file), mm.origin, pp, ang, ex, alpha); }
       ctx.restore();
       return;
     }
-    if (ov) { drawPartRaw(ov.img, [ov.ox, ov.oy], p, ang + ov.rot, ex * ov.c, alpha, ov.flipX, ov.sx, ov.dark); return; }
+    if (ov) { drawPartRaw(ov.img, [ov.ox, ov.oy], pp, ang + ov.rot, ex * ov.c, alpha, ov.flipX, ov.sx, ov.dark, ov.crop); return; }
     const mm = RIG[name]; if (!mm) return;
-    drawRigRaw(imgsByName(mm.file), mm.origin, p, ang, ex, alpha);
+    drawRigRaw(imgsByName(mm.file), mm.origin, pp, ang, ex, alpha);
   }
 
   // ── v1.0.20: 석궁(crossbow) 동적 시위 ──────────────────────────────────────────
@@ -4507,10 +4579,12 @@ window.HERO_RIG = (function () {
     P('shin_b', lb.knee, lb.shin); P('boot_b', lb.ankle, lb.boot); P('thigh_b', lb.hip, lb.thigh);
     P('shin', lf.knee, lf.shin); P('boot', lf.ankle, lf.boot); P('thigh', lf.hip, lf.thigh);
     // ③ v1.0.24.0 아이언맨 레이어링 — 맨몸 마네킹(pelvis → torso)을 항상 바닥 레이어로 깔고 그 위에 장비를 덧입힌다
-    //   · pelvis: 하의 착용 시 하의 pelvis 파츠(partOvrFor)가, 미착용 시 맨몸 pelvis(rig/pelvis.png)가 바닥에 그려진다
-    //   · v1.0.23.1 의 `if (!state.pants && !ON.armor && ...)` 조건(갑옷만 입어도 pelvis 가 숨겨지던 버그) 제거
+    //   · v1.0.24.1: 하의 착용 시 하의 pelvis 파츠(partOvrFor, PANTS_FIT 적용)를 그리기 전에 같은 하의 중앙 밴드로 만든
+    //     골반 보강판(pants_fill, 도적 전용)을 뒤에 깔아 옆선이 높게 파인 하의의 빈 골반 틈을 막는다
     //   · 동료 리깅(ALLY torso 파츠 보유)은 기존처럼 torso 파츠가 하반신을 포함하므로 제외
-    if (state.pants || !(ALLY && allyImg(ALLY.id, 'torso'))) P('pelvis', F.pelvis.p, F.pelvis.ang);
+    const _barePel = !(ALLY && allyImg(ALLY.id, 'torso'));
+    if (state.pants && !ALLY) P('pants_fill', F.pelvis.p, F.pelvis.ang);   // v1.0.24.1: 하의 골반 보강판(도적 등) — 하의 pelvis 뒤
+    if (state.pants || _barePel) P('pelvis', F.pelvis.p, F.pelvis.ang);
     P('torso', F.torso.p, F.torso.ang);
     if (state.belt && !state.uniqueA && _om !== 'move') drawBelt(F);
     // ④ 머리: hair_back -> face expression -> hair_front   (helm on: head_helm_<face> + helm)
@@ -4549,7 +4623,13 @@ window.HERO_RIG = (function () {
     } else {
       PH('hand_palm_b', 'B');
       if (off && RIG[off]) {
-        if (off === 'grimoire') P('grimoire', F.shield.p, F.shield.ang);
+        // v1.0.24.1 마도서 파지(레퍼런스 1000066413): 허리춤 옆구리에 세로로 끼워 안고, 오른손(근경 손)이 책 아랫면 모서리를 받친다
+        //   · 위치 = 손(gripB) + 오프셋(몸통 기울기 프레임), 각도 = 몸통 기울기 + 살짝 기울임 → 손을 따라다니며 세로 유지
+        //   · 레이어: 팔뚝(뒤) → 마도서 → 손가락(앞, 아랫면 모서리를 감싸 쥠)
+        if (off === 'grimoire') {
+          const gp = add(F.gripB, rot([GRIM_FIT.dx, GRIM_FIT.dy], F.torso.ang));
+          P('grimoire', gp, F.torso.ang + GRIM_FIT.ang);
+        }
         else P(off, F.swordB.p, F.swordB.ang);
         PH('hand_fingers_b', 'B');
       } else if (equip.shield) {
@@ -5230,7 +5310,7 @@ window.HERO_RIG = (function () {
     };
   }
   return {
-    version: '6.4.18-class4/v1.0.24.0',
+    version: '6.4.19-class4/v1.0.24.1',
     _dbgPose: _dbgPose,
     _resetLive: _resetLive,
     muzzleTip: function () { return _liveTip; },
@@ -7011,7 +7091,7 @@ window.HERO_RIG = (function () {
   function sd2ManKey(kind, style, pose, g) { if (g === 'f') return kind === 'man' ? ('man_f_' + pose) : ('man_f_' + kind + '_' + style + '_' + pose); return kind === 'man' ? ('man_m_' + pose) : ('man_' + kind + '_' + style + '_' + pose); }
   function sd2ManPath(kind, style, pose, g) { if (g === 'f') return kind === 'man' ? `v2/hero/sd2_man/f_man_${pose}.png` : `v2/hero/sd2_man/f_${kind}_${style}_${pose}.png`; return kind === 'man' ? `v2/hero/sd2_man/m_man_${pose}.png` : `v2/hero/sd2_man/m_${kind}_${style}_${pose}.png`; }
   function sd2ManLoad(kind, style, pose, g) { const k = sd2ManKey(kind, style, pose, g); if (ART_IMG[k]) return ART_IMG[k]; return artLoad(k, sd2ManPath(kind, style, pose, g)); }
-  const BUNDLE_VERSION = '1.0.24.0'; // v1.0.24.0 통합 배포 — 맨몸 마네킹을 항상 바닥 레이어로(아이언맨 방식 · boot_bare/boot_bare_b) · armor_<cls>_gi0~9 목·팔 컷아웃 40장 반영 · 신규 생성 시 직업별 「모험가 세트」gi0 8부위(투구·상의·허리띠·장갑·하의·신발·주무기·보조무기) 인벤토리 지급+자동 장착 · 마법사 기본 완드+마도서 · 드랍 장비 해제 시 gearEq 동기화(맨몸 노출) · 캐릭터 생성/선택 중 오프라인 보상 100% 차단 · 다중 캐릭터 선택창(#charSelectModal · 4슬롯 · 기존 단일 세이브 1번 슬롯 자동 이관) · v1.0.23.1 레이어 순서/RATIO 1.0/PELVIS_LIFT 0 유지
+  const BUNDLE_VERSION = '1.0.24.1'; // v1.0.24.1 핫픽스 — 허리·골반 이음새 틈 제거(하의 pelvis/thigh 직업별 맞춤 PANTS_FIT · 도적 골반 보강판 pants_fill) · 하체 비율 슬림화(thigh 0.88·안쪽 정렬) · 마도서를 옆구리/허리춤에 세로로 끼워 안고 오른손이 아랫면 모서리를 받치는 파지(armB 허리춤 자세·손 기준 앵커·레이어 팔→마도서→손가락, H 150→112) · 도적 보조단검 역수 칼날 방향을 아래-왼쪽(바깥 아래 대각선)으로(wristB +87, 비공격 모션)
   // Remote live-rate multipliers (overwritten by Supabase remote_config 'live_rates'; default 1× = offline-safe)
   const REMOTE_LIVE = { dropMult: 1, goldMult: 1, expMult: 1, eventLabel: '' };
 
