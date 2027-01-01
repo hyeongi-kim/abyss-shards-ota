@@ -5266,8 +5266,14 @@ window.HERO_RIG = (function () {
       _livePose = pose; _liveKey = anim.key;
       const tr = weaponTipRig(F, eqp);
       const okTip = !!tr && (eqp.weapon === 'bow' || eqp.weapon === 'crossbow' || eqp.weapon === 'staff' || eqp.weapon === 'wand');
-      _liveTip = okTip ? { x: C0X + d * S * tr[0], y: C0Y + S * tr[1], weapon: eqp.weapon, key: anim.key, ok: true }
-                       : { x: C0X + d * S * 16, y: C0Y - S * 121, weapon: eqp.weapon || null, key: anim.key, ok: false };
+      // v1.0.24.5: 고티어 발광 앵커용 월드 좌표 — mx/my(무기 중간) · gx/gy(그립) · tx/ty(끝점). 기존 x/y/ok 의미는 그대로.
+      const _gpR = F.sword.p;
+      const _wmx = tr ? C0X + d * S * ((_gpR[0] + tr[0]) * 0.5) : C0X + d * S * 16;
+      const _wmy = tr ? C0Y + S * ((_gpR[1] + tr[1]) * 0.5) : C0Y - S * 100;
+      const _wgx = C0X + d * S * _gpR[0], _wgy = C0Y + S * _gpR[1];
+      const _wtx = tr ? C0X + d * S * tr[0] : C0X + d * S * 16, _wty = tr ? C0Y + S * tr[1] : C0Y - S * 121;
+      _liveTip = okTip ? { x: C0X + d * S * tr[0], y: C0Y + S * tr[1], weapon: eqp.weapon, key: anim.key, ok: true, mx: _wmx, my: _wmy, gx: _wgx, gy: _wgy, tx: _wtx, ty: _wty }
+                       : { x: C0X + d * S * 16, y: C0Y - S * 121, weapon: eqp.weapon || null, key: anim.key, ok: false, mx: _wmx, my: _wmy, gx: _wgx, gy: _wgy, tx: _wtx, ty: _wty };
       const _fa = fistAngles(pose, F, eqp);
       _liveFrame = { key: anim.key, blending: _blending, headP: F.head.p, torsoP: F.torso.p, torsoAng: F.torso.ang,
         handF: _fa.handF, handB: _fa.handB, weaponAng: F.sword.ang, weapon: eqp.weapon, tip: _liveTip };
@@ -5350,7 +5356,7 @@ window.HERO_RIG = (function () {
     };
   }
   return {
-    version: '6.4.20-class4/v1.0.24.4',
+    version: '6.4.21-class4/v1.0.24.5',
     _dbgPose: _dbgPose,
     _resetLive: _resetLive,
     muzzleTip: function () { return _liveTip; },
@@ -7131,7 +7137,7 @@ window.HERO_RIG = (function () {
   function sd2ManKey(kind, style, pose, g) { if (g === 'f') return kind === 'man' ? ('man_f_' + pose) : ('man_f_' + kind + '_' + style + '_' + pose); return kind === 'man' ? ('man_m_' + pose) : ('man_' + kind + '_' + style + '_' + pose); }
   function sd2ManPath(kind, style, pose, g) { if (g === 'f') return kind === 'man' ? `v2/hero/sd2_man/f_man_${pose}.png` : `v2/hero/sd2_man/f_${kind}_${style}_${pose}.png`; return kind === 'man' ? `v2/hero/sd2_man/m_man_${pose}.png` : `v2/hero/sd2_man/m_${kind}_${style}_${pose}.png`; }
   function sd2ManLoad(kind, style, pose, g) { const k = sd2ManKey(kind, style, pose, g); if (ART_IMG[k]) return ART_IMG[k]; return artLoad(k, sd2ManPath(kind, style, pose, g)); }
-  const BUNDLE_VERSION = '1.0.24.4'; // v1.0.24.4 — 4개 브랜치 통합: 여캐 앞머리 전면 재작화 4장 · 도적 두건 축소(H 306→280) · gi0 슬림 하의 knee-fix 4장 · 맨손 손등 3장 · gi0 장갑 손등 6장
+  const BUNDLE_VERSION = '1.0.24.5'; // v1.0.24.5 — 2D 대기·타격감 비주얼 폴리시: Emissive 발광(바이옴 광원 + 홍티어 gi4~gi9 무기·보석) · 바이옴별 대각선 빛줄기+안개 · 환경 파티클 고정 풀 56 · DASH·궁극기 모션블러
   // Remote live-rate multipliers (overwritten by Supabase remote_config 'live_rates'; default 1× = offline-safe)
   const REMOTE_LIVE = { dropMult: 1, goldMult: 1, expMult: 1, eventLabel: '' };
 
@@ -7861,6 +7867,464 @@ window.HERO_RIG = (function () {
     volcano: { grade: 'rgba(200,70,20,0.10)', vignette: 0.62, mote: 'ember', moteCol: '#ffae5a', fog: 'rgba(255,120,40,0.06)', torch: '#ff9a4a', topDark: 0.46, botDark: 0.46 },
     abyss:   { grade: 'rgba(90,40,160,0.12)', vignette: 0.66, mote: 'void', moteCol: '#c9a2ff', fog: 'rgba(170,110,255,0.06)', torch: '#b97aff', topDark: 0.50, botDark: 0.50 },
   };
+  // ═══════════════════════════════════════════════════════════════════════════════
+  //  v1.0.24.5 — 2D 대기·타격감 비주얼 폴리시 (Emissive · Volumetric · 환경 파티클 · Motion Blur)
+  //    ① Emissive: 바이옴 광원(횃불·등불·제단·용암·수정) = 프리베이크 글로우 스프라이트 drawImage + 미세 flicker
+  //                 + 고티어(gi4~gi9) 장착 시 무기/핵심 보석의 절제된 등급색 글로우
+  //    ② Volumetric: 바이옴 8종 + 마을의 대각선 갓레이 + 얕은 안개 — 1회 프리베이크 캔버스(런타임 drawImage 1~2회)
+  //    ③ 환경 파티클: 고정 풀 56개 객체 재사용 · 전투 particles[] 와 완전 분리 · 바이옴별 최대 48개 활성
+  //    ④ Motion Blur: DASH · 궁극기(신화 M+) 순간에만 150~250ms 짧은 스트릭 + 가로 스피드라인
+  //  성능 원칙: ctx.shadowBlur 0 · 프리베이크 캔버스/스프라이트 blit · 파티클/광원/선 개수 상한 고정.
+  // ═══════════════════════════════════════════════════════════════════════════════
+  const VI_LOW = () => !!(S && (S.lowFx || S.batterySaver));   // 절전·저사양 토글 연동 (기존 설정 존중)
+  // 바이옴 인덱스 0..7 = BIOMES 순서(달빛 숲 → 심연의 제단). 마을은 -1.
+  function currentBiomeIdx() {
+    try {
+      if (S.inTown) return -1;
+      if (isNM() || isWB() || isRaid()) return 7;   // 무한 균열·월드보스·레이드 = 심연 분위기
+      if (isPvp()) return 2;                         // PVP = 붉은 성채
+      return Math.max(0, Math.min(7, (S.stage || 1) - 1));
+    } catch (_) { return 0; }
+  }
+  function currentAtmoKey() { const i = currentBiomeIdx(); return i < 0 ? 'town' : ('b' + i); }
+  // ── 바이옴별 대기 연출 표: ray(빛줄기) · mistFar(원경 안개) · mistNear(근경 얕은 안개) · pmix(환경 파티클 종류×수) · lights(발광 광원) ──
+  const VI_KEYS = {
+    // 마을 — 따뜻한 노을 갓레이 · 등불 먼지
+    town: { ray: { col: '#ffc27a', col2: '#ffe2b0', ang: 0.20, a: 0.070, n: 4, w: 130 }, mistFar: { col: '#ffb070', a: 0.050 }, mistNear: { col: '#ffc890', a: 0.038 },
+      pmix: [['ember', 14], ['gold', 18]],
+      lights: [
+        { col: '#ffb066', a: 0.13, r: 120, fl: 0.22, sy: 0.85, y: 285, x0: 170, step: 205, n: 6, dy: 46, jit: 0.5, core: true },
+        { col: '#ffc27a', a: 0.10, r: 150, fl: 0.10, sy: 0.42, y: 430, x0: 240, step: 380, n: 6, dy: 30, jit: 0.4 } ] },
+    // 0 달빛 숲 — 은빛 달빛 줄기(우하단으로 완만) · 푸른 안개 · 은빛 반딧불+먼지
+    b0: { ray: { col: '#bfe0ff', col2: '#e6f3ff', ang: 0.26, a: 0.082, n: 5, w: 96 }, mistFar: { col: '#9cc4ff', a: 0.090 }, mistNear: { col: '#a9c9f0', a: 0.046 },
+      pmix: [['firefly', 22], ['dust', 14]],
+      lights: [
+        { col: '#9fd0ff', a: 0.15, r: 200, fl: 0.10, sy: 0.72, y: 135, x0: 340, step: 640, n: 5, dy: 34, jit: 0.35 },
+        { col: '#a8f0b0', a: 0.24, r: 44, fl: 0.5, sy: 0.55, y: 400, x0: 150, step: 292, n: 11, dy: 26, jit: 0.6, core: true } ] },
+    // 1 이끼 고목림 — 연두빛 줄기(좌하단) · 초록 안개 · 포자+낙엽
+    b1: { ray: { col: '#c8e88a', col2: '#eaf7c0', ang: -0.19, a: 0.085, n: 5, w: 104 }, mistFar: { col: '#a2cf78', a: 0.095 }, mistNear: { col: '#9cc470', a: 0.052 },
+      pmix: [['spore', 24], ['leaf', 14]],
+      lights: [
+        { col: '#cfe88a', a: 0.14, r: 190, fl: 0.10, sy: 0.74, y: 140, x0: 250, step: 610, n: 5, dy: 30, jit: 0.4 },
+        { col: '#9be86a', a: 0.24, r: 42, fl: 0.42, sy: 0.5, y: 405, x0: 130, step: 268, n: 12, dy: 28, jit: 0.6, core: true } ] },
+    // 2 붉은 성채 — 불타는 주홍 줄기 · 붉은 안개 · 붉은 재+불티
+    b2: { ray: { col: '#ff9a6a', col2: '#ffd0a8', ang: 0.33, a: 0.078, n: 5, w: 92 }, mistFar: { col: '#ff6a4a', a: 0.082 }, mistNear: { col: '#ff7a55', a: 0.046 },
+      pmix: [['ash', 24], ['ember', 20]],
+      lights: [
+        { col: '#ff8a5c', a: 0.26, r: 120, fl: 0.30, sy: 0.95, y: 292, x0: 150, step: 372, n: 9, dy: 26, jit: 0.22, core: true },
+        { col: '#ff6a3c', a: 0.18, r: 150, fl: 0.16, sy: 0.42, y: 430, x0: 280, step: 560, n: 6, dy: 20, jit: 0.3 } ] },
+    // 3 왕좌의 회랑 — 금빛 대각선 줄기 · 금빛 안개 · 금빛 먼지
+    b3: { ray: { col: '#ffd98a', col2: '#fff3c8', ang: -0.28, a: 0.092, n: 5, w: 100 }, mistFar: { col: '#e8c074', a: 0.082 }, mistNear: { col: '#f0cf8a', a: 0.048 },
+      pmix: [['gold', 28], ['dust', 14]],
+      lights: [
+        { col: '#ffd98a', a: 0.20, r: 150, fl: 0.14, sy: 0.82, y: 165, x0: 260, step: 470, n: 7, dy: 26, jit: 0.3, core: true },
+        { col: '#ffcf70', a: 0.20, r: 56, fl: 0.26, sy: 0.52, y: 402, x0: 180, step: 405, n: 8, dy: 22, jit: 0.4, core: true } ] },
+    // 4 서리 동굴 — 차가운 하늘빛 줄기 · 서리 안개 · 눈발+서리 결정
+    b4: { ray: { col: '#a8e8ff', col2: '#e2f8ff', ang: 0.14, a: 0.080, n: 4, w: 106 }, mistFar: { col: '#cfeeff', a: 0.095 }, mistNear: { col: '#d9f2ff', a: 0.055 },
+      pmix: [['snow', 28], ['frost', 16]],
+      lights: [
+        { col: '#8fe8ff', a: 0.20, r: 92, fl: 0.22, sy: 0.85, y: 340, x0: 190, step: 348, n: 9, dy: 44, jit: 0.5, core: true },
+        { col: '#a8e8ff', a: 0.11, r: 170, fl: 0.08, sy: 0.7, y: 150, x0: 300, step: 640, n: 5, dy: 30, jit: 0.35 } ] },
+    // 5 빙결 회랑 — 청백색의 긴 줄기(좌하단 큰 각도) · 짙은 서리 안개
+    b5: { ray: { col: '#cfeaff', col2: '#ffffff', ang: -0.34, a: 0.090, n: 6, w: 88 }, mistFar: { col: '#d9f0ff', a: 0.088 }, mistNear: { col: '#e2f4ff', a: 0.052 },
+      pmix: [['snow', 26], ['frost', 20]],
+      lights: [
+        { col: '#cfeaff', a: 0.20, r: 130, fl: 0.16, sy: 0.85, y: 215, x0: 220, step: 430, n: 7, dy: 30, jit: 0.3, core: true },
+        { col: '#bfefff', a: 0.20, r: 56, fl: 0.28, sy: 0.5, y: 405, x0: 170, step: 360, n: 9, dy: 20, jit: 0.4, core: true } ] },
+    // 6 용암 요새 — 주황 줄기 · 뜨거운 연기 · 상승 불씨+뜨거운 재
+    b6: { ray: { col: '#ff8a3c', col2: '#ffc27a', ang: 0.30, a: 0.076, n: 5, w: 94 }, mistFar: { col: '#ff6a2a', a: 0.090 }, mistNear: { col: '#ff8a4a', a: 0.048 },
+      pmix: [['ember', 30], ['ash', 18]],
+      lights: [
+        { col: '#ff6a2a', a: 0.30, r: 112, fl: 0.24, sy: 0.46, y: 432, x0: 150, step: 318, n: 10, dy: 18, jit: 0.55, core: true },
+        { col: '#ff8a3c', a: 0.13, r: 160, fl: 0.12, sy: 0.72, y: 170, x0: 300, step: 600, n: 5, dy: 30, jit: 0.4 } ] },
+    // 7 심연의 제단 — 보라·청록 줄기 · 짙은 보라 안개 · 룬 파편+어두운 기운
+    b7: { ray: { col: '#b58cff', col2: '#7ef0dd', ang: -0.24, a: 0.086, n: 5, w: 100 }, mistFar: { col: '#8a5cf0', a: 0.092 }, mistNear: { col: '#9a70f0', a: 0.052 },
+      pmix: [['rune', 24], ['voidmote', 20]],
+      lights: [
+        { col: '#a97aff', a: 0.26, r: 92, fl: 0.28, sy: 0.42, y: 428, x0: 190, step: 376, n: 8, dy: 18, jit: 0.45, core: true },
+        { col: '#5eead4', a: 0.22, r: 72, fl: 0.24, sy: 0.86, y: 305, x0: 260, step: 512, n: 6, dy: 40, jit: 0.4, core: true },
+        { col: '#8b5cf6', a: 0.12, r: 180, fl: 0.08, sy: 0.72, y: 150, x0: 320, step: 620, n: 5, dy: 30, jit: 0.4 } ] },
+  };
+
+  // ── ① Emissive: 프리베이크 방사형 글로우 스프라이트 (createRadialGradient 1회 → drawImage 만) ──
+  const _viGlowSpr = {};
+  function _viGlowSprite(col, core) {
+    const k = col + (core ? '|c' : '');
+    if (_viGlowSpr[k] !== undefined) return _viGlowSpr[k];
+    try {
+      const S0 = 64, cv = _canvasOf(S0, S0), g = cv.getContext('2d');
+      const gr = g.createRadialGradient(S0 / 2, S0 / 2, 0, S0 / 2, S0 / 2, S0 / 2);
+      if (core) { gr.addColorStop(0, 'rgba(255,255,255,0.95)'); gr.addColorStop(0.16, hexA(col, 0.85)); gr.addColorStop(0.48, hexA(col, 0.32)); gr.addColorStop(1, hexA(col, 0)); }
+      else { gr.addColorStop(0, hexA(col, 1)); gr.addColorStop(0.35, hexA(col, 0.55)); gr.addColorStop(0.7, hexA(col, 0.16)); gr.addColorStop(1, hexA(col, 0)); }
+      g.fillStyle = gr; g.fillRect(0, 0, S0, S0);
+      _viGlowSpr[k] = cv;
+    } catch (_) { _viGlowSpr[k] = null; }
+    return _viGlowSpr[k];
+  }
+  // 현재 composite/alpha 를 호출자가 관리하는 저수준 blit (lighter 가정)
+  function _blitGlow(col, x, y, r, a, sy, core) {
+    if (a <= 0.004 || r <= 0.5) return;
+    const sp = _viGlowSprite(col, !!core); if (!sp) return;
+    const h = r * (sy || 1);
+    ctx.globalAlpha = a > 1 ? 1 : a;
+    ctx.drawImage(sp, x - r, y - h, r * 2, h * 2);
+  }
+  const _viLightLists = {};
+  let _lastLightDrawInfo = { key: '', drawn: 0 };
+  function _viBiomeLights(key) {
+    if (_viLightLists[key]) return _viLightLists[key];
+    const cfg = VI_KEYS[key]; if (!cfg || !cfg.lights) return [];
+    const out = [];
+    cfg.lights.forEach((L, li) => {
+      const seed = (li + 1) * 131 + key.length * 7 + key.charCodeAt(key.length - 1) * 3;
+      for (let i = 0; i < L.n; i++) {
+        const x = L.x0 + i * L.step + (_vhash(seed + i * 17, 1) - 0.5) * L.step * (L.jit == null ? 0.3 : L.jit);
+        const y = L.y + (_vhash(seed + i * 29, 2) - 0.5) * (L.dy || 20);
+        const r = L.r * (0.84 + _vhash(seed + i * 7, 3) * 0.34);
+        out.push({ x, y, r, col: L.col, a: L.a, fl: (L.fl == null ? 0.16 : L.fl), sy: (L.sy == null ? 0.8 : L.sy), core: !!L.core, ph: _vhash(seed + i * 5, 4) * 6.28 });
+      }
+    });
+    _viLightLists[key] = out; return out;
+  }
+  // 배경 발광 광원 레이어 — 도트/실루엣 뒤(배경·바닥·그레이딩 위 · 캐릭터 앞의 빛줄기보다 먼저)에서 가산 합성
+  function drawBiomeLights(t) {
+    if (VI_LOW()) return;
+    const key = currentAtmoKey();
+    const arr = _viBiomeLights(key);
+    const xMin = camX - 240, xMax = camX + VIEW_W + 240;
+    let n = 0;
+    ctx.save(); ctx.globalCompositeOperation = 'lighter';
+    for (let i = 0; i < arr.length; i++) {
+      const L = arr[i];
+      if (L.x < xMin - L.r || L.x > xMax + L.r) continue;
+      const fl = 1 + Math.sin(t * 6.3 + L.ph) * L.fl + Math.sin(t * 15.7 + L.ph * 2.1) * L.fl * 0.45;
+      _blitGlow(L.col, L.x, L.y, L.r * (0.97 + 0.03 * fl), L.a * fl, L.sy, L.core);
+      n++;
+    }
+    ctx.restore();
+    _lastLightDrawInfo = { key, drawn: n, total: arr.length };
+  }
+
+  // ── ② Volumetric: 대각선 빛줄기 + 원경 안개(캐릭터 뒤) / 근경 얕은 안개(캐릭터 앞) — 1회 프리베이크 ──
+  const VOL_Y0 = -360, VOL_Y1 = 560, VOL_H = VOL_Y1 - VOL_Y0, VOL_S = 0.5;   // world y -360..560 (상공~바닥)
+  const _viVolCache = {}, _viVolOrder = [];
+  function _viVolCv(key) {
+    if (_viVolCache[key]) return _viVolCache[key];
+    const cfg = VI_KEYS[key]; if (!cfg) return null;
+    try {
+      const W2 = WORLD_W * VOL_S, H2 = VOL_H * VOL_S;
+      const cv = _canvasOf(W2, H2), g = cv.getContext('2d');
+      const R = cfg.ray;
+      // 1) 대각선 갓레이 — 위에서 아래로 퍼지는 반투명 빛줄기 (ang: 수직 기준 라디안, +면 우하단으로 기움)
+      g.save(); g.globalCompositeOperation = 'lighter';
+      const dx = Math.tan(R.ang) * VOL_H;
+      for (let i = 0; i < R.n; i++) {
+        const seed = (key.charCodeAt(0) * 97 + key.charCodeAt(1) * 31 + i * 53 + 11) | 0;
+        const cxw = ((i + 0.5) / R.n) * WORLD_W + (_vhash(seed, 1) - 0.5) * (WORLD_W / R.n) * 0.62;
+        const wt = R.w * (0.55 + _vhash(seed, 2) * 0.9);          // 상단 폭
+        const wb = wt * (1.5 + _vhash(seed, 3) * 0.8);            // 하단 폭(퍼짐)
+        const topX = cxw, botX = cxw + dx;
+        const A = R.a * (0.75 + _vhash(seed, 4) * 0.5);
+        const ax0 = topX * VOL_S, ay0 = 0, ax1 = botX * VOL_S, ay1 = H2;
+        const gr = g.createLinearGradient(ax0, ay0, ax1, ay1);
+        gr.addColorStop(0, hexA(R.col, 0)); gr.addColorStop(0.10, hexA(R.col, A)); gr.addColorStop(0.55, hexA(R.col, A * 0.62)); gr.addColorStop(1, hexA(R.col, 0));
+        g.fillStyle = gr;
+        g.beginPath();
+        g.moveTo((topX - wt * 0.5) * VOL_S, 0); g.lineTo((topX + wt * 0.5) * VOL_S, 0);
+        g.lineTo((botX + wb * 0.5) * VOL_S, H2); g.lineTo((botX - wb * 0.5) * VOL_S, H2); g.closePath(); g.fill();
+        // 밝은 코어 빔(폭 32%) — 빛줄기 안쪽 밀도 차
+        const gr2 = g.createLinearGradient(ax0, ay0, ax1, ay1);
+        gr2.addColorStop(0, hexA(R.col2, 0)); gr2.addColorStop(0.14, hexA(R.col2, A * 0.55)); gr2.addColorStop(0.6, hexA(R.col2, A * 0.25)); gr2.addColorStop(1, hexA(R.col2, 0));
+        g.fillStyle = gr2;
+        const wt2 = wt * 0.32, wb2 = wb * 0.32;
+        g.beginPath();
+        g.moveTo((topX - wt2 * 0.5) * VOL_S, 0); g.lineTo((topX + wt2 * 0.5) * VOL_S, 0);
+        g.lineTo((botX + wb2 * 0.5) * VOL_S, H2); g.lineTo((botX - wb2 * 0.5) * VOL_S, H2); g.closePath(); g.fill();
+      }
+      g.restore();
+      // 2) 원경 얕은 안개 — 바닥 위쪽(world y≈300~560) 띠 + 낮고 넓은 안개 덩어리 6개
+      const MF = cfg.mistFar;
+      {
+        const fy0 = (300 - VOL_Y0) * VOL_S;
+        const mg = g.createLinearGradient(0, fy0, 0, H2);
+        mg.addColorStop(0, hexA(MF.col, 0)); mg.addColorStop(0.42, hexA(MF.col, MF.a)); mg.addColorStop(0.8, hexA(MF.col, MF.a * 0.7)); mg.addColorStop(1, hexA(MF.col, MF.a * 0.22));
+        g.fillStyle = mg; g.fillRect(0, fy0, W2, H2 - fy0);
+        for (let i = 0; i < 6; i++) {
+          const hx = ((i + 0.5) / 6) * WORLD_W + (_vhash(i * 41 + 7, 5) - 0.5) * 380;
+          const hy = 358 + _vhash(i * 17 + 3, 2) * 120;
+          const hrx = 260 + _vhash(i * 23 + 1, 4) * 240, hry = 34 + _vhash(i * 31 + 9, 6) * 26;
+          const eg = g.createRadialGradient(hx * VOL_S, hy * VOL_S, 0, hx * VOL_S, hy * VOL_S, hrx * VOL_S);
+          eg.addColorStop(0, hexA(MF.col, MF.a * 0.5)); eg.addColorStop(1, hexA(MF.col, 0));
+          g.save(); g.translate(0, hy * VOL_S); g.scale(1, hry / hrx); g.translate(0, -hy * VOL_S);
+          g.fillStyle = eg; g.beginPath(); g.arc(hx * VOL_S, hy * VOL_S, hrx * VOL_S, 0, Math.PI * 2); g.fill(); g.restore();
+        }
+      }
+      _viVolCache[key] = cv; _viVolOrder.push(key);
+      while (_viVolOrder.length > 3) { const old = _viVolOrder.shift(); if (old !== key) delete _viVolCache[old]; else _viVolOrder.push(old); }
+      return cv;
+    } catch (_) { return null; }
+  }
+  let _lastVolInfo = { key: '', drawn: 0 };
+  function drawVolFar(key) {
+    if (VI_LOW()) return false;
+    const k = key || currentAtmoKey();
+    const cv = _viVolCv(k); if (!cv) return false;
+    ctx.save();
+    ctx.globalAlpha = 0.94 + 0.06 * Math.sin((hero.anim || 0) * 0.11);
+    try { ctx.drawImage(cv, 0, VOL_Y0, WORLD_W, VOL_H); } catch (_) {}
+    ctx.restore();
+    _lastVolInfo = { key: k, drawn: (_lastVolInfo.key === k ? _lastVolInfo.drawn + 1 : 1) };
+    return true;
+  }
+  const MIST_X0 = -80, MIST_Y0 = 330, MIST_W = 3360, MIST_H = 200, MIST_S = 0.5;
+  const _viMistCache = {};
+  function _viMistCv(key) {
+    if (_viMistCache[key]) return _viMistCache[key];
+    const cfg = VI_KEYS[key]; if (!cfg) return null;
+    try {
+      const cv = _canvasOf(MIST_W * MIST_S, MIST_H * MIST_S), g = cv.getContext('2d');
+      const MN = cfg.mistNear;
+      for (let i = 0; i < 9; i++) {
+        const hx = (MIST_X0 + ((i + 0.5) / 9) * MIST_W + (_vhash(i * 47 + 3, 8) - 0.5) * 320) * MIST_S;
+        const hy = (60 + _vhash(i * 19 + 5, 1) * 36) * MIST_S;          // canvas y → world y ≈ 450~522
+        const rx = (380 + _vhash(i * 29 + 2, 6) * 320) * MIST_S, ry = (46 + _vhash(i * 13 + 4, 3) * 38) * MIST_S;
+        const eg = g.createRadialGradient(hx, hy, 0, hx, hy, rx);
+        eg.addColorStop(0, hexA(MN.col, MN.a)); eg.addColorStop(0.55, hexA(MN.col, MN.a * 0.45)); eg.addColorStop(1, hexA(MN.col, 0));
+        g.save(); g.translate(hx, hy); g.scale(1, ry / rx); g.translate(-hx, -hy);
+        g.fillStyle = eg; g.beginPath(); g.arc(hx, hy, rx, 0, Math.PI * 2); g.fill(); g.restore();
+      }
+      _viMistCache[key] = cv; return cv;
+    } catch (_) { return null; }
+  }
+  let _lastMistInfo = { key: '' };
+  // 근경 얕은 안개 — 캐릭터 앞, 아주 옅은 1장 blit (천천히 좌우로 흐름)
+  function drawNearMist(key) {
+    if (VI_LOW()) return;
+    const k = key || currentAtmoKey();
+    const cv = _viMistCv(k); if (!cv) return;
+    const t = (hero.anim || 0) / 7;
+    const drift = Math.sin(t * 0.22) * 26 + Math.cos(t * 0.07) * 14;
+    ctx.save();
+    try { ctx.drawImage(cv, MIST_X0 + drift, MIST_Y0, MIST_W, MIST_H); } catch (_) {}
+    ctx.restore();
+    _lastMistInfo = { key: k, drift: Math.round(drift) };
+  }
+
+  // ── ③ 환경 파티클 고정 풀 (전투 particles[] 와 완전 분리 · 객체 재사용 · 상한 56) ──
+  const ENV_POOL_MAX = 56;
+  const ENV_KINDS = {
+    firefly: { col: ['#eaf7ff', '#cfeaff', '#bfe4ff'], sz: [1.5, 2.6], vx: [-11, 11], vy: [-8, -1], life: [3.4, 6.8], sway: [6, 15], swF: [1.1, 2.1], tw: [1.4, 2.8], twA: 0.55, a: [0.55, 0.95], halo: [7, 12], haloA: 0.5 },
+    dust:    { col: ['#b9d6ff', '#9fc4f0'], sz: [1.1, 2.0], vx: [-6, 6], vy: [-3, 2], life: [4.0, 8.0], sway: [3, 9], swF: [0.5, 1.2], tw: [0.8, 1.8], twA: 0.45, a: [0.35, 0.7] },
+    spore:   { col: ['#b7f06a', '#9be86a', '#d4ff8a'], sz: [1.4, 2.6], vx: [-7, 7], vy: [-9, -1], life: [5.0, 9.0], sway: [5, 12], swF: [0.6, 1.3], tw: [0.9, 1.8], twA: 0.35, a: [0.45, 0.8], halo: [6, 10], haloA: 0.35 },
+    leaf:    { col: ['#c99a4a', '#a8752e', '#d9b25c'], sz: [2.6, 4.4], vx: [-10, 6], vy: [14, 28], life: [99, 99], sway: [10, 22], swF: [1.2, 2.0], a: [0.55, 0.85], rot: true, fall: 'down' },
+    ash:     { col: ['#ff8a6a', '#ff6f5a', '#ffb199'], sz: [1.3, 2.4], vx: [-8, 10], vy: [10, 24], life: [99, 99], sway: [5, 14], swF: [0.7, 1.5], tw: [0.9, 2.0], twA: 0.35, a: [0.4, 0.75], fall: 'down' },
+    ember:   { col: ['#ffb15e', '#ff8a3c', '#ffd08a'], sz: [1.6, 3.0], vx: [-10, 12], vy: [-46, -18], life: [1.6, 3.4], sway: [4, 12], swF: [2.0, 4.2], tw: [2.4, 5.2], twA: 0.55, a: [0.6, 0.95], halo: [8, 15], haloA: 0.55, rise: true },
+    snow:    { col: ['#f2fbff', '#dff4ff', '#cdeaff'], sz: [1.3, 2.8], vx: [-14, 12], vy: [16, 40], life: [99, 99], sway: [8, 18], swF: [0.8, 1.6], a: [0.5, 0.9], fall: 'down' },
+    frost:   { col: ['#bfefff', '#e8fbff', '#9fdcff'], sz: [1.6, 2.6], vx: [-4, 4], vy: [-2, 6], life: [2.2, 4.6], sway: [2, 8], swF: [0.8, 1.6], tw: [2.2, 4.6], twA: 0.75, a: [0.5, 0.95], rot: true, diamond: true },
+    gold:    { col: ['#ffe3a0', '#ffd166', '#fff2c8'], sz: [1.2, 2.3], vx: [-6, 6], vy: [-5, 2], life: [4.0, 8.0], sway: [4, 10], swF: [0.5, 1.2], tw: [1.2, 2.6], twA: 0.6, a: [0.4, 0.85], halo: [6, 10], haloA: 0.35 },
+    rune:    { col: ['#c9a2ff', '#a97aff', '#5eead4', '#7de8ff'], sz: [2.2, 4.4], vx: [-8, 8], vy: [-14, -3], life: [3.0, 6.0], sway: [5, 13], swF: [0.7, 1.5], tw: [1.2, 2.6], twA: 0.55, a: [0.5, 0.9], rot: true, diamond: true, halo: [7, 12], haloA: 0.32 },
+    voidmote:{ col: ['#6d4aa8', '#8b5cf6', '#4b3a80'], sz: [2.0, 3.6], vx: [-5, 5], vy: [-9, -2], life: [3.4, 6.8], sway: [4, 10], swF: [0.5, 1.2], tw: [0.6, 1.4], twA: 0.4, a: [0.28, 0.52], halo: [8, 13], haloA: 0.22 },
+  };
+  const _envPool = [];
+  let _envKey = '', _envActive = 0, _envKinds = [];
+  const _envStat = { key: '', active: 0, pool: ENV_POOL_MAX, kinds: [], resets: 0, drawn: 0, low: false };
+  function _envRnd(a, b) { return a + Math.random() * (b - a); }
+  function _envPick(arr) { return arr[(Math.random() * arr.length) | 0]; }
+  function _envBandY() {
+    const zoom = (typeof camZoomNow === 'function') ? camZoomNow() : 0.42;
+    const vh = (typeof VIEW_H_VIS === 'number' && VIEW_H_VIS > 0) ? VIEW_H_VIS : 540;
+    const yT = ((typeof VIEW_Y0 === 'number' ? VIEW_Y0 : 0)) - 24;
+    const yB = Math.max(beltYBot() + 150, yT + vh / Math.max(0.3, zoom) + 30);
+    return { yT, yB };
+  }
+  function _envInitOne(p, kind, first) {
+    const K = ENV_KINDS[kind]; if (!K) { p.act = false; return; }
+    p.kind = kind; p.act = true;
+    const x0 = camX - 60, x1 = camX + VIEW_W + 60, B = _envBandY();
+    p.x = _envRnd(x0, x1);
+    if (first) p.y = _envRnd(B.yT, B.yB);
+    else if (K.fall === 'down') p.y = B.yT - _envRnd(0, 40);
+    else if (K.rise) p.y = B.yB - _envRnd(0, 60);
+    else p.y = _envRnd(B.yT + (B.yB - B.yT) * 0.08, B.yB);
+    p.vx = _envRnd(K.vx[0], K.vx[1]); p.vy = _envRnd(K.vy[0], K.vy[1]);
+    p.sz = _envRnd(K.sz[0], K.sz[1]); p.col = _envPick(K.col);
+    p.life = _envRnd(K.life[0], K.life[1]);
+    p.age = first ? (K.life[0] < 50 ? _envRnd(0, p.life) : _envRnd(0, 3)) : 0;
+    p.sway = _envRnd(K.sway[0], K.sway[1]); p.swF = _envRnd(K.swF[0], K.swF[1]); p.ph = Math.random() * 6.28;
+    p.a = _envRnd(K.a[0], K.a[1]);
+    p.twF = K.tw ? _envRnd(K.tw[0], K.tw[1]) : 0;
+    p.hr = K.halo ? _envRnd(K.halo[0], K.halo[1]) : 0; p.haloA = K.haloA || 0.4;
+    p.rot = Math.random() * 6.28; p.vr = _envRnd(-2.2, 2.2);
+    p.isDiamond = !!K.diamond; p.isRot = !!K.rot;
+  }
+  function _envSyncKey() {
+    const key = currentAtmoKey();
+    if (key === _envKey) return;
+    _envKey = key;
+    const cfg = VI_KEYS[key] || VI_KEYS.b0;
+    const mix = cfg.pmix || [];
+    _envKinds = [];
+    for (const m of mix) for (let i = 0; i < m[1] && _envKinds.length < ENV_POOL_MAX; i++) _envKinds.push(m[0]);
+    _envActive = _envKinds.length;
+    for (let i = 0; i < ENV_POOL_MAX; i++) {
+      if (!_envPool[i]) _envPool[i] = { act: false, x: 0, y: 0, vx: 0, vy: 0, age: 0, life: 1, sz: 2, col: '#fff', sway: 0, swF: 1, ph: 0, a: 0.5, twF: 0, hr: 0, haloA: 0.4, rot: 0, vr: 0, kind: '', isDiamond: false, isRot: false };
+      const p = _envPool[i];
+      if (i < _envActive) _envInitOne(p, _envKinds[i], true); else { p.act = false; p.kind = ''; }
+    }
+    _envStat.key = key; _envStat.active = _envActive; _envStat.pool = ENV_POOL_MAX; _envStat.kinds = mix.map(m => m[0] + '×' + m[1]); _envStat.resets++;
+  }
+  function updateEnvParticles(dt) {
+    try {
+      _envSyncKey();
+      const x0 = camX - 90, x1 = camX + VIEW_W + 90, B = _envBandY();
+      for (let i = 0; i < _envActive; i++) {
+        const p = _envPool[i]; if (!p.act) continue;
+        const K = ENV_KINDS[p.kind]; if (!K) continue;
+        p.age += dt;
+        p.x += (p.vx + Math.sin(p.age * p.swF + p.ph) * p.sway) * dt;
+        p.y += p.vy * dt;
+        p.rot += p.vr * dt;
+        if (K.fall === 'down') {
+          if (p.y > B.yB + 20) _envInitOne(p, p.kind, false);
+          else if (p.x < x0 - 60) { p.x = x1 + _envRnd(0, 40); p.y = _envRnd(B.yT, B.yB); }
+          else if (p.x > x1 + 60) { p.x = x0 - _envRnd(0, 40); p.y = _envRnd(B.yT, B.yB); }
+        } else if (K.rise) {
+          if (p.age > p.life || p.y < B.yT) _envInitOne(p, p.kind, false);
+        } else {
+          if (p.age > p.life || p.x < x0 - 80 || p.x > x1 + 80) _envInitOne(p, p.kind, true);
+        }
+      }
+    } catch (_) {}
+  }
+  function _envCount(low) { return low ? Math.max(6, Math.ceil(_envActive * 0.3)) : _envActive; }
+  function drawEnvParticles() {
+    try {
+      _envSyncKey();
+      const low = VI_LOW(), n = _envCount(low);
+      if (!n) return;
+      const B = _envBandY();
+      ctx.save();
+      ctx.globalCompositeOperation = 'lighter';
+      let drawn = 0;
+      for (let i = 0; i < n; i++) {
+        const p = _envPool[i]; if (!p || !p.act) continue;
+        const K = ENV_KINDS[p.kind]; if (!K) continue;
+        let a = p.a;
+        if (p.twF) a *= (1 - K.twA) + K.twA * (0.5 + 0.5 * Math.sin(p.age * p.twF + p.ph));
+        if (!K.fall && !K.rise) a *= Math.min(1, p.age * 2.2, Math.max(0, (p.life - p.age) * 2.2));
+        else { const edge = K.fall ? (p.y - B.yT) / 70 : (B.yB - p.y) / 70; a *= Math.max(0, Math.min(1, edge)); }
+        if (a <= 0.015) continue;
+        if (p.hr) { _blitGlow(p.col, p.x, p.y, p.hr, a * p.haloA, 1, false); }
+        ctx.globalAlpha = a > 1 ? 1 : a;
+        ctx.fillStyle = p.col;
+        if (p.isDiamond || p.isRot) {
+          ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.isDiamond ? p.rot : Math.sin(p.age * 2 + p.ph) * 0.9);
+          const w = p.sz * (p.isDiamond ? 1 : 1.7), h = p.sz * (p.isDiamond ? 1 : 0.8);
+          ctx.fillRect(-w * 0.5, -h * 0.5, w, h); ctx.restore();
+        } else { const s = p.sz; ctx.fillRect(p.x - s * 0.5, p.y - s * 0.5, s, s); }
+        drawn++;
+      }
+      ctx.restore();
+      _envStat.drawn = drawn; _envStat.low = low;
+    } catch (_) {}
+  }
+
+  // ── ①-b 고티어(gi4~gi9) Emissive — 무기/핵심 보석의 은은한 등급색 글로우 (실루엣 뭉개짐 방지: 좁은 반경·저알파) ──
+  let _lastHiGlow = null;
+  function drawHiTierGlow(x, y, faceSign, _W, look, dead, t) {
+    _lastHiGlow = null;
+    try {
+      if (dead || VI_LOW()) return;
+      const wg = (_W && _W.armed) ? gearGrade(_W.grade || 'C') : null;
+      let gBest = null;
+      if (look && look.gear) for (const sl of ['helm', 'armor', 'cape']) { const it = look.gear[sl]; if (it && it.gi != null && (!gBest || it.gi > gBest.gi)) gBest = it; }
+      const wgi = wg ? wg.gi : 0, ggi = gBest ? gBest.gi : 0;
+      if (wgi < 4 && ggi < 4) return;
+      const dir = faceSign >= 0 ? 1 : -1;
+      const tip = (window.HERO_RIG && window.HERO_RIG.lastTip) ? window.HERO_RIG.lastTip() : null;
+      const pulse = 0.5 + 0.5 * Math.sin(t * 2.15);
+      let usedW = false, gi = 0, col = '#ffffff', grade = 'C', ax = x + dir * 16, ay = y - 86, r = 26, al = 0.2;
+      if (wgi >= 4) {
+        usedW = true; gi = wgi; col = wg.col; grade = wg.id;
+        const gem = !!(tip && tip.ok);                       // 지팡이·완드·활·석궁 = 끝 보석/머즐
+        ax = gem ? tip.x : (tip && tip.mx != null ? tip.mx : x + dir * 20);
+        ay = gem ? tip.y : (tip && tip.my != null ? tip.my : y - 92);
+        r = 15 + gi * 2.1 + pulse * 2.0;
+        al = 0.12 + 0.15 * ((gi - 4) / 5) + 0.05 * pulse;
+      }
+      if (ggi > wgi && gBest) {                              // 장비가 더 높으면 핵심 보석(가슴)이 주 광원
+        usedW = false; gi = ggi; const ggr = gearGrade(gBest.grade || 'C'); col = (ggr && ggr.col) || '#ffe08a'; grade = (ggr && ggr.id) || gBest.grade || 'C';
+        ax = x + dir * 4; ay = y - 90; r = 16 + gi * 1.8 + pulse * 1.6; al = 0.10 + 0.12 * ((gi - 4) / 5) + 0.04 * pulse;
+      }
+      ctx.save(); ctx.globalCompositeOperation = 'lighter';
+      _blitGlow(col, ax, ay, r, al, 1, true);                // 코어: 좁고 밝음
+      _blitGlow(col, ax, ay, r * 1.9, al * 0.28, 1, false);  // 2차 후광: 옅게 퍼짐
+      if (usedW && tip && tip.gx != null && !tip.ok) {       // 근접 무기: 검날 축의 얇은 하이라이트
+        ctx.globalAlpha = 1; ctx.lineCap = 'round';
+        ctx.strokeStyle = hexA(col, 0.10 + 0.10 * ((gi - 4) / 5) + 0.04 * pulse); ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.moveTo(tip.gx, tip.gy); ctx.lineTo(tip.tx, tip.ty); ctx.stroke();
+      }
+      ctx.fillStyle = '#ffffff';                              // 반짝이는 티끌 2점 (무기 주위를 천천히 돎)
+      for (let k = 0; k < 2; k++) {
+        const an = t * (1.1 + k * 0.4) + k * 2.6, rr = r * (0.72 + 0.3 * Math.sin(t * 1.7 + k));
+        const ga = (0.35 + 0.35 * Math.sin(t * 3.1 + k * 2.2)) * (0.55 + 0.45 * ((gi - 4) / 5));
+        if (ga <= 0.03) continue;
+        ctx.globalAlpha = Math.min(1, ga);
+        ctx.fillRect(ax + Math.cos(an) * rr - 0.9, ay + Math.sin(an) * rr * 0.85 - 0.9, 1.9, 1.9);
+      }
+      ctx.restore();
+      _lastHiGlow = { wgi, ggi, gi, col, grade, x: Math.round(ax), y: Math.round(ay), r: Math.round(r), alpha: +al.toFixed(3), weapon: (_W && _W.cls) || '', usedW };
+    } catch (_) {}
+  }
+
+  // ── ④ Motion Blur: DASH · 궁극기 순간에만 150~250ms — 짧은 잔상 스트릭 + 가로 스피드라인 ──
+  let motionBlurT = 0, motionBlurDur = 0.2, motionBlurKick = null, _lastBlurInfo = null;
+  function triggerMotionBlur(kind, dir, col, dur, power) {
+    try {
+      if (VI_LOW()) return false;
+      motionBlurDur = Math.max(0.15, Math.min(0.25, dur || 0.2));
+      motionBlurT = motionBlurDur;
+      motionBlurKick = { kind: kind || 'dash', dir: (dir >= 0 ? 1 : -1), col: col || '#e8f0fa', power: power || 1 };
+      return true;
+    } catch (_) { return false; }
+  }
+  function updateMotionBlur(dt) { if (motionBlurT > 0) { motionBlurT = Math.max(0, motionBlurT - dt); if (motionBlurT <= 0) motionBlurKick = null; } }
+  function drawMotionBlurFx() {
+    if (motionBlurT <= 0 || !motionBlurKick || VI_LOW()) return;
+    const k = Math.max(0, Math.min(1, motionBlurT / motionBlurDur));   // 1 → 0
+    const s = motionBlurKick, dir = s.dir, pw = s.power || 1;
+    const cx = hero.x, cy = hero.y;
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+    ctx.lineCap = 'round';
+    // 1) 가로 스피드라인 — 진행 반대쪽으로 흐르는 얇은 선 (얼굴·실루엣 위를 지나지 않게 좌우 밖에서 시작)
+    const n = s.kind === 'ult' ? 7 : 5;
+    for (let i = 0; i < n; i++) {
+      const h1 = _vhash(i * 13 + 5, s.kind === 'ult' ? 7 : 3), h2 = _vhash(i * 29 + 11, 9);
+      const yy = cy - 16 - h1 * 94;
+      const back = 34 + h2 * 42 + (1 - k) * (s.kind === 'ult' ? 66 : 46);
+      const len = (s.kind === 'ult' ? 26 : 18) + h2 * 26 + (1 - k) * 24;
+      const x0 = cx - dir * back, x1 = x0 - dir * len;
+      const a = (0.14 + 0.20 * h1) * k * pw;
+      ctx.strokeStyle = i % 3 === 0 ? hexA(s.col, a) : 'rgba(236,242,252,' + (a * 0.8).toFixed(3) + ')';
+      ctx.lineWidth = i % 2 ? 1.3 : 2.0;
+      ctx.beginPath(); ctx.moveTo(x0, yy); ctx.lineTo(x1, yy); ctx.stroke();
+    }
+    // 2) 짧은 반투명 잔상 스트릭 — 몸통 뒤 3겹의 옅은 평행사변형(시간이 갈수록 뒤로 멀어지며 사라짐)
+    const bandY = cy - 80, bandH = 58;
+    for (let j = 0; j < 3; j++) {
+      const a2 = (0.10 - j * 0.028) * k * pw;
+      if (a2 <= 0.008) continue;
+      const bx = cx - dir * (34 + j * 22 + (1 - k) * 28), bw = 26 + j * 10;
+      ctx.fillStyle = hexA(s.col, a2);
+      ctx.beginPath();
+      ctx.moveTo(bx, bandY + j * 6); ctx.lineTo(bx - dir * bw, bandY + 10 + j * 6);
+      ctx.lineTo(bx - dir * bw, bandY + bandH - 8 - j * 6); ctx.lineTo(bx, bandY + bandH - j * 6);
+      ctx.closePath(); ctx.fill();
+    }
+    ctx.restore();
+    _lastBlurInfo = { kind: s.kind, k: +k.toFixed(2), dir, col: s.col, lines: n, dur: motionBlurDur };
+  }
   // Rarity light-beam colours (Rare blue / Epic purple / Legendary gold / Mythic crimson / I-T-G radiant)
   const LOOT_BEAM_COL = { C: null, R: '#3b9ef5', E: '#b464ff', L: '#ffc53d', M: '#ff3d57', I: '#2de0d0', T: '#9fb4ff', G: '#ffe27a', A: '#7dd3fc', X: '#fff2b0' };
   const CORE_LOOP_CHIPS = [' 악몽 균열', ' 7무기 시너지', ' +6 파괴 강화', ' 도감'];
@@ -10660,6 +11124,8 @@ window.HERO_RIG = (function () {
     if (tgt) { hero.facing = tgt.x >= hero.x ? 0 : Math.PI; hero.faceSign = tgt.x >= hero.x ? 1 : -1; }
     const _faceSgn = (Math.cos(hero.facing) >= 0) ? 1 : -1;
     hero.castT = (sk.kind === 'heal' || sk.kind === 'time') ? 0.42 : 0.34;
+    // v1.0.24.5: 궁극기·강한 스킬(신화 M 이상) 발동 순간 모션블러 — 240ms 짧은 스트릭/스피드라인
+    try { if (typeof RANK_OF !== 'undefined' && (RANK_OF[sk.r] || 0) >= 4) triggerMotionBlur('ult', _faceSgn, gcol || '#ffe8a8', 0.24, 1.15); } catch (_) {}
     if (opts.magic || cls === '지팡이') addRingFx(hero.x, hero.y, Math.min(84, 34 + range * 0.18), gcol, 0.34);
     const vfxK = vfxKindForSkill(sk);
     // v1.0.22: 10f 대형 스킬 VFX 14종 연결 (4직업 × 스킬 매핑)
@@ -12328,6 +12794,8 @@ window.HERO_RIG = (function () {
     hero.dashVx = dx; hero.dashVz = dz;
     hero.dash = 0.16; hero.dashCd = 0.12; hero.invuln = Math.max(hero.invuln || 0, 0.18);
     hero.dashTrailT = 0;
+    // v1.0.24.5: DASH 순간 모션블러 — 180ms 짧은 스트릭 + 가로 스피드라인
+    try { triggerMotionBlur('dash', dx >= 0 ? 1 : -1, (C && C.w && C.w.glow) || '#bfe4ff', 0.18, 1.0); } catch (_) {}
     // v1.0.21: 대시 발밑 흙먼지 버스트 + 짧은 충격 링(스쿼시-스트레치와 동시)
     try { addDust(hero.x - dx * 8, hero.y, 9, '#d8c9a8', true); addShockWave(hero.x - dx * 10, hero.y + 2, 46, ELEM_PAL.steel, 0.24, {}); } catch (_) {}
     // v1.0.11: 대시 잔상은 최대 2개 — 현재 장착 레이어 실루엣으로 렌더(고정 방향 faceSign)
@@ -12840,6 +13308,7 @@ window.HERO_RIG = (function () {
     if (slowmo > 0) { slowmo -= rawDt; dt *= 0.3; }
     if (bossKillFlash > 0) bossKillFlash -= rawDt;
     hero.anim += dt * 7;
+    updateMotionBlur(rawDt); updateEnvParticles(dt);   // v1.0.24.5: 모션블러 타이머 · 바이옴 환경 파티클 고정 풀
     if (hero.swing > 0) hero.swing = Math.max(0, hero.swing - dt);
     if (hero.lunge > 0) hero.lunge = Math.max(0, hero.lunge - dt * 6);
     if (hero.spin > 0) hero.spin = Math.max(0, hero.spin - dt);
@@ -15291,6 +15760,7 @@ window.HERO_RIG = (function () {
       try {
         if (window.HERO_RIG.drawHero(ctx, heroRigOpts(M, look, x, y, faceSign))) {
           _lastHeroFrame = { rig: true, anim: window.HERO_RIG.lastAnim || '', g: (S.gender === 'female' ? 'f' : 'm'), has: true, name: window.HERO_RIG.lastAnim || '', ready: true, armed: _W.armed, weapon: _W.cls || '', weaponGrade: _W.grade || 'C', artFrame: true, atkGear: false, man: 0, look: _ls, wearHelm: _wearHelm, l4f: null, l4fLayers: null, isWalk: false, fam: null, ph: -1, gearPose: 'rig', gear: look.gear, state: M.dead ? 'dead' : (atk ? ('atk_' + atk.name) : (hero.hurt > 0 ? 'hit' : (!grounded ? 'air' : (moving ? 'walk' : 'idle')))) };
+          try { drawHiTierGlow(x, y, faceSign, _W, look, !!M.dead, t); } catch (_) {}   // v1.0.24.5: gi4~gi9 무기/핵심 보석 은은한 발광
           return;
         }
       } catch (_rigErr) { try { window.__heroRigErr = String((_rigErr && _rigErr.stack) || _rigErr); } catch (_) {} }
@@ -16079,38 +16549,10 @@ window.HERO_RIG = (function () {
     ctx.beginPath(); ctx.arc(sl.x, sl.y, sl.r || 22, (sl.ang || 0) - 0.9, (sl.ang || 0) + 0.9); ctx.stroke(); ctx.restore();
   }
 
-  // ── atmospheric ambient particles + dark-fantasy mist shafts / torch pools ──
+  // ── v1.0.24.5: 대기 연출 = 바이옴 프리베이크 빛줄기/안개(drawVolFar·drawNearMist) + 환경 파티클 고정 풀(drawEnvParticles) ──
+  //  기존의 매 프레임 그라디언트 mist shaft 3개 + 무상태 모트 22~30개를 대체한다(전투 particles[] 는 그대로).
   function drawAmbientMotes(L, xMin, xMax, yMin, yMax) {
-    const A = ATMOS[currentBgKey()] || ATMOS.forest;
-    const t = (hero.anim || 0) * 0.35 + (typeof performance !== 'undefined' ? 0 : 0);
-    const tt = (hero.anim || 0) / 7;
-    ctx.save();
-    if (!S.lowFx) {
-      ctx.globalCompositeOperation = 'lighter';
-      // drifting diagonal mist shafts
-      for (let i = 0; i < 3; i++) {
-        const bx = xMin + (xMax - xMin) * (0.12 + i * 0.34) + Math.sin(tt * 0.22 + i * 1.7) * 26;
-        const grad = _cL(9,bx, yMin, bx + 150, yMin + 420);
-        grad.addColorStop(0, A.fog); grad.addColorStop(0.55, hexA('#ffffff', 0.012)); grad.addColorStop(1, 'rgba(0,0,0,0)');
-        ctx.fillStyle = grad;
-        ctx.beginPath(); ctx.moveTo(bx - 20, yMin); ctx.lineTo(bx + 42, yMin); ctx.lineTo(bx + 205, yMin + 420); ctx.lineTo(bx + 110, yMin + 420); ctx.closePath(); ctx.fill();
-      }
-      // rising embers / drifting motes
-      const n = A.mote === 'ember' ? 26 : (A.mote === 'snow' ? 30 : 22);
-      for (let i = 0; i < n; i++) {
-        const sp = 0.05 + _vhash(i * 17 + 3, 1) * 0.09;
-        const ph = ((tt * sp + _vhash(i, 7)) % 1);
-        const mx = xMin + (xMax - xMin) * _vhash(i, 11) + Math.sin(tt * 0.8 + i) * (A.mote === 'snow' ? 20 : 10);
-        const my = A.mote === 'ember' ? (yMax - ph * (yMax - yMin)) : (yMin + ph * (yMax - yMin));
-        const tw = 0.45 + 0.55 * Math.sin(tt * 2.4 + i * 1.9);
-        ctx.globalAlpha = Math.max(0, tw) * (A.mote === 'ember' ? 0.85 * (1 - ph * 0.7) : 0.55);
-        ctx.fillStyle = A.moteCol;
-        const sz = A.mote === 'ember' ? 2.6 : 2.0;
-        ctx.fillRect(mx, my, sz, sz);
-        if (A.mote === 'ember' && i % 3 === 0) { ctx.globalAlpha *= 0.35; ctx.fillRect(mx - 1.5, my - 1.5, sz + 3, sz + 3); }
-      }
-    }
-    ctx.restore();
+    drawEnvParticles();
   }
   // torchlight radial pools + dark-fantasy top/bottom grading (world space)
   const STAGE_TORCHES = {
@@ -16122,18 +16564,9 @@ window.HERO_RIG = (function () {
     const A = ATMOS[currentBgKey()] || ATMOS.forest;
     const tt = (hero.anim || 0) / 7;
     ctx.save();
-    // torchlight pools (flicker)
+    // v1.0.24.5: 바이옴별 Emissive 발광 광원(횃불·등불·제단·용암·수정 — 프리베이크 글로우 스프라이트 + 미세 깜빡임)
+    drawBiomeLights(tt);
     ctx.globalCompositeOperation = 'lighter';
-    const torches = STAGE_TORCHES[currentBgKey()] || [];
-    for (let i = 0; i < torches.length; i++) {
-      const [tx, ty] = torches[i];
-      if (tx < xMin - 160 || tx > xMax + 160) continue;
-      const fl = 0.86 + Math.sin(tt * 6.5 + i * 2.1) * 0.1 + Math.sin(tt * 17 + i) * 0.04;
-      const rad = 120 * fl;
-      const g = _cR(18,tx, ty, 4, tx, ty, rad);
-      g.addColorStop(0, hexA(A.torch, 0.28 * fl)); g.addColorStop(0.45, hexA(A.torch, 0.11 * fl)); g.addColorStop(1, hexA(A.torch, 0));
-      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(tx, ty, rad, 0, Math.PI * 2); ctx.fill();
-    }
     // hero lantern pool (stronger in dark zones)
     {
       const hc = A.torch;
@@ -16500,6 +16933,8 @@ window.HERO_RIG = (function () {
     ctx.save();
     ctx.fillStyle = 'rgba(255,140,60,0.06)'; ctx.fillRect(xMin, 0, xMax - xMin, WORLD_H);
     ctx.restore();
+    // 3b) v1.0.24.5: 마을 대각선 갓레이 + 원경 안개 (배경 앞 · 캐릭터 뒤)
+    drawVolFar('town');
     // 4) central campfire on the lane + Y-sorted props with the hero (foot Y = z)
     const sp = beltSpan();
     const cfx = 790, cfy = beltYTop() + sp * 0.56;
@@ -16538,7 +16973,8 @@ window.HERO_RIG = (function () {
         _townLabel('탭하여 이용!', f.x, f.y - ah - 40, '#ffe08a', false);
       }
     }
-    // 6) ambient embers + torch pools
+    // 6) v1.0.24.5: 근경 얕은 안개 → 환경 파티클(고정 풀) → 바이옴 발광 광원 + 그레이딩
+    drawNearMist('town');
     drawAmbientMotes(L, xMin, xMax, 0, WORLD_H);
     drawLightPost(L, xMin, xMax, 0, WORLD_H);
   }
@@ -16592,6 +17028,8 @@ window.HERO_RIG = (function () {
     // floating wood/stone platforms are hidden in v1.0.3.1 combat (flat belt-scroll lane)
     // 3) torch pools + color grade + top/bottom dark gradient
     drawLightPost(L, xMin, xMax, 0, WORLD_H);
+    // 3b) v1.0.24.5: 바이옴 대각선 갓레이 + 원경 안개 (배경 앞 · 캐릭터 뒤, 프리베이크 1장 blit)
+    drawVolFar(currentAtmoKey());
     // 4) ground pool glows under active VFX (additive)
     ctx.save(); ctx.globalCompositeOperation = 'lighter';
     for (const fx of effects) {
@@ -16778,6 +17216,8 @@ window.HERO_RIG = (function () {
 
     // 7b) v1.0.2 dash afterimage silhouettes (behind entities)
     drawGhosts();
+    // 7b2) v1.0.24.5: DASH · 궁극기 순간에만 짧은 모션블러(스트릭 + 가로 스피드라인)
+    drawMotionBlurFx();
 
     // 8) TRUE Y-SORT: hero + monsters + bosses + loot beams sorted by foot Y (z) every frame
     const drawList = [{ y: hero.y, type: 'hero' }];
@@ -17006,7 +17446,8 @@ window.HERO_RIG = (function () {
     }
     ctx.restore();
 
-    // 13) ambient motes / embers / mist shafts
+    // 13) v1.0.24.5: 근경 얕은 안개(캐릭터 앞) + 환경 파티클 고정 풀
+    drawNearMist(currentAtmoKey());
     drawAmbientMotes(L, xMin, xMax, 0, WORLD_H);
 
     // 14) boss kill white flash
@@ -23358,6 +23799,11 @@ window.HERO_RIG = (function () {
         _heroAppearance, _composeHeroLayers, ensureHeroSprite, heroInvalidateSprite, getHeroSprite: () => _heroSprite,
         manual, resize, getHero: () => hero, getEnemies: () => enemies, getBeams: () => beams, getOrbs: () => orbs, getParticles: () => particles, getTexts: () => texts, getEffects: () => effects, getGhosts: () => ghosts,
         _drawMonsterEntity, drawHero, drawAllyUnit: _drawAllyUnit, drawSeqFx, drawLootBeams, _drawLootBeam, drawAmbientMotes, drawLightPost,
+        // v1.0.24.5 hooks — 대기·타격감 비주얼 폴리시 (발광 · 빛줄기/안개 · 환경 파티클 · 모션블러)
+        VI: { keys: VI_KEYS, pool: () => _envPool, envInfo: () => ({ key: _envStat.key, active: _envStat.active, pool: _envStat.pool, kinds: _envStat.kinds, resets: _envStat.resets, drawn: _envStat.drawn, low: _envStat.low }),
+          volInfo: () => ({ key: _lastVolInfo.key, drawn: _lastVolInfo.drawn, cached: Object.keys(_viVolCache) }), mistInfo: () => _lastMistInfo, lightInfo: () => _lastLightDrawInfo,
+          hiGlow: () => _lastHiGlow, blur: () => ({ t: motionBlurT, dur: motionBlurDur, kick: motionBlurKick, last: _lastBlurInfo }), atmoKey: currentAtmoKey, biomeIdx: currentBiomeIdx,
+          triggerMotionBlur, drawMotionBlurFx, drawVolFar, drawNearMist, drawBiomeLights, drawEnvParticles, drawHiTierGlow, updateEnvParticles, glowSpriteCount: () => Object.keys(_viGlowSpr).length },
         // v1.0.3.1 belt-scroll 2.5D + 라떼 UI hooks
         BELT, BUNDLE_VERSION, beltViewH, beltYTop, beltYBot, beltSpan, beltClampZ, beltYof, beltZof, beltInputVector, triggerManualAttack, moveHeroBelt,
         camZoomNow, camViewY0, TOWN_ART, TOWN_ART_H, townArtImg, townArtH, SD2_ATK_BY_CLASS, SD2_ATK_SINGLE, recalcStats, getC: () => C,
