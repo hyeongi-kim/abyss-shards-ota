@@ -1,0 +1,231 @@
+{
+ "pack": "hand-back-grip",
+ "title": "《심연의 파편 : 균열 키우기》 앞손(근경·보조무기 파지 B손) 손등 파츠 hand_back_b 제작 (3장)",
+ "version": "hand-back-grip-v1",
+ "created": "2027-01-01 23:27:00",
+ "game_version_reference": "v1.0.24.3 (main 3f9f72b016a859738681f924dc71cd4e951bf2b0)",
+ "main_touched": false,
+ "github_pushed": false,
+ "branch_suggestion": "art/hand-back-grip",
+ "target_path": "v2/hero/rig/",
+ "replaces": "v2/hero/rig/hand_fingers_b.png (슬롯 이름 유지 · PNG만 교체)",
+ "base": {
+  "repo": "hyeongi-kim/abyss-shards-ota",
+  "main_commit": "3f9f72b016a859738681f924dc71cd4e951bf2b0",
+  "source_dir": "v2/hero/rig/",
+  "source_sha256": {
+   "hand_fingers_b.png": "a2707897bbeded32511f0ce5c79a5dfe6239aaddf36584a609f9e03fb1653585",
+   "forearm_b.png": "035d29984d47e9e5ed1d16a96125ae7784bd8e4239695ac55e8c7e9b041500e8",
+   "hand_palm_b.png": "f29c740abb3ca5ed48ae7b3a4c35e41672136cecc7f2ca0379b2d398bdeba8c6"
+  }
+ },
+ "canvas": [
+  40,
+  57
+ ],
+ "mode": "RGBA",
+ "rig_entry_unchanged": {
+  "hand_fingers_b": {
+   "file": "hand_fingers_b.png",
+   "w": 40,
+   "h": 57,
+   "origin": [
+    19.33,
+    -55.08
+   ],
+   "grip": [
+    19.33,
+    23.39
+   ]
+  }
+ },
+ "count": 3,
+ "files": {
+  "hand_back_b.png": {
+   "orientation": "natural (손목 아래 y=57 · 너클 위 · 엄지 왼쪽)",
+   "recommended_for": [
+    "방패/빈손 B손(전완 정렬)",
+    "활 시위 손(SHOOT)",
+    "마도서 대체(공통)"
+   ],
+   "alpha_bbox": [
+    1,
+    2,
+    39,
+    47
+   ],
+   "opaque_px": 1297,
+   "sha256": "ee12b8015e928073561f13107421735afc664d017fe66b150964938a6f74584c",
+   "bytes": 4183,
+   "skin_median_rgb": [
+    179,
+    154,
+    140
+   ],
+   "outline_median_rgb": [
+    50,
+    5,
+    15
+   ],
+   "components": 1,
+   "holes_px": 0,
+   "leftover_chroma_px": 0,
+   "bright_fringe_px": 0,
+   "iou_vs_hand_fingers_b": 0.846,
+   "forearm_tip_coverage_in_canvas": 0.528,
+   "path": "prod-parts/hand-back-grip/hand_back_b.png",
+   "size": [
+    40,
+    57
+   ],
+   "mode": "RGBA"
+  },
+  "hand_back_b_dagger.png": {
+   "orientation": "weapon-locked (손목 왼쪽 x=0 · 너클 오른쪽 · 엄지 위)",
+   "recommended_for": [
+    "도적 보조단검 dagger_o (역수 그립)",
+    "양손 무기 그립(great/spear/staff/wand 2H)"
+   ],
+   "alpha_bbox": [
+    0,
+    2,
+    39,
+    47
+   ],
+   "opaque_px": 1379,
+   "sha256": "e8185c9c31e330fe2ccead3d45f8ba99677360652072aab3941d14a4614b8ba2",
+   "bytes": 4336,
+   "skin_median_rgb": [
+    177,
+    152,
+    138
+   ],
+   "outline_median_rgb": [
+    53,
+    7,
+    16
+   ],
+   "components": 1,
+   "holes_px": 0,
+   "leftover_chroma_px": 0,
+   "bright_fringe_px": 0,
+   "iou_vs_hand_fingers_b": 0.867,
+   "forearm_tip_coverage_in_canvas": 0.85,
+   "path": "prod-parts/hand-back-grip/hand_back_b_dagger.png",
+   "size": [
+    40,
+    57
+   ],
+   "mode": "RGBA"
+  },
+  "hand_back_b_tome.png": {
+   "orientation": "natural (손목 아래 · 너클 위 · 엄지 왼쪽) — 책 모서리를 감싸는 열린 손 모양",
+   "recommended_for": [
+    "마법사 마도서 grimoire (허리춤 책 모서리 받침)"
+   ],
+   "alpha_bbox": [
+    2,
+    3,
+    38,
+    47
+   ],
+   "opaque_px": 1148,
+   "sha256": "212c3ced62189f59e2314c8c588edbcf1bdab8c71f8070dcb4f77c39cc76d42c",
+   "bytes": 3633,
+   "skin_median_rgb": [
+    175,
+    148,
+    135
+   ],
+   "outline_median_rgb": [
+    51,
+    7,
+    16
+   ],
+   "components": 1,
+   "holes_px": 0,
+   "leftover_chroma_px": 0,
+   "bright_fringe_px": 0,
+   "iou_vs_hand_fingers_b": 0.761,
+   "forearm_tip_coverage_in_canvas": 0.518,
+   "path": "prod-parts/hand-back-grip/hand_back_b_tome.png",
+   "size": [
+    40,
+    57
+   ],
+   "mode": "RGBA"
+  }
+ },
+ "reference_stats": {
+  "hand_fingers_b.png": {
+   "skin_median_rgb": [
+    176,
+    151,
+    138
+   ],
+   "skin_mean_rgb": [
+    170.8,
+    137.4,
+    125.9
+   ],
+   "opaque_px": 1494,
+   "alpha_bbox": [
+    0,
+    2,
+    39,
+    48
+   ]
+  },
+  "forearm_b.png": {
+   "skin_median_rgb": [
+    182,
+    155,
+    141
+   ],
+   "skin_mean_rgb": [
+    178.3,
+    150.2,
+    136.7
+   ]
+  },
+  "outline_color_measured": [
+   50,
+   5,
+   15
+  ]
+ },
+ "spec_checks": {
+  "canvas_40x57_rgba": "3/3",
+  "origin_grip": "RIG.hand_fingers_b 그대로 [19.33,-55.08] / [19.33,23.39] — 수정 불필요",
+  "holes_px": "0 / 0 / 0",
+  "leftover_chroma_px": "0 / 0 / 0",
+  "bright_fringe_px": "0 / 0 / 0",
+  "single_component": "3/3",
+  "skin_tone_match": "중앙값 신규 (179,154,140)/(177,152,138)/(175,148,135) vs 기존 hand_fingers_b (176,151,138) Δ≤3 · forearm_b (182,155,141) Δ≤7",
+  "outline_match": "외곽선 중앙값 (50,5,15)/(53,7,16)/(51,7,16) vs 기존 (47,1,12)",
+  "silhouette_iou_vs_old": "0.846 / 0.867 / 0.761"
+ },
+ "engine_integration": {
+  "drop_in": "v2/hero/rig/hand_fingers_b.png 슬롯 교체용(캔버스 40×57 · origin/grip 동일, kA=1.0 1:1 렌더). RIG/코드 좌표 수정 불필요.",
+  "why_3_variants": "B손(hand_fingers_b)은 자세에 따라 회전 기준이 다르다. ①보조단검 dagger_o·양손 무기(twoHand/bik)=F.swordB.ang 또는 F.sword.ang 에 손 각도가 고정되어 전완 대비 약 90° 돌아간다(손목이 이미지 왼쪽 x=0). ②마도서 grimoire·방패·빈손=bArm(forearm+180)로 전완 정렬(손목이 이미지 아래 y=57). 두 경우에 같은 손등 그림을 쓰면 손목이 엉뚱한 면에 붙으므로 분리했다.",
+  "selection_rule_suggestion": "drawCharacter 의 PH('hand_fingers_b','B') 자리에서: off==='grimoire' → hand_back_b_tome.png / (off==='dagger_o' || twoHand || pose.bik>0.5) → hand_back_b_dagger.png / 그 외 → hand_back_b.png. 또는 RIG 핸드 토큰을 3개로 나눠 SLOT처럼 선택.",
+  "gloves_override_caution": "PART_OVR.gloves_hand(gloves_{cls}_gi{0..9}_hand.png)가 hand_fingers_b 슬롯을 덮는다. 실기기 기본 지급 장비(모험가 세트 gi0)에 장갑이 포함되면 장갑 착용 시에는 손등 파츠가 아니라 장갑 손 파츠가 보인다(맨손 상태에서만 표시). 장갑 착용 상태에도 손등을 쓰려면 gloves_*_hand.png 별도 제작/교체 필요.",
+  "layer_order_unchanged": "hand_palm_b → (보조무기|마도서) → hand_fingers_b 자리 그대로. hand_palm_b 는 변경 없음.",
+  "qa_harness": "main index.html(in-memory, 무수정)을 quickjs DOM 스텁으로 실행해 HERO_RIG.drawAt 의 drawImage op 를 기록·래스터화(.work-hand-back/scripts/engine.py, render.py). 실제 index.html 좌표·각도 그대로 합성."
+ },
+ "art_pipeline": {
+  "method": "images CLI 로 마젠타(#FF00FF) 배경 손등 일러스트 생성(g2=보조단검 역수 그립용, g5=자연 정렬 공통, g1=마도서용) → 크로마키+디스필 → 피부 팔레트 램프(#96655e~#baa597)로 명도 리맵 → 외곽선 #340811 강화 → 40×57 리샘플 → 저알파 림 엣지 컬러 블리드.",
+  "sources": {
+   "hand_back_b.png": ".work-hand-back/gen/g5.png",
+   "hand_back_b_dagger.png": ".work-hand-back/gen/g2.png (4° 회전 보정)",
+   "hand_back_b_tome.png": ".work-hand-back/gen/g1.png (44° 회전)"
+  },
+  "script": ".work-hand-back/art/convert.py"
+ },
+ "qa_sheet": "downloads/hand_back_grip_grid.png (2360×5916)",
+ "notes": [
+  "검수 시트 A~F: A 파츠 11× 확대(팔뚝 접합 윤곽·손목 연결선 표시), B 도적 dagger_o 전/후(IDLE·CROSS_DAGGER·FLURRY), C 마법사 grimoire 전/후(IDLE·CAST·SLASH_1H), D 전신 조립 전/후 6종(도적·마법사·궁수 공통·전사 대검 2H), E 실기기 크기 0.42×/0.34× 1:1 + 손 4× 확대, F 자동 QA 수치.",
+  "장갑(gloves) 미착용 상태로 합성했다 — 장갑을 끼면 장갑 파츠가 hand_fingers_b 슬롯을 덮기 때문(본문 gloves_override_caution 참고).",
+  "보조단검은 dagger_o 역수 그립(회전 180)이라 손등 위쪽(-y)이 엄지·포멜, 아래(+y)가 새끼·칼날 방향이다."
+ ]
+}
