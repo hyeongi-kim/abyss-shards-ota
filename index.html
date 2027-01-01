@@ -4143,8 +4143,11 @@ window.HERO_RIG = (function () {
     const c = rw / (m.w || 1);
     const ov = { img: m, c: c, ox: (r.origin[0] / rw) * m.w, oy: (r.origin[1] / rh) * m.h, rot: 0, flipX: false, sx: 1, dx: 0, dy: 0, dark: !!PO.dark };
     // v1.0.24.1: 하의 pelvis/thigh 체형 맞춤(위 PANTS_FIT) — hx=좌우, hy=세로(drawPartRaw 의 균일 배율 c·hy × 가로 sx=hx/hy)
-    const FIT = PANTS_FIT[cls] || PANTS_FIT.warrior;
-    const pf = (PO.kind === 'pants_pelvis') ? FIT.pelvis : (PO.kind === 'pants_thigh') ? FIT.thigh : null;
+    // v1.0.24.3: gi0 하의(pants-slim-v2 4직업 pelvis/thigh 8장)는 슬림 맨몸 1:1 드롭인 → gi0 일 때만 PANTS_FIT 중립(적용 안 함: hx=hy=1, dx=dy=tin=0).
+    //   gi1~gi9 는 아직 기존 굵은 마네킹 기준 아트라 기존 PANTS_FIT(직업별 스케일·오프셋)을 그대로 유지한다(추후 72장 확장 시 중립화).
+    const _pgi = linInt(GI[PO.on]);
+    const FIT = (_pgi === 0) ? null : (PANTS_FIT[cls] || PANTS_FIT.warrior);
+    const pf = FIT ? ((PO.kind === 'pants_pelvis') ? FIT.pelvis : (PO.kind === 'pants_thigh') ? FIT.thigh : null) : null;
     if (pf) {
       ov.c = c * (pf.hy || 1); ov.sx = (pf.hx || 1) / (pf.hy || 1); ov.dy = pf.dy || 0;
       // v1.0.24.1: 허벅지 파츠는 양쪽 다리 모두 안쪽(tin)으로 모아 — 바깥 실루엣은 슬림하게, 안쪽 사타구니 틈은 막는다
@@ -4292,7 +4295,8 @@ window.HERO_RIG = (function () {
     if (name === 'pants_fill') {
       if (!state.pants) return null;
       const cls = state.pantsCls || state.armorCls || state.classId || 'warrior';
-      const ff = (PANTS_FIT[cls] || PANTS_FIT.warrior).fill; if (!ff) return null;
+      // v1.0.24.3: gi0(pants-slim-v2)는 맨몸 pelvis 실루엣을 그대로 덮는 드롭인이라 골반 보강판(fill) 불필요 → gi0 일 때 fill=null
+      const ff = (linInt(GI.pants) === 0) ? null : (PANTS_FIT[cls] || PANTS_FIT.warrior).fill; if (!ff) return null;
       const im = prtReq('pants_pelvis', cls, GI.pants); if (!im) return null;
       const m = mipOf(im); if (!m) return null;
       const rw = 213, rh = 113, c0 = rw / (m.w || 1);
@@ -5310,7 +5314,7 @@ window.HERO_RIG = (function () {
     };
   }
   return {
-    version: '6.4.20-class4/v1.0.24.2',
+    version: '6.4.20-class4/v1.0.24.3',
     _dbgPose: _dbgPose,
     _resetLive: _resetLive,
     muzzleTip: function () { return _liveTip; },
@@ -7091,7 +7095,7 @@ window.HERO_RIG = (function () {
   function sd2ManKey(kind, style, pose, g) { if (g === 'f') return kind === 'man' ? ('man_f_' + pose) : ('man_f_' + kind + '_' + style + '_' + pose); return kind === 'man' ? ('man_m_' + pose) : ('man_' + kind + '_' + style + '_' + pose); }
   function sd2ManPath(kind, style, pose, g) { if (g === 'f') return kind === 'man' ? `v2/hero/sd2_man/f_man_${pose}.png` : `v2/hero/sd2_man/f_${kind}_${style}_${pose}.png`; return kind === 'man' ? `v2/hero/sd2_man/m_man_${pose}.png` : `v2/hero/sd2_man/m_${kind}_${style}_${pose}.png`; }
   function sd2ManLoad(kind, style, pose, g) { const k = sd2ManKey(kind, style, pose, g); if (ART_IMG[k]) return ART_IMG[k]; return artLoad(k, sd2ManPath(kind, style, pose, g)); }
-  const BUNDLE_VERSION = '1.0.24.2'; // v1.0.24.2 핫픽스 — 도적 가죽 두건(helm_rogue) 핏 교정: 머리 위로 붕 뜨고 뒤로 젖혀지던 것을 앞·아래로 내려(H 300→306·ax .645→.64593·ay .755→.68835) 두건 개구부 정수리가 이마·머리통을 덮고 양 볼·귀를 감싸 착 감기게 수정
+  const BUNDLE_VERSION = '1.0.24.3'; // v1.0.24.3 — 슬림 하의 gi0(pants-slim-v2 8장) + 여캐 앞머리 눈 찌름 수정 4장 통합: gi0 하의에만 PANTS_FIT 중립(gi1~gi9 기존 유지)
   // Remote live-rate multipliers (overwritten by Supabase remote_config 'live_rates'; default 1× = offline-safe)
   const REMOTE_LIVE = { dropMult: 1, goldMult: 1, expMult: 1, eventLabel: '' };
 
