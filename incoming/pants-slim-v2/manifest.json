@@ -1,0 +1,2207 @@
+{
+ "pack": "pants-slim-v2-knee-fix",
+ "title": "《심연의 파편 : 균열 키우기》 슬림 하의 gi0 knee-fix 8장 — thigh 무릎 연결부 마감선 제거 + SD 비율 테이퍼",
+ "version": "slim-v2-gi0-knee-fix",
+ "created": "2027-01-01 23:35:56",
+ "game_version_reference": "v1.0.24.3 (main 3f9f72b016a859738681f924dc71cd4e951bf2b0) / gi0 하의 PANTS_FIT 중립 적용 상태",
+ "based_on": "prod-parts/pants-slim-v2 (2027-01-01 21:43:39)",
+ "main_touched": false,
+ "github_pushed": false,
+ "count": 8,
+ "changes": {
+  "thigh": [
+   "하단 12 rig 행의 짙은 가로 마감선(어두운 U자 외곽선) 완전 제거 — 밑단 클리어(하단 내부 luma<30 px 0)",
+   "천 본체 톤/주름이 캔버스 최하단(rig y≈104.7)까지 연속 (위 천 구간을 세로 연장해 재합성, hem 스티치 라인 제거)",
+   "좌우 외곽선만 유지 (row-edge outline 그대로 밑단까지 연속)",
+   "SD 비율 테이퍼: 허벅지 중/하단·무릎을 넓혀 골반(한쪽 몫 75.1) ≥ 허벅지(72.3) ≥ 무릎(58.9) ≥ 밑단(56.2) ≥ 종아리 맨살(46) 순으로 완만한 일자/테이퍼",
+   "밑단 폭 확장(무릎 41.4→58.9, y100 32.8→56.6, y103 19.3→56.2) + 밑단 모서리 소량 라운딩 + 0.75 rig px 소프트 페이드로 부츠/정강이 윗단과 자연 연결"
+  ],
+  "pelvis": [
+   "변경 없음 — slim-v2 원본 4장을 바이트 동일 복사 (세트 완결성 유지)"
+  ]
+ },
+ "engine_integration": {
+  "drop_in": "캔버스·origin·앵커가 v2/hero/rig/{pelvis,thigh}.png 및 slim-v2 와 동일(마법사 4× 캔버스 352×420 / 852×452 유지, 엔진이 anchor 비율로 1× 정규화). gi0 하의에만 PANTS_FIT 중립(v1.0.24.3) 적용 중이라 그대로 드롭인 가능.",
+  "pants_fit": "v1.0.24.3 main 은 gi0 하의에 PANTS_FIT 중립 적용(FIT=null) — 이 보완본도 gi0 드롭인 전용(같은 전제).",
+  "layer_order": "v1.0.24.3 main 그대로: shin_b → boot_b → thigh_b → shin → boot → thigh → pelvis → torso(armor) → belt. 지금은 thigh(바지)가 shin/boot(부츠) \"위\"에 그려져 밑단이 부츠 커프 위에 얹힌다 — 이번 보완은 그 순서 그대로에서 마감선 없이 커프 위로 자연스럽게 덮이도록 맞췄다.",
+  "engine_memo_boot_cuff": "(선택) main 에서 thigh/thigh_b 를 boot 커프 \"아래\"로 내리면(shin·boot 를 thigh 뒤→앞으로) IDLE 에서 부츠 커프 앞쪽에 남는 작은 맨살 쐐기까지 0px 로 사라지고 \"바지 밑단이 부츠 속으로 들어간\" 느낌이 가장 깔끔하다. 다만 전신 pose·gi1~gi9(기존 굵은 아트)·다른 파츠 겹침을 함께 검증한 뒤 결정 권장. 이번 산출물은 현재 순서 그대로 검수·검증됨.",
+  "remaining_skin": "thigh 캔버스가 88×105(하단 rig y≈104.7)로 고정이라 밑단을 더 늘릴 수 없고, IDLE 무릎 굽힘(shin−thigh ≈ +26°)으로 부츠 커프가 바지 밑단보다 앞쪽에서 더 내려가 부츠 커프 위에 작은 맨살 쐐기가 남는다(면적 전 대비 −53%). 앵커/캔버스 고정 조건에서는 자산만으로 더 줄일 수 없음."
+ },
+ "spec": {
+  "thigh_template": {
+   "source": "build_knee_fix.py TH_W_PTS / TH_C_PTS (rig px)",
+   "canvas": [
+    88,
+    105
+   ],
+   "hem_row": 104.7,
+   "top_fade_rows": 22,
+   "corner_radius": 2.2,
+   "width_points_rig_px": [
+    [
+     0.0,
+     20.5
+    ],
+    [
+     5.0,
+     45.2
+    ],
+    [
+     10.0,
+     61.0
+    ],
+    [
+     15.0,
+     68.8
+    ],
+    [
+     20.0,
+     72.2
+    ],
+    [
+     25.0,
+     72.5
+    ],
+    [
+     30.0,
+     72.4
+    ],
+    [
+     35.0,
+     72.2
+    ],
+    [
+     40.0,
+     71.8
+    ],
+    [
+     45.0,
+     71.3
+    ],
+    [
+     50.0,
+     70.6
+    ],
+    [
+     55.0,
+     69.8
+    ],
+    [
+     60.0,
+     68.7
+    ],
+    [
+     65.0,
+     67.3
+    ],
+    [
+     70.0,
+     65.4
+    ],
+    [
+     75.0,
+     63.2
+    ],
+    [
+     80.0,
+     61.0
+    ],
+    [
+     85.0,
+     59.2
+    ],
+    [
+     90.0,
+     58.0
+    ],
+    [
+     95.0,
+     57.2
+    ],
+    [
+     100.0,
+     56.8
+    ],
+    [
+     104.0,
+     56.5
+    ],
+    [
+     104.75,
+     56.2
+    ]
+   ],
+   "hem_cleanup": {
+    "band_start_rig_y": 92.0,
+    "donor_strip_rig_y": [
+     77.0,
+     91.5
+    ],
+    "method": "하단 밴드를 바로 위 천 구간(77~91.5 rig y)을 세로 연장·행별 좌우 재사상해 재합성 — 좌우 외곽선은 행 끝단에서 그대로 이어지고 가로 마감선/스티치만 소실. 밴드 상단 1.5 rig px 크로스페이드.",
+    "soft_bottom_fade_rig_px": 0.75
+   },
+   "corner_rounding_rig_px": 2.2
+  },
+  "pelvis_template": "slim-v2 qa/templates.npz pelvis 그대로 (변경 없음)",
+  "sheet": "/workspace/downloads/pants_slim_v2_knee_fix_grid.png",
+  "qa_report": "/workspace/.work-pants-slim-v2-knee-fix/qa/qa_report_knee_fix.json"
+ },
+ "files": [
+  {
+   "file": "pants_warrior_gi0_pelvis.png",
+   "cls": "warrior",
+   "class_kr": "전사",
+   "kind": "pelvis",
+   "gi": 0,
+   "changed": false,
+   "change_note": "pelvis: slim-v2 원본과 바이트 동일(복사, 변경 없음)",
+   "sha256": "b225865898faf0e63099bff8e50023db6789bb869e00bdfd8285365c8fd38f21",
+   "bytes": 26488,
+   "canvas": [
+    213,
+    113
+   ],
+   "mode": "RGBA",
+   "rig_canvas": [
+    213,
+    113
+   ],
+   "scale": 1,
+   "origin": [
+    113.05,
+    18.48
+   ],
+   "anchors": {
+    "hipB": [
+     56.05,
+     71.28
+    ],
+    "hipF": [
+     170.05,
+     71.28
+    ]
+   },
+   "alpha": "slim-v2 원본 그대로 (alpha 변경 0)",
+   "qa": {
+    "file": "pants_warrior_gi0_pelvis.png",
+    "canvas": [
+     213,
+     113
+    ],
+    "mode": "RGBA",
+    "main_canvas_match": true,
+    "alpha_vs_template_maxdiff": 0,
+    "alpha_vs_template_diffpx": 0,
+    "components": 1,
+    "comp_top": [
+     14764
+    ],
+    "holes": 0,
+    "leftover_chroma_px": 0,
+    "edge_chroma_px": 0,
+    "bright_fringe_px": 0,
+    "protrude_max_rig_px": 2.05,
+    "protrude_mean_rig_px": 1.05,
+    "extra_area_rig_px": 141.4,
+    "bare_area_rig_px": 781.3,
+    "fill_ratio_vs_bare": 1.181
+   },
+   "notes": {
+    "removed_other_px": 0,
+    "filled_holes_px": 0,
+    "color_gain_to_thigh": [
+     0.968,
+     0.954,
+     0.946
+    ],
+    "rim_outline_softened_px": 9650
+   },
+   "color_gain_to_thigh": [
+    0.968,
+    0.954,
+    0.946
+   ]
+  },
+  {
+   "file": "pants_warrior_gi0_thigh.png",
+   "cls": "warrior",
+   "class_kr": "전사",
+   "kind": "thigh",
+   "gi": 0,
+   "changed": true,
+   "change_note": "thigh: 새 테이퍼 실루엣 템플릿으로 재왜곡 + 하단 마감선 제거/천 연속 + 밑단 캔버스 끝까지 확장",
+   "sha256": "96836e3a2d495f6b1df3fd3390e62385035115220089a5a8cde9fe715c962851",
+   "bytes": 13344,
+   "canvas": [
+    88,
+    105
+   ],
+   "mode": "RGBA",
+   "rig_canvas": [
+    88,
+    105
+   ],
+   "scale": 1,
+   "origin": [
+    38.27,
+    20.04
+   ],
+   "anchors": {
+    "knee": [
+     38.17,
+     84.96
+    ]
+   },
+   "alpha": "새 thigh 테이퍼 템플릿 alpha 와 maxdiff 0 (qa/templates_knee_fix.npz)",
+   "qa": {
+    "file": "pants_warrior_gi0_thigh.png",
+    "canvas": [
+     88,
+     105
+    ],
+    "mode": "RGBA",
+    "main_canvas_match": true,
+    "alpha_vs_template_maxdiff": 0,
+    "components": 1,
+    "holes": 0,
+    "leftover_chroma_px": 0,
+    "edge_chroma_px": 0,
+    "bright_fringe_px": 0,
+    "protrude_max_rig_px": 11.98,
+    "protrude_mean_rig_px": 4.41,
+    "protrude_note": "맨몸 마네킹 대비 천 여유: slim-v2 2.05 → 11.98 rig px (무릎/밑단) — SD 비율 테이퍼를 위한 의도된 확장",
+    "bbox": [
+     2,
+     0,
+     74,
+     104
+    ]
+   },
+   "hem_dark_line": {
+    "before": {
+     "bottom_rows_rig": 12,
+     "dark_threshold_luma": 30.0,
+     "interior_px": 274,
+     "dark_interior_px": 11,
+     "dark_interior_pct": 4.01,
+     "max_dark_run_rig_px": 9.0,
+     "rows_with_dark_int": 2,
+     "bottom2_mean_luma": 25.6,
+     "bottom2_dark_run_rig_px": 9.0,
+     "interior_mean_luma": 95.4
+    },
+    "after": {
+     "bottom_rows_rig": 12,
+     "dark_threshold_luma": 30.0,
+     "interior_px": 577,
+     "dark_interior_px": 0,
+     "dark_interior_pct": 0.0,
+     "max_dark_run_rig_px": 0.0,
+     "rows_with_dark_int": 0,
+     "bottom2_mean_luma": 101.4,
+     "bottom2_dark_run_rig_px": 0.0,
+     "interior_mean_luma": 105.8
+    }
+   },
+   "widths_rig_px": {
+    "max": [
+     2,
+     0,
+     74,
+     104
+    ],
+    "stations": [
+     {
+      "station": "상단(골반 속, y20)",
+      "rig_y": 20.0,
+      "before": 72.0,
+      "after": 71.0
+     },
+     {
+      "station": "허벅지 상(y40)",
+      "rig_y": 40.0,
+      "before": 66.0,
+      "after": 72.0
+     },
+     {
+      "station": "허벅지 중(y60)",
+      "rig_y": 60.0,
+      "before": 54.0,
+      "after": 69.0
+     },
+     {
+      "station": "허벅지 하/무릎 위(y70)",
+      "rig_y": 70.0,
+      "before": 48.0,
+      "after": 65.0
+     },
+     {
+      "station": "무릎 위(y80)",
+      "rig_y": 80.0,
+      "before": 44.0,
+      "after": 60.0
+     },
+     {
+      "station": "무릎(y85, 무릎 앵커 84.96)",
+      "rig_y": 85.0,
+      "before": 42.0,
+      "after": 59.0
+     },
+     {
+      "station": "무릎 아래(y90)",
+      "rig_y": 90.0,
+      "before": 40.0,
+      "after": 58.0
+     },
+     {
+      "station": "무릎 아래(y95)",
+      "rig_y": 95.0,
+      "before": 38.0,
+      "after": 56.0
+     },
+     {
+      "station": "밑단 위(y100)",
+      "rig_y": 100.0,
+      "before": 31.0,
+      "after": 56.0
+     },
+     {
+      "station": "밑단(y103)",
+      "rig_y": 103.0,
+      "before": 17.0,
+      "after": 56.0
+     }
+    ]
+   }
+  },
+  {
+   "file": "pants_rogue_gi0_pelvis.png",
+   "cls": "rogue",
+   "class_kr": "도적",
+   "kind": "pelvis",
+   "gi": 0,
+   "changed": false,
+   "change_note": "pelvis: slim-v2 원본과 바이트 동일(복사, 변경 없음)",
+   "sha256": "77593a06ac95dd39051f44a4f0d6ed62a7d60e4c3a987253a459d4146756c389",
+   "bytes": 26595,
+   "canvas": [
+    213,
+    113
+   ],
+   "mode": "RGBA",
+   "rig_canvas": [
+    213,
+    113
+   ],
+   "scale": 1,
+   "origin": [
+    113.05,
+    18.48
+   ],
+   "anchors": {
+    "hipB": [
+     56.05,
+     71.28
+    ],
+    "hipF": [
+     170.05,
+     71.28
+    ]
+   },
+   "alpha": "slim-v2 원본 그대로 (alpha 변경 0)",
+   "qa": {
+    "file": "pants_rogue_gi0_pelvis.png",
+    "canvas": [
+     213,
+     113
+    ],
+    "mode": "RGBA",
+    "main_canvas_match": true,
+    "alpha_vs_template_maxdiff": 0,
+    "alpha_vs_template_diffpx": 0,
+    "components": 1,
+    "comp_top": [
+     14764
+    ],
+    "holes": 0,
+    "leftover_chroma_px": 0,
+    "edge_chroma_px": 0,
+    "bright_fringe_px": 0,
+    "protrude_max_rig_px": 2.05,
+    "protrude_mean_rig_px": 1.05,
+    "extra_area_rig_px": 141.4,
+    "bare_area_rig_px": 781.3,
+    "fill_ratio_vs_bare": 1.181
+   },
+   "notes": {
+    "removed_other_px": 0,
+    "filled_holes_px": 0,
+    "color_gain_to_thigh": [
+     1.418,
+     1.408,
+     1.368
+    ],
+    "rim_outline_softened_px": 9650
+   },
+   "color_gain_to_thigh": [
+    1.418,
+    1.408,
+    1.368
+   ]
+  },
+  {
+   "file": "pants_rogue_gi0_thigh.png",
+   "cls": "rogue",
+   "class_kr": "도적",
+   "kind": "thigh",
+   "gi": 0,
+   "changed": true,
+   "change_note": "thigh: 새 테이퍼 실루엣 템플릿으로 재왜곡 + 하단 마감선 제거/천 연속 + 밑단 캔버스 끝까지 확장",
+   "sha256": "38991773b06a1a3570d919372c99636d906cc838b8ad3e4a48550c08d9c04cd4",
+   "bytes": 13709,
+   "canvas": [
+    88,
+    105
+   ],
+   "mode": "RGBA",
+   "rig_canvas": [
+    88,
+    105
+   ],
+   "scale": 1,
+   "origin": [
+    38.27,
+    20.04
+   ],
+   "anchors": {
+    "knee": [
+     38.17,
+     84.96
+    ]
+   },
+   "alpha": "새 thigh 테이퍼 템플릿 alpha 와 maxdiff 0 (qa/templates_knee_fix.npz)",
+   "qa": {
+    "file": "pants_rogue_gi0_thigh.png",
+    "canvas": [
+     88,
+     105
+    ],
+    "mode": "RGBA",
+    "main_canvas_match": true,
+    "alpha_vs_template_maxdiff": 0,
+    "components": 1,
+    "holes": 0,
+    "leftover_chroma_px": 0,
+    "edge_chroma_px": 0,
+    "bright_fringe_px": 0,
+    "protrude_max_rig_px": 11.98,
+    "protrude_mean_rig_px": 4.41,
+    "protrude_note": "맨몸 마네킹 대비 천 여유: slim-v2 2.05 → 11.98 rig px (무릎/밑단) — SD 비율 테이퍼를 위한 의도된 확장",
+    "bbox": [
+     2,
+     0,
+     74,
+     104
+    ]
+   },
+   "hem_dark_line": {
+    "before": {
+     "bottom_rows_rig": 12,
+     "dark_threshold_luma": 30.0,
+     "interior_px": 274,
+     "dark_interior_px": 14,
+     "dark_interior_pct": 5.11,
+     "max_dark_run_rig_px": 9.0,
+     "rows_with_dark_int": 2,
+     "bottom2_mean_luma": 24.4,
+     "bottom2_dark_run_rig_px": 9.0,
+     "interior_mean_luma": 80.7
+    },
+    "after": {
+     "bottom_rows_rig": 12,
+     "dark_threshold_luma": 30.0,
+     "interior_px": 577,
+     "dark_interior_px": 0,
+     "dark_interior_pct": 0.0,
+     "max_dark_run_rig_px": 0.0,
+     "rows_with_dark_int": 0,
+     "bottom2_mean_luma": 83.0,
+     "bottom2_dark_run_rig_px": 0.0,
+     "interior_mean_luma": 79.8
+    }
+   },
+   "widths_rig_px": {
+    "max": [
+     2,
+     0,
+     74,
+     104
+    ],
+    "stations": [
+     {
+      "station": "상단(골반 속, y20)",
+      "rig_y": 20.0,
+      "before": 72.0,
+      "after": 71.0
+     },
+     {
+      "station": "허벅지 상(y40)",
+      "rig_y": 40.0,
+      "before": 66.0,
+      "after": 72.0
+     },
+     {
+      "station": "허벅지 중(y60)",
+      "rig_y": 60.0,
+      "before": 54.0,
+      "after": 69.0
+     },
+     {
+      "station": "허벅지 하/무릎 위(y70)",
+      "rig_y": 70.0,
+      "before": 48.0,
+      "after": 65.0
+     },
+     {
+      "station": "무릎 위(y80)",
+      "rig_y": 80.0,
+      "before": 44.0,
+      "after": 60.0
+     },
+     {
+      "station": "무릎(y85, 무릎 앵커 84.96)",
+      "rig_y": 85.0,
+      "before": 42.0,
+      "after": 59.0
+     },
+     {
+      "station": "무릎 아래(y90)",
+      "rig_y": 90.0,
+      "before": 40.0,
+      "after": 58.0
+     },
+     {
+      "station": "무릎 아래(y95)",
+      "rig_y": 95.0,
+      "before": 38.0,
+      "after": 56.0
+     },
+     {
+      "station": "밑단 위(y100)",
+      "rig_y": 100.0,
+      "before": 31.0,
+      "after": 56.0
+     },
+     {
+      "station": "밑단(y103)",
+      "rig_y": 103.0,
+      "before": 17.0,
+      "after": 56.0
+     }
+    ]
+   }
+  },
+  {
+   "file": "pants_archer_gi0_pelvis.png",
+   "cls": "archer",
+   "class_kr": "궁수",
+   "kind": "pelvis",
+   "gi": 0,
+   "changed": false,
+   "change_note": "pelvis: slim-v2 원본과 바이트 동일(복사, 변경 없음)",
+   "sha256": "c14e5fe9cd04906a049131e6f960292ff931b60becbeda75bd83ce450f85a2c3",
+   "bytes": 26831,
+   "canvas": [
+    213,
+    113
+   ],
+   "mode": "RGBA",
+   "rig_canvas": [
+    213,
+    113
+   ],
+   "scale": 1,
+   "origin": [
+    113.05,
+    18.48
+   ],
+   "anchors": {
+    "hipB": [
+     56.05,
+     71.28
+    ],
+    "hipF": [
+     170.05,
+     71.28
+    ]
+   },
+   "alpha": "slim-v2 원본 그대로 (alpha 변경 0)",
+   "qa": {
+    "file": "pants_archer_gi0_pelvis.png",
+    "canvas": [
+     213,
+     113
+    ],
+    "mode": "RGBA",
+    "main_canvas_match": true,
+    "alpha_vs_template_maxdiff": 0,
+    "alpha_vs_template_diffpx": 0,
+    "components": 1,
+    "comp_top": [
+     14764
+    ],
+    "holes": 0,
+    "leftover_chroma_px": 0,
+    "edge_chroma_px": 0,
+    "bright_fringe_px": 0,
+    "protrude_max_rig_px": 2.05,
+    "protrude_mean_rig_px": 1.05,
+    "extra_area_rig_px": 141.4,
+    "bare_area_rig_px": 781.3,
+    "fill_ratio_vs_bare": 1.181
+   },
+   "notes": {
+    "removed_other_px": 0,
+    "filled_holes_px": 0,
+    "color_gain_to_thigh": [
+     0.991,
+     0.948,
+     0.956
+    ],
+    "rim_outline_softened_px": 9650
+   },
+   "color_gain_to_thigh": [
+    0.991,
+    0.948,
+    0.956
+   ]
+  },
+  {
+   "file": "pants_archer_gi0_thigh.png",
+   "cls": "archer",
+   "class_kr": "궁수",
+   "kind": "thigh",
+   "gi": 0,
+   "changed": true,
+   "change_note": "thigh: 새 테이퍼 실루엣 템플릿으로 재왜곡 + 하단 마감선 제거/천 연속 + 밑단 캔버스 끝까지 확장",
+   "sha256": "07e6f674207df84ce9b84bb10ddad57774d3dc1e55097cf72d4e56c5ec39d064",
+   "bytes": 14194,
+   "canvas": [
+    88,
+    105
+   ],
+   "mode": "RGBA",
+   "rig_canvas": [
+    88,
+    105
+   ],
+   "scale": 1,
+   "origin": [
+    38.27,
+    20.04
+   ],
+   "anchors": {
+    "knee": [
+     38.17,
+     84.96
+    ]
+   },
+   "alpha": "새 thigh 테이퍼 템플릿 alpha 와 maxdiff 0 (qa/templates_knee_fix.npz)",
+   "qa": {
+    "file": "pants_archer_gi0_thigh.png",
+    "canvas": [
+     88,
+     105
+    ],
+    "mode": "RGBA",
+    "main_canvas_match": true,
+    "alpha_vs_template_maxdiff": 0,
+    "components": 1,
+    "holes": 0,
+    "leftover_chroma_px": 0,
+    "edge_chroma_px": 0,
+    "bright_fringe_px": 0,
+    "protrude_max_rig_px": 11.98,
+    "protrude_mean_rig_px": 4.41,
+    "protrude_note": "맨몸 마네킹 대비 천 여유: slim-v2 2.05 → 11.98 rig px (무릎/밑단) — SD 비율 테이퍼를 위한 의도된 확장",
+    "bbox": [
+     2,
+     0,
+     74,
+     104
+    ]
+   },
+   "hem_dark_line": {
+    "before": {
+     "bottom_rows_rig": 12,
+     "dark_threshold_luma": 30.0,
+     "interior_px": 274,
+     "dark_interior_px": 9,
+     "dark_interior_pct": 3.28,
+     "max_dark_run_rig_px": 9.0,
+     "rows_with_dark_int": 1,
+     "bottom2_mean_luma": 26.9,
+     "bottom2_dark_run_rig_px": 9.0,
+     "interior_mean_luma": 81.3
+    },
+    "after": {
+     "bottom_rows_rig": 12,
+     "dark_threshold_luma": 30.0,
+     "interior_px": 577,
+     "dark_interior_px": 0,
+     "dark_interior_pct": 0.0,
+     "max_dark_run_rig_px": 0.0,
+     "rows_with_dark_int": 0,
+     "bottom2_mean_luma": 84.2,
+     "bottom2_dark_run_rig_px": 0.0,
+     "interior_mean_luma": 87.6
+    }
+   },
+   "widths_rig_px": {
+    "max": [
+     2,
+     0,
+     74,
+     104
+    ],
+    "stations": [
+     {
+      "station": "상단(골반 속, y20)",
+      "rig_y": 20.0,
+      "before": 72.0,
+      "after": 71.0
+     },
+     {
+      "station": "허벅지 상(y40)",
+      "rig_y": 40.0,
+      "before": 66.0,
+      "after": 72.0
+     },
+     {
+      "station": "허벅지 중(y60)",
+      "rig_y": 60.0,
+      "before": 54.0,
+      "after": 69.0
+     },
+     {
+      "station": "허벅지 하/무릎 위(y70)",
+      "rig_y": 70.0,
+      "before": 48.0,
+      "after": 65.0
+     },
+     {
+      "station": "무릎 위(y80)",
+      "rig_y": 80.0,
+      "before": 44.0,
+      "after": 60.0
+     },
+     {
+      "station": "무릎(y85, 무릎 앵커 84.96)",
+      "rig_y": 85.0,
+      "before": 42.0,
+      "after": 59.0
+     },
+     {
+      "station": "무릎 아래(y90)",
+      "rig_y": 90.0,
+      "before": 40.0,
+      "after": 58.0
+     },
+     {
+      "station": "무릎 아래(y95)",
+      "rig_y": 95.0,
+      "before": 38.0,
+      "after": 56.0
+     },
+     {
+      "station": "밑단 위(y100)",
+      "rig_y": 100.0,
+      "before": 31.0,
+      "after": 56.0
+     },
+     {
+      "station": "밑단(y103)",
+      "rig_y": 103.0,
+      "before": 17.0,
+      "after": 56.0
+     }
+    ]
+   }
+  },
+  {
+   "file": "pants_mage_gi0_pelvis.png",
+   "cls": "mage",
+   "class_kr": "마법사",
+   "kind": "pelvis",
+   "gi": 0,
+   "changed": false,
+   "change_note": "pelvis: slim-v2 원본과 바이트 동일(복사, 변경 없음)",
+   "sha256": "2feec123a3f8750156facb66be4fab8b5df1686273bee20dd3c0730660860845",
+   "bytes": 321103,
+   "canvas": [
+    852,
+    452
+   ],
+   "mode": "RGBA",
+   "rig_canvas": [
+    213,
+    113
+   ],
+   "scale": 4,
+   "origin": [
+    113.05,
+    18.48
+   ],
+   "anchors": {
+    "hipB": [
+     56.05,
+     71.28
+    ],
+    "hipF": [
+     170.05,
+     71.28
+    ]
+   },
+   "alpha": "slim-v2 원본 그대로 (alpha 변경 0)",
+   "qa": {
+    "file": "pants_mage_gi0_pelvis.png",
+    "canvas": [
+     852,
+     452
+    ],
+    "mode": "RGBA",
+    "main_canvas_match": true,
+    "alpha_vs_template_maxdiff": 0,
+    "alpha_vs_template_diffpx": 0,
+    "components": 1,
+    "comp_top": [
+     236106
+    ],
+    "holes": 0,
+    "leftover_chroma_px": 0,
+    "edge_chroma_px": 0,
+    "bright_fringe_px": 0,
+    "protrude_max_rig_px": 2.05,
+    "protrude_mean_rig_px": 1.05,
+    "extra_area_rig_px": 35151.0,
+    "bare_area_rig_px": 200955.0,
+    "fill_ratio_vs_bare": 1.175
+   },
+   "notes": {
+    "removed_other_px": 0,
+    "filled_holes_px": 0,
+    "color_gain_to_thigh": [
+     0.977,
+     0.979,
+     0.984
+    ],
+    "rim_outline_softened_px": 9650
+   },
+   "color_gain_to_thigh": [
+    0.977,
+    0.979,
+    0.984
+   ]
+  },
+  {
+   "file": "pants_mage_gi0_thigh.png",
+   "cls": "mage",
+   "class_kr": "마법사",
+   "kind": "thigh",
+   "gi": 0,
+   "changed": true,
+   "change_note": "thigh: 새 테이퍼 실루엣 템플릿으로 재왜곡 + 하단 마감선 제거/천 연속 + 밑단 캔버스 끝까지 확장",
+   "sha256": "18bd99ee3cb9d05934d69adf56aaac9d2f521b7c274e9437da2b2d939a6d3958",
+   "bytes": 176738,
+   "canvas": [
+    352,
+    420
+   ],
+   "mode": "RGBA",
+   "rig_canvas": [
+    88,
+    105
+   ],
+   "scale": 4,
+   "origin": [
+    38.27,
+    20.04
+   ],
+   "anchors": {
+    "knee": [
+     38.17,
+     84.96
+    ]
+   },
+   "alpha": "새 thigh 테이퍼 템플릿 alpha 와 maxdiff 0 (qa/templates_knee_fix.npz)",
+   "qa": {
+    "file": "pants_mage_gi0_thigh.png",
+    "canvas": [
+     352,
+     420
+    ],
+    "mode": "RGBA",
+    "main_canvas_match": true,
+    "alpha_vs_template_maxdiff": 0,
+    "components": 1,
+    "holes": 0,
+    "leftover_chroma_px": 0,
+    "edge_chroma_px": 0,
+    "bright_fringe_px": 0,
+    "protrude_max_rig_px": 11.78,
+    "protrude_mean_rig_px": 4.14,
+    "protrude_note": "맨몸 마네킹 대비 천 여유: slim-v2 2.05 → 11.98 rig px (무릎/밑단) — SD 비율 테이퍼를 위한 의도된 확장",
+    "bbox": [
+     10,
+     0,
+     298,
+     418
+    ]
+   },
+   "hem_dark_line": {
+    "before": {
+     "bottom_rows_rig": 12,
+     "dark_threshold_luma": 30.0,
+     "interior_px": 4408,
+     "dark_interior_px": 219,
+     "dark_interior_pct": 4.97,
+     "max_dark_run_rig_px": 11.25,
+     "rows_with_dark_int": 10,
+     "bottom2_mean_luma": 23.6,
+     "bottom2_dark_run_rig_px": 11.25,
+     "interior_mean_luma": 93.0
+    },
+    "after": {
+     "bottom_rows_rig": 12,
+     "dark_threshold_luma": 30.0,
+     "interior_px": 9123,
+     "dark_interior_px": 0,
+     "dark_interior_pct": 0.0,
+     "max_dark_run_rig_px": 0.0,
+     "rows_with_dark_int": 0,
+     "bottom2_mean_luma": 110.3,
+     "bottom2_dark_run_rig_px": 0.0,
+     "interior_mean_luma": 108.6
+    }
+   },
+   "widths_rig_px": {
+    "max": [
+     10,
+     0,
+     298,
+     418
+    ],
+    "stations": [
+     {
+      "station": "상단(골반 속, y20)",
+      "rig_y": 20.0,
+      "before": 71.83,
+      "after": 72.0
+     },
+     {
+      "station": "허벅지 상(y40)",
+      "rig_y": 40.0,
+      "before": 65.5,
+      "after": 71.67
+     },
+     {
+      "station": "허벅지 중(y60)",
+      "rig_y": 60.0,
+      "before": 54.08,
+      "after": 68.5
+     },
+     {
+      "station": "허벅지 하/무릎 위(y70)",
+      "rig_y": 70.0,
+      "before": 48.33,
+      "after": 65.17
+     },
+     {
+      "station": "무릎 위(y80)",
+      "rig_y": 80.0,
+      "before": 43.42,
+      "after": 60.75
+     },
+     {
+      "station": "무릎(y85, 무릎 앵커 84.96)",
+      "rig_y": 85.0,
+      "before": 41.42,
+      "after": 58.92
+     },
+     {
+      "station": "무릎 아래(y90)",
+      "rig_y": 90.0,
+      "before": 40.25,
+      "after": 57.75
+     },
+     {
+      "station": "무릎 아래(y95)",
+      "rig_y": 95.0,
+      "before": 38.92,
+      "after": 57.0
+     },
+     {
+      "station": "밑단 위(y100)",
+      "rig_y": 100.0,
+      "before": 32.83,
+      "after": 56.58
+     },
+     {
+      "station": "밑단(y103)",
+      "rig_y": 103.0,
+      "before": 19.25,
+      "after": 56.17
+     }
+    ]
+   }
+  }
+ ],
+ "width_comparison": {
+  "unit": "rig px (4× 캔버스 실측; 1× 3직업 동일 실루엣)",
+  "note": "pelvis 는 양다리 전체를 덮는 한 장(전체 폭), thigh 는 한쪽 다리 폭. 부츠는 boots-v1 gi0 (변경 없음).",
+  "pelvis": [
+   {
+    "station": "골반 상(y20)",
+    "rig_y": 20.0,
+    "before": 124.5,
+    "after": 124.5
+   },
+   {
+    "station": "골반 중상(y40)",
+    "rig_y": 40.0,
+    "before": 137.67,
+    "after": 137.67
+   },
+   {
+    "station": "골반 최대(y70)",
+    "rig_y": 70.0,
+    "before": 150.25,
+    "after": 150.25
+   },
+   {
+    "station": "골반 하(y90)",
+    "rig_y": 90.0,
+    "before": 148.25,
+    "after": 148.25
+   },
+   {
+    "station": "골반 밑단(y100)",
+    "rig_y": 100.0,
+    "before": 138.33,
+    "after": 138.33
+   }
+  ],
+  "thigh": [
+   {
+    "station": "상단(골반 속, y20)",
+    "rig_y": 20.0,
+    "before": 71.83,
+    "after": 72.0
+   },
+   {
+    "station": "허벅지 상(y40)",
+    "rig_y": 40.0,
+    "before": 65.5,
+    "after": 71.67
+   },
+   {
+    "station": "허벅지 중(y60)",
+    "rig_y": 60.0,
+    "before": 54.08,
+    "after": 68.5
+   },
+   {
+    "station": "허벅지 하/무릎 위(y70)",
+    "rig_y": 70.0,
+    "before": 48.33,
+    "after": 65.17
+   },
+   {
+    "station": "무릎 위(y80)",
+    "rig_y": 80.0,
+    "before": 43.42,
+    "after": 60.75
+   },
+   {
+    "station": "무릎(y85, 무릎 앵커 84.96)",
+    "rig_y": 85.0,
+    "before": 41.42,
+    "after": 58.92
+   },
+   {
+    "station": "무릎 아래(y90)",
+    "rig_y": 90.0,
+    "before": 40.25,
+    "after": 57.75
+   },
+   {
+    "station": "무릎 아래(y95)",
+    "rig_y": 95.0,
+    "before": 38.92,
+    "after": 57.0
+   },
+   {
+    "station": "밑단 위(y100)",
+    "rig_y": 100.0,
+    "before": 32.83,
+    "after": 56.58
+   },
+   {
+    "station": "밑단(y103)",
+    "rig_y": 103.0,
+    "before": 19.25,
+    "after": 56.17
+   }
+  ],
+  "thigh_max": {
+   "before": 72.25,
+   "after": 72.25
+  },
+  "pelvis_max": {
+   "before": 150.25,
+   "after": 150.25
+  },
+  "boots": {
+   "shin_calf_skin_max": 46,
+   "shin_shaft_max": 46,
+   "shin_cuff_max": 79,
+   "boot_max": 99,
+   "bare_thigh_max": 69,
+   "bare_shin_max": 47,
+   "bare_pelvis_max": 147,
+   "boots_shin_canvas": [
+    87,
+    93
+   ],
+   "boots_boot_canvas": [
+    108,
+    81
+   ]
+  },
+  "taper_chain": {
+   "order": [
+    "골반 pelvis 최대(한쪽 몫)",
+    "허벅지 최대",
+    "무릎(y85)",
+    "밑단(y103)",
+    "종아리 맨살(boots shin)",
+    "부츠 커프(boots shin 플랩)",
+    "발/부츠(boots boot)"
+   ],
+   "before": [
+    75.12,
+    72.25,
+    41.42,
+    19.25,
+    46,
+    79,
+    99
+   ],
+   "after": [
+    75.12,
+    72.25,
+    58.92,
+    56.17,
+    46,
+    79,
+    99
+   ]
+  },
+  "assembled_idle_0_0": null,
+  "assembled_profile_fixed_y": {
+   "warrior": {
+    "before": {
+     "-155": 185.8,
+     "-145": 183.7,
+     "-135": 177.4,
+     "-125": 170.5,
+     "-115": 163.2,
+     "-105": 157.4,
+     "-95": 151.6,
+     "-85": 148.4,
+     "-78": 137.9,
+     "-74": null,
+     "-70": null,
+     "-60": null,
+     "-45": null,
+     "-25": null
+    },
+    "before_boots": {
+     "-155": null,
+     "-145": null,
+     "-135": null,
+     "-125": null,
+     "-115": null,
+     "-105": null,
+     "-95": 142.1,
+     "-85": 152.6,
+     "-78": 174.2,
+     "-74": 174.7,
+     "-70": 173.7,
+     "-60": 180.0,
+     "-45": 169.5,
+     "-25": 206.8
+    },
+    "after": {
+     "-155": 185.3,
+     "-145": 185.3,
+     "-135": 184.2,
+     "-125": 181.6,
+     "-115": 178.4,
+     "-105": 174.2,
+     "-95": 168.9,
+     "-85": 166.3,
+     "-78": 164.2,
+     "-74": 134.7,
+     "-70": null,
+     "-60": null,
+     "-45": null,
+     "-25": null
+    },
+    "after_boots": {
+     "-155": null,
+     "-145": null,
+     "-135": null,
+     "-125": null,
+     "-115": null,
+     "-105": null,
+     "-95": 142.1,
+     "-85": 152.6,
+     "-78": 174.2,
+     "-74": 174.7,
+     "-70": 173.7,
+     "-60": 180.0,
+     "-45": 169.5,
+     "-25": 206.8
+    }
+   },
+   "rogue": {
+    "before": {
+     "-155": 185.8,
+     "-145": 183.7,
+     "-135": 177.4,
+     "-125": 170.5,
+     "-115": 163.2,
+     "-105": 157.4,
+     "-95": 151.6,
+     "-85": 148.4,
+     "-78": 137.9,
+     "-74": null,
+     "-70": null,
+     "-60": null,
+     "-45": null,
+     "-25": null
+    },
+    "before_boots": {
+     "-155": null,
+     "-145": null,
+     "-135": null,
+     "-125": null,
+     "-115": null,
+     "-105": null,
+     "-95": 142.1,
+     "-85": 152.6,
+     "-78": 174.2,
+     "-74": 174.7,
+     "-70": 173.7,
+     "-60": 180.0,
+     "-45": 169.5,
+     "-25": 206.8
+    },
+    "after": {
+     "-155": 185.3,
+     "-145": 185.3,
+     "-135": 184.2,
+     "-125": 181.6,
+     "-115": 178.4,
+     "-105": 174.2,
+     "-95": 168.9,
+     "-85": 166.3,
+     "-78": 164.2,
+     "-74": 134.7,
+     "-70": null,
+     "-60": null,
+     "-45": null,
+     "-25": null
+    },
+    "after_boots": {
+     "-155": null,
+     "-145": null,
+     "-135": null,
+     "-125": null,
+     "-115": null,
+     "-105": null,
+     "-95": 142.1,
+     "-85": 152.6,
+     "-78": 174.2,
+     "-74": 174.7,
+     "-70": 173.7,
+     "-60": 180.0,
+     "-45": 169.5,
+     "-25": 206.8
+    }
+   },
+   "archer": {
+    "before": {
+     "-155": 185.8,
+     "-145": 183.7,
+     "-135": 177.4,
+     "-125": 170.5,
+     "-115": 163.2,
+     "-105": 157.4,
+     "-95": 151.6,
+     "-85": 148.4,
+     "-78": 137.9,
+     "-74": null,
+     "-70": null,
+     "-60": null,
+     "-45": null,
+     "-25": null
+    },
+    "before_boots": {
+     "-155": null,
+     "-145": null,
+     "-135": null,
+     "-125": null,
+     "-115": null,
+     "-105": null,
+     "-95": 142.1,
+     "-85": 152.6,
+     "-78": 174.2,
+     "-74": 174.7,
+     "-70": 173.7,
+     "-60": 180.0,
+     "-45": 169.5,
+     "-25": 206.8
+    },
+    "after": {
+     "-155": 185.3,
+     "-145": 185.3,
+     "-135": 184.2,
+     "-125": 181.6,
+     "-115": 178.4,
+     "-105": 174.2,
+     "-95": 168.9,
+     "-85": 166.3,
+     "-78": 164.2,
+     "-74": 134.7,
+     "-70": null,
+     "-60": null,
+     "-45": null,
+     "-25": null
+    },
+    "after_boots": {
+     "-155": null,
+     "-145": null,
+     "-135": null,
+     "-125": null,
+     "-115": null,
+     "-105": null,
+     "-95": 142.1,
+     "-85": 152.6,
+     "-78": 174.2,
+     "-74": 174.7,
+     "-70": 173.7,
+     "-60": 180.0,
+     "-45": 169.5,
+     "-25": 206.8
+    }
+   },
+   "mage": {
+    "before": {
+     "-155": 185.8,
+     "-145": 183.7,
+     "-135": 177.4,
+     "-125": 170.5,
+     "-115": 163.2,
+     "-105": 156.8,
+     "-95": 151.6,
+     "-85": 148.4,
+     "-78": 137.9,
+     "-74": 0.5,
+     "-70": null,
+     "-60": null,
+     "-45": null,
+     "-25": null
+    },
+    "before_boots": {
+     "-155": null,
+     "-145": null,
+     "-135": null,
+     "-125": null,
+     "-115": null,
+     "-105": null,
+     "-95": 142.1,
+     "-85": 152.6,
+     "-78": 174.2,
+     "-74": 174.7,
+     "-70": 173.7,
+     "-60": 180.0,
+     "-45": 169.5,
+     "-25": 206.8
+    },
+    "after": {
+     "-155": 185.3,
+     "-145": 185.3,
+     "-135": 183.7,
+     "-125": 181.6,
+     "-115": 178.4,
+     "-105": 174.2,
+     "-95": 168.9,
+     "-85": 166.3,
+     "-78": 164.2,
+     "-74": 135.3,
+     "-70": null,
+     "-60": null,
+     "-45": null,
+     "-25": null
+    },
+    "after_boots": {
+     "-155": null,
+     "-145": null,
+     "-135": null,
+     "-125": null,
+     "-115": null,
+     "-105": null,
+     "-95": 142.1,
+     "-85": 152.6,
+     "-78": 174.2,
+     "-74": 174.7,
+     "-70": 173.7,
+     "-60": 180.0,
+     "-45": 169.5,
+     "-25": 206.8
+    }
+   }
+  }
+ },
+ "hem_dark_line_qa": {
+  "method": "thigh 최하단 12 rig 행(1× rows 93..104 / mage 4× rows 372..419), 행 좌우 4.0 rig px(외곽선) 제외한 내부만. luma<30 = 마감선 외곽선 코어(측정 17~27), 천 주름은 ≥32. luma<45 보조값도 기록.",
+  "per_class": {
+   "warrior": {
+    "before": {
+     "core_lt30": {
+      "bottom_rows_rig": 12,
+      "dark_threshold_luma": 30.0,
+      "interior_px": 274,
+      "dark_interior_px": 11,
+      "dark_interior_pct": 4.01,
+      "max_dark_run_rig_px": 9.0,
+      "rows_with_dark_int": 2,
+      "bottom2_mean_luma": 25.6,
+      "bottom2_dark_run_rig_px": 9.0,
+      "interior_mean_luma": 95.4
+     },
+     "soft_lt45": {
+      "bottom_rows_rig": 12,
+      "dark_threshold_luma": 45.0,
+      "interior_px": 274,
+      "dark_interior_px": 13,
+      "dark_interior_pct": 4.74,
+      "max_dark_run_rig_px": 9.0,
+      "rows_with_dark_int": 2,
+      "bottom2_mean_luma": 25.6,
+      "bottom2_dark_run_rig_px": 9.0,
+      "interior_mean_luma": 95.4
+     }
+    },
+    "after": {
+     "core_lt30": {
+      "bottom_rows_rig": 12,
+      "dark_threshold_luma": 30.0,
+      "interior_px": 577,
+      "dark_interior_px": 0,
+      "dark_interior_pct": 0.0,
+      "max_dark_run_rig_px": 0.0,
+      "rows_with_dark_int": 0,
+      "bottom2_mean_luma": 101.4,
+      "bottom2_dark_run_rig_px": 0.0,
+      "interior_mean_luma": 105.8
+     },
+     "soft_lt45": {
+      "bottom_rows_rig": 12,
+      "dark_threshold_luma": 45.0,
+      "interior_px": 577,
+      "dark_interior_px": 0,
+      "dark_interior_pct": 0.0,
+      "max_dark_run_rig_px": 0.0,
+      "rows_with_dark_int": 0,
+      "bottom2_mean_luma": 101.4,
+      "bottom2_dark_run_rig_px": 0.0,
+      "interior_mean_luma": 105.8
+     }
+    }
+   },
+   "rogue": {
+    "before": {
+     "core_lt30": {
+      "bottom_rows_rig": 12,
+      "dark_threshold_luma": 30.0,
+      "interior_px": 274,
+      "dark_interior_px": 14,
+      "dark_interior_pct": 5.11,
+      "max_dark_run_rig_px": 9.0,
+      "rows_with_dark_int": 2,
+      "bottom2_mean_luma": 24.4,
+      "bottom2_dark_run_rig_px": 9.0,
+      "interior_mean_luma": 80.7
+     },
+     "soft_lt45": {
+      "bottom_rows_rig": 12,
+      "dark_threshold_luma": 45.0,
+      "interior_px": 274,
+      "dark_interior_px": 21,
+      "dark_interior_pct": 7.66,
+      "max_dark_run_rig_px": 9.0,
+      "rows_with_dark_int": 7,
+      "bottom2_mean_luma": 24.4,
+      "bottom2_dark_run_rig_px": 9.0,
+      "interior_mean_luma": 80.7
+     }
+    },
+    "after": {
+     "core_lt30": {
+      "bottom_rows_rig": 12,
+      "dark_threshold_luma": 30.0,
+      "interior_px": 577,
+      "dark_interior_px": 0,
+      "dark_interior_pct": 0.0,
+      "max_dark_run_rig_px": 0.0,
+      "rows_with_dark_int": 0,
+      "bottom2_mean_luma": 83.0,
+      "bottom2_dark_run_rig_px": 0.0,
+      "interior_mean_luma": 79.8
+     },
+     "soft_lt45": {
+      "bottom_rows_rig": 12,
+      "dark_threshold_luma": 45.0,
+      "interior_px": 577,
+      "dark_interior_px": 9,
+      "dark_interior_pct": 1.56,
+      "max_dark_run_rig_px": 1.0,
+      "rows_with_dark_int": 9,
+      "bottom2_mean_luma": 83.0,
+      "bottom2_dark_run_rig_px": 0.0,
+      "interior_mean_luma": 79.8
+     }
+    }
+   },
+   "archer": {
+    "before": {
+     "core_lt30": {
+      "bottom_rows_rig": 12,
+      "dark_threshold_luma": 30.0,
+      "interior_px": 274,
+      "dark_interior_px": 9,
+      "dark_interior_pct": 3.28,
+      "max_dark_run_rig_px": 9.0,
+      "rows_with_dark_int": 1,
+      "bottom2_mean_luma": 26.9,
+      "bottom2_dark_run_rig_px": 9.0,
+      "interior_mean_luma": 81.3
+     },
+     "soft_lt45": {
+      "bottom_rows_rig": 12,
+      "dark_threshold_luma": 45.0,
+      "interior_px": 274,
+      "dark_interior_px": 15,
+      "dark_interior_pct": 5.47,
+      "max_dark_run_rig_px": 9.0,
+      "rows_with_dark_int": 3,
+      "bottom2_mean_luma": 26.9,
+      "bottom2_dark_run_rig_px": 9.0,
+      "interior_mean_luma": 81.3
+     }
+    },
+    "after": {
+     "core_lt30": {
+      "bottom_rows_rig": 12,
+      "dark_threshold_luma": 30.0,
+      "interior_px": 577,
+      "dark_interior_px": 0,
+      "dark_interior_pct": 0.0,
+      "max_dark_run_rig_px": 0.0,
+      "rows_with_dark_int": 0,
+      "bottom2_mean_luma": 84.2,
+      "bottom2_dark_run_rig_px": 0.0,
+      "interior_mean_luma": 87.6
+     },
+     "soft_lt45": {
+      "bottom_rows_rig": 12,
+      "dark_threshold_luma": 45.0,
+      "interior_px": 577,
+      "dark_interior_px": 8,
+      "dark_interior_pct": 1.39,
+      "max_dark_run_rig_px": 1.0,
+      "rows_with_dark_int": 8,
+      "bottom2_mean_luma": 84.2,
+      "bottom2_dark_run_rig_px": 0.0,
+      "interior_mean_luma": 87.6
+     }
+    }
+   },
+   "mage": {
+    "before": {
+     "core_lt30": {
+      "bottom_rows_rig": 12,
+      "dark_threshold_luma": 30.0,
+      "interior_px": 4408,
+      "dark_interior_px": 219,
+      "dark_interior_pct": 4.97,
+      "max_dark_run_rig_px": 11.25,
+      "rows_with_dark_int": 10,
+      "bottom2_mean_luma": 23.6,
+      "bottom2_dark_run_rig_px": 11.25,
+      "interior_mean_luma": 93.0
+     },
+     "soft_lt45": {
+      "bottom_rows_rig": 12,
+      "dark_threshold_luma": 45.0,
+      "interior_px": 4408,
+      "dark_interior_px": 305,
+      "dark_interior_pct": 6.92,
+      "max_dark_run_rig_px": 11.25,
+      "rows_with_dark_int": 18,
+      "bottom2_mean_luma": 23.6,
+      "bottom2_dark_run_rig_px": 11.25,
+      "interior_mean_luma": 93.0
+     }
+    },
+    "after": {
+     "core_lt30": {
+      "bottom_rows_rig": 12,
+      "dark_threshold_luma": 30.0,
+      "interior_px": 9123,
+      "dark_interior_px": 0,
+      "dark_interior_pct": 0.0,
+      "max_dark_run_rig_px": 0.0,
+      "rows_with_dark_int": 0,
+      "bottom2_mean_luma": 110.3,
+      "bottom2_dark_run_rig_px": 0.0,
+      "interior_mean_luma": 108.6
+     },
+     "soft_lt45": {
+      "bottom_rows_rig": 12,
+      "dark_threshold_luma": 45.0,
+      "interior_px": 9123,
+      "dark_interior_px": 53,
+      "dark_interior_pct": 0.58,
+      "max_dark_run_rig_px": 0.5,
+      "rows_with_dark_int": 42,
+      "bottom2_mean_luma": 110.3,
+      "bottom2_dark_run_rig_px": 0.5,
+      "interior_mean_luma": 108.6
+     }
+    }
+   }
+  }
+ },
+ "qa_summary": {
+  "parts_n": 8,
+  "canvas_match_all": true,
+  "alpha_identical_all": true,
+  "leftover_chroma_total": 0,
+  "edge_chroma_total": 0,
+  "bright_fringe_total": 0,
+  "holes_total": 0,
+  "single_component_all": true,
+  "origin_anchor_unchanged": true,
+  "frames_total": 44,
+  "after_core_hole_total": 0,
+  "after_raw_hole_total": 0,
+  "before_core_hole_total": 0,
+  "visible_calf_skin_idle_before": 54018,
+  "visible_calf_skin_idle_after": 25493,
+  "visible_calf_skin_run_before": 17237,
+  "visible_calf_skin_run_after": 4499,
+  "frames": "IDLE 6프레임(0.0,0.3,0.55,0.8,1.1,1.4) + RUN(WALK_1H) 5프레임(0.0,0.1,0.2,0.3,0.4) × 4직업 = 44프레임 · 렌더 600×760 scale 1.9 (v1.0.24.3 index.html + quickjs)"
+ },
+ "composite_frames_qa": {
+  "warrior": {
+   "before": {
+    "frames": [
+     "IDLE@0.0",
+     "IDLE@0.3",
+     "IDLE@0.55",
+     "IDLE@0.8",
+     "IDLE@1.1",
+     "IDLE@1.4",
+     "WALK_1H@0.0",
+     "WALK_1H@0.1",
+     "WALK_1H@0.2",
+     "WALK_1H@0.3",
+     "WALK_1H@0.4"
+    ],
+    "skin_px": [
+     2218,
+     2200,
+     2210,
+     2232,
+     2230,
+     2236,
+     1313,
+     500,
+     385,
+     770,
+     1313
+    ],
+    "skin_total": 17607,
+    "hole_raw": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "hole_core": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "hole_core_total": 0,
+    "hole_raw_total": 0
+   },
+   "after": {
+    "frames": [
+     "IDLE@0.0",
+     "IDLE@0.3",
+     "IDLE@0.55",
+     "IDLE@0.8",
+     "IDLE@1.1",
+     "IDLE@1.4",
+     "WALK_1H@0.0",
+     "WALK_1H@0.1",
+     "WALK_1H@0.2",
+     "WALK_1H@0.3",
+     "WALK_1H@0.4"
+    ],
+    "skin_px": [
+     1055,
+     917,
+     993,
+     1105,
+     1145,
+     1114,
+     531,
+     30,
+     0,
+     37,
+     531
+    ],
+    "skin_total": 7458,
+    "hole_raw": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "hole_core": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "hole_core_total": 0,
+    "hole_raw_total": 0
+   }
+  },
+  "rogue": {
+   "before": {
+    "frames": [
+     "IDLE@0.0",
+     "IDLE@0.3",
+     "IDLE@0.55",
+     "IDLE@0.8",
+     "IDLE@1.1",
+     "IDLE@1.4",
+     "WALK_1H@0.0",
+     "WALK_1H@0.1",
+     "WALK_1H@0.2",
+     "WALK_1H@0.3",
+     "WALK_1H@0.4"
+    ],
+    "skin_px": [
+     2214,
+     2199,
+     2207,
+     2231,
+     2230,
+     2233,
+     1313,
+     498,
+     381,
+     733,
+     1313
+    ],
+    "skin_total": 17552,
+    "hole_raw": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "hole_core": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "hole_core_total": 0,
+    "hole_raw_total": 0
+   },
+   "after": {
+    "frames": [
+     "IDLE@0.0",
+     "IDLE@0.3",
+     "IDLE@0.55",
+     "IDLE@0.8",
+     "IDLE@1.1",
+     "IDLE@1.4",
+     "WALK_1H@0.0",
+     "WALK_1H@0.1",
+     "WALK_1H@0.2",
+     "WALK_1H@0.3",
+     "WALK_1H@0.4"
+    ],
+    "skin_px": [
+     1040,
+     900,
+     975,
+     1094,
+     1134,
+     1103,
+     521,
+     29,
+     0,
+     37,
+     521
+    ],
+    "skin_total": 7354,
+    "hole_raw": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "hole_core": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "hole_core_total": 0,
+    "hole_raw_total": 0
+   }
+  },
+  "archer": {
+   "before": {
+    "frames": [
+     "IDLE@0.0",
+     "IDLE@0.3",
+     "IDLE@0.55",
+     "IDLE@0.8",
+     "IDLE@1.1",
+     "IDLE@1.4",
+     "WALK_1H@0.0",
+     "WALK_1H@0.1",
+     "WALK_1H@0.2",
+     "WALK_1H@0.3",
+     "WALK_1H@0.4"
+    ],
+    "skin_px": [
+     2217,
+     2198,
+     2205,
+     2225,
+     2202,
+     2228,
+     1312,
+     498,
+     382,
+     769,
+     1312
+    ],
+    "skin_total": 17548,
+    "hole_raw": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "hole_core": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "hole_core_total": 0,
+    "hole_raw_total": 0
+   },
+   "after": {
+    "frames": [
+     "IDLE@0.0",
+     "IDLE@0.3",
+     "IDLE@0.55",
+     "IDLE@0.8",
+     "IDLE@1.1",
+     "IDLE@1.4",
+     "WALK_1H@0.0",
+     "WALK_1H@0.1",
+     "WALK_1H@0.2",
+     "WALK_1H@0.3",
+     "WALK_1H@0.4"
+    ],
+    "skin_px": [
+     1039,
+     902,
+     974,
+     1091,
+     1111,
+     1101,
+     522,
+     30,
+     0,
+     37,
+     522
+    ],
+    "skin_total": 7329,
+    "hole_raw": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "hole_core": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "hole_core_total": 0,
+    "hole_raw_total": 0
+   }
+  },
+  "mage": {
+   "before": {
+    "frames": [
+     "IDLE@0.0",
+     "IDLE@0.3",
+     "IDLE@0.55",
+     "IDLE@0.8",
+     "IDLE@1.1",
+     "IDLE@1.4",
+     "WALK_1H@0.0",
+     "WALK_1H@0.1",
+     "WALK_1H@0.2",
+     "WALK_1H@0.3",
+     "WALK_1H@0.4"
+    ],
+    "skin_px": [
+     2346,
+     2344,
+     2347,
+     2354,
+     2354,
+     2358,
+     1369,
+     514,
+     401,
+     792,
+     1369
+    ],
+    "skin_total": 18548,
+    "hole_raw": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     2,
+     0,
+     0,
+     0,
+     2
+    ],
+    "hole_core": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "hole_core_total": 0,
+    "hole_raw_total": 4
+   },
+   "after": {
+    "frames": [
+     "IDLE@0.0",
+     "IDLE@0.3",
+     "IDLE@0.55",
+     "IDLE@0.8",
+     "IDLE@1.1",
+     "IDLE@1.4",
+     "WALK_1H@0.0",
+     "WALK_1H@0.1",
+     "WALK_1H@0.2",
+     "WALK_1H@0.3",
+     "WALK_1H@0.4"
+    ],
+    "skin_px": [
+     1109,
+     1002,
+     1055,
+     1164,
+     1198,
+     1172,
+     536,
+     35,
+     0,
+     44,
+     536
+    ],
+    "skin_total": 7851,
+    "hole_raw": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "hole_core": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "hole_core_total": 0,
+    "hole_raw_total": 0
+   }
+  }
+ },
+ "pipeline": {
+  "generation": "기존 slim-v2 keyed 아트(.work-pants-slim-v2/keyed/{cls}_{thigh}.png) 재사용 — 신규 이미지 생성 없음. 새 4× thigh 템플릿으로 fitlib.warp_to_template 재왜곡 → 상단 아웃라인 블렌딩 → 하단 천 연속(hem_continuation) → 1× 3직업 프리멀티플라이 다운샘플 → 엣지 크로마 정리. pelvis 4장은 slim-v2 원본 복사.",
+  "work_dir": "/workspace/.work-pants-slim-v2-knee-fix",
+  "scripts": [
+   "/workspace/.work-pants-slim-v2-knee-fix/scripts/build_knee_fix.py",
+   "/workspace/.work-pants-slim-v2-knee-fix/scripts/qa_knee_fix.py",
+   "/workspace/.work-pants-slim-v2-knee-fix/scripts/build_sheet_knee_fix.py",
+   "/workspace/.work-pants-slim-v2-knee-fix/scripts/build_manifest_knee_fix.py"
+  ],
+  "sheet": "/workspace/downloads/pants_slim_v2_knee_fix_grid.png",
+  "qa": "/workspace/.work-pants-slim-v2-knee-fix/qa/qa_report_knee_fix.json",
+  "templates": "/workspace/.work-pants-slim-v2-knee-fix/qa/templates_knee_fix.npz",
+  "reference_engine": "v1.0.24.3 index.html (ref-main/index_v10243.html, read-only) · rigimg v2/hero"
+ },
+ "tier_note": "gi0 보완본 8장만. gi1~gi9 72장 확장은 최종 확인 전까지 보류 유지(기존 굵은 마네킹 기준 아트 + 기존 PANTS_FIT 유지).",
+ "untouched": [
+  "main 브랜치 (index.html/에셋 미수정)",
+  "GitHub 푸시 없음",
+  "gi1~gi9 72장 확장 보류",
+  "prod-parts/pants-slim-v2 원본 무수정",
+  "다른 prod-parts 팩 무수정"
+ ]
+}
