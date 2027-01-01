@@ -1,0 +1,675 @@
+{
+ "pack": "gloves-hand-back-gi0",
+ "title": "《심연의 파편 : 균열 키우기》 4직업 gi0 장갑용 손등 그립 파츠 제작 (핵심 4장 + 옵션 2장)",
+ "version": "gloves-hand-back-gi0-v1",
+ "created": "2027-01-01 23:50:00",
+ "game_version_reference": "v1.0.24.3 (main 3f9f72b016a859738681f924dc71cd4e951bf2b0)",
+ "main_touched": false,
+ "github_pushed": false,
+ "branch_suggestion": "art/gloves-hand-back-gi0",
+ "target_path": "v2/hero/parts/ (기존 gloves_{cls}_gi{0..9}_*.png 와 같은 폴더)",
+ "gi_scope": "gi0 만 제작 (gi1~gi9 확장 보류 유지)",
+ "base": {
+  "repo": "hyeongi-kim/abyss-shards-ota",
+  "main_commit": "3f9f72b016a859738681f924dc71cd4e951bf2b0",
+  "gloves_source_dir": "v2/hero/parts/ (로컬 미러 prod-parts/gloves-v1/)",
+  "source_sha256": {
+   "gloves_warrior_gi0_hand.png": "0f92db34d958a2969daa7c799ff415076dfec9bcdd8b06a29014677666ad2c9a",
+   "gloves_warrior_gi0_forearm.png": "254c4a0ad7bb2e935f038f1980ca8619c0b3e518108286eab4575c6951ad4959",
+   "gloves_rogue_gi0_hand.png": "5696bada9cafc914536b8cf2558861e3f936e84f527d8f9d72a7246ef6319d6e",
+   "gloves_rogue_gi0_forearm.png": "4b39f5030005f3fc8d2822601918331a1ce2d2274339497230a2ba5171ce770a",
+   "gloves_archer_gi0_hand.png": "e78433ed17885675ed1b26369b6c314205b9d26108204834ddadb9cd1c49689f",
+   "gloves_archer_gi0_forearm.png": "4ac56ab62af75f36697842db3713dbb62d6000e11747b025e4fcfd056d37c208",
+   "gloves_mage_gi0_hand.png": "915771cf6c98bfdd45dd6831c3331b35808f2b8ed3dec777c3bb19a12e781598",
+   "gloves_mage_gi0_forearm.png": "491abd5f18e114660050dafbaa54cba94a31f6b3913873db3261fbe33c14d172",
+   "hand_back_b.png": "ee12b8015e928073561f13107421735afc664d017fe66b150964938a6f74584c",
+   "hand_back_b_dagger.png": "e8185c9c31e330fe2ccead3d45f8ba99677360652072aab3941d14a4614b8ba2",
+   "hand_back_b_tome.png": "212c3ced62189f59e2314c8c588edbcf1bdab8c71f8070dcb4f77c39cc76d42c",
+   "v2/hero/rig/hand_fingers_b.png": "a2707897bbeded32511f0ce5c79a5dfe6239aaddf36584a609f9e03fb1653585"
+  }
+ },
+ "canvas": [
+  40,
+  57
+ ],
+ "mode": "RGBA",
+ "rig_entry_unchanged": {
+  "hand_fingers_b": {
+   "file": "hand_fingers_b.png",
+   "w": 40,
+   "h": 57,
+   "origin": [
+    19.33,
+    -55.08
+   ],
+   "grip": [
+    19.33,
+    23.39
+   ]
+  }
+ },
+ "count": 6,
+ "count_core_required": 4,
+ "files": {
+  "gloves_warrior_gi0_hand_back.png": {
+   "core_required": true,
+   "variant": "warrior 공통(방패/빈손)",
+   "orientation": "natural (손목 아래 y=57 · 너클 위 · 엄지 왼쪽)",
+   "recommended_for": [
+    "전사 방패/빈손 B손 (전완 정렬, hand_back_b.png와 동일 정렬)"
+   ],
+   "base_silhouette": "prod-parts/hand-back-grip/hand_back_b.png",
+   "alpha_bbox": [
+    1,
+    2,
+    39,
+    47
+   ],
+   "opaque_px": 1297,
+   "sha256": "edca6eba8a5ecf67e5157811b3b8c515c17b365dd6a16c11dcaf14e9f4c13360",
+   "bytes": 2654,
+   "glove_palette_ref": {
+    "outline_median_rgb": [
+     56,
+     26,
+     18
+    ],
+    "body_median_rgb": [
+     208,
+     192,
+     164
+    ],
+    "gloves_gi0_hand_median_rgb": [
+     197,
+     180,
+     152
+    ],
+    "wrist_material_rgb_part": [
+     207,
+     192,
+     164
+    ],
+    "wrist_material_rgb_forearm_sleeve": [
+     205,
+     189,
+     161
+    ],
+    "wrist_material_delta_dist": 4.7
+   },
+   "components": 1,
+   "holes_px": 0,
+   "leftover_chroma_px": 0,
+   "bright_fringe_px": 0,
+   "bright_px_total": 0,
+   "alpha_identical_to_base": true,
+   "iou_vs_base_silhouette": 1.0,
+   "iou_vs_gloves_gi0_hand": 0.848,
+   "forearm_tip_coverage_in_canvas": 0.528,
+   "mean_dist_to_class_palette": 3.4,
+   "mean_dist_to_skin_ramp": 36.5,
+   "palette_share_within24": 0.969,
+   "path": "prod-parts/gloves-hand-back-gi0/gloves_warrior_gi0_hand_back.png",
+   "size": [
+    40,
+    57
+   ],
+   "mode": "RGBA"
+  },
+  "gloves_archer_gi0_hand_back.png": {
+   "core_required": true,
+   "variant": "archer 공통(활 시위/빈손)",
+   "orientation": "natural (손목 아래 y=57 · 너클 위 · 엄지 왼쪽)",
+   "recommended_for": [
+    "궁수 활 시위 손(SHOOT) · 빈손 B손 (hand_back_b.png와 동일 정렬)"
+   ],
+   "base_silhouette": "prod-parts/hand-back-grip/hand_back_b.png",
+   "alpha_bbox": [
+    1,
+    2,
+    39,
+    47
+   ],
+   "opaque_px": 1297,
+   "sha256": "80e7a54fafdb047e1f704aca2dd5e338192b3df50a7698b1addb9e395efe4bb9",
+   "bytes": 2769,
+   "glove_palette_ref": {
+    "outline_median_rgb": [
+     48,
+     20,
+     10
+    ],
+    "body_median_rgb": [
+     140,
+     120,
+     81
+    ],
+    "gloves_gi0_hand_median_rgb": [
+     132,
+     112,
+     74
+    ],
+    "wrist_material_rgb_part": [
+     139,
+     119,
+     80
+    ],
+    "wrist_material_rgb_forearm_sleeve": [
+     131,
+     111,
+     74
+    ],
+    "wrist_material_delta_dist": 12.8
+   },
+   "components": 1,
+   "holes_px": 0,
+   "leftover_chroma_px": 0,
+   "bright_fringe_px": 0,
+   "bright_px_total": 0,
+   "alpha_identical_to_base": true,
+   "iou_vs_base_silhouette": 1.0,
+   "iou_vs_gloves_gi0_hand": 0.848,
+   "forearm_tip_coverage_in_canvas": 0.528,
+   "mean_dist_to_class_palette": 5.6,
+   "mean_dist_to_skin_ramp": 33.2,
+   "palette_share_within24": 1.0,
+   "path": "prod-parts/gloves-hand-back-gi0/gloves_archer_gi0_hand_back.png",
+   "size": [
+    40,
+    57
+   ],
+   "mode": "RGBA"
+  },
+  "gloves_rogue_gi0_hand_back_dagger.png": {
+   "core_required": true,
+   "variant": "rogue 보조단검 dagger_o",
+   "orientation": "weapon-locked (손목 왼쪽 x=0 · 너클 오른쪽 · 엄지 위)",
+   "recommended_for": [
+    "도적 보조단검 dagger_o 역수 그립 (hand_back_b_dagger.png와 동일 정렬)"
+   ],
+   "base_silhouette": "prod-parts/hand-back-grip/hand_back_b_dagger.png",
+   "alpha_bbox": [
+    0,
+    2,
+    39,
+    47
+   ],
+   "opaque_px": 1379,
+   "sha256": "ff853829929624c597ffbe6aabfbd7cf901288965ac8dacad22dfd735caf2382",
+   "bytes": 3316,
+   "glove_palette_ref": {
+    "outline_median_rgb": [
+     50,
+     20,
+     10
+    ],
+    "body_median_rgb": [
+     163,
+     116,
+     77
+    ],
+    "gloves_gi0_hand_median_rgb": [
+     156,
+     110,
+     72
+    ],
+    "wrist_material_rgb_part": [
+     161,
+     115,
+     76
+    ],
+    "wrist_material_rgb_forearm_sleeve": [
+     155,
+     109,
+     72
+    ],
+    "wrist_material_delta_dist": 9.4
+   },
+   "components": 1,
+   "holes_px": 0,
+   "leftover_chroma_px": 0,
+   "bright_fringe_px": 0,
+   "bright_px_total": 0,
+   "alpha_identical_to_base": true,
+   "iou_vs_base_silhouette": 1.0,
+   "iou_vs_gloves_gi0_hand": 0.831,
+   "forearm_tip_coverage_in_canvas": 0.85,
+   "mean_dist_to_class_palette": 5.0,
+   "mean_dist_to_skin_ramp": 34.1,
+   "palette_share_within24": 1.0,
+   "path": "prod-parts/gloves-hand-back-gi0/gloves_rogue_gi0_hand_back_dagger.png",
+   "size": [
+    40,
+    57
+   ],
+   "mode": "RGBA"
+  },
+  "gloves_mage_gi0_hand_back_tome.png": {
+   "core_required": true,
+   "variant": "mage 마도서 grimoire",
+   "orientation": "natural (손목 아래 y=57 · 너클 위 · 엄지 왼쪽) — 책 모서리를 감싸는 손",
+   "recommended_for": [
+    "마법사 마도서 grimoire (hand_back_b_tome.png와 동일 정렬)"
+   ],
+   "base_silhouette": "prod-parts/hand-back-grip/hand_back_b_tome.png",
+   "alpha_bbox": [
+    2,
+    3,
+    38,
+    47
+   ],
+   "opaque_px": 1148,
+   "sha256": "9bf61d3a855c05f84084921a86cd44e80f2a0c338f231c535dd5ae8a31d80959",
+   "bytes": 2785,
+   "glove_palette_ref": {
+    "outline_median_rgb": [
+     44,
+     22,
+     18
+    ],
+    "body_median_rgb": [
+     132,
+     143,
+     151
+    ],
+    "gloves_gi0_hand_median_rgb": [
+     127,
+     139,
+     147
+    ],
+    "wrist_material_rgb_part": [
+     131,
+     142,
+     150
+    ],
+    "wrist_material_rgb_forearm_sleeve": [
+     127,
+     139,
+     147
+    ],
+    "wrist_material_delta_dist": 5.8
+   },
+   "components": 1,
+   "holes_px": 0,
+   "leftover_chroma_px": 0,
+   "bright_fringe_px": 0,
+   "bright_px_total": 0,
+   "alpha_identical_to_base": true,
+   "iou_vs_base_silhouette": 1.0,
+   "iou_vs_gloves_gi0_hand": 0.761,
+   "forearm_tip_coverage_in_canvas": 0.518,
+   "mean_dist_to_class_palette": 5.4,
+   "mean_dist_to_skin_ramp": 44.3,
+   "palette_share_within24": 0.977,
+   "path": "prod-parts/gloves-hand-back-gi0/gloves_mage_gi0_hand_back_tome.png",
+   "size": [
+    40,
+    57
+   ],
+   "mode": "RGBA"
+  },
+  "gloves_rogue_gi0_hand_back.png": {
+   "core_required": false,
+   "variant": "rogue 공통(옵션)",
+   "orientation": "natural (손목 아래 y=57 · 너클 위 · 엄지 왼쪽)",
+   "recommended_for": [
+    "도적 빈손/기본 B손 (보조단검 외 자세)"
+   ],
+   "base_silhouette": "prod-parts/hand-back-grip/hand_back_b.png",
+   "alpha_bbox": [
+    1,
+    2,
+    39,
+    47
+   ],
+   "opaque_px": 1297,
+   "sha256": "21783a8334c1eec6112e08ea4525bb86b8af0ccaed651e2ffdd8980f5e91766e",
+   "bytes": 2758,
+   "glove_palette_ref": {
+    "outline_median_rgb": [
+     50,
+     20,
+     10
+    ],
+    "body_median_rgb": [
+     164,
+     117,
+     78
+    ],
+    "gloves_gi0_hand_median_rgb": [
+     156,
+     110,
+     72
+    ],
+    "wrist_material_rgb_part": [
+     163,
+     116,
+     77
+    ],
+    "wrist_material_rgb_forearm_sleeve": [
+     155,
+     109,
+     72
+    ],
+    "wrist_material_delta_dist": 11.7
+   },
+   "components": 1,
+   "holes_px": 0,
+   "leftover_chroma_px": 0,
+   "bright_fringe_px": 0,
+   "bright_px_total": 0,
+   "alpha_identical_to_base": true,
+   "iou_vs_base_silhouette": 1.0,
+   "iou_vs_gloves_gi0_hand": 0.848,
+   "forearm_tip_coverage_in_canvas": 0.528,
+   "mean_dist_to_class_palette": 5.1,
+   "mean_dist_to_skin_ramp": 34.0,
+   "palette_share_within24": 1.0,
+   "path": "prod-parts/gloves-hand-back-gi0/gloves_rogue_gi0_hand_back.png",
+   "size": [
+    40,
+    57
+   ],
+   "mode": "RGBA"
+  },
+  "gloves_mage_gi0_hand_back.png": {
+   "core_required": false,
+   "variant": "mage 공통(옵션)",
+   "orientation": "natural (손목 아래 y=57 · 너클 위 · 엄지 왼쪽)",
+   "recommended_for": [
+    "마법사 마도서 외 B손(방패/빈손)"
+   ],
+   "base_silhouette": "prod-parts/hand-back-grip/hand_back_b.png",
+   "alpha_bbox": [
+    1,
+    2,
+    39,
+    47
+   ],
+   "opaque_px": 1297,
+   "sha256": "2845af55246f27075b04bfbdbdcecb7691eb3f6296de786d8ddd7e05fdbd8324",
+   "bytes": 2842,
+   "glove_palette_ref": {
+    "outline_median_rgb": [
+     44,
+     22,
+     18
+    ],
+    "body_median_rgb": [
+     139,
+     149,
+     157
+    ],
+    "gloves_gi0_hand_median_rgb": [
+     127,
+     139,
+     147
+    ],
+    "wrist_material_rgb_part": [
+     137,
+     148,
+     156
+    ],
+    "wrist_material_rgb_forearm_sleeve": [
+     127,
+     139,
+     147
+    ],
+    "wrist_material_delta_dist": 16.2
+   },
+   "components": 1,
+   "holes_px": 0,
+   "leftover_chroma_px": 0,
+   "bright_fringe_px": 0,
+   "bright_px_total": 0,
+   "alpha_identical_to_base": true,
+   "iou_vs_base_silhouette": 1.0,
+   "iou_vs_gloves_gi0_hand": 0.848,
+   "forearm_tip_coverage_in_canvas": 0.528,
+   "mean_dist_to_class_palette": 7.9,
+   "mean_dist_to_skin_ramp": 41.9,
+   "palette_share_within24": 0.968,
+   "path": "prod-parts/gloves-hand-back-gi0/gloves_mage_gi0_hand_back.png",
+   "size": [
+    40,
+    57
+   ],
+   "mode": "RGBA"
+  }
+ },
+ "spec_checks": {
+  "canvas_40x57_rgba": "6/6",
+  "origin_grip": "RIG.hand_fingers_b 그대로 [19.33,-55.08] / [19.33,23.39] — 수정 불필요",
+  "alpha_equals_hand_back_grip_base": "6/6 (실루엣 IoU 1.000 — 검수 통과한 손등 실루엣 그대로)",
+  "holes_px": "0 / 0 / 0 / 0 / 0 / 0",
+  "leftover_chroma_px": "0 / 0 / 0 / 0 / 0 / 0",
+  "bright_fringe_px": "0 / 0 / 0 / 0 / 0 / 0 (rim·전체 lum>205 모두 0)",
+  "single_component": "6/6",
+  "glove_material_match": "본체 중앙값 신규/기존 장갑 손: warrior (208,192,164)/(197,180,152) · archer (140,120,81)/(132,112,74) · rogue (163,116,77)/(156,110,72) · mage (132,143,151)/(127,139,147) — ΔRGB ≤ 15, 팔레트 근접도 3.4~7.9 vs 피부 램프 33~44",
+  "outline_match": "외곽선 중앙값 = 각 직업 gi0 외곽선 실측값 그대로: (56,26,18)/(50,20,10)/(48,20,10)/(44,22,18)",
+  "forearm_junction": "gi0 forearm 접합 피복률 = natural 52.8% · dagger 85.0% · tome 51.8% (hand-back-grip 베이스와 동일) · 손목 끝 소매 대비 색차 Δ 4.7~16.2"
+ },
+ "design": {
+  "base_silhouette": "hand-back-grip 3종(hand_back_b / _dagger / _tome)의 알파·외곽 실루엣을 픽셀 단위로 그대로 사용",
+  "recolour": "베이스의 명도 구조(너클 음영·손가락 사이 접힘·외곽선)를 각 직업 gi0 실측 팔레트 램프(DEEP/SHADE/MAIN/LT/HI)로 매핑, 어두운 선화는 직업 외곽선 값으로 수렴",
+  "glove_features": [
+   "너클 가드 밴드: 각 직업 gloves_*_gi0_hand.png 주먹 상단의 갈색 가죽 밴드와 동일 색(BAND/BAND_LT/BAND_DK) · 2×2 박음질 점 3~4개 · 안쪽 경계 짙은 선",
+   "스티치 패치: warrior/rogue/archer 손등 중앙에 팔뚝 gi0 패치와 같은 문법의 사각 보강 패치(본체 LT + 점선 스티치)",
+   "마법사: 팔뚝과 같은 세로 재봉선(짙은 선 + 밝은 하이라이트) 적용, 패치 없음(팔뚝과 동일)",
+   "rogue: 옷단 점선 박음질 + 대각 스크래치(팔뚝 문법), warrior: 세로 하이라이트 스트라이프",
+   "손목 끝은 장갑 본체 색을 유지해 gi0 forearm 소매와 이음새 없이 접합(팔목 커프스는 forearm 파츠가 담당)"
+  ]
+ },
+ "engine_integration": {
+  "current_behavior": "장갑 착용 시 PART_OVR.hand_fingers_b = { kind:\"gloves_hand\", on:\"gloves\", cls:\"glovesCls\", dark:true } → prtFileOf 가 gloves_{cls}_gi{gi}_hand.png 를 그려 B손이 주먹이 된다(후면 _b 톤 brightness(0.744) 적용).",
+  "drop_in_scope": "이 파일들은 그 hand_fingers_b 슬롯 전용 교체용(캔버스 40×57 · origin/grip 동일, kA*po.c 1:1 렌더). RIG 좌표·레이어 순서 수정 불필요.",
+  "note_naming": "prtFileOf(kind,cls,gi) 는 kind 를 \"gloves_hand\" 처럼 2토큰으로 풀어 파일명을 만들므로(_hand_back 접미사 불가), 연동 시 PH(\"hand_fingers_b\",\"B\") 또는 PART_OVR 선택부에 gi0 전용 분기(또는 kind→파일명 표) 한 줄이 필요하다.",
+  "selection_rule_suggestion": "gi===0 && 장갑 착용일 때: off===\"grimoire\" → gloves_{cls}_gi0_hand_back_tome.png(있는 클래스만) / (off===\"dagger_o\" && cls===\"rogue\") → gloves_rogue_gi0_hand_back_dagger.png / 그 외 → gloves_{cls}_gi0_hand_back.png (rogue·mage 는 공통 옵션 포함 6장 모두 존재). gi1~gi9 · 파일 없음 · 미지원 조합은 기존 gloves_{cls}_gi{gi}_hand.png 로 폴백. dark:true 는 그대로 유지(두께 톤 0.744 동일 적용).",
+  "why_variants": "B손은 자세에 따라 전완 대비 손 회전이 다르다: ①마도서·방패·빈손 = 전완 정렬(손목이 스프라이트 아래 y=57) ②보조단검 dagger_o = 무기 축 고정(손목이 왼쪽 x=0). hand-back-grip 3종과 동일한 분리 기준.",
+  "art_tone_rule": "신규 파츠는 장갑 손/팔뚝의 \"원래(밝은)\" 팔레트로 칠했다. B손 슬롯에서 엔진이 dark:true(brightness 0.744)를 자동 적용하므로 기존 gloves_*_gi0_forearm_b / hand_b 와 같은 어둡기로 렌더된다.",
+  "qa_harness": "main index.html(무수정)을 quickjs DOM 스텁으로 실행해 HERO_RIG.drawAt drawImage op 를 기록·래스터화(.work-gloves-hand-back/h.py). 장갑 착용 상태에서 후면 톤(brightness 0.744)이 걸린 hand_fingers_b 슬롯 op 만 신규 파츠로 치환해 전/후 합성."
+ },
+ "art_pipeline": {
+  "method": "hand-back-grip 베이스 알파 유지 + 명도→직업 gi0 램프 리맵 + 외곽선 = 직업 gi0 외곽선 + 너클 밴드/스티치 패치/재봉선 오버레이 + 저알파 림 컬러 블리드",
+  "script": ".work-gloves-hand-back/art/paint_gloves.py",
+  "qa_script": ".work-gloves-hand-back/qa_metrics_gloves.py → .work-gloves-hand-back/qa_report.json",
+  "sheet_script": ".work-gloves-hand-back/make_sheet_gloves.py",
+  "class_palettes_measured": {
+   "warrior": {
+    "outline": [
+     56,
+     26,
+     18
+    ],
+    "deep": [
+     112,
+     92,
+     72
+    ],
+    "shade": [
+     159,
+     139,
+     111
+    ],
+    "main": [
+     206,
+     190,
+     162
+    ],
+    "lt": [
+     209,
+     194,
+     166
+    ],
+    "hi": [
+     216,
+     204,
+     180
+    ],
+    "band": [
+     104,
+     77,
+     55
+    ],
+    "band_dk": [
+     74,
+     54,
+     38
+    ],
+    "band_lt": [
+     126,
+     98,
+     72
+    ]
+   },
+   "rogue": {
+    "outline": [
+     50,
+     20,
+     10
+    ],
+    "deep": [
+     77,
+     52,
+     34
+    ],
+    "shade": [
+     104,
+     66,
+     44
+    ],
+    "main": [
+     156,
+     110,
+     72
+    ],
+    "lt": [
+     170,
+     122,
+     82
+    ],
+    "hi": [
+     194,
+     146,
+     102
+    ],
+    "band": [
+     101,
+     68,
+     44
+    ],
+    "band_dk": [
+     72,
+     48,
+     32
+    ],
+    "band_lt": [
+     122,
+     86,
+     60
+    ]
+   },
+   "archer": {
+    "outline": [
+     48,
+     20,
+     10
+    ],
+    "deep": [
+     74,
+     53,
+     35
+    ],
+    "shade": [
+     88,
+     70,
+     46
+    ],
+    "main": [
+     132,
+     112,
+     74
+    ],
+    "lt": [
+     146,
+     126,
+     87
+    ],
+    "hi": [
+     170,
+     150,
+     108
+    ],
+    "band": [
+     97,
+     70,
+     46
+    ],
+    "band_dk": [
+     70,
+     48,
+     32
+    ],
+    "band_lt": [
+     118,
+     90,
+     62
+    ]
+   },
+   "mage": {
+    "outline": [
+     44,
+     22,
+     18
+    ],
+    "deep": [
+     62,
+     62,
+     68
+    ],
+    "shade": [
+     82,
+     86,
+     92
+    ],
+    "main": [
+     128,
+     140,
+     148
+    ],
+    "lt": [
+     147,
+     157,
+     164
+    ],
+    "hi": [
+     166,
+     176,
+     182
+    ],
+    "band": [
+     102,
+     79,
+     60
+    ],
+    "band_dk": [
+     72,
+     54,
+     42
+    ],
+    "band_lt": [
+     124,
+     98,
+     76
+    ]
+   }
+  }
+ },
+ "qa_sheet": "downloads/gloves_hand_back_gi0_grid.png (2360×6703)",
+ "notes": [
+  "검수 시트 A~E: A 파츠 10× 확대(기존 장갑 주먹/신규 손등/기존 팔뚝 + forearm 접합 윤곽·grip), B 인게임 손·무기 확대 전/후 8종(도적 dagger_o IDLE·CROSS_DAGGER, 마법사 grimoire IDLE·CAST, 궁수 SHOOT·IDLE, 전사 IDLE·SLASH_1H), C gi0 풀장비 전신 조립 전/후 9종, D 실기기 0.42×/0.34× 1:1 + 손 4×, E 자동 QA 수치.",
+  "warrior IDLE 는 방패가 B손을 가리므로 C에 (검+방패 풀장비)와 (방패 없음·빈손 → 파츠 보임) 두 가지를 모두 실었다.",
+  "기존 gloves_*_gi0_hand.png 는 4직업 모두 알파가 같은 1494px 주먹 템플릿(팔레트만 다름)이며, 신규 파츠도 같은 gi0 템플릿 문법(너클 밴드·점선 스티치 패치·외곽선 굵기)을 따른다.",
+  "밝은 프린지: lum>205 픽셀 자체가 0px(warrrior 하이라이트도 lum≤205 로 상한). 잔여 크로마 0px, 내부 구멍 0.",
+  "hand-back-grip(맨손) 파일 3종과는 별도 팩이며, 장갑 미착용 상태에서는 기존 hand-back-grip 3종이 그대로 쓰인다."
+ ]
+}
